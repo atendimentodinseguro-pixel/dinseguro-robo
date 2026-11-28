@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '13.27';
+  const VERSAO = '13.28';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -2705,7 +2705,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
     /* 13.24 (Stefany 28/11 18:38): AVISOS NO CELULAR DA STEFANY pelo WhatsApp Web (o mesmo da varredura), para o 31 98944-6187.
        Avisa: Daycoval pediu token · Daycoval fora do ar com cliente esperando · aba de atendimento do Botmaker caiu · cliente esperando há mais de 10 min.
        Cada tipo no máximo 1 vez a cada 30 min, das 7h às 22h. Só com o computador ligado (o aviso de "robô parado" vem depois, pela nuvem — anotado). */
-    { const FONE_AV = '5531989446187';
+    { const FONE_AV = '553189446187';   // 13.28 (Stefany 28/11 20:05 'tenta 3189446187'): sem o 9
       /* 13.26 (Stefany 28/11 19:29–19:32 'vamos colocar na nuvem… pode mandar no WhatsApp mesmo'): o aviso vai para a NUVEM, que manda pelo Zap (Atendimento 2) para o 31 98944-6187.
          O robô manda uma 'batida' para a nuvem a cada minuto (com os avisos pendentes); sem batida há 25 min (7h–22h) a nuvem avisa 'robô parado' sozinha. */
       const avisa1324 = (tipo, titulo, detalhe) => { try { const ag = Date.now(); const U = GM_getValue('aviso1324_ult', {}) || {}; if (ag - (+U[tipo] || 0) < 30 * 60000) return false; U[tipo] = ag; GM_setValue('aviso1324_ult', U);
