@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Dinseguro - Digitação automática (Multicorban -> New Corban FACTA/C6/Qualibank, Quero Mais, Daycoval e BMG)
 // @namespace    dinseguro
-// @version      3.45
+// @version      3.46
 // @description  Carregador: busca sempre a versão mais nova do robô no GitHub (sem precisar atualizar o Tampermonkey).
 // @updateURL    https://raw.githubusercontent.com/atendimentodinseguro-pixel/dinseguro-robo/main/dinseguro.user.js
 // @downloadURL  https://raw.githubusercontent.com/atendimentodinseguro-pixel/dinseguro-robo/main/dinseguro.user.js
@@ -61,6 +61,7 @@
   // (web.whatsapp.com/send?phone=…) e confere os 8 últimos dígitos do cabeçalho antes de escrever.
   // Fila: GM 'wa_fila' (quem põe é a varredura do Botmaker). Depois de enviado, o Botmaker fecha a conversa vencida.
   if (location.host === 'web.whatsapp.com') {
+    // 3.46 (28/11 19:40): cópia embutida = WA 1.12 (o WhatsApp Web bloqueia o módulo baixado por CSP — vale SEMPRE a cópia embutida; avisos da Stefany + trava 'só avisos' no Chrome do atendimento).
     // 3.34 (17/11): cópia embutida = WA 1.5 (confere o próximo da fila durante a espera; pulado não gasta o tempo do envio).
     // 3.28 (Stefany 16/11 12:41): o envio mora no módulo dinseguro-wa.js do GitHub (abre a conversa pelo + "Nova conversa",
     // sem recarregar o WhatsApp). O carregador baixa a versão mais nova a cada abertura do WhatsApp; se o site não deixar
@@ -68,7 +69,11 @@
     try { localStorage.setItem('dins_loader', JSON.stringify({ v: '3.34', t: Date.now() })); } catch (e) {}
     const UW = typeof unsafeWindow !== 'undefined' ? unsafeWindow : window;
     const embutido = () => {
-      // Dinseguro — envio da varredura pelo WhatsApp Web (módulo baixado do GitHub pelo carregador 3.28+). Versão WA: 1.9
+      // Dinseguro — envio da varredura pelo WhatsApp Web (módulo baixado do GitHub pelo carregador 3.28+). Versão WA: 1.12
+      // 1.12 (Stefany 28/11 19:15): no Chrome do ATENDIMENTO este WhatsApp manda SÓ avisos (nunca a varredura). Reconhece o Chrome do atendimento
+      //      pela marca 'aviso1324_dono' (só as abas de atendimento do Botmaker gravam) ou por GM 'wa_so_avisos' = 1; 'wa_so_avisos' = 0 força o modo normal.
+      // 1.11 (Stefany 28/11 18:38, robô 13.24): AVISOS para a Stefany (caso 'aviso') saem na frente da varredura, das 7h às 22h todos os dias,
+      //      sem a espera de 4–6 min e sem a regra de 'já tem mensagem nossa'; falha num aviso NÃO pausa a varredura.
       // 1.0 (Stefany 16/11 12:41): "era melhor deixar o WhatsApp aberto… colocar o número naquele maisinho de nova conversa…
       //      de vez de ficar reabrindo o WhatsApp". Antes cada cliente = recarregar o WhatsApp Business (3+ min "mensagens sendo
       //      baixadas") e a marca vencia no meio → abria, fechava, abria… sem enviar.
@@ -105,7 +110,7 @@
       };
       const fila = () => { try { return GM_getValue('wa_fila', []) || []; } catch (e) { return []; } };
       const salva = f => { try { GM_setValue('wa_fila', f); } catch (e) {} };
-      const horario = () => { const d = new Date(); let fim = 17; try { const x = GM_getValue('varre_ate_hoje', null); if (x && x.dia === d.toDateString() && +x.h > 17 && +x.h <= 20) fim = +x.h; } catch (e) {}   /* 3.44: extensão só do dia (dinsVarreAteHoje) também na cópia embutida */ return d.getDay() >= 1 && d.getDay() <= 5 && d.getHours() >= 8 && d.getHours() < fim; };
+      const horario = () => { const d = new Date(); let fim = 17; try { const x = GM_getValue('varre_ate_hoje', null); if (x && x.dia === d.toDateString() && +x.h > 17 && +x.h <= 20) fim = +x.h; } catch (e) {}   /* 1.10 (Stefany 26/11 17:27 'hoje pode rodar até 18h'): extensão só do dia, ligada por dinsVarreAteHoje(18) na aba [VARREDURA] */ return d.getDay() >= 1 && d.getDay() <= 5 && d.getHours() >= 8 && d.getHours() < fim; };
       const marca = (it, mud) => { const f = fila(); const i = f.findIndex(x => x.hash === it.hash && x.criado === it.criado); if (i >= 0) { Object.assign(f[i], mud); salva(f); } };
       const vis = e => { if (!e) return false; const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
       const appPronto = () => !!document.querySelector('#pane-side, #side, [aria-label="Lista de conversas"], [data-testid="chat-list"]');
@@ -176,19 +181,22 @@
       setInterval(() => { try { const rq = +GM_getValue('wa_recarregar', 0) || 0; if (rq > CARREGOU && Date.now() - rq < 10 * 60000 && !ocupado) { GM_setValue('wa_recarregar', 0); location.reload(); } } catch (e) {} }, 15000);
       let ocupado = false;
       const tick = async () => {
-        if (ocupado || !horario() || !appPronto()) return;   // WhatsApp ainda carregando: só espera (nunca recarrega)
+        const avisos = fila().filter(x => x.estado === 'pendente' && x.fone && x.caso === 'aviso' && Date.now() - (+x.criado || 0) < 6 * 3600000); const hA = new Date().getHours(); const ehAviso = avisos.length > 0 && hA >= 7 && hA < 22;   // 1.11
+        const soAvisos = GM_getValue('wa_so_avisos', 0) === 1;   // 1.12: só com a marca explícita (ligada no Chrome do atendimento por __R.dinsWaSoAvisos(1)) — o Chrome da varredura nunca é afetado
+        if (soAvisos && !ehAviso) return;   // 1.12: Chrome do atendimento → nunca varredura
+        if (ocupado || (!horario() && !ehAviso) || !appPronto()) return;   // WhatsApp ainda carregando: só espera (nunca recarrega)
         if (semConexao()) { GM_setValue('wa_status', { t: Date.now(), m: 'WhatsApp Web sem conexão — esperando para enviar' }); return; }   // 1.8
-        const pend = fila().filter(x => x.estado === 'pendente' && x.fone);
+        const pend = ehAviso ? avisos : fila().filter(x => x.estado === 'pendente' && x.fone && x.caso !== 'aviso');
         if (!pend.length) return;
         const prox = +GM_getValue('wa_prox', 0) || 0;
-        if (prox - Date.now() > 86400000) return;                            // pausado à mão (dinsWaPausar)
-        const naEspera = Date.now() < prox;                                  // 4 a 6 min entre envios (1.5: na espera só confere o próximo, não envia)
+        if (!ehAviso && prox - Date.now() > 86400000) return;                            // pausado à mão (dinsWaPausar)
+        const naEspera = !ehAviso && Date.now() < prox;                                  // 4 a 6 min entre envios (1.5: na espera só confere o próximo, não envia)
         const hora = new Date(); const mh = 'wa_hora_' + hora.toDateString() + '_' + hora.getHours();
         // 1.6 (Stefany 18/11 11:37: "como a varredura está atrasada… não precisa limitar no máximo 10 por hora, vou deixar ele rodar direto"): sem teto por hora; a cadência de 4 a 6 min entre envios continua
         if ((+GM_getValue(mh, 0) || 0) >= 999) return;
         const alvo = pend[0];
         if (naEspera && alvo.preOk && Date.now() - alvo.preOk < 15 * 60000) return;   // o próximo já foi conferido: só espera o horário
-        const adia = ms => GM_setValue('wa_prox', naEspera ? Math.max(prox, Date.now() + ms) : Date.now() + ms);   // na espera nunca encurta o intervalo
+        const adia = ms => ehAviso ? null : GM_setValue('wa_prox', naEspera ? Math.max(prox, Date.now() + ms) : Date.now() + ms);   // na espera nunca encurta o intervalo
         const numero = alvo.foneAlt || dig(alvo.fone);
         ocupado = true;
         try {
@@ -219,22 +227,22 @@
           const ehNossa = x => !!x.querySelector('[data-icon*="tail-out"],[data-icon*="msg-dblcheck"],[data-icon*="msg-check"],[data-icon*="msg-time"]');
           const dataDe = x => { const e = x && x.querySelector('[data-pre-plain-text]'); const m = e && /(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(e.getAttribute('data-pre-plain-text') || ''); return m ? new Date(+m[3], +m[2] - 1, +m[1]).getTime() : 0; };
           const ult = linhas[linhas.length - 1];
-          if (ult && ehNossa(ult)) { const dt = dataDe(ult); const dias = dt ? (Date.now() - dt) / 86400000 : 0;
+          if (!ehAviso && ult && ehNossa(ult)) { const dt = dataDe(ult); const dias = dt ? (Date.now() - dt) / 86400000 : 0;
             if (!dt || dias < 7) { marca(alvo, { estado: 'pulado', motivo: 'já tem mensagem nossa sem resposta no WhatsApp' + (dt ? ' (há ' + Math.floor(dias) + ' dia(s))' : '') }); adia(20000); return; } }
           if ((cx.innerText || '').trim()) { marca(alvo, { estado: 'erro', motivo: 'a caixa já tinha texto (rascunho)' }); adia(60000); return; }
           if (naEspera) { marca(alvo, { preOk: Date.now() }); log(alvo.nome || alvo.hash.slice(0, 5), '→ conferido, espera o horário'); return; }   // 1.5: pode receber — envia quando o intervalo fechar
-          const msg = texto(alvo.caso, alvo.nome);
+          const msg = alvo.caso === 'aviso' ? String(alvo.texto || '') : texto(alvo.caso, alvo.nome);
           cx.focus(); await esp(400);
           try { const dt = new DataTransfer(); dt.setData('text/plain', msg); cx.dispatchEvent(new ClipboardEvent('paste', { clipboardData: dt, bubbles: true, cancelable: true })); } catch (e) {}
           await esp(1500);
           if (!cx.innerText.trim()) { marca(alvo, { estado: 'erro', motivo: 'o texto não entrou na caixa' }); adia(60000); return; }
           const quebras = cx.querySelectorAll('p, br').length > 2 || (cx.innerText.match(/\n/g) || []).length >= 4;
-          if (!quebras) { marca(alvo, { estado: 'erro', motivo: 'o texto entrou sem as quebras de linha — NÃO enviado (rascunho na caixa)' }); GM_setValue('wa_prox', Date.now() + 365 * 86400000); return; }
+          if (!quebras) { marca(alvo, { estado: 'erro', motivo: 'o texto entrou sem as quebras de linha — NÃO enviado (rascunho na caixa)' }); (ehAviso || GM_setValue('wa_prox', Date.now() + 365 * 86400000)); return; }
           const ic = document.querySelector('#main footer [data-icon="send"], #main footer [data-icon="wds-ic-send-filled"]');
           const bt = document.querySelector('#main footer button[aria-label="Enviar"]') || (ic && ic.closest('button, [role="button"]'));
-          if (!bt) { marca(alvo, { estado: 'erro', motivo: 'botão de enviar não encontrado (rascunho na caixa)' }); GM_setValue('wa_prox', Date.now() + 365 * 86400000); return; }
+          if (!bt) { marca(alvo, { estado: 'erro', motivo: 'botão de enviar não encontrado (rascunho na caixa)' }); (ehAviso || GM_setValue('wa_prox', Date.now() + 365 * 86400000)); return; }
           bt.click(); await esp(3000);
-          if (cx.innerText.trim()) { marca(alvo, { estado: 'erro', motivo: 'a caixa continuou cheia depois de enviar' }); GM_setValue('wa_prox', Date.now() + 365 * 86400000); return; }
+          if (cx.innerText.trim()) { marca(alvo, { estado: 'erro', motivo: 'a caixa continuou cheia depois de enviar' }); (ehAviso || GM_setValue('wa_prox', Date.now() + 365 * 86400000)); return; }
           // 1.8: só é ENVIADA com o ✓ do WhatsApp (reloginho = ainda não saiu)
           { const ini = msg.replace(/\s+/g, ' ').trim().slice(0, 25); let st = '';
             for (let i = 0; i < 25; i++) { await esp(1000);
@@ -246,11 +254,11 @@
               if (st === 'ok') break; }
             if (st === 'sem ícone') st = 'ok';   // balão saiu e não está no reloginho → enviado
             if (st !== 'ok') { marca(alvo, { estado: 'erro', motivo: 'mensagem NÃO confirmada pelo WhatsApp (' + st + ' depois de 25 s) — conferir a conexão do WhatsApp Web' });
-              GM_setValue('wa_prox', Date.now() + 365 * 86400000); GM_setValue('wa_status', { t: Date.now(), m: 'PAUSADO: mensagem ficou no ' + st }); log(alvo.nome || alvo.hash.slice(0, 5), '→ NÃO confirmada (' + st + ') — envio pausado'); return; } }
+              (ehAviso || GM_setValue('wa_prox', Date.now() + 365 * 86400000)); GM_setValue('wa_status', { t: Date.now(), m: 'PAUSADO: mensagem ficou no ' + st }); log(alvo.nome || alvo.hash.slice(0, 5), '→ NÃO confirmada (' + st + ') — envio pausado'); return; } }
           marca(alvo, { estado: 'enviado', quando: Date.now() });
           GM_setValue('wa_status', { t: Date.now(), m: 'ok ' + (alvo.nome || alvo.hash.slice(0, 5)) });
-          GM_setValue(mh, (+GM_getValue(mh, 0) || 0) + 1);
-          GM_setValue('wa_prox', Date.now() + (3 + Math.random() * 1.5) * 60000);   // 1.7 (Stefany 18/11 11:58: 'demorou 8 min de intervalo'): espera 3 a 4,5 min — com a conferência do próximo, o envio fica entre 4 e 6 min
+          if (!ehAviso) GM_setValue(mh, (+GM_getValue(mh, 0) || 0) + 1);
+          if (!ehAviso) GM_setValue('wa_prox', Date.now() + (3 + Math.random() * 1.5) * 60000);   // 1.7 (Stefany 18/11 11:58: 'demorou 8 min de intervalo'): espera 3 a 4,5 min — com a conferência do próximo, o envio fica entre 4 e 6 min
           try { localStorage.setItem('dins_wa_ultimo', JSON.stringify({ nome: alvo.nome, caso: alvo.caso, hora: new Date().toLocaleTimeString('pt-BR').slice(0, 5) })); } catch (e) {}
         } catch (e) { marca(alvo, { estado: 'erro', motivo: String(e.message || e) }); }
         finally { ocupado = false; }
@@ -266,7 +274,7 @@
         codigo = sha ? await pegarWa(WAURL(sha)) : ''; if (!codigo) codigo = await pegarWa(WAURL('main') + '?t=' + Date.now()); } catch (e) {}
       if (codigo && /Dinseguro — envio da varredura/.test(codigo)) { GM_setValue('wa_cache', codigo); } else codigo = GM_getValue('wa_cache', '');
       if (codigo) { try { new Function('GM_getValue', 'GM_setValue', 'unsafeWindow', codigo)(GM_getValue, GM_setValue, UW); console.log('[Dinseguro] WhatsApp: módulo do GitHub', (codigo.match(/Versão WA: ([\d.]+)/) || [])[1]); try { localStorage.setItem('dins_wa_modulo', 'github ' + ((codigo.match(/Versão WA: ([\d.]+)/) || [])[1] || '')); } catch (e) {} return; } catch (e) { console.warn('[Dinseguro] WhatsApp: não deu para rodar o módulo baixado — uso a cópia embutida', e); } }
-      try { localStorage.setItem('dins_wa_modulo', 'embutido 1.9'); } catch (e) {}
+      try { localStorage.setItem('dins_wa_modulo', 'embutido 1.12'); } catch (e) {}
       embutido();
     })();
     return;   // no WhatsApp Web o robô principal não roda (não precisa)
