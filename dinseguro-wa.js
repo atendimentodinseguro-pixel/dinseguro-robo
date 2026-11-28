@@ -1,4 +1,6 @@
-// Dinseguro — envio da varredura pelo WhatsApp Web (módulo baixado do GitHub pelo carregador 3.28+). Versão WA: 1.11
+// Dinseguro — envio da varredura pelo WhatsApp Web (módulo baixado do GitHub pelo carregador 3.28+). Versão WA: 1.12
+// 1.12 (Stefany 28/11 19:15): no Chrome do ATENDIMENTO este WhatsApp manda SÓ avisos (nunca a varredura). Reconhece o Chrome do atendimento
+//      pela marca 'aviso1324_dono' (só as abas de atendimento do Botmaker gravam) ou por GM 'wa_so_avisos' = 1; 'wa_so_avisos' = 0 força o modo normal.
 // 1.11 (Stefany 28/11 18:38, robô 13.24): AVISOS para a Stefany (caso 'aviso') saem na frente da varredura, das 7h às 22h todos os dias,
 //      sem a espera de 4–6 min e sem a regra de 'já tem mensagem nossa'; falha num aviso NÃO pausa a varredura.
 // 1.0 (Stefany 16/11 12:41): "era melhor deixar o WhatsApp aberto… colocar o número naquele maisinho de nova conversa…
@@ -109,6 +111,8 @@ setInterval(() => { try { const rq = +GM_getValue('wa_recarregar', 0) || 0; if (
 let ocupado = false;
 const tick = async () => {
   const avisos = fila().filter(x => x.estado === 'pendente' && x.fone && x.caso === 'aviso' && Date.now() - (+x.criado || 0) < 6 * 3600000); const hA = new Date().getHours(); const ehAviso = avisos.length > 0 && hA >= 7 && hA < 22;   // 1.11
+  const fl12 = GM_getValue('wa_so_avisos', null); const soAvisos = fl12 === 1 || (fl12 === null && !!GM_getValue('aviso1324_dono', null));   // 1.12
+  if (soAvisos && !ehAviso) return;   // 1.12: Chrome do atendimento → nunca varredura
   if (ocupado || (!horario() && !ehAviso) || !appPronto()) return;   // WhatsApp ainda carregando: só espera (nunca recarrega)
   if (semConexao()) { GM_setValue('wa_status', { t: Date.now(), m: 'WhatsApp Web sem conexão — esperando para enviar' }); return; }   // 1.8
   const pend = ehAviso ? avisos : fila().filter(x => x.estado === 'pendente' && x.fone && x.caso !== 'aviso');
