@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '13.23';
+  const VERSAO = '13.24';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -2702,6 +2702,26 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
     setTimeout(() => { try { if (meuPapel() === 'vigia' && /#\/chats\/[A-Z0-9]+/i.test(window.top.location.hash)) window.top.location.hash = '#/chats'; } catch (e) {} }, 6000);
     const abasVivas = () => { const o = {}; for (let i = 0; i < window.localStorage.length; i++) { const k = window.localStorage.key(i); if (!/^dins_aba_/.test(k)) continue;
       try { const v = JSON.parse(window.localStorage.getItem(k) || '{}'); if (Date.now() - (+v.t || 0) < 60000) o[k.slice(9)] = v; else if (Date.now() - (+v.t || 0) > 3600000) window.localStorage.removeItem(k); } catch (e) {} } return o; };
+    /* 13.24 (Stefany 28/11 18:38): AVISOS NO CELULAR DA STEFANY pelo WhatsApp Web (o mesmo da varredura), para o 31 98944-6187.
+       Avisa: Daycoval pediu token · Daycoval fora do ar com cliente esperando · aba de atendimento do Botmaker caiu · cliente esperando há mais de 10 min.
+       Cada tipo no máximo 1 vez a cada 30 min, das 7h às 22h. Só com o computador ligado (o aviso de "robô parado" vem depois, pela nuvem — anotado). */
+    { const FONE_AV = '5531989446187';
+      const avisa1324 = (tipo, titulo, detalhe) => { try { const ag = Date.now(); const U = GM_getValue('aviso1324_ult', {}) || {}; if (ag - (+U[tipo] || 0) < 30 * 60000) return false; U[tipo] = ag; GM_setValue('aviso1324_ult', U);
+          const f = GM_getValue('wa_fila', []) || []; if (f.some(x => x.caso === 'aviso' && x.estado === 'pendente' && x.tipoAviso === tipo)) return false;
+          const hm = new Date(ag).toTimeString().slice(0, 5); f.unshift({ hash: 'AVISO_' + tipo + '_' + ag, criado: ag, estado: 'pendente', fone: FONE_AV, caso: 'aviso', tipoAviso: tipo, nome: 'Stefany', quem: 'aviso 13.24', texto: '🔔 *Aviso do robô Dinseguro*\n\n' + titulo + '\n\n' + (detalhe || '—') + '\n\n⏰ ' + hm });
+          GM_setValue('wa_fila', f); try { diario('AVISO', '🔔 aviso no celular da Stefany: ' + titulo.slice(0, 90)); } catch (e) {} return true; } catch (e) { return false; } };
+      try { const W24 = (typeof unsafeWindow !== 'undefined') ? unsafeWindow : window; W24.dinsAvisoTeste1324 = () => avisa1324('teste', 'Teste dos avisos: se chegou, está funcionando ✅', 'Pode ignorar esta mensagem.'); } catch (e) {}
+      setInterval(() => { try { if (!/botmaker/.test(location.host)) return; const pap = (typeof meuPapel === 'function') ? meuPapel() : 'tudo'; if (pap === 'vigia' || pap === 'varredura') return;
+          const ag = Date.now(); const hh = new Date().getHours(); if (hh < 7 || hh >= 22) return;
+          const AB = pap + '_' + (window.__ab1324 = window.__ab1324 || Math.random().toString(36).slice(2, 7)); const L = GM_getValue('aviso1324_dono', null); if (L && L.aba !== AB && ag - (+L.t || 0) < 3 * 60000) return; GM_setValue('aviso1324_dono', { aba: AB, t: ag });
+          const O = GM_getValue('auto_ordens', {}) || {};
+          if (ag - (+GM_getValue('dcy_token', 0) || 0) < 10 * 60000) avisa1324('dcy_token', 'O Daycoval pediu TOKEN.', 'Os clientes do Daycoval estão indo para o próximo banco sozinhos.');
+          const dcyN = Object.values(O).filter(o => o && o.banco === 'DAYCOVAL' && ['ficha_ok', 'digitando'].includes(o.estado) && ag - (+o.t || 0) > 15 * 60000 && ag - (+o.t || 0) < 6 * 3600000);
+          if (dcyN.length && ag - (+GM_getValue('dcy_vivo', 0) || 0) > 15 * 60000) avisa1324('dcy_fora', 'O Daycoval está fora do ar (deslogado ou aba fechada) e tem cliente esperando.', dcyN.map(o => String(o.nomeReal || o.nome || '').split(' ')[0]).join(', '));
+          const V = abasVivas(); const papeis = Object.values(V).map(v => v && v.papel); if (!papeis.some(p => p === 'atendimento' || p === 'tudo')) { const T = +GM_getValue('aviso1324_semAt', 0) || 0; if (!T) GM_setValue('aviso1324_semAt', ag); else if (ag - T > 5 * 60000) avisa1324('aba_at', 'A aba de ATENDIMENTO do Botmaker não está rodando há mais de 5 min.', 'Abas vivas agora: ' + (papeis.join(', ') || 'nenhuma')); } else GM_setValue('aviso1324_semAt', 0);
+          let esp = []; try { const P = typeof window.dinsPendencias === 'function' ? window.dinsPendencias() : null; esp = ((P && P.vermelho) || []).filter(v => +v.min >= 10); } catch (e) {}
+          if (esp.length) avisa1324('cli_espera', esp.length + ' cliente(s) esperando resposta há mais de 10 min.', esp.slice(0, 5).map(v => String(v.n || '?').split(' ')[0] + ' (' + v.min + ' min)').join(', '));
+        } catch (e) {} }, 60000); }
     const consultaViva = () => { try { return Date.now() - (+GM_getValue('mc_vivo', 0) || 0) < 10 * 60000; } catch (e) { return true; } };   // 7.29
     window.dinsConsultaViva = consultaViva;
     const faz = r => { const p = meuPapel(); if (p === 'vigia') return false; if (r === 'varredura' && p !== 'varredura' && consultaViva()) return false;   /* 8.79: no Chrome do atendimento (o que tem o Multicorban) nenhuma aba faz varredura — ela é só do outro perfil */ if (r === 'atendimento' && !consultaViva()) return false;   /* 7.29: sem Multicorban neste navegador não atende (não abre ordem) */ const V = abasVivas(); V[ABA] = { papel: p, t: Date.now() };
