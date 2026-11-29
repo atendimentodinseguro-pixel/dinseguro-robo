@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Dinseguro - Chama o Claude (Ronda imediata)
 // @namespace    dinseguro
-// @version      1.1
+// @version      1.2
 // @description  Aba fixa da tarefa "Ronda imediata": quando a nuvem avisa que um cliente precisa de gente, clica em "Executar agora".
 // @updateURL    https://raw.githubusercontent.com/atendimentodinseguro-pixel/dinseguro-robo/main/dinseguro-claude.user.js
 // @downloadURL  https://raw.githubusercontent.com/atendimentodinseguro-pixel/dinseguro-robo/main/dinseguro-claude.user.js
@@ -40,7 +40,7 @@
       } catch (e) { marca('erro: ' + e.message); } },
       onerror: () => marca('sem conexão com a nuvem'), ontimeout: () => marca('nuvem demorou') });
   };
-  setTimeout(olha, 5000); setInterval(olha, 15000);
+  setTimeout(olha, 3000); setInterval(olha, 5000);   // 1.2 (Stefany 29/11 12:25 'o robô chama na hora'): 15 s → 5 s
   // recarrega a aba a cada 3 h para a sessão do claude.ai não ficar velha
   setTimeout(() => location.reload(), 3 * 3600000);
 })();
