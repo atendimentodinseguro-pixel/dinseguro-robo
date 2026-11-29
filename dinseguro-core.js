@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '13.70';
+  const VERSAO = '13.71';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -2512,7 +2512,7 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
           if (ag - e.t > 6 * 3600000) { e.feito = 'passou 6 h'; mud = true; continue; } if (ag - e.t < 40 * 60000) continue;
           const NM = GM_getValue('nao_mexer', {}) || {}; if (NM[h] && ag >= +NM[h]) { e.feito = 'não mexer'; mud = true; continue; }
           let ja = ''; try { ja = window.dinsJaAssinou(h); } catch (x) {} if (ja) { e.feito = 'assinou'; mud = true; continue; }
-          const m = await window.dinsBmGet('/messages?chat-id=' + h + '&from=' + encodeURIComponent(new Date(e.t - 60000).toISOString())); const it = ((m && m.j && m.j.items) || []);
+          const m = await window.dinsBmGet('/messages?chat-id=' + h + '&from=' + encodeURIComponent(new Date(e.t - 24 * 3600000).toISOString())); const it = ((m && m.j && m.j.items) || []);   /* 13.71: lê 24 h para achar a última mensagem do cliente (antes lia só depois do link e dava 'janela fechada') */
           if (!m || !m.j) continue;
           const depois = it.filter(k => Date.parse(k.creationTime) > e.t + 120000 || (k.from === 'user' && Date.parse(k.creationTime) > e.t));   /* 13.70: a própria mensagem do agente (segundos depois do registro) não conta como 'outra mensagem com link' */
           if (depois.some(k => k.from === 'user')) { e.feito = 'cliente respondeu'; mud = true; continue; }
