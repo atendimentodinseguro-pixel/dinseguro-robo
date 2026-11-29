@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '13.29';
+  const VERSAO = '13.30';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -1698,8 +1698,9 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
         try { if (typeof window.dinsEntrante === 'function' && window.dinsEntrante(h)) { x.parou = ag; x.log.push({ t: ag, m: 'benefício entrante → não cobra desbloqueio' }); mud = true; continue; } } catch (e) {}
         if (mandou || hh < 8 || hh >= 21 || ag < plano(fase, x.t0)[x.n] || ag - (+x.ult || 0) < 50 * 60000) continue;
         const nm0 = String(o.nomeReal || o.nome || '').replace(/[^A-Za-zÀ-ÿ ]/g, ' ').trim().split(/\s+/)[0] || ''; const n = globalThis.__dinsNomeOk1308(nm0.length >= 3 ? nm0.charAt(0).toUpperCase() + nm0.slice(1).toLowerCase() : '');
-        const k = x.n; const txt = TX[fase][Math.min(k, TX[fase].length - 1)](n);
-        x.n++; x.ult = ag; mud = true; mandou = true; const nome = o.nomeReal || o.nome || '';
+        const Pl = plano(fase, x.t0); let k = x.n; while (k + 1 < Pl.length && ag >= Pl[k + 1]) k++;   /* atrasou (noite) → manda só a mais recente que venceu, nada de rajada */
+        const txt = TX[fase][Math.min(k, TX[fase].length - 1)](n);
+        x.n = k + 1; x.ult = ag; mud = true; mandou = true; const nome = o.nomeReal || o.nome || '';
         zrEnviar1256(h, Object.assign({}, pz, { cob1329: 1 }), txt, false).then(() => { try { const S2 = GM_getValue('zrcob1329', {}) || {}; if (S2[h]) { S2[h].log.push({ t: Date.now(), m: (k + 1) + 'ª cobrança enviada' }); GM_setValue('zrcob1329', S2); } diario(nome, '💬 Zap: ' + (k + 1) + 'ª cobrança (' + fase + ') — 13.29'); } catch (e) {} })
           .catch(e => { try { const S2 = GM_getValue('zrcob1329', {}) || {}; if (S2[h]) { S2[h].log.push({ t: Date.now(), m: '⚠️ não saiu: ' + String(e.message || e).slice(0, 90) }); if (/24|janela|expir|TIME_TO_SEND/i.test(String(e.message || e))) S2[h].parou = Date.now(); GM_setValue('zrcob1329', S2); } diario(nome, '⚠️ cobrança do Zap não saiu: ' + String(e.message || e).slice(0, 90)); } catch (e2) {} });
       }
