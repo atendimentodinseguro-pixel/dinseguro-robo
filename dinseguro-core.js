@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '13.46';
+  const VERSAO = '13.48';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -1835,6 +1835,66 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
         GM_setValue('zr_fila', { t: ag, erro, totFila: TOT56, itens });
       } catch (e) { try { GM_setValue('zr_fila', { t: Date.now(), erro: 'erro na leitura: ' + String((e && e.message) || e).slice(0, 80), itens: [] }); } catch (e2) {} } finally { ocup56 = false; } };
     setTimeout(ronda56, 5000); setInterval(ronda56, 12000);   // 12.62: 30 s → 12 s (os dois primeiros clientes levaram 2 a 3 min para ter resposta)
+    /* 13.48 (Stefany 29/11 12:14 'passou a janela de 24 horas, etiquetar e fechar… a sem margem já pode fechar… pode colocar robô para fazer isso, como é repetitivo'):
+       FAXINA DO ZAP a cada 10 min, só nesta aba do Zap (é ela que lê a lista inteira). (1) sem margem / não localizado / "Política interna C6" com a nossa mensagem por último → etiqueta + fecha na hora;
+       (2) janela de 24 h vencida → etiqueta certa (01 D quem assinou, 01 A quem tinha margem, 01 C quem não mandou CPF) + fecha; (3) regra 20 no Zap (Atendimento 5): no dia seguinte, das 8h às 21h,
+       quem não respondeu a simulação / link / pedido de CPF / "ficou dúvida?" recebe UMA mensagem avisando que encerrou com a porta aberta (sem fechar; a janela vencida fecha depois).
+       Nunca mexe no canal de avisos (Atendimento 2 / atendimento 4), nos números de teste, em grupo, nem em quem está no banco (assinou / falta desbloqueio). Cliente com pergunta que ficou sem resposta
+       vai no aviso. Contato com 2 conversas abertas só é fechado quando as duas podem fechar. Ver: __R.dinsZrFaxina() (último relatório) · __R.dinsZrFaxina(1) (roda agora). */
+    const ET48 = { I: '6a43bfc737dcd38f1bb54e56', K: '6b08ec6b4e1fb1a52dfa6957', D: '6b08ec6a6cadf2616f61e8eb', A: '6a43c01103ff79b4de767ef9', C: '6b08ec6a9af207d3eee3dabe', N07: '6a43c00537dcd38f1bb56633', LA: '6b0b261d86af9f0e51b97e5e', LI: '6a441177430d92a15e950623', LAm: '6b08ec6b4e1fb1a52dfa6958' };
+    const ST48 = { link: '6b0b477be2fe0358135f1ea4', simul: '6b0b477be2fe0358135f1ea3', consult: '6b0b477be2fe0358135f1ea2', chegou: '6b0b477be2fe0358135f1ea1', assinou: '6b0b477be2fe0358135f1ea5', desbloq: '6b0b477be2fe0358135f1ea6', pago: '6b0b477be2fe0358135f1ea7', semmarg: '6b0b477be2fe0358135f1ea8', desist: '6b0b477be2fe0358135f1ea9' };
+    const PROT48 = /^5531(9?89446187|9?97640836|9?71395811)$/, DEPAV48 = /^(421cdbfa|94edb943)/, A5_48 = 'aba62f5d-8fea-44f5-830a-131a49665d5b';
+    let ocup48 = false;
+    const faxina48 = async (forca) => { if (ocup48) return { erro: 'ocupado' }; const ag = Date.now(); if (!forca && ag - (+GM_getValue('faxina1348_dono', 0) || 0) < 8 * 60000) return { erro: 'outra aba do Zap fez há pouco' }; GM_setValue('faxina1348_dono', ag); ocup48 = true; const rel = { t: ag, fechou: [], msg8h: [], semResp: [], pulou: [], erros: [] };
+      try { const hh = new Date().getHours();
+        const todas = []; for (let p = 1; p <= 30; p++) { const r = await pede56('api.zapresponder.com.br', '/conversa/findByAtendente?page=' + p + '&tab=all&filter=' + encodeURIComponent('{}') + '&showChatLogs=false&includeQueueConversations=true'); const Lc = r.j && r.j.conversas; if (!Array.isArray(Lc)) { rel.erros.push('lista: ' + (r.erro || '?')); break; } todas.push(...Lc); if (Lc.length < 15) break; }
+        if (!todas.length) return rel;
+        const porFone = {}; todas.forEach(v => { if (v && v.chatId && !v.isFechado) porFone[v.chatId] = (porFone[v.chatId] || 0) + 1; });
+        const ENC = GM_getValue('zr_enc1348', {}) || {}; let mudE = false; const plano = [];
+        for (const v of todas) { if (!v || !v._id || v.isGroup || v.isEquipe || v.isFechado) continue;
+          const fone = String(v.chatId || '').replace(/\D/g, ''); if (!/^55\d{10,11}$/.test(fone) || PROT48.test(fone)) continue;
+          const d = v.departamento_responsavel_atendimento; const dep = String((d && typeof d === 'object') ? (d._id || '') : (d || '')); if (!dep || DEPAV48.test(dep)) continue;
+          const et = (v.etiquetas || []).map(e => String((e && e._id) || e)); const tem = k => et.includes(ET48[k]); const st = String(v.stageId || '');
+          if (st === ST48.assinou || st === ST48.desbloq) continue;   // está no banco: quem cuida é a cobrança 13.29
+          const cliT = Date.parse(v.last_created_conversa_whatsapp_oficial || v.dataInicioConversa || v.createdAt) || 0; const lm = v.lastMessage || {}; const lmT = Date.parse(lm.createdAt) || 0;
+          const lmNos = !!lm.autor && lm.autor !== 'usuario' && lm.autor !== 'system'; const lmTxt = String(lm.content || '');
+          const nome = String(v.pushName || (v.contato && v.contato.name) || '').slice(0, 30); const venceu = cliT && ag - cliT >= 24 * 3600000;
+          let acao = null;
+          if (lmNos && ag - lmT > 5 * 60000 && /n[ãa]o h[áa] margem dispon[ií]vel/i.test(lmTxt)) acao = { tipo: 'sem margem', add: [tem('D') ? ET48.K : ET48.I], st: ST48.semmarg };
+          else if (lmNos && ag - lmT > 5 * 60000 && /n[ãa]o encontrei benef[ií]cio do INSS ativo/i.test(lmTxt)) acao = { tipo: 'não localizado', add: [ET48.N07], st: ST48.semmarg };
+          else if (lmNos && ag - lmT > 5 * 60000 && tem('LA') && cliT < lmT) acao = { tipo: 'política interna', add: [], st: ST48.semmarg };
+          else if (venceu) { const add = []; if (st === ST48.pago || tem('D')) { if (!tem('D')) add.push(ET48.D); }
+              else if (tem('I') || tem('K') || tem('N07') || tem('LA') || tem('LI')) {}
+              else if (tem('A') || tem('LAm') || st === ST48.link || st === ST48.simul || st === ST48.consult) { if (!tem('A') && !tem('LAm')) add.push(ET48.A); }
+              else if (!tem('C')) add.push(ET48.C);
+              acao = { tipo: 'janela vencida', add, st: (st === ST48.pago) ? '' : (tem('I') || tem('K') || tem('N07') || st === ST48.semmarg) ? ST48.semmarg : ST48.desist };
+              if (lm.autor === 'usuario' && !/^\s*(ok+|obrigad|obg|vlw|valeu|👍|reagiu|tenha um bom)/i.test(lmTxt)) rel.semResp.push(nome + ' ' + fone); }
+          if (acao) { plano.push({ v, fone, dep, nome, acao, st }); continue; }
+          // regra 20 no Zap: dia seguinte, das 8h às 21h, mensagem de encerramento com a porta aberta (sem fechar)
+          if (dep === A5_48 && hh >= 8 && hh < 21 && !ENC[v._id] && lmNos && lmT > cliT && ag - cliT < 23 * 3600000 && new Date(lmT).toDateString() !== new Date(ag).toDateString() && !tem('D') && st !== ST48.pago
+            && /cpf|novo cr[ée]dito dispon[ií]vel|separei|simula[çc][ãa]o|proposta j[áa] est[áa] pronta|conseguiu abrir o link|ficou (alguma )?d[úu]vida/i.test(lmTxt) && rel.msg8h.length < 10) {
+            const nm = String(nome).replace(/[^A-Za-zÀ-ÿ ]/g, ' ').trim().split(/\s+/)[0] || ''; const n2 = (nm.length >= 3 && !/^(oi|ola|olá|bom|boa|cliente|sr|sra)$/i.test(nm)) ? nm.charAt(0).toUpperCase() + nm.slice(1).toLowerCase() : '';
+            const txt = (hh < 12 ? 'Bom dia' : hh < 18 ? 'Boa tarde' : 'Boa noite') + (n2 ? ', ' + n2 : '') + '! ☀️ Como não tivemos o seu retorno, vou encerrar o seu atendimento por aqui, tudo bem? Mas a porta continua aberta: quando quiser, é só me chamar aqui que eu te atendo na hora 😊';
+            ENC[v._id] = ag; mudE = true;
+            const r = await zrReq('POST', '/api/whatsapp/message/' + encodeURIComponent(dep), { type: 'text', number: fone, message: txt, showInChat: true });
+            if (r && r.http >= 200 && r.http < 300) { rel.msg8h.push(nome + ' ' + fone); if (!tem('A') && !tem('C') && !tem('LAm')) { const semCpf = /cpf/i.test(lmTxt) && !(st === ST48.link || st === ST48.simul || st === ST48.consult); await zrReq('POST', '/api/vincular_etiquetas', { chatId: fone, labels_to_add: [semCpf ? ET48.C : ET48.A], labels_to_remove: [] }); } }
+            else rel.erros.push('8h ' + nome + ': ' + ((r && (r.erro || r.http)) || '?')); }
+        }
+        if (mudE) { for (const k in ENC) if (ag - ENC[k] > 7 * 864e5) delete ENC[k]; GM_setValue('zr_enc1348', ENC); }
+        // fechar: contato com mais de uma conversa aberta só fecha se todas estão no plano (o encerrar do Zap é pelo telefone)
+        const noPlano = {}; plano.forEach(x => { noPlano[x.v.chatId] = (noPlano[x.v.chatId] || 0) + 1; });
+        let feitos = 0;
+        for (const x of plano) { if (feitos >= 40) break; if ((porFone[x.v.chatId] || 0) !== noPlano[x.v.chatId]) { rel.pulou.push(x.nome + ' ' + x.fone + ' (2 conversas)'); continue; }
+          try { if (x.acao.add.length) { const r1 = await zrReq('POST', '/api/vincular_etiquetas', { chatId: x.v.chatId, labels_to_add: x.acao.add, labels_to_remove: [] }); if (!(r1 && r1.http >= 200 && r1.http < 300)) { rel.erros.push('etiqueta ' + x.nome + ': ' + ((r1 && (r1.erro || r1.http)) || '?')); continue; } }
+            if (x.v.cardId && x.acao.st && ![ST48.pago, ST48.semmarg, ST48.desist].includes(x.st)) await zrReq('POST', '/api/v2/crm/cards/' + x.v.cardId + '/move_stage', { targetStageId: x.acao.st });
+            const r2 = await zrReq('POST', '/api/conversa/encerrar', { chatId: x.v.chatId });
+            if (r2 && r2.http >= 200 && r2.http < 300) { rel.fechou.push(x.acao.tipo + ': ' + x.nome + ' ' + x.fone); feitos++; } else rel.erros.push('fechar ' + x.nome + ': ' + ((r2 && (r2.erro || r2.http)) || '?'));
+          } catch (e) { rel.erros.push(x.nome + ': ' + String((e && e.message) || e).slice(0, 60)); } }
+        try { if (rel.fechou.length || rel.msg8h.length || rel.erros.length) diario('Zap faxina', '13.48: fechou ' + rel.fechou.length + ' · encerramento 8h ' + rel.msg8h.length + (rel.semResp.length ? ' · ⚠️ ficaram sem resposta: ' + rel.semResp.slice(0, 4).join(', ') : '') + (rel.erros.length ? ' · erros ' + rel.erros.length : '')); } catch (e) {}
+        return rel;
+      } catch (e) { rel.erros.push(String((e && e.message) || e).slice(0, 80)); return rel; } finally { ocup48 = false; try { const H = GM_getValue('zr_faxina1348', []) || []; H.push(rel); GM_setValue('zr_faxina1348', H.slice(-30)); } catch (e) {} } };
+    try { WZ.dinsZrFaxina = agora => agora ? faxina48(1) : (GM_getValue('zr_faxina1348', []) || []).slice(-1)[0] || null; } catch (e) {}
+    setTimeout(() => { faxina48(); }, 90000); setInterval(() => { faxina48(); }, 10 * 60000);
     // ---- 12.63 PDF DA CONVERSA (Stefany 27/11 00:03–00:12): telefone completo do cliente, nosso número, balões, imagens e os PDFs do cliente DENTRO do arquivo;
     // botão no quadro, lista de telefones e automático na ASSINATURA e no PAGAMENTO; salva em pasta organizada "Nome - telefone - CPF - Proposta".
     // Roda no navegador (sem custo de token). O leitor de PDF (pdf.js, Mozilla) fica em vendor/ no repositório e só é carregado quando a conversa tem PDF.
@@ -2369,7 +2429,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
     // 8.76 (Stefany 19/11 11:26: "o robô e você têm que mandar mensagem pela API"): envio do VIGIA pela API do Botmaker (sem abrir a conversa na tela)
     window.dinsBmEnviar = async (chatId, texto, respondendoAgora) => { try { if (!/^[A-Z0-9]{20}$/.test(String(chatId)) || !String(texto || '').trim()) return { erro: 'chat ou texto inválido' }; try { if (typeof meuPapel === 'function' && meuPapel() === 'vigia') { const CL = GM_getValue('ctx_lido1121', {}) || {}; if (!(Date.now() - (+CL[chatId] || 0) < 5 * 60000)) return { erro: '11.21: leia a conversa antes — rode await dinsCtx("' + chatId + '") (mostra TUDO que o cliente mandou desde a nossa última mensagem) e depois envie' }; } } catch (e) {}   /* 11.21 (Juliane 23/11 15:05: ela já tinha respondido "100" e o vigia perguntou a parcela de novo — respondeu só a última frase) */
       /* 13.44 (Stefany 29/11 11:01, Tatiana 'É seguro?' respondido com lista de ✅: 'Textão igual robô'): mensagem escrita pelo agente/ronda tem que ser curta e de gente — no máximo ~300 letras (sem contar link) e sem lista de 3+ itens */
-      try { const t44 = String(texto || '').replace(/https?:\/\/\S+/g, ''); const it44 = t44.split('\n').filter(l => /^\s*(✅|☑️|✔️|•|-|\*\s|\d+[.)])/.test(l)).length; if (typeof meuPapel === 'function' && meuPapel() === 'vigia' && (t44.trim().length > 300 || it44 >= 3)) return { erro: '13.44: TEXTÃO (' + t44.trim().length + ' letras' + (it44 >= 3 ? ', lista de ' + it44 + ' itens' : '') + ') — o cliente é leigo e lê no celular: escreva como gente, 1 a 3 linhas curtas, uma ideia só, sem lista e sem negrito em tudo. Conteúdo longo (manual, segurança, passo a passo) vai pela resposta rápida certa (ex.: /golpe_medo, /inss6) na fila' }; } catch (e) {}
+      try { const t44 = String(texto || '').replace(/https?:\/\/\S+/g, ''); const it44 = t44.split('\n').filter(l => /^\s*(✅|☑️|✔️|•|-|\*\s|\d+[.)])/.test(l)).length; if (typeof meuPapel === 'function' && meuPapel() === 'vigia') { /* 13.47 (Stefany 29/11 12:22, Tatiana: 'os clientes são leigos, linguagem deve ser simples'): até ~220 letras, 1 pergunta só, sem palavra difícil */ const q47 = (t44.match(/\?/g) || []).length; const pd47 = (t44.match(/contrato|formaliza|averba|consign|portabilidade|refinanc|institui[çc][ãa]o financeira|correspondente|\bCET\b|\bIOF\b|conclua juntas/i) || [])[0]; if (t44.trim().length > 220 || q47 > 1 || pd47) return { erro: '13.47: LINGUAGEM — o cliente é leigo: no máximo 2 frases curtas (até ~220 letras; agora ' + t44.trim().length + '), 1 pergunta só' + (q47 > 1 ? ' (agora ' + q47 + ')' : '') + (pd47 ? ', sem a palavra "' + pd47 + '"' : '') + '. Fale como gente: "o dinheiro cai na sua conta", "você só confirma pelo celular", "não paga nada antes". Regra 33 do ESTADO' }; } if (typeof meuPapel === 'function' && meuPapel() === 'vigia' && (t44.trim().length > 300 || it44 >= 3)) return { erro: '13.44: TEXTÃO (' + t44.trim().length + ' letras' + (it44 >= 3 ? ', lista de ' + it44 + ' itens' : '') + ') — o cliente é leigo e lê no celular: escreva como gente, 1 a 3 linhas curtas, uma ideia só, sem lista e sem negrito em tudo. Conteúdo longo (manual, segurança, passo a passo) vai pela resposta rápida certa (ex.: /golpe_medo, /inss6) na fila' }; } catch (e) {}
       /* 13.39 (Stefany 29/11 10:29, Tatiana: 'Vou te mandar aqui embaixo o manual 👇' saiu pela API e o /inss6 + /inss6a NÃO — 'promete de mandar e não manda aconteceu várias vezes'): mensagem que PROMETE mandar algo logo abaixo não sai sozinha pela API — a linha e o conteúdo saem JUNTOS pela fila da tela */
       try { const t39 = String(texto || ''); if (!/https?:\/\//i.test(t39) && /(vou (te |lhe )?(mandar|enviar|passar)|j[áa] te (mando|envio)|te (mando|envio) (aqui|logo|abaixo|agora|o |a |um |uma )|segue (abaixo|aqui)|logo abaixo|aqui (embaixo|abaixo)|👇)/i.test(t39)) return { erro: '13.39: a mensagem PROMETE mandar algo logo abaixo e não traz o conteúdo — o cliente fica esperando. Mande JUNTO: dinsFilaVigia({hash:"' + chatId + '", acao:"fase_msg", quem:"vigia", linha:<este texto>, atalhos:["/inss6","/inss6a|1"], forcar:true, permitido:true}) (troque os atalhos pelo que prometeu), ou escreva o conteúdo na própria mensagem e tire a promessa' }; } catch (e) {}
       /* 12.56 (Stefany 26/11 23:21, 'Manutenção de Poços' SR22AV: cliente 01 D + 01 k clicou no anúncio e uma RONDA pediu o CPF sem olhar etiqueta nem histórico): pedido de CPF é recusado para quem já tem CPF no caderno ou etiqueta de quem já fechou negócio / já foi consultado */
