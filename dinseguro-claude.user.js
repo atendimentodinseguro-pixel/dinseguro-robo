@@ -1,11 +1,11 @@
 // ==UserScript==
 // @name         Dinseguro - Chama o Claude (Ronda imediata)
 // @namespace    dinseguro
-// @version      1.0
+// @version      1.1
 // @description  Aba fixa da tarefa "Ronda imediata": quando a nuvem avisa que um cliente precisa de gente, clica em "Executar agora".
 // @updateURL    https://raw.githubusercontent.com/atendimentodinseguro-pixel/dinseguro-robo/main/dinseguro-claude.user.js
 // @downloadURL  https://raw.githubusercontent.com/atendimentodinseguro-pixel/dinseguro-robo/main/dinseguro-claude.user.js
-// @match        https://claude.ai/scheduled-task/trig_01YMkjmG4bSPSMyBQhKzqfrY*
+// @match        https://claude.ai/*
 // @grant        GM_getValue
 // @grant        GM_setValue
 // @grant        GM_xmlhttpRequest
@@ -18,6 +18,14 @@
    clica em "Executar agora" da tarefa "Ronda imediata". A ronda tem trava própria: se outra já estiver trabalhando, sai na hora. */
 (function () {
   'use strict';
+  /* 1.1 (29/11 10:55): a aba fixa tinha saído para claude.ai/code/routines e ficou de 28/11 14:42 até 29/11 10:55 SEM chamar o Claude.
+     Agora a aba marca a si mesma (sessionStorage) e, se sair da página da Ronda imediata, volta sozinha. As outras abas do claude.ai não são tocadas. */
+  const ALVO = 'https://claude.ai/scheduled-task/trig_01YMkjmG4bSPSMyBQhKzqfrY';
+  if (location.href.indexOf('/scheduled-task/trig_01YMkjmG4bSPSMyBQhKzqfrY') < 0) {
+    if (sessionStorage.getItem('dins_aba_chama') === '1') setTimeout(() => { if (location.href.indexOf('/scheduled-task/trig_01YMkjmG4bSPSMyBQhKzqfrY') < 0) location.href = ALVO; }, 20000);
+    return;
+  }
+  sessionStorage.setItem('dins_aba_chama', '1');
   const URL_CLIQUE = 'https://dinseguro-zap.dinseguro.workers.dev/clique';
   const marca = (txt) => { try { let d = document.getElementById('dins-chama'); if (!d) { d = document.createElement('div'); d.id = 'dins-chama'; d.style.cssText = 'position:fixed;bottom:8px;right:8px;z-index:99999;background:#1f6feb;color:#fff;font:12px sans-serif;padding:6px 10px;border-radius:6px;opacity:.85'; document.body.appendChild(d); } d.textContent = '🤖 Dinseguro: ' + txt; } catch (e) {} };
   const botao = () => [...document.querySelectorAll('button')].find(b => /Executar agora/i.test(b.textContent || ''));
@@ -27,7 +35,7 @@
         const j = JSON.parse(r.responseText || '{}'); const t = +j.t || 0; const ult = +GM_getValue('ult_t', 0) || 0; const ag = Date.now();
         if (!t || t <= ult) { marca('aguardando (último chamado ' + (ult ? new Date(ult).toLocaleTimeString('pt-BR').slice(0, 5) : '—') + ')'); return; }
         if (ag - t > 10 * 60000) { GM_setValue('ult_t', t); marca('pedido velho ignorado'); return; }
-        const b = botao(); if (!b) { marca('não achei o botão "Executar agora"'); return; }
+        const b = botao(); if (!b || b.disabled) { marca('não achei o botão "Executar agora" — tento de novo em 15 s'); return; }
         GM_setValue('ult_t', t); b.click(); marca('chamei o Claude às ' + new Date().toLocaleTimeString('pt-BR').slice(0, 5));
       } catch (e) { marca('erro: ' + e.message); } },
       onerror: () => marca('sem conexão com a nuvem'), ontimeout: () => marca('nuvem demorou') });
