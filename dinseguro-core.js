@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '13.33';
+  const VERSAO = '13.34';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -2082,6 +2082,11 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       setInterval(async () => { try { if (!faz('atendimento')) return; const N = nuvem1280(); if (!N) return; const C = GM_getValue('chama1305', {}) || {}; const ag = Date.now(); for (const k in C) if (ag - C[k] > 864e5) delete C[k]; let alvo = null;
           try { const P = typeof window.dinsPendencias === 'function' ? window.dinsPendencias() : null; for (const v of ((P && P.vermelho) || [])) { if (!v || !v.h || (+v.min || 0) < 2 || (C['b' + v.h] && ag - C['b' + v.h] < 30 * 60000)) continue; alvo = { k: 'b' + v.h, fone: v.h, nome: v.n || '', conv: '', motivo: String(v.m || 'cliente esperando').slice(0, 120), plat: 'Botmaker (hash ' + v.h + ')' }; break; } } catch (e) {}
           if (!alvo) { const V = GM_getValue('zr_visto', {}) || {}; for (const cv in V) { const x = V[cv]; if (!x || !/^(gente|erro)$/.test(x.ac) || ag - (+x.t || 0) > 15 * 60000 || ag - (+x.t || 0) < 60000 || x.nuvem || (C['z' + cv] && ag - C['z' + cv] < 30 * 60000)) continue; alvo = { k: 'z' + cv, fone: String(x.fone || ''), nome: x.nome || '', conv: cv, motivo: String(x.det || '').slice(0, 120), plat: 'Zap Responder' }; break; } }
+          /* 13.34 (Stefany 29/11 08:03, caso Jesus Samuel: proposta gravada e parada esperando o vigia ler o EXTRATO e o robô não chamou ninguém): pedido parado esperando o vigia também chama o Claude */
+          if (!alvo) { try { const O34 = GM_getValue('auto_ordens', {}) || {}; for (const h in O34) { const o = O34[h]; if (!o) continue; const id = ag - (+o.t || 0); if (id < 3 * 60000 || id > 6 * 3600000) continue; const res = String(o.resumo || '') + ' ' + String(o.erro || '');
+                const espera = (o.estado === 'link' && /7\.71|vigia confere|extrato/i.test(res) && !o.extratoOk) || ['com_margem', 'erro', 'alerta', 'aguarda_extrato', 'pendente'].includes(String(o.estado || ''));
+                if (!espera || (C['o' + h] && ag - C['o' + h] < 30 * 60000)) continue;
+                alvo = { k: 'o' + h, fone: /^ZR/.test(h) ? h.replace(/^ZR0*/, '') : h, nome: o.nomeReal || o.nome || '', conv: '', motivo: ('pedido parado esperando o vigia: ' + o.estado + ' · ' + res).slice(0, 120), plat: /^ZR/.test(h) ? 'Zap Responder' : 'Botmaker (hash ' + h + ')' }; break; } } catch (e) {} }
           if (!alvo) return; const r = await fetch(N.base + '/chama/' + N.seg, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(alvo) }); const j = await r.json().catch(() => ({})); if (j && /pedido/.test(String(j.r || ''))) { C[alvo.k] = ag; GM_setValue('chama1305', C); } try { diario(alvo.nome || '', '13.05: chamei o Claude (' + alvo.plat + ') → ' + String((j && j.r) || r.status)); } catch (e) {} } catch (e) {} }, 30000);
       const gente1303 = (o, ac, det) => { try { const V = GM_getValue('zr_visto', {}) || {}; V[o.conv] = Object.assign({}, V[o.conv] || {}, { tm: +o.t || Date.now(), t: Date.now(), ac, det: String(det || '').slice(0, 120), nome: o.nome || '', fone: o.fone, modo: 2, nuvem: 1 }); GM_setValue('zr_visto', V); diario(o.nome || '', '13.03: ' + det); } catch (e) {} };
       const dono1285 = {};
