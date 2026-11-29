@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '13.39';
+  const VERSAO = '13.40';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -3365,7 +3365,12 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       // 7.24 (Jeferson 16/11 12:28): a /W40 apareceu como "Sem atalho" na tabela (o atalho sumiu no Botmaker) → se a busca mostrou
       // UMA linha só na tabela de respostas rápidas, é ela.
       let linhaF = linha;
-      if (!linhaF) { const trs = [...document.querySelectorAll('tr')].filter(vis).filter(x => !/^\s*Atalho\s+Mensagem/i.test(txt(x)) && txt(x).length > 30); if (trs.length === 1) linhaF = trs[0]; }
+      if (!linhaF) { const trs = [...document.querySelectorAll('tr')].filter(vis).filter(x => !/^\s*Atalho\s+Mensagem/i.test(txt(x)) && txt(x).length > 30); if (trs.length === 1) linhaF = trs[0];
+        /* 13.40 (Tatiana 29/11 10:31: '/inss6' sem atalho no Botmaker → a busca mostra 2 linhas (INSS6A e o Manual Exclusivo) e o robô desistia): com várias linhas, escolhe pelo texto aprendido ou tira as que têm outro nome mais comprido (INSS6A quando procura /inss6) */
+        else if (trs.length > 1 && !porNome) { try { const RC40 = (GM_getValue('rr_cache', {}) || {})[String(atalho).trim().toLowerCase()]; const FX40 = { '/inss6': /manual exclusivo dinseguro/i, '/inss6a': /inss6a/i }[String(atalho).trim().toLowerCase()];
+            if (FX40) { const c = trs.filter(x => FX40.test(txt(x))); if (c.length === 1) linhaF = c[0]; }
+            if (!linhaF && RC40 && RC40.tx) { const k = semAcento(String(RC40.tx)).replace(/\s+/g, ' ').trim().slice(0, 35); const c = trs.filter(x => semAcento(txt(x)).replace(/\s+/g, ' ').includes(k)); if (c.length === 1) linhaF = c[0]; }
+            if (!linhaF) { const nm = String(atalho).replace(/^\//, '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); const c = trs.filter(x => !new RegExp('\\b' + nm + '[a-z0-9]', 'i').test(txt(x).slice(0, 40))); if (c.length === 1) linhaF = c[0]; } } catch (e) {} } }
       if (!linhaF) throw new Error('resposta rápida ' + atalho + ' não apareceu');
       const nAntes1047 = document.querySelectorAll('.entries [class*="entries-li"].right').length;   // 10.47
       clicar(linhaF);
