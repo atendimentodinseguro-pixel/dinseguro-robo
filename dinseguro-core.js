@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '13.37';
+  const VERSAO = '13.38';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -5114,7 +5114,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
           // 6.37 (14/11 09:05, caso Roberlan: lista ↔ leitura brigando — 'alerta pela lista' e 'no bot' a cada 1,5 min, o robô relia o mesmo chat sem parar
           // e os follow-ups das 08:00 nunca tinham vez): se a conversa foi LIDA depois da última mudança na lista, vale a leitura, não a prévia.
           const lidaDepois = +x.lidoT > 0 && +x.lidoT > (+x.listaT || 0);
-          if (pareceEspera && !lidaDepois && !['alerta', 'erro', 'humano', 'fechada', 'cancelada'].includes(x.estado) && !fechada888(x.hash, x.ultCliT) && !(x.estado === 'respondido' && Date.now() - (+x.api879T || 0) < 60 * 60000)) {   /* 10.15 (Djanira 7XSKL 01:11–01:15: entrava e saía do vermelho a cada minuto — prévia 'Estou analisando…' do bot × API 'já respondemos'): a API decidiu há menos de 1 h → vale a API; mensagem nova do cliente a espera API pega */
+          if (pareceEspera && !lidaDepois && !['alerta', 'erro', 'humano', 'fechada', 'cancelada'].includes(x.estado) && !fechada888(x.hash, x.ultCliT) && !(x.estado === 'respondido' && Date.now() - (+x.api879T || 0) < 60 * 60000 && !(+x.listaT > (+x.api879T || 0) + 60000))) {   /* 13.38 (Stefany 29/11 10:20, teste Tatiana: respondeu '24' 5 min depois da nossa resposta e o robô não marcou): mensagem nova na lista DEPOIS da nossa resposta conta como cliente esperando */   /* 10.15 (Djanira 7XSKL 01:11–01:15: entrava e saía do vermelho a cada minuto — prévia 'Estou analisando…' do bot × API 'já respondemos'): a API decidiu há menos de 1 h → vale a API; mensagem nova do cliente a espera API pega */
             x.estadoAntes = x.estado; x.estado = 'alerta'; x.motivo = 'cliente esperando resposta (lista: última mensagem não é nossa)'; x.reler = 1;   // 4.83: relê para achar CPF
             x.hist.push(hhmm(Date.now()) + ' alerta pela lista: ' + t.replace(/\s+/g, ' ').slice(0, 60)); mudou = true;
           } else if (nossa && x.estado === 'alerta' && /\(lista/.test(x.motivo || '')) {
