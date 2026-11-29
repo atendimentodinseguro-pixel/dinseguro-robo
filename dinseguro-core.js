@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '13.30';
+  const VERSAO = '13.31';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -968,6 +968,16 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
             if (dias34 >= 0 && dias34 < 90) { const M34 = GM_getValue('ficha_ovr_map', {}) || {}; const kc34 = String(o.cpf || '').replace(/\D/g, '').replace(/^0+/, ''); M34[kc34] = Object.assign({}, M34[kc34] || {}, { margem: 567.35, h: o.hash, t: Date.now(), auto: 1, ddb90: 1 }); GM_setValue('ficha_ovr_map', M34);
               poeAO(o.hash, { estado: 'nova', ov1234: 1, erro: '', nomeReal: ficha.nome, resumo: '🆕 benefício com ' + Math.round(dias34) + ' dias (DDB ' + d34[0] + ') e margem R$ ' + (ficha.margem || '0') + ' na consulta → base desatualizada: considera o salário mínimo, margem R$ 567,35 (12.34)' });
               try { diario(ficha.nome || o.nome || '', '🆕 DDB com menos de 90 dias e margem zerada → considera margem de R$ 567,35 e segue (12.34)'); } catch (e) {} return; } } catch (e) {} }
+          /* 13.31 (Stefany 28/11 21:47, caso Andre 55 55 99697-6984: Multicorban com margem R$ 354,59 e nenhum empréstimo em lugar nenhum — 'já aconteceu outras vezes'):
+             cliente que NUNCA FEZ EMPRÉSTIMO (nenhum contrato no FullConsig e nada de margem comprometida) e margem menor que a do salário mínimo → o salário do Multicorban está errado:
+             considera a MAIOR margem, a do salário mínimo de 2026 (R$ 1.621 → margem R$ 567,35, parcela R$ 567,34). Não cita isso para o cliente. Fora: LOAS, auxílio-acidente (94/36), representante, 2+ benefícios. 1 vez por ordem. */
+          if ((!mot || mot === 'SEM_MARGEM') && (mg == null || mg < 567.34) && !o.ov1330 && !o.ov1234 && !['94', '36'].includes(String(ficha.especie || '').padStart(2, '0'))) { try {
+              const f30 = await fcFicha1254(o.cpf);
+              if (f30 && !f30.erro && +f30.beneficios === 1 && Array.isArray(f30.contratos) && f30.contratos.length === 0 && !((+f30.margemComprometida || 0) > 0) && !['94', '36', '87', '88'].includes(String(f30.especie || '').padStart(2, '0')) && (!f30.situacao || f30.situacao === 'ATIVO')) {
+                const M30 = GM_getValue('ficha_ovr_map', {}) || {}; const kc30 = String(o.cpf || '').replace(/\D/g, '').replace(/^0+/, ''); M30[kc30] = Object.assign({}, M30[kc30] || {}, { margem: 567.35, h: o.hash, t: Date.now(), auto: 1, semEmp1330: 1 }); GM_setValue('ficha_ovr_map', M30);
+                poeAO(o.hash, { estado: 'nova', ov1330: 1, erro: '', nomeReal: ficha.nome, resumo: '🆕 nunca fez empréstimo (FullConsig sem contratos) e margem R$ ' + (ficha.margem || '0') + ' no Multicorban → salário do Multicorban errado: considera o salário mínimo, margem R$ 567,35 (13.31)' });
+                try { diario(ficha.nome || o.nome || '', '🆕 nunca fez empréstimo e margem baixa no Multicorban → considera margem de R$ 567,35 (13.31)'); } catch (e) {} return; }
+              poeAO(o.hash, { ov1330: 1 }); } catch (e) {} }
           let acao = '';
           if (mot === 'SEM_MARGEM' && mg != null && mg < 25) acao = 'sem_margem';
           else if (mot === 'LOAS' && mg != null && mg < 400) acao = 'loas_sem';   // 5.00 (claude/MENSAGEM-LOAS-COM-MARGEM.md): LOAS abaixo de R$ 400 → /n30 + 02 I + fechar (caso 💫✨ R$ 30,90)
