@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '13.28';
+  const VERSAO = '13.29';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -1619,7 +1619,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       if ((hh < 8 || hh >= 21) && !(cliT && ag - cliT < 2 * 3600000)) return 'ponte Zap Responder: fora do horário (8h–21h) e o cliente não escreveu nas últimas 2 h (12.56)';
       const fu15 = !!(pz.fu1315 && zrFuDep1315(pz.sid));   /* 13.15: follow-up humanizado liberado só nos números da lista (Atendimento 5…); o do remarketing continua sem */
       if (!fu15 && /ficou (com |mais )?alguma d[úu]vida|[úu]ltimo toque|passando (aqui )?(para|pra) (lembrar|saber)|ainda tem interesse|s[óo] (para|pra) (te )?lembrar/i.test(String(texto))) return 'ponte Zap Responder: sem follow-up neste número (12.56)';
-      const vez = cliT > tEnv ? 0 : (+pz.vez || 0); const mesma = tEnv && ag - tEnv < 5 * 60000 && cliT <= tEnv; if (!fu15 && !mesma && vez >= 3) return 'ponte Zap Responder: sem follow-up neste número — já foram 3 mensagens nossas sem resposta do cliente (12.56)';
+      const vez = cliT > tEnv ? 0 : (+pz.vez || 0); const mesma = tEnv && ag - tEnv < 5 * 60000 && cliT <= tEnv; if (!fu15 && !pz.cob1329 && !mesma && vez >= 3) return 'ponte Zap Responder: sem follow-up neste número — já foram 3 mensagens nossas sem resposta do cliente (12.56)';
       if (!semNome) { const x = (GM_getValue('auto_ordens', {}) || {})[chatId]; if (x && x.zr1251 && x.reverso && x.nomeReal && !nomeBate1256(x.nome, x.nomeReal)) return 'ponte Zap Responder: o CPF achado pelo telefone é de ' + String(x.nomeReal).split(' ')[0] + ' e o WhatsApp é de "' + String(x.nome || '?').slice(0, 20) + '" → não envio; pedir o CPF (12.56)'; }
     } catch (e) {} return ''; }
   /* 13.15 (Stefany 28/11 15:07 'no atendimento 5 e os próximos que a gente for implementando pode fazer o follow-up humanizado, não o follow-up antigo'):
@@ -1667,6 +1667,81 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       if (mud) GM_setValue('sombra1323', S);
     } catch (e) {} }, 2 * 60000); } catch (e) {}
   try { const W23 = (typeof unsafeWindow !== 'undefined') ? unsafeWindow : window; W23.dinsSombra1323 = () => { const S = GM_getValue('sombra1323', {}) || {}; const hm = t => t ? new Date(t).toLocaleString('pt-BR').slice(0, 17) : ''; return Object.entries(S).map(([h, x]) => ({ h, nome: x.nome, fase: x.fase, desde: hm(x.t0), cobrancas: (x.log || []).map(l => l.n + 'ª ' + hm(l.previsto) + (l.respondeu ? ' (cliente tinha respondido → não mandaria)' : '') + (l.fora ? ' (fora do horário → esperaria as 8h)' : '')), saiu: x.saiu ? hm(x.saiu) + ' → ' + x.saiuPara : '' })); }; } catch (e) {}
+  /* 13.29 (Stefany 28/11 20:54 'pode fazer agora'): COBRANÇAS DO ZAP DE VERDADE (sai do modo sombra). Pedidos do Zap (zr1251) com link e a esteira em
+     AVERBE JÁ (falta desbloquear) → 30 min, +1 h, dia seguinte 8h · AGUARDA ANUÊNCIA → 30 min, +1 h, +2 h, dia seguinte 8h. Só 8h–21h, uma por volta,
+     no mínimo 50 min entre duas cobranças do mesmo cliente, para se o cliente respondeu (aí é atendimento), nunca para benefício entrante. Mesma conversa do Zap.
+     Desligar: __R.dinsZrCob1329(0). Ver: __R.dinsZrCob1329(). */
+  try { if (/botmaker/.test(location.host)) setInterval(() => { try {
+      if (GM_getValue('zr_cob1329', 1) !== 1) return;
+      const pap = sessionStorage.getItem('dins_papel') || 'tudo'; if (/^(vigia|varredura)$/.test(pap)) return; if (typeof window.dinsFaseLink1323 !== 'function') return;
+      const ag = Date.now(); const hh = new Date().getHours(); const AB = pap + '_' + (window.__ab1329 = window.__ab1329 || Math.random().toString(36).slice(2, 7)); const L = GM_getValue('zrcob1329_dono', null); if (L && L.aba !== AB && ag - (+L.t || 0) < 5 * 60000) return; GM_setValue('zrcob1329_dono', { aba: AB, t: ag });
+      const O = GM_getValue('auto_ordens', {}) || {}; const S = GM_getValue('zrcob1329', {}) || {}; let mud = false;
+      const dia8 = t => { const d = new Date(t); d.setDate(d.getDate() + 1); d.setHours(8, 0, 0, 0); return d.getTime(); };
+      const plano = (fase, t0) => fase === 'falta desbloquear' ? [t0 + 30 * 60000, t0 + 90 * 60000, dia8(t0)] : [t0 + 30 * 60000, t0 + 90 * 60000, t0 + 210 * 60000, dia8(t0)];
+      const TX = { 'falta desbloquear': [
+          n => `${n ? n + ', c' : 'C'}onseguiu fazer o desbloqueio do benefício? 😊 Se travou em alguma parte, me manda um print da tela que eu te guio passo a passo.`,
+          n => `${n ? n + ', p' : 'P'}assando para ver como ficou o desbloqueio 🙏 Ele é o último passo do seu lado: com o benefício desbloqueado, o banco já consegue finalizar e o dinheiro cai na sua conta. Precisa de ajuda?`,
+          n => `Bom dia${n ? ', ' + n : ''}! ☀️ A sua proposta está aprovada e só falta o desbloqueio do benefício no Meu INSS para o dinheiro ir para a sua conta. Quer fazer agora comigo? Eu te acompanho por aqui, passo a passo.`],
+        'falta anuência': [
+          n => `${n ? n + ', c' : 'C'}onseguiu fazer a confirmação no Meu INSS? 😊 Quando aparecer como feito, me manda um print aqui. Se travar, eu te ajudo.`,
+          n => `${n ? n + ', f' : 'F'}alta só essa confirmação no Meu INSS para o banco liberar o seu dinheiro 🙏 Conseguiu fazer? Se precisar, te explico de novo.`,
+          n => `${n ? n + ', a' : 'A'} sua proposta está pronta, só esperando a confirmação no Meu INSS 💰 Se deu algum erro, me manda um print que eu resolvo com você.`,
+          n => `Bom dia${n ? ', ' + n : ''}! ☀️ Só falta a confirmação no Meu INSS para o seu dinheiro ser liberado. Quer fazer agora comigo? Eu te acompanho por aqui.`] };
+      let mandou = false;
+      for (const h in O) { const o = O[h]; if (!o || !o.zr1251 || !/^https?:\/\//.test(String(o.link || '')) || ag - (+o.t || 0) > 15 * 864e5 || o.desistiu) continue;
+        const fe = window.dinsFaseLink1323(o.link, h); const fase = fe && fe.fase;
+        if (!TX[fase]) { if (S[h] && !S[h].fim) { S[h].fim = ag; S[h].fimPor = fase || '?'; mud = true; } continue; }
+        if (!S[h] || S[h].fase !== fase) { S[h] = { nome: String(o.nomeReal || o.nome || '').split(' ')[0], fase, t0: ag, n: 0, ult: 0, log: [] }; mud = true; }
+        const x = S[h]; if (x.parou || x.n >= plano(fase, x.t0).length) continue;
+        const pz = zrPonte1251(h); if (!pz) continue;
+        if (+pz.cliT > Math.max(x.t0, x.ult || 0)) { x.parou = ag; x.log.push({ t: ag, m: 'cliente respondeu → atendimento (sem cobrança)' }); mud = true; continue; }
+        try { if (typeof window.dinsEntrante === 'function' && window.dinsEntrante(h)) { x.parou = ag; x.log.push({ t: ag, m: 'benefício entrante → não cobra desbloqueio' }); mud = true; continue; } } catch (e) {}
+        if (mandou || hh < 8 || hh >= 21 || ag < plano(fase, x.t0)[x.n] || ag - (+x.ult || 0) < 50 * 60000) continue;
+        const nm0 = String(o.nomeReal || o.nome || '').replace(/[^A-Za-zÀ-ÿ ]/g, ' ').trim().split(/\s+/)[0] || ''; const n = globalThis.__dinsNomeOk1308(nm0.length >= 3 ? nm0.charAt(0).toUpperCase() + nm0.slice(1).toLowerCase() : '');
+        const k = x.n; const txt = TX[fase][Math.min(k, TX[fase].length - 1)](n);
+        x.n++; x.ult = ag; mud = true; mandou = true; const nome = o.nomeReal || o.nome || '';
+        zrEnviar1256(h, Object.assign({}, pz, { cob1329: 1 }), txt, false).then(() => { try { const S2 = GM_getValue('zrcob1329', {}) || {}; if (S2[h]) { S2[h].log.push({ t: Date.now(), m: (k + 1) + 'ª cobrança enviada' }); GM_setValue('zrcob1329', S2); } diario(nome, '💬 Zap: ' + (k + 1) + 'ª cobrança (' + fase + ') — 13.29'); } catch (e) {} })
+          .catch(e => { try { const S2 = GM_getValue('zrcob1329', {}) || {}; if (S2[h]) { S2[h].log.push({ t: Date.now(), m: '⚠️ não saiu: ' + String(e.message || e).slice(0, 90) }); if (/24|janela|expir|TIME_TO_SEND/i.test(String(e.message || e))) S2[h].parou = Date.now(); GM_setValue('zrcob1329', S2); } diario(nome, '⚠️ cobrança do Zap não saiu: ' + String(e.message || e).slice(0, 90)); } catch (e2) {} });
+      }
+      for (const k in S) if (ag - (+S[k].t0 || 0) > 7 * 864e5) { delete S[k]; mud = true; }
+      if (mud) GM_setValue('zrcob1329', S);
+    } catch (e) {} }, 2 * 60000); } catch (e) {}
+  try { const W29 = (typeof unsafeWindow !== 'undefined') ? unsafeWindow : window; W29.dinsZrCob1329 = v => { if (v !== undefined) GM_setValue('zr_cob1329', v ? 1 : 0); const S = GM_getValue('zrcob1329', {}) || {}; const hm = t => t ? new Date(t).toLocaleString('pt-BR').slice(0, 17) : ''; return { ligado: GM_getValue('zr_cob1329', 1) === 1, clientes: Object.entries(S).map(([h, x]) => ({ h, nome: x.nome, fase: x.fase, desde: hm(x.t0), feitas: x.n, parou: x.parou ? hm(x.parou) : '', fim: x.fim ? hm(x.fim) + ' → ' + x.fimPor : '', log: (x.log || []).map(l => hm(l.t) + ' ' + l.m) })) }; }; } catch (e) {}
+  /* 13.29 (Stefany 28/11 20:55 'pode fazer'): FUNIL DO CRM NO ZAP (parte 2). Cada pedido do Zap ganha um card no funil "Vendas INSS" (ligado à conversa)
+     e o robô move o card pela etapa do pedido. Não manda nada ao cliente. Desligar: __R.dinsCrm1329(0). Ver: __R.dinsCrm1329(). */
+  const CRM1329 = { pipe: '6b0b477be2fe0358135f1ea0', st: { 2: '6b0b477be2fe0358135f1ea2', 3: '6b0b477be2fe0358135f1ea3', 4: '6b0b477be2fe0358135f1ea4', 5: '6b0b477be2fe0358135f1ea5', 6: '6b0b477be2fe0358135f1ea6', 7: '6b0b477be2fe0358135f1ea7', 8: '6b0b477be2fe0358135f1ea8', 9: '6b0b477be2fe0358135f1ea9' } };
+  function etapaCrm1329(h, o) { try {
+      const est = String(o.estado || ''); const er = String(o.erro || '');
+      if (o.desistiu || /^(encerrado|cancelado)$/.test(est)) return 9;
+      if (/^desfecho/.test(est) || /nenhum outro banco|pol[íi]tica interna/i.test(er)) return /desist|sem_resposta/.test(String(o.acao || '')) ? 9 : 8;
+      if (est === 'pago') return 7;
+      if (/^https?:\/\//.test(String(o.link || ''))) { const fe = typeof window.dinsFaseLink1323 === 'function' ? window.dinsFaseLink1323(o.link, h) : null; const f = fe && fe.fase;
+        if (f === 'pago') return 7; if (/^falta (desbloquear|anuência)$/.test(String(f || ''))) return 6;
+        if (/^(em análise|falta documento|falta vídeo|conta recusada)$/.test(String(f || ''))) return 5;
+        try { if (typeof window.dinsJaAssinou === 'function' && window.dinsJaAssinou(h)) return 5; } catch (e) {}
+        if (/^(link|feito|link_enviado)$/.test(est)) return 4; }
+      if (/^(sim_enviada|simulada)$/.test(est)) return 3;
+      if (/^(nova|consultando|ficha_ok|digitando|gravando|gravada|com_margem|aguarda_extrato)$/.test(est)) return 2;
+      return 0; } catch (e) { return 0; } }
+  try { if (/botmaker/.test(location.host)) setInterval(async () => { try {
+      if (GM_getValue('crm1329', 1) !== 1) return;
+      const pap = sessionStorage.getItem('dins_papel') || 'tudo'; if (/^(vigia|varredura)$/.test(pap)) return;
+      const ag = Date.now(); const AB = pap + '_' + (window.__ab1329c = window.__ab1329c || Math.random().toString(36).slice(2, 7)); const L = GM_getValue('crm1329_dono', null); if (L && L.aba !== AB && ag - (+L.t || 0) < 5 * 60000) return; GM_setValue('crm1329_dono', { aba: AB, t: ag });
+      const O = GM_getValue('auto_ordens', {}) || {}; const C = GM_getValue('crm1329_cards', {}) || {}; let ops = 0;
+      for (const h in O) { if (ops >= 3) break; const o = O[h]; if (!o || !o.zr1251 || ag - (+o.t || 0) > 15 * 864e5) continue;
+        const e = etapaCrm1329(h, o); if (!e) continue; const c = C[h] || {}; if (c.st === e || (c.erroT && ag - c.erroT < 30 * 60000)) continue;
+        const pz = zrPonte1251(h) || {}; const conv = String(pz.conv || o.conv || ''); const nome = String(o.nomeReal || o.nome || 'Cliente').slice(0, 60);
+        ops++;
+        if (!c.id) { const corpo = { stageId: CRM1329.st[e], title: nome, conversations: conv ? [conv] : undefined, autoSyncConversation: conv ? true : undefined };
+          const r = await zrReq('POST', '/api/v2/crm/cards', corpo); const j = r && r.j; const id = j && (j._id || j.id || (j.card && (j.card._id || j.card.id)) || (j.data && (j.data._id || j.data.id)));
+          if (r && r.http >= 200 && r.http < 300 && id) { C[h] = { id: String(id), st: e, t: ag, nome }; } else { C[h] = Object.assign({}, c, { erroT: ag, erro: 'criar: ' + (r && (r.http || r.erro)) + ' ' + String((j && (j.message || j.error)) || (r && r.txt) || '').slice(0, 80) }); }
+        } else { const r = await zrReq('POST', '/api/v2/crm/cards/' + c.id + '/move_stage', { targetStageId: CRM1329.st[e] });
+          if (r && r.http >= 200 && r.http < 300) { C[h] = Object.assign({}, c, { st: e, t: ag, erroT: 0, erro: '' }); } else { C[h] = Object.assign({}, c, { erroT: ag, erro: 'mover: ' + (r && (r.http || r.erro)) + ' ' + String((r && r.j && (r.j.message || r.j.error)) || (r && r.txt) || '').slice(0, 80) }); } }
+      }
+      for (const k in C) if (ag - (+C[k].t || +C[k].erroT || 0) > 30 * 864e5) delete C[k];
+      GM_setValue('crm1329_cards', C);
+    } catch (e) {} }, 2 * 60000); } catch (e) {}
+  try { const W29c = (typeof unsafeWindow !== 'undefined') ? unsafeWindow : window; W29c.dinsCrm1329 = v => { if (v !== undefined) GM_setValue('crm1329', v ? 1 : 0); const C = GM_getValue('crm1329_cards', {}) || {}; return { ligado: GM_getValue('crm1329', 1) === 1, cards: Object.entries(C).map(([h, c]) => ({ h, nome: c.nome, etapa: c.st, erro: c.erro || '' })) }; }; } catch (e) {}
   /* 12.92 (Stefany 27/11 16:13 'quando o cliente confirmar a simulação, ele tem que receber uma mensagem rapidinha que a gente já está fazendo a proposta'): aviso curto no aceite, pelo mesmo canal da conversa */
   function msgAceite1292(y) { try { if (!y || !y.hash) return ''; const nm = String(y.nomeReal || y.nome || '').replace(/[^A-Za-zÀ-ÿ ]/g, ' ').trim().split(/\s+/)[0] || ''; const n = globalThis.__dinsNomeOk1308(nm.length >= 3 ? nm.charAt(0).toUpperCase() + nm.slice(1).toLowerCase() : ''); const t = 'Perfeito' + (n ? ', ' + n : '') + '! 🙏\n\nJá estou fazendo a sua proposta. Em poucos minutos te mando o link para você assinar.';
     if (y.zr1251 && zrPonte1251(y.hash)) { zrEnviar1256(y.hash, zrPonte1251(y.hash), t, true).catch(() => {}); return 'zap'; }
@@ -2709,7 +2784,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       /* 13.26 (Stefany 28/11 19:29–19:32 'vamos colocar na nuvem… pode mandar no WhatsApp mesmo'): o aviso vai para a NUVEM, que manda pelo Zap (Atendimento 2) para o 31 98944-6187.
          O robô manda uma 'batida' para a nuvem a cada minuto (com os avisos pendentes); sem batida há 25 min (7h–22h) a nuvem avisa 'robô parado' sozinha. */
       const avisa1324 = (tipo, titulo, detalhe) => { try { const ag = Date.now(); const U = GM_getValue('aviso1324_ult', {}) || {}; if (ag - (+U[tipo] || 0) < 30 * 60000) return false; U[tipo] = ag; GM_setValue('aviso1324_ult', U);
-          /* 13.27 (Stefany 28/11 19:35 'tem que ser no WhatsApp Web'): o aviso vai para a fila do WhatsApp Web deste Chrome (aba do WhatsApp com a marca 'só avisos') */ const f = GM_getValue('wa_fila', []) || []; if (f.some(x => x.caso === 'aviso' && x.estado === 'pendente' && x.tipoAviso === tipo)) return false; const hm = new Date(ag).toTimeString().slice(0, 5); f.unshift({ hash: 'AVISO_' + tipo + '_' + ag, criado: ag, estado: 'pendente', fone: FONE_AV, caso: 'aviso', tipoAviso: tipo, nome: 'Stefany', quem: 'aviso 13.24', texto: '🔔 *Aviso do robô Dinseguro*\n\n' + String(titulo).slice(0, 120) + '\n\n' + (String(detalhe || '') || '—').slice(0, 400) + '\n\n⏰ ' + hm }); GM_setValue('wa_fila', f);
+          /* 13.27 (Stefany 28/11 19:35 'tem que ser no WhatsApp Web'): o aviso vai para a fila do WhatsApp Web deste Chrome (aba do WhatsApp com a marca 'só avisos') */ const f = GM_getValue('wa_fila', []) || []; if (f.some(x => x.caso === 'aviso' && x.estado === 'pendente' && x.tipoAviso === tipo)) return false; const hm = new Date(ag).toTimeString().slice(0, 5); f.unshift({ hash: 'AVISO_' + tipo + '_' + ag, criado: ag, estado: 'pendente', fone: FONE_AV, caso: 'aviso', tipoAviso: tipo, nome: 'Stefany', quem: 'aviso 13.24', texto: '🔔 *Aviso do robô Dinseguro*\n\n' + String(titulo).slice(0, 120) + '\n\n' + (String(detalhe || '') || '—').slice(0, 900) + '\n\n⏰ ' + hm }); GM_setValue('wa_fila', f);
           try { diario('AVISO', '🔔 aviso para o celular da Stefany (pela nuvem): ' + String(titulo).slice(0, 90)); } catch (e) {} return true; } catch (e) { return false; } };
       setInterval(() => { try { if (!/botmaker/.test(location.host)) return; const pap = (typeof meuPapel === 'function') ? meuPapel() : 'tudo'; if (pap === 'vigia' || pap === 'varredura') return; const N = nuvem1280(); if (!N) return;
           const ag = Date.now(); const AB = pap + '_' + (window.__ab1326 = window.__ab1326 || Math.random().toString(36).slice(2, 7)); const L = GM_getValue('batida1326_dono', null); if (L && L.aba !== AB && ag - (+L.t || 0) < 3 * 60000) return; GM_setValue('batida1326_dono', { aba: AB, t: ag });
@@ -2727,7 +2802,20 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
           if (dcyN.length && ag - (+GM_getValue('dcy_vivo', 0) || 0) > 15 * 60000) avisa1324('dcy_fora', 'O Daycoval está fora do ar (deslogado ou aba fechada) e tem cliente esperando.', dcyN.map(o => String(o.nomeReal || o.nome || '').split(' ')[0]).join(', '));
           const V = abasVivas(); const papeis = Object.values(V).map(v => v && v.papel); if (!papeis.some(p => p === 'atendimento' || p === 'tudo')) { const T = +GM_getValue('aviso1324_semAt', 0) || 0; if (!T) GM_setValue('aviso1324_semAt', ag); else if (ag - T > 5 * 60000) avisa1324('aba_at', 'A aba de ATENDIMENTO do Botmaker não está rodando há mais de 5 min.', 'Abas vivas agora: ' + (papeis.join(', ') || 'nenhuma')); } else GM_setValue('aviso1324_semAt', 0);
           let esp = []; try { const P = typeof window.dinsPendencias === 'function' ? window.dinsPendencias() : null; esp = ((P && P.vermelho) || []).filter(v => +v.min >= 10); } catch (e) {}
-          if (esp.length) avisa1324('cli_espera', esp.length + ' cliente(s) esperando resposta há mais de 10 min.', esp.slice(0, 5).map(v => String(v.n || '?').split(' ')[0] + ' (' + v.min + ' min)').join(', '));
+          /* 13.29 (Stefany 28/11 20:56 'pode fazer'): cliente esperando há mais de 10 min → aviso com nome + telefone + plataforma; cada cliente no máximo 1 vez por hora; no máximo 1 aviso a cada 10 min */
+          if (esp.length) { const AV = GM_getValue('aviso1329_cli', {}) || {}; const nov = esp.filter(v => v.h && ag - (+AV[v.h] || 0) > 60 * 60000);
+            if (nov.length) { const linha = v => { const o = O[v.h] || {}; const f = String(o.fone || o.tel || '').replace(/\D/g, ''); return '• ' + (String(o.nomeReal || v.n || 'Sem nome').split(' ').slice(0, 2).join(' ')) + (f ? ' — ' + f : '') + ' — ' + (o.zr1251 ? 'Zap' : 'Botmaker') + ' — ' + v.min + ' min'; };
+              if (avisa1324('cli_espera_' + Math.floor(ag / 600000), nov.length + ' cliente(s) esperando resposta há mais de 10 min:', nov.slice(0, 8).map(linha).join('\n'))) { nov.forEach(v => { AV[v.h] = ag; }); for (const k in AV) if (ag - AV[k] > 864e5) delete AV[k]; GM_setValue('aviso1329_cli', AV); } } }
+          /* 13.29 (Stefany 28/11 20:55 'pode mandar'): RESUMO às 8h e às 18h no celular (mesmo canal dos avisos) */
+          try { const mi = new Date().getMinutes(); if ((hh === 8 || hh === 18) && mi < 40) { const key = new Date().toISOString().slice(0, 10) + '_' + hh; if (GM_getValue('resumo1329_ult', '') !== key) {
+              const PG = GM_getValue('resumo1329_pagos', {}) || {}; let an = 0, desb = 0, anu = 0, naoAss = 0; const pagos = [], parados = [];
+              const nm = o => String(o.nomeReal || o.nome || '?').split(' ')[0]; const primeira = !GM_getValue('resumo1329_ult', '') && !Object.keys(PG).length;
+              for (const h in O) { const o = O[h]; if (!o || ag - (+o.t || 0) > 15 * 864e5) continue;
+                if (/^https?:\/\//.test(String(o.link || '')) && typeof window.dinsFaseLink1323 === 'function') { const fe = window.dinsFaseLink1323(o.link, h); const fz = fe && fe.fase;
+                  if (fz === 'pago') { if (!PG[h]) { if (!primeira) pagos.push(nm(o)); PG[h] = ag; } } else if (fz === 'falta desbloquear') desb++; else if (fz === 'falta anuência') anu++; else if (/^(em análise|falta documento|falta vídeo|conta recusada)$/.test(String(fz || ''))) an++; else if (fz === 'não assinou' && ag - (+o.t || 0) < 3 * 864e5) naoAss++; }
+                if (/^(nova|consultando|ficha_ok|digitando|gravando|gravada|erro|alerta|pendente|aguarda_extrato|com_margem|simulada)$/.test(String(o.estado || '')) && ag - (+o.t || 0) > 15 * 60000 && ag - (+o.t || 0) < 864e5) parados.push(nm(o) + ' (' + o.estado + ')'); }
+              const det = '✍️ Assinaram e esperam o banco: *' + (an + desb + anu) + '* (em análise ' + an + ' · falta desbloqueio ' + desb + ' · falta anuência ' + anu + ')\n🔗 Com link e ainda não assinaram: *' + naoAss + '*' + (primeira ? '\n💰 Pagos: começo a contar a partir de agora' : '\n💰 Pagos desde o último resumo: *' + pagos.length + '*') + (pagos.length ? ' (' + pagos.slice(0, 10).join(', ') + ')' : '') + '\n⏸️ Parados há mais de 15 min: *' + parados.length + '*' + (parados.length ? '\n' + parados.slice(0, 8).map(x => '• ' + x).join('\n') : '');
+              if (avisa1324('resumo_' + key, '📊 Resumo das ' + hh + 'h', det)) { GM_setValue('resumo1329_ult', key); for (const k in PG) if (ag - PG[k] > 30 * 864e5) delete PG[k]; GM_setValue('resumo1329_pagos', PG); } } } } catch (e) {}
         } catch (e) {} }, 60000); }
     const consultaViva = () => { try { return Date.now() - (+GM_getValue('mc_vivo', 0) || 0) < 10 * 60000; } catch (e) { return true; } };   // 7.29
     window.dinsConsultaViva = consultaViva;
