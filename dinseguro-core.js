@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '13.50';
+  const VERSAO = '13.51';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -1862,7 +1862,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
           let acao = null;
           if (lmNos && ag - lmT > 5 * 60000 && /n[ãa]o h[áa] margem dispon[ií]vel/i.test(lmTxt)) acao = { tipo: 'sem margem', add: [tem('D') ? ET48.K : ET48.I], st: ST48.semmarg };
           else if (lmNos && ag - lmT > 5 * 60000 && /n[ãa]o encontrei benef[ií]cio do INSS ativo/i.test(lmTxt)) acao = { tipo: 'não localizado', add: [ET48.N07], st: ST48.semmarg };
-          else if (lmNos && ag - lmT > 5 * 60000 && tem('LA') && cliT < lmT) acao = { tipo: 'política interna', add: [], st: ST48.semmarg };
+          else if (lmNos && ag - lmT > 5 * 60000 && tem('LA') && cliT < lmT && !/link|proposta|selfie|assin|c[âa]mera/i.test(lmTxt) && st !== ST48.link && st !== ST48.simul) /* 13.51 (caso Agnaldo: tinha a etiqueta antiga de política interna mas estava assinando outra proposta) */ acao = { tipo: 'política interna', add: [], st: ST48.semmarg };
           else if (venceu) { const add = []; if (st === ST48.pago || tem('D')) { if (!tem('D')) add.push(ET48.D); }
               else if (tem('I') || tem('K') || tem('N07') || tem('LA') || tem('LI')) {}
               else if (tem('A') || tem('LAm') || st === ST48.link || st === ST48.simul || st === ST48.consult) { if (!tem('A') && !tem('LAm')) add.push(ET48.A); }
