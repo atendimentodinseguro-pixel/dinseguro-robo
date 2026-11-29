@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '13.49';
+  const VERSAO = '13.50';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -225,7 +225,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       // 7.79 (17/11: a aba [VARREDURA] recarregava a cada versão nova NO MEIO da rodada e a rodada nunca terminava): varrendo → só recarrega quando a rodada acabar
       if (/botmaker/.test(location.host) && Date.now() - (+sessionStorage.getItem('dins_varrendo') || 0) < 3 * 60000) { localStorage.setItem('dins_recarregar_depois', '1'); return; }
       if (localStorage.getItem('dins_ordem')) return; const n = JSON.parse(sessionStorage.getItem('dins_auto_reload') || '[]').filter(x => Date.now() - x < 3600000); if (n.length >= 6) return;   /* 9.91: 3 → 6 por hora (20/11: a aba do robô ficou presa na versão antiga) */
-      try { const O = GM_getValue('auto_ordens', {}) || {}; if (Object.values(O).some(o => o && (['consultando', 'digitando', 'pronto', 'gravando', 'link'].includes(o.estado) || (o.estado === 'gravada' && !o.aguardaLista)) && Date.now() - (+o.t || 0) < 3 * 3600000)) return; } catch (e) {}   // 7.83 (17/11 16:20, Nilson IY680: a aba da FACTA recarregou entre 'gravada' e o link): gravada/link também seguram, e a ordem pode ter até 3 h (o.t é a hora em que ela nasceu)
+      if (!/zapresponder/.test(location.host)) /* 13.50 (29/11: a aba do Zap não pegava a versão nova porque sempre tem pedido em 'link' — pedido não roda na aba do Zap) */ try { const O = GM_getValue('auto_ordens', {}) || {}; if (Object.values(O).some(o => o && (['consultando', 'digitando', 'pronto', 'gravando', 'link'].includes(o.estado) || (o.estado === 'gravada' && !o.aguardaLista)) && Date.now() - (+o.t || 0) < 3 * 3600000)) return; } catch (e) {}   // 7.83 (17/11 16:20, Nilson IY680: a aba da FACTA recarregou entre 'gravada' e o link): gravada/link também seguram, e a ordem pode ter até 3 h (o.t é a hora em que ela nasceu)
       const ta = document.querySelector('textarea'); if (ta && ta.value && ta.value.trim()) return;
       if (+localStorage.getItem('dins_vigia_trava') > Date.now() || (/botmaker/.test(location.host) && sessionStorage.getItem('dins_papel') === 'vigia')) return;   // aba do vigia: quem recarrega é o vigia
       n.push(Date.now()); sessionStorage.setItem('dins_auto_reload', JSON.stringify(n)); console.log('[Dinseguro] versão nova ' + vr + ' (rodando ' + VERSAO + ') → recarregando');
