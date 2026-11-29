@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '13.42';
+  const VERSAO = '13.43';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -3373,7 +3373,9 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
             if (!linhaF) { const nm = String(atalho).replace(/^\//, '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); const c = trs.filter(x => !new RegExp('\\b' + nm + '[a-z0-9]', 'i').test(txt(x).slice(0, 40))); if (c.length === 1) linhaF = c[0]; } } catch (e) {} } }
       if (!linhaF) throw new Error('resposta rápida ' + atalho + ' não apareceu');
       const nAntes1047 = document.querySelectorAll('.entries [class*="entries-li"].right').length;   // 10.47
-      clicar(linhaF);
+      /* 13.43 (Tatiana 29/11 10:50): o Botmaker mudou — clicar na linha 'Sem atalho' não enche mais a caixa; pelo TECLADO (↓ até a linha certa + Enter) funciona */
+      let teclado1343 = false; try { const trs43 = [...document.querySelectorAll('tr')].filter(vis).filter(x => !/^\s*Atalho\s+Mensagem/i.test(txt(x)) && txt(x).length > 20); const ix43 = Math.max(0, trs43.indexOf(linhaF)); const kd = k => ta.dispatchEvent(new KeyboardEvent('keydown', { key: k, code: k, keyCode: k === 'Enter' ? 13 : 40, which: k === 'Enter' ? 13 : 40, bubbles: true, cancelable: true })); ta.focus(); for (let q = 0; q < ix43; q++) { kd('ArrowDown'); await esp(250); } kd('Enter'); await esp(2500); const ta43 = document.querySelector('textarea'); teclado1343 = (!!ta43 && !/^\s*\/\S*\s*$/.test(ta43.value || '') && (ta43.value || '').length > 15) || (midia && !ta43) || !!document.querySelector('[class*="preview"] img, [class*="attachment"], [class*="file-preview"]'); } catch (e) {}
+      if (!teclado1343) clicar(linhaF);
       // 4.79: resposta rápida de VÍDEO/arquivo (/dsg25, /anuencia2…) não enche a caixa de texto → espera a prévia e confere pelo nº de mensagens
       if (midia) {
         await esp(3500);
@@ -3651,7 +3653,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
         // 10.59 (Stefany 22/11 09:18, Michele 4SH7N: a linha "Veja abaixo como funciona 👇" saiu e o /inss6 + /inss6a NÃO — "tem vez que ele esquece de mandar"): fase_msg com respostas rápidas que deu erro → tenta de novo SÓ as respostas rápidas (a linha não repete), até 3 vezes, de 3 em 3 min; depois avisa o vigia
         try { if (o.acao === 'fase_msg' && (o.atalhos || []).length && o.hash) { const PC38 = GM_getValue('promessa_conteudo', {}) || {}; const linhaJa38 = passos.some(p => /^msg:|^linha:/.test(p)) || !!o.linhaFeita || !!PC38[o.hash]; if (st === 'erro' && linhaJa38) { PC38[o.hash] = { t: (PC38[o.hash] && PC38[o.hash].t) || Date.now(), at: o.atalhos.join(' + '), nome: o.nome || '' }; GM_setValue('promessa_conteudo', PC38); } else if (st === 'ok' && PC38[o.hash]) { delete PC38[o.hash]; GM_setValue('promessa_conteudo', PC38); } } } catch (e) {}   /* 11.38 (Stefany 23/11 18:25, Edinei: a linha 'vou te mandar logo abaixo como fazer' saiu e o /anuencia não — 'tem que ficar antifrágil, não pode deixar'): a linha prometeu e a resposta rápida não saiu → o portão do vigia mostra no topo até sair */
         if (st === 'erro' && o.acao === 'fase_msg' && (o.atalhos || []).length) { try { const t59 = (+o.tent1059 || 0) + 1; const nm59 = ((GM_getValue('regua', {}) || {})[o.hash] || {}).nome || o.nome || o.hash.slice(0, 5);
-          if (t59 <= 3 && typeof window.dinsFilaVigia === 'function') { const linhaJa = passos.some(p => /^msg:/.test(p)); setTimeout(() => { try { window.dinsFilaVigia(Object.assign({}, o, { linha: linhaJa ? '' : o.linha, tent1059: t59, forcar: true, permitido: true, quem: o.quem || 'robo' })); } catch (e) {} }, 3 * 60000); diario(nm59, '↻ resposta rápida ' + o.atalhos.join(' + ') + ' não saiu — nova tentativa em 3 min (' + t59 + '/3) (10.59)'); }
+          if (t59 <= 3 && typeof window.dinsFilaVigia === 'function') { const linhaJa = passos.some(p => /^(msg|linha):/.test(p)) || !!o.linhaFeita;   /* 13.43 (Tatiana 29/11 10:43: a linha saiu de novo na nova tentativa — 'Duplicou') */ setTimeout(() => { try { window.dinsFilaVigia(Object.assign({}, o, { linha: linhaJa ? '' : o.linha, tent1059: t59, forcar: true, permitido: true, quem: o.quem || 'robo' })); } catch (e) {} }, 3 * 60000); diario(nm59, '↻ resposta rápida ' + o.atalhos.join(' + ') + ' não saiu — nova tentativa em 3 min (' + t59 + '/3) (10.59)'); }
           else diario(nm59, '⛔ resposta rápida ' + o.atalhos.join(' + ') + ' NÃO saiu depois de 3 tentativas → VIGIA manda à mão (10.59)'); } catch (e) {} }
         if (st === 'ok' && o.hash && !/pular|nada/i.test(String(o.acao))) { try {
           const RS = JSON.parse(localStorage.getItem('dins_resolvidos') || '{}'); RS[o.hash] = Date.now(); localStorage.setItem('dins_resolvidos', JSON.stringify(RS));
