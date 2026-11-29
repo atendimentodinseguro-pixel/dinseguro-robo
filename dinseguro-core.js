@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '13.67';
+  const VERSAO = '13.68';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -8662,6 +8662,46 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
     // → o Botmaker manda simulação 1/2 + /parabens sozinho. Erro → 'erro' com o motivo (aparece no quadro como ROBÔ PAROU).
     if (!QM) {
       const AOd = () => GM_getValue('auto_ordens', {}) || {};
+      /* 13.68 (Stefany 29/11 17:38, caso Andre 5555996976984: o Daycoval travou com "Margem ⚠ / inconsistência na geração" porque a proposta ANTERIOR dele no Daycoval, não assinada, segurava a margem — e o robô foi para o C6):
+         PADRÃO DAYCOVAL — proposta anterior (Pendente Formalização) do mesmo CPF: VALOR DIFERENTE → cancela a anterior (Desistência do Cliente) e faz a nova no Daycoval; MESMO VALOR → manda o link da anterior. Sem proposta anterior → segue a 11.14 (C6). */
+      const dcAnterior1368 = async o => {
+        const numV = v => parseFloat(String(v || '').replace(/[^\d,]/g, '').replace(',', '.')) || 0;
+        const cpfD = String((o.ficha && o.ficha.cpf) || o.cpf || '').replace(/\D/g, '').padStart(11, '0'); if (cpfD.length !== 11) return null;
+        const cpfF = cpfD.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, '$1.$2.$3-$4');
+        const quer = +o.valorVigia || +o.valorBot || numV(o.liberado);
+        if (![...document.querySelectorAll('.modal.show')].some(e => vis(e))) document.querySelectorAll('.modal-backdrop').forEach(b => b.remove());
+        const lk = [...document.querySelectorAll('a')].find(a => a.getAttribute('href') === '/app/proposta-pesquisa'); if (!lk) return null; lk.click();
+        await esperar(() => /proposta-pesquisa/.test(location.pathname) && [...document.querySelectorAll('input')].some(i => /cpf/i.test((i.getAttribute('formcontrolname') || '') + (i.id || ''))), 20000);
+        const inp = [...document.querySelectorAll('input')].find(i => /cpf/i.test((i.getAttribute('formcontrolname') || '') + (i.id || ''))); if (!inp) return null;
+        const setV = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set; inp.focus(); setV.call(inp, cpfD); inp.dispatchEvent(new Event('input', { bubbles: true })); inp.dispatchEvent(new Event('blur', { bubbles: true }));
+        const bp = [...document.querySelectorAll('button')].find(b => /pesquisar/i.test(tx(b))); if (!bp) return null; bp.click(); await sleep(6000);
+        const linhas = () => [...document.querySelectorAll('table tbody tr')].filter(tr => tr.innerText.includes(cpfF) && /Pendente Formaliza/i.test(tr.innerText));
+        const ls = linhas(); if (!ls.length) return null;
+        const valorDe = tr => { const m = tr.innerText.match(/R\$\s*([\d.]+,\d{2})/); return m ? numV(m[1]) : 0; };
+        const propDe = tr => (tr.innerText.match(/\b(8\d{8})\b/) || [])[1] || '';
+        const igual = ls.find(tr => quer > 0 && Math.abs(valorDe(tr) - quer) <= Math.max(50, quer * 0.01));
+        if (igual) {   // mesmo valor → link da anterior
+          let copiado = ''; const W = (typeof unsafeWindow !== 'undefined') ? unsafeWindow : window;
+          try { const cb = W.navigator.clipboard; const orig = cb.writeText.bind(cb); cb.writeText = t => { copiado = String(t); try { return orig(t); } catch (e) { return Promise.resolve(); } }; } catch (e) {}
+          const ic = [...igual.querySelectorAll('a,button,img,mat-icon')].find(e => /link/i.test((e.getAttribute('alt') || '') + ' ' + (e.getAttribute('title') || '') + ' ' + tx(e) + ' ' + (e.className && e.className.toString ? e.className.toString() : '')) && !/delete/i.test(tx(e)));
+          if (ic) { (ic.closest('a,button') || ic).click(); await sleep(2500); try { await fecharAlertas(); } catch (e) {} }
+          if (/^https?:\/\//.test(copiado)) return { acao: 'link', link: copiado, proposta: propDe(igual), liberado: (igual.innerText.match(/R\$\s*([\d.]+,\d{2})/) || [])[1] || '' };
+          return { acao: 'sem_link', proposta: propDe(igual) };
+        }
+        const canc = [];
+        for (const tr0 of ls) {   // valor diferente → cancela a(s) anterior(es) não assinada(s)
+          const tr = linhas().find(t => propDe(t) === propDe(tr0)); if (!tr) continue;
+          const del = [...tr.querySelectorAll('a,button')].find(e => /delete_forever/.test(tx(e))); if (!del) continue;
+          del.click(); await sleep(1500);
+          const dlg = await esperar(() => [...document.querySelectorAll('.modal.show, .cdk-overlay-pane')].find(e => vis(e) && /motivo do cancelamento/i.test(tx(e))), 10000);
+          if (!dlg) continue;
+          const rd = [...dlg.querySelectorAll('label, mat-radio-button, .form-check, input[type=radio]')].find(e => /Desist[êe]ncia do Cliente/i.test(tx(e) || (e.parentElement && tx(e.parentElement)) || ''));
+          if (rd) { const ri = rd.matches && rd.matches('input') ? rd : (rd.querySelector('input[type=radio]') || rd); ri.click(); await sleep(600); }
+          const sim = [...dlg.querySelectorAll('button')].find(b => /SIM,?\s*EXCLUIR/i.test(tx(b))); if (!sim) continue; sim.click(); await sleep(4000); try { await fecharAlertas(); } catch (e) {}
+          canc.push(propDe(tr0) + ' R$ ' + ((tr0.innerText.match(/R\$\s*([\d.]+,\d{2})/) || [])[1] || '?'));
+        }
+        return canc.length ? { acao: 'cancelou', canc } : null;
+      };
       const poeAOd = (h, mud) => { const O = AOd(); if (!O[h]) return; if (mud && mud.estado === 'simulada') simNova1311(O[h]);   /* 13.11 */ Object.assign(O[h], mud); (O[h].hist = O[h].hist || []).push(new Date().toTimeString().slice(0, 5) + ' ' + (mud.estado || '') + (mud.erro ? ': ' + mud.erro : '')); GM_setValue('auto_ordens', O); };
       let autoD = false;
       setInterval(async () => {
@@ -8718,7 +8758,7 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
             return;
           }
           if (!st) throw new Error('a digitação no Daycoval não terminou em 10 min');
-          if (st.st === 'erro' && /inconsist[êe]ncia na gera[çc][ãa]o/i.test(String(st.erro || '')) && !o.c61114) { const fx = Object.assign({}, o.ficha, { banco_ordem_stefany: 'C6', banco_destino: 'C6' }); poeAOd(o.hash, { estado: 'ficha_ok', erro: '', banco: 'C6', bancoStefany: 'C6', ficha: fx, c61114: Date.now(), t: Date.now() - 120000 }); return; }   /* 11.14 (Stefany 23/11 14:22, Rosilene: Daycoval "Margem ⚠ / inconsistência" ao Gerar → fazer no C6) */
+          if (st.st === 'erro' && /inconsist[êe]ncia na gera[çc][ãa]o/i.test(String(st.erro || '')) && !o.dcAnt1368) { let r68 = null; try { r68 = await dcAnterior1368(o); } catch (e68) { r68 = null; } if (r68 && r68.acao === 'cancelou') { poeAOd(o.hash, { estado: 'ficha_ok', erro: '', dcAnt1368: Date.now(), t: Date.now() - 120000 }); try { diario(o.nomeReal || o.nome || '', 'Daycoval: proposta anterior com outro valor cancelada (' + r68.canc.join(', ') + ') → fazendo a nova no Daycoval (13.68)'); } catch (e) {} return; } if (r68 && r68.acao === 'link') { poeAOd(o.hash, { estado: 'link', link: r68.link, proposta: r68.proposta, liberado: r68.liberado || o.liberado, banco: 'DAYCOVAL', dcAnt1368: Date.now(), propD: r68.proposta }); try { diario(o.nomeReal || o.nome || '', 'Daycoval: já tinha proposta no MESMO valor (' + r68.proposta + ') → manda o link dela (13.68)'); } catch (e) {} return; } if (r68 && r68.acao === 'sem_link') { poeAOd(o.hash, { estado: 'erro', dcAnt1368: Date.now(), erro: 'Daycoval: já tem proposta ' + r68.proposta + ' no mesmo valor, Pendente Formalização — não consegui copiar o link dela; pegar o link pelo ícone de corrente em Minhas Propostas e mandar (13.68)' }); return; } poeAOd(o.hash, { dcAnt1368: Date.now() }); } if (st.st === 'erro' && /inconsist[êe]ncia na gera[çc][ãa]o/i.test(String(st.erro || '')) && !o.c61114) { const fx = Object.assign({}, o.ficha, { banco_ordem_stefany: 'C6', banco_destino: 'C6' }); poeAOd(o.hash, { estado: 'ficha_ok', erro: '', banco: 'C6', bancoStefany: 'C6', ficha: fx, c61114: Date.now(), t: Date.now() - 120000 }); return; }   /* 11.14 (Stefany 23/11 14:22, Rosilene: Daycoval "Margem ⚠ / inconsistência" ao Gerar → fazer no C6) */
           /* 13.02 (Stefany 27/11 20:50 'nunca repita isso' — Raquel C4LQP: Daycoval recusou às 17:43 'CPF fora da política de crédito' e o pedido ficou 3 h voltando para o Daycoval): recusa de política do banco → próximo banco na hora, sem vigia */
           if (st.st === 'erro' && /pol[íi]tica de cr[ée]dito|fora da pol[íi]tica|pendente de aprova/i.test(String(st.erro || '') + ' ' + ((document.body && document.body.innerText) || '').slice(-3000)) && !o.dcPol1302) { const fp = o.ficha || {}; const mot15 = /pendente de aprova/i.test(String(st.erro || '')) ? 'CPF pendente de aprovação' : 'CPF fora da política de crédito'; const prox = proxBanco1315(o, 'DAYCOVAL');   /* 13.15: próximo da régua que ainda não recusou; pendente de aprovação = não passa no Daycoval */ try { fecharAlertas(); } catch (e) {} if (!prox) { poeAOd(o.hash, { estado: 'erro', erro: 'Daycoval: ' + mot15 + ' e nenhum outro banco da régua faz este cliente (13.15) → Stefany decide', bancosFalhos1315: [...(o.bancosFalhos1315 || []), 'DAYCOVAL'], dcPol1302: Date.now() }); return; } const fx = Object.assign({}, fp, { banco_ordem_stefany: prox, banco_destino: prox, recusa: '' }); poeAOd(o.hash, { estado: 'ficha_ok', erro: '', banco: prox, bancoStefany: prox, ficha: fx, dcPol1302: Date.now(), chk936: 0, t: Date.now(), bancosFalhos1315: [...(o.bancosFalhos1315 || []), 'DAYCOVAL'] }); try { diario(o.nomeReal || o.nome || '', 'Daycoval: ' + mot15 + ' → refazendo no ' + prox + ' (13.02/13.15)'); } catch (e) {} try { const m = [...document.querySelectorAll('a')].find(e => vis(e) && /^Simula[çc][ãa]o de Ofertas$/i.test(tx(e))); if (m) m.click(); } catch (e) {} return; }
           if (st.st === 'erro') throw new Error(st.erro || 'erro no portal');
