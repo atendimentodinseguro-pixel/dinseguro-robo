@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '13.57';
+  const VERSAO = '13.58';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -1574,6 +1574,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
   const PRAZO1095 = /90\s*dias|noventa dias|depois dos? \d+ dias|por volta d[eo] \d{1,2}\/\d{1,2}|(desbloque\w*|libera\w*|cai|pagamento)[^.!?\n]{0,60}\b\d{1,2}\/\d{1,2}\b|\b\d{1,2}\/\d{1,2}\b[^.!?\n]{0,40}(desbloque\w*|libera\w*)|desbloque\w* (acontece|sai|é feito) sozinho|concedido em|prazo vence|benef[ií]cio novo/i;
   const SMS1103 = /\bSMS\b|autoriz\w* (a |da )?consulta|autoriza[çc][ãa]o de consulta/i;   // 11.03: NUNCA pedir SMS/autorização de consulta ao cliente (Stefany 23/11 12:10)
 const ATALHO1352 = t => /^\s*\*?(\[Dinseguro\]|\u2063)?\*?\s*\/[A-Za-z0-9_]+(\s*\|\s*\w+)?\s*$/.test(String(t || ''));   /* 13.52 (Stefany 29/11 12:37, Tatiana: '/golpe_medo' saiu ESCRITO para o cliente — 'não cometa mais esses erros'): texto que é só um atalho nunca sai como mensagem; resposta rápida vai pela fila (dinsFilaVigia, atalhos) */
+globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {}) || {}; if (A[h]) return 'aprovado90'; if (typeof window.dinsEntrante === 'function' && window.dinsEntrante(h)) return 'entrante'; const o = (GM_getValue('auto_ordens', {}) || {})[h] || {}; const m = String((o.ficha && o.ficha.ddb) || o.ddb || '').match(/(\d{2})\/(\d{2})\/(\d{4})/); if (m && (Date.now() - new Date(+m[3], +m[2] - 1, +m[1]).getTime()) / 864e5 < 91) return 'ddb<91'; } catch (e) {} return ''; };   /* 13.58 (Stefany 29/11 13:09, Rivadal OJQB6U: benefício de 22/10 — o robô cobrou 'só falta o desbloqueio' às 8h; benefício novo NÃO desbloqueia, recebe a data): cobrança de desbloqueio nunca para benefício com menos de 91 dias */
   function trava1095(chatId, texto) { if (ATALHO1352(texto)) throw new Error('13.52: "' + String(texto).trim().slice(0, 30) + '" é um ATALHO de resposta rápida — não sai como texto. Mande pela fila: F.dinsFilaVigia({hash, acao:\'fase_msg\', quem:\'vigia\', linha:\'<1 linha>\', atalhos:[\'' + String(texto).replace(/^[^/]*/, '').trim() + '\'], forcar:true, permitido:true})'); if (SMS1103.test(String(texto || '')) && !/desconsider/i.test(String(texto || ''))) throw new Error('11.03: nunca pedir SMS/autorização de consulta ao cliente — digita em outro banco e manda o link pelo WhatsApp'); if (!PRAZO1095.test(String(texto || ''))) return; const A = GM_getValue('aprovado90', {}) || {}; if (A[chatId] && Date.now() - A[chatId] < 120 * 864e5) return;
     throw new Error('TRAVA 10.95: mensagem fala de prazo/data/90 dias e o cliente não está aprovado — a resposta é sempre "liberação em até 60 minutos" depois de concluir pelo link'); }
   window.dinsRetorno = (h, quando, motivo, extra) => { try { const R = GM_getValue('retornos1337', {}) || {}; const ag = Date.now(); for (const k in R) if (R[k] && (R[k].feito ? ag - R[k].feito > 7 * 864e5 : ag - (+R[k].quando || 0) > 3 * 864e5)) delete R[k]; if (!h) { GM_setValue('retornos1337', R); return R; } const q = typeof quando === 'number' ? quando : Date.parse(quando); if (!q) return 'quando inválido (use ms ou "2026-11-30T09:00:00-03:00")'; const O = GM_getValue('auto_ordens', {}) || {}; const o = O[h] || {}; R[h] = Object.assign({ quando: q, motivo: String(motivo || '').slice(0, 160), nome: o.nomeReal || o.nome || '', plat: /^ZR/.test(h) ? 'Zap Responder' : 'Botmaker', t: ag }, extra || {}); GM_setValue('retornos1337', R); return 'ok: ' + new Date(q).toLocaleString('pt-BR'); } catch (e) { return 'erro ' + e.message; } };   /* 13.37: retorno combinado → o robô chama o agente na hora */
@@ -1705,6 +1706,7 @@ const ATALHO1352 = t => /^\s*\*?(\[Dinseguro\]|\u2063)?\*?\s*\/[A-Za-z0-9_]+(\s*
       let mandou = false;
       for (const h in O) { const o = O[h]; if (!o || !o.zr1251 || !/^https?:\/\//.test(String(o.link || '')) || ag - (+o.t || 0) > 15 * 864e5 || o.desistiu) continue;
         const fe = window.dinsFaseLink1323(o.link, h); const fase = fe && fe.fase;
+        if (fase === 'falta desbloquear' && globalThis.__dinsEntr1358 && globalThis.__dinsEntr1358(h)) continue;   /* 13.58 */
         if (!TX[fase]) { if (S[h] && !S[h].fim) { S[h].fim = ag; S[h].fimPor = fase || '?'; mud = true; } continue; }
         if (!S[h] || S[h].fase !== fase) { S[h] = { nome: String(o.nomeReal || o.nome || '').split(' ')[0], fase, t0: ag, n: 0, ult: 0, log: [] }; mud = true; }
         const x = S[h]; if (x.parou || x.n >= plano(fase, x.t0).length) continue;
@@ -6088,6 +6090,7 @@ const ATALHO1352 = t => /^\s*\*?(\[Dinseguro\]|\u2063)?\*?\s*\/[A-Za-z0-9_]+(\s*
         if (x.faseToq === 9 && x.faseToq9T && x.faseToqAnt != null && !x.faseToq9Jan && Date.now() - x.faseToq9T > 4 * 3600000) { x.faseToq = Math.min(x.faseToqAnt, TOQUES_FASE[x.faseFeita].length - 1); x.faseToq9T = 0; x.hist.push(hhmm(Date.now()) + ' 10.65: volta aos toques (estava parado há 4 h)'); r[x.hash] = x; gravaRG(r); }
         const n = x.faseToq || 0; if (n >= TOQUES_FASE[x.faseFeita].length || Date.now() < quandoToque(x.faseFeitaT, n, x.faseFeita)) continue;
         if (Date.now() - (+x.prioUltT || 0) < 50 * 60000) continue;   // 13.21: entre uma cobrança e outra no mínimo 50 min (antes 3 h) · 10.65: toques atrasados saem um por vez, com 3 h entre eles (nada de rajada)
+        if (x.faseFeita === 'falta desbloquear' && globalThis.__dinsEntr1358 && globalThis.__dinsEntr1358(x.hash)) continue;   /* 13.58: benefício novo não recebe cobrança de desbloqueio */
         const f = faseEsteira(x); if (!f || f.fase !== x.faseFeita) continue;   // a esteira andou → não cobra mais esta fase
         alvo = x; fe = f; break;
       }
