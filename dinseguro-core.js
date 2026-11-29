@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '13.72';
+  const VERSAO = '13.73';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -2523,8 +2523,8 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
           const ult = it.filter(k => k.from === 'user').map(k => Date.parse(k.creationTime)).sort((a, b) => b - a)[0] || 0; if (!ult || ag - ult > 23 * 3600000) { e.feito = 'janela fechada'; mud = true; continue; }
           const O = GM_getValue('auto_ordens', {}) || {}; const o = O[h] || {}; const nm0 = String(o.nomeReal || o.nome || '').trim().split(/\s+/)[0] || ''; const nm = nm0.length >= 3 && !/^(cliente|oi|ola|olá|bom|boa)$/i.test(nm0) ? nm0.charAt(0).toUpperCase() + nm0.slice(1).toLowerCase() : '';
           const txt = (e.tent2 ? 'Oi' + (nm ? ', ' + nm : '') + '! D' : (nm ? nm + ', d' : 'D')) + 'eu certo com a sua proposta? 😊 Se travou em alguma parte, me fala que eu te ajudo agora 🙏\n\n' + e.link;   /* 13.72: a 2ª tentativa começa diferente para não cair na trava de mensagem repetida (10.58) */
-          e.feito = 'tocou ' + new Date(ag).toTimeString().slice(0, 5); mud = true; GM_setValue('lkag1369', L);
-          try { const rr = await bmEnviarTexto(h, txt); e.envT = Date.now(); e.resp = String(rr || '').slice(0, 120); diario(o.nomeReal || o.nome || h.slice(0, 5), '🔗 link do agente sem resposta há 40 min → 1 toque com o link (13.69)'); } catch (x) { e.feito = 'erro: ' + String(x.message || x).slice(0, 80); }
+          e.feito = 'tocou ' + new Date(ag).toTimeString().slice(0, 5); e.envT = ag; mud = true; GM_setValue('lkag1369', L);   /* 13.73: envT gravado ANTES de mandar — se a aba recarregar no meio (18:06 Tatiana: ficou 'tocou' e não saiu), a conferência 13.72 percebe e manda de novo */
+          try { const rr = await bmEnviarTexto(h, txt); e.envT = Date.now(); e.resp = String(rr || '').slice(0, 120); diario(o.nomeReal || o.nome || h.slice(0, 5), '🔗 link do agente sem resposta há 40 min → 1 toque com o link (13.69)'); } catch (x) { if (/j[áa] enviada a este chat/.test(String(x.message || x))) { e.feito = 'tocou (outra aba)'; } else { e.feito = 'erro: ' + String(x.message || x).slice(0, 80); e.envT = 0; } }   /* 13.73: duas abas ao mesmo tempo → a 2ª cai na trava 10.58, mas o toque SAIU pela 1ª */
           break; }
         if (mud) GM_setValue('lkag1369', L); } catch (e) {} }, 3 * 60000);
     window.dinsMandaAnuencia = (h, linha) => { try { if (typeof window.dinsFilaVigia !== 'function') return 'sem fila'; window.dinsFilaVigia({ hash: h, acao: 'fase_msg', quem: 'vigia', linha: linha || '', linhaFeita: linha ? 0 : 1, atalhos: ['/anuencia', '/anuencia2'], forcar: true, permitido: true, nota: '[vigia 11.38] anuência padrão → /anuencia + /anuencia2' }); return 'ok: ' + (linha ? 'linha + ' : '') + '/anuencia + /anuencia2 na fila da tela'; } catch (e) { return 'erro: ' + e.message; } };   // 11.38 (Stefany 23/11 18:26: 'mensagem padrão para isso… não erre isso mais')
