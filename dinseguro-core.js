@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '13.73';
+  const VERSAO = '13.74';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -2506,7 +2506,7 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
        link mandado pelo agente → 40 min sem resposta do cliente → 1 toque humanizado com o link (8h–21h, janela aberta, até 6 h depois do link). Cliente respondeu, assinou ou "não mexer" → não toca. */
     window.dinsLinkAgente = (h, link, t) => { const L = GM_getValue('lkag1369', {}) || {}; if (!h) return L; L[h] = { t: +t || Date.now(), link: String(link || '') }; GM_setValue('lkag1369', L); return 'ok'; };
     setInterval(async () => { try { const ag = Date.now(); const hh = new Date().getHours(); if (hh < 8 || hh >= 21) return;
-        const AB = 'lk' + (window.__ab1315 = window.__ab1315 || Math.random().toString(36).slice(2, 7)); const Lk = GM_getValue('lk1369_dono', null); if (Lk && Lk.aba !== AB && ag - (+Lk.t || 0) < 4 * 60000) return; GM_setValue('lk1369_dono', { aba: AB, t: ag });
+        const AB = 'lk' + (window.__ab1315 = window.__ab1315 || Math.random().toString(36).slice(2, 7)); const Lk = GM_getValue('lk1369_dono', null); if (Lk && Lk.aba !== AB && ag - (+Lk.t || 0) < 4 * 60000) return; GM_setValue('lk1369_dono', { aba: AB, t: ag }); await new Promise(r => setTimeout(r, 1500 + Math.random() * 1500)); { const L2 = GM_getValue('lk1369_dono', null); if (!L2 || L2.aba !== AB) return; }   /* 13.73: duas abas ao mesmo tempo → só a que ficou com a trava segue */
         const L = GM_getValue('lkag1369', {}) || {}; let mud = false;
         for (const h in L) { const e = L[h];
           /* 13.72: confere se o toque APARECEU na conversa (às 18:06 ficou 'tocou' e não apareceu no Botmaker) — não apareceu em 3 min → tenta de novo 1 vez; de novo não → erro no diário */
