@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '13.71';
+  const VERSAO = '13.72';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -2508,7 +2508,10 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
     setInterval(async () => { try { const ag = Date.now(); const hh = new Date().getHours(); if (hh < 8 || hh >= 21) return;
         const AB = 'lk' + (window.__ab1315 = window.__ab1315 || Math.random().toString(36).slice(2, 7)); const Lk = GM_getValue('lk1369_dono', null); if (Lk && Lk.aba !== AB && ag - (+Lk.t || 0) < 4 * 60000) return; GM_setValue('lk1369_dono', { aba: AB, t: ag });
         const L = GM_getValue('lkag1369', {}) || {}; let mud = false;
-        for (const h in L) { const e = L[h]; if (!e || e.feito) { if (e && ag - e.t > 2 * 864e5) { delete L[h]; mud = true; } continue; }
+        for (const h in L) { const e = L[h];
+          /* 13.72: confere se o toque APARECEU na conversa (às 18:06 ficou 'tocou' e não apareceu no Botmaker) — não apareceu em 3 min → tenta de novo 1 vez; de novo não → erro no diário */
+          if (e && e.envT && !e.conf && ag - e.envT > 2 * 60000) { const mc = await window.dinsBmGet('/messages?chat-id=' + h + '&from=' + encodeURIComponent(new Date(e.envT - 60000).toISOString())); const ok = ((mc && mc.j && mc.j.items) || []).some(k => k.from !== 'user' && /deu certo com a sua proposta/i.test(String((k.content && k.content.text) || ''))); if (ok) { e.conf = 1; mud = true; } else if (!e.tent2) { e.tent2 = 1; e.feito = ''; e.envT = 0; mud = true; try { diario(h.slice(0, 5), '⚠️ toque do link (13.69) não apareceu na conversa → tentando de novo (13.72)'); } catch (x) {} } else { e.conf = 'não apareceu'; mud = true; try { diario(h.slice(0, 5), '🔴 toque do link (13.69) não apareceu na conversa nem na 2ª vez (13.72) → vigia'); } catch (x) {} } }
+          if (!e || e.feito) { if (e && ag - e.t > 2 * 864e5) { delete L[h]; mud = true; } continue; }
           if (ag - e.t > 6 * 3600000) { e.feito = 'passou 6 h'; mud = true; continue; } if (ag - e.t < 40 * 60000) continue;
           const NM = GM_getValue('nao_mexer', {}) || {}; if (NM[h] && ag >= +NM[h]) { e.feito = 'não mexer'; mud = true; continue; }
           let ja = ''; try { ja = window.dinsJaAssinou(h); } catch (x) {} if (ja) { e.feito = 'assinou'; mud = true; continue; }
@@ -2519,9 +2522,9 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
           if (depois.some(k => k.from !== 'user' && /https?:\/\//.test(String((k.content && k.content.text) || '')))) { e.feito = 'já saiu outra mensagem com link'; mud = true; continue; }
           const ult = it.filter(k => k.from === 'user').map(k => Date.parse(k.creationTime)).sort((a, b) => b - a)[0] || 0; if (!ult || ag - ult > 23 * 3600000) { e.feito = 'janela fechada'; mud = true; continue; }
           const O = GM_getValue('auto_ordens', {}) || {}; const o = O[h] || {}; const nm0 = String(o.nomeReal || o.nome || '').trim().split(/\s+/)[0] || ''; const nm = nm0.length >= 3 && !/^(cliente|oi|ola|olá|bom|boa)$/i.test(nm0) ? nm0.charAt(0).toUpperCase() + nm0.slice(1).toLowerCase() : '';
-          const txt = (nm ? nm + ', d' : 'D') + 'eu certo com a sua proposta? 😊 Se travou em alguma parte, me fala que eu te ajudo agora 🙏\n\n' + e.link;
+          const txt = (e.tent2 ? 'Oi' + (nm ? ', ' + nm : '') + '! D' : (nm ? nm + ', d' : 'D')) + 'eu certo com a sua proposta? 😊 Se travou em alguma parte, me fala que eu te ajudo agora 🙏\n\n' + e.link;   /* 13.72: a 2ª tentativa começa diferente para não cair na trava de mensagem repetida (10.58) */
           e.feito = 'tocou ' + new Date(ag).toTimeString().slice(0, 5); mud = true; GM_setValue('lkag1369', L);
-          try { await bmEnviarTexto(h, txt); diario(o.nomeReal || o.nome || h.slice(0, 5), '🔗 link do agente sem resposta há 40 min → 1 toque com o link (13.69)'); } catch (x) { e.feito = 'erro: ' + String(x.message || x).slice(0, 80); }
+          try { const rr = await bmEnviarTexto(h, txt); e.envT = Date.now(); e.resp = String(rr || '').slice(0, 120); diario(o.nomeReal || o.nome || h.slice(0, 5), '🔗 link do agente sem resposta há 40 min → 1 toque com o link (13.69)'); } catch (x) { e.feito = 'erro: ' + String(x.message || x).slice(0, 80); }
           break; }
         if (mud) GM_setValue('lkag1369', L); } catch (e) {} }, 3 * 60000);
     window.dinsMandaAnuencia = (h, linha) => { try { if (typeof window.dinsFilaVigia !== 'function') return 'sem fila'; window.dinsFilaVigia({ hash: h, acao: 'fase_msg', quem: 'vigia', linha: linha || '', linhaFeita: linha ? 0 : 1, atalhos: ['/anuencia', '/anuencia2'], forcar: true, permitido: true, nota: '[vigia 11.38] anuência padrão → /anuencia + /anuencia2' }); return 'ok: ' + (linha ? 'linha + ' : '') + '/anuencia + /anuencia2 na fila da tela'; } catch (e) { return 'erro: ' + e.message; } };   // 11.38 (Stefany 23/11 18:26: 'mensagem padrão para isso… não erre isso mais')
