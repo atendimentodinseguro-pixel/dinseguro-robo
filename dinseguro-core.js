@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '13.65';
+  const VERSAO = '13.66';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -1639,7 +1639,7 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
       if ((hh < 8 || hh >= 21) && !(cliT && ag - cliT < 2 * 3600000)) return 'ponte Zap Responder: fora do horário (8h–21h) e o cliente não escreveu nas últimas 2 h (12.56)';
       const fu15 = !!(pz.fu1315 && zrFuDep1315(pz.sid));   /* 13.15: follow-up humanizado liberado só nos números da lista (Atendimento 5…); o do remarketing continua sem */
       if (!fu15 && /ficou (com |mais )?alguma d[úu]vida|[úu]ltimo toque|passando (aqui )?(para|pra) (lembrar|saber)|ainda tem interesse|s[óo] (para|pra) (te )?lembrar/i.test(String(texto))) return 'ponte Zap Responder: sem follow-up neste número (12.56)';
-      const vez = cliT > tEnv ? 0 : (+pz.vez || 0); const mesma = tEnv && ag - tEnv < 5 * 60000 && cliT <= tEnv; if (!fu15 && !pz.cob1329 && !mesma && vez >= 3) return 'ponte Zap Responder: sem follow-up neste número — já foram 3 mensagens nossas sem resposta do cliente (12.56)';
+      const vez = cliT > tEnv ? 0 : (+pz.vez || 0); const mesma = tEnv && ag - tEnv < 5 * 60000 && cliT <= tEnv; const ag66 = globalThis.__dinsAgEnvH1361 === chatId && ag - (+globalThis.__dinsAgEnvT1361 || 0) < 120000;   /* 13.66 (ERROS-RONDA 27/11 Sonia: escreveu no Botmaker e a resposta do AGENTE foi barrada pelo 'já foram 3 mensagens sem resposta' do Zap) — a trava de 3 vale só para o robô */ if (!ag66 && !fu15 && !pz.cob1329 && !mesma && vez >= 3) return 'ponte Zap Responder: sem follow-up neste número — já foram 3 mensagens nossas sem resposta do cliente (12.56)';
       if (!semNome) { const x = (GM_getValue('auto_ordens', {}) || {})[chatId]; if (x && x.zr1251 && x.reverso && x.nomeReal && !nomeBate1256(x.nome, x.nomeReal)) return 'ponte Zap Responder: o CPF achado pelo telefone é de ' + String(x.nomeReal).split(' ')[0] + ' e o WhatsApp é de "' + String(x.nome || '?').slice(0, 20) + '" → não envio; pedir o CPF (12.56)'; }
     } catch (e) {} return ''; }
   /* 13.15 (Stefany 28/11 15:07 'no atendimento 5 e os próximos que a gente for implementando pode fazer o follow-up humanizado, não o follow-up antigo'):
