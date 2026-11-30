@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '14.13';
+  const VERSAO = '14.14';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -4060,7 +4060,7 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
         /* 14.13 (Stefany 30/11 15:59, Vanda 5567999100440 Zap: cancelei a proposta ANTIGA do C6 (R$ 10.151) e o robô entendeu como 'C6 reprovou', consultou de novo, digitou outra no FACTA e mandou mensagem no atendimento que a Stefany estava fazendo):
            (a) só vale o status da PRÓPRIA proposta do pedido (não de outra do mesmo CPF); (b) CANCELADA não é reprovação; (c) pedido marcado 'não mexer' fica parado */
         try { const NM13 = GM_getValue('nao_mexer', {}) || {}; if (NM13[h]) continue; } catch (e) {}
-        const c = String(o.cpf).replace(/\D/g, ''); const ev = E.filter(y => y && String(y.cpf || '').replace(/\D/g, '') === c && String(y.proposta || y.numero || '') === String(o.proposta || '') && (+y.t || 0) > (+o.t || 0) - 3600000).sort((a, b) => (+b.t || 0) - (+a.t || 0))[0]; if (!ev) continue;
+        const c = String(o.cpf).replace(/\D/g, ''); const ev = E.filter(y => y && String(y.cpf || '').replace(/\D/g, '') === c && (y.propBanco ? String(y.propBanco) === String(o.proposta || '') : (!!y.link && String(y.link) === String(o.link || ''))) && (+y.t || 0) > (+o.t || 0) - 3600000).sort((a, b) => (+b.t || 0) - (+a.t || 0))[0]; if (!ev) continue;
         const txt = (ev.real || '') + ' ' + (ev.statusBanco || '') + ' ' + (ev.status || '');
         if (/REPROV|RECUS|NEGAD/i.test(txt) && !/CANCEL/i.test(txt)) { if ((o.fallbacks || 0) >= 2) continue; if ((o.cancVigia || []).map(String).includes(String(ev.proposta || ev.numero || o.proposta || ''))) continue;   /* 11.63: proposta que o VIGIA cancelou para refazer não é reprovação do banco */
           const f = o.ficha || {}; const esp = String(f.especie || '').padStart(2, '0'); const id = parseInt(f.idade) || 0; const inval = ['32', '92'].includes(esp);
