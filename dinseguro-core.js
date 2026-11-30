@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '14.31';
+  const VERSAO = '14.32';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -2167,7 +2167,8 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
     // automático: a aba [ATENDIMENTO] põe na fila 'zr_pdf_fila' quem ASSINOU e quem teve a proposta PAGA; aqui cada um vira PDF
     setInterval(async () => { try { const Q = GM_getValue('zr_pdf_fila', []) || []; if (!Q.length || ocupPdf63) return; const j = Q[0]; const r = await pdfDe63(j.cv, j.motivo); const Q2 = GM_getValue('zr_pdf_fila', []) || []; const k = Q2.findIndex(z => z.cv === j.cv && z.motivo === j.motivo); if (k >= 0) { if ((r && r.ok) || (+Q2[k].tent || 0) >= 2) Q2.splice(k, 1); else Q2[k].tent = (+Q2[k].tent || 0) + 1; GM_setValue('zr_pdf_fila', Q2); } } catch (e) {} }, 45000);
     /* 14.29: a fila do Botmaker ('bm_pdf_fila', montada por F.dinsBmBaixarConversa na aba do Botmaker) é salva AQUI, na mesma pasta do Zap */
-    const baixa1429 = url => new Promise(res => { try { GM_xmlhttpRequest({ method: 'GET', url, responseType: 'blob', timeout: 120000, onload: r => res(r.status >= 200 && r.status < 300 && r.response && r.response.size ? r.response : null), onerror: () => res(null), ontimeout: () => res(null) }); } catch (e) { res(null); } });
+    const baixa1429 = async url => { try { const r = await fetch(url); if (r.ok) { const b = await r.blob(); if (b && b.size) return b; } } catch (e) {} return await baixaGm1429(url); };   /* 14.31b: o fetch da página baixa o PDF do Botmaker (cdn2) e as mídias (storage.googleapis); o GM_xmlhttpRequest para esses sites não está liberado no carregador */
+    const baixaGm1429 = url => new Promise(res => { try { GM_xmlhttpRequest({ method: 'GET', url, responseType: 'blob', timeout: 120000, onload: r => res(r.status >= 200 && r.status < 300 && r.response && r.response.size ? r.response : null), onerror: () => res(null), ontimeout: () => res(null) }); } catch (e) { res(null); } });
     const MES1429 = { janeiro: '01', fevereiro: '02', 'março': '03', marco: '03', abril: '04', maio: '05', junho: '06', julho: '07', agosto: '08', setembro: '09', outubro: '10', novembro: '11', dezembro: '12' };
     const nomeSessao1429 = lab => { const m = String(lab || '').toLowerCase().match(/(\d{1,2}) de ([a-zç]+) de (\d{4})\s*(\d{1,2}):(\d{2})/); return m ? m[3] + '-' + (MES1429[m[2]] || '00') + '-' + m[1].padStart(2, '0') + ' ' + m[4].padStart(2, '0') + 'h' + m[5] : limpaNome63(lab).slice(0, 30); };
     let ocup1429 = false;
