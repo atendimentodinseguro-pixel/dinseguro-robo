@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '13.93';
+  const VERSAO = '13.94';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -1188,8 +1188,8 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
     catch (e) { rej(Object.assign(e, { tecnico: 1 })); } }); }
   const ncD = d => { const m = /(\d{2})\/(\d{2})\/(\d{4})/.exec(String(d || '')); return m ? m[3] + '-' + m[2] + '-' + m[1] : (/^\d{4}-\d{2}-\d{2}/.test(String(d || '')) ? String(d).slice(0, 10) : ''); };
   const ncZz = ms => new Promise(r => setTimeout(r, ms));
-  async function ncEspera(caminho, max) { for (let i = 0; i < (max || 40); i++) { const j = await ncReq('GET', caminho); const d = (j && j.data) || j || {};
-      if (/^(completed|failed)$/.test(d.status || '')) return d; await ncZz(Math.max(2, +((d.retry_after_seconds) || 3)) * 1000); } throw Object.assign(new Error('API não terminou a tempo'), { tecnico: 1 }); }
+  async function ncEspera(caminho, max) { const t0 = Date.now(); for (let i = 0; i < (max || 40); i++) { const j = await ncReq('GET', caminho); const d = (j && j.data) || j || {};
+      if (/^(completed|failed)$/.test(d.status || '')) return d; if (Date.now() - t0 > 150000) break;   /* 13.94 (Stefany 30/11 13:06 'a digitação no FACTA libera link na hora… não pode demorar'; Luiz 5511972372556 ficou 13 min em digitando): no máximo 2,5 min esperando a API — passou, a ordem não fica presa */ await ncZz(Math.min(10, Math.max(2, +((d.retry_after_seconds) || 3))) * 1000); } throw Object.assign(new Error('API não terminou a tempo (2,5 min)'), { tecnico: 1 }); }
   // escolhe a oferta pelas MESMAS regras da tela: 1,85% · sem carência (salvo pedido) · sem ILETRADO · invalidez só p/ 32/92 · C6 na faixa de ticket · a que libera mais
   function ncEscolhe(banco, f, sims) { const querCar = /car[êe]ncia|90\s*dias/i.test(String(f.carencia || '') + ' ' + String(f.prazo_ordem_stefany || '') + ' ' + String(f.banco_ordem_stefany || ''));
     const inval = /^(32|92)$/.test(String(+so(f.especie) || ''));
@@ -7569,7 +7569,7 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
     // PRAZO POR ESTADO — nenhuma ordem espera para sempre. Estado de trabalho parado além do prazo: destrava sozinho o que é seguro
     // (digitação pela API interrompida → adota a proposta que já está no New Corban, sem regravar; consulta presa → de novo, uma vez) e o resto
     // vira VERMELHO com o motivo exato (ex.: "a aba do DAYCOVAL está aberta e logada?"). dinsPendencias() = resumo curto para a ronda do vigia.
-    { const LIM877 = { nova: 10, consultando: 10, ficha_ok: 10, digitando: 12, pronto: 10, gravando: 8, link: 10, desfecho: 10, desfecho_enviado: 10, simulada: 10 };
+    { const LIM877 = { nova: 10, consultando: 10, ficha_ok: 10, digitando: 5 /* 13.94: 12 → 5 min */, pronto: 10, gravando: 8, link: 10, desfecho: 10, desfecho_enviado: 10, simulada: 10 };
       const cpfN = v => so(String(v || '')).replace(/^0+/, '');
       const dayc881 = () => { try { const d = GM_getValue('dayc_vivo', null); return !d || Date.now() - (+d.t || 0) > 90000 ? 'sem sinal' : d.logado ? 'ok' : 'deslogado'; } catch (e) { return 'sem sinal'; } };
       const vermelho877 = (o, mot) => { try { const R = RG(); const x = R[o.hash] || (R[o.hash] = { hash: o.hash, nome: o.nomeReal || o.nome || '', estado: 'alerta', toques: [], hist: [], criadoT: Date.now() }); x.estado = 'alerta'; x.motivo = mot; x.reler = 1; (x.hist = x.hist || []).push(hhmm(Date.now()) + ' ' + mot); gravaRG(R); diario(o.nomeReal || o.nome || o.hash.slice(0, 5), mot); } catch (e) {} };
