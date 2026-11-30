@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '14.21';
+  const VERSAO = '14.22';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -8564,6 +8564,8 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
       if (/Erro|Alerta|obrigat|inválid|não informado/i.test(t)) { await fecharAlertas(); throw new Error(etapa + ': ' + t.replace(/close|warning|cancel|×|OK, ENTENDI/g, '').trim()); }
     }
     const cent = v => so(v);  // "567,34" -> "56734"
+    const RENDA_DC1422 = '50000,00';   // 14.22: renda fixa no Daycoval/Quero Mais
+    window.dinsTesteRendaDc = () => 'Daycoval/Quero Mais: renda digitada = R$ ' + RENDA_DC1422 + ' (campo vlrRendaLiquida recebe "' + cent(RENDA_DC1422) + '")';
 
     // ---- 1. Simulação
     async function simular(f) {
@@ -8591,7 +8593,9 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
         await esperar(() => document.querySelector('input[formcontrolname=matricula]'));
         await escolher(lista(/^Empregador/), /^INSS$/, 'INSS');
         await digitar(document.querySelector('input[formcontrolname=matricula]'), f.beneficio);
-        await digitar(document.querySelector('input[formcontrolname=vlrRendaLiquida]'), cent(f.renda || '1621,00'));
+        /* 14.22 (Stefany 30/11 17:59, caso André 5555996976984): no Daycoval/Quero Mais a renda vai SEMPRE R$ 50.000,00 — com o salário real (ex.: 1.621) a 1ª proposta/simulação
+           'consumia' a margem calculada pelo banco e o portal não deixava fazer outra ('Margem ⚠ / inconsistência'). Renda alta = o banco nunca trava pela margem dele. */
+        await digitar(document.querySelector('input[formcontrolname=vlrRendaLiquida]'), cent(RENDA_DC1422));
         await clicar(/INCLUIR MATR[ÍI]CULA/);
         await semErro('Incluir matrícula');
       }
