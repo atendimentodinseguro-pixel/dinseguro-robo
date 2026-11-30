@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '14.18';
+  const VERSAO = '14.19';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -1428,7 +1428,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
     else if (bc && so(f.agencia).length >= 3 && !/^0+$/.test(so(f.agencia))) { ct = ag; dv = ag.slice(-1); }
     else if (aleatOk) { bc = '104'; ag = '3880'; ct = '111113'; dv = '1'; }
     else throw new Error('Cliente SEM BANCO: NÃO gravar. Se não houver banco em lugar nenhum, mande o /08 pedindo a conta.');
-    if (banco === 'qualibank' && bc === '104' && ag === '3880') ag = '0001';   // 4.62: o Qualibank recusa a 3880
+    if ((banco === 'qualibank' || banco === 'c6') && bc === '104' && ag === '3880') ag = '0001';   // 4.62: o Qualibank recusa a 3880 · 14.19 (Stefany 30/11 17:36): no C6 a Caixa aleatória vai SEMPRE com agência 0001 (a 3880 atrapalha a liberação)
     const conta = { account_type: bc === '104' || /poup/i.test(f.tipo_conta || '') ? 'CP' : 'CC', bank_code: bc, agency_number: ag, account_number: String(ct).replace(/^0+(?=\d)/, ''), account_digit: dv };
     const tel = so(f.telefone).replace(/^55(?=\d{10,11}$)/, ''); if (tel.length < 10) throw new Error('Falta telefone (celular) na ficha');
     const sx = /^F/i.test(String(f.sexo || '')) ? 'FEMININO' : /^M/i.test(String(f.sexo || '')) ? 'MASCULINO' : (femNome1156(f.nome || o.nomeReal || o.nome) ? 'FEMININO' : 'MASCULINO');   // 10.53 (Sonia 21/11: ficha sem sexo ia MASCULINO na API) — sem sexo, primeiro nome terminado em A = FEMININO
@@ -9967,7 +9967,7 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
       let agencia = agOk(agRaw);
       // 4.62 (Stefany 13:54, caso Mauro): no QUALIBANK a conta aleatória da Caixa vai com agência 0001 — a 3880 é recusada
       // ("Banco da conta bancária não permitido").
-      if (pagina === 'qualibank' && banco === '104' && agencia === '3880') { agencia = '0001'; log && log('Qualibank + Caixa aleatória: agência 0001 (a 3880 o Qualibank não aceita).'); }
+      if ((pagina === 'qualibank' || pagina === 'c6') && banco === '104' && agencia === '3880') { agencia = '0001'; log && log((pagina === 'c6' ? 'C6' : 'Qualibank') + ' + Caixa aleatória: agência 0001 (14.19: no C6 sempre 0001; a 3880 o Qualibank não aceita).'); }
       let conta, dv;
       if (contaCheia) { dv = contaCheia.slice(-1); conta = contaCheia.slice(0, -1); }
       else if (so(agRaw).length >= 3 && !/^0+$/.test(so(agRaw))) {
