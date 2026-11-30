@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '14.25';
+  const VERSAO = '14.26';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -734,7 +734,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
     // AGUARDA DESBLOQ…, AVERBA ONLINE) por proposta em GM 'esteira_dc2'. As rondas leem pelo Botmaker com F.dinsEsteiraDc(). Não roda se há ordem DAYCOVAL digitando.
     const pesq1230 = async () => { try {
       if (!/proposta-pesquisa/.test(location.pathname)) return 'fora da tela';
-      const O = GM_getValue('auto_ordens', {}) || {}; if (Object.values(O).some(o => o && /DAYCOVAL/i.test(String(o.banco || o.bancoStefany || '')) && /^(digitando|gravando|ficha_ok)$/.test(o.estado || ''))) return 'digitando';
+      const O = GM_getValue('auto_ordens', {}) || {}; if (Object.values(O).some(o => o && /DAYCOVAL/i.test(String(o.banco || o.bancoStefany || '')) && /^(digitando|gravando|ficha_ok)$/.test(o.estado || '') && Date.now() - (+o.t || 0) < 20 * 60000)) return 'digitando';   /* 14.26 (Stefany 30/11 18:53, André: 'consultar direto no banco'): um pedido do Daycoval preso em 'digitando' desde 11:17 (Maurilio) travou a leitura da esteira o dia inteiro — só segura por 20 min */
       document.querySelectorAll('.modal-backdrop,.cdk-overlay-backdrop').forEach(e => e.remove()); document.body.classList.remove('modal-open');
       for (const inp of document.querySelectorAll('input')) { const lab = ((inp.closest('mat-form-field,div') || {}).innerText || '') + ' ' + (inp.getAttribute('placeholder') || '') + ' ' + (inp.getAttribute('formcontrolname') || ''); if (/Simula|N[ºo°]\s*Proposta|numeroProposta|CPF|Conv[eê]nio|digitador/i.test(lab) && inp.value) { inp.value = ''; inp.dispatchEvent(new Event('input', { bubbles: true })); inp.dispatchEvent(new Event('change', { bubbles: true })); } }
       const b = [...document.querySelectorAll('button')].find(x => /PESQUISAR/i.test(x.textContent || '')); if (!b) return 'sem botão'; b.click();
