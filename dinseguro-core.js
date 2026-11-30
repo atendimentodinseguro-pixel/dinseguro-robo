@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '13.99';
+  const VERSAO = '14.00';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -1479,6 +1479,12 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
         // 9.61: + 'biometria do agente certificado … vencida' (C6 20/11 11:17) → também pula para o próximo banco
     // 9.59 (Stefany 20/11 11:01, Claudio 624KB: FACTA "valor abaixo do mínimo aceito" e ficou em erro): valor não atinge o mínimo do banco → tenta o próximo banco
         // (C6 → FACTA → QUALIBANK, cada um uma vez; invalidez abaixo de 58 não vai para a Qualibank). Sem banco sobrando → erro como antes.
+        /* 14.00 (Stefany 30/11 13:49 'invalidez acima de 60 anos que não passa na FACTA… pelo critério de comissão: Daycoval, depois Qualibank, depois C6'): recusa de crédito/política da FACTA
+           no invalidez 60+ → Daycoval (5,70%) → Qualibank (566: 3,43%) → C6 (2,45–3,19%), cada um uma vez, sem falar com o cliente. Opção 2 (carência) fica de fora: Stefany decide. */
+        else if (o.banco !== 'DAYCOVAL' && !o.op2Car948 && INVALIDEZ.includes(String((o.ficha || {}).especie || '').padStart(2, '0')) && (+String((o.ficha || {}).idade || '').replace(/\D/g, '') || 0) >= 60 && /pol[íi]tica|recusad|reprovad|n[ãa]o aprovad/i.test(m) && (() => { const tent = [].concat(o.tentInv1400 || [], o.banco);
+            const prox = ['DAYCOVAL', 'QUALIBANK', 'C6'].find(b => !tent.includes(b)); if (!prox) return false;
+            const O7 = GM_getValue('auto_ordens', {}) || {}; const x7 = O7[o.hash]; if (x7) { x7.ficha = Object.assign({}, x7.ficha || {}, { banco_destino: prox, banco_ordem_stefany: prox === 'DAYCOVAL' ? 'DAYCOVAL' : '' }); GM_setValue('auto_ordens', O7); }
+            poe(o.hash, { estado: 'ficha_ok', banco: prox, bancoStefany: prox === 'DAYCOVAL' ? 'DAYCOVAL' : '', tentInv1400: tent, erro: '', apiFalhou: 0, chk936: 0 }, o.banco + ' recusou (' + m.slice(0, 70) + ') → invalidez 60+: próximo pela comissão = ' + prox + ' (14.00)'); try { diario(o.nomeReal || o.nome || '', o.banco + ' recusou → invalidez 60+ vai para o ' + prox + ' (14.00)'); } catch (x) {} return true; })()) {}
         else if (/abaixo do m[íi]nimo|valor m[íi]nimo|m[íi]nimo aceito|menor que o m[íi]nimo|biometria do agente|fora da pol[íi]tica|Tabela \d+ n[ãa]o est[áa] dispon[íi]vel|estado da concess[ãa]o|n[ãa]o [ée] mais atendido/i.test(m) /* 12.00 (25/11: Odilia 80WW29 parada desde 18:08 'Tabela 566 não está disponível'; Amauri 1REITM FACTA 'estado da concessão… não é mais atendido') */ && !o.op2Car948 && (() => { const tent = [].concat(o.tentMin959 || [], o.banco); const inv = INVALIDEZ.includes(String((o.ficha || {}).especie || '').padStart(2, '0')) && (+(o.ficha || {}).idade || 0) < 58;
             const prox = ['C6', 'FACTA', 'QUALIBANK'].find(b => !tent.includes(b) && !(b === 'QUALIBANK' && inv)); if (!prox) return false;
             const O7 = GM_getValue('auto_ordens', {}) || {}; const x7 = O7[o.hash]; if (x7) { x7.ficha = Object.assign({}, x7.ficha || {}, { banco_destino: prox, banco_ordem_stefany: '' }); GM_setValue('auto_ordens', O7); }
