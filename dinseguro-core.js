@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '13.90';
+  const VERSAO = '13.91';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -8897,9 +8897,12 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
           const f = o.ficha, so0 = x => String(x || '').replace(/\D/g, ''), bc = so0(f.banco).padStart(3, '0');
           const real = f.banco && so0(f.conta).length >= 3 && f.banco !== '000' && !/derivada|sem conta aqui/i.test(f.conta_origem || '');
           poeAOd(o.hash, { estado: 'link', link: st.link, proposta: st.proposta, liberado: st.liberado, parcela: st.parcela, prazo: st.prazo || '108', banco: 'DAYCOVAL', bancoConta: real ? (NOME_BANCO[bc] || '') : '', ficha: undefined, propD: st.proposta });
-        } catch (e) { poeAOd(o.hash, { estado: 'erro', erro: 'Daycoval: ' + String(e.message || e) }); }
+        } catch (e) { poeAOd(o.hash, { estado: 'erro', erro: 'Daycoval: ' + String(e.message || e) }); try { sessionStorage.setItem('dins_dcy_recarregar', String(Date.now())); } catch (e2) {} }   /* 13.91 */
         finally { autoD = false; }
       }, 15000);
+      /* 13.91 (Stefany 30/11 12:10 'se o Daycoval travar com alguma proposta, não é sinal que as outras vão travar — é só atualizar e seguir'): erro num cliente → a tela é atualizada
+         e o próximo cliente da fila do Daycoval segue normal (o que deu erro fica com o vigia). Nunca tira os outros clientes do Daycoval por causa de um erro só. */
+      setInterval(() => { try { const t = +sessionStorage.getItem('dins_dcy_recarregar') || 0; if (!t || autoD || Date.now() - t < 5000) return; if (/\/login/.test(location.pathname)) { sessionStorage.removeItem('dins_dcy_recarregar'); return; } sessionStorage.removeItem('dins_dcy_recarregar'); try { log('13.91: erro num cliente → atualizando a tela e seguindo para o próximo'); } catch (e) {} location.reload(); } catch (e) {} }, 5000);
     }
     return;
   }
