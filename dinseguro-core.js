@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '14.00';
+  const VERSAO = '14.01';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -1207,7 +1207,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
     const base = { bank_username: NC_LOGIN[banco], margin_type: 'free', simulation_basis: 'by_installment_amount', installment_amount: +parcela.toFixed(2), term: +(f.prazo || 108) || 108 };
     let dados;
     if (banco === 'qualibank') dados = Object.assign(base, { client: { tax_id: cpf, name: String(f.nome || '').slice(0, 49), birth_date: nasc, enrollment: so(f.beneficio).replace(/^0+/, ''), phone: so(f.telefone) || null },
-      table_id: /^(32|92)$/.test(String(+so(f.especie) || '')) ? (/car[êe]ncia|90\s*dias/i.test(String(f.carencia || '')) ? 572 : 566) : 631 });   // 11.05: invalidez com carência → 572 'Novo Carência 90D 108x 1,85% BEN INVALIDEZ'
+      table_id: /^(32|92)$/.test(String(+so(f.especie) || '')) ? (/car[êe]ncia|90\s*dias/i.test(String(f.carencia || '')) ? 637 : 566) : (/car[êe]ncia|90\s*dias/i.test(String(f.carencia || '')) ? 637 : 631) });   // 14.01 (30/11, Ana Lb): a 572 saiu do catálogo da Quali — carência (invalidez ou não) é a 637 'Novo Carência 90D 108x 1,85%' (6,62%)   // 11.05: invalidez com carência → 572 'Novo Carência 90D 108x 1,85% BEN INVALIDEZ'
     else dados = Object.assign(base, { covenant_group: 'inss', client: { tax_id: cpf, birth_date: nasc, enrollment: so(f.beneficio).replace(/^0+/, ''), income_amount: Math.max(num(f.renda), 1621) } }, banco === 'c6' ? { benefit: { benefit_species: +so(f.especie) || null } } : {});
     const r = await ncReq('POST', '/integrations/' + banco + '/simulate-margin', dados); const d0 = (r && r.data) || r || {};
     const id = d0.execution_id || d0.id; if (!id) throw new Error('simulação sem execution_id');
