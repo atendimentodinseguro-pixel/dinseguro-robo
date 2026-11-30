@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '14.08';
+  const VERSAO = '14.09';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -996,6 +996,8 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
           // 9.58 (Stefany 20/11 10:59–11:01, caso Claudio 624KB margem R$ 25,44): margem de R$ 25 a R$ 49,99 → SIMULA normal e, quando o cliente aceita, NÃO digita:
           // pede o EXTRATO DE EMPRÉSTIMO para confirmar a margem (fluxo 'Extrato de empréstimo' pela API → mensagem avisando → desliga o bot).
           if (!acao && mg != null && mg >= 25 && mg < 100 && !mot) poeAO(o.hash, { ex50: 1 });   // 9.62 (Stefany 20/11 11:46): limite subiu de R$ 50 para R$ 100   // simula normal; na hora de DIGITAR para e pede o extrato
+          /* 14.09 (Stefany 30/11 14:23, Ana Lb 5511972372556: refazer no Daycoval depois do C6 REPROVADO → consulta nova deu margem R$ 0 (a proposta reprovada ainda segurava a margem) e o robô mandou 'sem margem' e fechou): quem teve proposta NOSSA nas últimas 24 h NUNCA recebe desfecho de sem margem — vai para erro e avisa */
+          if (acao === 'sem_margem') { try { const oo = (GM_getValue('auto_ordens', {}) || {})[o.hash] || o; const hs = JSON.stringify(oo.hist || []); const nossa = (Array.isArray(oo.tentInv1400) && oo.tentInv1400.length) || /n[ºo°] ?\d{6,}|proposta \d{6,}|REPROVAD|opera[çc][ãa]o New Corban|gravada/i.test(hs) || +String(oo.parcela || '').replace(/\./g, '').replace(',', '.') > 0; if (nossa) { poeAO(o.hash, { estado: 'erro', erro: '14.09: consulta nova deu SEM MARGEM, mas o cliente teve proposta nossa há pouco (a margem pode estar presa na proposta anterior) → NÃO mandei sem margem; conferir', nomeReal: ficha.nome }); try { diario(ficha.nome || o.nome || '', '⛔ 14.09: sem margem na consulta nova de quem já teve proposta nossa → não mandei desfecho'); } catch (e) {} try { globalThis.__avisa1324 && globalThis.__avisa1324('sm1409_' + o.hash, '⚠️ ' + (ficha.nome || o.nome || '') + ': consulta nova deu sem margem depois de proposta nossa (margem presa?) — não mandei nada ao cliente'); } catch (e) {} return; } } catch (e) {} }
           if (acao) poeAO(o.hash, { estado: 'desfecho', acao, nomeReal: ficha.nome, resumo: resumo + (q15 ? ' · cartão: RMC ' + (ficha.rmc || '—') + ' / RCC ' + (ficha.rcc || '—') + ' → Q15' : ''), q15 });
           else if (!mot) {
             // 4.73 (Stefany 11/11 17:21, caso João Carlos: "quero que o robô faça sozinho… com as regras certas"):
