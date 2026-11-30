@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '14.20';
+  const VERSAO = '14.21';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -4094,12 +4094,32 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
           const atual = String(o.banco || '').toUpperCase(); let prox = '';
           if (atual === 'C6') prox = inval ? ((id >= 40 && id <= 52) ? 'DAYCOVAL' : id >= 60 ? 'FACTA' : (id >= 58 && !qualiInvOff() ? 'QUALIBANK' : (id >= 53 ? 'DAYCOVAL' : ''))) : (o.c6Depois1286 ? 'QUALIBANK' : 'FACTA');   /* 11.63 (Stefany 24/11 13:04, Felipe Mello 38a invalidez: 'o Daycoval não faz'): invalidez até 39 anos só C6 — reprovou → vigia; 40–52 e 53–57 → Daycoval; 58–59 → Qualibank; 60+ → FACTA */ else if (atual === 'FACTA') { prox = (!inval && !o.c6Depois1286 && (parseFloat(String(o.liberado || '').replace(/\./g, '').replace(',', '.')) || 0) > 20000) ? 'C6' : 'QUALIBANK'; if (prox === 'C6') o.c6Depois1286 = 1; } else if (atual === 'DAYCOVAL' && id >= 58) prox = 'QUALIBANK';   /* 12.86: acima de 20 mil → FACTA → C6 → Qualibank */
           if (!prox) { o.estado = 'erro'; o.erro = atual + ' ' + (ev.real || 'reprovada') + ' e sem próximo banco automático → vigia (7.37)'; mud = true; continue; }
-          Object.assign(o, { estado: 'nova', bancoStefany: prox, banco: '', proposta: '', link: '', erro: '', ficha: null, fallbacks: (o.fallbacks || 0) + 1 }); (o.hist = o.hist || []).push(hhmm(Date.now()) + ' ' + atual + ' ' + (ev.real || 'reprovada') + ' → refazendo no ' + prox + ' (7.37)'); mud = true;
+          /* 14.21: mantém a ficha e vai direto para a digitação (ficha_ok) — consultar de novo (às vezes flash, paga) logo depois da proposta podia dar margem R$ 0 e 'sem margem' (caso Ana Lb 30/11, regra 14.09) */
+          Object.assign(o, { estado: o.ficha ? 'ficha_ok' : 'nova', bancoStefany: prox, banco: '', proposta: '', link: '', erro: '', fallbacks: (o.fallbacks || 0) + 1, propReprov1421: atual + ' ' + String(o.proposta || '') }); (o.hist = o.hist || []).push(hhmm(Date.now()) + ' ' + atual + ' ' + (ev.real || 'reprovada') + ' → refazendo no ' + prox + ' (7.37)'); mud = true;
           diario(o.nomeReal || o.nome || h.slice(0, 5), atual + ' reprovou → refazendo no ' + prox + ' (7.37)'); continue; }
         if (ev.link && /pendente|assinatura|cadastrad|aguard/i.test(txt) && o.liberado && (o.parcela || (o.ficha || {}).parcela)) {
           Object.assign(o, { estado: 'link', link: ev.link, parcela: o.parcela || o.ficha.parcela, prazo: o.prazo || '108', erro: '' }); (o.hist = o.hist || []).push(hhmm(Date.now()) + ' link achado na lista de propostas (7.37)'); mud = true;
           diario(o.nomeReal || o.nome || h.slice(0, 5), 'link achado na lista de propostas → vai simulação + link (7.37)'); } }
       if (mud) GM_setValue('auto_ordens', O); } catch (e) {} }, 120000);
+    // 14.21 (Stefany 30/11 17:46, Vanda C6 980165098: reprovada DEPOIS da análise, com o link já enviado/assinado): 'quando o cliente é reprovado no banco depois
+    // da análise… já pode ficar padronizado para refazer no próximo banco' — sem falar da reprovação ao cliente. A cada 5 min: pedido já com link enviado
+    // (até 10 dias) cuja PRÓPRIA proposta aparece REPROVADA/RECUSADA/NEGADA na esteira (não CANCELADA) → volta como 'erro' com a proposta, e o laço 7.37
+    // acima escolhe o próximo banco pela régua (máx. 2 trocas, pedidos 'não mexer' ficam parados). Teste sem mexer em nada: window.dinsTesteReprov1421().
+    const reprov1421 = (O, E, NM, aplicar) => { const out = []; const ag = Date.now();
+      for (const h in O) { const o = O[h]; if (!o || !o.proposta || !o.cpf || NM[h]) continue;
+        if (!['link_enviado', 'link', 'feito', 'acompanhando'].includes(o.estado)) continue;
+        if (ag - (+o.t || 0) > 10 * 864e5 || o.reprov1421 === String(o.proposta) || (o.fallbacks || 0) >= 2) continue;
+        const c = String(o.cpf).replace(/\D/g, '');
+        const ev = E.filter(y => y && String(y.cpf || '').replace(/\D/g, '') === c && y.propBanco && String(y.propBanco) === String(o.proposta)).sort((a, b) => (+b.t || 0) - (+a.t || 0))[0];
+        if (!ev) continue; const txt = (ev.real || '') + ' ' + (ev.statusBanco || '') + ' ' + (ev.status || '');
+        if (!/REPROV|RECUS|NEGAD/i.test(txt) || /CANCEL/i.test(txt)) continue;
+        out.push((o.nomeReal || o.nome || h.slice(0, 5)) + ' — ' + (o.banco || '') + ' Nº ' + o.proposta + ' (' + txt.trim().slice(0, 60) + ')');
+        if (aplicar) { o.reprov1421 = String(o.proposta); o.estado = 'erro'; o.t = ag; o.erro = '14.21: ' + (o.banco || '') + ' Nº ' + o.proposta + ' reprovada depois da análise → refazer no próximo banco';
+          (o.hist = o.hist || []).push(hhmm(ag) + ' 14.21: ' + (o.banco || '') + ' reprovou depois da análise → próximo banco (7.37)'); diario(o.nomeReal || o.nome || h.slice(0, 5), (o.banco || '') + ' reprovou depois da análise → refazendo no próximo banco (14.21)'); } }
+      return out; };
+    window.dinsTesteReprov1421 = () => { try { const r = reprov1421(GM_getValue('auto_ordens', {}) || {}, Object.values(GM_getValue('esteira', {}) || {}), GM_getValue('nao_mexer', {}) || {}, false); return r.length ? r : 'nenhum pedido com link enviado e proposta reprovada depois da análise'; } catch (e) { return 'ERRO ' + e.message; } };
+    setInterval(() => { try { if (!faz('atendimento')) return; const O = GM_getValue('auto_ordens', {}) || {};
+      if (reprov1421(O, Object.values(GM_getValue('esteira', {}) || {}), GM_getValue('nao_mexer', {}) || {}, true).length) GM_setValue('auto_ordens', O); } catch (e) {} }, 5 * 60000);
     // 4.24 — desfecho automático do CPF sem margem (ordem do Multicorban em GM auto_ordens, estado 'desfecho').
     // Só com a tela livre: sem dins_ordem na fila, vigia parado há 2 min, nenhum desfecho rodando.
     window.dinsLinhaSemMargem = n => LINHA_SEM_MARGEM(n); window.dinsPrimeiroNome = n => primeiroNome(n);   // 9.44: pontes (const içado na zona morta → as funções só rodam depois)
