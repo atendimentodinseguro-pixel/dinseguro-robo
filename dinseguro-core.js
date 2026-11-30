@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '13.79';
+  const VERSAO = '13.80';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -2171,11 +2171,33 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
         ['fiz', /^\s*(j[áa]\s+)?(fiz|feito|assinei|terminei|conclu[íi]|finalizei|pronto|foi)\b[\s!.]*$|j[áa] (assinei|fiz|terminei|conclu[íi])/i],
         ['oi', /^\s*(oi+|ol[áa]|bom dia|boa tarde|boa noite|e a[íi]|opa)[\s!.?,😊🙏]*$/i]];
       const cat1379 = t => { const x = String(t || '').trim(); if (!x) return ''; for (const [c, re] of CAT1379) if (re.test(x)) return c; return ''; };
+      /* 13.80 (Stefany 30/11 11:29–11:30 "pode colocar para rodar, não precisa de modo sombra… você já sabe o que tem que fazer"): o robô RESPONDE SOZINHO, sem chamar o agente.
+         Botmaker: cortesia (não responde), valor (simula o valor pedido), seguro (linha + /golpe_medo), quando cai (60 min + link), prazo menor (linha + /inss6 + /inss6a), oi de quem tem proposta (cumprimento + link).
+         Fica com o agente: "fiz/assinei" (conferir no banco), qualquer caso sem pedido/sem link, cliente que já assinou, e tudo do Zap (no Zap só a cortesia). Falhou → devolve para o agente na volta seguinte. */
       const sombra1379 = (h, txt, plat) => { try { const c = cat1379(txt); if (!c) return false; const ag = Date.now(); const S = GM_getValue('sombra1379', []) || []; const k = h + '|' + String(txt).slice(0, 40);
-          if (!S.some(e => e.k === k)) { const O = GM_getValue('auto_ordens', {}) || {}; const o = O[h] || {}; const nm0 = String(o.nomeReal || '').trim().split(/\s+/)[0] || ''; const nm = nm0 ? nm0[0].toUpperCase() + nm0.slice(1).toLowerCase() : ''; const lk = /^https?:\/\//.test(String(o.link || '')) ? o.link : '';
-            const P = { cortesia: '(não chama o agente — agradecimento)', valor: 'simular o valor pedido (dinsAutoMudar valorVigia) e mandar a simulação', seguro: 'Entendo' + (nm ? ', ' + nm : '') + ' 🙏 O dinheiro cai na sua conta e você não paga nada antes. + /golpe_medo', quandocai: (lk ? 'Assim que você terminar pelo celular, o dinheiro cai na sua conta em até 60 minutos 😊 ' + lk : '(sem link: agente)'), prazo: 'linha do prazo máximo + /inss6 + /inss6a', fiz: 'conferir no banco (dinsJaAssinou/esteira) e responder com a situação real', oi: (lk ? 'Oi' + (nm ? ', ' + nm : '') + '! 😊 A sua proposta continua pronta, quer terminar comigo agora? ' + lk : '(sem proposta: agente)') }[c];
-            S.push({ k, t: ag, h, plat, cat: c, cli: String(txt).slice(0, 120), prop: String(P || '').slice(0, 220) }); GM_setValue('sombra1379', S.slice(-300)); }
-          return c === 'cortesia'; } catch (e) { return false; } };
+          const ja = S.find(e => e.k === k); if (ja) return !!ja.ok;
+          const reg = (ok, prop) => { S.push({ k, t: ag, h, plat, cat: c, cli: String(txt).slice(0, 120), prop: String(prop || '').slice(0, 220), ok: ok ? 1 : 0 }); GM_setValue('sombra1379', S.slice(-300)); return ok; };
+          if (c === 'cortesia') return reg(true, 'não chama o agente (agradecimento)');
+          if (plat !== 'Botmaker' || !/^[A-Z0-9]{20}$/.test(h) || /^ZR/.test(h)) return reg(false, 'Zap/sem hash → agente');
+          const O = GM_getValue('auto_ordens', {}) || {}; const o = O[h]; if (!o) return reg(false, 'sem pedido → agente');
+          let jaA = ''; try { jaA = typeof window.dinsJaAssinou === 'function' ? window.dinsJaAssinou(h) : ''; } catch (e) {} if (jaA) return reg(false, 'já assinou (' + jaA + ') → agente');
+          const NM = GM_getValue('nao_mexer', {}) || {}; if (NM[h] && ag >= +NM[h]) return reg(false, 'não mexer → agente');
+          const nm0 = String(o.nomeReal || '').trim().split(/\s+/)[0] || ''; const nm = nm0.length >= 3 ? nm0[0].toUpperCase() + nm0.slice(1).toLowerCase() : '';
+          const lk = /^https?:\/\//.test(String(o.link || '')) ? String(o.link) : ''; const est = String(o.estado || '');
+          const falha = e => { try { const C = GM_getValue('chama1305', {}) || {}; for (const kk in C) if (kk.indexOf('b' + h + '|') === 0) delete C[kk]; GM_setValue('chama1305', C); const S2 = GM_getValue('sombra1379', []) || []; const e2 = S2.find(x => x.k === k); if (e2) { e2.ok = 0; e2.erro = String((e && e.message) || e).slice(0, 100); GM_setValue('sombra1379', S2); } diario(nm || h.slice(0, 5), '⚠️ 13.80: não consegui responder sozinho (' + c + ') → chamo o agente: ' + String((e && e.message) || e).slice(0, 80)); } catch (x) {} };
+          const fila = (linha, atalhos) => { if (typeof window.dinsFilaVigia !== 'function') throw new Error('sem fila'); const r = window.dinsFilaVigia({ hash: h, acao: 'fase_msg', quem: 'robo', linha, atalhos, forcar: true, permitido: true }); if (r === false || (r && r.erro)) throw new Error((r && r.erro) || 'fila recusou'); };
+          const ok = (prop) => { try { diario(nm || h.slice(0, 5), '🤖 13.80: respondi sozinho (' + c + ') — cliente: "' + String(txt).slice(0, 40) + '"'); } catch (e) {} return reg(true, prop); };
+          if (c === 'valor') { if (!/^(sim_enviada|sim_resp|com_margem|simulada)$/.test(est)) return reg(false, 'valor fora da simulação (' + est + ') → agente');
+            const t0 = String(txt).toLowerCase(); let v = 0; const mm = t0.match(/(\d{1,3})\s*mil\b/); if (mm) v = +mm[1] * 1000; else { const m2 = t0.match(/(\d{1,3}(?:\.\d{3})+|\d{4,6})(,\d{2})?/); if (m2) v = parseFloat(m2[1].replace(/\./g, '') + (m2[2] ? '.' + m2[2].slice(1) : '')); }
+            if (!(v >= 1000 && v <= 200000)) return reg(false, 'valor não entendido → agente');
+            const vf = v.toLocaleString('pt-BR', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+            bmEnviarTexto(h, 'Perfeito' + (nm ? ', ' + nm : '') + '! 😊 Já estou fazendo a sua simulação de R$ ' + vf + ', em instantes chega aqui.').then(() => { window.dinsAutoMudar(h, { estado: 'nova', banco: '', proposta: '', link: '', erro: '', ficha: null, tMc: 0, chk936: Date.now(), valorVigia: v, valorBot: v, valorPedidoCli: v, esperaCli: 0, aceite: false }); }).catch(falha);
+            return ok('simular R$ ' + vf); }
+          if (c === 'seguro') { fila('Entendo' + (nm ? ', ' + nm : '') + ' 🙏 O dinheiro cai na sua conta e você não paga nada antes. Te mando aqui embaixo quem somos 👇', ['/golpe_medo']); return ok('linha + /golpe_medo'); }
+          if (c === 'prazo') { fila('Faço no prazo maior porque é o que libera mais pra você hoje' + (nm ? ', ' + nm : '') + ' 😊 E você não fica preso: pode adiantar parcelas ou quitar antes com desconto. Te explico aqui embaixo 👇', ['/inss6', '/inss6a|1']); return ok('linha + /inss6 + /inss6a'); }
+          if (c === 'quandocai') { if (!lk) return reg(false, 'sem link → agente'); bmEnviarTexto(h, 'Assim que você terminar pelo celular, o dinheiro cai na sua conta em até 60 minutos 😊 Vamos terminar agora? ' + lk).catch(falha); return ok('60 min + link'); }
+          if (c === 'oi') { if (!lk) return reg(false, 'sem link → agente'); bmEnviarTexto(h, 'Oi' + (nm ? ', ' + nm : '') + '! 😊 A sua proposta continua pronta, quer terminar comigo agora? ' + lk).catch(falha); return ok('cumprimento + link'); }
+          return reg(false, c + ' → agente'); } catch (e) { return false; } };
       window.dinsSombra1379 = (n) => (GM_getValue('sombra1379', []) || []).slice(-(n || 50));
       /* 13.05 (Stefany 27/11 22:28 'o robô não conseguia chamar ele também?'): cliente esperando gente (vermelho do Botmaker ou 'precisa de gente' do Zap) → o robô avisa a nuvem, que chama o Claude na hora (Ronda imediata). A nuvem segura 1 chamada a cada 3 min; aqui, 1 aviso por cliente a cada 30 min. */
       setInterval(async () => { try { if (!faz('atendimento')) return; const N = nuvem1280(); if (!N) return; const C = GM_getValue('chama1305', {}) || {}; const ag = Date.now(); for (const k in C) if (ag - C[k] > 864e5) delete C[k]; let alvo = null;
