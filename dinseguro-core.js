@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '14.15';
+  const VERSAO = '14.16';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -1838,6 +1838,9 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
         let e = etapaCrm1329(h, o); if (!e) continue; const c = C[h] || {}; if (c.st && e < c.st && e < 8) e = c.st;   /* 13.86 (Patricia 5513997606709 30/11 11:41: simulação enviada e o card voltou para 'Consultando CPF' quando o robô começou a digitar) — o card só anda para frente (exceto desfecho) */ if (c.st === e || (c.erroT && ag - c.erroT < 30 * 60000)) continue;
         const pz = zrPonte1251(h) || {}; const conv = String(pz.conv || o.conv || ''); const nome = String(o.nomeReal || o.nome || 'Cliente').slice(0, 60);
         ops++;
+        /* 14.16 (Stefany 30/11 16:42: 'deveria ter colocado a etiqueta nele… isso orienta as ações do robô'): junto com o card, a etiqueta — simulação/link (tem margem) → 01 A; assinou/desbloqueio/pago → 01 D. Uma vez por etapa. */
+        try { const lb16 = e >= 5 && e <= 7 ? '6b08ec6a6cadf2616f61e8eb' : (e >= 3 && e <= 4 ? '6a43c01103ff79b4de767ef9' : ''); const fn16 = String(pz.fone || o.fone || '').replace(/\D/g, '');
+          if (lb16 && /^55\d{10,11}$/.test(fn16) && c.lbl16 !== lb16) { zrReq('POST', '/api/vincular_etiquetas', { chatId: fn16, labels_to_add: [lb16], labels_to_remove: [] }).then(r16 => { if (r16 && r16.http >= 200 && r16.http < 300) { const C16 = GM_getValue('crm1329_cards', {}) || {}; C16[h] = Object.assign({}, C16[h] || {}, { lbl16: lb16 }); GM_setValue('crm1329_cards', C16); } }); } } catch (e16) {}
         if (!c.id) { const corpo = { stageId: CRM1329.st[e], title: nome, conversations: conv ? [conv] : undefined, autoSyncConversation: conv ? true : undefined };
           const r = await zrReq('POST', '/api/v2/crm/cards', corpo); const j = r && r.j; const id = j && (j._id || j.id || (j.card && (j.card._id || j.card.id)) || (j.data && (j.data._id || j.data.id)));
           if (r && r.http >= 200 && r.http < 300 && id) { C[h] = { id: String(id), st: e, t: ag, nome }; } else { C[h] = Object.assign({}, c, { erroT: ag, erro: 'criar: ' + (r && (r.http || r.erro)) + ' ' + String((j && (j.message || j.error)) || (r && r.txt) || '').slice(0, 80) }); }
@@ -2383,7 +2386,7 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
                  (b) pedido do mesmo telefone marcado 'não mexer' → não mexe; (c) gente (atendente) escreveu nessa conversa nas últimas 3 h → não atropela. */
               { let g15 = ''; try { const NM15 = GM_getValue('nao_mexer', {}) || {}; const k15 = Object.keys(M).find(k => M[k] && String(M[k].fone || '').slice(-8) === String(it.fone).slice(-8) && NM15[k]); if (k15) g15 = 'pedido marcado não mexer';
                   if (!g15) { const rc15 = await zrReq('GET', '/api/v2/conversations/' + it.cv); const c15 = (rc15 && rc15.j && (rc15.j.conversation || rc15.j)) || {}; const st15 = String(c15.stageId || (c15.card && c15.card.stageId) || '');
-                    const NOM15 = { [CRM1329.st[3]]: 'Simulação enviada', [CRM1329.st[4]]: 'Link enviado', [CRM1329.st[5]]: 'Assinou', [CRM1329.st[6]]: 'Falta desbloqueio/anuência', [CRM1329.st[7]]: 'Pago' }; if (NOM15[st15]) g15 = 'card em "' + NOM15[st15] + '"'; }
+                    const NOM15 = { [CRM1329.st[3]]: 'Simulação enviada', [CRM1329.st[4]]: 'Link enviado', [CRM1329.st[5]]: 'Assinou', [CRM1329.st[6]]: 'Falta desbloqueio/anuência', [CRM1329.st[7]]: 'Pago' }; if (NOM15[st15]) g15 = 'card em "' + NOM15[st15] + '"'; if (!g15) { const et15 = (c15.etiquetas || c15.labels || []).map(e => String((e && e._id) || e)); if (et15.includes('6b08ec6a6cadf2616f61e8eb')) g15 = 'etiqueta 01 D (fechou negócio)'; else if (et15.includes('6b08ec73be905675ceed9e6b')) g15 = 'etiqueta Precisa de gente'; } }
                   if (!g15) { const rm15 = await zrReq('GET', '/api/v2/conversations/' + it.cv + '/messages'); const ms15 = (rm15 && rm15.j && rm15.j.messages) || []; const hum15 = ms15.some(m => m && m.autor && !/^(usuario|system|bot|robo)$/i.test(String(m.autor)) && !m.isRemoved && Date.now() - (Date.parse(m.createdAt) || 0) < 3 * 3600000 && !/[\u2063]/.test(String(m.message || m.text || m.content || ''))); if (hum15) g15 = 'atendente conversou nas últimas 3 h'; }
                 } catch (e) {} if (g15) { anota('gente', '14.15: ' + g15 + ' → não mando mensagem automática'); continue; } }
               /* 12.62: resposta na hora (antes das buscas), uma vez por conversa */
