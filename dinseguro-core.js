@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '14.43';
+  const VERSAO = '14.44';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -1711,6 +1711,27 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
   let ok1285 = 0; let nuvemDono1285 = async () => false;
   const nuvemFone1280 = f => { const N = nuvem1280(); return !!(N && Array.isArray(N.fones) && N.fones.map(f13_1280).includes(f13_1280(f))); };
   /* 14.41: em QUALQUER aba do robô (o agente da ronda usa a aba dele do Botmaker): dinsZrHist('<conversa atual do Zap>', ['<ids do contact_history>']) guarda as conversas antigas do número e põe na fila o PDF completo — a aba do Zap gera e salva na pasta do cliente */
+  /* 14.44 (Stefany 30/11 20:55: 'cliente com portabilidade em andamento no C6 — o fluxo de cadência de portabilidade tem que ser executado, começando hoje como D1, pelo WhatsApp Web'): RÉGUA DA PORTABILIDADE (PADRAO-PORTABILIDADE-REGUA-5-DIAS-24-11) pelo WhatsApp Web deste Chrome.
+     dinsReguaPort('5514996205332', 'Israel', 'Caixa', '2026-11-30') → D1 = o dia de início (já mandado à mão), D2 a D5 nos dias úteis seguintes, às 10h, pela fila do WhatsApp Web (caso 'aviso', sem custo).
+     dinsReguaPortParar('<fone>') → para (cliente respondeu com oferta do banco, desistiu ou a portabilidade foi paga). dinsReguaPortVer() → lista. */
+  try { const W44 = (typeof unsafeWindow !== 'undefined') ? unsafeWindow : window; const k44 = 'regua_port1444';
+    const util44 = d => { const w = d.getDay(); return w !== 0 && w !== 6; };
+    const diaN44 = (ini, hoje) => { const a = new Date(ini + 'T12:00:00'); const b = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate(), 12); if (b < a) return 0; let n = 1; const c = new Date(a); while (c < b) { c.setDate(c.getDate() + 1); if (util44(c)) n++; } return util44(b) ? n : 0; };
+    const txt44 = (d, nome, banco) => ({
+      2: nome + ', uma dica importante 💡\n\nSe você mesmo pedir a liberação para a ' + banco + ', ela pode sair antes do prazo.\n\nQuer que eu te explique como pedir?\n\nResponde *SIM* 👇',
+      3: nome + ', tudo certo por aí? 😊\n\nDaqui a 3 meses eu já faço a primeira revisão do seu contrato, para ver se sai um valor novo para você.\n\nTudo pelo WhatsApp, sem sair de casa.\n\nAlguma dúvida até aqui?',
+      4: nome + ', falta pouco! ⏳\n\nSe a ' + banco + ' te ofereceu alguma coisa, me manda aqui antes de responder.\n\nEu comparo e te ajudo a decidir o melhor 🤝\n\nTe procuraram? 👇',
+      5: nome + ', hoje termina o prazo da ' + banco + '! 🎉\n\nAssim que o contrato for liberado, eu te aviso aqui na hora.\n\nEstou acompanhando de perto.\n\nTe procuraram com alguma proposta? 👇' })[d] || '';
+    W44.dinsReguaPort = (fone, nome, banco, ini) => { const f = String(fone || '').replace(/\D/g, ''); if (!/^55\d{10,11}$/.test(f) || !nome || !banco || !/^\d{4}-\d{2}-\d{2}$/.test(String(ini || ''))) return 'dados inválidos'; const L = GM_getValue(k44, []) || []; const i = L.findIndex(x => x.fone === f); const r = { fone: f, nome: String(nome), banco: String(banco), ini: String(ini), feitos: { 1: Date.now() }, parada: 0, t: Date.now() }; if (i >= 0) L[i] = Object.assign(L[i], r, { feitos: L[i].feitos || r.feitos }); else L.push(r); GM_setValue(k44, L); return 'ok: régua de ' + nome + ' começando ' + ini + ' (D1); D2–D5 nos dias úteis seguintes às 10h pelo WhatsApp Web'; };
+    W44.dinsReguaPortParar = fone => { const f = String(fone || '').replace(/\D/g, ''); const L = GM_getValue(k44, []) || []; L.forEach(x => { if (x.fone === f) x.parada = Date.now(); }); GM_setValue(k44, L); return 'parada'; };
+    W44.dinsReguaPortVer = () => (GM_getValue(k44, []) || []).map(x => ({ nome: x.nome, fone: '…' + x.fone.slice(-4), banco: x.banco, ini: x.ini, feitos: Object.keys(x.feitos || {}).join(','), parada: x.parada ? new Date(x.parada).toLocaleString('pt-BR') : '' }));
+    setInterval(() => { try { if (!/botmaker/.test(location.host)) return; const ag = Date.now(); const D = GM_getValue('regua1444_dono', null); const eu = W44.__ab1444 = W44.__ab1444 || Math.random().toString(36).slice(2, 8); if (D && D.aba !== eu && ag - (+D.t || 0) < 3 * 60000) return; GM_setValue('regua1444_dono', { aba: eu, t: ag });
+        const hoje = new Date(); const h = hoje.getHours(); if (h < 10 || h >= 20) return; const L = GM_getValue(k44, []) || []; let mud = false;
+        for (const x of L) { if (!x || x.parada) continue; const d = diaN44(x.ini, hoje); if (d < 2 || d > 5) continue; x.feitos = x.feitos || {}; if (x.feitos[d]) continue; const tx = txt44(d, x.nome, x.banco); if (!tx) continue;
+          const f = GM_getValue('wa_fila', []) || []; f.push({ hash: 'REGUAPORT_' + x.fone + '_D' + d, criado: ag, estado: 'pendente', fone: x.fone, caso: 'aviso', tipoAviso: 'regua_port_' + x.fone + '_' + d, nome: x.nome, quem: 'régua portabilidade 14.44', texto: tx }); GM_setValue('wa_fila', f);
+          x.feitos[d] = ag; mud = true; try { diario(x.nome, '14.44: régua da portabilidade — D' + d + ' na fila do WhatsApp Web'); } catch (e) {} }
+        if (mud) GM_setValue(k44, L); } catch (e) {} }, 60000);
+  } catch (e) {}
   try { window.dinsChamaVer = () => GM_getValue('chama_ok1442', null); } catch (e) {}   /* 14.42: a nuvem registrou a última chamada do robô? */
   try { window.dinsZrHist = (cv, ids) => { if (!/^[0-9a-f]{24}$/.test(String(cv || ''))) return 'conversa inválida'; const L = (Array.isArray(ids) ? ids : []).map(String).filter(x => /^[0-9a-f]{24}$/.test(x) && x !== String(cv)).slice(0, 15); const H = GM_getValue('zr_hist1440', {}) || {}; H[cv] = { ids: [...new Set([...((H[cv] || {}).ids || []), ...L])].slice(0, 15), t: Date.now() }; GM_setValue('zr_hist1440', H); const Q = GM_getValue('zr_pdf_fila', []) || []; if (!Q.some(z => z.cv === String(cv) && z.motivo === 'historico')) { Q.push({ cv: String(cv), motivo: 'historico', t: Date.now() }); GM_setValue('zr_pdf_fila', Q); } return 'ok: ' + H[cv].ids.length + ' conversa(s) antiga(s) guardada(s); o PDF completo sai pela aba do Zap em até 1 min'; }; } catch (e) {}
   try { window.dinsZrNuvem = cfg => { if (cfg !== undefined) GM_setValue('zr_nuvem', cfg); const N = GM_getValue('zr_nuvem', null); return N ? { base: N.base, fones: N.fones, seg: N.seg ? '(ok)' : '' } : 'desligado'; }; } catch (e) {}
