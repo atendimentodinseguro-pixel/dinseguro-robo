@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '14.09';
+  const VERSAO = '14.10';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -1165,6 +1165,20 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
     if (!/^\/api\//.test(String(caminho))) return res({ erro: 'caminho inválido' });
     try { GM_xmlhttpRequest({ method: metodo, url: 'https://api.zapresponder.com.br' + caminho, timeout: 30000, headers: { Authorization: 'Bearer ' + tk, 'Content-Type': 'application/json', Accept: 'application/json' }, data: corpo ? JSON.stringify(corpo) : undefined,
       onload: r => { let j = null; try { j = JSON.parse(r.responseText); } catch (e) {} res({ http: r.status, j, txt: j ? '' : String(r.responseText || '').slice(0, 300) }); }, onerror: () => res({ erro: 'sem resposta' }), ontimeout: () => res({ erro: 'demorou' }) }); } catch (e) { res({ erro: e.message }); } }); }
+  /* 14.10 (Stefany 30/11 15:35, autorização escrita: 'Autorizo o robô a criar as respostas rápidas do Botmaker no Zap Responder usando o token da API do Zap'):
+     importa as respostas rápidas do Botmaker para o Zap pela API oficial do Zap (token do robô). dinsZrQRTeste() testa; dinsZrQRImporta(true) só conta; dinsZrQRImporta() cria as que faltam. */
+  try { const W1410 = (typeof unsafeWindow !== 'undefined') ? unsafeWindow : window; const DEP1410 = ['50e4da12-4d33-4be2-962c-7215e0d46be4', '421cdbfa-edc7-459e-98d2-1ca034317598', 'c33f81cc-1585-41ae-ab84-eb39d9a51f38', '94edb943-a74a-4bce-9673-07a160148182', 'aba62f5d-8fea-44f5-830a-131a49665d5b'];
+    const CAM1410 = ['/api/v2/quick-replies', '/api/v2/quick_replies', '/api/v2/chat/quick-replies'];
+    W1410.dinsZrQRTeste = async () => { const out = {}; for (const c of CAM1410) { const r = await zrReq('GET', c); out[c] = (r.http || r.erro) + ' ' + JSON.stringify(r.j || r.txt || '').slice(0, 160); } return out; };
+    W1410.dinsZrQRImporta = async (soContar, caminho) => { const cam = caminho || CAM1410[0];
+      const dados = await new Promise(res => GM_xmlhttpRequest({ method: 'GET', url: 'https://raw.githubusercontent.com/atendimentodinseguro-pixel/dinseguro-robo/main/zap-respostas-rapidas.json?t=' + Date.now(), onload: r => { try { res(JSON.parse(r.responseText)); } catch (e) { res(null); } }, onerror: () => res(null) }));
+      if (!Array.isArray(dados)) return { erro: 'não li a lista' };
+      const ex = new Set(); try { let pg = 1; while (pg < 60) { const r = await zrReq('GET', cam + '?page=' + pg + '&limit=100'); const it = (r.j && (r.j.items || r.j.data || (Array.isArray(r.j) ? r.j : []))) || []; it.forEach(x => ex.add(String(x.title || '').toLowerCase())); if (it.length < 100) break; pg++; } } catch (e) {}
+      const falta = dados.filter(x => !ex.has(String(x.title).toLowerCase())); if (soContar) return { lista: dados.length, jaExistem: ex.size, faltam: falta.length };
+      const st = { ok: 0, erro: 0, ultErro: '' }; W1410.__qr1410 = st;
+      for (const x of falta) { const r = await zrReq('POST', cam, { title: x.title, blocks: x.blocks, departmentIds: DEP1410 }); if (r.http >= 200 && r.http < 300) st.ok++; else { st.erro++; st.ultErro = x.title + ': ' + (r.http || r.erro) + ' ' + JSON.stringify(r.j || r.txt || '').slice(0, 200); if (st.erro >= 5 && !st.ok) break; } await new Promise(z => setTimeout(z, 350)); }
+      st.fim = new Date().toTimeString().slice(0, 5); return st; };
+  } catch (e) {}
   try { const W0 = (typeof unsafeWindow !== 'undefined') ? unsafeWindow : window;
     W0.dinsZrTem = () => !!GM_getValue('zr_api_token', '');
     W0.dinsZrGet = p => /^\/api\/(departamento\/all|whatsapp\/[\w-]+$|atendentes|etiquetas|contatos(\/phone\/\d+)?$|v2\/conversations\/|conversa\/findByAtendente\?|conversation\/tabsCount\?)/.test(String(p)) ? zrReq('GET', p) : Promise.resolve({ erro: 'caminho não liberado' });   // só leitura
