@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '14.28';
+  const VERSAO = '14.29';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -2166,6 +2166,29 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
     const lote63 = async txt => { const fones = [...new Set(String(txt || '').split(/[\s,;]+/).map(t => t.replace(/\D/g, '')).filter(d => d.length >= 10).map(d => d.startsWith('55') && d.length >= 12 ? d : '55' + d))]; const res = { ok: 0, falhou: [] }; for (const f of fones) { let cv = ''; for (const v of [f, f.length === 13 ? f.slice(0, 4) + f.slice(5) : f.slice(0, 4) + '9' + f.slice(4)]) { try { const r = await WZ.dinsZrGet('/api/v2/conversations/chatId/' + v); const c = r && r.j && r.j.conversation; if (c && c._id) { cv = String(c._id); break; } } catch (e) {} } if (!cv) { res.falhou.push(f.slice(-4) + ' (sem conversa)'); continue; } const r = await pdfDe63(cv, 'lista'); if (r && r.ok) res.ok++; else res.falhou.push(f.slice(-4) + ' (' + String((r && r.erro) || 'erro').slice(0, 30) + ')'); await new Promise(z => setTimeout(z, 1200)); } return res; };
     // automático: a aba [ATENDIMENTO] põe na fila 'zr_pdf_fila' quem ASSINOU e quem teve a proposta PAGA; aqui cada um vira PDF
     setInterval(async () => { try { const Q = GM_getValue('zr_pdf_fila', []) || []; if (!Q.length || ocupPdf63) return; const j = Q[0]; const r = await pdfDe63(j.cv, j.motivo); const Q2 = GM_getValue('zr_pdf_fila', []) || []; const k = Q2.findIndex(z => z.cv === j.cv && z.motivo === j.motivo); if (k >= 0) { if ((r && r.ok) || (+Q2[k].tent || 0) >= 2) Q2.splice(k, 1); else Q2[k].tent = (+Q2[k].tent || 0) + 1; GM_setValue('zr_pdf_fila', Q2); } } catch (e) {} }, 45000);
+    /* 14.29: a fila do Botmaker ('bm_pdf_fila', montada por F.dinsBmBaixarConversa na aba do Botmaker) é salva AQUI, na mesma pasta do Zap */
+    const baixa1429 = url => new Promise(res => { try { GM_xmlhttpRequest({ method: 'GET', url, responseType: 'blob', timeout: 120000, onload: r => res(r.status >= 200 && r.status < 300 && r.response && r.response.size ? r.response : null), onerror: () => res(null), ontimeout: () => res(null) }); } catch (e) { res(null); } });
+    const MES1429 = { janeiro: '01', fevereiro: '02', 'março': '03', marco: '03', abril: '04', maio: '05', junho: '06', julho: '07', agosto: '08', setembro: '09', outubro: '10', novembro: '11', dezembro: '12' };
+    const nomeSessao1429 = lab => { const m = String(lab || '').toLowerCase().match(/(\d{1,2}) de ([a-zç]+) de (\d{4})\s*(\d{1,2}):(\d{2})/); return m ? m[3] + '-' + (MES1429[m[2]] || '00') + '-' + m[1].padStart(2, '0') + ' ' + m[4].padStart(2, '0') + 'h' + m[5] : limpaNome63(lab).slice(0, 30); };
+    let ocup1429 = false;
+    const salvaBm1429 = async job => { if (!(await pastaOk63(false))) return { erro: 'pasta "ZAP RESPONDER" sem permissão nesta aba — clicar em Liberar pasta no quadro do PDF' };
+      const p2 = n => String(n).padStart(2, '0'); const ag = new Date(); const mes = ag.getFullYear() + '-' + p2(ag.getMonth() + 1); const dia = p2(ag.getDate()) + '-' + p2(ag.getMonth() + 1) + '-' + ag.getFullYear();
+      const fone = String(job.fone || '').replace(/\D/g, ''); const pasta = [limpaNome63(job.nome || 'Cliente').slice(0, 26).trim(), fone || job.h, job.cpf && job.cpf.length === 11 ? 'CPF ' + job.cpf : 'sem CPF', job.proposta ? 'Proposta ' + limpaNome63(job.proposta).slice(0, 12) : 'sem proposta'].join(' - ').slice(0, 86).trim();
+      const dM = await PASTA63.getDirectoryHandle(mes, { create: true }); const dD = await dM.getDirectoryHandle(dia, { create: true }); const d = await dD.getDirectoryHandle(pasta, { create: true });
+      const grava = async (dir, nm, blob) => { try { const fh = await dir.getFileHandle(nm, { create: true }); const w = await fh.createWritable(); await w.write(blob); await w.close(); return true; } catch (e) { return false; } };
+      const existe = async (dir, nm) => { try { const fh = await dir.getFileHandle(nm, { create: false }); return (await fh.getFile()).size > 0; } catch (e) { return false; } };
+      const res = { pdf: { ok: 0, ja: 0, falhou: 0 }, arq: { ok: 0, ja: 0, falhou: 0 }, onde: mes + ' / ' + dia + ' / ' + pasta };
+      for (const pf of (job.pdfs || [])) { const nm = 'Conversa Botmaker ' + nomeSessao1429(pf.label) + '.pdf'; if (await existe(d, nm)) { res.pdf.ja++; continue; } const bl = await baixa1429(pf.url); if (bl && (await grava(d, nm, bl))) res.pdf.ok++; else res.pdf.falhou++; }
+      const dA = await d.getDirectoryHandle('Arquivos', { create: true }); let n = 0;
+      for (const mi of (job.midias || []).slice(0, 150)) { n++; const dq = new Date(mi.quando || Date.now()); const bruto = String(mi.nome || 'arquivo'); const mx = bruto.match(/\.([A-Za-z0-9]{2,5})$/); const ext = mx ? '.' + mx[1].toLowerCase() : ({ image: '.jpg', audio: '.ogg', video: '.mp4', file: '.pdf' }[mi.tipo] || ''); const base = limpaNome63(mx ? bruto.slice(0, -mx[0].length) : bruto).slice(0, 15);
+        const nm = (p2(dq.getDate()) + '-' + p2(dq.getMonth() + 1) + ' ' + p2(dq.getHours()) + 'h' + p2(dq.getMinutes()) + ' ' + (mi.cli ? 'cli' : 'nos') + ' ' + p2(n) + ' ' + base).trim() + ext;
+        if (await existe(dA, nm)) { res.arq.ja++; continue; } const bl = await baixa1429(mi.url); if (bl && (await grava(dA, nm, bl))) res.arq.ok++; else res.arq.falhou++; }
+      return Object.assign({ ok: 1 }, res); };
+    setInterval(async () => { try { if (ocup1429 || ocupPdf63) return; const Q = GM_getValue('bm_pdf_fila', []) || []; if (!Q.length) return; ocup1429 = true; const job = Q[0]; let r = null; try { r = await salvaBm1429(job); } catch (e) { r = { erro: String((e && e.message) || e).slice(0, 100) }; }
+        const Q2 = GM_getValue('bm_pdf_fila', []) || []; const k = Q2.findIndex(z => z.id === job.id); if (k >= 0 && (r.ok || (+Q2[k].tent || 0) >= 2)) Q2.splice(k, 1); else if (k >= 0) Q2[k].tent = (+Q2[k].tent || 0) + 1; GM_setValue('bm_pdf_fila', Q2);
+        const RS = GM_getValue('bm_pdf_res', []) || []; RS.push({ t: Date.now(), h: job.h, nome: job.nome, motivo: job.motivo, sessoes: job.sessoes, semLink: (job.semLink || []).length, r }); GM_setValue('bm_pdf_res', RS.slice(-40));
+        try { if (r && r.ok && typeof window.dinsPdfOk === 'function') window.dinsPdfOk(job.h, 'Botmaker: ' + r.onde); } catch (e) {}
+      } catch (e) {} finally { ocup1429 = false; } }, 30000);
     pastaOk63(false);
     // ---- quadro
     const esc56 = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -2780,6 +2803,35 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
       try { GM_xmlhttpRequest({ method: 'GET', url: 'https://api.botmaker.com/v2.0' + path, timeout: 25000, headers: { 'access-token': tk, Accept: 'application/json' },
         onload: r => { let j = null; try { j = JSON.parse(r.responseText); } catch (e) {} res({ http: r.status, j, txt: j ? '' : String(r.responseText || '').slice(0, 300) }); },
         onerror: () => res({ erro: 'sem resposta' }), ontimeout: () => res({ erro: 'demorou' }) }); } catch (e) { res({ erro: e.message }); } });
+    /* 14.29 (Stefany 30/11 19:05–19:09 'no Botmaker também… baixar TODAS as sessões do cliente'): PDF da conversa do Botmaker pelo próprio "Baixar conversa"
+       (um PDF por sessão — o robô clica em cada sessão e pega o link do PDF que o Botmaker gera) + TODOS os arquivos da conversa (fotos, documentos, áudios,
+       vídeos, pela API). A aba do Zap Responder (que já tem a pasta "ZAP RESPONDER" liberada) salva tudo em MÊS / DIA / NOME - telefone - CPF - Proposta,
+       com os arquivos soltos na subpasta "Arquivos" — igual ao Zap. Usar numa aba PRÓPRIA (nunca nas abas fixas): F.dinsBmBaixarConversa(h, {max, motivo}).
+       max: quantas sessões (padrão TODAS; no teste do Rômulo, 3). Ver o resultado: F.dinsBmPdfVer(). */
+    window.dinsBmBaixarConversa = async (h, op) => { op = op || {}; const sl = ms => new Promise(r => setTimeout(r, ms)); try {
+        if (!/^[A-Z0-9]{20}$/.test(String(h))) return { erro: 'hash inválido' };
+        const W = window, D = document; try { window.top.location.hash = '#/chats/' + h; } catch (e) { location.hash = '#/chats/' + h; }
+        let mv = null; for (let i = 0; i < 40 && !mv; i++) { await sl(500); if (String(window.top.location.hash).indexOf(h) < 0) continue; mv = [...D.querySelectorAll('header.chats-toolbar .intent-actions button')].find(b => /more_vert/.test(b.textContent || '')); }
+        if (!mv) return { erro: 'não achei o botão ⋮ do chat' }; await sl(1500); mv.click(); await sl(900);
+        const it = [...D.querySelectorAll('li,[role=menuitem]')].find(e => /Baixar conversa/.test(e.textContent || '')); if (!it) { try { D.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); } catch (e) {} return { erro: 'menu sem "Baixar conversa"' }; }
+        it.click(); let dlg = null, rows = [];
+        for (let i = 0; i < 40; i++) { await sl(500); dlg = [...D.querySelectorAll('[role=dialog],.MuiDialog-paper')].find(e => /Baixar conversa/.test(e.textContent || '')); rows = dlg ? [...dlg.querySelectorAll('li[role=menuitem]')].filter(e => /de \d{4}/.test(e.textContent || '')) : []; if (rows.length) { await sl(1200); rows = [...dlg.querySelectorAll('li[role=menuitem]')].filter(e => /de \d{4}/.test(e.textContent || '')); break; } }
+        if (!dlg) return { erro: 'o painel "Baixar conversa" não abriu' };
+        { let ult = -1; for (let i = 0; i < 20 && rows.length !== ult; i++) { ult = rows.length; const sc = rows.length ? rows[rows.length - 1].closest('ul') : null; if (sc) { sc.scrollTop = sc.scrollHeight; try { rows[rows.length - 1].scrollIntoView({ block: 'end' }); } catch (e) {} } await sl(900); rows = [...dlg.querySelectorAll('li[role=menuitem]')].filter(e => /de \d{4}/.test(e.textContent || '')); } }   // sessões que carregam ao rolar
+        const max = Math.min(rows.length, +op.max || rows.length); const pdfs = []; const antes = new Set(W.performance.getEntriesByType('resource').map(e => e.name));
+        for (const r of rows.slice(0, max)) { const lab = (r.textContent || '').replace(/\s+/g, ' ').replace(/h[áa] .*$/, '').trim(); try { r.scrollIntoView({ block: 'center' }); } catch (e) {} r.click(); let u = null;
+          for (let i = 0; i < 50 && !u; i++) { await sl(400); u = W.performance.getEntriesByType('resource').map(e => e.name).find(n => /cdn\d*\.botmaker\.com\/.*\.pdf\?/.test(n) && !antes.has(n)); }
+          if (u) antes.add(u); pdfs.push({ label: lab.slice(0, 60), url: u || '' }); await sl(300); }
+        try { const x = [...dlg.querySelectorAll('button')].find(b => /close/.test(b.textContent || '')); if (x) x.click(); } catch (e) {}
+        const midias = []; try { let path = '/messages?chat-id=' + h + '&from=' + encodeURIComponent(new Date(Date.now() - 730 * 864e5).toISOString()); for (let p = 0; p < 60 && path; p++) { const r = await window.dinsBmGet(path); const its = (r && r.j && r.j.items) || []; for (const m of its) { const md = m && m.content && m.content.media; if (md && md.url) midias.push({ url: md.url, nome: (md.url.split('/').pop() || '').split('?')[0].slice(-60), quando: Date.parse(m.creationTime) || 0, cli: m.from === 'user' ? 1 : 0, tipo: m.content.type || '' }); } const nx = r && r.j && r.j.nextPage; path = nx ? String(nx).replace(/^https?:\/\/[^/]+(\/v2\.0)?/, '') : ''; } } catch (e) {}
+        midias.sort((a, b) => a.quando - b.quando);
+        const O = GM_getValue('auto_ordens', {}) || {}; const o = O[h] || {}; const R = (GM_getValue('regua', {}) || {})[h] || {};
+        let nome = String(o.nomeReal || o.nome || R.nomeReal || R.nome || op.nome || '').trim();
+        const job = { id: Date.now().toString(36) + '_' + h.slice(0, 5), t: Date.now(), h, nome: nome || h, fone: String(o.fone || R.fone || op.fone || ''), cpf: String(o.cpf || op.cpf || '').replace(/\D/g, ''), proposta: String(o.proposta || op.proposta || ''), motivo: String(op.motivo || 'botao'), pdfs: pdfs.filter(x => x.url), semLink: pdfs.filter(x => !x.url).map(x => x.label), sessoes: rows.length, midias };
+        const Q = GM_getValue('bm_pdf_fila', []) || []; Q.push(job); GM_setValue('bm_pdf_fila', Q.slice(-20));
+        return { ok: 1, sessoesNoBotmaker: rows.length, pdfsPegos: job.pdfs.length, semLink: job.semLink, arquivos: midias.length, fila: job.id, aviso: 'a aba do Zap Responder salva em até 1 min — ver F.dinsBmPdfVer()' };
+      } catch (e) { return { erro: String((e && e.message) || e).slice(0, 120) }; } };
+    window.dinsBmPdfVer = () => ({ fila: (GM_getValue('bm_pdf_fila', []) || []).map(j => j.nome + ' (' + j.pdfs.length + ' PDFs, ' + j.midias.length + ' arquivos)'), feitos: (GM_getValue('bm_pdf_res', []) || []).slice(-10) });
     // 12.04 (Stefany 25/11 12:10 "você tem vários tipos de ronda… corrija para não errar mais"): a API passou a devolver páginas VAZIAS com nextPage antes
     // das conversas (/chats: 5 vazias → 163 na 6ª). Conserto ÚNICO para TODAS as rondas e leituras: o dinsBmGet pula sozinho as páginas vazias (até 40)
     // e devolve a primeira página com itens (com o nextPage dela). Quem lia só a 1ª página (6384, 6472, 6479, 6486…) volta a enxergar as conversas.
