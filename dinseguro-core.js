@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '13.87';
+  const VERSAO = '13.88';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -2921,7 +2921,7 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
         // mensagem + LINK saem NA HORA pela API do Botmaker, sem depender da tela. Extrato não lido → vigia (igual à 7.71). Falhou 2 vezes → a tela manda.
         // 9.15 (19/11, Oscar: link pronto 3 vezes e não saiu sozinho): um pedido antigo em 'link' esperando a leitura do extrato ('wait') era sempre o PRIMEIRO da lista
         // e dava return — segurava o link de TODOS os outros clientes. Agora quem está em 'wait' é pulado e o próximo link sai.
-        { const oK = Object.values(O).find(x => x && x.tipo === 'cpf' && x.estado === 'link' && !protegido(x.hash) && !x.api879Falhou && !(+x.api879Prox > Date.now()) && /^https?:\/\//.test(String(x.link || '')) && x.liberado && x.parcela && x.prazo && !/undefined/.test(String(x.liberado) + x.parcela + x.prazo) && extrSync(x) !== 'wait' && !(x.in100Pedido && !x.in100 && Date.now() - x.in100Pedido < 10 * 60000));   // 10.68: espera a IN100 até 10 min
+        { const oK = Object.values(O).find(x => x && x.tipo === 'cpf' && x.estado === 'link' && !protegido(x.hash) && !x.api879Falhou && !(+x.api879Prox > Date.now()) && /^https?:\/\//.test(String(x.link || '')) && x.liberado && x.parcela && x.prazo && !/undefined/.test(String(x.liberado) + x.parcela + x.prazo) && extrSync(x) !== 'wait' && !(x.in100Pedido && !x.in100 && Date.now() - x.in100Pedido < 10 * 60000) && travaLivre870('link879_' + x.hash, 3 * 60000));   // 10.68: espera a IN100 até 10 min · 13.88 (Patricia 30/11 12:00: simulação pronta parada 4 min atrás do link do Sebastião com a trava presa — o 'return' segurava a fila inteira): link com trava presa é pulado
           let pula1289 = false; try { pula1289 = !!(oK && (extrSync(oK) === 'wait' || await window.dinsBotAtivo(oK.hash))); } catch (e) { pula1289 = true; }   /* 12.89 (27/11 15:40: simulações do Zap paradas 15 min): link esperando o bot do Botmaker dava return e segurava TODAS as simulações de trás → agora só pula */
           if (oK && !pula1289) { const exK = extrSync(oK);   /* 9.28: proposta pronta; o link sai quando o bot do Botmaker parar */
             if (exK) { oK.estado = 'com_margem'; oK.resumo = (oK.resumo || '') + ' · ⛔ proposta gravada, mas o cliente mandou ARQUIVO (extrato) → vigia confere a margem antes de mandar o link (7.71)'; GM_setValue('auto_ordens', O); diario(oK.nomeReal || oK.nome || '', '⛔ mandou extrato → link NÃO enviado; vigia lê o extrato (7.71)'); return; }
