@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '13.76';
+  const VERSAO = '13.77';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -2634,10 +2634,10 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
           { try {   /* 11.52 (Stefany 24/11 08:51–08:52, 'todo dia pede CPF de quem já mandou'): o flow do Botmaker pede o CPF de novo a quem volta (Zequinha, Solange…). O robô avisa que não precisa e reabre a consulta. */
             const pede1152 = [...ms].reverse().find(k => k.from !== 'user' && /informe o seu CPF|forne[çc]a o seu CPF/i.test(txt1077(k)));
             const tP1152 = pede1152 ? Date.parse(pede1152.creationTime) : 0;
-            if (pede1152 && ag - tP1152 < 3 * 3600000 && ag - tP1152 > 60000 && !(FX[h] && +FX[h].cpfDup >= tP1152) && !ms.some(k => k.from === 'user' && Date.parse(k.creationTime) > tP1152 && /\d{3}\.?\d{3}\.?\d{3}-?\d{2}/.test(txt1077(k)))) {
+            if (pede1152 && ag - tP1152 < 3 * 3600000 && ag - tP1152 > 60000 && !(FX[h] && +FX[h].cpfDup >= tP1152) && (() => { const D77 = GM_getValue('cpfdup1377', {}) || {}; return !(D77[h] && (+D77[h] >= tP1152 || ag - +D77[h] < 24 * 3600000)); })() && !ms.some(k => k.from !== 'user' && Date.parse(k.creationTime) > tP1152 && /N[ãa]o precisa digitar o CPF de novo/i.test(txt1077(k))) &&   /* 13.77 (Stefany 30/11 11:14, Renato 5521982961225: recebeu 'Não precisa digitar o CPF de novo' a cada 17 min das 19:14 às 21:15 — a marca ficava só na memória da aba): 1 vez só por pedido do flow e no máximo 1 por dia, gravado para todas as abas, e nunca se o aviso já está na conversa */  !ms.some(k => k.from === 'user' && Date.parse(k.creationTime) > tP1152 && /\d{3}\.?\d{3}\.?\d{3}-?\d{2}/.test(txt1077(k)))) {
               let c1152 = String((o && o.cpf) || ((x.variables || {}).CPF) || '').replace(/\D/g, '');
               if (c1152.length !== 11) { const ku = ms.find(k => k.from === 'user' && Date.parse(k.creationTime) < tP1152 && /(^|\D)\d{3}\.?\d{3}\.?\d{3}-?\d{2}(\D|$)/.test(txt1077(k))); c1152 = ku ? (txt1077(ku).match(/\d{3}\.?\d{3}\.?\d{3}-?\d{2}/) || [''])[0].replace(/\D/g, '') : ''; }
-              if (c1152.length === 11) { FX[h] = Object.assign(FX[h] || {}, { cpfDup: ag }); const ativo = o && /^(nova|consultando|ficha_ok|digitando|simulada|sim_enviada|sim_resp|link|feito|gravada|gravando|pronto|com_margem)$/.test(String(o.estado || '')) && ag - (+o.t || 0) < 3 * 864e5;
+              if (c1152.length === 11) { FX[h] = Object.assign(FX[h] || {}, { cpfDup: ag }); try { const D77 = GM_getValue('cpfdup1377', {}) || {}; for (const q in D77) if (ag - +D77[q] > 3 * 864e5) delete D77[q]; D77[h] = ag; GM_setValue('cpfdup1377', D77); } catch (e77) {} const ativo = o && /^(nova|consultando|ficha_ok|digitando|simulada|sim_enviada|sim_resp|link|feito|gravada|gravando|pronto|com_margem)$/.test(String(o.estado || '')) && ag - (+o.t || 0) < 3 * 864e5;
                 const pn = (() => { const p0 = String((o && o.nomeReal) || '').trim().split(/\s+/)[0] || ''; return p0 ? p0[0].toUpperCase() + p0.slice(1).toLowerCase() : ''; })();
                 if (!o || ativo || ag - (+o.t || 0) > 3 * 864e5) { try { await bmEnviarTexto(h, 'Não precisa digitar o CPF de novo' + (pn ? ', ' + pn : '') + ' 😊 Já tenho ele aqui e ' + (ativo ? 'já estou cuidando da sua proposta' : 'estou conferindo o seu benefício') + '. Em poucos minutos te mando a resposta 🤝'); } catch (e) {}
                   if (!ativo) { try { if (typeof ordemDoCpfServidor === 'function') ordemDoCpfServidor(h, nome, c1152, '11.52: o flow pediu o CPF de novo'); } catch (e) {} }
