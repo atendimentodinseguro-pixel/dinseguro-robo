@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '14.26';
+  const VERSAO = '14.27';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -4660,7 +4660,11 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
     // 4.18 — fase da esteira do banco (lida pela aba do New Corban em ?p=propostas)
     const faseEsteira = x => {
       if (!x || !x.link) return null;
-      const E = gmCache('esteira', {}) || {}; const e = E['L:' + x.link]; if (!e) return null;   // 7.16: cache
+      const E = gmCache('esteira', {}) || {}; let e = E['L:' + x.link];   // 7.16: cache
+      /* 14.26 (Stefany 30/11 18:53 'consultar direto no banco se o cliente formalizou', teste André 834075074): proposta do Daycoval feita no portal não está no New Corban → a fase vem da esteira do PORTAL Daycoval (esteira_dc2, lida a cada 10 min na aba Minhas Propostas), pelo número da proposta do pedido */
+      if (!e) { try { const O26 = gmCache('auto_ordens', {}) || {}; let o26 = O26[x.hash]; if (!(o26 && o26.link === x.link)) o26 = Object.values(O26).find(z => z && z.link === x.link) || o26; const pr26 = String((o26 && o26.proposta) || '').replace(/\D/g, ''); const D26 = gmCache('esteira_dc2', {}, 30000) || {}; const d26 = pr26 && D26[pr26];
+          if (d26 && Date.now() - (+d26.t || 0) < 2 * 864e5) e = { real: (String(d26.st || '') + ' ' + String(d26.leg || '')).trim(), statusBanco: '', status: '', banco: 'DAYCOVAL', t: d26.t, nome: (o26 && (o26.nomeReal || o26.nome)) || '', video: '' }; } catch (e26) {} }
+      if (!e) return null;
       const t = (e.real + ' ' + e.statusBanco + ' ' + e.status).toUpperCase();
       let fase = 'andamento', acao = '';
       if (/PAG[OA]\b|INTEGRAD|FINALIZAD|CONCRETIZ/.test(t)) { fase = 'pago'; }
