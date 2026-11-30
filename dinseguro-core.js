@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '14.24';
+  const VERSAO = '14.25';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -4682,7 +4682,7 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
     window.dinsEsteiraC6 = () => ({ atualizado: (GM_getValue('esteira_c62_t', 0) ? new Date(GM_getValue('esteira_c62_t', 0)).toTimeString().slice(0, 5) : ''), propostas: GM_getValue('esteira_c62', {}) || {} });   /* 12.33 */
     window.dinsFaseDoLink = link => link ? faseEsteira({ link }) : null;   // 11.41
     // 11.40: cliente que JÁ ASSINOU — o vigia avisa o robô (dinsAssinou) e o robô também deduz pela esteira / aprovado90 / pós-pagamento
-    window.dinsJaAssinou = h => { try { const x = RG()[h] || {}; if (x.assinouT) return 'vigia marcou assinado'; const A = GM_getValue('aprovado90', {}) || {}; if (A[h]) return 'aprovado (dinsAprovado90)'; const P = GM_getValue('pos_pago', {}) || {}; if (P[h]) return 'pago'; const fe = faseEsteira(x); if (fe && !['não assinou', 'andamento'].includes(fe.fase)) return 'esteira: ' + fe.fase; } catch (e) {} return ''; };
+    window.dinsJaAssinou = h => { try { const x = RG()[h] || {}; if (x.assinouT) return 'vigia marcou assinado'; const A = GM_getValue('aprovado90', {}) || {}; if (A[h]) return 'aprovado (dinsAprovado90)'; const P = GM_getValue('pos_pago', {}) || {}; if (P[h]) return 'pago'; let fe = faseEsteira(x); if (!fe) { const o25 = (GM_getValue('auto_ordens', {}) || {})[h]; if (o25 && /^https?:\/\//.test(String(o25.link || ''))) fe = faseEsteira({ link: o25.link, hash: h }); }   /* 14.25 (Stefany 30/11 18:47, Vanda 5567999100440 Zap: assinou a FACTA e o PDF da conversa não saiu sozinho — cliente do Zap não tem régua do Botmaker, então dinsJaAssinou nunca via a esteira): sem régua → olha a esteira pelo link do pedido */ if (fe && !['não assinou', 'andamento', 'recusada'].includes(fe.fase) && !/cancel|reprov|recus/i.test(String(fe.real || ''))) return 'esteira: ' + fe.fase; } catch (e) {} return ''; };
     window.dinsAssinou = (h, nota) => { const r = RG(); const x = r[h]; if (!x) return 'sem régua para ' + h; x.assinouT = Date.now(); (x.hist = x.hist || []).push(hhmm(Date.now()) + ' vigia: cliente já assinou' + (nota ? ' — ' + nota : '') + ' → sem cobrança de link (11.40)'); (x.toques || []).forEach(q => { if (!q.feito) { q.feito = Date.now(); q.st = 'pulado (já assinou — 11.40)'; } }); gravaRG(r); try { desenharRegua(); } catch (e) {} return 'ok'; };
     // 4.86: ao carregar, o último desfecho/ordem OK (feito antes da 4.83) e as ordens automáticas terminadas também contam como resolvidas
     setTimeout(() => { try {
