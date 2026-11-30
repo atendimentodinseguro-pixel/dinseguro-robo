@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '13.85';
+  const VERSAO = '13.86';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -1574,6 +1574,14 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
   const PRAZO1095 = /90\s*dias|noventa dias|depois dos? \d+ dias|por volta d[eo] \d{1,2}\/\d{1,2}|(desbloque\w*|libera\w*|cai|pagamento)[^.!?\n]{0,60}\b\d{1,2}\/\d{1,2}\b|\b\d{1,2}\/\d{1,2}\b[^.!?\n]{0,40}(desbloque\w*|libera\w*)|desbloque\w* (acontece|sai|é feito) sozinho|concedido em|prazo vence|benef[ií]cio novo/i;
   const SMS1103 = /\bSMS\b|autoriz\w* (a |da )?consulta|autoriza[çc][ãa]o de consulta/i;   // 11.03: NUNCA pedir SMS/autorização de consulta ao cliente (Stefany 23/11 12:10)
 const ATALHO1352 = t => /^\s*\*?(\[Dinseguro\]|\u2063)?\*?\s*\/[A-Za-z0-9_]+(\s*\|\s*\w+)?\s*$/.test(String(t || ''));   /* 13.52 (Stefany 29/11 12:37, Tatiana: '/golpe_medo' saiu ESCRITO para o cliente — 'não cometa mais esses erros'): texto que é só um atalho nunca sai como mensagem; resposta rápida vai pela fila (dinsFilaVigia, atalhos) */
+/* 13.86 (Stefany 30/11 11:48 'assinou com menos de 90 dias de DDB → a mensagem do prazo que vai receber'): data do pagamento = DDB + 91 dias corridos; sábado, domingo ou feriado NACIONAL → próximo dia útil (PADRAO-DATA-DE-PAGAMENTO-90-DIAS) */
+globalThis.__dataPag1386 = ddbS => { try { const m = String(ddbS || '').match(/(\d{2})\/(\d{2})\/(\d{4})/); if (!m) return null; const d = new Date(+m[3], +m[2] - 1, +m[1]); d.setDate(d.getDate() + 91); const venc = new Date(d);
+    const pascoa = y => { const a = y % 19, b = Math.floor(y / 100), c = y % 100, dd = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - dd - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, mm = Math.floor((a + 11 * h + 22 * l) / 451), mes = Math.floor((h + l - 7 * mm + 114) / 31), dia = ((h + l - 7 * mm + 114) % 31) + 1; return new Date(y, mes - 1, dia); };
+    const feriado = x => { const md = (x.getMonth() + 1) + '-' + x.getDate(); if (['1-1', '4-21', '5-1', '9-7', '10-12', '11-2', '11-15', '11-20', '12-25'].includes(md)) return true; const sx = pascoa(x.getFullYear()); sx.setDate(sx.getDate() - 2); return sx.toDateString() === x.toDateString(); };
+    while (d.getDay() === 0 || d.getDay() === 6 || feriado(d)) d.setDate(d.getDate() + 1);
+    return { data: d, venc, empurrou: d.toDateString() !== venc.toDateString(), dias: Math.floor((Date.now() - new Date(+m[3], +m[2] - 1, +m[1]).getTime()) / 864e5) }; } catch (e) { return null; } };
+globalThis.__msgPrazo1386 = (nm, ddbS) => { const r = globalThis.__dataPag1386(ddbS); if (!r || r.dias >= 91) return ''; const f = d => String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0') + '/' + d.getFullYear(); const sem = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'][r.data.getDay()];
+  return (nm ? nm + ', b' : 'B') + 'oa notícia: a sua proposta está *aprovada* 🎉\n\nO que segura agora é uma regra do INSS: benefício novo fica bloqueado para empréstimo nos primeiros 90 dias. Não é o banco e não é nada que você deixou de fazer.\n\n📅 O seu benefício foi concedido em *' + String(ddbS).match(/\d{2}\/\d{2}\/\d{4}/)[0] + '*' + (r.empurrou ? '. O prazo vence em ' + f(r.venc).slice(0, 5) + ', que não é dia útil, então o valor cai na sua conta na *' + sem + ', ' + f(r.data) + '*.' : ', então o valor cai na sua conta na *' + sem + ', ' + f(r.data) + '*.') + '\n\nÉ só aguardar essa data 🤝 Eu acompanho e te aviso.'; };
 globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {}) || {}; if (A[h]) return 'aprovado90'; if (typeof window.dinsEntrante === 'function' && window.dinsEntrante(h)) return 'entrante'; const o = (GM_getValue('auto_ordens', {}) || {})[h] || {}; const m = String((o.ficha && o.ficha.ddb) || o.ddb || '').match(/(\d{2})\/(\d{2})\/(\d{4})/); if (m && (Date.now() - new Date(+m[3], +m[2] - 1, +m[1]).getTime()) / 864e5 < 91) return 'ddb<91'; } catch (e) {} return ''; };   /* 13.58 (Stefany 29/11 13:09, Rivadal OJQB6U: benefício de 22/10 — o robô cobrou 'só falta o desbloqueio' às 8h; benefício novo NÃO desbloqueia, recebe a data): cobrança de desbloqueio nunca para benefício com menos de 91 dias */
   /* 13.61 (Stefany 29/11, Eduardo 5564999422829 Zap: o agente já tinha combinado R$ 10 mil para amanhã e às 13:37 o robô mandou de novo a simulação de R$ 43 mil): o agente conversou com o cliente DEPOIS que o pedido foi criado (10 min+) ou tem retorno combinado → o robô não manda simulação, toque de simulação nem digita sozinho */
   globalThis.__dinsAgNa1361 = (h, o) => { try { const A = GM_getValue('agfalou1361', {}) || {}; const ta = +A[h] || 0; const ag = Date.now(); const R = GM_getValue('retornos1337', {}) || {}; const r = R[h]; if (r && !r.feito && +r.quando > ag - 3600000) return true; if (!ta || ag - ta > 24 * 3600000) return false; if (!o) { const O = GM_getValue('auto_ordens', {}) || {}; o = O[h]; } const tc = +(o && (o.cpfT || o.t)) || 0; return !tc || ta - tc > 10 * 60000; } catch (e) { return false; } };
@@ -1710,6 +1718,13 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
       let mandou = false;
       for (const h in O) { const o = O[h]; if (!o || !o.zr1251 || !/^https?:\/\//.test(String(o.link || '')) || ag - (+o.t || 0) > 15 * 864e5 || o.desistiu) continue;
         const fe = window.dinsFaseLink1323(o.link, h); const fase = fe && fe.fase;
+        /* 13.86 (Stefany 30/11 11:48): aprovado com benefício NOVO (ENTRANTE / DDB < 91 dias) → uma vez, a mensagem com a DATA em que cai (igual ao Botmaker) */
+        if (/ENTRANTE|DESBLOQ\w* ENTR/i.test(String((fe && fe.real) || '')) || (fase === 'falta desbloquear' && globalThis.__dinsEntr1358 && globalThis.__dinsEntr1358(h))) {
+          if (!o.prazo1386 && !mandou && hh >= 8 && hh < 21) { const pz86 = zrPonte1251(h); const Dd = GM_getValue('ddb_cli', {}) || {}; const c86 = String(o.cpf || '').replace(/\D/g, ''); const d86 = String((o.ficha && o.ficha.ddb) || o.ddb || '') || Dd['C:' + c86] || Dd['C:' + c86.replace(/^0+/, '')] || Dd['C:' + c86.padStart(11, '0')] || '';
+            const nm86 = String(o.nomeReal || o.nome || '').replace(/[^A-Za-zÀ-ÿ ]/g, ' ').trim().split(/\s+/)[0] || ''; const n86 = globalThis.__dinsNomeOk1308(nm86.length >= 3 ? nm86.charAt(0).toUpperCase() + nm86.slice(1).toLowerCase() : '');
+            const tx86 = d86 ? globalThis.__msgPrazo1386(n86, d86) : ''; if (pz86 && tx86 && +pz86.cliT && ag - (+pz86.cliT) < 23 * 3600000) { mandou = true; const O86 = GM_getValue('auto_ordens', {}) || {}; if (O86[h]) { O86[h].prazo1386 = ag; (O86[h].hist = O86[h].hist || []).push(new Date(ag).toTimeString().slice(0, 5) + ' 13.86: aprovado (benefício novo) → data do pagamento no Zap'); GM_setValue('auto_ordens', O86); }
+              zrEnviar1256(h, Object.assign({}, pz86, { cob1329: 1 }), tx86, true).then(() => { try { diario(o.nomeReal || o.nome || '', '📅 aprovado (benefício novo) → data do pagamento no Zap (13.86)'); } catch (e) {} }).catch(e => { try { diario(o.nomeReal || o.nome || '', '⚠️ data do pagamento no Zap não saiu: ' + String(e.message || e).slice(0, 80)); } catch (x) {} }); } }
+          continue; }
         if (fase === 'falta desbloquear' && globalThis.__dinsEntr1358 && globalThis.__dinsEntr1358(h)) continue;   /* 13.58 */
         if (!TX[fase]) { if (S[h] && !S[h].fim) { S[h].fim = ag; S[h].fimPor = fase || '?'; mud = true; } continue; }
         if (!S[h] || S[h].fase !== fase) { S[h] = { nome: String(o.nomeReal || o.nome || '').split(' ')[0], fase, t0: ag, n: 0, ult: 0, log: [] }; mud = true; }
@@ -1717,6 +1732,16 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
         const pz = zrPonte1251(h); if (!pz) continue;
         if (+pz.cliT > Math.max(x.t0, x.ult || 0)) { x.parou = ag; x.log.push({ t: ag, m: 'cliente respondeu → atendimento (sem cobrança)' }); mud = true; continue; }
         try { if (typeof window.dinsEntrante === 'function' && window.dinsEntrante(h)) { x.parou = ag; x.log.push({ t: ag, m: 'benefício entrante → não cobra desbloqueio' }); mud = true; continue; } } catch (e) {}
+        /* 13.86 (Stefany 30/11 11:48 'mais de 90 dias de DDB faz os passos de desbloqueio e anuência'): no Zap ninguém mandava o PASSO A PASSO quando a fase começava (só as cobranças de 30 min em diante) → sai na hora, e as cobranças contam a partir dele */
+        if (!x.ini) { if (x.n > 0 || ag - x.t0 > 30 * 60000) { x.ini = 1; mud = true; }
+          else { if (mandou || hh < 8 || hh >= 21) continue; if (!+pz.cliT || ag - (+pz.cliT) > 23 * 3600000) { x.ini = 1; mud = true; continue; }
+            const nm0i = String(o.nomeReal || o.nome || '').replace(/[^A-Za-zÀ-ÿ ]/g, ' ').trim().split(/\s+/)[0] || ''; const ni = globalThis.__dinsNomeOk1308(nm0i.length >= 3 ? nm0i.charAt(0).toUpperCase() + nm0i.slice(1).toLowerCase() : '');
+            const txi = fase === 'falta desbloquear'
+              ? (ni ? ni + ', d' : 'D') + 'eu tudo certo com a sua assinatura ✅ O banco já aprovou. Agora falta só um passo seu: desbloquear o benefício para empréstimo no Meu INSS. É assim:\n\n1 - Entre no Meu INSS com a sua conta gov.br\n2 - Procure por *desbloquear* e escolha desbloquear o benefício para empréstimo\n3 - Escolha o seu benefício, toque em Desbloquear e confirme\n\nQuando terminar, me manda um print aqui 🙏'
+              : (ni ? ni + ', o' : 'O') + ' desbloqueio deu certo ✅ Agora é o último passo: confirmar o empréstimo no Meu INSS.\n\nEntre no Meu INSS, procure por *empréstimo* e confirme o empréstimo do banco que aparecer lá. Se não achar, me manda um print da tela que eu te mostro onde tocar 🙏';
+            x.ini = ag; x.t0 = ag; x.ult = ag; mud = true; mandou = true; x.log.push({ t: ag, m: 'passo a passo (' + fase + ') — 13.86' });
+            zrEnviar1256(h, Object.assign({}, pz, { cob1329: 1 }), txi, true).then(() => { try { diario(o.nomeReal || o.nome || '', '🔓 passo a passo (' + fase + ') no Zap (13.86)'); } catch (e) {} }).catch(e => { try { const S2 = GM_getValue('zrcob1329', {}) || {}; if (S2[h]) { S2[h].log.push({ t: Date.now(), m: '⚠️ passo a passo não saiu: ' + String(e.message || e).slice(0, 90) }); GM_setValue('zrcob1329', S2); } } catch (x2) {} });
+            continue; } }
         if (mandou || hh < 8 || hh >= 21 || ag < plano(fase, x.t0)[x.n] || ag - (+x.ult || 0) < 50 * 60000) continue;
         const nm0 = String(o.nomeReal || o.nome || '').replace(/[^A-Za-zÀ-ÿ ]/g, ' ').trim().split(/\s+/)[0] || ''; const n = globalThis.__dinsNomeOk1308(nm0.length >= 3 ? nm0.charAt(0).toUpperCase() + nm0.slice(1).toLowerCase() : '');
         const Pl = plano(fase, x.t0); let k = x.n; while (k + 1 < Pl.length && ag >= Pl[k + 1]) k++;   /* atrasou (noite) → manda só a mais recente que venceu, nada de rajada */
@@ -1751,7 +1776,7 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
       const ag = Date.now(); const AB = pap + '_' + (window.__ab1329c = window.__ab1329c || Math.random().toString(36).slice(2, 7)); const L = GM_getValue('crm1329_dono', null); if (L && L.aba !== AB && ag - (+L.t || 0) < 5 * 60000) return; GM_setValue('crm1329_dono', { aba: AB, t: ag });
       const O = GM_getValue('auto_ordens', {}) || {}; const C = GM_getValue('crm1329_cards', {}) || {}; let ops = 0;
       for (const h in O) { if (ops >= 3) break; const o = O[h]; if (!o || !o.zr1251 || ag - (+o.t || 0) > 15 * 864e5) continue;
-        const e = etapaCrm1329(h, o); if (!e) continue; const c = C[h] || {}; if (c.st === e || (c.erroT && ag - c.erroT < 30 * 60000)) continue;
+        let e = etapaCrm1329(h, o); if (!e) continue; const c = C[h] || {}; if (c.st && e < c.st && e < 8) e = c.st;   /* 13.86 (Patricia 5513997606709 30/11 11:41: simulação enviada e o card voltou para 'Consultando CPF' quando o robô começou a digitar) — o card só anda para frente (exceto desfecho) */ if (c.st === e || (c.erroT && ag - c.erroT < 30 * 60000)) continue;
         const pz = zrPonte1251(h) || {}; const conv = String(pz.conv || o.conv || ''); const nome = String(o.nomeReal || o.nome || 'Cliente').slice(0, 60);
         ops++;
         if (!c.id) { const corpo = { stageId: CRM1329.st[e], title: nome, conversations: conv ? [conv] : undefined, autoSyncConversation: conv ? true : undefined };
@@ -1890,7 +1915,13 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
           if (dep === A5_48 && hh >= 8 && hh < 21 && !ENC[v._id] && lmNos && lmT > cliT && ag - cliT < 23 * 3600000 && new Date(lmT).toDateString() !== new Date(ag).toDateString() && !tem('D') && st !== ST48.pago
             && /cpf|novo cr[ée]dito dispon[ií]vel|separei|simula[çc][ãa]o|proposta j[áa] est[áa] pronta|conseguiu abrir o link|deu certo com a sua proposta|ficou (alguma )?d[úu]vida/i.test(lmTxt) && rel.msg8h.length < 10) {
             const nm = String(nome).replace(/[^A-Za-zÀ-ÿ ]/g, ' ').trim().split(/\s+/)[0] || ''; const n2 = (nm.length >= 3 && !/^(oi|ola|olá|bom|boa|cliente|sr|sra)$/i.test(nm)) ? nm.charAt(0).toUpperCase() + nm.slice(1).toLowerCase() : '';
-            const txt = (hh < 12 ? 'Bom dia' : hh < 18 ? 'Boa tarde' : 'Boa noite') + (n2 ? ', ' + n2 : '') + '! ☀️ Como não tivemos o seu retorno, vou encerrar o seu atendimento por aqui, tudo bem? Mas a porta continua aberta: quando quiser, é só me chamar aqui que eu te atendo na hora 😊';
+            /* 13.86 (Stefany 30/11 11:48 'simulação com valor sem resposta: aqui também tem dia seguinte'): igual ao Botmaker (12.22) — quem parou na SIMULAÇÃO ou no LINK recebe no dia seguinte
+               'ficou alguma dúvida?' (com o link, se tiver), não o encerramento. CPF não veio / 'ficou dúvida?' sem resposta continuam com o encerramento de porta aberta. */
+            const sim86 = /novo cr[ée]dito dispon[ií]vel|separei|simula[çc][ãa]o|proposta j[áa] est[áa] pronta|conseguiu abrir o link|deu certo com a sua proposta|automaticamente cancelada/i.test(lmTxt) && !/ficou (mais |alguma )*d[úu]vida|encerrar o seu atendimento/i.test(lmTxt);
+            let lk86 = ''; if (sim86) { try { const O86 = GM_getValue('auto_ordens', {}) || {}; const M86 = GM_getValue('zr_ponte', {}) || {}; const h86 = Object.keys(M86).filter(k => M86[k] && String(M86[k].fone || '').slice(-8) === String(fone).slice(-8) && O86[k]).sort((a, b) => (+O86[b].t || 0) - (+O86[a].t || 0))[0]; const o86 = h86 && O86[h86]; if (o86 && /^https?:\/\//.test(String(o86.link || '')) && !(typeof window.dinsJaAssinou === 'function' && window.dinsJaAssinou(h86))) lk86 = String(o86.link); } catch (e) {} }
+            const sd86 = (hh < 12 ? 'Bom dia' : hh < 18 ? 'Boa tarde' : 'Boa noite') + (n2 ? ', ' + n2 : '') + '! 😊 ';
+            const txt = sim86 ? (lk86 ? sd86 + 'Ficou alguma dúvida sobre a sua proposta? Se quiser, te ajudo a concluir agora 🙏\n\n' + lk86 : sd86 + 'Ficou alguma dúvida sobre a simulação de ontem? Se quiser, já deixo a sua proposta prontinha 🙏')
+              : (hh < 12 ? 'Bom dia' : hh < 18 ? 'Boa tarde' : 'Boa noite') + (n2 ? ', ' + n2 : '') + '! ☀️ Como não tivemos o seu retorno, vou encerrar o seu atendimento por aqui, tudo bem? Mas a porta continua aberta: quando quiser, é só me chamar aqui que eu te atendo na hora 😊';
             ENC[v._id] = ag; mudE = true;
             const r = await zrReq('POST', '/api/whatsapp/message/' + encodeURIComponent(dep), { type: 'text', number: fone, message: txt, showInChat: true });
             if (r && r.http >= 200 && r.http < 300) { rel.msg8h.push(nome + ' ' + fone); if (!tem('A') && !tem('C') && !tem('LAm')) { const semCpf = /cpf/i.test(lmTxt) && !(st === ST48.link || st === ST48.simul || st === ST48.consult); await zrReq('POST', '/api/vincular_etiquetas', { chatId: fone, labels_to_add: [semCpf ? ET48.C : ET48.A], labels_to_remove: [] }); } }
@@ -4127,6 +4158,11 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
             }
             // (2) fase nova da esteira → mensagem certa, uma vez por fase, das 8h às 21h
             if (hh2 < 8 || hh2 >= 21) continue;
+            /* 13.86: aprovado com benefício NOVO (AGUARDA DESBLOQ. ENTRANTE, ou falta desbloquear com DDB < 91 dias) → uma vez: aprovada + a DATA em que cai (DDB + 91, dia útil). Sem cobrança depois. */
+            const ddb86 = () => { const Dd = GM_getValue('ddb_cli', {}) || {}; const nnE = s2 => String(s2 || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/\s+/g, ' ').trim(); const o86 = (GM_getValue('auto_ordens', {}) || {})[k] || {}; return Dd['N:' + nnE(fe.nome)] || Dd['N:' + nnE(x.nomeReal)] || (x.cpf ? Dd['C:' + String(x.cpf).replace(/\D/g, '')] : '') || (o86.cpf ? Dd['C:' + String(o86.cpf).replace(/\D/g, '')] : '') || String((o86.ficha && o86.ficha.ddb) || o86.ddb || ''); };
+            const prazo86 = ddbS => { if (x.prazo1386) return false; if ((GM_getValue('aprovado90', {}) || {})[k]) { const r7 = GM_getValue('regua', {}) || {}; if (r7[k]) { r7[k].prazo1386 = 1; GM_setValue('regua', r7); } return false; }   /* já avisado (agente marcou dinsAprovado90) → não repete */ const tx = globalThis.__msgPrazo1386(nm, ddbS); if (!tx) return false; try { window.dinsAprovado90(k); } catch (e) {} const r6 = GM_getValue('regua', {}) || {}; if (r6[k]) { r6[k].prazo1386 = Date.now(); (r6[k].hist = r6[k].hist || []).push(hhmm(Date.now()) + ' 13.86: aprovado com benefício novo → mensagem da data (DDB ' + ddbS + ')'); GM_setValue('regua', r6); }
+              localStorage.setItem('dins_ordem', JSON.stringify({ hash: k, acao: 'fase_msg', quem: 'robo', t: Date.now(), linha: tx, atalhos: [], pularSe: 'concedido em|benef[ií]cio novo fica bloqueado' })); try { diario(nm || k.slice(0, 5), '📅 aprovado (benefício novo) → mandei a data do pagamento (13.86)'); } catch (e) {} return true; };
+            if (/ENTRANTE|DESBLOQ\w* ENTR/i.test(String(fe.real || ''))) { if (!x.prazo1386) { const d86 = ddb86(); if (d86 && prazo86(d86)) return; } continue; }
             if (x.faseFeita === fe.fase || (x.faseMsgT && x.faseMsg === fe.fase)) continue;
             let linha = '', atalhos = [], pularSe = '';
             if (fe.fase === 'falta documento') { linha = (nm ? nm + ', p' : 'P') + 'ara o banco finalizar a análise da sua proposta, falta só uma foto do seu documento 😊 Te explico logo abaixo como mandar:'; atalhos = ['/CLT1']; pularSe = 'falta só uma foto do seu documento|frente e verso'; }
@@ -4135,6 +4171,7 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
               const Dd = GM_getValue('ddb_cli', {}) || {}; const nnE = s2 => String(s2 || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/\s+/g, ' ').trim();
               const ddbS = Dd['N:' + nnE(fe.nome)] || Dd['N:' + nnE(x.nomeReal)] || (x.cpf ? Dd['C:' + String(x.cpf).replace(/\D/g, '')] : '');
               const diasD = ddbS ? (Date.now() - new Date(ddbS.split('/').reverse().join('-'))) / 864e5 : NaN;
+              if (ddbS && !isNaN(diasD) && diasD < 91) { if (prazo86(ddbS)) return; continue; }   /* 13.86: em vez de ficar calado, manda a data uma vez; quando passar dos 91 dias, o desbloqueio sai normal */
               if (!ddbS || isNaN(diasD) || diasD < 91) {
                 const r4 = GM_getValue('regua', {}) || {}; if (r4[k]) { r4[k].faseFeita = fe.fase; (r4[k].hist = r4[k].hist || []).push(hhmm(Date.now()) + (ddbS && !isNaN(diasD) ? ' desbloqueio NÃO pedido: DDB ' + ddbS + ' (' + Math.floor(diasD) + ' dias < 91)' : ' desbloqueio: DDB desconhecido → vigia confere')); if (!ddbS || isNaN(diasD)) { r4[k].estado = 'alerta'; r4[k].motivo = 'esteira falta desbloquear — conferir DDB (≥ 91 dias pede /dsg25a + /dsg25; < 91 não fala nada)'; } GM_setValue('regua', r4); }
                 continue;
@@ -4550,7 +4587,8 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
     // 13.06 (Stefany 28/11 08:35–08:37: 'encher o cliente de follow-up, textão e cobrança não funciona — humanizar' → 'sim' para UM lembrete só no Botmaker):
     // a régua do link passa a ter UM toque: 40 min depois do link, curto e humano, com o link. Fora de 8h–21h ele vai para as 09:00 do dia seguinte. Sem /132 'será cancelada', sem manhã/tarde.
     const TOQUES = [
-      { tipo: '10', rotulo: '40 min — lembrete único (13.06)', dt: t => t + 40 * M },
+      { tipo: '10', rotulo: '40 min — lembrete (13.06)', dt: t => t + 40 * M },
+      { tipo: '60', rotulo: '2 h — /132 (13.86)', dt: t => t + 120 * M },   // 13.86 (Stefany 30/11 11:48 'link enviado, não assinou: faltou a 132 depois de 2 horas')
     ];
     const MSG_LEMBRETE1306 = (nome, link) => { const h = new Date().getHours(); const dia = h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite'; const manha = h < 11;
       return (manha ? dia + (nome ? ', ' + nome : '') + '! 😊 ' : (nome ? nome + ', ' : '')) + (manha ? 'C' : 'c') + 'onseguiu abrir o link da sua proposta? Se travou em alguma parte, me fala que eu te ajudo 🙏' + (link ? '\n\n' + link : ''); };
@@ -4621,7 +4659,7 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
       // 10.55 (Severino E7C4D 21/11: o MESMO link reenviado pelo vigia às 17:50 recriou a régua → "Conseguiu acessar?" e "será cancelada" saíram DUAS vezes): reenvio do mesmo link mantém a régua que já existe
       if (ant && link && ant.link && String(ant.link) === String(link) && Date.now() - (+ant.criadoT || 0) < 36 * 60 * M) { (ant.hist = ant.hist || []).push(hhmm(Date.now()) + ' mesmo link reenviado — régua mantida, sem toques novos (10.55)'); gravaRG(r); try { desenharRegua(); } catch (e) {} return; }
       r[hash] = { hash, criadoT: Date.now(), fone: fone || (ant && ant.fone) || '', nome: (ant && ant.nome) || nome || '', link: link || '', linkT: t,
-        estado: 'ativa', motivo: '', toques: TOQUES.map(x => ({ tipo: x.tipo, quando: x.tipo === '60' ? t + 70 * M : x.dt(t), feito: 0, st: '' })),
+        estado: 'ativa', motivo: '', toques: TOQUES.map(x => ({ tipo: x.tipo, quando: x.dt(t), feito: 0, st: '' })),
         tent: 0, hist: [hhmm(Date.now()) + ' régua criada (link ' + hhmm(t) + ')'] };
       gravaRG(r); desenharRegua();
       log && log('Régua pós-link criada: 10 min, 60 min e 08:00 de amanhã.', 'ok');
@@ -4638,13 +4676,13 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
       if ((+x.ultCliT || 0) > (+x.linkT || 0)) { x.estado = 'pausada'; x.motivo = 'cliente respondeu depois do link — atendimento humano (5.23)'; m1 = true; continue; }   // já conversou depois do link: sem toque automático
       if (Date.now() - (+x.linkT || 0) > 3 * 3600000) (x.toques || []).forEach(q => { if ((q.tipo === '10' || q.tipo === '60') && !q.feito) { q.feito = Date.now(); q.st = 'pulado (régua reaberta 5.21 — link antigo)'; m1 = true; } });
       x.motivo = 'reaberta (5.21/5.23): o link não encerra a régua'; m1 = true; } if (m1) gravaRG(r1); } catch (e) {}
-    try { const r13 = RG(); let m13 = false; for (const k in r13) { const x = r13[k]; if (!x || !Array.isArray(x.toques)) continue; x.toques.forEach(q => { if (!q.feito && ['60', 'manha', 'tarde'].includes(q.tipo)) { q.feito = Date.now(); q.st = 'pulado (13.06: lembrete único)'; m13 = true; } }); } if (m13) gravaRG(r13); } catch (e) {}   // 13.06
+    try { const r13 = RG(); let m13 = false; for (const k in r13) { const x = r13[k]; if (!x || !Array.isArray(x.toques)) continue; x.toques.forEach(q => { if (!q.feito && ['manha', 'tarde'].includes(q.tipo)) { q.feito = Date.now(); q.st = 'pulado (13.06: lembrete único)'; m13 = true; }   /* 13.86: o /132 das 2 h voltou */ }); } if (m13) gravaRG(r13); } catch (e) {}   // 13.06
     window.dinsReguaCancelar = (hash, motivo) => { const r = RG(); if (r[hash] && r[hash].estado !== 'cancelada') { r[hash].estado = 'cancelada'; r[hash].motivo = motivo || 'manual'; r[hash].hist.push(hhmm(Date.now()) + ' cancelada: ' + (motivo || 'manual')); gravaRG(r); desenharRegua(); } return !!r[hash]; };
     // 4.59 (Stefany 13:22, caso Jairo): retomar a régua depois de reenviar o link disparava na hora o toque de 10 min que estava
     // vencido desde a manhã ("Conseguiu acessar?" 1 min depois do link). Agora retomar RECOMEÇA a contagem a partir de agora.
     window.dinsReguaRetomar = hash => { const r = RG(), x = r[hash]; if (!x) return false; const t = Date.now();
       x.estado = 'ativa'; x.motivo = ''; x.tent = 0; x.linkT = t;
-      x.toques = TOQUES.map(q => ({ tipo: q.tipo, quando: q.tipo === '60' ? t + 70 * M : q.dt(t), feito: 0, st: '' }));
+      x.toques = TOQUES.map(q => ({ tipo: q.tipo, quando: q.dt(t), feito: 0, st: '' }));
       x.hist.push(hhmm(t) + ' retomada: contagem recomeça agora'); gravaRG(r); desenharRegua(); return true; };
     window.dinsRegua = () => Object.values(RG());
     // 12.27 (Stefany 26/11 09:58): conta COMPLETA que o cliente informou no chat (ou a do extrato de empréstimo lido) entra na ordem ANTES de digitar —
@@ -5730,7 +5768,7 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
               else if (['manha', 'tarde'].includes(toque.tipo) && (() => { try { const e69 = (GM_getValue('espera', {}) || {})[alvo.hash]; return !!(e69 && e69.tipo === 'lembrete' && !e69.parado && (e69.toques || []).some(k => !k.feito)); } catch (e) { return false; } })()) { reg('não saiu: já existe LEMBRETE combinado para este cliente — sai só o lembrete (12.69)', true); feito896 = true; { const r69 = RG(), x69 = r69[alvo.hash]; const q69 = x69 && x69.toques.find(k => k.tipo === toque.tipo); if (q69) { q69.feito = Date.now(); q69.st = 'pulado (lembrete combinado — 12.69)'; } gravaRG(r69); } }
               else { await bmEnviarTexto(alvo.hash, texto); feito896 = true; if (at === '/132' && !['manha', 'tarde', '10'].includes(toque.tipo)) { const R132 = GM_getValue('r132_dia', {}) || {}; R132[alvo.hash] = Date.now(); for (const k in R132) if (Date.now() - R132[k] > 2 * 864e5) delete R132[k]; GM_setValue('r132_dia', R132); } reg('enviado ' + hhmm(Date.now()) + ' pela API (8.96)', true);
                 { const r3 = RG(), x3 = r3[alvo.hash]; const q = x3 && x3.toques.find(k => k.tipo === toque.tipo); if (q) q.enviadoT = Date.now();
-                  if (x3 && toque.tipo === '10') { const q6 = x3.toques.find(k => k.tipo === '60'); if (q6 && !q6.feito) q6.quando = Date.now() + 60 * M; }
+                  if (x3 && toque.tipo === '10') { const q6 = x3.toques.find(k => k.tipo === '60'); if (q6 && !q6.feito) q6.quando = Math.max(+q6.quando || 0, Date.now() + 60 * M); }
                   if (x3) x3.toques.forEach(k => { if (k !== q && !k.feito && (+k.quando || 0) < Date.now() + 40 * M) { k.feito = Date.now(); k.st = 'pulado (outro toque acabou de sair — 6.54)'; } });
                   gravaRG(r3); desenharRegua(); }
                 if (toque.tipo === 'tarde' || (toque.tipo === 'manha' && !(alvo.toques || []).some(k => k.tipo === 'tarde'))) estado('esgotada', 'toques feitos — vai para a FILA-FOLLOWUP-WHATSAPP'); } } }
@@ -5787,7 +5825,7 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
         const atrasado = Date.now() - toque.quando > 5 * M;
         reg('enviado ' + hhmm(Date.now()) + (atrasado ? ' (atrasado)' : ''), true);
         { const r3 = RG(), x3 = r3[alvo.hash]; const q = x3 && x3.toques.find(k => k.tipo === toque.tipo); if (q) q.enviadoT = Date.now();
-          if (toque.tipo === '10') { const q6 = x3.toques.find(k => k.tipo === '60'); if (q6 && !q6.feito) q6.quando = Date.now() + 60 * M; }
+          if (toque.tipo === '10') { const q6 = x3.toques.find(k => k.tipo === '60'); if (q6 && !q6.feito) q6.quando = Math.max(+q6.quando || 0, Date.now() + 60 * M); }
           // 6.54 (caso Vera/Marinez 14/11: retomada + toque forçado deixava 2-3 toques na mesma meia hora): saiu um toque → outro pendente nos próximos 40 min é pulado
           if (x3) x3.toques.forEach(k => { if (k !== q && !k.feito && (+k.quando || 0) < Date.now() + 40 * M) { k.feito = Date.now(); k.st = 'pulado (outro toque acabou de sair — 6.54)'; } });
           gravaRG(r3); desenharRegua(); }
