@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '13.91';
+  const VERSAO = '13.92';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -4392,7 +4392,7 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
         { /* 13.11: as esperas abaixo (8.58, 11.19) eram 'return' — um pedido em 'simulada' com a marca de envio antiga dava return A CADA VOLTA e o laço dos 15/30 min (logo abaixo) nunca rodava para ninguém.
              Agora o pedido que a tela não pode mandar AGORA é só pulado: as mesmas esperas valem para ele, e o resto do atendimento segue. */
           const Ofr = GM_getValue('auto_ordens', {}) || {}; const apiOn1311 = bmApiLigada();
-          const oS = Object.values(O).find(x => x.tipo === 'cpf' && x.estado === 'simulada' && !(x.api790T && Date.now() - x.api790T < 3 * 60000)   // 8.58 (Regina RZWPT 21:36: simulação saiu 2x — API e tela ao mesmo tempo)
+          const oS = Object.values(O).find(x => x.tipo === 'cpf' && x.estado === 'simulada' && !x.zr1251 /* 13.92 (Patricia Zap 30/11 12:15–12:25: a TELA do Botmaker pegava a trava do envio de um pedido do ZAP, esperava o extrato e devolvia — a API ficava 10 min bloqueada, de novo e de novo) — pedido do Zap só sai pela API */ && !(x.api790T && Date.now() - x.api790T < 3 * 60000)   // 8.58 (Regina RZWPT 21:36: simulação saiu 2x — API e tela ao mesmo tempo)
             && !(apiOn1311 && !x.api790Falhou && Date.now() - (+x.tSim || 0) < 3 * 60000)   /* 11.19 (Ana 11B36 23/11 15:01: simulação saiu 2x em 1 s — API e tela; com a API ligada a tela espera 3 min ou a falha da API) */
             && !!Ofr[x.hash] && Ofr[x.hash].estado === 'simulada' && !Ofr[x.hash].api790T   /* 11.19: relê a ordem; com marca de envio da API a tela não manda (marca velha → a rede de segurança 13.11 confere a conversa e libera) */
             && travaLivre870('sim790_' + x.hash, 10 * 60000));
