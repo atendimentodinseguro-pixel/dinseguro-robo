@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Dinseguro - Digitação automática (Multicorban -> New Corban FACTA/C6/Qualibank, Quero Mais, Daycoval e BMG)
 // @namespace    dinseguro
-// @version      3.49
+// @version      3.50
 // @description  Carregador: busca sempre a versão mais nova do robô no GitHub (sem precisar atualizar o Tampermonkey).
 // @updateURL    https://raw.githubusercontent.com/atendimentodinseguro-pixel/dinseguro-robo/main/dinseguro.user.js
 // @downloadURL  https://raw.githubusercontent.com/atendimentodinseguro-pixel/dinseguro-robo/main/dinseguro.user.js
@@ -275,8 +275,7 @@
     const WAURL = ref => 'https://raw.githubusercontent.com/atendimentodinseguro-pixel/dinseguro-robo/' + ref + '/dinseguro-wa.js';
     (async () => {
       let codigo = '';
-      try { let sha = ''; const SGw = GM_getValue('gh_sha348', null); if (SGw && SGw.sha && Date.now() - (+SGw.t || 0) < 3 * 60000) sha = SGw.sha; else { try { sha = JSON.parse(await pegarWa('https://api.github.com/repos/atendimentodinseguro-pixel/dinseguro-robo/commits/main')).sha || ''; } catch (e) {} if (sha) GM_setValue('gh_sha348', { sha, t: Date.now() }); }
-        codigo = sha ? await pegarWa(WAURL(sha)) : ''; if (!codigo) codigo = await pegarWa(WAURL('main') + '?t=' + Date.now()); } catch (e) {}
+      try { codigo = await pegarWa(WAURL('main') + '?t=' + Date.now()); } catch (e) {}   /* 3.50: sem api.github.com */
       if (codigo && /Dinseguro — envio da varredura/.test(codigo)) { GM_setValue('wa_cache', codigo); } else codigo = GM_getValue('wa_cache', '');
       if (codigo) { try { new Function('GM_getValue', 'GM_setValue', 'unsafeWindow', codigo)(GM_getValue, GM_setValue, UW); console.log('[Dinseguro] WhatsApp: módulo do GitHub', (codigo.match(/Versão WA: ([\d.]+)/) || [])[1]); try { localStorage.setItem('dins_wa_modulo', 'github ' + ((codigo.match(/Versão WA: ([\d.]+)/) || [])[1] || '')); } catch (e) {} return; } catch (e) { console.warn('[Dinseguro] WhatsApp: não deu para rodar o módulo baixado — uso a cópia embutida', e); } }
       try { localStorage.setItem('dins_wa_modulo', 'embutido 1.12'); } catch (e) {}
@@ -317,14 +316,11 @@
 
   // o endereço do "main" fica em cache no GitHub; o do commit não.
   async function baixarCore() {
-    // 3.48 (Stefany 30/11 15:40): o GitHub só aceita 60 consultas por hora do mesmo computador e cada aba aberta/recarregada gastava uma — às 15:40 tinha estourado.
-    // Agora a consulta do número da versão é dividida entre as abas: só uma a cada 3 minutos para o computador todo; as outras usam a resposta guardada.
-    let sha = ''; const SG = GM_getValue('gh_sha348', null);
-    if (SG && SG.sha && Date.now() - (+SG.t || 0) < 3 * 60000) sha = SG.sha;
-    else { const t = await pegar('https://api.github.com/repos/' + REPO + '/commits/main'); try { sha = JSON.parse(t).sha || ''; } catch (e) {} if (sha) GM_setValue('gh_sha348', { sha, t: Date.now() }); else GM_setValue('gh_sha348', { sha: '', t: Date.now() - 2 * 60000 }); }   /* 3.49: GitHub falhou → NÃO reaproveita o número velho (a aba voltava na versão antiga e recarregava em laço); usa o main */
-    if (sha) { const c = await pegar(RAW(sha)); if (c) return c; }
+    // 3.50 (Stefany 30/11 17:38 "toda mudança você testa"): o teste mostrou as abas presas na versão velha porque a consulta do GitHub (api.github.com,
+    // 60 por hora no computador todo) estava esgotada até 18:03. O robô agora baixa direto do arquivo (raw), que não tem esse limite — sem api.github.com.
     return await pegar(RAW('main') + '?t=' + Date.now());
   }
+
 
   const guardado = GM_getValue('core_cache', '');
 
