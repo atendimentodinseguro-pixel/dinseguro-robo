@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '14.04';
+  const VERSAO = '14.05';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -1409,7 +1409,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
     const sx = /^F/i.test(String(f.sexo || '')) ? 'FEMININO' : /^M/i.test(String(f.sexo || '')) ? 'MASCULINO' : (femNome1156(f.nome || o.nomeReal || o.nome) ? 'FEMININO' : 'MASCULINO');   // 10.53 (Sonia 21/11: ficha sem sexo ia MASCULINO na API) — sem sexo, primeiro nome terminado em A = FEMININO
     const end = { zip_code: so(f.cep) || null, street: f.endereco || null, number: String(f.numero || 'SN'), neighborhood: f.bairro || null, city: f.cidade || null, state: f.uf || ufDoDDD(tel) || null };
     const cli = { tax_id: so(f.cpf).padStart(11, '0'), name: String(f.nome || '').slice(0, 49), mother_name: f.mae || 'NAO INFORMADO', birth_date: ncD(f.nascimento), marital_status: 'SOLTEIRO', email: f.email || 'naoinformado@gmail.com', income_amount: Math.max(num(f.renda), 1621) };
-    const ben = { registration_number: so(f.beneficio).replace(/^0+/, ''), benefit_species: +so(f.especie), state: end.state, benefit_dispatch_date: ncD(f.ddb) || null, receive_card: false };
+    const ben = { registration_number: banco === 'c6' ? so(f.beneficio).replace(/^0+/, '').padStart(10, '0') /* 14.05: C6 exige 10 dígitos também na gravação */ : so(f.beneficio).replace(/^0+/, ''), benefit_species: +so(f.especie), state: end.state, benefit_dispatch_date: ncD(f.ddb) || null, receive_card: false };
     const idem = 'dins-' + o.hash + '-' + banco + '-' + of.table_id + '-' + Math.round(+of.installment * 100) + (bc === '104' && ag === '3880' && ct === '111113' ? '' : '-c' + bc + so(ct).slice(-4));   // 11.32 (Ana 23/11): conta trocada = operação nova (antes dava 'já foi enviada com dados diferentes')
     let corpo;
     if (banco === 'qualibank') corpo = { bank_username: NC_LOGIN[banco], idempotency_key: idem, offer_token: of.offer_token, client: Object.assign({ enrollment: ben.registration_number, gender: sx[0] }, cli), address: end, phone: { area_code: tel.slice(0, 2), number: tel.slice(2) }, benefit: { species: ben.benefit_species, state: ben.state, benefit_dispatch_date: ben.benefit_dispatch_date }, bank_account: conta, seller_id: NC_SELLER, bank_options: { formalization_type: false } };   // 7.94 (Stefany 17/11 22:20): igual à tela (4.65) — "Documentos enviados pelo próprio cliente" DESLIGADO: nós anexamos o documento
