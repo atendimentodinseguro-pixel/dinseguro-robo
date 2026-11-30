@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Dinseguro - Digitação automática (Multicorban -> New Corban FACTA/C6/Qualibank, Quero Mais, Daycoval e BMG)
 // @namespace    dinseguro
-// @version      3.47
+// @version      3.48
 // @description  Carregador: busca sempre a versão mais nova do robô no GitHub (sem precisar atualizar o Tampermonkey).
 // @updateURL    https://raw.githubusercontent.com/atendimentodinseguro-pixel/dinseguro-robo/main/dinseguro.user.js
 // @downloadURL  https://raw.githubusercontent.com/atendimentodinseguro-pixel/dinseguro-robo/main/dinseguro.user.js
@@ -275,7 +275,7 @@
     const WAURL = ref => 'https://raw.githubusercontent.com/atendimentodinseguro-pixel/dinseguro-robo/' + ref + '/dinseguro-wa.js';
     (async () => {
       let codigo = '';
-      try { let sha = ''; try { sha = JSON.parse(await pegarWa('https://api.github.com/repos/atendimentodinseguro-pixel/dinseguro-robo/commits/main')).sha || ''; } catch (e) {}
+      try { let sha = ''; const SGw = GM_getValue('gh_sha348', null); if (SGw && SGw.sha && Date.now() - (+SGw.t || 0) < 3 * 60000) sha = SGw.sha; else { try { sha = JSON.parse(await pegarWa('https://api.github.com/repos/atendimentodinseguro-pixel/dinseguro-robo/commits/main')).sha || ''; } catch (e) {} if (sha) GM_setValue('gh_sha348', { sha, t: Date.now() }); }
         codigo = sha ? await pegarWa(WAURL(sha)) : ''; if (!codigo) codigo = await pegarWa(WAURL('main') + '?t=' + Date.now()); } catch (e) {}
       if (codigo && /Dinseguro — envio da varredura/.test(codigo)) { GM_setValue('wa_cache', codigo); } else codigo = GM_getValue('wa_cache', '');
       if (codigo) { try { new Function('GM_getValue', 'GM_setValue', 'unsafeWindow', codigo)(GM_getValue, GM_setValue, UW); console.log('[Dinseguro] WhatsApp: módulo do GitHub', (codigo.match(/Versão WA: ([\d.]+)/) || [])[1]); try { localStorage.setItem('dins_wa_modulo', 'github ' + ((codigo.match(/Versão WA: ([\d.]+)/) || [])[1] || '')); } catch (e) {} return; } catch (e) { console.warn('[Dinseguro] WhatsApp: não deu para rodar o módulo baixado — uso a cópia embutida', e); } }
@@ -317,8 +317,11 @@
 
   // o endereço do "main" fica em cache no GitHub; o do commit não.
   async function baixarCore() {
-    const t = await pegar('https://api.github.com/repos/' + REPO + '/commits/main');
-    let sha = ''; try { sha = JSON.parse(t).sha || ''; } catch (e) {}
+    // 3.48 (Stefany 30/11 15:40): o GitHub só aceita 60 consultas por hora do mesmo computador e cada aba aberta/recarregada gastava uma — às 15:40 tinha estourado.
+    // Agora a consulta do número da versão é dividida entre as abas: só uma a cada 3 minutos para o computador todo; as outras usam a resposta guardada.
+    let sha = ''; const SG = GM_getValue('gh_sha348', null);
+    if (SG && SG.sha && Date.now() - (+SG.t || 0) < 3 * 60000) sha = SG.sha;
+    else { const t = await pegar('https://api.github.com/repos/' + REPO + '/commits/main'); try { sha = JSON.parse(t).sha || ''; } catch (e) {} if (sha) GM_setValue('gh_sha348', { sha, t: Date.now() }); else GM_setValue('gh_sha348', { sha: (SG && SG.sha) || '', t: Date.now() - 2 * 60000 }); }
     if (sha) { const c = await pegar(RAW(sha)); if (c) return c; }
     return await pegar(RAW('main') + '?t=' + Date.now());
   }
