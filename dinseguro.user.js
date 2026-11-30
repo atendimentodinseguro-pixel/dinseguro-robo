@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Dinseguro - Digitação automática (Multicorban -> New Corban FACTA/C6/Qualibank, Quero Mais, Daycoval e BMG)
 // @namespace    dinseguro
-// @version      3.46
+// @version      3.47
 // @description  Carregador: busca sempre a versão mais nova do robô no GitHub (sem precisar atualizar o Tampermonkey).
 // @updateURL    https://raw.githubusercontent.com/atendimentodinseguro-pixel/dinseguro-robo/main/dinseguro.user.js
 // @downloadURL  https://raw.githubusercontent.com/atendimentodinseguro-pixel/dinseguro-robo/main/dinseguro.user.js
@@ -158,6 +158,11 @@
           item = [...document.querySelectorAll('[role="button"], [role="listitem"], [role="option"]')].filter(vis)
             .find(e => !e.closest('#main') && !e.contains(campo) && String(e.innerText || '').length < 80 && dig(e.innerText).length >= 10 && dig(e.innerText).endsWith(k));
         }
+        // 3.47 (Stefany 30/11 15:28 'o WhatsApp está abrindo e fechando toda hora'): número salvo como CONTATO (ex.: o da Stefany aparece como 'Rômulo', sem os dígitos)
+        // não era reconhecido → o envio caía no send?phone=… e recarregava a página a cada aviso. Agora: buscando pelo número completo e vindo UM resultado só, é ele.
+        if (!item) { const pane = campo.closest('[role="application"], section, aside, div[tabindex], #app') || document; const cand = [...pane.querySelectorAll('[role="listitem"], [role="button"], [role="option"]')].filter(vis)
+            .filter(e => !e.closest('#main') && !e.contains(campo) && !campo.contains(e) && e.querySelector('img, [data-icon="default-user"], [data-icon*="default"]') && String(e.innerText || '').trim().length > 0 && String(e.innerText || '').length < 80 && !/novo grupo|nova comunidade|novo contato|new group|new community|new contact|liga[çc][ãa]o|contatos no whatsapp/i.test(e.innerText));
+          const uniq = cand.filter(e => !cand.some(o => o !== e && o.contains(e))); if (uniq.length === 1) item = uniq[0]; }
         if (!item) return 'número não apareceu na busca';
         clicar(item);
         for (let i = 0; i < 20; i++) { await esp(700); if (caixaMsg() && (numeroCab() === k || !numeroCab())) return 'ok'; }
@@ -209,7 +214,7 @@
             const tent = (alvo.tentAbrir || 0) + 1;
             const semNove = /^55\d{2}9\d{8}$/.test(dig(alvo.fone)) && tent === 1 && /não apareceu/.test(r);
             if (semNove) { marca(alvo, { tentAbrir: tent, foneAlt: dig(alvo.fone).replace(/^(55\d{2})9/, '$1') }); adia(20000); return; }
-            if (tent <= 2 && !(abrindo && abrindo.hash === alvo.hash)) {   // reserva: UMA vez pelo endereço
+            if (tent <= 2 && alvo.caso !== 'aviso' && !(abrindo && abrindo.hash === alvo.hash)) {   // reserva: UMA vez pelo endereço — 3.47: aviso NUNCA recarrega o WhatsApp
               marca(alvo, { tentAbrir: tent });
               sessionStorage.setItem('dins_wa_abrindo', JSON.stringify({ hash: alvo.hash, t: Date.now() }));
               location.href = 'https://web.whatsapp.com/send?phone=' + dig(alvo.fone); return;
