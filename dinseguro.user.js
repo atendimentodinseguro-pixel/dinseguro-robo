@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Dinseguro - Digitação automática (Multicorban -> New Corban FACTA/C6/Qualibank, Quero Mais, Daycoval e BMG)
 // @namespace    dinseguro
-// @version      3.48
+// @version      3.49
 // @description  Carregador: busca sempre a versão mais nova do robô no GitHub (sem precisar atualizar o Tampermonkey).
 // @updateURL    https://raw.githubusercontent.com/atendimentodinseguro-pixel/dinseguro-robo/main/dinseguro.user.js
 // @downloadURL  https://raw.githubusercontent.com/atendimentodinseguro-pixel/dinseguro-robo/main/dinseguro.user.js
@@ -321,7 +321,7 @@
     // Agora a consulta do número da versão é dividida entre as abas: só uma a cada 3 minutos para o computador todo; as outras usam a resposta guardada.
     let sha = ''; const SG = GM_getValue('gh_sha348', null);
     if (SG && SG.sha && Date.now() - (+SG.t || 0) < 3 * 60000) sha = SG.sha;
-    else { const t = await pegar('https://api.github.com/repos/' + REPO + '/commits/main'); try { sha = JSON.parse(t).sha || ''; } catch (e) {} if (sha) GM_setValue('gh_sha348', { sha, t: Date.now() }); else GM_setValue('gh_sha348', { sha: (SG && SG.sha) || '', t: Date.now() - 2 * 60000 }); }
+    else { const t = await pegar('https://api.github.com/repos/' + REPO + '/commits/main'); try { sha = JSON.parse(t).sha || ''; } catch (e) {} if (sha) GM_setValue('gh_sha348', { sha, t: Date.now() }); else GM_setValue('gh_sha348', { sha: '', t: Date.now() - 2 * 60000 }); }   /* 3.49: GitHub falhou → NÃO reaproveita o número velho (a aba voltava na versão antiga e recarregava em laço); usa o main */
     if (sha) { const c = await pegar(RAW(sha)); if (c) return c; }
     return await pegar(RAW('main') + '?t=' + Date.now());
   }
