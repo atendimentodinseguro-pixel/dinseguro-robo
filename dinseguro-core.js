@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '13.84';
+  const VERSAO = '13.85';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -6163,29 +6163,7 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
       if (n === 4 || n === 5) { const dd = new Date(amanha); dd.setDate(dd.getDate() + (n === 4 ? 1 : 2)); dd.setHours(10, 0, 0, 0); return dd.getTime(); }   // 7.49: D+2 e D+3 às 10h (só o desbloqueio tem 6 toques)
       return Infinity; };
     window.dinsPrioridadeVer = () => Object.values(RG()).filter(x => x && x.link && x.faseFeita && TOQUES_FASE[x.faseFeita]).map(x => { const fe = faseEsteira(x); return { nome: x.nomeReal || x.nome, hash: x.hash, fase: x.faseFeita, agora: fe ? fe.fase : '?', real: fe ? fe.real : '', toques: x.faseToq || 0, prox: x.faseFeitaT ? new Date(quandoToque(x.faseFeitaT, x.faseToq || 0, x.faseFeita)).toLocaleString('pt-BR').slice(0, 17) : '—' }; });
-    /* 13.84 (Stefany 30/11 11:43 'como está programado o follow-up… deixamos ambos ajustados se necessário'): o cliente do ZAP que ASSINOU recebia ZERO cobrança de desbloqueio / Meu INSS
-       (a régua dos assinados só conhecia conversa do Botmaker). Agora o Zap (números com follow-up: Atendimento 5…) tem os MESMOS toques e os MESMOS horários do Botmaker:
-       falta desbloquear → 30 min, +1 h, dia seguinte 8h · falta anuência → 30 min, +1 h, +2 h, dia seguinte 8h. Só 8h–21h, janela de 24 h aberta, mínimo 50 min entre toques,
-       cliente que respondeu nas últimas 4 h fica para o atendimento, 'não mexer' e benefício novo (13.58) fora. Sai pela MESMA conversa/número do Zap. */
-    setInterval(async () => { try { if (meuPapel() === 'vigia' || !faz('followup')) return; const hh = new Date().getHours(); if (hh < 8 || hh >= 21) return;
-        const L = GM_getValue('zrfase1384_dono', null); if (L && L.aba !== ABA_ID && Date.now() - (+L.t || 0) < 4 * 60000) return; GM_setValue('zrfase1384_dono', { aba: ABA_ID, t: Date.now() });
-        const ag = Date.now(); const O = GM_getValue('auto_ordens', {}) || {}; const NM = GM_getValue('nao_mexer', {}) || {};
-        const grava = (h, z) => { const O2 = GM_getValue('auto_ordens', {}) || {}; if (!O2[h]) return; if (z) O2[h].zrFase1384 = z; else delete O2[h].zrFase1384; GM_setValue('auto_ordens', O2); };
-        for (const h in O) { const o = O[h]; if (!o || !o.zr1251 || !/^https?:\/\//.test(String(o.link || '')) || (NM[h] && ag >= +NM[h])) continue;
-          const pz = zrPonte1251(h); if (!pz || !zrFuDep1315(pz.sid)) continue;
-          const f = faseEsteira({ link: o.link }); const fase = f && f.fase; let Z = o.zrFase1384 || null;
-          if (!fase || !TOQUES_FASE[fase]) { if (Z) grava(h, null); continue; }
-          if (!Z || Z.fase !== fase) { Z = { fase, t0: ag, n: 0, ult: 0 }; grava(h, Z); continue; }
-          if (Z.n >= TOQUES_FASE[fase].length || ag < quandoToque(Z.t0, Z.n, fase) || ag - (+Z.ult || 0) < 50 * 60000) continue;
-          if (fase === 'falta desbloquear' && globalThis.__dinsEntr1358 && globalThis.__dinsEntr1358(h)) continue;
-          const cliT = +pz.cliT || 0, tEnv = +pz.tEnv || 0; if (!cliT || ag - cliT > 23 * 3600000) continue;   // janela de 24 h fechada → sem template, não manda
-          if (cliT > tEnv && ag - cliT < 4 * 3600000) continue;   // o cliente falou por último → é atendimento (agente/robô), não cobrança
-          const nm0 = String(o.nomeReal || o.nome || '').replace(/[^A-Za-zÀ-ÿ ]/g, ' ').trim().split(/\s+/)[0] || ''; const n = globalThis.__dinsNomeOk1308(nm0.length >= 3 ? nm0.charAt(0).toUpperCase() + nm0.slice(1).toLowerCase() : '');
-          const txt = TOQUES_FASE[fase][Z.n](n); Z.ult = ag; Z.n++; grava(h, Z);
-          try { await zrEnviar1256(h, Object.assign({}, pz, { fu1315: 1 }), txt, true); diario(o.nomeReal || o.nome || '', '⭐ assinado (Zap) — toque ' + Z.n + ' de ' + TOQUES_FASE[fase].length + ' (' + fase + ') — 13.84'); }
-          catch (e) { diario(o.nomeReal || o.nome || '', '⚠️ toque do assinado (Zap) não saiu: ' + String((e && e.message) || e).slice(0, 80)); }
-          return; }   // um por volta
-      } catch (e) {} }, 2 * 60000);
+    /* 13.85: o bloco 13.84 (toques de assinado no Zap) foi retirado — o Zap já tinha isso desde a 13.29 (dinsZrCob1329); ficaria em dobro. */
     let prioRodando = false;
     async function olharPrioridade() {
       if (vigiaTrava() || prioRodando || faseRodando || fupRodando || rodando || localStorage.getItem('dins_ordem')) return;
