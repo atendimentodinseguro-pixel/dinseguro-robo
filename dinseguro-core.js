@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '14.05';
+  const VERSAO = '14.06';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -1414,7 +1414,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
     let corpo;
     if (banco === 'qualibank') corpo = { bank_username: NC_LOGIN[banco], idempotency_key: idem, offer_token: of.offer_token, client: Object.assign({ enrollment: ben.registration_number, gender: sx[0] }, cli), address: end, phone: { area_code: tel.slice(0, 2), number: tel.slice(2) }, benefit: { species: ben.benefit_species, state: ben.state, benefit_dispatch_date: ben.benefit_dispatch_date }, bank_account: conta, seller_id: NC_SELLER, bank_options: { formalization_type: false } };   // 7.94 (Stefany 17/11 22:20): igual à tela (4.65) — "Documentos enviados pelo próprio cliente" DESLIGADO: nós anexamos o documento
     else corpo = Object.assign({ bank_username: NC_LOGIN[banco], idempotency_key: idem, offer_token: of.offer_token, simulation_basis: 'by_installment_amount', covenant_group: 'inss', product_id: 1, covenant_id: 7000,
-      client: Object.assign({ gender: banco === 'facta' ? sx[0] : sx }, cli), address: end, phone: { area_code: tel.slice(0, 2), number: tel.slice(2) }, payment: { method: 'bank_account' }, liberation_account: conta, benefit: ben, seller_id: NC_SELLER }, banco === 'c6' ? { payment_benefit: conta } : {});
+      client: Object.assign({ gender: banco === 'facta' ? sx[0] : sx }, cli, banco === 'c6' ? { enrollment: so(f.beneficio).replace(/^0+/, '').padStart(10, '0') } : {}),   /* 14.06: C6 lê client.enrollment (10 dígitos) */ address: end, phone: { area_code: tel.slice(0, 2), number: tel.slice(2) }, payment: { method: 'bank_account' }, liberation_account: conta, benefit: ben, seller_id: NC_SELLER }, banco === 'c6' ? { payment_benefit: conta } : {});
     const r = await ncReq('POST', '/integrations/' + banco + '/send-margin', corpo); const d0 = (r && r.data) || r || {};
     const opId = d0.operation_id; if (!opId) throw new Error('digitação sem operation_id — conferir na lista de propostas antes de refazer');
     try { const O99 = GM_getValue('auto_ordens', {}) || {}; if (O99[o.hash]) { O99[o.hash].opId1399 = opId; (O99[o.hash].hist = O99[o.hash].hist || []).push(new Date().toTimeString().slice(0, 5) + ' 13.99: enviada ao banco, operação New Corban Nº ' + opId); GM_setValue('auto_ordens', O99); } } catch (e) {}   /* 13.99: guarda a operação para conferir o motivo quando trava */
