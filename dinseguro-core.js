@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '13.97';
+  const VERSAO = '13.98';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -1480,7 +1480,8 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
             const O7 = GM_getValue('auto_ordens', {}) || {}; const x7 = O7[o.hash]; if (x7) { x7.ficha = Object.assign({}, x7.ficha || {}, { banco_destino: prox, banco_ordem_stefany: '' }); GM_setValue('auto_ordens', O7); }
             poe(o.hash, { estado: 'ficha_ok', banco: prox, tentMin959: tent, erro: '' }, o.banco + ': valor abaixo do mínimo do banco → tenta no ' + prox + ' (9.59)'); try { diario(o.nomeReal || o.nome || '', o.banco + ' não aceita valor tão baixo → tenta no ' + prox + ' (9.59)'); } catch (x) {} return true; })()) {}
         /* 13.97 (Stefany 30/11 13:25, Ana Lb 5511972372556: escolheu a opção 2 (carência), a tabela de carência da FACTA não está liberada e o pedido ficou parado em erro): opção 2 com tabela não liberada → mesma carência no próximo banco que faz carência (C6; Qualibank só invalidez, tabela 572). Sem banco → erro como antes */
-        else if (o.op2Car948 && /N[ÃA]O est[áa] liberada|sem oferta|Prazo de \d+ meses n[ãa]o dispon/i.test(m) && (() => { const fp = o.ficha || {}; const esp = String(fp.especie || '').padStart(2, '0'); const id = parseInt(fp.idade) || 0; const inv = INVALIDEZ.includes(esp); const tent = [].concat(o.tentCar1397 || [], o.banco);
+        /* 13.98 (Stefany 30/11 13:32 'não'): DESLIGADO — opção 2 não troca de banco sozinha */
+        else if (false && o.op2Car948 && /N[ÃA]O est[áa] liberada|sem oferta|Prazo de \d+ meses n[ãa]o dispon/i.test(m) && (() => { const fp = o.ficha || {}; const esp = String(fp.especie || '').padStart(2, '0'); const id = parseInt(fp.idade) || 0; const inv = INVALIDEZ.includes(esp); const tent = [].concat(o.tentCar1397 || [], o.banco);
             const lista = inv ? [id >= 60 ? 'FACTA' : '', id >= 58 ? 'QUALIBANK' : '', (id < 40 || id >= 53) ? 'C6' : ''] : ['FACTA', 'C6'];
             const prox = lista.filter(Boolean).find(b => !tent.includes(b)); if (!prox) return false;
             const O7 = GM_getValue('auto_ordens', {}) || {}; const x7 = O7[o.hash]; if (x7) { x7.ficha = Object.assign({}, x7.ficha || {}, { banco_destino: prox, banco_ordem_stefany: '', carencia: '90 DIAS' }); GM_setValue('auto_ordens', O7); }
