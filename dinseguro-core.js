@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '14.56';
+  const VERSAO = '14.57';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -975,6 +975,10 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
             if (dias34 >= 0 && dias34 < 90) { const M34 = GM_getValue('ficha_ovr_map', {}) || {}; const kc34 = String(o.cpf || '').replace(/\D/g, '').replace(/^0+/, ''); M34[kc34] = Object.assign({}, M34[kc34] || {}, { margem: 567.35, h: o.hash, t: Date.now(), auto: 1, ddb90: 1 }); GM_setValue('ficha_ovr_map', M34);
               poeAO(o.hash, { estado: 'nova', ov1234: 1, erro: '', nomeReal: ficha.nome, resumo: '🆕 benefício com ' + Math.round(dias34) + ' dias (DDB ' + d34[0] + ') e margem R$ ' + (ficha.margem || '0') + ' na consulta → base desatualizada: considera o salário mínimo, margem R$ 567,35 (12.34)' });
               try { diario(ficha.nome || o.nome || '', '🆕 DDB com menos de 90 dias e margem zerada → considera margem de R$ 567,35 e segue (12.34)'); } catch (e) {} return; } } catch (e) {} }
+          /* 14.57 (Stefany 01/12 08:18, caso Erondina Scardin 556791042663 Botmaker 2KTEBQ: margem R$ 531,30 na consulta e a simulação saiu com parcela R$ 531,29): margem de R$ 531,30 (35% do salário mínimo antigo, R$ 1.518) ou R$ 648,40 = base desatualizada → considera a margem do salário mínimo 2026, R$ 567,35 (parcela R$ 567,34). Regra antiga da Stefany (06/11, casos Amélia e Luiz Henrique), que só valia na digitação pela tela. 1 vez por ordem. */
+          if (mg != null && (Math.abs(mg - 531.30) < 0.006 || Math.abs(mg - 648.40) < 0.006) && !o.ov1457) { try { const M57 = GM_getValue('ficha_ovr_map', {}) || {}; const kc57 = String(o.cpf || '').replace(/\D/g, '').replace(/^0+/, ''); M57[kc57] = Object.assign({}, M57[kc57] || {}, { margem: 567.35, h: o.hash, t: Date.now(), auto: 1, mg1457: mg }); GM_setValue('ficha_ovr_map', M57);
+              poeAO(o.hash, { estado: 'nova', ov1457: 1, erro: '', nomeReal: ficha.nome, resumo: '🆕 margem R$ ' + (ficha.margem || '') + ' (salário mínimo antigo) → considera o salário mínimo 2026, margem R$ 567,35 (14.57)' });
+              try { diario(ficha.nome || o.nome || '', '🆕 margem R$ ' + (ficha.margem || '') + ' = salário mínimo antigo → considera R$ 567,35 (14.57)'); } catch (e) {} return; } catch (e) {} }
           /* 13.31 (Stefany 28/11 21:47, caso Andre 55 55 99697-6984: Multicorban com margem R$ 354,59 e nenhum empréstimo em lugar nenhum — 'já aconteceu outras vezes'):
              cliente que NUNCA FEZ EMPRÉSTIMO (nenhum contrato no FullConsig e nada de margem comprometida) e margem menor que a do salário mínimo → o salário do Multicorban está errado:
              considera a MAIOR margem, a do salário mínimo de 2026 (R$ 1.621 → margem R$ 567,35, parcela R$ 567,34). Não cita isso para o cliente. Fora: LOAS, auxílio-acidente (94/36), representante, 2+ benefícios. 1 vez por ordem. */
@@ -1956,6 +1960,31 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
   function bmUltCli1274(chatId) { return new Promise(res => { try { const tk = GM_getValue('bm_api_token', ''); if (!tk || !/^[A-Z0-9]{20}$/.test(String(chatId)) || /^ZR0/.test(String(chatId))) return res(0);
       GM_xmlhttpRequest({ method: 'GET', url: 'https://api.botmaker.com/v2.0/chats/' + chatId, timeout: 15000, headers: { 'access-token': tk, Accept: 'application/json' },
         onload: r => { let j = null; try { j = JSON.parse(r.responseText); } catch (e) {} res(Date.parse((j && (j.lastUserMessageDatetime || (j.chat && j.chat.lastUserMessageDatetime))) || '') || 0); }, onerror: () => res(0), ontimeout: () => res(0) }); } catch (e) { res(0); } }); }
+  /* 14.57 (Stefany 01/12 07:47–08:16): APRESENTAÇÃO DA MONARA SOUZA com foto, só para CLIENTE NOVO ("Só clientes novos").
+     Botmaker: conversa criada depois que a regra entrou (GM monara_ini) recebe UMA vez a foto + legenda curta, logo no 1º contato (o bot do menu continua igual).
+     Não leva a marca invisível de mensagem nossa — não conta como resposta ao cliente. Números de teste só com GM monara_teste = 1. Desligar: GM monara_off = 1. */
+  const MONARA_URL = 'https://cdn.jsdelivr.net/gh/atendimentodinseguro-pixel/dinseguro-robo@89bb2cb13e02e138df701a1aad185266885e00c9/midia/monara-apresentacao.jpg';
+  const MONARA_LEG = 'Prazer, sou a Monara Souza, especialista da Dinseguro 🙋🏽‍♀️ Vou cuidar do seu atendimento 🤝🏽';
+  function monaraEnviar1457(chatId) { return new Promise(res => { try { const tk = GM_getValue('bm_api_token', ''); if (!tk) return res({ erro: 'sem token' });
+      GM_xmlhttpRequest({ method: 'POST', url: 'https://api.botmaker.com/v2.0/chats-actions/send-messages', timeout: 30000, headers: { 'access-token': tk, 'Content-Type': 'application/json', Accept: 'application/json' },
+        data: JSON.stringify({ chat: { chatId: chatId }, messages: [{ text: MONARA_LEG, media: { url: MONARA_URL, mimeType: 'image/jpeg', filename: 'monara-souza.jpg' } }] }),
+        onload: r => res({ http: r.status, txt: String(r.responseText || '').slice(0, 200) }), onerror: () => res({ erro: 'sem resposta' }), ontimeout: () => res({ erro: 'demorou' }) }); } catch (e) { res({ erro: String(e) }); } }); }
+  { let ocup1457 = false; setInterval(async () => { if (ocup1457) return; try { if (!soAtend1273() || +GM_getValue('monara_off', 0)) return; } catch (e) { return; } ocup1457 = true;
+      try { let ini = +GM_getValue('monara_ini', 0); if (!ini) { ini = Date.now(); GM_setValue('monara_ini', ini); }
+        const h = new Date().getHours(); const r = await (typeof window.dinsBmGet === 'function' ? window.dinsBmGet('/chats?from=' + new Date(Date.now() - 15 * 60000).toISOString()) : null); const it = (r && r.j && r.j.items) || [];
+        const M = GM_getValue('monara1457', {}) || {}; let mudou = false; const ag = Date.now(); for (const k in M) if (ag - (+M[k].t || 0) > 20 * 864e5) { delete M[k]; mudou = true; }
+        const teste = /(89446187|97640836|71395811)$/; const comTeste = +GM_getValue('monara_teste', 0);
+        for (const c of it) { const id = c && c.chat && c.chat.chatId; const ct = String((c.chat && c.chat.contactId) || ''); if (!id || M[id] || /^ZR0/.test(id) || !/whatsapp/i.test(String(c.chat.channelId || ''))) continue;
+          const novo = (Date.parse(c.creationTime || '') || 0) >= ini; const ehTeste = teste.test(ct); if (ehTeste ? !comTeste : !novo) continue;
+          if (!((Date.parse(c.whatsAppWindowCloseDatetime || '') || 0) > ag)) continue; if (!ehTeste && (h < 8 || h >= 21) && !(ag - (Date.parse(c.creationTime || '') || 0) < 30 * 60000)) continue;
+          M[id] = { t: ag, nome: String(c.firstName || '').slice(0, 20), teste: ehTeste ? 1 : 0 }; GM_setValue('monara1457', M); mudou = false;
+          const e = await monaraEnviar1457(id); M[id].res = e.http || e.erro; GM_setValue('monara1457', M); if (ehTeste) GM_setValue('monara_teste', 0);
+          try { diario(String(c.firstName || id.slice(0, 6)), '14.57: apresentação da Monara (foto) → ' + (e.http ? 'HTTP ' + e.http : e.erro)); } catch (x) {} break; }
+        if (mudou) GM_setValue('monara1457', M);
+      } catch (e) {} finally { ocup1457 = false; } }, 30000); }
+  window.dinsMonaraVer = () => { const M = GM_getValue('monara1457', {}) || {}; return { ini: new Date(+GM_getValue('monara_ini', 0) || 0).toLocaleString('pt-BR'), off: +GM_getValue('monara_off', 0), teste: +GM_getValue('monara_teste', 0), enviados: Object.entries(M).map(([k, v]) => [k, v.nome, new Date(v.t).toLocaleTimeString('pt-BR').slice(0, 5), v.res]) }; };
+  window.dinsMonaraTeste = () => { GM_setValue('monara_teste', 1); const M = GM_getValue('monara1457', {}) || {}; for (const k in M) if (M[k].teste) delete M[k]; GM_setValue('monara1457', M); return 'ok: o próximo número de teste com a janela aberta (31 98944-6187, 31 99764-0836, 31 97139-5811) que escrever no Botmaker recebe a apresentação'; };
+  window.dinsMonaraOff = v => { GM_setValue('monara_off', v ? 1 : 0); return 'monara_off=' + (v ? 1 : 0); };
   function tiraPonte1274(chatId, motivo) { try { const M = GM_getValue('zr_ponte', {}) || {}; if (M[chatId]) { delete M[chatId]; GM_setValue('zr_ponte', M); }
       const O = GM_getValue('auto_ordens', {}) || {}; const x = O[chatId]; if (x && x.zr1251) { x.zr1251 = 0; (x.hist = x.hist || []).push(new Date().toTimeString().slice(0, 5) + ' 12.74: ' + motivo); GM_setValue('auto_ordens', O); }
       console.log('[Dinseguro] 12.74 ponte do Zap desfeita', chatId); } catch (e) {} }
