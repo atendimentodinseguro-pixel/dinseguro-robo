@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '14.55';
+  const VERSAO = '14.56';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -3253,7 +3253,7 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
           fetch(N.base + '/batida/' + N.seg, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ t: ag, avisos: P.map(x => ({ titulo: x.titulo, detalhe: x.detalhe })) }) }).catch(() => { try { GM_setValue('aviso1326_pend', P.concat(GM_getValue('aviso1326_pend', []) || []).slice(-5)); } catch (e) {} });
         } catch (e) {} }, 60000);
       try { const W27 = (typeof unsafeWindow !== 'undefined') ? unsafeWindow : window; W27.dinsWaSoAvisos = v => { if (v !== undefined) GM_setValue('wa_so_avisos', v ? 1 : 0); return GM_getValue('wa_so_avisos', 0); }; } catch (e) {}   // 13.27: marca 'só avisos' do WhatsApp Web DESTE Chrome
-      try { const W24 = (typeof unsafeWindow !== 'undefined') ? unsafeWindow : window; W24.dinsAvisoTeste1324 = () => avisa1324('teste', 'Teste dos avisos: se chegou, está funcionando ✅', 'Pode ignorar esta mensagem.'); } catch (e) {}
+      try { const W24 = (typeof unsafeWindow !== 'undefined') ? unsafeWindow : window; W24.dinsAvisoTeste1324 = () => avisa1324('teste_' + Date.now(), 'Teste dos avisos: se chegou, está funcionando ✅', 'Pode ignorar esta mensagem.'); } catch (e) {}
       setInterval(() => { try { if (!/botmaker/.test(location.host)) return; const pap = (typeof meuPapel === 'function') ? meuPapel() : 'tudo'; if (pap === 'vigia' || pap === 'varredura') return;
           const ag = Date.now(); const hh = new Date().getHours(); if (hh < 7 || hh >= 22) return;
           const AB = pap + '_' + (window.__ab1324 = window.__ab1324 || Math.random().toString(36).slice(2, 7)); const L = GM_getValue('aviso1324_dono', null); if (L && L.aba !== AB && ag - (+L.t || 0) < 3 * 60000) return; GM_setValue('aviso1324_dono', { aba: AB, t: ag });
