@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '14.69';
+  const VERSAO = '14.70';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -757,7 +757,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
     /* 12.35 (26/11: o robô digitou o Cassiano às 13:51 e a aba ficou na tela de formalização — a leitura da esteira parou): depois de 5 min sem digitação do Daycoval e sem ninguém mexendo na aba, volta sozinha para 'Minhas Propostas' PELO MENU (nunca por URL: desloga). */
     { let ultMex1235 = Date.now(); ['mousedown', 'keydown'].forEach(ev => document.addEventListener(ev, e => { if (e.isTrusted) ultMex1235 = Date.now(); }, true)); let tFora1235 = 0;
       setInterval(() => { try { if (/proposta-pesquisa|login/i.test(location.pathname)) { tFora1235 = 0; return; } if (!tFora1235) tFora1235 = Date.now(); if (Date.now() - tFora1235 < 5 * 60000 || Date.now() - ultMex1235 < 5 * 60000) return;
-        const O = GM_getValue('auto_ordens', {}) || {}; if (Object.values(O).some(o => o && /DAYCOVAL/i.test(String(o.banco || o.bancoStefany || '')) && /^(digitando|gravando|ficha_ok|gravada)$/.test(o.estado || '') && Date.now() - (+o.t || 0) < 3 * 3600000)) return;
+        const O = GM_getValue('auto_ordens', {}) || {}; if (Object.values(O).some(o => o && /DAYCOVAL/i.test(String(o.banco || o.bancoStefany || '')) && /^(digitando|gravando|ficha_ok)$/.test(o.estado || '') && Date.now() - (+o.t || 0) < 20 * 60000)) return;   /* 14.70 (01/12: a aba ficou na simulação das 10:58 às 11:45 e a esteira do Daycoval parou de ser lida — o Fernando foi pago às ~10:58 e ninguém viu): só segura 20 min de digitação ativa (antes: qualquer 'gravada' em 3 h) */
         const ta = document.querySelector('textarea'); if (ta && ta.value && ta.value.trim()) return;
         const m = [...document.querySelectorAll('a, button, li, span')].find(e => /^Minhas Propostas$/i.test((e.innerText || '').trim()) && e.offsetParent); if (m) { tFora1235 = Date.now(); m.click(); } } catch (e) {} }, 60000); }
     setTimeout(pesq1230, 40000); setInterval(pesq1230, 10 * 60000); try { (typeof unsafeWindow !== 'undefined' ? unsafeWindow : window).dinsDcPesq = pesq1230; } catch (e) {} }
@@ -6515,6 +6515,15 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
         alvo = x; fe = f; break;
       }
       if (!alvo) return;
+      /* 14.70 (Stefany 01/12 11:42, caso Fernando 5592994129667 Zap, Daycoval 834076083 INTEGRADA às ~10:58: o robô viu 'pago' e a /22N não saiu em 45 min — o cliente é atendido no Zap e a tela do Botmaker não tinha como mandar):
+         PAGO de cliente que segue no Zap (ponte) → a /22N sai pelo Zap na hora (texto da /22N) e o pós-venda começa (dinsPago). */
+      if (fe.fase === 'pago') { let pz70 = null; try { pz70 = zrPonte1251(alvo.hash); } catch (e) {}
+        if (pz70 && pz70.conv) { const nm0 = String(alvo.nomeReal || alvo.nome || fe.nome || '').trim().split(/\s+/)[0] || ''; const nm = /^[A-Za-zÀ-ÿ]{3,15}$/.test(nm0) ? nm0.charAt(0).toUpperCase() + nm0.slice(1).toLowerCase() : '';
+          const TX22 = 'Parabéns' + (nm ? ', ' + nm : '') + '! 🎉 Seu empréstimo foi aprovado e o valor será enviado para a sua conta em até 48 horas úteis! 🚀\n\nPara garantir que tudo ocorreu bem, fique de olho na sua conta nas próximas horas. Assim que o valor estiver disponível, me avise por aqui! 🤝\n\nCaso o dinheiro não caia na conta dentro desse prazo, me informe para que possamos solicitar o reenvio imediatamente.\n\nDigite uma das opções:\n1️⃣ Recebi o valor na conta.\n2️⃣ Vou verificar em até 2 horas e aviso.\n3️⃣ Já esperei 2 horas após receber esta mensagem e o valor ainda não caiu na conta.';
+          { const r70 = RG(), x70 = r70[alvo.hash]; if (x70) { Object.assign(x70, { faseFeita: 'pago', faseFeitaT: Date.now() }); (x70.hist = x70.hist || []).push(hhmm(Date.now()) + ' 14.70: PAGO (' + (fe.real || '') + ') → /22N pelo Zap'); gravaRG(r70); } }
+          try { await bmEnviarTexto(alvo.hash, TX22); window.dinsPago(alvo.hash, alvo.nomeReal || alvo.nome || fe.nome || ''); diario(alvo.nomeReal || alvo.nome || '', '🎉 14.70: PAGO → /22N mandada pelo Zap e pós-venda iniciado'); }
+          catch (e) { try { diario(alvo.nomeReal || alvo.nome || '', '⚠️ 14.70: /22N pelo Zap não saiu: ' + String((e && e.message) || e).slice(0, 80) + ' → agente'); globalThis.__chamaPos1424 && globalThis.__chamaPos1424('b' + alvo.hash + '|pago70', { fone: String(alvo.fone || ''), nome: alvo.nomeReal || alvo.nome || '', conv: String(pz70.conv || ''), plat: 'Zap Responder', motivo: 'PAGO no banco (' + (fe.real || '') + ') e a /22N não saiu → mandar AGORA a resposta rápida 22N (Zap 6b0dcb9b7b1edba06a82b713) e rodar dinsPago(h)' }); } catch (x2) {} }
+          return; } }
       if (globalThis.__pos1424 && globalThis.__pos1424() && /desbloq|anu[êe]ncia/i.test(fe.fase)) {   /* 14.24: fase final → chama o agente, não manda o passo a passo sozinho */
         { const r24 = RG(), x24 = r24[alvo.hash]; if (x24) { Object.assign(x24, { faseFeita: fe.fase, faseFeitaT: Date.now(), faseToq: 0 }); (x24.hist = x24.hist || []).push(hhmm(Date.now()) + ' 14.24: ' + fe.fase + ' → chamei o agente (robô não manda sozinho)'); gravaRG(r24); } }
         globalThis.__chamaPos1424('b' + alvo.hash + '|' + fe.fase + '|ini', { fone: String(alvo.fone || ''), nome: alvo.nomeReal || alvo.nome || '', conv: '', plat: 'Botmaker (hash ' + alvo.hash + ')', motivo: 'fase final (' + fe.fase + ') começou: o robô não manda o passo a passo sozinho, agente lê a conversa e decide' });
