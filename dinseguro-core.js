@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '14.84';
+  const VERSAO = '14.85';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -2500,7 +2500,35 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
       /* 13.80 (Stefany 30/11 11:29–11:30 "pode colocar para rodar, não precisa de modo sombra… você já sabe o que tem que fazer"): o robô RESPONDE SOZINHO, sem chamar o agente.
          Botmaker: cortesia (não responde), valor (simula o valor pedido), seguro (linha + /golpe_medo), quando cai (60 min + link), prazo menor (linha + /inss6 + /inss6a), oi de quem tem proposta (cumprimento + link).
          Fica com o agente: "fiz/assinei" (conferir no banco), qualquer caso sem pedido/sem link, cliente que já assinou, e tudo do Zap (no Zap só a cortesia). Falhou → devolve para o agente na volta seguinte. */
-      const sombra1379 = (h, txt, plat) => { try { const c = cat1379(txt); if (!c) return false; const ag = Date.now(); const S = GM_getValue('sombra1379', []) || []; const k = h + '|' + String(txt).slice(0, 40);
+      /* 14.85 (Stefany 01/12 16:46 'qual comando a gente precisa dar para você atender o cliente sem margem, taguear e fechar… já pedi 1000 vezes… não pode ficar tomando atendimento, gastando quem não tem condição e quem não tem benefício'; caso Vera VG31F: LOAS sem margem, fechada às 16:16, escreveu "Sim eu gostaria de saber…" e "Também" e voltou a chamar o agente):
+         cliente que JÁ recebeu o desfecho negativo (sem margem, LOAS, sem benefício, não localizado, espécie fora, idade) e volta a escrever NÃO chama o agente: o robô responde sozinho 1 vez a cada 24 h (agradecimento/ok/também → nem responde), tagueia e FECHA de novo.
+         Vai para o agente só se o cliente mandar outro CPF, arquivo/foto, ou falar de refin/portabilidade/troca/cartão/outro benefício/parente/extrato/desbloqueio. */
+      const NEG1485 = /^(sem_margem|sem_margem_k|loas_sem|loas_com|sem_beneficio|nao_localizado|especie_fora|idade_77|pensao)$/;
+      const INT1485 = a => ({ sem_margem: 'fechar_sem_margem', sem_margem_k: 'fechar_sem_margem_k', loas_sem: 'fechar_loas_sem', loas_com: 'fechar_loas_com' })[a] || 'fechar_07';
+      const negOrd1485 = (h, plat) => { try { const O = GM_getValue('auto_ordens', {}) || {}; const ag = Date.now(); const ok = o => o && NEG1485.test(String(o.acao || '')) && /^(desfecho_ok|desfecho|fechada)$/.test(String(o.estado || '')) && ag - (+o.t || 0) < 15 * 864e5;
+          if (plat !== 'Zap') { const o = O[h]; return ok(o) ? { hO: h, o } : null; }
+          const cv = String(h).replace(/^zap:/, ''); const fn = String((((GM_getValue('zr_visto', {}) || {})[cv]) || {}).fone || ''); if (!/^55\d{10,11}$/.test(fn)) return null; const M = GM_getValue('zr_ponte', {}) || {}; const f8 = fn.slice(-8);
+          const cands = Object.keys(O).filter(k => { const o = O[k]; if (!o) return false; const fo = String(o.fone || (M[k] && M[k].fone) || (/^ZR0/.test(k) ? k.replace(/^ZR0*/, '') : '')); return fo.slice(-8) === f8; }).sort((a, b) => (+O[b].t || 0) - (+O[a].t || 0));
+          const k0 = cands[0]; if (!k0 || !ok(O[k0])) return null; return { hO: k0, o: O[k0], cv, fone: fn }; } catch (e) { return null; } };
+      const neg1485 = (h, txt, plat) => { try { const r = negOrd1485(h, plat); if (!r) return false; const t = String(txt || '').trim(); const ag = Date.now();
+          if (!t || /^\[|^__|arquivo|imagem|foto|documento/i.test(t)) return false;   // arquivo/foto → agente (pode ser extrato novo)
+          const dig = t.replace(/\D/g, ''); if (dig.length >= 11 && dig.slice(-11) !== String(r.o.cpf || '').padStart(11, '0')) return false;   // outro CPF → agente
+          if (/refin|portab|troc|outro (cpf|benef)|cart[aã]o|esposa|marido|filh|\bm[aã]e\b|\bpai\b|aument|reajust|extrato|desbloque|benef[ií]cio novo|empr[eé]stimo (que|q) (eu )?tenho/i.test(t)) return false;
+          const R = GM_getValue('neg1485', {}) || {}; for (const k in R) if (ag - (+R[k].t || 0) > 2 * 864e5) delete R[k]; const k = String(h); const rec = R[k] || {};
+          if (rec.txt === t.slice(0, 40) && ag - (+rec.t || 0) < 30 * 60000) return true;   // já tratado
+          const cort = cat1379(t) === 'cortesia' || (t.length < 40 && /^(tamb[eé]m|t[aá] (bom|bem|certo)|ok+|certo|entendi|entendido|blz|beleza|am[eé]m|gra[cç]as|deus|obrigad|valeu|sim|n[aã]o|üé|👍|🙏|❤)/i.test(t));
+          const manda = !cort && !(ag - (+rec.msgT || 0) < 24 * 3600000);
+          const nm = (() => { try { const n0 = String(r.o.nomeReal || r.o.nome || '').trim().split(/\s+/)[0] || ''; const n1 = n0.charAt(0).toUpperCase() + n0.slice(1).toLowerCase(); return globalThis.__dinsNomeOk1308 && globalThis.__dinsNomeOk1308(n1) ? n1 : ''; } catch (e) { return ''; } })();
+          const semBen = /^(sem_beneficio|nao_localizado|especie_fora|pensao)$/.test(String(r.o.acao)); const idade = r.o.acao === 'idade_77';
+          const msg = (nm ? nm + ', c' : 'C') + 'onferi aqui de novo 🙏 ' + (semBen ? 'Não encontrei benefício do INSS ativo que dê para fazer o empréstimo, por isso não consigo fazer uma proposta agora. Se isso mudar, é só me chamar aqui.' : idade ? 'Pela idade, os bancos não liberam o empréstimo agora. Obrigada pelo carinho de falar com a gente!' : 'Hoje o seu benefício não tem margem livre para empréstimo. Assim que liberar, a gente te avisa por aqui, tá bom?');
+          R[k] = { t: ag, txt: t.slice(0, 40), msgT: manda ? ag : (+rec.msgT || 0) }; GM_setValue('neg1485', R);
+          (async () => { try {
+              if (plat !== 'Zap') { if (manda) { try { await bmEnviarTexto(r.hO, msg); } catch (e) {} } await new Promise(z => setTimeout(z, 2500)); if (window.dinsBmIntent) await window.dinsBmIntent(r.hO, INT1485(r.o.acao)); }
+              else { const M = GM_getValue('zr_ponte', {}) || {}; const pz = M[r.hO] ? Object.assign({}, M[r.hO], { fone: r.fone, conv: r.cv, cliT: ag }) : null;
+                if (manda && pz && pz.sid) { try { await zrEnviar1256(r.hO, pz, msg, true); } catch (e) {} } await new Promise(z => setTimeout(z, 2500)); await zrReq('POST', '/api/conversa/encerrar', { chatId: String(r.fone) }); }
+              diario(nm || String(h).slice(0, 6), '14.85: já tinha recebido o ' + r.o.acao + ' e voltou a escrever ("' + t.slice(0, 30) + '") → ' + (manda ? 'respondi sozinho e ' : '') + 'fechei de novo — sem chamar o agente'); } catch (e) {} })();
+          return true; } catch (e) { return false; } };
+      const sombra1379 = (h, txt, plat) => { try { if (neg1485(h, txt, plat)) return true; const c = cat1379(txt); if (!c) return false; const ag = Date.now(); const S = GM_getValue('sombra1379', []) || []; const k = h + '|' + String(txt).slice(0, 40);
           const ja = S.find(e => e.k === k); if (ja) return !!ja.ok;
           const reg = (ok, prop) => { S.push({ k, t: ag, h, plat, cat: c, cli: String(txt).slice(0, 120), prop: String(prop || '').slice(0, 220), ok: ok ? 1 : 0 }); GM_setValue('sombra1379', S.slice(-300)); return ok; };
           if (c === 'cortesia') { if (plat === 'Zap') { try { const cv97 = String(h).replace(/^zap:/, ''); const f97 = String((((GM_getValue('zr_visto', {}) || {})[cv97]) || {}).fone || ''); fim1397({ conv: cv97, fone: f97 }).catch(() => {}); } catch (e) {} } return reg(true, 'não chama o agente (agradecimento)'); }   /* 13.97: no Zap, despedida depois do nosso tchau encerra a conversa */
