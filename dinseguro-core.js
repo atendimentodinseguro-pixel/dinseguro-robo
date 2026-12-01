@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '15.03';
+  const VERSAO = '15.04';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -229,9 +229,10 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       if (sessionStorage.getItem('dins_reload_vr1418') === vr) return; if (n.length && Date.now() - n[n.length - 1] < 15 * 60000) return;   /* 9.91: 3 → 6 por hora (20/11: a aba do robô ficou presa na versão antiga) */
       if (!/zapresponder/.test(location.host)) /* 13.50 (29/11: a aba do Zap não pegava a versão nova porque sempre tem pedido em 'link' — pedido não roda na aba do Zap) */ try { const O = GM_getValue('auto_ordens', {}) || {}; if (Object.values(O).some(o => o && (['consultando', 'digitando', 'pronto', 'gravando', 'link'].includes(o.estado) || (o.estado === 'gravada' && !o.aguardaLista)) && Date.now() - (+o.t || 0) < 3 * 3600000)) return; } catch (e) {}   // 7.83 (17/11 16:20, Nilson IY680: a aba da FACTA recarregou entre 'gravada' e o link): gravada/link também seguram, e a ordem pode ter até 3 h (o.t é a hora em que ela nasceu)
       const ta = document.querySelector('textarea'); if (ta && ta.value && ta.value.trim()) return;
-      if (+localStorage.getItem('dins_vigia_trava') > Date.now() || (/botmaker/.test(location.host) && sessionStorage.getItem('dins_papel') === 'vigia')) return;   // aba do vigia: quem recarrega é o vigia
+      if (+localStorage.getItem('dins_vigia_trava') > Date.now() || (/botmaker/.test(location.host) && sessionStorage.getItem('dins_papel') === 'vigia' && !(Date.now() - (+window.__dinsUltMov1504 || 0) > 30 * 60000))) return;   // aba do vigia: quem recarrega é o vigia — 15.04 (01/12 18:10: aba de agente esquecida rodando 14.78 havia 2,7 h): aba de vigia PARADA há 30+ min (ninguém mexendo) também recarrega para a versão nova
       n.push(Date.now()); sessionStorage.setItem('dins_auto_reload', JSON.stringify(n)); sessionStorage.setItem('dins_reload_vr1418', vr); console.log('[Dinseguro] versão nova ' + vr + ' (rodando ' + VERSAO + ') → recarregando');
       TOPW.location.reload(); } catch (e) {} }, 5 * 60000); } } catch (e) {}
+  try { window.__dinsUltMov1504 = Date.now(); ['hashchange', 'keydown', 'mousedown'].forEach(ev => window.addEventListener(ev, () => { window.__dinsUltMov1504 = Date.now(); }, true)); } catch (e) {}   /* 15.04: última mexida na aba (agente trabalhando) */
   // 6.92 (caso Agnaldo 16:34: o Chrome TRADUZIU o portal do Daycoval e os ícones viraram 'cor_da_borda'/'adicionar_círculo' → o robô não achou 'Editar Tabela').
   // Marca a página como não traduzível em todos os sites que o robô opera.
   try { const de = document.documentElement; de.setAttribute('translate', 'no'); de.classList.add('notranslate'); if (document.head && !document.querySelector('meta[name="google"][content="notranslate"]')) { const mt = document.createElement('meta'); mt.name = 'google'; mt.content = 'notranslate'; document.head.appendChild(mt); } } catch (e) {}
