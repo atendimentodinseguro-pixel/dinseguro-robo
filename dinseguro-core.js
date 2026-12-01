@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '15.01';
+  const VERSAO = '15.02';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -1962,7 +1962,7 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
       const pap = sessionStorage.getItem('dins_papel') || 'tudo'; if (/^(vigia|varredura)$/.test(pap)) return;
       const ag = Date.now(); const AB = pap + '_' + (window.__ab1329c = window.__ab1329c || Math.random().toString(36).slice(2, 7)); const L = GM_getValue('crm1329_dono', null); if (L && L.aba !== AB && ag - (+L.t || 0) < 5 * 60000) return; GM_setValue('crm1329_dono', { aba: AB, t: ag });
       const O = GM_getValue('auto_ordens', {}) || {}; const C = GM_getValue('crm1329_cards', {}) || {}; let ops = 0;
-      for (const h in O) { if (ops >= 3) break; const o = O[h]; if (!o || !o.zr1251 || ag - (+o.t || 0) > 15 * 864e5) continue;
+      for (const h in O) { if (ops >= 8) break; const o = O[h]; if (!o || !(o.zr1251 || /^ZR0/.test(h)) || ag - (+o.t || 0) > 15 * 864e5) continue;   /* 15.02 (Stefany 01/12 18:00 'não vi a movimentação do card do funil… tem que avançar'): pedidos do Zap sem a marca (14.96) também movem; 8 por volta, a cada 1 min */
         let e = etapaCrm1329(h, o); if (!e) continue; const c = C[h] || {}; if (c.st && e < c.st && e < 8) e = c.st;   /* 13.86 (Patricia 5513997606709 30/11 11:41: simulação enviada e o card voltou para 'Consultando CPF' quando o robô começou a digitar) — o card só anda para frente (exceto desfecho) */ if (c.st === e || (c.erroT && ag - c.erroT < 30 * 60000)) continue;
         const pz = zrPonte1251(h) || {}; const conv = String(pz.conv || o.conv || ''); const nome = String(o.nomeReal || o.nome || 'Cliente').slice(0, 60);
         ops++;
@@ -1977,7 +1977,7 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
       }
       for (const k in C) if (ag - (+C[k].t || +C[k].erroT || 0) > 30 * 864e5) delete C[k];
       GM_setValue('crm1329_cards', C);
-    } catch (e) {} }, 2 * 60000); } catch (e) {}
+    } catch (e) {} }, 60000); } catch (e) {}
   try { const W29c = (typeof unsafeWindow !== 'undefined') ? unsafeWindow : window; W29c.dinsCrm1329 = v => { if (v !== undefined) GM_setValue('crm1329', v ? 1 : 0); const C = GM_getValue('crm1329_cards', {}) || {}; return { ligado: GM_getValue('crm1329', 1) === 1, cards: Object.entries(C).map(([h, c]) => ({ h, nome: c.nome, etapa: c.st, erro: c.erro || '' })) }; }; } catch (e) {}
   /* 12.92 (Stefany 27/11 16:13 'quando o cliente confirmar a simulação, ele tem que receber uma mensagem rapidinha que a gente já está fazendo a proposta'): aviso curto no aceite, pelo mesmo canal da conversa */
   function msgAceite1292(y) { try { if (!y || !y.hash) return ''; const nm = String(y.nomeReal || y.nome || '').replace(/[^A-Za-zÀ-ÿ ]/g, ' ').trim().split(/\s+/)[0] || ''; const n = globalThis.__dinsNomeOk1308(nm.length >= 3 ? nm.charAt(0).toUpperCase() + nm.slice(1).toLowerCase() : ''); const t = 'Perfeito' + (n ? ', ' + n : '') + '! 🙏\n\nJá estou fazendo a sua proposta. Em poucos minutos te mando o link para você assinar.';
