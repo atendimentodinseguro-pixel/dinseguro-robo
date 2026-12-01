@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '14.53';
+  const VERSAO = '14.54';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -2292,7 +2292,9 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
         if ((x.tags01 || []).some(t => /^01 D/i.test(t)) || /01 D|FechouNegocio/i.test(x.apiTags || '') || x.ja01D) return true;   // 6.35: no servidor a 01 D se chama InssFechouNegocio
         const cpf = String(x.cpfVar || x.cpfSem || '').replace(/\D/g, ''); const nome = String(x.nome || '').toUpperCase().split(/\s+/)[0];
         if (cpf && D.cpfs.has(cpf)) return true;
-        if (/dia \d{1,2}|cr[eé]dito|cai(r|u)? na conta|pagamento|parcela|contrato|j[aá] (fiz|assinei)|quando (cai|vai cair)/i.test(x.ultCliTxt || '')) return true;
+        /* 14.54 (Stefany 30/11 22:16, Claudia 556999257284 TWRDEN: clicou o botão 'Crédito INSS' do menu do bot e o robô achou que ela 'já fez proposta' — a simulação padrão não saiu e ela ficou 1h30 sem ninguém): botão do menu do bot não conta; 'crédito' só com contexto de dinheiro caindo */
+        const uct = String(x.ultCliTxt || '').replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim();
+        if (!/^(cr[eé]dito (inss|bpc ?loas|bpc|loas)|cart[aã]o( de cr[eé]dito| benef[ií]cio| consignado)?|outro|sim|n[aã]o|aposentadoria|pens[aã]o.*|aux[ií]lio.*)$/i.test(uct) && /dia \d{1,2}|cr[eé]dito (j[aá] )?(caiu|cai\b|vai cair|foi|liberad|na conta|entrou)|cai(r|u)? na conta|pagamento|parcela|contrato|j[aá] (fiz|assinei)|quando (cai|vai cair)/i.test(x.ultCliTxt || '')) return true;
         return false; } catch (e) { return false; } }
     function cpfDigitoOk(c) { c = String(c || '').replace(/\D/g, ''); if (c.length !== 11 || /^(\d)\1+$/.test(c)) return false;
       const dv = n => { let s = 0; for (let i = 0; i < n; i++) s += +c[i] * (n + 1 - i); const r = (s * 10) % 11; return r === 10 ? 0 : r; };
@@ -5093,7 +5095,7 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
           try { if (!simular && !fech985 && !venc) { const R4 = RG(); const x4 = R4[k]; if (x4 && !protegido(k)) {
               const lastU = lu || 0; const precisa = x4.estado === 'alerta' || (lastU > (+x4.ultCliT || 0) + 60000 && !/^(alerta|humano|botfluxo)$/.test(x4.estado || ''));
               if (precisa) { const m4 = await window.dinsBmGet('/messages?chat-id=' + k + '&from=' + encodeURIComponent(new Date(ag - 26 * 3600000).toISOString())); const it4 = ((m4 && m4.j && m4.j.items) || []).sort((a1, b1) => Date.parse(a1.creationTime) - Date.parse(b1.creationTime));
-                const uU = [...it4].reverse().find(m => m.from === 'user'); const uN = [...it4].reverse().find(m => m.from !== 'user' && String((m.content && m.content.text) || '').trim().length > 15);
+                const uU = [...it4].reverse().find(m => m.from === 'user'); const uN = [...it4].reverse().find(m => m.from !== 'user' && String((m.content && m.content.text) || '').trim().length > 15 && !(m.from === 'bot' && (m.content.type === 'buttons' || /Dei uma olhada no seu caso|atendente humano|Estou analisando suas informa|logo voc[êe] ser[áa] atendid|Aguarde um momento|nos envie uma mensagem de texto ou um [áa]udio|^\s*Obrigad[oa] por confirmar|Se voc[êe] n[ãa]o deseja continuar/i.test(String(m.content.text || '')))));   /* 14.54 (Claudia TWRDEN 30/11): recontato automático '[Rômulo] Dei uma olhada no seu caso' e pergunta de menu do bot NÃO são resposta nossa — não tiram do vermelho */
                 const tU = uU ? Date.parse(uU.creationTime) : 0; const tN = uN ? Date.parse(uN.creationTime) : 0;
                 if (x4.estado === 'alerta' && tN > tU && tN) { x4.estado = 'respondido'; delete x4.reler; (x4.hist = x4.hist || []).push(hhmm(ag) + ' 9.84: conferência viu resposta nossa às ' + hhmm(tN) + ' → saiu do vermelho'); x4.ultCliT = tU || x4.ultCliT; gravaRG(R4); n984s++; }
                 else if (x4.estado !== 'alerta' && tU > tN && tU > (+x4.ultCliT || 0) + 60000 && ag - tU > 3 * 60000) { x4.estado = 'alerta'; x4.motivo = 'cliente escreveu às ' + hhmm(tU) + ' e ninguém respondeu (conferência 9.84)'; x4.ultCliT = tU; (x4.hist = x4.hist || []).push(hhmm(ag) + ' 9.84: cliente escreveu e ficou sem resposta → vermelho'); gravaRG(R4); n984v++; } } } } } catch (e) {}
@@ -7680,7 +7682,7 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
             return r; }));
           rs.forEach((r, q) => { const c = lote[q]; const id = c.chat.chatId; if (!r || r.http !== 200) return; n++; const ms = ((r.j && r.j.items) || []).slice().sort((a8, b8) => (Date.parse(a8.creationTime) || 0) - (Date.parse(b8.creationTime) || 0));   /* 8.84: a API nem sempre devolve em ordem de hora (Joelma 19/11) → ordena antes de decidir quem falou por último */
             let iC = -1; for (let x = ms.length - 1; x >= 0; x--) { if (ms[x].from === 'user') { iC = x; break; } }
-            const dep = iC < 0 ? [] : ms.slice(iC + 1); const respondido = iC < 0 || dep.some(m => T(m).trim() && !BOTPASSA.test(T(m)));   // 9.65: áudio/mídia sem texto do bot não conta como resposta
+            const dep = iC < 0 ? [] : ms.slice(iC + 1); const respondido = iC < 0 || dep.some(m => T(m).trim() && !BOTPASSA.test(T(m)) && !(m.from === 'bot' && ((m.content && m.content.type) === 'buttons' || /^\s*Obrigad[oa] por confirmar/i.test(T(m)))));   /* 14.54 (Claudia TWRDEN 30/11): 'Obrigado por confirmar' e pergunta de menu do bot (botões) também não são resposta — ela parou no menu e ficou 1h30 */   // 9.65: áudio/mídia sem texto do bot não conta como resposta
             VI[id] = { lu: c.lastUserMessageDatetime, ok: respondido ? 1 : 0, t: ag };
             // 8.15 (Stefany 18/11 10:53: "Reinaldo, Rose, um tanto de gente… tem que criar um sistema que funcione independente de mim e de você"):
             // REGRA PELO RESULTADO — quem mandou CPF tem que ter recebido simulação, sem margem ou link (ou resposta de gente). "Recebi o seu CPF,
