@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '14.68';
+  const VERSAO = '14.69';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -6317,6 +6317,31 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
       const agora = Date.now(); let fila = [], filaT = {}; try { JSON.parse(localStorage.getItem('dins_fila') || '[]').forEach(f => { fila.push(f.id); filaT[f.id] = Date.parse(f.quando || '') || agora; }); } catch (e) {}
       // 4.38 (Stefany 10:24): "meia hora é só a condição para quando ele NÃO responde". Respondeu depois do passo → próximo passo já.
       const respDepois = (h, t) => fila.includes(h) && filaT[h] > t + 30000;
+      /* 14.69 (Stefany 01/12 11:12, caso Vanda 5567999100440 Zap: a /W40 saiu 1h15 depois da /22N SEM ela confirmar que recebeu — "só manda o W40 depois que o cliente confirmar com todas as letras que recebeu… e tem que ter uma sequência de follow-up até ela confirmar que caiu"):
+         (1) a /W40 só sai depois que o cliente CONFIRMA que recebeu (1 / 1️⃣ / recebi / caiu / chegou / já está na conta); (2) sem confirmação → follow-up da /22N: 2 h depois, dia seguinte 9h, e mais 1 dia 9h (até 3 dias);
+         (3) cliente diz que NÃO caiu (3 / ainda não) → para os follow-ups e chama o agente (conferir no banco / pedir reenvio à Stefany). Ver: __R.dinsPosVer(). */
+      const CONF1469 = /(^|\s)1(\s|$|\W)|1️⃣|\brecebi\b|\bcaiu\b|\bchegou\b|\bentrou\b|j[áa] (est[áa]|t[áa]) na (minha )?conta|creditad|depositad|t[áa] na conta/i;
+      const NAO1469 = /n[ãa]o (caiu|recebi|chegou|entrou)|ainda n[ãa]o|nada ainda|(^|\s)3(\s|$|\W)|3️⃣|n[ãa]o (veio|apareceu)/i;
+      const leCli1469 = async (h, desde) => { try { const pz = (typeof zrPonte1251 === 'function') ? zrPonte1251(h) : null;
+          if (pz && pz.conv && typeof apiLerZr1256 === 'function') { const r = await apiLerZr1256(h, pz); return ((r && r.newMessages) || []).filter(m => m.FROM !== 'me' && (Date.parse(m.CREATION_TIME) || 0) > desde).map(m => String(m.MESSAGE || '')); }
+          if (!window.dinsBmGet) return []; const m = await window.dinsBmGet('/messages?chat-id=' + h + '&from=' + encodeURIComponent(new Date(desde).toISOString())); return ((m && m.j && m.j.items) || []).filter(k => k.from === 'user').map(k => String((k.content && (k.content.text || k.content.selectedButton)) || '')); } catch (e) { return []; } };
+      { let lidos = 0; for (const x of Object.values(POS())) { if (lidos >= 2) break; if (!x || x.parado || !x.t22 || x.w40 || x.confirmou || x.naoCaiu || agora - (+x.chk1469 || 0) < 3 * M) continue; if (agora - x.t22 > 4 * 864e5) continue; lidos++;
+          const o = POS(); if (!o[x.hash]) continue; o[x.hash].chk1469 = agora; gravaPOS(o); const txs = await leCli1469(x.hash, +x.t22);
+          const sim = txs.some(t => CONF1469.test(t) && !NAO1469.test(t)); const nao = txs.some(t => NAO1469.test(t));
+          if (sim) { const o2 = POS(); o2[x.hash].confirmou = agora; o2[x.hash].verExtra = o2[x.hash].verExtra || agora; o2[x.hash].hist.push(hhmm(agora) + ' 14.69: cliente CONFIRMOU que recebeu → libera a /W40'); gravaPOS(o2); try { diario(x.nome || '', '✅ 14.69: confirmou que recebeu → /W40 liberada'); } catch (e) {} }
+          else if (nao) { const o2 = POS(); o2[x.hash].naoCaiu = agora; o2[x.hash].hist.push(hhmm(agora) + ' 14.69: cliente disse que NÃO caiu → agente'); gravaPOS(o2); try { globalThis.__chamaPos1424 && globalThis.__chamaPos1424('p' + x.hash + '|naocaiu', { fone: '', nome: x.nome || '', conv: '', plat: 'hash ' + x.hash, motivo: 'pago no banco, mas o cliente disse que o dinheiro NÃO caiu → conferir a proposta no banco (data/conta) e avisar a Stefany para pedir o reenvio; responder o cliente com calma' }); } catch (e) {} } } }
+      { const dia9 = (t, n) => { const d = new Date(t); d.setDate(d.getDate() + n); d.setHours(9, 0, 0, 0); return d.getTime(); };
+        for (const x of Object.values(POS())) { if (!x || x.parado || !x.t22 || x.w40 || x.confirmou || x.naoCaiu || NAO_MEXER_POS.some(h => String(x.hash || '').startsWith(h))) continue;
+          if (agora - x.t22 > 3 * 864e5) continue;
+          const plano = [x.t22 + 2 * 3600000, dia9(x.t22, 1), dia9(x.t22, 2)]; const n = +x.fup1469 || 0; if (n >= plano.length || agora < plano[n] || agora - (+x.fup1469T || 0) < 50 * M) continue;
+          const nm0 = String(x.nome || '').trim().split(/\s+/)[0] || ''; const nm = /^[A-Za-zÀ-ÿ]{3,15}$/.test(nm0) ? nm0.charAt(0).toUpperCase() + nm0.slice(1).toLowerCase() : '';
+          const TX = [(nm ? nm + ', o' : 'O') + ' valor do seu empréstimo já caiu na sua conta? 😊 Me responde aqui:\n1️⃣ Sim, recebi\n2️⃣ Ainda não caiu',
+                      'Bom dia' + (nm ? ', ' + nm : '') + '! ☀️ Passando pra saber: o dinheiro do seu empréstimo já está na sua conta?\n1️⃣ Sim, recebi\n2️⃣ Ainda não caiu',
+                      'Bom dia' + (nm ? ', ' + nm : '') + '! 🙏 Só preciso que você me confirme: o valor já caiu na sua conta?\n1️⃣ Sim, recebi\n2️⃣ Ainda não caiu'];
+          const o = POS(); o[x.hash].fup1469 = n + 1; o[x.hash].fup1469T = agora; o[x.hash].hist.push(hhmm(agora) + ' 14.69: follow-up ' + (n + 1) + ' da /22N (sem confirmação de recebimento)'); gravaPOS(o);
+          try { await bmEnviarTexto(x.hash, TX[n]); diario(x.nome || '', '💬 14.69: follow-up ' + (n + 1) + ' do pago — perguntei se o valor caiu'); } catch (e) { try { diario(x.nome || '', '⚠️ 14.69: follow-up do pago não saiu: ' + String((e && e.message) || e).slice(0, 80)); } catch (x2) {} }
+          if (n + 1 >= plano.length) { try { globalThis.__chamaPos1424 && globalThis.__chamaPos1424('p' + x.hash + '|semconf', { fone: '', nome: x.nome || '', conv: '', plat: 'hash ' + x.hash, motivo: 'pago há 2 dias e o cliente não confirmou que recebeu (3 follow-ups) → conferir no banco e falar com ele' }); } catch (e) {} }
+          return; } }
       let alvo = null, passo = '';
       for (const x of Object.values(POS())) {
         if (x.parado) continue;
@@ -6326,9 +6351,10 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
         // (Multicorban) e oferece ("esse valor te ajuda? podemos liberar na mesma conta?"). O robô espera a marca do vigia:
         // dinsPosExtra('HASH', true) = ofereceu → /W40 quando ele responder à oferta (ou 30 min) · dinsPosExtra('HASH', false) = não tem valor → /W40 já.
         // Sem a marca em 10 min, a /W40 sai assim mesmo (o cliente não fica sem ela).
+        if (x.t22 && !x.w40 && !x.confirmou) continue;   /* 14.69: sem confirmação de recebimento, nada de /W40 */
         if (x.t22 && !x.w40 && fila.includes(x.hash) && agora - x.t22 > 60000 && !x.verExtra) { const o = POS(); o[x.hash].verExtra = agora; o[x.hash].hist.push(hhmm(agora) + ' cliente respondeu — vigia: ver valor extra antes da /W40'); gravaPOS(o); continue; }
         // sem valor extra → /W40 já; ofereceu valor extra → /W40 assim que ele responder à oferta (quer ou não quer), ou 30 min sem resposta
-        const w40Quando = x.extra ? (x.extraOfereceu ? (respDepois(x.hash, x.extra) ? agora : x.extra + 30 * M) : 0) : (x.verExtra ? x.verExtra + 10 * M : x.t22 + 30 * M);
+        const w40Quando = x.extra ? (x.extraOfereceu ? (respDepois(x.hash, x.extra) ? agora : x.extra + 30 * M) : 0) : (x.verExtra ? x.verExtra + 10 * M : (x.confirmou || Infinity) + 10 * M);
         if (x.t22 && !x.w40 && agora >= w40Quando) { alvo = x; passo = 'w40'; break; }
         // /102 e /103: assim que ele responder à /W40, ou 30 min sem resposta
         if (x.w40 && !x.p102 && (agora - x.w40 >= 30 * M || respDepois(x.hash, x.w40))) { alvo = x; passo = 'p102'; break; }
