@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '14.50';
+  const VERSAO = '14.51';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -10398,8 +10398,9 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
       const pz = RF.q('[id$="cbxPrazo_CAMPO"]'); if (pz && O.prazo && [...pz.options].some(x => x.text.trim() === String(O.prazo))) { pz.value = [...pz.options].find(x => x.text.trim() === String(O.prazo)).value; pz.dispatchEvent(new Event('change', { bubbles: true })); await RF.pb(20000); }
       RF.txt('FIJanelaPanel1_txtVlrParcela_CAMPO', parc.toFixed(2).replace('.', ','));
       if (O.solicitado) RF.txt('FIJanelaPanel1_txtVlrSolicitado_CAMPO', String(O.solicitado).replace('.', ','));
+      await RF.ate(() => RF.ocupado(), 1200, 50); await RF.ate(() => !RF.ocupado(), 20000, 100); mk('parcela');   /* 14.51: digitar a parcela dispara um processamento do C6; o Calcular no meio dele era ignorado (+23 s) */
       await RF.btn('UcBtnCalc_btnCalcular', 120000);
-      let gC = await RF.ate(() => { const g = RF.q('[id$="grdCondicoes"]'); return g && g.querySelector('input[type=checkbox]') ? g : null; }, 20000);
+      let gC = await RF.ate(() => { const g = RF.q('[id$="grdCondicoes"]'); return g && g.querySelector('input[type=checkbox]') ? g : null; }, 3000);
       if (!gC) { await RF.btn('UcBtnCalc_btnCalcular', 120000); gC = await RF.ate(() => { const g = RF.q('[id$="grdCondicoes"]'); return g && g.querySelector('input[type=checkbox]') ? g : null; }, 30000); }   /* 14.48: 2ª tentativa */
       if (!gC) throw new Error('o C6 não devolveu tabelas no Calcular (2 tentativas)'); mk('calcular');
       const tabelas = [...gC.querySelectorAll('tr')].filter(tr => tr.querySelector('input[type=checkbox]')).map(tr => { const c = [...tr.querySelectorAll('td')].map(td => td.innerText.trim()); const nome = (tr.querySelector('[title]') || {}).title || c[2] || ''; const erros = [...tr.querySelectorAll('[title]')].map(e => e.title).filter(t => t && t !== nome && !/^INSS Refin/i.test(t)); const cod = (c.find(x => /^\d{5,}$/.test(x)) || ''); const k = c.indexOf(cod);
