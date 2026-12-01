@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Dinseguro - Digitação automática (Multicorban -> New Corban FACTA/C6/Qualibank, Quero Mais, Daycoval e BMG)
 // @namespace    dinseguro
-// @version      3.51
+// @version      3.52
 // @description  Carregador: busca sempre a versão mais nova do robô no GitHub (sem precisar atualizar o Tampermonkey).
 // @updateURL    https://raw.githubusercontent.com/atendimentodinseguro-pixel/dinseguro-robo/main/dinseguro.user.js
 // @downloadURL  https://raw.githubusercontent.com/atendimentodinseguro-pixel/dinseguro-robo/main/dinseguro.user.js
@@ -166,7 +166,8 @@
             .filter(e => !e.closest('#main') && !e.contains(campo) && !campo.contains(e) && e.querySelector('img, [data-icon="default-user"], [data-icon*="default"]') && String(e.innerText || '').trim().length > 0 && String(e.innerText || '').length < 80 && !/novo grupo|nova comunidade|novo contato|new group|new community|new contact|liga[çc][ãa]o|contatos no whatsapp|transmiss|alcance clientes|broadcast|reach customers/i.test(e.innerText));   /* 3.51: as dicas 'Envie sua primeira transmissão' / 'Alcance clientes…' contavam como resultado e o contato salvo ('Rômulo') não era escolhido */
           const uniq = cand.filter(e => !cand.some(o => o !== e && o.contains(e))); if (uniq.length === 1) item = uniq[0]; }
         if (!item) return 'número não apareceu na busca';
-        clicar(item);
+        /* 3.52 (Stefany 01/12 07:49, foto: 'Rômulo' aparecia na busca e ninguém clicava): no WhatsApp novo só o clique na CÉLULA (role=gridcell) abre a conversa — no listitem/button não acontece nada */
+        { const cel = (item.matches && item.matches('[role="gridcell"]')) ? item : (item.querySelector('[role="gridcell"]') || (item.closest && item.closest('[role="gridcell"]'))); ['mousedown', 'mouseup', 'click'].forEach(t => (cel || item).dispatchEvent(new MouseEvent(t, { bubbles: true, cancelable: true }))); await esp(1500); if (!caixaMsg()) clicar(item); }
         for (let i = 0; i < 20; i++) { await esp(700); if (caixaMsg() && (numeroCab() === k || !numeroCab())) return 'ok'; }
         return 'a conversa não abriu depois do clique';
       }
