@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '15.02';
+  const VERSAO = '15.03';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -2781,6 +2781,8 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
       if (c && Date.now() - c.t < 3 * 60000) return c.pend ? 'wait' : c.has;
       if (!c || !c.pend) { EXTR771[o.hash] = { t: Date.now(), pend: true, has: false }; extratoNaoLido(o).then(h => { EXTR771[o.hash] = { t: Date.now(), pend: false, has: h }; if (h) { try { const T9 = GM_getValue('ex771_espera', {}) || {}; if (!T9[o.hash]) { T9[o.hash] = Date.now(); for (const k in T9) if (!/^_log_/.test(k) && Date.now() - T9[k] > 3 * 864e5) { delete T9[k]; delete T9['_log_' + k]; } GM_setValue('ex771_espera', T9); } } catch (e) {} } }).catch(() => { EXTR771[o.hash] = { t: Date.now(), pend: false, has: false }; }); }
       return 'wait'; }
+    /* 15.03 (01/12 18:05: Edina, Sergio, Marina, Marcia… pedidos do Zap com o sem margem JÁ enviado ficavam em 'desfecho/desfecho_enviado': o robô tentava fechar pela intenção do BOTMAKER (a conversa não existe lá → ENTITY_DOES_NOT_EXIST) e 20 min depois o 9.91 chamava o agente à toa): pedido do Zap com o retorno enviado termina aqui (desfecho_ok) — etiqueta e fechamento são da faxina do Zap (14.89/14.95) */
+    setInterval(() => { try { const O = GM_getValue('auto_ordens', {}) || {}; let m = 0; for (const h in O) { const o = O[h]; if (!o || !(o.zr1251 || /^ZR0/.test(h)) || !/^(desfecho|desfecho_enviado|desfecho_chk891)$/.test(String(o.estado || '')) || !(o.msgApi || o.sm818Feito || o.estado !== 'desfecho')) continue; o.estado = 'desfecho_ok'; o.erro = ''; (o.hist = o.hist || []).push(hhmm(Date.now()) + ' 15.03: Zap — retorno enviado; etiqueta e fechamento pela faxina do Zap'); m++; } if (m) GM_setValue('auto_ordens', O); } catch (e) {} }, 30000);
     /* 14.96: pedido no hash do Zap (ZR0…) sem a marca zr1251 ganha a marca — leitura da resposta, 30 min → digita + link e envio pelo Zap passam a valer para ele */
     setInterval(() => { try { const O = GM_getValue('auto_ordens', {}) || {}; let m = 0; for (const h in O) { const o = O[h]; if (!o || o.zr1251 || !/^ZR0/.test(h) || Date.now() - (+o.t || 0) > 3 * 864e5) continue; o.zr1251 = 1; if (!o.fone) o.fone = h.replace(/^ZR0*/, ''); (o.hist = o.hist || []).push(hhmm(Date.now()) + ' 14.96: pedido do Zap sem a marca → marcado (lê a resposta pelo Zap)'); m++; } if (m) GM_setValue('auto_ordens', O); } catch (e) {} }, 30000);
     /* 13.93 (Stefany 30/11 12:26, Isa 5515997581114: mandou o extrato às 06:18 e às 11:13 o robô DIGITOU R$ 25 mil sem ler — o extrato mostrava margem R$ 0,01): cliente que mandou
