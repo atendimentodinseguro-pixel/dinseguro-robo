@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '14.77';
+  const VERSAO = '14.78';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -7262,8 +7262,8 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
     };
     const VARRE_MAX_RODADA = 500;
     // Horário da varredura (Stefany, 07/11 20:51): de 2 em 2 horas, das 8h às 16h.
-    const HORAS_VARREDURA = [8, 10, 12, 14, 16, 18, 20];   // 9.54 (Stefany 20/11 10:33: "ele tem que trabalhar direto"): 8h–21h, todo dia
-    const HORA_FIM = 20;
+    const HORAS_VARREDURA = [8, 10, 12, 14, 16];   // 14.78 (Stefany 01/12 15:06 'padrão agora até as 17'): 8h às 17h (antes 9.54: 8h–21h)
+    const HORA_FIM = 16;   // 14.78: roda até 16:59 e para às 17h
     const NAO_MEXER = ['Jair'];   /* 10.17: ⚫️ (José Tobias) saiu — Stefany 21/11 01:34 */
 
     // ⚠️⚠️ 3.56 (07/11 19:28) — SEGUNDO motivo de a varredura não resolver nada.
@@ -7432,7 +7432,7 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
     window.dinsWaTirar = hash => { const f = GM_getValue('wa_fila', []) || []; f.forEach(x => { if (x.hash === hash && x.estado === 'pendente') { x.estado = 'arquivado'; x.motivo = 'tirado à mão'; } }); GM_setValue('wa_fila', f); return true; };
     window.dinsVarreAteHoje = h => { if (h === 0) { GM_setValue('varre_ate_hoje', null); return 'extensão desligada (volta a 17h)'; } if (h !== undefined) GM_setValue('varre_ate_hoje', { dia: new Date().toDateString(), h: +h }); const x = GM_getValue('varre_ate_hoje', null); return x && x.dia === new Date().toDateString() ? 'hoje a varredura vai até ' + x.h + 'h' : 'sem extensão hoje (17h)'; };   // 12.43: só com ordem da Stefany, vale só no dia
     try { if (typeof unsafeWindow !== 'undefined') unsafeWindow.dinsVarreAteHoje = window.dinsVarreAteHoje; } catch (e) {}
-    window.dinsVarreContinua = on => { if (on !== undefined) GM_setValue('varre_continua', !!+on); return GM_getValue('varre_continua', false) ? 'contínua (20 em 20 min, 8h–16h)' : 'horários fixos (8/10/12/14/16h)'; };   // 7.21
+    window.dinsVarreContinua = on => { if (on !== undefined) GM_setValue('varre_continua', !!+on); return GM_getValue('varre_continua', false) ? 'contínua (20 em 20 min, 8h às 17h)' : 'horários fixos (8/10/12/14/16h)'; };   // 7.21
     try { if (typeof unsafeWindow !== 'undefined') unsafeWindow.dinsVarreContinua = window.dinsVarreContinua; } catch (e) {}
     window.dinsVarreLigada = on => { if (on !== undefined) GM_setValue('varredura_ligada', !!on); return GM_getValue('varredura_ligada', true); };   // 6.09: desliga a varredura neste perfil do Chrome (ela passa para o perfil 'varredura')
     try { if (typeof unsafeWindow !== 'undefined') unsafeWindow.dinsVarreLigada = window.dinsVarreLigada; } catch (e) {}
@@ -8389,7 +8389,7 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
         excecaoHorario = localStorage.getItem('dins_varrer_fora_do_horario') === '1';
         localStorage.removeItem('dins_varrer_fora_do_horario');
         if (!excecaoHorario) {
-          log && log('Varredura: fora do horário (8h às ' + HORA_FIM + 'h). Não vou rodar agora.', 'erro');
+          log && log('Varredura: fora do horário (8h às ' + (HORA_FIM + 1) + 'h). Não vou rodar agora.', 'erro');
           return;
         }
         log && log('Varredura: fora do horário, mas rodando por exceção autorizada.', 'ok');
