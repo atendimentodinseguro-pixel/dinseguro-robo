@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '14.94';
+  const VERSAO = '14.95';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -2156,7 +2156,11 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
           const lmNos = !!lm.autor && lm.autor !== 'usuario' && lm.autor !== 'system'; const lmTxt = String(lm.content || '');
           const nome = String(v.pushName || (v.contato && v.contato.name) || '').slice(0, 30); const venceu = cliT && ag - cliT >= 24 * 3600000;
           let acao = null;
-          if (lmNos && ag - lmT > 90000 && (/n[ãa]o h[áa] margem dispon[ií]vel|sem margem dispon[ií]vel|n[ãa]o tem margem livre|Comunidade Dinseguro|grande abra[çc]o da equipe Dinseguro/i.test(lmTxt) || (st === ST48.semmarg && !/n[ãa]o encontrei benef[ií]cio/i.test(lmTxt)))) acao = { tipo: 'sem margem', add: [tem('D') ? ET48.K : ET48.I], st: ST48.semmarg };
+          /* 14.95 (01/12 17:40, Gildenor 5518996624633 Zap: o agente mandou 'hoje o seu benefício não tem valor livre pra liberar' às 15:52 e a conversa ficou aberta 2 h — o texto do agente não batia com as frases do fechamento): vale o PEDIDO do robô — telefone com desfecho negativo (sem margem, LOAS, sem benefício, não localizado, espécie fora, idade) nas últimas 24 h e a última mensagem é nossa → etiqueta e fecha */
+          if (!acao && lmNos && ag - lmT > 90000) { try { if (!faxina48.neg95 || ag - faxina48.neg95.t > 60000) { const O95 = GM_getValue('auto_ordens', {}) || {}; const M95 = GM_getValue('zr_ponte', {}) || {}; const m95 = {}; for (const k in O95) { const o = O95[k]; if (!o || !/^(desfecho|desfecho_ok|fechada)$/.test(String(o.estado || '')) || ag - (+o.t || 0) > 864e5) continue; if (!/^(sem_margem|sem_margem_k|loas_sem|loas_com|sem_beneficio|nao_localizado|especie_fora|idade_77|pensao)$/.test(String(o.acao || ''))) continue; const fo = String(o.fone || (M95[k] && M95[k].fone) || (/^ZR0/.test(k) ? k.replace(/^ZR0*/, '') : '')).replace(/\D/g, ''); if (fo.length >= 10) m95[fo.slice(-8)] = o.acao; } faxina48.neg95 = { t: ag, m: m95 }; }
+              const a95 = faxina48.neg95.m[fone.slice(-8)]; if (a95) acao = /^(sem_margem|sem_margem_k)$/.test(a95) ? { tipo: 'sem margem (pedido do robô)', add: [tem('D') ? ET48.K : ET48.I], st: ST48.semmarg } : { tipo: a95 + ' (pedido do robô)', add: /^(loas_sem|loas_com|idade_77)$/.test(a95) ? [] : [ET48.N07], st: ST48.semmarg }; } catch (e) {} }
+          if (acao) {}
+          else if (lmNos && ag - lmT > 90000 && (/n[ãa]o h[áa] margem dispon[ií]vel|sem margem dispon[ií]vel|n[ãa]o tem margem livre|Comunidade Dinseguro|grande abra[çc]o da equipe Dinseguro/i.test(lmTxt) || (st === ST48.semmarg && !/n[ãa]o encontrei benef[ií]cio/i.test(lmTxt)))) acao = { tipo: 'sem margem', add: [tem('D') ? ET48.K : ET48.I], st: ST48.semmarg };
           else if (lmNos && ag - lmT > 90000 && /n[ãa]o encontrei benef[ií]cio do INSS ativo/i.test(lmTxt)) acao = { tipo: 'não localizado', add: [ET48.N07], st: ST48.semmarg };
           else if (lmNos && ag - lmT > 5 * 60000 && tem('LA') && cliT < lmT && !/link|proposta|selfie|assin|c[âa]mera/i.test(lmTxt) && st !== ST48.link && st !== ST48.simul) /* 13.51 (caso Agnaldo: tinha a etiqueta antiga de política interna mas estava assinando outra proposta) */ acao = { tipo: 'política interna', add: [], st: ST48.semmarg };
           else if (venceu) { const add = []; if (st === ST48.pago || tem('D')) { if (!tem('D')) add.push(ET48.D); }
