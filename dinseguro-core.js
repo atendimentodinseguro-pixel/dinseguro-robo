@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '14.52';
+  const VERSAO = '14.53';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -10388,7 +10388,6 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
       if (!lk) throw new Error('cliente sem cadastro no C6 (não abriu a janela "Clientes Cadastrados") — cadastro novo tem que preencher à mão');
       mk('janela cpf'); lk.click(); await RF.ate(() => RF.ocupado(), 3000, 50); await RF.ate(() => !RF.ocupado(), 30000, 100); mk('postback cliente');
       const matr = await RF.ate(() => { const e = [...document.querySelectorAll('input[id*="UcDIni_"]')].find(x => /Matricula/i.test(x.id) && x.value.trim()); return e && e.value.trim(); }, 20000);
-      const especie = String(O.especie || ((RF.q('[id$="txtBeneficio_CAMPO"]') || {}).value) || '').trim(); const e3292 = /^(32|92)$/.test(especie);
       mk('cliente'); RF.res(cpf, { status: 'rodando', passo: 'margem e contratos' });
       await RF.pb(20000); RF.txt(P + 'txtDataContraCheque_CAMPO', '01/2000');
       await RF.btn(P + 'btnObterMargem', 30000);
@@ -10410,6 +10409,7 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
       let gC = await RF.ate(() => { const g = RF.q('[id$="grdCondicoes"]'); return g && g.querySelector('input[type=checkbox]') ? g : null; }, 3000);
       if (!gC) { await RF.btn('UcBtnCalc_btnCalcular', 120000); gC = await RF.ate(() => { const g = RF.q('[id$="grdCondicoes"]'); return g && g.querySelector('input[type=checkbox]') ? g : null; }, 30000); }   /* 14.48: 2ª tentativa */
       if (!gC) throw new Error('o C6 não devolveu tabelas no Calcular (2 tentativas)'); mk('calcular');
+      const especie = String(O.especie || ((RF.q('[id$="txtBeneficio_CAMPO"]') || {}).value) || '').trim(); const e3292 = /^(32|92)$/.test(especie);   /* espécie lida aqui: o campo enche depois da matrícula */
       const tabelas = [...gC.querySelectorAll('tr')].filter(tr => tr.querySelector('input[type=checkbox]')).map(tr => { const c = [...tr.querySelectorAll('td')].map(td => td.innerText.trim()); const nome = (tr.querySelector('[title]') || {}).title || c[2] || ''; const erros = [...tr.querySelectorAll('[title]')].map(e => e.title).filter(t => t && t !== nome && !/^INSS Refin/i.test(t)); const cod = (c.find(x => /^\d{5,}$/.test(x)) || ''); const k = c.indexOf(cod);
         return { cod, nome, taxa: RF.num(c[k + 2]), parcela: RF.num(c[k + 3]), solicitado: RF.num(c[k + 4]), troco: RF.num(c[k + 5]), carencia: (/(\d+)d Carencia/i.exec(nome) || [])[1] ? +(/(\d+)d Carencia/i.exec(nome)[1]) : 0, erro: erros.join(' ; '), com: C6REFIN_COM[cod] != null ? +C6REFIN_COM[cod] : (C6REFIN_TAB[cod] ? C6REFIN_TAB[cod][e3292 ? 1 : 0] : null), ckId: tr.querySelector('input[type=checkbox]').id }; });
       const ok = tabelas.filter(t => t.troco > 0 && !t.erro);
