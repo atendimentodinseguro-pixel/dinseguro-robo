@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '14.81';
+  const VERSAO = '14.82';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -1697,20 +1697,25 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
     if (/recebi o seu cpf e ja estou consultando|ja tenho o seu cpf aqui do nosso ultimo contato/.test(x)) return 'acolhe_cpf';
     if (/ja estou fazendo a sua simulacao/.test(x)) return 'fazendo_sim';
     if (/aqui e a monara souza/.test(x)) return 'monara';
+    if (/(nao ha|nao tem|sem) margem disponivel|infelizmente.{0,40}nao ha margem/.test(x)) return 'sem_margem';
     if (/(me (manda|envia|passa|informa)|pode me (mandar|enviar|passar)|preciso d[oe]).{0,40}\bcpf\b/.test(x) && !/recebi/.test(x)) return 'pede_cpf';
     return ''; }
   const LE1480 = {};
   async function nossas1480(chatId) { const c = LE1480[chatId]; if (c && Date.now() - c.t < 15000) return c.v; const v = [];
-    try { if (typeof window.dinsBmGet === 'function' && !/^ZR0/.test(String(chatId))) { const r = await Promise.race([window.dinsBmGet('/messages?chat-id=' + chatId + '&from=' + encodeURIComponent(new Date(Date.now() - 24 * 3600000).toISOString())), new Promise(z => setTimeout(() => z(null), 7000))]);
+    try { if (typeof window.dinsBmGet === 'function' && !/^ZR0/.test(String(chatId))) { const r = await Promise.race([window.dinsBmGet('/messages?chat-id=' + chatId + '&from=' + encodeURIComponent(new Date(Date.now() - 24 * 3600000).toISOString())), new Promise(z => setTimeout(() => z(null), 4000))]);
         for (const m of ((r && r.j && r.j.items) || [])) { const tx = String((m.content && m.content.text) || ''); v.push({ eu: m.from !== 'user', t: Date.parse(m.creationTime) || 0, tx }); } } } catch (e) {}
-    try { const pz = zrPonte1251(chatId); if (pz && typeof apiLerZr1256 === 'function') { const r = await Promise.race([apiLerZr1256(chatId, pz), new Promise(z => setTimeout(() => z(null), 7000))]); for (const m of ((r && r.newMessages) || [])) v.push({ eu: m.FROM === 'me', t: Date.parse(m.CREATION_TIME) || 0, tx: String(m.MESSAGE || '') }); } } catch (e) {}
+    try { const pz = zrPonte1251(chatId); if (pz && typeof apiLerZr1256 === 'function') { const r = await Promise.race([apiLerZr1256(chatId, pz), new Promise(z => setTimeout(() => z(null), 4000))]); for (const m of ((r && r.newMessages) || [])) v.push({ eu: m.FROM === 'me', t: Date.parse(m.CREATION_TIME) || 0, tx: String(m.MESSAGE || '') }); } } catch (e) {}
     LE1480[chatId] = { t: Date.now(), v }; return v; }
   async function porteiro1480(chatId, texto) { try { if (+GM_getValue('porteiro1480_off', 0)) return ''; const fp = fp1480(texto), tp = tipo1480(texto); if (!fp && !tp) return ''; const ag = Date.now();
-      const C = GM_getValue('carimbo1480', {}) || {}; for (const k in C) { C[k] = (C[k] || []).filter(x => ag - (+x.t || 0) < 10 * 60000); if (!C[k].length) delete C[k]; }
-      for (const x of (C[chatId] || [])) { if ((fp && x.fp === fp) || (tp && x.tp === tp && tp !== '')) return (tp && x.tp === tp ? 'mensagem do tipo "' + tp + '"' : 'a mesma mensagem') + ' acabou de sair (' + hhmm(x.t) + ') por outra aba/agente'; }
-      const v = await nossas1480(chatId); const cliCpfDepois = t0 => v.some(m => !m.eu && m.t > t0 && /\d{3}\.?\d{3}\.?\d{3}-?\d{2}/.test(m.tx));
-      for (const m of v) { if (!m.eu || !m.tx) continue; if (fp && fp1480(m.tx) === fp) return 'a mesma mensagem já foi para este cliente às ' + hhmm(m.t); const t2 = tipo1480(m.tx);
-        if (tp && t2 === tp && !(tp === 'acolhe_cpf' && cliCpfDepois(m.t)) && !(tp === 'pede_cpf' && ag - m.t > 12 * 3600000)) return 'mensagem do tipo "' + tp + '" já foi para este cliente às ' + hhmm(m.t); }
+      /* 14.82: o carimbo das abas vale 24 h (não depende da API do Botmaker, que fica lenta no pico — no teste de 16:22 a leitura não voltou a tempo e o porteiro deixou passar) */
+      const C = GM_getValue('carimbo1480', {}) || {}; for (const k in C) { C[k] = (C[k] || []).filter(x => ag - (+x.t || 0) < 24 * 3600000); if (!C[k].length) delete C[k]; }
+      const lista = (C[chatId] || []).map(x => ({ eu: true, t: +x.t || 0, fp: x.fp, tp: x.tp }));
+      const v = await nossas1480(chatId); for (const m of v) lista.push({ eu: m.eu, t: m.t, fp: m.eu ? fp1480(m.tx) : '', tp: m.eu ? tipo1480(m.tx) : '', cpf: !m.eu && /\d{3}\.?\d{3}\.?\d{3}-?\d{2}/.test(m.tx) });
+      const cliCpfDepois = t0 => lista.some(m => m.cpf && m.t > t0);
+      for (const m of lista) { if (!m.eu) continue; const quando = hhmm(m.t);
+        if (fp && m.fp === fp) return 'a mesma mensagem já foi para este cliente às ' + quando;
+        if (tp && m.tp === tp && tp !== 'sem_margem' && !(tp === 'acolhe_cpf' && cliCpfDepois(m.t)) && !(tp === 'pede_cpf' && ag - m.t > 12 * 3600000)) return 'mensagem do tipo "' + tp + '" já foi para este cliente às ' + quando;
+        if (m.tp === 'sem_margem' && ['acolhe_cpf', 'fazendo_sim', 'pede_cpf'].includes(tp) && !cliCpfDepois(m.t)) return 'este cliente já recebeu o SEM MARGEM às ' + quando + ' — não reabre consulta nem pede/acolhe CPF (só responder com carinho, porta aberta)'; }
       (C[chatId] = C[chatId] || []).push({ fp, tp, t: ag }); GM_setValue('carimbo1480', C); return ''; } catch (e) { return ''; } }
   function tiraCarimbo1480(chatId, texto) { try { const fp = fp1480(texto); const C = GM_getValue('carimbo1480', {}) || {}; if (C[chatId]) { C[chatId] = C[chatId].filter(x => x.fp !== fp); GM_setValue('carimbo1480', C); } } catch (e) {} }
   try { const W80 = (typeof unsafeWindow !== 'undefined') ? unsafeWindow : window; W80.dinsPorteiro1480 = porteiro1480; W80.dinsCarimbos = () => GM_getValue('carimbo1480', {}) || {}; W80.dinsFp1480 = t => [fp1480(t), tipo1480(t)]; W80.dinsPorteiroOff = v => { GM_setValue('porteiro1480_off', v ? 1 : 0); return v ? 'porteiro DESLIGADO' : 'porteiro ligado'; }; } catch (e) {}
