@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '14.49';
+  const VERSAO = '14.50';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -10358,7 +10358,8 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
       ocupado: () => { try { if (W.Sys.WebForms.PageRequestManager.getInstance().get_isInAsyncPostBack()) return true; } catch (e) {} return false; },
       pb: async ms => { await RF.ate(() => RF.ocupado(), 700, 50); await RF.ate(() => !RF.ocupado(), ms || 30000, 120); await RF.esp(100); },   /* 14.48: espera o C6 terminar o postback (clique durante postback é ignorado) */
       num: s => { const v = parseFloat(String(s || '').replace(/\./g, '').replace(',', '.').replace(/[^\d.-]/g, '')); return isNaN(v) ? 0 : v; },
-      btn: async (suf, ms) => { await RF.ate(() => !RF.ocupado(), 30000, 120); const b = RF.q('[id$="' + suf + '_dvBtn"]'); if (!b) throw new Error('botão ' + suf + ' não achado'); b.click(); await RF.pb(ms || 40000); },
+      clica: async (el, ms) => { for (let k = 0; k < 3; k++) { await RF.ate(() => !RF.ocupado(), 30000, 100); (typeof el === 'function' ? el() : el).click(); if (await RF.ate(() => RF.ocupado(), 2000, 50)) { await RF.ate(() => !RF.ocupado(), ms || 40000, 120); await RF.esp(100); return true; } } return false; },   /* 14.50: clicou e o C6 não começou a processar em 2 s → clica de novo (antes esperava 20 s) */
+      btn: async (suf, ms) => { const b = () => RF.q('[id$="' + suf + '_dvBtn"]'); if (!b()) throw new Error('botão ' + suf + ' não achado'); return RF.clica(b, ms); },
       sel: async (idf, re) => { const e = RF.q('[id$="' + idf + '"]'); if (!e) throw new Error('campo ' + idf + ' não achado'); const o = [...e.options].find(o => re.test(o.text)); if (!o) throw new Error(idf + ': opção ' + re + ' não existe (' + [...e.options].map(o => o.text).join(' / ') + ')'); if (e.value !== o.value) { await RF.ate(() => !RF.ocupado(), 30000, 120); e.value = o.value; e.dispatchEvent(new Event('change', { bubbles: true })); await RF.pb(20000); } return o.text; },
       txt: (idf, v) => { const e = RF.q('[id$="' + idf + '"]'); if (!e) throw new Error('campo ' + idf + ' não achado'); e.focus(); e.value = v; e.dispatchEvent(new Event('change', { bubbles: true })); e.blur(); return e; },
       res: (cpf, o) => { const R = GM_getValue('c6refin_res', {}) || {}; R[cpf] = Object.assign({ t: Date.now() }, o); for (const k in R) if (Date.now() - R[k].t > 3 * 864e5) delete R[k]; GM_setValue('c6refin_res', R); },
@@ -10379,7 +10380,7 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
       await RF.ate(() => !RF.ocupado(), 30000, 120); RF.txt(P + 'txtCPF_CAMPO', cpf);
       const lk = await RF.ate(() => { for (const f of document.querySelectorAll('iframe')) { try { const a = f.contentDocument.querySelector('a[href*="lnkCodigo"]'); if (a) return a; } catch (e) {} } return null; }, 15000);
       if (!lk) throw new Error('cliente sem cadastro no C6 (não abriu a janela "Clientes Cadastrados") — cadastro novo tem que preencher à mão');
-      mk('janela cpf'); lk.click();
+      mk('janela cpf'); lk.click(); await RF.ate(() => RF.ocupado(), 3000, 50); await RF.ate(() => !RF.ocupado(), 30000, 100); mk('postback cliente');
       const matr = await RF.ate(() => { const e = [...document.querySelectorAll('input[id*="UcDIni_"]')].find(x => /Matricula/i.test(x.id) && x.value.trim()); return e && e.value.trim(); }, 20000);
       mk('cliente'); RF.res(cpf, { status: 'rodando', passo: 'margem e contratos' });
       await RF.pb(20000); RF.txt(P + 'txtDataContraCheque_CAMPO', '01/2000');
@@ -10391,7 +10392,7 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
       const contratos = [...gO.querySelectorAll('tr')].slice(1).map((tr, i) => { const c = [...tr.children].map(td => td.innerText.trim()); const o = { i, ck: tr.querySelector('input[type=checkbox]') }; H.forEach((h, j) => { o[h] = c[j]; }); o.parcela = RF.num(o['Vlr.Parc.'] || c[c.length - 2]); return o; }).filter(o => o.ck);
       if (!contratos.length) throw new Error('nenhum contrato C6 para refinanciar');
       const marcar = Array.isArray(O.contratos) ? contratos.filter(o => O.contratos.includes(o.i)) : contratos;
-      for (const o of marcar) { const ck = RF.q('#' + o.ck.id); if (ck && !ck.checked) { await RF.ate(() => !RF.ocupado(), 30000, 120); ck.click(); await RF.pb(30000); } }
+      for (const o of marcar) { const ck = RF.q('#' + o.ck.id); if (ck && !ck.checked) { await RF.clica(() => RF.q('#' + o.ck.id), 30000); } }
       mk('marcou contratos'); const parc = +O.parcela || Math.round(marcar.reduce((s, o) => s + o.parcela, 0) * 100) / 100;
       RF.res(cpf, { status: 'rodando', passo: 'calculando (parcela ' + parc.toFixed(2) + ')' });
       const pz = RF.q('[id$="cbxPrazo_CAMPO"]'); if (pz && O.prazo && [...pz.options].some(x => x.text.trim() === String(O.prazo))) { pz.value = [...pz.options].find(x => x.text.trim() === String(O.prazo)).value; pz.dispatchEvent(new Event('change', { bubbles: true })); await RF.pb(20000); }
@@ -10406,7 +10407,7 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
       const ok = tabelas.filter(t => t.troco > 0 && !t.erro);
       ok.sort((a, b) => ((b.com != null ? b.com : -1) - (a.com != null ? a.com : -1)) || (b.taxa - a.taxa) || (b.troco - a.troco));
       let escolhida = ok[0] || null, operacao = null;
-      if (escolhida) { const ck = RF.q('#' + escolhida.ckId); if (ck && !ck.checked) { await RF.ate(() => !RF.ocupado(), 30000, 120); ck.click(); await RF.pb(30000); await RF.ate(() => { const tb = [...document.querySelectorAll('[id$="grdFinanciamento"]')][0]; return tb && /\d/.test(((tb.innerText.match(/Valor Cliente\s+([\d.,]+)/) || [])[1]) || '') && RF.num((tb.innerText.match(/Valor Cliente\s+([\d.,]+)/) || [])[1]) > 0; }, 20000, 700); }
+      if (escolhida) { const ck = RF.q('#' + escolhida.ckId); if (ck && !ck.checked) { await RF.clica(() => RF.q('#' + escolhida.ckId), 30000); await RF.ate(() => { const tb = [...document.querySelectorAll('[id$="grdFinanciamento"]')][0]; return tb && /\d/.test(((tb.innerText.match(/Valor Cliente\s+([\d.,]+)/) || [])[1]) || '') && RF.num((tb.innerText.match(/Valor Cliente\s+([\d.,]+)/) || [])[1]) > 0; }, 20000, 700); }
         const tb = RF.q('[id$="grdFinanciamento"]'); if (tb) { operacao = {}; [...tb.querySelectorAll('tr')].forEach(tr => { const c = [...tr.children].map(x => x.innerText.trim()); if (c.length >= 2 && c[0] && !/^Dados da Opera/i.test(c[0])) operacao[c[0]] = c[1]; }); } }
       mk('tabela escolhida'); const min = +O.min || +GM_getValue('c6refin_min', 0) || 300;   /* Stefany 30/11 21:44: mínimo R$ 300 */
       const troco = operacao ? RF.num(operacao['Valor Cliente']) : (escolhida ? escolhida.troco : 0);
