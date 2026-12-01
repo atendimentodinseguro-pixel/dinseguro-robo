@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '14.83';
+  const VERSAO = '14.84';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -1708,6 +1708,7 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
     LE1480[chatId] = { t: Date.now(), v }; return v; }
   async function porteiro1480(chatId, texto) { try { if (+GM_getValue('porteiro1480_off', 0)) return ''; const fp = fp1480(texto), tp = tipo1480(texto); if (!fp && !tp) return ''; const ag = Date.now();
       /* 14.82: o carimbo das abas vale 24 h (não depende da API do Botmaker, que fica lenta no pico — no teste de 16:22 a leitura não voltou a tempo e o porteiro deixou passar) */
+      if (tp === 'acolhe_cpf') { try { const O = GM_getValue('auto_ordens', {}) || {}; const o = O[chatId]; if (o && o.estado && !['nova', 'consultando'].includes(o.estado)) return 'a consulta já terminou (' + o.estado + ') — "recebi o seu CPF, já estou consultando" depois do resultado não sai'; } catch (e) {} }   /* 14.84 (Stefany 01/12 16:34 'mais um erro', Zap 13357669870: o sem margem saiu 16:28 e o 'já estou consultando' saiu DEPOIS) */
       const C = GM_getValue('carimbo1480', {}) || {}; for (const k in C) { C[k] = (C[k] || []).filter(x => ag - (+x.t || 0) < 24 * 3600000); if (!C[k].length) delete C[k]; }
       const lista = (C[chatId] || []).map(x => ({ eu: true, t: +x.t || 0, fp: x.fp, tp: x.tp }));
       const v = await nossas1480(chatId); for (const m of v) lista.push({ eu: m.eu, t: m.t, fp: m.eu ? fp1480(m.tx) : '', tp: m.eu ? tipo1480(m.tx) : '', cpf: !m.eu && /\d{3}\.?\d{3}\.?\d{3}-?\d{2}/.test(m.tx) });
