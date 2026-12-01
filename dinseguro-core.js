@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '14.60';
+  const VERSAO = '14.61';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -3805,6 +3805,20 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
     const fecharTemplate = () => { const b = [...document.querySelectorAll('button')].filter(vis).find(x => /^Descartar$/i.test(txt(x)) && /Enviar Template do WhatsApp/i.test(((x.closest('[role=dialog]') || {}).innerText) || '')); if (b) { clicar(b); return true; } return false; };
     const janelaVencidaAgora = () => { if (CLS_CTX) return !!CLS_CTX.vencida; const ta = document.querySelector('textarea'); const ph = (ta && (ta.placeholder || ta.getAttribute('placeholder'))) || ''; return /janela de 24 horas est[áa] finalizada|reabri-la usando um Template|conversa foi encerrada 24 horas ap[óo]s/i.test(ph); };
     // (não fecha a janela de template sozinho fora do envio: a Stefany pode estar usando de propósito)
+    /* 14.61 (Stefany 01/12 08:53 'isso não pode acontecer mais', caso Sonia 554896618579 Botmaker: a resposta rápida não apareceu na tela, o '/inss6' ficou digitado na caixa e saiu ESCRITO para a cliente, depois o '/inss6a'):
+       (1) resposta rápida que não aparece → a caixa é LIMPA na hora (nunca fica '/atalho' digitado); (2) atalhos que a gente conhece o conteúdo saem pela API (texto/arquivo de verdade). */
+    const FIXO1461 = {
+      '/inss6': { text: '🚀 Preparamos um *Manual Exclusivo DINSEGURO* que mostra, passo a passo, como:\n\n1. *Pagar as menores taxas* de juros no consignado\n2. *Reduzir* o valor das parcelas sem dor de cabeça\n3. *Acabar de pagar o contrato em menos tempo* e economizar ainda mais\n\nEsse guia foi criado pela nossa equipe e *não está disponível na internet* — só quem recebe o link consegue acessar. Além das dicas, ele traz *condições especiais* que você já pode contratar aqui na DINSEGURO.\n\n👉 Vamos enviar para você.' },
+      '/inss6a': { media: { url: 'https://cdn.jsdelivr.net/gh/atendimentodinseguro-pixel/dinseguro-robo@c53563b/midia/Manual-Economia-Financeira-para-Aposentados.pdf', mimeType: 'application/pdf', filename: 'Manual-Economia-Financeira-para-Aposentados.pdf' } },
+      '/dsg25': { media: { url: 'https://cdn.jsdelivr.net/gh/atendimentodinseguro-pixel/dinseguro-robo@5de2501/midia/desbloqueio-beneficio.mp4', mimeType: 'video/mp4', filename: 'desbloqueio-beneficio.mp4' } },
+      '/dsg25a': { text: 'Segue o passo a passo para realizar o desbloqueio do seu beneficio para empréstimo consignado.' } };
+    function apiMsg1461(chatId, msg) { return new Promise((res, rej) => { const tk = GM_getValue('bm_api_token', ''); if (!tk || !chatId) return rej(new Error('sem token/chat'));
+      try { GM_xmlhttpRequest({ method: 'POST', url: 'https://api.botmaker.com/v2.0/chats-actions/send-messages', timeout: 30000, headers: { 'access-token': tk, 'Content-Type': 'application/json', Accept: 'application/json' },
+        data: JSON.stringify({ chat: { chatId }, messages: [Object.assign({}, msg.text ? { text: '⁣' + msg.text } : {}, msg.media ? { media: msg.media } : {})] }),
+        onload: r => (r.status >= 200 && r.status < 300) ? res(r.status) : rej(new Error('API Botmaker HTTP ' + r.status)), onerror: () => rej(new Error('API sem resposta')), ontimeout: () => rej(new Error('API demorou')) }); } catch (e) { rej(e); } }); }
+    async function fixoPelaApi1461(atalho, prefixo) { const k = String(atalho || '').trim().toLowerCase(); const f = FIXO1461[k]; const h = idDaTela() || ((window.top.location.hash.match(/#\/chats\/([A-Z0-9]+)/i) || [])[1]); if (!f || !h || !bmApiLigada()) return false;
+      if (f.text) { try { globalThis.__dinsReg1317(f.text); } catch (e) {} } await apiMsg1461(h, { text: f.text ? (prefixo ? prefixo + ', ' : '') + f.text : '', media: f.media }); try { diario(nomeDoContato(), 'resposta rápida ' + atalho + ' pela API com o conteúdo de verdade (14.61)'); } catch (e) {} return true; }
+    window.dinsFixoApi1461 = async (chatId, atalho) => { const f = FIXO1461[String(atalho || '').trim().toLowerCase()]; if (!f) return 'atalho sem conteúdo cadastrado'; await apiMsg1461(chatId, f); return 'ok'; };
     async function respostaRapida(atalho, editar, semRegua, prefixo, trocas, midia) {
       const hashRR0 = window.top.location.hash;   // 4.60
       { const hS = (hashRR0.match(/#\/chats\/([A-Z0-9]+)/i) || [])[1]; if (hS && await canalSuspenso(hS)) throw new Error('canal SUSPENSO (0800 191 2261) — não envio (8.42)'); }   // 8.42: a tela também não manda no número suspenso
@@ -3813,6 +3827,7 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
       // 8.08 (Rosa 09:17, Oton 09:33: 'caixa de mensagem não encontrada' — conversa com o bot ativo não mostra a caixa): resposta rápida de TEXTO já aprendida (8.00) → manda pela API
       if (!ta) { const RC8 = GM_getValue('rr_cache', {}) || {}; const c8 = RC8[String(atalho).trim().toLowerCase()]; const h8 = idDaTela();
         if (!midia && !editar && !(trocas && trocas.length) && c8 && c8.tx && h8 && bmApiLigada()) { await bmEnviarTexto(h8, (prefixo ? prefixo + ', ' : '') + c8.tx); try { diario(nomeDoContato(), 'resposta rápida ' + atalho + ' pela API (sem caixa na tela, 8.08)'); } catch (e) {} return 'enviada pela API (8.08)'; }
+        if (!editar && !(trocas && trocas.length) && await fixoPelaApi1461(atalho, prefixo)) return 'enviada pela API com o conteúdo (14.61)';
         throw new Error('caixa de mensagem não encontrada' + (c8 ? '' : ' (o robô ainda não aprendeu o texto de ' + atalho + ')')); }
       if (janelaVencidaAgora()) { fecharTemplate(); throw new Error('JANELA_VENCIDA'); }
       { const hT = (window.top.location.hash.match(/#\/chats\/([A-Z0-9]+)/i) || [])[1]; const iT = idDaTela(); if (hT && iT && iT !== hT) throw new Error('a tela mostra as mensagens de OUTRO cliente (' + iT.slice(0, 5) + ' ≠ ' + hT.slice(0, 5) + ') — NÃO mandei nada'); }   // 7.36
@@ -3833,7 +3848,9 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
             if (FX40) { const c = trs.filter(x => FX40.test(txt(x))); if (c.length === 1) linhaF = c[0]; }
             if (!linhaF && RC40 && RC40.tx) { const k = semAcento(String(RC40.tx)).replace(/\s+/g, ' ').trim().slice(0, 35); const c = trs.filter(x => semAcento(txt(x)).replace(/\s+/g, ' ').includes(k)); if (c.length === 1) linhaF = c[0]; }
             if (!linhaF) { const nm = String(atalho).replace(/^\//, '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); const c = trs.filter(x => !new RegExp('\\b' + nm + '[a-z0-9]', 'i').test(txt(x).slice(0, 40))); if (c.length === 1) linhaF = c[0]; } } catch (e) {} } }
-      if (!linhaF) throw new Error('resposta rápida ' + atalho + ' não apareceu');
+      if (!linhaF) { try { setNativo(ta, ''); } catch (e) {} try { ta.value = ''; ta.dispatchEvent(new Event('input', { bubbles: true })); } catch (e) {}   /* 14.61: nunca deixa o '/atalho' digitado na caixa */
+        if (!editar && !(trocas && trocas.length) && await fixoPelaApi1461(atalho, prefixo)) return 'enviada pela API com o conteúdo (14.61)';
+        throw new Error('resposta rápida ' + atalho + ' não apareceu'); }
       const nAntes1047 = document.querySelectorAll('.entries [class*="entries-li"].right').length;   // 10.47
       /* 13.43 (Tatiana 29/11 10:50): o Botmaker mudou — clicar na linha 'Sem atalho' não enche mais a caixa; pelo TECLADO (↓ até a linha certa + Enter) funciona */
       let teclado1343 = false; try { const trs43 = [...document.querySelectorAll('tr')].filter(vis).filter(x => !/^\s*Atalho\s+Mensagem/i.test(txt(x)) && txt(x).length > 20); const ix43 = Math.max(0, trs43.indexOf(linhaF)); const kd = k => ta.dispatchEvent(new KeyboardEvent('keydown', { key: k, code: k, keyCode: k === 'Enter' ? 13 : 40, which: k === 'Enter' ? 13 : 40, bubbles: true, cancelable: true })); ta.focus(); for (let q = 0; q < ix43; q++) { kd('ArrowDown'); await esp(250); } kd('Enter'); await esp(2500); const ta43 = document.querySelector('textarea'); teclado1343 = (!!ta43 && !/^\s*\/\S*\s*$/.test(ta43.value || '') && (ta43.value || '').length > 15) || (midia && !ta43) || !!document.querySelector('[class*="preview"] img, [class*="attachment"], [class*="file-preview"]'); } catch (e) {}
