@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '14.62';
+  const VERSAO = '14.63';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -1807,6 +1807,14 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
      Desligar (volta ao automático): __R.dinsPos1424(0). Ver: __R.dinsPos1424(). */
   globalThis.__pos1424 = () => GM_getValue('pos_humano1424', 1) === 1;
   globalThis.__chamaPos1424 = (k, d) => { try { const P = GM_getValue('pos_cham1424', {}) || {}; const ag = Date.now(); P[k] = Object.assign({ t: ag }, d); for (const z in P) if (ag - (+P[z].t || 0) > 864e5) delete P[z]; GM_setValue('pos_cham1424', P); try { diario(d.nome || '', '🙋 14.24: ' + String(d.motivo || '').slice(0, 100)); } catch (e) {} } catch (e) {} };
+  /* 14.63 (Stefany 01/12 09:33 "quem controla, onde está contando esse tempo"; caso Antonio José da Silva Fay: 3 cobranças até 29/11 08:05 e mais nada; Vanda e André: responderam em 30/11 e ninguém voltou):
+     enquanto o cliente continuar na FASE FINAL (falta desbloquear / falta anuência) e a régua já acabou ou parou porque ele respondeu, o robô CHAMA O AGENTE 1x de manhã (a partir das 9h) e 1x à tarde (a partir das 15h), todo dia, até a fase mudar no banco.
+     Ver: __R.dinsAcomp1463(). */
+  globalThis.__acomp1463 = (id, fase, d) => { try { const hh = new Date().getHours(); if (hh < 9 || hh >= 21) return false; const slot = hh >= 15 ? 'T' : 'M'; const dia = new Date().toLocaleDateString('pt-BR');
+      const A = GM_getValue('acomp1463', {}) || {}; const k = id + '|' + dia + '|' + slot; if (A[k]) return false; const ag = Date.now(); A[k] = ag; for (const z in A) if (ag - (+A[z] || 0) > 3 * 864e5) delete A[z]; GM_setValue('acomp1463', A);
+      globalThis.__chamaPos1424(id + '|' + fase + '|acomp ' + dia + ' ' + slot, Object.assign({}, d, { motivo: 'acompanhamento da fase final (' + fase + ', ' + (slot === 'M' ? 'manhã' : 'tarde') + '): régua acabou ou cliente respondeu e a fase não mudou — conferir no banco e falar com o cliente' + (d.extra ? ' · ' + d.extra : '') }));
+      return true; } catch (e) { return false; } };
+  try { const W63 = (typeof unsafeWindow !== 'undefined') ? unsafeWindow : window; W63.dinsAcomp1463 = () => GM_getValue('acomp1463', {}) || {}; } catch (e) {}
   try { const W24 = (typeof unsafeWindow !== 'undefined') ? unsafeWindow : window; W24.dinsPos1424 = v => { if (v !== undefined) GM_setValue('pos_humano1424', v ? 1 : 0); return { ligado: GM_getValue('pos_humano1424', 1) === 1, chamados: GM_getValue('pos_cham1424', {}) || {} }; }; window.dinsPos1424 = W24.dinsPos1424; } catch (e) {}
   /* 13.29 (Stefany 28/11 20:54 'pode fazer agora'): COBRANÇAS DO ZAP DE VERDADE (sai do modo sombra). Pedidos do Zap (zr1251) com link e a esteira em
      AVERBE JÁ (falta desbloquear) → 30 min, +1 h, dia seguinte 8h · AGUARDA ANUÊNCIA → 30 min, +1 h, +2 h, dia seguinte 8h. Só 8h–21h, uma por volta,
@@ -1841,7 +1849,7 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
         if (fase === 'falta desbloquear' && globalThis.__dinsEntr1358 && globalThis.__dinsEntr1358(h)) continue;   /* 13.58 */
         if (!TX[fase]) { if (S[h] && !S[h].fim) { S[h].fim = ag; S[h].fimPor = fase || '?'; mud = true; } continue; }
         if (!S[h] || S[h].fase !== fase) { S[h] = { nome: String(o.nomeReal || o.nome || '').split(' ')[0], fase, t0: ag, n: 0, ult: 0, log: [] }; mud = true; }
-        const x = S[h]; if (x.parou || x.n >= plano(fase, x.t0).length) continue;
+        const x = S[h]; if (x.parou || x.n >= plano(fase, x.t0).length) { if (globalThis.__pos1424() && !x.fim) { const pz63 = zrPonte1251(h); const jan63 = pz63 && +pz63.cliT && ag - (+pz63.cliT) < 23 * 3600000; if (globalThis.__acomp1463('z' + h, fase, { fone: String(o.fone || ''), nome: o.nomeReal || o.nome || '', conv: String((pz63 && pz63.conv) || ''), plat: 'Zap Responder', extra: jan63 ? '' : 'janela de 24 h FECHADA no Zap: falar pelo WhatsApp Web' })) { x.log.push({ t: ag, m: '14.63: acompanhamento → chamei o agente' }); mud = true; } } continue; }
         const pz = zrPonte1251(h); if (!pz) continue;
         if (+pz.cliT > Math.max(x.t0, x.ult || 0)) { x.parou = ag; x.log.push({ t: ag, m: 'cliente respondeu → atendimento (sem cobrança)' }); mud = true; continue; }
         try { if (typeof window.dinsEntrante === 'function' && window.dinsEntrante(h)) { x.parou = ag; x.log.push({ t: ag, m: 'benefício entrante → não cobra desbloqueio' }); mud = true; continue; } } catch (e) {}
@@ -6544,6 +6552,7 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
         // 10.65: assinado que saiu dos toques porque o cliente respondeu / estava com humano (faseToq 9) → 4 h depois VOLTA para os toques do ponto onde parou (prioridade total: ninguém fica sem follow-up)
         if (x.faseToq === 9 && !x.faseToq9T && !x.faseToq9Jan) { x.faseToq9T = Date.now(); x.faseToqAnt = 2; r[x.hash] = x; gravaRG(r); }   // 10.66: os que já estavam parados (9) antes da 10.65 também voltam em 4 h
         if (x.faseToq === 9 && x.faseToq9T && x.faseToqAnt != null && !x.faseToq9Jan && Date.now() - x.faseToq9T > 4 * 3600000) { x.faseToq = Math.min(x.faseToqAnt, TOQUES_FASE[x.faseFeita].length - 1); x.faseToq9T = 0; x.hist.push(hhmm(Date.now()) + ' 10.65: volta aos toques (estava parado há 4 h)'); r[x.hash] = x; gravaRG(r); }
+        { const n63 = x.faseToq || 0; if ((n63 >= TOQUES_FASE[x.faseFeita].length || x.faseToq === 9) && globalThis.__pos1424 && globalThis.__pos1424() && !(x.faseFeita === 'falta desbloquear' && globalThis.__dinsEntr1358 && globalThis.__dinsEntr1358(x.hash))) { try { const f63 = faseEsteira(x); if (f63 && f63.fase === x.faseFeita && globalThis.__acomp1463('b' + x.hash, x.faseFeita, { fone: String(x.fone || ''), nome: x.nomeReal || x.nome || '', conv: '', plat: 'Botmaker (hash ' + x.hash + ')' })) { (x.hist = x.hist || []).push(hhmm(Date.now()) + ' 14.63: acompanhamento da fase final → chamei o agente'); r[x.hash] = x; gravaRG(r); } } catch (e) {} continue; } }
         const n = x.faseToq || 0; if (n >= TOQUES_FASE[x.faseFeita].length || Date.now() < quandoToque(x.faseFeitaT, n, x.faseFeita)) continue;
         if (Date.now() - (+x.prioUltT || 0) < 50 * 60000) continue;   // 13.21: entre uma cobrança e outra no mínimo 50 min (antes 3 h) · 10.65: toques atrasados saem um por vez, com 3 h entre eles (nada de rajada)
         if (x.faseFeita === 'falta desbloquear' && globalThis.__dinsEntr1358 && globalThis.__dinsEntr1358(x.hash)) continue;   /* 13.58: benefício novo não recebe cobrança de desbloqueio */
