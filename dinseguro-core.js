@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '15.10';
+  const VERSAO = '15.11';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -283,6 +283,8 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
         const ult = +sessionStorage.getItem('dins_dvc_login') || 0; const f5 = +sessionStorage.getItem('dins_dvc_f5') || 0;
         if (ult && Date.now() - ult > 60000 && (!f5 || Date.now() - f5 > 10 * 60000)) { sessionStorage.setItem('dins_dvc_f5', Date.now()); sessionStorage.removeItem('dins_dvc_login'); try { diario('Daycoval', '🔑 login não passou em 60 s → recarreguei a página (11.22)'); } catch (e) {} location.reload(); return; }
         if (ult && Date.now() - ult < 60000) return; sessionStorage.setItem('dins_dvc_login', Date.now());
+        /* 15.11 (Stefany 01/12 18:46 'é só clicar no ENTRAR… ficam tentando de outra maneira e dá acesso negado'): o Chrome só entrega a senha salva depois de um clique de VERDADE — o clique do robô (senha só 'pintada' pelo autofill, valor vazio) mandava usuário sem senha e dava ACESSO NEGADO. Agora: senha com valor → o robô clica; senha só pintada → NÃO clica e chama o agente para 1 clique REAL em ENTRAR (nada mais) */
+        if (!pw.value) { try { globalThis.__chamaPos1424 && globalThis.__chamaPos1424('dvc_login_' + Math.floor(Date.now() / 300000), { nome: 'DAYCOVAL', plat: 'sistema', motivo: '🔑 DAYCOVAL DESLOGADO — aba Portal do Correspondente: dar 1 clique REAL no botão ENTRAR (os dados já estão salvos). Não digitar nada, não recarregar, não abrir outra aba.' }); } catch (e) {} try { diario('Daycoval', '🔑 deslogado — senha só pintada pelo Chrome → chamei o agente para o clique real em ENTRAR (15.11)'); } catch (e) {} return; }
         const b = [...document.querySelectorAll('button, input[type=submit]')].find(x => /entrar|login/i.test(x.innerText || x.value || '')); if (b) { b.click(); try { diario('Daycoval', '🔑 Daycoval deslogado → cliquei em ENTRAR com os dados salvos do Chrome (11.22)'); } catch (e) {} } } catch (e) {} }, 15000); } } catch (e) {}
   /* 12.84 (Stefany 27/11 15:10 '45 a 60 segundos, muito exagerado'): a consulta do FullConsig (≈20 s) começa JUNTO com a do Multicorban e é reaproveitada (mesmo CPF, 5 min) */
   const FC1284 = {}; function fcBeneficios975(cpf) { const c = String(cpf || '').replace(/\D/g, '').padStart(11, '0'); const m = FC1284[c]; if (m && Date.now() - m.t < 5 * 60000) return m.p; const p = fcBen0_1284(cpf).then(r => { if (!r) delete FC1284[c]; return r; }); FC1284[c] = { t: Date.now(), p }; return p; }
