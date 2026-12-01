@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '14.85';
+  const VERSAO = '14.86';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -4241,6 +4241,12 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
       if (!o || !o.hash || !o.acao) return;
       const id = o.hash + '|' + o.acao + '|' + (o.t || '');
       if (id === ultima) return;
+      /* 14.86 (Stefany 01/12 16:47 'tem muita simulação atrasada… é um erro bem no início'): pedido do ZAP (hash ZR…) NUNCA vai para a TELA do Botmaker — a conversa não existe lá, a tela ficava presa tentando abrir 'ZR000005…' e travava a fila de todo mundo (simulação, link, desfecho).
+         Texto vai pela API/ponte do Zap (bmEnviarTexto), atalho conhecido pelo conteúdo (FIXO1461/rr_cache); o resto vira chamado para o agente. */
+      if (/^ZR0/.test(String(o.hash))) { ultima = id; localStorage.removeItem('dins_ordem'); (async () => { let ok = 0, falhou = ''; try { const tx = String(o.texto || o.linha || ''); if (tx && !/undefined/.test(tx) && !o.msgFeita && !o.linhaFeita) { await bmEnviarTexto(o.hash, tx); ok++; }
+            for (const a of (o.atalhos || [])) { const nmA = String(a).split('|')[0]; let ct = ''; try { ct = typeof window.dinsTextoAtalho === 'function' ? window.dinsTextoAtalho(nmA) : ''; } catch (e) {} if (ct) { await bmEnviarTexto(o.hash, ct); ok++; } else falhou += nmA + ' '; } } catch (e) { falhou += String((e && e.message) || e).slice(0, 80); }
+          try { diario(o.nome || String(o.hash).slice(0, 8), '14.86: ordem de tela de cliente do ZAP (' + o.acao + ') → ' + (ok ? 'mandei ' + ok + ' pela API/ponte' : 'nada pela API') + (falhou ? ' · não saiu: ' + falhou : '') + ' (a tela do Botmaker não abre conversa do Zap)'); } catch (e) {}
+          if (falhou && typeof globalThis.__chamaPos1424 === 'function') { try { globalThis.__chamaPos1424('z86' + o.hash, { fone: String(o.hash).replace(/^ZR0*/, ''), nome: o.nome || '', plat: 'Zap Responder', motivo: '14.86: o robô não conseguiu mandar pelo Zap (' + o.acao + '): ' + falhou.slice(0, 80) }); } catch (e) {} } })(); return; }
       const d = DESFECHOS[o.acao];
       if (!d) { localStorage.setItem('dins_ordem_status', JSON.stringify({ st: 'erro', erro: 'ação desconhecida: ' + o.acao })); ultima = id; return; }
       rodando = true; ultima = id;
