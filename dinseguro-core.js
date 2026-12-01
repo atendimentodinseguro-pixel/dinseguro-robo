@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '14.44';
+  const VERSAO = '14.45';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -1934,7 +1934,14 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
      respostas pelo ZAP RESPONDER (outro número, onde ela não lia), porque o vigia do Zap tinha ligado a conversa dela à do Zap pelo telefone (ponte). Havia 61 conversas do
      Botmaker com essa ponte. Agora: antes de mandar pela ponte, confere no Botmaker quando o cliente escreveu por último; se foi DEPOIS do que escreveu no Zap, a ponte
      é desfeita e a mensagem sai pelo Botmaker. E uma limpeza (só na aba de atendimento, 5 conversas por minuto) desfaz as pontes de quem voltou a falar no Botmaker. */
-  function bmEnviarTexto0(chatId, texto) { const pz1251 = zrPonte1251(chatId);
+  /* 14.45: cobrança de link (texto com link + 'esperando'/'conseguiu abrir'/'travou'…) para conversa do Zap: antes de sair, olha o CARD do funil e a etiqueta. Card em Assinou / Falta desbloqueio / Pago ou etiqueta 01 D → NÃO sai (e o robô passa a considerar assinado). */
+  async function cobr1445(chatId, pz, texto) { try { if (!/https?:\/\//.test(String(texto)) || !/esperando|conseguiu (abrir|terminar)|travou|ainda n[ãa]o (assinou|terminou|concluiu)|terminar (a|sua) proposta|finalizar|selfie/i.test(String(texto))) return ''; if (!pz || !pz.conv || typeof zrReq !== 'function') return '';
+      const r = await zrReq('GET', '/api/v2/conversations/' + pz.conv); const c = (r && r.j && (r.j.conversation || r.j)) || {}; const st = String(c.stageId || (c.card && c.card.stageId) || ''); const NOM = { '6b0b477be2fe0358135f1ea5': 'Assinou', '6b0b477be2fe0358135f1ea6': 'Falta desbloqueio/anuência', '6b0b477be2fe0358135f1ea7': 'Pago' };
+      let m = NOM[st] ? 'card em "' + NOM[st] + '"' : ''; if (!m) { const et = (c.etiquetas || c.labels || []).map(e => String((e && e._id) || e)); if (et.includes('6b08ec6a6cadf2616f61e8eb')) m = 'etiqueta 01 D'; }
+      if (m) { try { if (typeof window.dinsAssinou === 'function') window.dinsAssinou(chatId, '14.45: ' + m + ' no Zap'); } catch (e) {} try { diario(chatId.slice(0, 6), '14.45: cobrança de link NÃO saiu — ' + m + ' (cliente já assinou)'); } catch (e) {} }
+      return m; } catch (e) { return ''; } }
+  function bmEnviarTexto0(chatId, texto) { const pz1251 = zrPonte1251(chatId); if (pz1251) return cobr1445(chatId, pz1251, texto).then(m45 => { if (m45) throw new Error('14.45: ' + m45 + ' — cliente já assinou, cobrança de link não sai'); return bmEnviarTexto0b(chatId, texto, pz1251); }); return bmEnviarDireto1274(chatId, texto); }
+  function bmEnviarTexto0b(chatId, texto, pz1251) {
     if (pz1251 && !/^ZR0/.test(String(chatId))) return bmUltCli1274(chatId).then(tb => { if (tb && tb > (+pz1251.cliT || 0)) { tiraPonte1274(chatId, 'cliente falou por último no BOTMAKER → a resposta sai pelo Botmaker (ponte do Zap desfeita)'); return bmEnviarDireto1274(chatId, texto); } return zrEnviar1256(chatId, pz1251, texto, false); });
     if (pz1251) return zrEnviar1256(chatId, pz1251, texto, false); return bmEnviarDireto1274(chatId, texto); }
   function bmEnviarDireto1274(chatId, texto) { try { globalThis.__dinsReg1317(texto); } catch (e) {}
@@ -4774,6 +4781,9 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
       else if (/ASSINATURA DIGITAL OK|AVERBE JA|AGUARDA AVERBA|PROPOSTA ASSINADA|FORMALIZA\S* CONCLU|A?VERBA\S* ON-? ?LINE/.test(t)) { fase = 'falta desbloquear';   /* 7.47 (Stefany 16/11 19:22, Édina Daycoval): 'Formalização concluída' / 'averba online' = aprovado → desbloqueio */   /* 7.27 (Stefany 16/11 16:04): 'Proposta Assinada' já pede o desbloqueio */ acao = 'mandar linha pessoal + /dsg25a + /dsg25'; }
       else if (/AGUARD\w* DESBLOQ\w* ENTRANTE|ANALISE CR[EÉ]DITO|AN[AÁ]LISE (DE )?CR[EÉ]DITO|EM AN[AÁ]LISE|\bAPROVAD[AO]\b/.test(t)) { fase = 'em análise'; }   // 11.40 (Stefany 23/11 19:13, Ana Viana: assinou, doc anexado e o robô cobrou o link de novo) — já assinou: sem cobrança de link
       else if (/AGUARD\w* ASSINATURA|AGUARDA FORM|PENDENTE ASSINATURA|FORMALIZA/.test(t)) { fase = 'não assinou'; }
+      /* 14.45 (Stefany 30/11 21:00, caso Fernando 5592994129667 Zap, Daycoval 834076083: assinou e o portal mostrava 'Pendente Validação' — o robô não reconhecia, achou que não tinha assinado, cobrou o link às 20:47 e o card ficou em 'Link enviado'). No Daycoval o ÚNICO status antes da assinatura é 'Pendente Formalização': qualquer outro (Pendente Validação, Em Análise, Pendente Averbação…) = já assinou. */
+      if (fase === 'andamento' && /VALIDA[ÇC][ÃA]O|EM VALIDA|AN[AÁ]LISE (DE )?DOCUMENT|PENDENTE AN[AÁ]LISE/.test(t)) fase = 'em análise';
+      if ((fase === 'andamento' || fase === 'não assinou') && /DAYCOVAL|QUERO MAIS/i.test(String(e.banco || '')) && t.trim() && !/PENDENTE FORMALIZA|AGUARD\w* FORMALIZA|CANCEL|REPROV|RECUS|NEGAD/.test(t)) fase = 'em análise';
       if (fase === 'em análise' && /C6/i.test(String(e.banco || ''))) { try { const C33 = gmCache('esteira_c62', {}, 30000) || {}; const pr33 = String(((gmCache('auto_ordens', {}) || {})[x.hash] || {}).proposta || '').replace(/\D/g, ''); const c33 = pr33 && C33[pr33]; if (c33 && Date.now() - c33.t < 15 * 60000 && c33.form && !/CONCLU/i.test(c33.form)) fase = 'não assinou'; } catch (er) {} }   /* 12.33 (Stefany 26/11 13:39): no C6 'ANALISE CREDITO' aparece antes da selfie — só conta como assinado com a formalização CONCLUÍDA no Autorizador (leitura com menos de 15 min; sem leitura fica como antes) */
       return { fase, acao, real: e.real || e.statusBanco, banco: e.banco, t: e.t, nome: e.nome || '', video: e.video || '' };
     };
