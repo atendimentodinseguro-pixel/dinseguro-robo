@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '14.72';
+  const VERSAO = '14.73';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -1806,6 +1806,17 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
      na hora em que mandaria, ele CHAMA o agente (Ronda imediata) dizendo a fase e qual etapa venceu; o agente lê a conversa, confere banco/INSS e decide o que falar.
      Desligar (volta ao automático): __R.dinsPos1424(0). Ver: __R.dinsPos1424(). */
   /* 14.65 (Stefany 01/12 10:10 'é uma mensagem padrão… o robô entrou e não mandou, o agente entrou também e não mandou… padronizar para todos'): o chamado da fase final diz EXATAMENTE o que mandar */
+  /* 14.73 (Stefany 01/12 11:47, caso Evaldo Tibes dos Santos 554898192628 Botmaker Z6W6XU: aceitou, a proposta FACTA foi gravada às 09:21 com o link pronto, a conversa ficou marcada 'não mexer' por uma ronda e o link NUNCA saiu; às 08:11 o robô tinha dito 'estou finalizando a sua proposta' e às 11:20 ele perguntou 'alguma novidade?' — 'inadmissível… várias camadas de segurança'):
+     VIGIA DO LINK: pedido com link pronto (estado 'link') que não saiu em 5 min → chama o agente (de novo a cada 20 min), dizendo se a conversa está em 'não mexer' / protegida e o porquê. */
+  try { if (/botmaker/.test(location.host)) setInterval(() => { try { const pap = sessionStorage.getItem('dins_papel') || 'tudo'; if (!/^(atendimento|tudo)$/.test(pap)) return; if (!globalThis.__chamaPos1424) return;
+      const O = GM_getValue('auto_ordens', {}) || {}; const V = GM_getValue('link_visto1473', {}) || {}; const NM = GM_getValue('nao_mexer', {}) || {}; const ag = Date.now(); let mud = false;
+      for (const h in O) { const o = O[h]; if (!o || o.estado !== 'link' || !/^https?:\/\//.test(String(o.link || '')) || ag - (+o.t || 0) > 3 * 864e5) { if (V[h]) { delete V[h]; mud = true; } continue; }
+        if (!V[h]) { V[h] = { t: ag, ch: 0 }; mud = true; continue; }
+        if (ag - V[h].t < 5 * 60000 || ag - (+V[h].ch || 0) < 20 * 60000) continue;
+        V[h].ch = ag; mud = true; const nm = NM[h] ? ' · ⚠️ a conversa está em NÃO MEXER (' + (typeof NM[h] === 'object' ? JSON.stringify(NM[h]).slice(0, 60) : 'marcado') + ') — se o cliente aceitou e quer o link, o link vem antes: tirar o não mexer e mandar' : '';
+        globalThis.__chamaPos1424('b' + h + '|link73|' + Math.floor(ag / 1200000), { fone: String(o.fone || ''), nome: o.nomeReal || o.nome || '', conv: '', plat: o.zr1251 ? 'Zap Responder' : 'Botmaker (hash ' + h + ')', motivo: '⛔ LINK PRONTO E NÃO ENVIADO há ' + Math.round((ag - V[h].t) / 60000) + ' min (' + (o.banco || '') + ' ' + (o.proposta || '') + ', R$ ' + (o.liberado || '') + ') → mandar AGORA a simulação + o link ' + o.link + nm });
+        try { diario(o.nomeReal || o.nome || h.slice(0, 5), '⛔ 14.73: link pronto e não enviado há ' + Math.round((ag - V[h].t) / 60000) + ' min → chamei o agente'); } catch (e) {} }
+      if (mud) GM_setValue('link_visto1473', V); } catch (e) {} }, 60000); } catch (e) {}
   globalThis.__instrFase1465 = fase => fase === 'falta anuência'
     ? 'FALTA ANUÊNCIA → MANDAR AGORA o padrão (conferir antes na conversa se já não saiu): 1 linha pessoal curta + resposta rápida anuencia + anuencia2 (Zap: chat_send quick_reply 6b0dcb9ebccc9ac39abbf22b e 6b0dcb9e94ef50f5cbf56a6a; Botmaker: fila atalhos /anuencia + /anuencia2)'
     : fase === 'falta desbloquear'
