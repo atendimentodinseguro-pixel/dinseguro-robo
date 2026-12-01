@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '14.45';
+  const VERSAO = '14.46';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -878,7 +878,9 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
             { let fc = null; try { fc = await fcBeneficios975(o.cpf); } catch (e) {} const bom = fcMelhor978(fc, b => ESPECIES_OK.includes(b.esp) && (b.margem || 0) >= 25); const loas = !bom && fcMelhor978(fc, b => LOAS.includes(b.esp) && b.margem != null);
               if (loas) { poeAO(o.hash, { estado: 'desfecho', acao: loas.margem >= 400 ? 'loas_com' : 'loas_sem', resumo: 'esp ' + loas.esp + ' (LOAS) margem R$ ' + brl(loas.margem) + ' — Multicorban sem ativo, achado no FullConsig (11.67)' }); return; }
               if (bom) { poeAO(o.hash, { estado: 'com_margem', resumo: '🛠️ só no FullConsig: benefício …' + String(bom.nb).slice(-4) + ' esp ' + bom.esp + ' margem R$ ' + brl(bom.margem) + ' (Multicorban sem benefício ATIVO) → VIGIA monta a ficha (11.67)' }); try { diario(o.nome || o.hash.slice(0, 5), '🔎 Multicorban sem ativo; FullConsig achou esp ' + bom.esp + ' margem R$ ' + brl(bom.margem) + ' → vigia (11.67)'); } catch (e) {} return; }
-              if (!fc) throw new Error('11.67: Multicorban sem benefício ATIVO e o FullConsig não respondeu — 🔴 vigia confere antes de fechar'); }
+              if (!fc) throw new Error('11.67: Multicorban sem benefício ATIVO e o FullConsig não respondeu — 🔴 vigia confere antes de fechar');  /* 14.46 (Stefany 30/11 21:08, caso Claudia 553191914782 Zap: 'consultei o CPF dela e achei nos dois sistemas'): o FullConsig achou benefício ATIVO (esp 32, margem R$ 5,19) e o robô chamou de 'sem benefício' porque só aceitava margem ≥ R$ 25 ou LOAS. Benefício ATIVO de espécie atendida com margem abaixo de R$ 25 = SEM MARGEM, nunca 'sem benefício' */
+              const atv46 = fcMelhor978(fc, b => ESPECIES_OK.includes(b.esp)); if (atv46) { poeAO(o.hash, { estado: 'desfecho', acao: 'sem_margem', resumo: 'benefício ATIVO …' + String(atv46.nb || '').slice(-4) + ' esp ' + atv46.esp + ' com margem R$ ' + brl(atv46.margem || 0) + ' (abaixo de R$ 25) — achado no FullConsig; Multicorban sem linha ativa (14.46)' }); try { diario(o.nome || o.hash.slice(0, 5), '14.46: FullConsig achou benefício ativo esp ' + atv46.esp + ' com margem R$ ' + brl(atv46.margem || 0) + ' → sem margem (não é sem benefício)'); } catch (e) {} return; }
+              if (Array.isArray(fc) && !fc.length) throw new Error('14.46: Multicorban sem benefício ATIVO e o FullConsig voltou VAZIO (pode ser falha) — 🔴 vigia confere antes de dizer que não tem benefício'); }
             poeAO(o.hash, { estado: 'desfecho', acao: 'sem_beneficio', resumo: 'nenhum benefício ATIVO no CPF (FullConsig conferido 11.67)' }); return; }   // 7.54: não para mais — retorno + 07 + fecha
           const porMat = {}; for (const x of ativosB) { const k = x.mat || ('?' + Math.random()); if (!porMat[k] || ordData(x.ddb) > ordData(porMat[k].ddb)) porMat[k] = x; }
           const unicos = Object.values(porMat);
