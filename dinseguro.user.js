@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Dinseguro - Digitação automática (Multicorban -> New Corban FACTA/C6/Qualibank, Quero Mais, Daycoval e BMG)
 // @namespace    dinseguro
-// @version      3.50
+// @version      3.51
 // @description  Carregador: busca sempre a versão mais nova do robô no GitHub (sem precisar atualizar o Tampermonkey).
 // @updateURL    https://raw.githubusercontent.com/atendimentodinseguro-pixel/dinseguro-robo/main/dinseguro.user.js
 // @downloadURL  https://raw.githubusercontent.com/atendimentodinseguro-pixel/dinseguro-robo/main/dinseguro.user.js
@@ -145,7 +145,9 @@
         for (let i = 0; i < 10 && !campo; i++) {
           // 1.1: o campo da "Nova conversa" é o input "Pesquisar nome, número ou @nomedeusuário" (o outro é a busca da lista de conversas)
           campo = [...document.querySelectorAll('input, div[contenteditable="true"][role="textbox"]')].filter(vis)
-            .find(e => !e.closest('#main') && /n[úu]mero|number/i.test((e.getAttribute('aria-label') || '') + ' ' + (e.getAttribute('placeholder') || '')));
+            .find(e => !e.closest('#main') && /n[úu]mero|number/i.test((e.getAttribute('aria-label') || '') + ' ' + (e.getAttribute('placeholder') || '')))
+            /* 3.51 (Stefany 01/12 07:43 'fica digitando meu número e não chega'): o WhatsApp tirou o rótulo do campo da Nova conversa → o campo é o input visível fora da conversa que NÃO é a busca da lista */
+            || [...document.querySelectorAll('input')].filter(vis).find(e => !e.closest('#main') && !e.closest('#pane-side') && !/pesquisar ou come[çc]ar|search or start/i.test((e.getAttribute('aria-label') || '') + ' ' + (e.getAttribute('placeholder') || '')));
           if (!campo) await esp(500);
         }
         if (!campo) return 'sem campo de busca';
@@ -161,7 +163,7 @@
         // 3.47 (Stefany 30/11 15:28 'o WhatsApp está abrindo e fechando toda hora'): número salvo como CONTATO (ex.: o da Stefany aparece como 'Rômulo', sem os dígitos)
         // não era reconhecido → o envio caía no send?phone=… e recarregava a página a cada aviso. Agora: buscando pelo número completo e vindo UM resultado só, é ele.
         if (!item) { const pane = campo.closest('[role="application"], section, aside, div[tabindex], #app') || document; const cand = [...pane.querySelectorAll('[role="listitem"], [role="button"], [role="option"]')].filter(vis)
-            .filter(e => !e.closest('#main') && !e.contains(campo) && !campo.contains(e) && e.querySelector('img, [data-icon="default-user"], [data-icon*="default"]') && String(e.innerText || '').trim().length > 0 && String(e.innerText || '').length < 80 && !/novo grupo|nova comunidade|novo contato|new group|new community|new contact|liga[çc][ãa]o|contatos no whatsapp/i.test(e.innerText));
+            .filter(e => !e.closest('#main') && !e.contains(campo) && !campo.contains(e) && e.querySelector('img, [data-icon="default-user"], [data-icon*="default"]') && String(e.innerText || '').trim().length > 0 && String(e.innerText || '').length < 80 && !/novo grupo|nova comunidade|novo contato|new group|new community|new contact|liga[çc][ãa]o|contatos no whatsapp|transmiss|alcance clientes|broadcast|reach customers/i.test(e.innerText));   /* 3.51: as dicas 'Envie sua primeira transmissão' / 'Alcance clientes…' contavam como resultado e o contato salvo ('Rômulo') não era escolhido */
           const uniq = cand.filter(e => !cand.some(o => o !== e && o.contains(e))); if (uniq.length === 1) item = uniq[0]; }
         if (!item) return 'número não apareceu na busca';
         clicar(item);
