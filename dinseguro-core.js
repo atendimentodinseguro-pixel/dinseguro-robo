@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '15.14';
+  const VERSAO = '15.15';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -2253,7 +2253,7 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
       setInterval(async () => { if (ocup1512 || !/zapresponder\.com\.br$/.test(location.hostname)) return; ocup1512 = true; try { const ag = Date.now(); const hh = new Date().getHours();
           const O = GM_getValue('auto_ordens', {}) || {}; const E = GM_getValue('zr_nota_est', {}) || {}; let n = 0, mudE = false;
           for (const k in E) if (ag - (+E[k].t || 0) > 3 * 864e5) { delete E[k]; mudE = true; }
-          for (const h in O) { if (n >= 4) break; const o = O[h]; if (!o || o.tipo !== 'cpf' || !(o.zr1251 || /^ZR0/.test(h)) || ag - (+o.t || 0) > 2 * 3600000) continue; const et = ETAPA1512(o); if (!et) continue; const chave = et.replace(/\d{2}:\d{2}/g, '').slice(0, 60); if (E[h] && E[h].k === chave) continue; if (E[h] && /^ASSUMIU/.test(chave) && /^ASSUMIU/.test(String(E[h].k)) ) continue;   /* 15.14: nova↔consultando não repete a nota 'ASSUMIU' (Jeova 19:04/19:08/19:08) */
+          for (const h in O) { if (n >= 4) break; const o = O[h]; if (!o || o.tipo !== 'cpf' || !(o.zr1251 || /^ZR0/.test(h)) || ag - (+o.t || 0) > 2 * 3600000) continue; const et = ETAPA1512(o); if (!et || !/^(ASSUMIU|LINK ENVIADO|PAROU)/.test(et)) continue; if (/^ASSUMIU/.test(et) && E[h]) continue;   /* 15.15 (Stefany 19:13 'mandou nota pra caramba'): só 3 notas por pedido — assumiu (1x), link enviado, parou/precisa de agente */ const chave = et.replace(/\d{2}:\d{2}/g, '').slice(0, 60); if (E[h] && E[h].k === chave) continue; if (E[h] && /^ASSUMIU/.test(chave) && /^ASSUMIU/.test(String(E[h].k)) ) continue;   /* 15.14: nova↔consultando não repete a nota 'ASSUMIU' (Jeova 19:04/19:08/19:08) */
             const cv = await conv1512(h, o); if (!cv) { E[h] = { k: chave, t: ag, sem: 1 }; mudE = true; continue; } let ok = 0; try { ok = await grava1512(cv, '🤖 ROBÔ ' + new Date().toTimeString().slice(0, 5) + ' — ' + et); } catch (e) {} if (ok) { E[h] = { k: chave, t: ag }; mudE = true; n++; } }
           const Q = GM_getValue('zr_nota_fila', []) || []; const resto = []; for (const q of Q) { if (n >= 8) { resto.push(q); continue; } let cv = /^[0-9a-f]{24}$/.test(q.alvo) ? q.alvo : await conv1512(q.alvo, (O[q.alvo] || { fone: q.alvo })); let ok = 0; if (cv) { try { ok = await grava1512(cv, q.texto); } catch (e) {} } if (!ok && ag - q.t < 30 * 60000) resto.push(q); n++; } GM_setValue('zr_nota_fila', resto);
           if (mudE) GM_setValue('zr_nota_est', E); } catch (e) {} finally { ocup1512 = false; } }, 8000); }
