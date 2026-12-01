@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '14.93';
+  const VERSAO = '14.94';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -1697,7 +1697,8 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
     if (/recebi o seu cpf e ja estou consultando|ja tenho o seu cpf aqui do nosso ultimo contato/.test(x)) return 'acolhe_cpf';
     if (/ja estou fazendo a sua simulacao/.test(x)) return 'fazendo_sim';
     if (/aqui e a monara souza/.test(x)) return 'monara';
-    if (/(nao ha|nao tem|sem) margem disponivel|infelizmente.{0,40}nao ha margem/.test(x)) return 'sem_margem';
+    if (/conferi aqui de novo/.test(x)) return '';   /* 14.94: a resposta de 24 h do 14.85 para quem voltou a escrever não é barrada */
+    if (/(nao ha|nao tem|sem) margem disponivel|infelizmente.{0,40}nao ha margem|(esta|ficou|segue|continua|beneficio) sem margem|nao tem margem (livre|para)|sem margem (no momento|hoje|para)/.test(x)) return 'sem_margem';   /* 14.94 (Tânia XIOT0P 01/12 17:35: o agente mandou 'no momento o seu benefício está sem margem' e o robô mandou o 'não há margem disponível' em seguida) */
     if (/(me (manda|envia|passa|informa|confirma)|pode me (mandar|enviar|passar|confirmar)|confirma (por favor )?o seu|preciso d[oe]).{0,40}\bcpf\b/.test(x) && !/recebi/.test(x)) return 'pede_cpf';
     return ''; }
   const LE1480 = {};
@@ -8208,7 +8209,7 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
                 diario(oM.nomeReal || oM.nome || '', 'tag + fechou pela intenção ' + it + ' ✓ (API, sem a tela)'); }
               else diario(oM.nomeReal || oM.nome || '', '⚠️ intenção ' + it + ' não aceitou (' + ((ri && (ri.http || ri.erro)) || '?') + ') → fecha pela tela'); } } catch (e) {}
           diario(oM.nomeReal || oM.nome || '', oM.acao + ': retorno pela API ✓ (8.18, ' + Math.round((Date.now() - (+oM.t || Date.now())) / 60000) + ' min depois do resultado)');
-        } catch (e) { const O2 = GM_getValue('auto_ordens', {}) || {}; if (O2[oM.hash]) { O2[oM.hash].sm818Tent = (+O2[oM.hash].sm818Tent || 0) + 1; O2[oM.hash].sm818Prox = Date.now() + 120000; O2[oM.hash].sm818Erro = String((e && e.message) || e).slice(0, 160); GM_setValue('auto_ordens', O2); }
+        } catch (e) { if (/14\.60|14\.80|PORTEIRO/i.test(String((e && e.message) || e))) { const O6 = GM_getValue('auto_ordens', {}) || {}; const y6 = O6[oM.hash]; if (y6) { y6.msgApi = 1; y6.sm818Feito = Date.now(); (y6.hist = y6.hist || []).push(hhmm(Date.now()) + ' 14.94: o retorno já tinha saído (trava de repetida) → conta como enviado; fecha pela intenção'); GM_setValue('auto_ordens', O6); } ocup818 = false; return; }   /* 14.94 (01/12 17:36: Henderson, David, Rosenir e outros do Zap tentavam o sem margem 10x, barrados pela trava 14.60 porque já tinha saído — entupiam o remetente e o da Tânia atrasou) */ const O2 = GM_getValue('auto_ordens', {}) || {}; if (O2[oM.hash]) { O2[oM.hash].sm818Tent = (+O2[oM.hash].sm818Tent || 0) + 1; O2[oM.hash].sm818Prox = Date.now() + 120000; O2[oM.hash].sm818Erro = String((e && e.message) || e).slice(0, 160); GM_setValue('auto_ordens', O2); }
           /* 11.66 (Stefany 24/11 18:30, Onias AENX0F: 'aguardando mais de 13 min — isso não pode ocorrer'): o 8.18 ficou 4x preso na trava 10.58 ('já enviada') sem o retorno estar na conversa.
              Agora: trava 10.58 no retorno → confere a conversa pela API; se NÃO tem retorno nosso depois do resultado, solta as travas deste chat e tenta de novo em 20 s; se tem, marca msgApi (o 11.65 fecha pela intenção). */
           try { const pz1301 = /10\.58/.test(String((e && e.message) || e)) && zrPonte1251(oM.hash); if (pz1301) { const O5 = GM_getValue('auto_ordens', {}) || {}; const y5 = O5[oM.hash]; if (y5) { if (+pz1301.tEnv > (+oM.t || 0)) { y5.msgApi = 1; y5.estado = 'desfecho_ok'; (y5.hist = y5.hist || []).push(hhmm(Date.now()) + ' 13.01: Zap — retorno já saiu pela conversa do Zap'); } else { y5.sm818Prox = Date.now() + 5000; } GM_setValue('auto_ordens', O5); } throw 0; } } catch (x1301) { if (x1301 === 0) return; }   /* 13.01: pedido do Zap não tem retorno no Botmaker — o 11.66 ficava 3 min tentando e segurava a fila de envio de todo mundo */
