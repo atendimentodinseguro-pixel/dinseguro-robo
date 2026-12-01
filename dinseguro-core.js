@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '15.11';
+  const VERSAO = '15.12';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -2233,6 +2233,30 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
     setTimeout(() => { faxina48(); }, 90000); setInterval(() => { faxina48(); }, 3 * 60000);   /* 14.89 (Stefany 01/12 17:10 'robô ainda não está fechando os sem margem', Rosenir Zap: a última mensagem era a da Comunidade e o fechamento só olhava 'não há margem disponível'): sem margem fecha em ~2–3 min */
     // ---- 12.63 PDF DA CONVERSA (Stefany 27/11 00:03–00:12): telefone completo do cliente, nosso número, balões, imagens e os PDFs do cliente DENTRO do arquivo;
     // botão no quadro, lista de telefones e automático na ASSINATURA e no PAGAMENTO; salva em pasta organizada "Nome - telefone - CPF - Proposta".
+    /* 15.12 (Stefany 01/12 18:47 'nota interna… peguei… nota não tem custo, pode colocar à vontade… robô, nuvem e agente conseguir identificar quem está atendendo'; caso Jeova: robô e nuvem falaram por cima um do outro):
+       NOTA INTERNA NO ZAP a cada mudança de etapa do pedido do Zap — o cliente NÃO vê. Robô, nuvem e agente leem a última nota antes de mandar qualquer coisa.
+       Formato fixo: '🤖 ROBÔ — <etapa>' (robô) · '🧠 AGENTE — …' (agente pelo conector) · '☁️ NUVEM — …' (nuvem). Só a aba do Zap grava (tem o login da tela); as outras abas põem na fila GM 'zr_nota_fila'. */
+    { let ocup1512 = false; let ver1512 = { v: '', t: 0 };
+      const ETAPA1512 = (o) => { const e = String(o.estado || ''); const v = o.liberado ? ' R$ ' + o.liberado : ''; const b = o.banco ? ' ' + o.banco : ''; const c4 = String(o.cpf || '').slice(-4);
+        if (/^(nova|consultando)$/.test(e)) return 'ASSUMIU — consultando o CPF …' + c4 + '. Não responder por cima: a resposta sai sozinha.';
+        if (/^(simulada|sim_enviada)$/.test(e)) return 'simulação' + v + ' ' + (e === 'simulada' ? 'pronta (saindo)' : 'enviada — esperando o cliente') + '.';
+        if (/^(ficha_ok|digitando|pronto|gravando|gravada)$/.test(e)) return 'DIGITANDO a proposta' + b + v + (o.valorVigia ? ' (valor pedido R$ ' + o.valorVigia + ')' : '') + '. O link sai sozinho.';
+        if (/^(link|feito)$/.test(e) && o.link) return 'LINK ENVIADO' + b + v + (o.proposta ? ' nº ' + o.proposta : '') + '.';
+        if (/^(desfecho|desfecho_enviado|desfecho_chk891|desfecho_ok)$/.test(e)) return 'resultado: ' + String(o.acao || 'desfecho').replace(/_/g, ' ') + ' — respondido; etiqueta e fechamento automáticos.';
+        if (/^(erro|com_margem|aguarda_extrato|sim_resp|reverso_conferir)$/.test(e)) return 'PAROU — precisa de AGENTE (' + e + '): ' + String(o.erro || o.resumo || '').replace(/\s+/g, ' ').slice(0, 140);
+        return ''; };
+      const grava1512 = async (cv, texto) => { const tk = localStorage.getItem('chatAttendantToken') || localStorage.getItem('token'); if (!tk || !cv) return 0; if (Date.now() - ver1512.t > 30 * 60000) { try { const j = await (await fetch('https://api.zapresponder.com.br/version/chat', { headers: { Authorization: 'Bearer ' + tk } })).json(); ver1512 = { v: String(j.versao || ''), t: Date.now() }; } catch (e) {} }
+        const id = (Math.floor(Date.now() / 1000).toString(16) + [...crypto.getRandomValues(new Uint8Array(8))].map(b => b.toString(16).padStart(2, '0')).join('')).slice(0, 24);
+        const r = await fetch('https://api.zapresponder.com.br/conversation/' + cv + '/comment', { method: 'POST', headers: { Authorization: 'Bearer ' + tk, 'Content-Type': 'application/json', 'version-chat': ver1512.v || '1.3.22' }, body: JSON.stringify({ text: String(texto).slice(0, 900), clientMessageId: id }) }); return r.status >= 200 && r.status < 300 ? 1 : 0; };
+      const conv1512 = async (h, o) => { try { const pz = (typeof zrPonte1251 === 'function') ? zrPonte1251(h) : null; if (pz && pz.conv) return String(pz.conv); const fone = String(o.fone || (/^ZR0/.test(h) ? h.replace(/^ZR0*/, '') : '')).replace(/\D/g, ''); if (!/^55\d{10,11}$/.test(fone)) return ''; const r = await zrReq('GET', '/api/v2/conversations/chatId/' + fone); const c = (r && r.j && (r.j.conversation || (Array.isArray(r.j.conversations) && r.j.conversations[0]) || r.j)) || {}; return String(c._id || ''); } catch (e) { return ''; } };
+      try { WZ.dinsZrNota = (alvo, texto) => { const Q = GM_getValue('zr_nota_fila', []) || []; Q.push({ alvo: String(alvo), texto: String(texto), t: Date.now() }); GM_setValue('zr_nota_fila', Q.slice(-200)); return true; }; } catch (e) {}
+      setInterval(async () => { if (ocup1512 || !/zapresponder\.com\.br$/.test(location.hostname)) return; ocup1512 = true; try { const ag = Date.now(); const hh = new Date().getHours();
+          const O = GM_getValue('auto_ordens', {}) || {}; const E = GM_getValue('zr_nota_est', {}) || {}; let n = 0, mudE = false;
+          for (const k in E) if (ag - (+E[k].t || 0) > 3 * 864e5) { delete E[k]; mudE = true; }
+          for (const h in O) { if (n >= 4) break; const o = O[h]; if (!o || o.tipo !== 'cpf' || !(o.zr1251 || /^ZR0/.test(h)) || ag - (+o.t || 0) > 2 * 3600000) continue; const et = ETAPA1512(o); if (!et) continue; const chave = String(o.estado) + '|' + (o.link ? 1 : 0); if (E[h] && E[h].k === chave) continue;
+            const cv = await conv1512(h, o); if (!cv) { E[h] = { k: chave, t: ag, sem: 1 }; mudE = true; continue; } let ok = 0; try { ok = await grava1512(cv, '🤖 ROBÔ ' + new Date().toTimeString().slice(0, 5) + ' — ' + et); } catch (e) {} if (ok) { E[h] = { k: chave, t: ag }; mudE = true; n++; } }
+          const Q = GM_getValue('zr_nota_fila', []) || []; const resto = []; for (const q of Q) { if (n >= 8) { resto.push(q); continue; } let cv = /^[0-9a-f]{24}$/.test(q.alvo) ? q.alvo : await conv1512(q.alvo, (O[q.alvo] || { fone: q.alvo })); let ok = 0; if (cv) { try { ok = await grava1512(cv, q.texto); } catch (e) {} } if (!ok && ag - q.t < 30 * 60000) resto.push(q); n++; } GM_setValue('zr_nota_fila', resto);
+          if (mudE) GM_setValue('zr_nota_est', E); } catch (e) {} finally { ocup1512 = false; } }, 8000); }
     // Roda no navegador (sem custo de token). O leitor de PDF (pdf.js, Mozilla) fica em vendor/ no repositório e só é carregado quando a conversa tem PDF.
     try { (function (window) {
 // PDF da conversa do Zap Responder — versão 2 (Stefany 27/11/2026 00:03)
