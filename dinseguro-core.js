@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '14.65';
+  const VERSAO = '14.66';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -3843,6 +3843,12 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
       const hashRR0 = window.top.location.hash;   // 4.60
       { const hS = (hashRR0.match(/#\/chats\/([A-Z0-9]+)/i) || [])[1]; if (hS && await canalSuspenso(hS)) throw new Error('canal SUSPENSO (0800 191 2261) — não envio (8.42)'); }   // 8.42: a tela também não manda no número suspenso
       if (!midia && /^\/(dsg25|anuencia|anuencia2)$/i.test(String(atalho).trim())) midia = true;   // 6.99 (casos Dulce/Sonia 19:59: o vídeo /dsg25 não saiu — 'caixa de mensagem não encontrada'): vídeo/imagem sempre como mídia
+      /* 14.66 (Stefany 01/12 10:42, print Shelzia/Fernando NN5WX: saiu '[Dinseguro] /anuencia' ESCRITO às 10:01 — 'já pedi hoje para não ter esse erro e ele persiste'):
+         causa: pela tela o robô digita '/atalho' na caixa e aperta Enter para escolher a linha (13.43); quando a lista não pega o Enter, o Enter ENVIA o texto.
+         Agora resposta rápida com conteúdo conhecido NÃO passa pela tela: sai pela API com o conteúdo de verdade (mídia: FIXO1461; texto: o aprendido em rr_cache). A tela fica só para atalho desconhecido. */
+      if (!editar && !(trocas && trocas.length) && bmApiLigada()) { const k66 = String(atalho).trim().toLowerCase(); const h66 = idDaTela() || ((window.top.location.hash.match(/#\/chats\/([A-Z0-9]+)/i) || [])[1]);
+        if (h66 && FIXO1461[k66]) { if (await fixoPelaApi1461(atalho, prefixo)) return 'enviada pela API com o conteúdo (14.66)'; }
+        const RC66 = (GM_getValue('rr_cache', {}) || {})[k66]; if (h66 && !midia && RC66 && RC66.tx && String(RC66.tx).length > 15) { await bmEnviarTexto(h66, (prefixo ? prefixo + ', ' : '') + RC66.tx); try { diario(nomeDoContato(), 'resposta rápida ' + atalho + ' pela API com o texto aprendido (14.66)'); } catch (e) {} return 'enviada pela API (14.66)'; } }
       const ta = await ate(() => document.querySelector('textarea'));
       // 8.08 (Rosa 09:17, Oton 09:33: 'caixa de mensagem não encontrada' — conversa com o bot ativo não mostra a caixa): resposta rápida de TEXTO já aprendida (8.00) → manda pela API
       if (!ta) { const RC8 = GM_getValue('rr_cache', {}) || {}; const c8 = RC8[String(atalho).trim().toLowerCase()]; const h8 = idDaTela();
