@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '14.87';
+  const VERSAO = '14.88';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -2026,7 +2026,7 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
      mensagem que PEDE extrato para cliente cujo pedido terminou em SEM MARGEM (últimos 15 dias) não sai — Botmaker e Zap. */
   function semMargemExtrato1467(chatId, texto) { try { if (!/extrato/i.test(String(texto || '')) || !/(manda|envia|tira|mandar|enviar|tirar|consegue)/i.test(String(texto || ''))) return ''; const O = GM_getValue('auto_ordens', {}) || {}; let o = O[chatId];
       if (!o) { for (const k in O) { const x = O[k]; if (x && (x.hash === chatId)) { o = x; break; } } }
-      if (o && o.acao === 'sem_margem' && Date.now() - (+o.t || 0) < 15 * 864e5) return '14.67: cliente SEM MARGEM — não pedir extrato (Stefany 01/12). Agradeça e deixe a porta aberta, sem pedir nada.';
+      if (o && /^(sem_margem|sem_margem_k|loas_sem|loas_com|sem_beneficio|nao_localizado|especie_fora|idade_77|pensao)$/.test(String(o.acao || '')) && Date.now() - (+o.t || 0) < 15 * 864e5) return '14.67: cliente SEM MARGEM — não pedir extrato (Stefany 01/12). Agradeça e deixe a porta aberta, sem pedir nada.';
       return ''; } catch (e) { return ''; } }
   async function monaraAntes1472(chatId) { try { if (+GM_getValue('monara_off', 0)) return; const C = GM_getValue('monara_cand', {}) || {}; if (!C[chatId]) return; const M = GM_getValue('monara1457', {}) || {}; if (M[chatId]) return;
       M[chatId] = { t: Date.now(), nome: C[chatId].nome || '', via: 1472 }; GM_setValue('monara1457', M); delete C[chatId]; GM_setValue('monara_cand', C);
