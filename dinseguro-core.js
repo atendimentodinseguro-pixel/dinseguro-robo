@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '14.61';
+  const VERSAO = '14.62';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -1984,6 +1984,8 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
           if (!((Date.parse(c.whatsAppWindowCloseDatetime || '') || 0) > ag)) continue; if (!ehTeste && (h < 8 || h >= 21) && !(ag - (Date.parse(c.creationTime || '') || 0) < 30 * 60000)) continue;
           M[id] = { t: ag, nome: String(c.firstName || '').slice(0, 20), teste: ehTeste ? 1 : 0 }; GM_setValue('monara1457', M); mudou = false;
           const e = await monaraEnviar1457(id); M[id].res = e.http || e.erro; GM_setValue('monara1457', M); if (ehTeste) GM_setValue('monara_teste', 0);
+          /* 14.62 (Stefany 01/12 09:07, caso Eunice QD7Y7G: depois da apresentação o bot continuou ligado e recomeçou o menu "Eu sou a Sara" quando ela respondeu "Sim" — "não pode esquecer bot ligado dentro do Botmaker"): mandou a foto → silencia o bot na hora (intenção silenciar_bot_robo; se não pegar, a fila 942 clica no ⏻). O CPF/resposta do cliente passa a ser do robô/agente. */
+          if (e.http >= 200 && e.http < 300) { try { const ok = await silenciar1218(id); M[id].mudo = ok ? 1 : 0; GM_setValue('monara1457', M); if (!ok) marcaDesligarBot942(id, true); else setTimeout(async () => { try { const z = await window.dinsBmGet('/chats/' + id); if (!(z && z.j && z.j.isBotMuted === true)) marcaDesligarBot942(id, true); } catch (x) {} }, 8000); diario(String(c.firstName || id.slice(0, 6)), '14.62: bot silenciado depois da apresentação → ' + (ok ? 'ok' : 'falhou, fila 942')); } catch (x) {} }
           try { diario(String(c.firstName || id.slice(0, 6)), '14.57: apresentação da Monara (foto) → ' + (e.http ? 'HTTP ' + e.http : e.erro)); } catch (x) {} break; }
         if (mudou) GM_setValue('monara1457', M);
       } catch (e) {} finally { ocup1457 = false; } }, 30000); }
