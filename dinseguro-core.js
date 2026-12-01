@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '15.23';
+  const VERSAO = '15.24';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -1371,7 +1371,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
      O Multicorban só entra quando o cliente aceita ou dá os 30 min (ficha_ok sem ficha → volta a 'nova' com o aceite → consulta completa → digita → link).
      Não serve (FullConsig falhou, sem margem, LOAS, suspenso, bloqueado, DDB < 90 dias, 71+ anos, banco sem coeficiente, já pediu valor/aceitou) → caminho de sempre (Multicorban). Liga/desliga: GM 'rapida1287_off'. */
   const COEF0_1287 = { FACTA: 0.02252, C6: 0.02250 };   // 27/11 (108x, já com IOF): FACTA 567,34 / 25.194,96 · C6 567,34 / 25.212,49
-  const elegivel1287 = x => x && x.tipo === 'cpf' && !GM_getValue('rapida1287_off', 0) && !x.rapida1287 && !x.aceite && !x.simGravar && !x.aceitouSim && !x.juntos1265 && !x.valorVigia && !x.valorPedidoCli && !x.valorBot && !x.bancoStefany && !x.matVigia && !x.ficha && !(+x.fallbacks > 0) && !x.op2Car948 && !x.contorno10;
+  const elegivel1287 = x => x && x.tipo === 'cpf' && !GM_getValue('rapida1287_off', 0) && !x.rapida1287 && !x.aceite && !x.simGravar && !x.aceitouSim && !x.juntos1265 && !x.valorVigia && !x.valorPedidoCli && !(x.valorBot && (x.aceite || x.aceitouSim)) /* 15.24: valor do disparo sem aceite não tira da consulta rápida */ && !x.bancoStefany && !x.matVigia && !x.ficha && !(+x.fallbacks > 0) && !x.op2Car948 && !x.contorno10;
   const espera1287 = x => elegivel1287(x) && Date.now() - (+x.t || 0) < 30000;   // o Multicorban espera até 30 s a consulta rápida decidir
   const coef1287 = (banco, inval) => { try { const C = GM_getValue('coef1287', {}) || {}; const k = banco + (inval ? '_INV' : ''); if (C[k] && Date.now() - C[k].t < 3 * 864e5) return +C[k].c; } catch (e) {} return inval ? 0 : (COEF0_1287[banco] || 0); };
   let ocup1287 = false;
@@ -1404,12 +1404,17 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       const t0 = Date.now(); let f = null; try { f = await Promise.race([fcFicha1254(o.cpf), new Promise(r => setTimeout(() => r({ erro: 'FullConsig não respondeu em 25 s' }), 25000))]); } catch (e) { f = { erro: String((e && e.message) || e) }; }   /* 12.99: consulta rápida com tempo máximo (27/11 16:46 ficou presa 4 min em 'fazendo' e o pedido não andava) */
       const nao = motivo => { marca({ rapida1287: 'falhou', t: Date.now() }, '12.87: ' + motivo + ' → caminho de sempre (Multicorban)'); };
       if (!f || f.erro) return nao('FullConsig: ' + String((f && f.erro) || 'sem resposta').slice(0, 60));
-      const esp = String(f.especie || '').padStart(2, '0'), idade = +f.idade || 0, marg = +f.margem || 0; const ddb = (String(f.ddb || '').match(/(\d{2})\/(\d{2})\/(\d{4})/) || []); const ddbT = ddb[3] ? Date.parse(ddb[3] + '-' + ddb[2] + '-' + ddb[1]) : 0;
+      const esp = String(f.especie || '').padStart(2, '0'), idade = +f.idade || 0; let marg = +f.margem || 0; const ddb = (String(f.ddb || '').match(/(\d{2})\/(\d{2})\/(\d{4})/) || []); const ddbT = ddb[3] ? Date.parse(ddb[3] + '-' + ddb[2] + '-' + ddb[1]) : 0;
       if (/^(87|88)$/.test(esp)) return nao('LOAS');
       if (f.situacao && f.situacao !== 'ATIVO') return nao('benefício ' + f.situacao);
-      if (/^sim$/i.test(String(f.bloqueado || ''))) return nao('benefício bloqueado');
+      /* 15.24 (Stefany 01/12 20:40 'triagem e simulação só pelo FullConsig'): 'Bloqueado para Empréstimos = Sim' é o bloqueio normal do INSS (o cliente desbloqueia depois de assinar) — não tira da consulta rápida */
       if (!ddbT || Date.now() - ddbT < 90 * 864e5) return nao('DDB com menos de 90 dias (ou sem DDB)');
-      if (!(marg >= 25)) return nao('margem R$ ' + brl(marg) + ' (sem margem → o Multicorban confirma e manda o desfecho)');
+      /* 15.24: regra do salário mínimo (13.31) também aqui — nenhum empréstimo, 1 benefício, sem representante, não 94/36 e margem abaixo de R$ 567,35 → vale R$ 567,35 */
+      let marg2 = marg; if (!(f.contratos || []).length && (+f.beneficios || 1) === 1 && !/^sim$/i.test(String(f.representante || '')) && !/^(94|36)$/.test(esp) && marg2 < 567.35) marg2 = 567.35;
+      if (!(marg2 >= 25)) { let recente = false; try { const cN = String(o.cpf).replace(/\D/g, '').replace(/^0+/, ''); recente = Object.values(GM_getValue('auto_ordens', {}) || {}).some(y => y && y.hash !== o.hash && String(y.cpf || '').replace(/\D/g, '').replace(/^0+/, '') === cN && (y.proposta || y.link) && Date.now() - (+y.t || 0) < 30 * 864e5); } catch (e) {}
+        if (!recente && (f.contratos || []).length && !/^sim$/i.test(String(f.representante || ''))) { marca({ estado: 'desfecho', acao: 'sem_margem', rapida1287: 'semmargem', nomeReal: f.nome || o.nomeReal || '', resumo: 'esp ' + esp + ', ' + (idade || '?') + 'a, margem R$ ' + brl(marg) + ' · sem margem pelo FullConsig (15.24, ' + Math.round((Date.now() - t0) / 100) / 10 + ' s)', t: Date.now() }, '15.24: sem margem pelo FullConsig (R$ ' + brl(marg) + ', ' + f.contratos.length + ' empréstimos) → retorno direto, sem Multicorban'); return; }
+        return nao('margem R$ ' + brl(marg) + ' (sem margem → o Multicorban confirma e manda o desfecho)'); }
+      marg = marg2;
       if (!idade || idade >= 71) return nao('idade ' + (idade || '?') + ' (prazo pela idade)');
       const parc = Math.floor((marg - 0.01) * 100) / 100; const inval = INVALIDEZ.includes(esp);
       const dec = decidirBanco({ especie: esp, idade: String(idade), parcela: brl(parc) }); const banco = String((dec && dec.banco) || '');
