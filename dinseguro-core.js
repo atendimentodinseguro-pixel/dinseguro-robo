@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '15.12';
+  const VERSAO = '15.13';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -8002,8 +8002,10 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
     //   CPF (digitado ou na variável CPF) → abre a consulta sozinho · sem CPF, chegou pelo anúncio → pede o CPF · o resto → vermelho para o vigia.
     // Também limpa o vermelho velho do check-up de quem já foi respondido.
     let espApiRodando = false;
+    /* 15.13 (01/12 18:58: uma aba ANTIGA do robô (14.78, fora das abas fixas) ficava dona desta rodada, segurava a lista de pedidos por minutos e gravava a lista VELHA por cima — desfazia o que o agente e o robô mudavam (Valeria, Ulisses, Josiene, João…)). Aba nova (não vigia) segura o posto de dona a cada 60 s; a aba antiga nunca mais pega. */
+    setInterval(() => { try { if (typeof meuPapel === 'function' && meuPapel() === 'vigia') return; const d = GM_getValue('esp_api_dono', null); const ag = Date.now(); if (!d || d.aba === ABA || ag - (+d.t || 0) > 90000 || !String(d.v || '').startsWith('15.')) GM_setValue('esp_api_dono', { aba: ABA, t: ag, v: VERSAO }); } catch (e) {} }, 60000);
     async function esperaApi812() { if (espApiRodando) return; espApiRodando = true; const res = []; let n = 0;
-      try { const ag = Date.now(); const dono = GM_getValue('esp_api_dono', null); if (dono && dono.aba !== ABA && ag - dono.t < 9 * 60000) return; GM_setValue('esp_api_dono', { aba: ABA, t: ag });
+      try { const ag = Date.now(); const dono = GM_getValue('esp_api_dono', null); if (dono && dono.aba !== ABA && ag - dono.t < 9 * 60000) return; GM_setValue('esp_api_dono', { aba: ABA, t: ag, v: VERSAO });
         const get = window.dinsBmGet; if (!get) return;
         let p = '/chats?from=' + encodeURIComponent(new Date(ag - 24 * 3600000).toISOString()); const all = []; let k = 0;
         while (p && k < 40) { const r = await get(p); if (!r || r.http !== 200) break; all.push(...((r.j && r.j.items) || [])); const np = r.j && r.j.nextPage; p = np ? String(np).replace('https://api.botmaker.com/v2.0', '') : null; k++; }
