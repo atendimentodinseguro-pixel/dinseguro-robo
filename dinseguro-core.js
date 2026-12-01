@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '14.88';
+  const VERSAO = '14.89';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -2132,7 +2132,7 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
     const ST48 = { link: '6b0b477be2fe0358135f1ea4', simul: '6b0b477be2fe0358135f1ea3', consult: '6b0b477be2fe0358135f1ea2', chegou: '6b0b477be2fe0358135f1ea1', assinou: '6b0b477be2fe0358135f1ea5', desbloq: '6b0b477be2fe0358135f1ea6', pago: '6b0b477be2fe0358135f1ea7', semmarg: '6b0b477be2fe0358135f1ea8', desist: '6b0b477be2fe0358135f1ea9' };
     const PROT48 = /^5531(9?89446187|9?97640836|9?71395811)$/, DEPAV48 = /^(421cdbfa|94edb943)/, A5_48 = 'aba62f5d-8fea-44f5-830a-131a49665d5b';
     let ocup48 = false;
-    const faxina48 = async (forca) => { if (ocup48) return { erro: 'ocupado' }; const ag = Date.now(); if (!forca && ag - (+GM_getValue('faxina1348_dono', 0) || 0) < 8 * 60000) return { erro: 'outra aba do Zap fez há pouco' }; GM_setValue('faxina1348_dono', ag); ocup48 = true; const rel = { t: ag, fechou: [], msg8h: [], semResp: [], pulou: [], erros: [] };
+    const faxina48 = async (forca) => { if (ocup48) return { erro: 'ocupado' }; const ag = Date.now(); if (!forca && ag - (+GM_getValue('faxina1348_dono', 0) || 0) < 150000) return { erro: 'outra aba do Zap fez há pouco' }; GM_setValue('faxina1348_dono', ag); ocup48 = true; const rel = { t: ag, fechou: [], msg8h: [], semResp: [], pulou: [], erros: [] };
       try { const hh = new Date().getHours();
         const todas = []; for (let p = 1; p <= 30; p++) { const r = await pede56('api.zapresponder.com.br', '/conversa/findByAtendente?page=' + p + '&tab=all&filter=' + encodeURIComponent('{}') + '&showChatLogs=false&includeQueueConversations=true'); const Lc = r.j && r.j.conversas; if (!Array.isArray(Lc)) { rel.erros.push('lista: ' + (r.erro || '?')); break; } todas.push(...Lc); if (Lc.length < 15) break; }
         if (!todas.length) return rel;
@@ -2155,8 +2155,8 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
           const lmNos = !!lm.autor && lm.autor !== 'usuario' && lm.autor !== 'system'; const lmTxt = String(lm.content || '');
           const nome = String(v.pushName || (v.contato && v.contato.name) || '').slice(0, 30); const venceu = cliT && ag - cliT >= 24 * 3600000;
           let acao = null;
-          if (lmNos && ag - lmT > 5 * 60000 && /n[ãa]o h[áa] margem dispon[ií]vel/i.test(lmTxt)) acao = { tipo: 'sem margem', add: [tem('D') ? ET48.K : ET48.I], st: ST48.semmarg };
-          else if (lmNos && ag - lmT > 5 * 60000 && /n[ãa]o encontrei benef[ií]cio do INSS ativo/i.test(lmTxt)) acao = { tipo: 'não localizado', add: [ET48.N07], st: ST48.semmarg };
+          if (lmNos && ag - lmT > 90000 && (/n[ãa]o h[áa] margem dispon[ií]vel|sem margem dispon[ií]vel|n[ãa]o tem margem livre|Comunidade Dinseguro|grande abra[çc]o da equipe Dinseguro/i.test(lmTxt) || (st === ST48.semmarg && !/n[ãa]o encontrei benef[ií]cio/i.test(lmTxt)))) acao = { tipo: 'sem margem', add: [tem('D') ? ET48.K : ET48.I], st: ST48.semmarg };
+          else if (lmNos && ag - lmT > 90000 && /n[ãa]o encontrei benef[ií]cio do INSS ativo/i.test(lmTxt)) acao = { tipo: 'não localizado', add: [ET48.N07], st: ST48.semmarg };
           else if (lmNos && ag - lmT > 5 * 60000 && tem('LA') && cliT < lmT && !/link|proposta|selfie|assin|c[âa]mera/i.test(lmTxt) && st !== ST48.link && st !== ST48.simul) /* 13.51 (caso Agnaldo: tinha a etiqueta antiga de política interna mas estava assinando outra proposta) */ acao = { tipo: 'política interna', add: [], st: ST48.semmarg };
           else if (venceu) { const add = []; if (st === ST48.pago || tem('D')) { if (!tem('D')) add.push(ET48.D); }
               else if (tem('I') || tem('K') || tem('N07') || tem('LA') || tem('LI')) {}
@@ -2195,7 +2195,7 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
         return rel;
       } catch (e) { rel.erros.push(String((e && e.message) || e).slice(0, 80)); return rel; } finally { ocup48 = false; try { const H = GM_getValue('zr_faxina1348', []) || []; H.push(rel); GM_setValue('zr_faxina1348', H.slice(-30)); } catch (e) {} } };
     try { WZ.dinsZrFaxina = agora => agora ? faxina48(1) : (GM_getValue('zr_faxina1348', []) || []).slice(-1)[0] || null; } catch (e) {}
-    setTimeout(() => { faxina48(); }, 90000); setInterval(() => { faxina48(); }, 10 * 60000);
+    setTimeout(() => { faxina48(); }, 90000); setInterval(() => { faxina48(); }, 3 * 60000);   /* 14.89 (Stefany 01/12 17:10 'robô ainda não está fechando os sem margem', Rosenir Zap: a última mensagem era a da Comunidade e o fechamento só olhava 'não há margem disponível'): sem margem fecha em ~2–3 min */
     // ---- 12.63 PDF DA CONVERSA (Stefany 27/11 00:03–00:12): telefone completo do cliente, nosso número, balões, imagens e os PDFs do cliente DENTRO do arquivo;
     // botão no quadro, lista de telefones e automático na ASSINATURA e no PAGAMENTO; salva em pasta organizada "Nome - telefone - CPF - Proposta".
     // Roda no navegador (sem custo de token). O leitor de PDF (pdf.js, Mozilla) fica em vendor/ no repositório e só é carregado quando a conversa tem PDF.
