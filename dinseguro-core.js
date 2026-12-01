@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '15.07';
+  const VERSAO = '15.08';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -1242,11 +1242,12 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
     const base = { bank_username: NC_LOGIN[banco], margin_type: 'free', simulation_basis: 'by_installment_amount', installment_amount: +parcela.toFixed(2), term: +(f.prazo || 108) || 108 };
     let dados;
     if (banco === 'qualibank') dados = Object.assign(base, { client: { tax_id: cpf, name: String(f.nome || '').slice(0, 49), birth_date: nasc, enrollment: so(f.beneficio).replace(/^0+/, ''), phone: so(f.telefone) || null },
-      table_id: /^(32|92)$/.test(String(+so(f.especie) || '')) ? (/car[êe]ncia|90\s*dias/i.test(String(f.carencia || '')) ? 572 : 566) : (/car[êe]ncia|90\s*dias/i.test(String(f.carencia || '')) ? 637 : 631) });   // 14.01/14.03 (30/11, Ana Lb): carência normal = 637 (6,62%); invalidez com carência: a 572 saiu do catálogo e a 637 recusa a espécie 32 → a Quali não faz, o 14.00 passa para o C6   // 11.05: invalidez com carência → 572 'Novo Carência 90D 108x 1,85% BEN INVALIDEZ'
+      table_id: /^(32|92)$/.test(String(+so(f.especie) || '')) ? (/car[êe]ncia|90\s*dias/i.test(String(f.carencia || '')) ? 572 : 566) : (f.__q1508 || (/car[êe]ncia|90\s*dias/i.test(String(f.carencia || '')) ? 637 : 631)) });   // 14.01/14.03 (30/11, Ana Lb): carência normal = 637 (6,62%); invalidez com carência: a 572 saiu do catálogo e a 637 recusa a espécie 32 → a Quali não faz, o 14.00 passa para o C6   // 11.05: invalidez com carência → 572 'Novo Carência 90D 108x 1,85% BEN INVALIDEZ'
     else dados = Object.assign(base, { covenant_group: 'inss', client: { tax_id: cpf, birth_date: nasc, enrollment: banco === 'c6' ? so(f.beneficio).replace(/^0+/, '').padStart(10, '0') /* 14.04 (Ana Lb 30/11: benefício 0008999112 — o C6 exige os 10 dígitos com os zeros) */ : so(f.beneficio).replace(/^0+/, ''), income_amount: Math.max(num(f.renda), 1621) } }, banco === 'c6' ? { benefit: { benefit_species: +so(f.especie) || null } } : {});
     const r = await ncReq('POST', '/integrations/' + banco + '/simulate-margin', dados); const d0 = (r && r.data) || r || {};
     const id = d0.execution_id || d0.id; if (!id) throw new Error('simulação sem execution_id');
     const d = await ncEspera('/integrations/executions/' + id, 40);
+    if ((d.status !== 'completed' || !d.result) && banco === 'qualibank' && dados.table_id && [631, 637].includes(+dados.table_id) && !f.__q1508) { try { diario(String(f.nome || '').split(' ')[0], '15.08: Quali ' + dados.table_id + ' recusou → tento a tabela nova ' + (+dados.table_id === 637 ? '646 (96x carência)' : '644 (96x sem seguro)')); } catch (e) {} return ncSimula(banco, Object.assign({}, f, { __q1508: +dados.table_id === 637 ? 646 : 644, prazo: 96 }), parcela); }   /* 15.08 (Stefany 01/12 18:28 'deixar as novas tabelas prontinhas para o robô não travar'): a Quali publicou 644/645 (sem seguro 96x) e 646/647 (carência 96x), liberadas no New Corban às 18:40; 631/637 recusou → a nova */
     if (d.status !== 'completed' || !d.result) throw new Error('simulação recusada: ' + String((d.error && (d.error.message || JSON.stringify(d.error))) || (d.result && d.result.message) || d.status).slice(0, 160));
     try { const RW = GM_getValue('sim_raw1137', {}) || {}; RW[banco] = { t: Date.now(), execucao: id, chaves: Object.keys(d.result || {}), bruto: JSON.stringify(d.result).slice(0, 12000) }; GM_setValue('sim_raw1137', RW); } catch (e) {}   // 11.37 (Stefany 23/11 17:52): guarda a resposta crua da última simulação de cada banco — ver se o Qualibank devolve os contratos do cliente (portabilidade sem abrir tela)
     return d.result; }
