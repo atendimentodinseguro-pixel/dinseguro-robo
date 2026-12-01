@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '14.91';
+  const VERSAO = '14.92';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -2764,9 +2764,11 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
     /* 13.93 (Stefany 30/11 12:26, Isa 5515997581114: mandou o extrato às 06:18 e às 11:13 o robô DIGITOU R$ 25 mil sem ler — o extrato mostrava margem R$ 0,01): cliente que mandou
        extrato NÃO é digitado nem simulado antes de alguém ler o extrato. Pedido em nova/consultando/ficha_ok com extrato não lido → 'aguarda_extrato' (o robô chama o agente, que lê e marca extratoOk). */
     setInterval(() => { try { if (typeof faz === 'function' && !faz('atendimento')) return; const O = GM_getValue('auto_ordens', {}) || {}; const ag = Date.now(); let n = 0;
-        for (const h in O) { const o = O[h]; if (n >= 3) break; if (!o || o.tipo !== 'cpf' || o.zr1251 || !/^(nova|consultando|ficha_ok)$/.test(String(o.estado || '')) || ag - (+o.t || 0) > 6 * 3600000) continue; if (o.extratoOk || o.ex50Ok || o.extratoLido || o.exPre1393) continue;
+        /* 14.92 (Stefany 01/12 17:28, Tânia XIOT0P: mandou CPF + extrato, o robô segurou ANTES de consultar e chamou o agente): o extrato só segura quando a CONSULTA já mostrou margem (ficha_ok com margem > 0). Antes de consultar, segue a consulta; deu sem margem → o robô responde, tagueia e fecha sozinho, sem agente e sem ler extrato. */
+        for (const h in O) { const o = O[h]; if (!o || o.estado !== 'aguarda_extrato' || !o.exPre1393 || o.extratoOk || o.extratoLido) continue; const mg92 = +((o.ficha || {}).margem); if (mg92 > 0) continue; if (!/^(nova|consultando|ficha_ok)$/.test(String(o.estadoAntes1393 || ''))) continue; const O9 = GM_getValue('auto_ordens', {}) || {}; const y9 = O9[h]; if (!y9 || y9.estado !== 'aguarda_extrato') continue; y9.estado = 'nova'; y9.t = ag; delete y9.erro; delete y9.exPre1393; (y9.hist = y9.hist || []).push(hhmm(ag) + ' 14.92: extrato não segura antes da consulta → volta a consultar (sem margem = fecha sozinho)'); GM_setValue('auto_ordens', O9); }
+        for (const h in O) { const o = O[h]; if (n >= 3) break; if (!o || o.tipo !== 'cpf' || o.zr1251 || o.estado !== 'ficha_ok' || ag - (+o.t || 0) > 6 * 3600000) continue; if (o.extratoOk || o.ex50Ok || o.extratoLido || o.exPre1393) continue; if (!(+((o.ficha || {}).margem) > 0)) continue;
           const ex = extrSync(o); if (!ex || ex === 'wait') continue; n++;
-          const O2 = GM_getValue('auto_ordens', {}) || {}; const y = O2[h]; if (!y || !/^(nova|consultando|ficha_ok)$/.test(String(y.estado || ''))) continue;
+          const O2 = GM_getValue('auto_ordens', {}) || {}; const y = O2[h]; if (!y || y.estado !== 'ficha_ok') continue;
           y.estadoAntes1393 = y.estado; y.estado = 'aguarda_extrato'; y.exPre1393 = ag; y.erro = 'cliente mandou EXTRATO — ler a margem no extrato antes de digitar/simular (13.93). Depois: F.dinsAutoMudar(h,{estado:\'nova\',extratoOk:1,extratoLido:\'<o que leu>\'}) ou desfecho sem margem'; (y.hist = y.hist || []).push(hhmm(ag) + ' 13.93: tem extrato não lido → segura a digitação'); GM_setValue('auto_ordens', O2);
           try { diario(y.nomeReal || y.nome || h.slice(0, 5), '⛔ mandou extrato → NÃO digito antes de ler o extrato; chamando o agente (13.93)'); } catch (e) {} }
       } catch (e) {} }, 10000);
