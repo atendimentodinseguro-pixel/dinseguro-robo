@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '14.51';
+  const VERSAO = '14.52';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -10367,6 +10367,12 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
     };
     /* % de comissão por código de tabela (refin INSS C6). Vazio = TechApi não traz refin INSS do C6 → decide pela maior taxa. Preencher quando a Stefany passar. */
     const C6REFIN_COM = GM_getValue('c6refin_com', {}) || {};
+    /* 14.52 (Stefany 30/11 21:59 "comissão no projeto"): claude/COMISSOES-REFIN-ATUAL.md (TechApi, coleta 30/11/2026 21:52; vigência 03/11/2026), 108x, sobre o LÍQUIDO (troco).
+       Web e Web Plus pagam igual. Espécie 32/92 paga menos. [normal, 32/92] */
+    const C6REFIN_TAB = { '220056': [6.94, 5.70], '220059': [6.94, 5.70], '220058': [6.46, 5.23], '220061': [6.46, 5.23], '220084': [5.99, 4.75], '220085': [5.99, 4.75],
+      '220072': [7.89, 6.65], '220073': [7.89, 6.65], '220074': [8.84, 7.60], '220075': [8.84, 7.60], '220076': [10.26, 9.03], '220077': [10.26, 9.03],
+      '220078': [7.41, 6.18], '220079': [7.41, 6.18], '220080': [8.36, 7.13], '220081': [8.36, 7.13], '220082': [9.79, 8.55], '220083': [9.79, 8.55],
+      '220086': [6.94, 5.70], '220087': [6.94, 5.70], '220088': [7.89, 6.65], '220089': [7.89, 6.65], '220090': [8.84, 7.60], '220091': [8.84, 7.60] };
     async function c6Refin1447(job) {
       const cpf = job.cpf, O = job.opts || {}; const P = 'UcDIni_'; const T0 = Date.now(), TT = []; const mk = n => TT.push(n + ' ' + ((Date.now() - T0) / 1000).toFixed(1) + 's');   /* 14.49: tempo de cada passo */
       RF.res(cpf, { status: 'rodando', passo: 'abrindo a proposta' });
@@ -10382,6 +10388,7 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
       if (!lk) throw new Error('cliente sem cadastro no C6 (não abriu a janela "Clientes Cadastrados") — cadastro novo tem que preencher à mão');
       mk('janela cpf'); lk.click(); await RF.ate(() => RF.ocupado(), 3000, 50); await RF.ate(() => !RF.ocupado(), 30000, 100); mk('postback cliente');
       const matr = await RF.ate(() => { const e = [...document.querySelectorAll('input[id*="UcDIni_"]')].find(x => /Matricula/i.test(x.id) && x.value.trim()); return e && e.value.trim(); }, 20000);
+      const especie = String(O.especie || ((RF.q('[id$="txtBeneficio_CAMPO"]') || {}).value) || '').trim(); const e3292 = /^(32|92)$/.test(especie);
       mk('cliente'); RF.res(cpf, { status: 'rodando', passo: 'margem e contratos' });
       await RF.pb(20000); RF.txt(P + 'txtDataContraCheque_CAMPO', '01/2000');
       await RF.btn(P + 'btnObterMargem', 30000);
@@ -10404,16 +10411,17 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
       if (!gC) { await RF.btn('UcBtnCalc_btnCalcular', 120000); gC = await RF.ate(() => { const g = RF.q('[id$="grdCondicoes"]'); return g && g.querySelector('input[type=checkbox]') ? g : null; }, 30000); }   /* 14.48: 2ª tentativa */
       if (!gC) throw new Error('o C6 não devolveu tabelas no Calcular (2 tentativas)'); mk('calcular');
       const tabelas = [...gC.querySelectorAll('tr')].filter(tr => tr.querySelector('input[type=checkbox]')).map(tr => { const c = [...tr.querySelectorAll('td')].map(td => td.innerText.trim()); const nome = (tr.querySelector('[title]') || {}).title || c[2] || ''; const erros = [...tr.querySelectorAll('[title]')].map(e => e.title).filter(t => t && t !== nome && !/^INSS Refin/i.test(t)); const cod = (c.find(x => /^\d{5,}$/.test(x)) || ''); const k = c.indexOf(cod);
-        return { cod, nome, taxa: RF.num(c[k + 2]), parcela: RF.num(c[k + 3]), solicitado: RF.num(c[k + 4]), troco: RF.num(c[k + 5]), carencia: (/(\d+)d Carencia/i.exec(nome) || [])[1] ? +(/(\d+)d Carencia/i.exec(nome)[1]) : 0, erro: erros.join(' ; '), com: C6REFIN_COM[cod] != null ? +C6REFIN_COM[cod] : null, ckId: tr.querySelector('input[type=checkbox]').id }; });
+        return { cod, nome, taxa: RF.num(c[k + 2]), parcela: RF.num(c[k + 3]), solicitado: RF.num(c[k + 4]), troco: RF.num(c[k + 5]), carencia: (/(\d+)d Carencia/i.exec(nome) || [])[1] ? +(/(\d+)d Carencia/i.exec(nome)[1]) : 0, erro: erros.join(' ; '), com: C6REFIN_COM[cod] != null ? +C6REFIN_COM[cod] : (C6REFIN_TAB[cod] ? C6REFIN_TAB[cod][e3292 ? 1 : 0] : null), ckId: tr.querySelector('input[type=checkbox]').id }; });
       const ok = tabelas.filter(t => t.troco > 0 && !t.erro);
-      ok.sort((a, b) => ((b.com != null ? b.com : -1) - (a.com != null ? a.com : -1)) || (b.taxa - a.taxa) || (b.troco - a.troco));
+      ok.forEach(t => { t.comRS = t.com != null ? Math.round(t.com * t.troco) / 100 : null; });   /* 14.52: comissão em R$ = % × troco (base líquido) */
+      ok.sort((a, b) => ((b.comRS != null ? b.comRS : -1) - (a.comRS != null ? a.comRS : -1)) || ((b.com || 0) - (a.com || 0)) || (b.taxa - a.taxa) || (b.troco - a.troco));
       let escolhida = ok[0] || null, operacao = null;
       if (escolhida) { const ck = RF.q('#' + escolhida.ckId); if (ck && !ck.checked) { await RF.clica(() => RF.q('#' + escolhida.ckId), 30000); await RF.ate(() => { const tb = [...document.querySelectorAll('[id$="grdFinanciamento"]')][0]; return tb && /\d/.test(((tb.innerText.match(/Valor Cliente\s+([\d.,]+)/) || [])[1]) || '') && RF.num((tb.innerText.match(/Valor Cliente\s+([\d.,]+)/) || [])[1]) > 0; }, 20000, 700); }
         const tb = RF.q('[id$="grdFinanciamento"]'); if (tb) { operacao = {}; [...tb.querySelectorAll('tr')].forEach(tr => { const c = [...tr.children].map(x => x.innerText.trim()); if (c.length >= 2 && c[0] && !/^Dados da Opera/i.test(c[0])) operacao[c[0]] = c[1]; }); } }
       mk('tabela escolhida'); const min = +O.min || +GM_getValue('c6refin_min', 0) || 300;   /* Stefany 30/11 21:44: mínimo R$ 300 */
       const troco = operacao ? RF.num(operacao['Valor Cliente']) : (escolhida ? escolhida.troco : 0);
-      const resumo = !escolhida ? 'nenhuma tabela deu valor (' + (tabelas.map(t => t.cod + ': ' + (t.erro || 'zero')).slice(0, 3).join(' | ')) + ')' : ('tabela ' + escolhida.cod + ' ' + escolhida.nome + ' · taxa ' + escolhida.taxa + '% · parcela R$ ' + parc.toFixed(2) + ' · troco R$ ' + troco.toFixed(2) + (escolhida.com == null ? ' · comissão da tabela desconhecida (escolhi pela maior taxa)' : ' · comissão ' + escolhida.com + '%') + (troco < min ? ' · ⚠️ TROCO BAIXO (< R$ ' + min + ') — não vale oferecer' : ''));
-      RF.res(cpf, { status: 'pronto', resumo, matricula: matr, margem, contratos: contratos.map(o => { const x = Object.assign({}, o); delete x.ck; return x; }), marcados: marcar.map(o => o.i), parcela: parc, tabelas: tabelas.map(t => { const x = Object.assign({}, t); delete x.ckId; return x; }), escolhida: escolhida ? { cod: escolhida.cod, nome: escolhida.nome, taxa: escolhida.taxa, carencia: escolhida.carencia, com: escolhida.com } : null, operacao, trocoBaixo: troco < min, tempos: TT, gravado: false, aviso: 'NÃO GRAVADO — gravar só com o OK da Stefany' });
+      const resumo = !escolhida ? 'nenhuma tabela deu valor (' + (tabelas.map(t => t.cod + ': ' + (t.erro || 'zero')).slice(0, 3).join(' | ')) + ')' : ('tabela ' + escolhida.cod + ' ' + escolhida.nome + ' · taxa ' + escolhida.taxa + '% · parcela R$ ' + parc.toFixed(2) + ' · troco R$ ' + troco.toFixed(2) + (escolhida.com == null ? ' · comissão da tabela desconhecida (escolhi pela maior taxa)' : ' · comissão ' + escolhida.com + '% (espécie ' + (especie || '?') + ') ≈ R$ ' + (Math.round(escolhida.com * troco) / 100).toFixed(2)) + (troco < min ? ' · ⚠️ TROCO BAIXO (< R$ ' + min + ') — não vale oferecer' : ''));
+      RF.res(cpf, { status: 'pronto', resumo, matricula: matr, margem, contratos: contratos.map(o => { const x = Object.assign({}, o); delete x.ck; return x; }), marcados: marcar.map(o => o.i), parcela: parc, tabelas: tabelas.map(t => { const x = Object.assign({}, t); delete x.ckId; return x; }), especie, escolhida: escolhida ? { cod: escolhida.cod, nome: escolhida.nome, taxa: escolhida.taxa, carencia: escolhida.carencia, com: escolhida.com, comRS: escolhida.com != null ? Math.round(escolhida.com * troco) / 100 : null } : null, operacao, trocoBaixo: troco < min, tempos: TT, gravado: false, aviso: 'NÃO GRAVADO — gravar só com o OK da Stefany' });
     }
     try {
       W.dinsC6Refin = (cpf, opts) => { cpf = String(cpf || '').replace(/\D/g, '').padStart(11, '0'); if (cpf.length !== 11) return 'CPF inválido'; const u = RF.url(); if (!u) return 'abra o Autorizador logado nesta aba primeiro';
