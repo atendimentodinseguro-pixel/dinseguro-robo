@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '14.63';
+  const VERSAO = '14.64';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -4844,6 +4844,7 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
       else if (e.video && /NUVIDIO|VALIDA[ÇC][ÃA]O DA PROPOSTA|P[ÓO]S.?VENDA|AUDITORIA/.test(t)) { fase = 'falta vídeo'; acao = 'mandar o link da videochamada do banco'; }   // 7.95 (Nila Qualibank 17/11)
       else if (/ANUENCIA|ANUÊNCIA/.test(t)) { fase = 'falta anuência'; acao = 'mandar linha pessoal + /anuencia + /anuencia2'; }
       else if (/BENEF[IÍ]CIO BLOQUEADO|BLOQUEADO (PARA EMPR|PELO BENEFICI)|AG\.? ?DESBLOQ/.test(t)) { fase = 'falta desbloquear'; acao = 'mandar linha pessoal + /dsg25a + /dsg25'; }   // 7.95 (Elizabeth FACTA 17/11: 'INCONSISTENCIA DATAPREV - BENEFÍCIO BLOQUEADO')
+      else if (/\bAVERBADO\b|ENCAMINHADO PARA REANALISE AVERBA/.test(t)) { fase = 'averbado'; acao = 'desbloqueio e anuência feitos — aguardar o pagamento e avisar o cliente quando cair'; }   /* 14.64 (01/12, Vanda 5567999100440 FACTA 124954273 '217 - AVERBADO - ASSINATURA DIGITAL OK' era lido como falta desbloquear) */
       else if (/ASSINATURA DIGITAL OK|AVERBE JA|AGUARDA AVERBA|PROPOSTA ASSINADA|FORMALIZA\S* CONCLU|A?VERBA\S* ON-? ?LINE/.test(t)) { fase = 'falta desbloquear';   /* 7.47 (Stefany 16/11 19:22, Édina Daycoval): 'Formalização concluída' / 'averba online' = aprovado → desbloqueio */   /* 7.27 (Stefany 16/11 16:04): 'Proposta Assinada' já pede o desbloqueio */ acao = 'mandar linha pessoal + /dsg25a + /dsg25'; }
       else if (/AGUARD\w* DESBLOQ\w* ENTRANTE|ANALISE CR[EÉ]DITO|AN[AÁ]LISE (DE )?CR[EÉ]DITO|EM AN[AÁ]LISE|\bAPROVAD[AO]\b/.test(t)) { fase = 'em análise'; }   // 11.40 (Stefany 23/11 19:13, Ana Viana: assinou, doc anexado e o robô cobrou o link de novo) — já assinou: sem cobrança de link
       else if (/AGUARD\w* ASSINATURA|AGUARDA FORM|PENDENTE ASSINATURA|FORMALIZA/.test(t)) { fase = 'não assinou'; }
