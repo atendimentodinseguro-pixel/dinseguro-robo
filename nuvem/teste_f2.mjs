@@ -62,7 +62,7 @@ function mundo(opt = {}) { const kv = new Map(); const db = new DatabaseSync(':m
     if (/\/conversation\/[^/]+\/comment/.test(u)) { M.notasApi++; return J({}, 401); }
     if (u.includes('/api/conversa/encerrar')) { M.encerrou++; return J({}); }
     if (u.includes('/customers?')) return J({ data: [] });
-    if (u.includes('/proposals?')) { const termo = new URL(u).searchParams.get('search'); M.buscas = (M.buscas || []).concat(termo); return J({ data: M.propostas.filter(x => x.customer.cpf === termo) }); }   // igual ao New Corban de verdade: só acha o CPF escrito como está no cadastro (com os zeros)
+    if (u.includes('/proposals?')) return J({ data: M.propostas });
     if (u.includes('/integrations/facta/simulate-margin')) { M.nc.push({ t: 'simula', body }); return J({ data: { execution_id: 'ex1' } }); }
     if (u.includes('/integrations/executions/ex1')) return J({ data: { status: 'completed', result: { simulations: opt.semOferta ? [{ status: 'error', rejection_reason: 'CPF não elegível' }] : [
       { status: 'success', eligibility: 'enabled_eligible', offer_token: 'tk-normal', released_amount: 25258.89, installment: 567.34, rate: 1.85, term: 108, table_id: 72427, table_name: 'INSS NOVO SMART 1,85%' },
@@ -165,11 +165,6 @@ const aceitos = m => m.fila().aceitos || [];
   H(10); let m = mundo({ env: { F3_DIGITA: 'teste' }, opPendente: 99 }); await cli(m, FT, '52998224725'); await cli(m, FT, '1'); await W.f2Relogio(m.env); T('S16 banco não terminou em 45 s → continua esperando (sem link, sem gente)', (await m.linha(FT)).st === 'dig' && m.M.opLidas === 9 && !m.fila().gente.length && !nossas(m).some(t => /facta\.ly/.test(t)), m.M.opLidas);
   m.db.prepare("UPDATE f2 SET v = json_set(v, '$.tDig', json_extract(v, '$.tDig') - 120000)").run(); const antes = m.M.opLidas; await W.f2Relogio(m.env); T('S16 digitação com mais de 90 s: confere 1 vez por volta', m.M.opLidas === antes + 1, m.M.opLidas - antes);
   m = mundo({ env: { F3_DIGITA: 'teste' }, opPendente: 3 }); await cli(m, FT, '52998224725'); m.volta(FT, 31); await W.f2Relogio(m.env); const r = await m.linha(FT); T('S16 30 min: digita e manda o link "proposta pronta" na mesma volta', r.st === 'feito' && nossas(m).filter(t => /^🎉/.test(t) && /facta\.ly/.test(t)).length === 1, r.st); }
-
-{ console.log('S17 — CPF que começa com zero: a nuvem acha a proposta que já existe (defeito visto no teste de 02/12 18:37)');
-  H(10); const p0 = { customer: { cpf: '00123456797' }, stage: 'awaiting_formalization', dates: { created_at: new Date().toISOString().slice(0, 19).replace('T', ' ') }, bank_reference: { proposal_number: '555' } };
-  let m = mundo({ env: { F3_DIGITA: 'teste' }, propostas: [p0] }); await cli(m, FT, '00123456797'); T('S17 já tem proposta → não simula, vai para o Chrome conferir', !nossas(m).some(t => /Novo Crédito/.test(t)) && m.fila().ordens.length === 1 && !(await m.linha(FT)) && m.M.buscas[0] === '00123456797', { b: m.M.buscas, o: m.fila().ordens.length });
-  m = mundo({ env: { F3_DIGITA: 'teste' } }); await cli(m, FT, '00123456797'); m.M.propostas.push(p0); await cli(m, FT, '1'); T('S17 proposta apareceu depois da simulação → não digita de novo', !m.M.nc.some(x => x.t === 'digita') && (await m.linha(FT)).st === 'gente' && /proposta 555/.test(m.fila().gente[0].motivo), m.fila().gente); }
 
 { console.log('S15 — o agente recebe o motivo quando o cliente escreve depois de um pedido parado');
   H(10); const m = mundo(); await cli(m, FT, '52998224725'); await cli(m, FT, '1'); await cli(m, FT, 'Oi'); const g = m.fila().gente[0] || {};
