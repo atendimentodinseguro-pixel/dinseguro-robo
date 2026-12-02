@@ -1,0 +1,162 @@
+// Teste SEM ENVIO da F2+F3: tudo de fora (Zap, New Corban, FullConsig, KV, D1) é de mentira.
+process.env.TZ = 'America/Sao_Paulo';
+import { DatabaseSync } from 'node:sqlite';
+import fs from 'node:fs';
+const SRC = process.argv[2] || new URL('./worker.js', import.meta.url).pathname, CORE = process.argv[3] || new URL('../dinseguro-core.js', import.meta.url).pathname;   // uso: node --no-warnings nuvem/teste_f2.mjs
+let src = fs.readFileSync(SRC, 'utf8') + '\nexport { f2Calc, f2Le, f2Texto, f2TextoLink, f2Sim, f2Resposta, f2Relogio, f2Pega, f2Poe, f2Flash, f2ContaOk, f2Escolhe, trata, f1Tri, horaBR };\n';
+fs.writeFileSync('/tmp/w_test.mjs', src);
+const rT = globalThis.setTimeout; globalThis.setTimeout = (f, ms, ...a) => rT(f, Math.min(ms || 0, 3), ...a);   // sem esperar de verdade
+const W = await import('/tmp/w_test.mjs');
+let ok = 0, ruim = 0; const T = (nome, cond, det) => { if (cond) ok++; else { ruim++; console.log('  ✗ FALHOU:', nome, det === undefined ? '' : JSON.stringify(det).slice(0, 400)); } };
+
+// ---------- A. contas e triagem ----------
+const base = (o = {}) => Object.assign({ nome: 'JOSE TESTE DA SILVA', mae: 'MARIA TESTE', nascimento: '10/05/1960', idade: 66, beneficio: '1234567890', especie: '41', situacao: 'ATIVO', representante: 'Não', ddb: '01/02/2015', valorBeneficio: 1621, margem: 567.35, contratos: [], beneficios: 1 }, o);
+{ const c = W.f2Calc(base()); T('Marchezoni: FACTA', c.ok && c.banco === 'FACTA', c); T('parcela 567,34', c.parc === 567.34, c.parc); T('liberado pelo coeficiente', c.lib === Math.floor(567.34 / 0.02252 * 0.99 * 100) / 100, c.lib); console.log('  simulação do exemplo do plano: R$', c.lib, 'em 108x de R$', c.parc, '(real do banco: 25.258,89)'); }
+T('invalidez → Chrome', !W.f2Calc(base({ especie: '32' })).ok);
+T('71 anos → Chrome', !W.f2Calc(base({ idade: 71 })).ok);
+T('2 benefícios → Chrome', !W.f2Calc(base({ beneficios: 2 })).ok);
+T('DDB recente → Chrome', !W.f2Calc(base({ ddb: '01/11/2026' })).ok);
+T('suspenso → Chrome', !W.f2Calc(base({ situacao: 'SUSPENSO' })).ok);
+T('LOAS → não', !W.f2Calc(base({ especie: '87' })).ok);
+T('salário mínimo: margem 0 sem empréstimo vale 567,35', W.f2Calc(base({ margem: 0 })).parc === 567.34);
+T('margem 300 com empréstimo', W.f2Calc(base({ margem: 300, contratos: [{}] })).parc === 299.99);
+T('conta ok', W.f2ContaOk({ completa: true, corrente: true, conta: '123456' })); T('conta poupança → não', !W.f2ContaOk({ completa: true, corrente: false, conta: '123456' })); T('conta com X → não', !W.f2ContaOk({ completa: true, corrente: true, conta: '12345X' })); T('sem conta → não', !W.f2ContaOk({}));
+
+// ---------- B. leitura da resposta ----------
+const AC = ['1', '1.', '01', 'sim', 'Sim', 'SIM!', 'quero', 'aceito', 'ok', 'Ok pode', 'tá bom', 'pode ser', 'fechado', 'opção 1', 'quero a opção 1', 'a primeira', 'primeira opção', 'opção um', 'pode mandar o link', 'quero contratar', 'vou querer', '👍', 'Sim quero', 'beleza', 'pode fazer'];
+for (const t of AC) T('aceite: ' + t, W.f2Le(t) === 'aceite', W.f2Le(t));
+const NA = { '2': 'carência', 'opção 2': 'carência', 'a segunda': 'carência', 'com carência': 'carência', '3': 'outro valor', 'não': '', 'não quero': '', 'agora não': 'não deseja', 'quanto fica a parcela?': 'outra', 'quero 10 mil': 'outra', 'sim mas quero outro valor': 'outra', 'vou pensar': 'outra', 'depois eu vejo': 'outra', 'obrigado': 'outra', 'qual o banco': 'outra', 'sim?': 'outra', 'não quero a primeira': '', '10000': 'outra', 'muito caro': 'outra' };
+for (const [t, e] of Object.entries(NA)) { const r = W.f2Le(t); T('não é aceite: ' + t, r !== 'aceite' && r !== 'ignora' && r.includes(e), r); }
+T('anúncio é ignorado', W.f2Le('Olá! Tenho interesse e queria mais informações') === 'ignora' && W.f2Le('clique aqui') === 'ignora');
+
+// ---------- C. texto igual ao do robô ----------
+{ const core = fs.readFileSync(CORE, 'utf8').split('\n'); const pega = re => core.find(l => re.test(l));
+  const robo = new Function('nomeCli', 'seg82', [pega(/const sauda1304 = /), pega(/const calma1304 = /), pega(/const cab1304 = /), 'const brl = n => n.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });'].join('\n') + '\n' + (() => { const i = core.findIndex(l => /function opcao2_761\(o\)/.test(l)); const j = core.findIndex(l => /function textoSim755\(o\)/.test(l)); const k = core.findIndex((l, n) => n > j && /Me responde só com o número, tá bom\? 🤝' \+ calma1304\(o\); }\s*$/.test(l) && /Separei \*duas opções\*/.test(l)); return core.slice(i, i + 6).join('\n') + '\n' + core.slice(j, k + 1).join('\n'); })() + '\nreturn textoSim755;')(o => o.nm, () => '');
+  for (const [nm, idade, lib, parc] of [['Jose', 66, '24.940,79', '567,34'], ['', 45, '13.187,83', '299,99'], ['Maria', 60, '6.100,00', '138,77']]) { const a = W.f2Texto({ nm, idade, lib, parc }); const b = robo({ nm, idade, liberado: lib, parcela: parc, prazo: 108, banco: 'FACTA', resumo: '' }); T('simulação igual à do robô (' + (nm || 'sem nome') + ')', a === b, { a: a.slice(0, 120), b: b.slice(0, 120) }); }
+  const cs = fs.readFileSync(CORE, 'utf8'); const ws = fs.readFileSync(SRC, 'utf8');
+  for (const trecho of ["'! 🙏\\n\\nJá estou fazendo a sua proposta. Em poucos minutos te mando o link para você assinar.'", "!* Seu crédito de *", "foi aprovado para cair na sua conta", ".\\n\\nAgora é só finalizar pelo link: permita a câmera e faça a selfie de segurança 📸\\n\\n", "\\n\\nDepois de concluir, o dinheiro cai em até 60 minutos 🙏'", " proposta está pronta!*\\n\\nToque no link para conferir com calma o valor e as parcelas. Se estiver tudo certo, é só seguir as etapas e fazer a selfie no final 📸\\n\\n", "\\n\\n🔒 Nada é concluído sem a sua confirmação. Se travar em alguma parte, me fala que eu te ajudo 🙏'",
+    "/(^|\\b)(a\\s+)?primeira(\\s+op[çc][ãa]o)?\\b|op[çc][ãa]o\\s+(um|1)\\b|^um[.!]?$|quero\\s+a\\s+(1|um)\\b|vou\\s+querer\\b(?!.*segunda)|quero\\s+contratar|pode\\s+mandar\\s+o\\s+link|manda\\s+o\\s+link|como\\s+fa[çc]o\\s+(pra|para)\\s+contratar|^aceito\\b/.test(u0) && !/n[ãa]o/.test(u0)) ult = '1';",
+    "/^\\s*(1|1️⃣|(quero\\s+)?(a\\s+)?op[çc][ãa]o\\s*1|sim,? quero contratar)\\s*[.!]?\\s*$/i.test(ult) || (/^\\s*(sim|quero|aceito|pode (fazer|digitar|mandar|seguir)|vamos|bora|quero sim|sim quero|ok,? pode|ok+|okay|t[áa] bom|tudo bem|beleza|blz|certo|fechado|pode ser|perfeito|[oó]timo|gostei|top|👍)(?![A-Za-zÀ-ÿ])[^?\\d]{0,25}$/iu.test(ult) && !/n[ãa]o|depois|pensar|caro|alto|menos|mais|outro|qual|quanto/i.test(ult))",
+    "/agora\\s+n[ãa]o|n[ãa]o\\s+tenho\\s+interesse|n[ãa]o,?\\s+obrigad|n[ãa]o\\s+preciso|desisti|n[ãa]o\\s+vou\\s+querer|n[ãa]o\\s+quero\\s+(mais|empr[ée]stimo|n[ãa]o)/.test(u0)) ult = 'não desejo';",
+    "/recebi seu WhatsApp,? desejo mais informa|^Ol[áa]!? (tenho interesse|gostaria de saber mais)|^clique aqui[.!]?$/i", "const FEM_N = /^(ELIDE|NEIDE|", "/(EIDE|ILDE|IANE|ETE|ENE|ICE|ELLE|ELY|ELI|ILENE|IANA|ISE|NIQUE|LINE|INE|ELE|OLE|ILE|ELLY)$/.test(pn0)", "/\\(\\+?\\s*\\d+\\s*d\\s*Car\\)|car[êe]ncia|\\b\\d{2,3}\\s*DIAS\\b/i", '{"11": "SP", "12": "SP"', "'380': 'PicPay' }"])
+    T('trecho copiado igual do robô: ' + trecho.slice(0, 38), cs.includes(trecho) && ws.includes(trecho), { noRobo: cs.includes(trecho), naNuvem: ws.includes(trecho) }); }
+
+// ---------- D. ponta a ponta com tudo de mentira ----------
+const HTML = (o = {}) => `<div> x Nome JOSE TESTE DA SILVA Nome da Mãe MARIA TESTE Nascimento 10/05/1960 · ${o.idade || 66} Anos</div> <div>Benefício Situação 1234567890 ${o.esp || 41} - APOSENTADORIA POR IDADE Não Não Não ATIVO</div> <div>DDB 01/02/2015 Valor Benefício R$ 1.621,00 Valor Base de Cálculo R$ 1.621,00 Margem Disponível R$ ${o.margem || '567,35'} Margem Comprometida R$ 0,00</div> ${o.contrato ? '<div> 237 - BRADESCO SA 123456789 01/01/2024 02/2024 01/2031 R$ 10.000,00 1,80% R$ 250,00 30/84 - 54 Restantes R$ 8.000,00 </div>' : ''}
+<form><input type="text" name="banco_origem_pagamento_ab1" value="${o.banco === undefined ? '237 - BRADESCO' : o.banco}"><input name="agencia_ab1" value="1234"><input name="numero_conta_ab1" value="${o.conta === undefined ? '0012345-6' : o.conta}"><select name="tipo_conta_ab1"><option value="">x</option><option value="${o.tipo || 'Conta Corrente'}" selected>${o.tipo || 'Conta Corrente'}</option></select>
+<input name="cep_ab1" value="30140-000"><input name="endereco_ab1" value="RUA TESTE"><input name="numero_ab1" value="100"><input name="bairro_ab1" value="CENTRO"><input name="cidade_ab1" value="BELO HORIZONTE"><input name="uf_ab1" value="MG"><input name="genero_ab1" value="M"></form>`;
+function mundo(opt = {}) { const kv = new Map(); const db = new DatabaseSync(':memory:'); db.exec('CREATE TABLE IF NOT EXISTS f2 (fone TEXT PRIMARY KEY, st TEXT, t INTEGER, v TEXT)'); const M = { msgs: [], nc: [], etiquetas: [], cards: [], notasApi: 0, encerrou: 0, opLidas: 0, html: HTML(opt.html), propostas: opt.propostas || [] };
+  const env = Object.assign({ ZR_API_KEY: 'k', NC_TOKEN: 't', FC_LOGIN: 'l', FC_SENHA: 's', SEGREDO_URL: 'seg',
+    KV: { async get(k, o) { const v = kv.has(k) ? kv.get(k) : null; return v != null && (o === 'json' || (o && o.type === 'json')) ? JSON.parse(v) : v; }, async put(k, v) { kv.set(k, String(v)); }, async delete(k) { kv.delete(k); } },
+    DB: { prepare(sql) { let a = []; const o = { bind(...x) { a = x; return o; }, async first() { return db.prepare(sql).get(...a) ?? null; }, async run() { const r = db.prepare(sql).run(...a); return { meta: { changes: Number(r.changes) } }; }, async all() { return { results: db.prepare(sql).all(...a) }; } }; return o; } } }, opt.env || {});
+  kv.set('fc_ck', 'sessao=abcdefghij');
+  const J = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { 'content-type': 'application/json' } });
+  globalThis.fetch = async (u, init = {}) => { u = String(u); const m = (init.method || 'GET').toUpperCase(); const body = init.body && /^[\[{]/.test(String(init.body)) ? JSON.parse(init.body) : init.body;
+    if (u.includes('fullconsig')) return J({ consulta: M.html });
+    if (u.includes('/api/whatsapp/message/')) { if (opt.zapFora) return J({ e: 1 }, 500); M.msgs.push({ autor: 'atendente', createdAt: new Date().toISOString(), mensagem: { type: 'text', mensagem: body.message }, para: body.number }); return J({ ok: 1 }); }
+    if (/\/api\/v2\/conversations\/chatId\//.test(u)) return J({ conversation: { _id: 'a'.repeat(24) } });
+    if (/\/api\/v2\/conversations\/[^/]+\/messages/.test(u)) return J({ messages: M.msgs });
+    if (u.includes('/api/vincular_etiquetas')) { M.etiquetas.push(...body.labels_to_add); return J({}); }
+    if (u.includes('/api/v2/crm/cards')) { M.cards.push(body.stageId || body.targetStageId); return J({}); }
+    if (/\/conversation\/[^/]+\/comment/.test(u)) { M.notasApi++; return J({}, 401); }
+    if (u.includes('/api/conversa/encerrar')) { M.encerrou++; return J({}); }
+    if (u.includes('/customers?')) return J({ data: [] });
+    if (u.includes('/proposals?')) return J({ data: M.propostas });
+    if (u.includes('/integrations/facta/simulate-margin')) { M.nc.push({ t: 'simula', body }); return J({ data: { execution_id: 'ex1' } }); }
+    if (u.includes('/integrations/executions/ex1')) return J({ data: { status: 'completed', result: { simulations: opt.semOferta ? [{ status: 'error', rejection_reason: 'CPF não elegível' }] : [
+      { status: 'success', eligibility: 'enabled_eligible', offer_token: 'tk-normal', released_amount: 25258.89, installment: 567.34, rate: 1.85, term: 108, table_id: 72427, table_name: 'INSS NOVO SMART 1,85%' },
+      { status: 'success', eligibility: 'enabled_eligible', offer_token: 'tk-car', released_amount: 26000, installment: 567.34, rate: 1.85, term: 108, table_id: 1, table_name: 'INSS NOVO (+90d Car) 1,85%' },
+      { status: 'success', eligibility: 'enabled_eligible', offer_token: 'tk-flex', released_amount: 27000, installment: 567.34, rate: 1.85, term: 108, table_id: 2, table_name: 'INSS FLEX 1,85%' },
+      { status: 'success', eligibility: 'enabled_eligible', offer_token: 'tk-taxa', released_amount: 28000, installment: 567.34, rate: 1.66, term: 108, table_id: 3, table_name: 'INSS NOVO 1,66%' },
+      { status: 'success', eligibility: 'available_not_enabled', offer_token: 'tk-bloq', released_amount: 29000, installment: 567.34, rate: 1.85, term: 108, table_id: 4, table_name: 'INSS NOVO TOP' }] } } });
+    if (u.includes('/integrations/facta/send-margin')) { M.nc.push({ t: 'digita', body }); return J({ data: { operation_id: 'op1' } }); }
+    if (u.includes('/integrations/operations/op1')) { M.opLidas++; if (M.opLidas <= (opt.opPendente ?? 1)) return J({ data: { status: 'processing', retry_after_seconds: 3 } }); if (opt.opFalha) return J({ data: { status: 'failed', error: { message: 'Reprovado política interna' } } }); return J({ data: { status: 'completed', bank_external_id: '124987086', proposal_id: 55, result: { flag: 'ok', formalization_link: 'https://facta.ly/abc123' } } }); }
+    throw new Error('fetch não previsto no teste: ' + m + ' ' + u); };
+  const fila = () => JSON.parse(kv.get('fila') || '{"ordens":[],"gente":[]}');
+  const linha = async f => db.prepare('SELECT fone, st, t, v FROM f2 WHERE fone = ?').get(f);
+  const volta = (f, min) => { const r = db.prepare('SELECT v FROM f2 WHERE fone = ?').get(f); const P = JSON.parse(r.v); P.tSim -= min * 60000; db.prepare('UPDATE f2 SET t = t - ?, v = ? WHERE fone = ?').run(min * 60000, JSON.stringify(P), f); for (const x of M.msgs) x.createdAt = new Date(Date.parse(x.createdAt) - min * 60000).toISOString(); };
+  return { env, M, kv, db, fila, linha, volta }; }
+const FT = '5531997640836', FC = '5511988887777';   // número de teste · número de cliente (de mentira)
+const ev = (fone, txt, tipo = 'text') => ({ type: 'message_received', author: { type: 'usuario' }, chatId: fone, sessionId: 'sid1', conversationId: 'a'.repeat(24), contactName: 'Jose Teste', message: { type: tipo, mensagem: txt } });
+const cli = (m, fone, txt, tipo) => { m.M.msgs.push({ autor: 'usuario', createdAt: new Date().toISOString(), mensagem: { type: tipo || 'text', mensagem: txt } }); return W.trata(m.env, ev(fone, txt, tipo)); };
+const nossas = m => m.M.msgs.filter(x => x.autor !== 'usuario').map(x => x.mensagem.mensagem);
+const hBR = W.horaBR(); console.log('  hora de Brasília no teste:', hBR + 'h');
+
+{ console.log('S1 — número de teste: CPF → simulação → "1" → digitação → link');
+  const m = mundo({ env: { F3_DIGITA: 'teste' } }); await cli(m, FT, '529.982.247-25'); let r = await m.linha(FT); const n = nossas(m); if (!r) console.log('DEBUG', JSON.stringify([...m.kv.entries()].filter(([k]) => /^log:/.test(k))).slice(0, 1500));
+  T('S1 simulação saiu', n.some(t => /Novo Crédito Disponível/.test(t) && /24\.940,79/.test(t) && /108x de \*R\$ 567,34/.test(t)), n.map(t => t.slice(0, 50)));
+  T('S1 estado sim', r && r.st === 'sim', r && r.st); T('S1 etiqueta 01 A', m.M.etiquetas.includes('6a43c01103ff79b4de767ef9')); T('S1 card Simulação', m.M.cards.includes('6b0b477be2fe0358135f1ea3'), m.M.cards);
+  T('S1 nota na fila do Chrome', (m.fila().notas || []).some(x => /simulação R\$ 24\.940,79/.test(x.texto))); T('S1 não foi para a fila de pedidos do Chrome', !m.fila().ordens.length, m.fila().ordens); T('S1 nada no New Corban ainda', !m.M.nc.length);
+  await cli(m, FT, '1'); r = await m.linha(FT);
+  T('S1 "Perfeito" saiu', nossas(m).some(t => /^Perfeito, Jose! 🙏/.test(t)), nossas(m).slice(-1)); T('S1 estado dig', r.st === 'dig', r.st);
+  const dg = m.M.nc.find(x => x.t === 'digita'); const sm = m.M.nc.find(x => x.t === 'simula');
+  T('S1 simulou a parcela da simulação', sm && sm.body.installment_amount === 567.34 && sm.body.term === 108 && sm.body.client.tax_id === '52998224725' && sm.body.client.enrollment === '1234567890' && sm.body.client.birth_date === '1960-05-10', sm && sm.body);
+  T('S1 escolheu a tabela certa (1,85%, sem carência, sem Flex, liberada)', dg && dg.body.offer_token === 'tk-normal', dg && dg.body.offer_token);
+  T('S1 corpo da digitação igual ao do robô', dg && dg.body.product_id === 1 && dg.body.covenant_id === 7000 && dg.body.seller_id === 24549 && dg.body.bank_username === '94271_STEFANY' && dg.body.covenant_group === 'inss' && dg.body.simulation_basis === 'by_installment_amount' && dg.body.payment.method === 'bank_account', dg && dg.body);
+  T('S1 conta do FullConsig', dg && JSON.stringify(dg.body.liberation_account) === JSON.stringify({ account_type: 'CC', bank_code: '237', agency_number: '1234', account_number: '12345', account_digit: '6' }), dg && dg.body.liberation_account);
+  T('S1 cliente/benefício/endereço/telefone', dg && dg.body.client.gender === 'M' && dg.body.client.name === 'JOSE TESTE DA SILVA' && dg.body.client.mother_name === 'MARIA TESTE' && dg.body.client.income_amount === 1621 && dg.body.benefit.registration_number === '1234567890' && dg.body.benefit.benefit_species === 41 && dg.body.benefit.benefit_dispatch_date === '2015-02-01' && dg.body.address.zip_code === '30140000' && dg.body.address.state === 'MG' && dg.body.phone.area_code === '31' && dg.body.phone.number === '997640836', dg && dg.body);
+  await W.f2Relogio(m.env); r = await m.linha(FT); T('S1 banco ainda processando → espera', r.st === 'dig' && !nossas(m).some(t => /facta\.ly/.test(t)), r.st);
+  await W.f2Relogio(m.env); r = await m.linha(FT); const lk = nossas(m).find(t => /facta\.ly/.test(t)) || '';
+  T('S1 link "Boa notícia" com o valor real e o banco da conta', /^✅ \*Boa notícia, Jose!\* Seu crédito de \*R\$ 25\.258,89\* foi aprovado para cair na sua conta do banco \*Bradesco\*\./.test(lk) && lk.includes('https://facta.ly/abc123'), lk.slice(0, 160));
+  T('S1 estado feito e dados do cliente apagados', r.st === 'feito' && !JSON.parse(r.v).ficha && !JSON.parse(r.v).conta, r.st); T('S1 card Link enviado', m.M.cards.includes('6b0b477be2fe0358135f1ea4'));
+  T('S1 nota LINK ENVIADO', (m.fila().notas || []).some(x => /LINK ENVIADO FACTA R\$ 25\.258,89 nº 124987086/.test(x.texto)), (m.fila().notas || []).map(x => x.texto.slice(0, 60)));
+  await W.f2Relogio(m.env); await W.f2Relogio(m.env); T('S1 relógio de novo não repete nada', m.M.nc.filter(x => x.t === 'digita').length === 1 && nossas(m).filter(t => /facta\.ly/.test(t)).length === 1);
+  await cli(m, FT, 'obrigado'); T('S1 depois do link, "obrigado" não refaz nada', m.M.nc.filter(x => x.t === 'digita').length === 1); }
+
+{ console.log('S2 — 30 min sem resposta → digita → link "proposta pronta"');
+  const m = mundo({ env: { F3_DIGITA: 'teste' }, opPendente: 0 }); await cli(m, FT, '52998224725'); await W.f2Relogio(m.env); T('S2 antes dos 30 min nada', !m.M.nc.length);
+  m.volta(FT, 31); await Promise.all([W.f2Relogio(m.env), W.f2Relogio(m.env)]); let r = await m.linha(FT);
+  if (hBR >= 8 && hBR < 21) { T('S2 digitou 1 vez só (2 relógios juntos)', m.M.nc.filter(x => x.t === 'digita').length === 1, m.M.nc.length); await W.f2Relogio(m.env); await W.f2Relogio(m.env); r = await m.linha(FT); const lk = nossas(m).filter(t => /facta\.ly/.test(t));
+    T('S2 link "proposta pronta", 1 vez', lk.length === 1 && /^🎉 \*Jose, sua proposta está pronta!\*/.test(lk[0]), lk.map(t => t.slice(0, 60))); T('S2 feito', r.st === 'feito', r.st); }
+  else T('S2 fora das 8h–21h: espera', r.st === 'sim' && !m.M.nc.length, r.st); }
+
+{ console.log('S3 — respostas que não são aceite → gente, sem digitar');
+  for (const [t, tipo] of [['2', 'text'], ['3', 'text'], ['quero 10 mil', 'text'], ['', 'audio']]) { const m = mundo({ env: { F3_DIGITA: 'teste' } }); await cli(m, FT, '52998224725'); await cli(m, FT, t, tipo); const r = await m.linha(FT);
+    T('S3 "' + (t || 'áudio') + '" → gente', r.st === 'gente' && !m.M.nc.length && m.fila().gente.length === 1 && /NUVEM: /.test(m.fila().gente[0].motivo), { st: r.st, g: m.fila().gente });
+    m.volta(FT, 40); await W.f2Relogio(m.env); T('S3 "' + (t || 'áudio') + '" → relógio não digita depois', !m.M.nc.length); } }
+
+{ console.log('S4 — digitação desligada (padrão): aceite → "Perfeito" + gente');
+  const m = mundo(); await cli(m, FT, '52998224725'); await cli(m, FT, 'sim'); const r = await m.linha(FT);
+  T('S4 não digitou', !m.M.nc.length); T('S4 gente com o motivo', r.st === 'gente' && /DIGITAR e mandar o link/.test(m.fila().gente[0].motivo), m.fila().gente); T('S4 Perfeito saiu', nossas(m).some(t => /^Perfeito/.test(t))); }
+
+{ console.log('S5 — cliente comum com a F2 desligada (padrão) → Chrome, como hoje');
+  const m = mundo(); await cli(m, FC, '52998224725'); T('S5 pedido na fila do Chrome', m.fila().ordens.length === 1 && m.fila().ordens[0].cpf === '52998224725', m.fila()); T('S5 nenhuma simulação da nuvem', !nossas(m).some(t => /Novo Crédito/.test(t))); T('S5 nada no D1', !(await m.linha(FC))); }
+
+{ console.log('S6 — cliente comum com F2_TODOS = 1');
+  const m = mundo({ env: { F2_TODOS: '1', F3_DIGITA: '1' } }); await cli(m, FC, '52998224725'); const r = await m.linha(FC);
+  if (hBR >= 8 && hBR < 18) { T('S6 horário da flash → Chrome (regra 149)', !r && m.fila().ordens.length === 1 && !nossas(m).some(t => /Novo Crédito/.test(t)), { r, f: m.fila() });
+    const m2 = mundo({ env: { F2_TODOS: '1', F3_DIGITA: '1', F2_DIA: '1' } }); await cli(m2, FC, '52998224725'); await cli(m2, FC, '1'); const r2 = await m2.linha(FC); T('S6 com F2_DIA: simula; aceitou na flash → gente (Multicorban), sem digitar', r2 && r2.st === 'gente' && !m2.M.nc.length && /regra 149/.test(m2.fila().gente[0].motivo), { st: r2 && r2.st, g: m2.fila().gente }); }
+  else { T('S6 fora da flash → nuvem simula', r && r.st === 'sim'); await cli(m, FC, '1'); T('S6 aceitou fora da flash → nuvem digita', m.M.nc.filter(x => x.t === 'digita').length === 1); } }
+
+{ console.log('S7 — sem conta corrente completa no FullConsig → Chrome (Multicorban)');
+  for (const h of [{ banco: '' }, { tipo: 'Conta Poupança' }, { conta: '' }, { conta: '1234-X' }]) { const m = mundo({ html: h, env: { F3_DIGITA: 'teste' } }); await cli(m, FT, '52998224725'); T('S7 ' + JSON.stringify(h), m.fila().ordens.length === 1 && !(await m.linha(FT)) && !nossas(m).some(t => /Novo Crédito/.test(t)), m.fila().ordens.length); } }
+
+{ console.log('S8 — outros casos fora do corte → Chrome');
+  for (const h of [{ idade: 72 }, { esp: 32 }]) { const m = mundo({ html: h }); await cli(m, FT, '52998224725'); T('S8 ' + JSON.stringify(h), m.fila().ordens.length === 1 && !(await m.linha(FT)), m.fila()); } }
+
+{ console.log('S9 — abaixo de R$ 5 mil: 30 min não digita; aceite depois digita');
+  const m = mundo({ html: { margem: '100,00', contrato: 1 }, env: { F3_DIGITA: 'teste' } }); await cli(m, FT, '52998224725'); let r = await m.linha(FT); T('S9 simulou', r && r.st === 'sim', m.fila());
+  m.volta(FT, 31); await W.f2Relogio(m.env); r = await m.linha(FT); if (hBR >= 8 && hBR < 21) T('S9 30 min → não digita (7.67)', r.st === 'sem30' && !m.M.nc.length, r.st);
+  await cli(m, FT, 'quero'); T('S9 aceitou depois → digita', m.M.nc.filter(x => x.t === 'digita').length === 1, (await m.linha(FT)).st); }
+
+{ console.log('S10 — cliente respondeu e a nuvem não viu (só aparece na conversa) → 30 min não digita (7.73)');
+  const m = mundo({ env: { F3_DIGITA: 'teste' } }); await cli(m, FT, '52998224725'); m.volta(FT, 31); m.M.msgs.push({ autor: 'usuario', createdAt: new Date().toISOString(), mensagem: { type: 'text', mensagem: 'me liga' } }); await W.f2Relogio(m.env); const r = await m.linha(FT);
+  if (hBR >= 8 && hBR < 21) T('S10 → gente, sem digitar', r.st === 'gente' && !m.M.nc.length, r.st); }
+
+{ console.log('S11 — falhas: já tem proposta · banco sem oferta · banco recusou · Zap fora no link · operação presa');
+  let m = mundo({ env: { F3_DIGITA: 'teste' } }); await cli(m, FT, '52998224725'); m.M.propostas.push({ customer: { cpf: '52998224725' }, stage: 'awaiting_formalization', dates: { created_at: new Date().toISOString().slice(0, 19).replace('T', ' ') }, bank_reference: { proposal_number: '999' } }); await cli(m, FT, '1');
+  T('S11 proposta já existe → não digita, gente', !m.M.nc.length && (await m.linha(FT)).st === 'gente' && /proposta 999/.test(m.fila().gente[0].motivo), m.fila().gente);
+  m = mundo({ env: { F3_DIGITA: 'teste' }, semOferta: 1 }); await cli(m, FT, '52998224725'); await cli(m, FT, '1'); T('S11 sem oferta → gente, sem digitar', !m.M.nc.some(x => x.t === 'digita') && /sem oferta pela API: CPF não elegível/.test(m.fila().gente[0].motivo), m.fila().gente);
+  m = mundo({ env: { F3_DIGITA: 'teste' }, opFalha: 1, opPendente: 0 }); await cli(m, FT, '52998224725'); await cli(m, FT, '1'); await W.f2Relogio(m.env); T('S11 banco recusou → gente, sem link', (await m.linha(FT)).st === 'gente' && /não gravou \(API FACTA\): Reprovado/.test(m.fila().gente[0].motivo) && !nossas(m).some(t => /facta\.ly/.test(t)), m.fila().gente);
+  m = mundo({ env: { F3_DIGITA: 'teste' }, opPendente: 99 }); await cli(m, FT, '52998224725'); await cli(m, FT, '1'); m.db.prepare("UPDATE f2 SET v = json_set(v, '$.tDig', json_extract(v, '$.tDig') - 660000)").run(); await W.f2Relogio(m.env); T('S11 operação 10 min sem terminar → gente', (await m.linha(FT)).st === 'gente' && /não terminou em 10 min/.test(m.fila().gente[0].motivo), m.fila().gente);
+  m = mundo({ env: { F3_DIGITA: 'teste' } }); await cli(m, FT, '52998224725'); m.db.prepare("UPDATE f2 SET st = 'digitando', t = t - 400000").run(); await W.f2Relogio(m.env); T('S11 reserva presa 5 min → gente', (await m.linha(FT)).st === 'gente' && /ficou presa/.test(m.fila().gente[0].motivo), m.fila().gente); }
+
+{ console.log('S13 — simulação gravada mas que não saiu na conversa → 30 min não digita');
+  const m = mundo({ env: { F3_DIGITA: 'teste' } }); await cli(m, FT, '52998224725'); m.M.msgs = m.M.msgs.filter(x => !/Novo Crédito/.test(x.mensagem.mensagem)); m.volta(FT, 31); await W.f2Relogio(m.env); const r = await m.linha(FT);
+  if (hBR >= 8 && hBR < 21) T('S13 → gente, sem digitar', r.st === 'gente' && !m.M.nc.length && /não aparece na conversa/.test(m.fila().gente[0].motivo), r.st); }
+
+{ console.log('S12 — o resto da nuvem continua igual (F1)');
+  const m = mundo({ html: { esp: 87, margem: '0,00' } }); await cli(m, FT, '52998224725'); T('S12 LOAS sem margem → linha + n30 e encerra', nossas(m).some(t => /sem margem disponível/.test(t)) && m.M.encerrou === 1 && !(await m.linha(FT)), nossas(m).map(t => t.slice(0, 40)));
+  const m2 = mundo(); await cli(m2, FT, 'oi'); T('S12 "oi" → boas-vindas', nossas(m2).some(t => /Aqui é da \*Dinseguro\*/.test(t)), nossas(m2)); }
+
+console.log('\nRESULTADO:', ok, 'certos ·', ruim, 'errados'); process.exit(ruim ? 1 : 0);
