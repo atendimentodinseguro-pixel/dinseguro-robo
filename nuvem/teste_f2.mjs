@@ -195,6 +195,15 @@ const aceitos = m => m.fila().aceitos || [];
   await W.f2Relogio(m.env); const fu = () => nossas(m).filter(t => /conseguiu ver a simulação que te mandei/.test(t)); T('S18 antes de 1 h: sem follow-up da simulação', !fu().length); velho(m, FT, 30); await W.f2Relogio(m.env); await W.f2Relogio(m.env); T('S18 1 h: follow-up da simulação, 1 vez', fu().length === 1 && /^Jose, conseguiu ver a simulação que te mandei\? 😊 Se quiser, eu já deixo a sua proposta prontinha\. Posso fazer\?/.test(fu()[0]), fu());
   await cli(m, FT, 'sim'); T('S18 respondeu "sim" ao follow-up → digita', m.M.nc.filter(x => x.t === 'digita').length === 1); }
 
+{ console.log('S19 — conta que o cliente escreveu no chat (contaDoTexto1227 do robô) entra na frente da conta dos sistemas');
+  const conta = async (opt, msg) => { H(19); const m = mundo(Object.assign({ env: { F2_TODOS: '1', F3_DIGITA: '1' }, opPendente: 0 }, opt)); await cli(m, FC, '52998224725'); await cli(m, FC, msg); const d = m.M.nc.find(q => q.t === 'digita'); return { m, c: d && d.body.liberation_account }; };
+  let k = await conta({}, 'sim, minha conta é Caixa agência 4151 conta 12345-6 poupança'); T('S19 aceitou e mandou a conta na mesma mensagem → digita com a conta do cliente (não a do FullConsig)', JSON.stringify(k.c) === JSON.stringify({ account_type: 'CP', bank_code: '104', agency_number: '4151', account_number: '12345', account_digit: '6' }), k.c);
+  k = await conta({ html: { banco: '' } }, '1 Bradesco agencia 0456 conta corrente 99887-1'); T('S19 sem conta no FullConsig + conta do cliente (fora da flash) → a nuvem digita direto com a conta dele', JSON.stringify(k.c) === JSON.stringify({ account_type: 'CC', bank_code: '237', agency_number: '0456', account_number: '99887', account_digit: '1' }) && !aceitos(k.m).length, { c: k.c, a: aceitos(k.m) });
+  T('S19 o link fala o banco do cliente', nossas(k.m).some(t => /^Perfeito/.test(t)));
+  k = await conta({}, 'minha conta é Itaú agência 1234 conta 55667-8'); T('S19 mandou só a conta, sem dizer que aceita → gente, sem digitar, com a conta anotada no motivo', !k.c && (await k.m.linha(FC)).st === 'gente' && /informou a conta do banco 341/.test(k.m.fila().gente[0].motivo), k.m.fila().gente);
+  k = await conta({}, 'não quero, minha conta é Caixa agência 4151 conta 12345-6'); T('S19 "não quero" + conta → não é aceite', !k.c && (await k.m.linha(FC)).st === 'gente');
+  k = await conta({}, 'sim, conta 123'); T('S19 conta incompleta não vale e a frase não é aceite pela regra do robô → gente', !k.c && (await k.m.linha(FC)).st === 'gente'); k = await conta({}, 'sim'); T('S19 sem conta do cliente continua usando a do FullConsig', k.c && k.c.bank_code === '237' && k.c.account_number === '12345', k.c); }
+
 { console.log('S15 — o agente recebe o motivo quando o cliente escreve depois de um pedido parado');
   H(10); const m = mundo(); await cli(m, FT, '52998224725'); await cli(m, FT, '1'); await cli(m, FT, 'Oi'); const g = m.fila().gente[0] || {};
   T('S15 chamado leva o motivo da nuvem', /escreveu depois do pedido — a NUVEM parou este pedido: aceitou a simulação de R\$ 24\.940,79/.test(g.motivo || ''), g); }
