@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '15.39';  /* 15.36 (Stefany 01/12 21:18 'todos na janela de 24 h têm que ser resolvidos'): das 21h às 23h o robô responde no Zap quem escreveu e ficou sem resposta nas últimas 24 h (antes só quem escreveu há menos de 2 h); depois das 23h volta a regra das 2 h */
+  const VERSAO = '15.40';  /* 15.36 (Stefany 01/12 21:18 'todos na janela de 24 h têm que ser resolvidos'): das 21h às 23h o robô responde no Zap quem escreveu e ficou sem resposta nas últimas 24 h (antes só quem escreveu há menos de 2 h); depois das 23h volta a regra das 2 h */
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -2539,7 +2539,7 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
         const lp33 = t => String(t || '').replace(/\s*\(\d{1,2}\.\d{2}[a-z]?\)/g, '').replace(/\b\d{1,2}\.\d{2}:\s*/g, '').replace(/\bVIGIA\b/g, 'agente').replace(/\s+/g, ' ').trim();
         const idade = F.t ? Math.round((ag - F.t) / 1000) : -1; lin.push('<div style="padding:5px 10px;color:#555;border-bottom:1px solid #eee">Fila lida há ' + (idade < 0 ? '—' : idade + ' s') + (F.erro ? ' · <b style="color:#b00">' + esc56(F.erro) + '</b>' : '') + ' · na fila do Zap: ' + (F.totFila || 0) + '</div>');
         { const L63 = GM_getValue('zr_pdf_log', []) || []; const u63 = L63[L63.length - 1]; const bt = 'display:inline-block;cursor:pointer;padding:2px 7px;margin-right:6px;border:1px solid #999;border-radius:6px;background:#f3f3f3'; lin.push('<div style="padding:5px 10px;border-bottom:1px solid #eee"><span data-pasta="1" style="' + bt + '">📁 ' + (pastaEstado63 === 'ok' ? 'Pasta dos PDFs: definida' : pastaEstado63 === 'pedir' ? 'Liberar a pasta dos PDFs' : 'Escolher a pasta dos PDFs') + '</span><span data-lote="1" style="' + bt + '">📄 PDF de uma lista</span>' + (u63 ? '<div style="color:#666;margin-top:3px">Último PDF: ' + esc56(u63.nome) + ' · final ' + esc56(u63.fone4) + ' · ' + ha56(u63.t) + (u63.motivo ? ' · ' + esc56(u63.motivo) : '') + '</div>' : '') + '</div>'); }
-        lin.push('<div style="padding:6px 10px 2px;font-weight:700">Cliente esperando resposta (' + itens.length + ')</div>');
+        lin.push('<div style="padding:6px 10px 2px;font-weight:700;color:#b91c1c">🔴 Responder agora — cliente escreveu e espera (' + itens.length + ')</div>');
         itens.slice(0, 20).forEach(i => { const x = porFone[String(i.fone).slice(-8)]; const v = V[i.cv]; let st = '', cor = '#555'; const esp = ag - i.tm;
           if (x && /^(nova|consultando|simulada|ficha_ok|digitando|pronto|gravando|gravada|link)$/.test(String(x.estado))) { st = '🤖 ' + (EST56[x.estado] || x.estado); cor = '#0a5'; }
           else if (v && +v.tm >= +i.tm) { st = (v.ac === 'sombra' ? '🕶 ' : v.ac === 'gente' || v.ac === 'erro' ? '🔴 ' : '🤖 ') + v.det; cor = v.ac === 'gente' || v.ac === 'erro' ? '#b00' : v.ac === 'sombra' ? '#8a6d00' : '#0a5'; if (v.ac === 'resposta' && esp > 4 * 60000) { st = '🔴 respondeu e ninguém tratou há ' + ha56(i.tm) + ' → precisa de gente'; cor = '#b00'; } }
@@ -2550,10 +2550,16 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
         if (velhos56.length) { lin.push('<div style="padding:8px 10px 2px;font-weight:700;color:#777">Mais de 23 h — a janela do WhatsApp está fechando, só dá com modelo (' + velhos56.length + ') — é com você</div>'); velhos56.slice(0, 12).forEach(i => lin.push('<div data-cv="' + esc56(i.cv) + '" style="cursor:pointer;padding:3px 10px;border-top:1px solid #f4f4f4;color:#555"><b>' + esc56(i.nome || 'sem nome') + '</b> · final ' + esc56(String(i.fone).slice(-4)) + ' · ' + ha56(i.tm) + (i.de === 'fila' ? ' · fila' : '') + ' · “' + esc56(i.txt.slice(0, 50)) + '”</div>')); }
         const ords = Object.keys(M).map(h => O[h]).filter(x => x && x.zr1251 && ag - (+x.t || 0) < 24 * 3600000).sort((a, b) => (+b.t || 0) - (+a.t || 0));
         const grupo = (tit, f, cor) => { const L = ords.filter(f); if (!L.length) return; lin.push('<div style="padding:8px 10px 2px;font-weight:700;color:' + cor + '">' + tit + ' (' + L.length + ')</div>'); L.slice(0, 15).forEach(x => { const p = M[x.hash] || {}; lin.push('<div ' + (p.conv ? 'data-cv="' + esc56(p.conv) + '" ' : '') + 'style="cursor:pointer;padding:3px 10px;border-top:1px solid #f4f4f4"><b>' + esc56(String(x.nomeReal || x.nome || '?').split(' ').slice(0, 2).join(' ')) + '</b> · final ' + esc56(String(p.fone || '').slice(-4)) + (x.liberado ? ' · R$ ' + esc56(x.liberado) : '') + (p.conv ? ' <span data-pdf="' + esc56(p.conv) + '" style="float:right;cursor:pointer;padding:0 6px;border:1px solid #999;border-radius:5px;background:#f3f3f3;font-weight:400">PDF</span>' : '') + '<br><span style="color:#555">' + esc56(EST56[x.estado] || x.estado) + (x.erro ? ' · ' + esc56(String(x.erro).slice(0, 70)) : '') + '</span></div>'); }); };
-        grupo('🔴 Precisa de gente', x => /^(com_margem|erro)$/.test(String(x.estado)), '#b00');
-        grupo('🤖 Robô trabalhando', x => /^(nova|consultando|simulada|ficha_ok|digitando|pronto|gravando|gravada|link|aguarda_extrato|sim_resp)$/.test(String(x.estado)), '#0a5');
-        grupo('⏳ Simulação enviada', x => x.estado === 'sim_enviada', '#06c');
-        grupo('✅ Link enviado', x => x.estado === 'feito' || (x.link && x.estado !== 'erro' && x.estado !== 'com_margem' && x.estado !== 'desfecho_ok'), '#0a7d33');
+        /* 15.40 (Stefany 01/12 21:38 'deixar com as mesmas classificações do Botmaker — fica mais fácil para a gente e para o robô'): mesmos grupos, cores e textos do painel do Botmaker */
+        const RG40 = GM_getValue('zr_regua1516', {}) || {}; const hoje40 = new Date().toDateString();
+        grupo('🟡 Precisa de alguém junto — o robô parou e chamou o agente', x => /^(com_margem|erro|aguarda_extrato|sim_resp)$/.test(String(x.estado)), '#b45309');
+        grupo('🤖 No atendimento do robô — consultando, simulando ou digitando', x => /^(nova|consultando|simulada|ficha_ok|digitando|pronto|gravando|gravada|link)$/.test(String(x.estado)), '#0e7490');
+        grupo('🟣 Simulação real enviada — 30 min sem resposta o robô digita e manda o link', x => x.estado === 'sim_enviada', '#7c3aed');
+        const temLink40 = x => x.estado === 'feito' || (x.link && !/^(erro|com_margem|desfecho|desfecho_ok|desfecho_enviado)$/.test(String(x.estado)));
+        const regua40 = x => { const r = RG40[(M[x.hash] || {}).conv] || null; return !!(r && !r.fim && !(r.d9 && r.d15)); };
+        grupo('🟢 Link enviado — follow-up em dia (40 min · amanhã 9h · amanhã 15h)', x => temLink40(x) && regua40(x), '#15803d');
+        grupo('🔷 Link enviado sem follow-up pendente — conferir', x => temLink40(x) && !regua40(x), '#0369a1');
+        grupo('⚪ Encerrados hoje (sem margem, fora do público, desistiu)', x => /^(desfecho_ok|desfecho_enviado)$/.test(String(x.estado)) && new Date(+x.t || 0).toDateString() === hoje40, '#64748b');
         box.innerHTML = cab + lin.join('');
       } catch (e) {} };
     setInterval(desenha56, 5000); setTimeout(desenha56, 2500);
