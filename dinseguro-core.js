@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '15.27';
+  const VERSAO = '15.28';
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -2300,13 +2300,34 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
       const hm1516 = t => new Date(t).toTimeString().slice(0, 5);
       const PROG1516 = t => { const h = new Date(t).getHours(); const t40 = t + 40 * 60000; const p1 = (h >= 8 && new Date(t40).getHours() < 21) ? hm1516(t40) + ' (40 min)' : 'amanhã 09:00'; return 'PROGRAMADO se não assinar nem responder: ' + p1 + ' · amanhã 09:00 · amanhã 15:00 (toques com o link, pelo robô). Cliente respondeu → atendimento normal.'; };
       const ETAPA1512 = (o) => { const e = String(o.estado || ''); const v = o.liberado ? ' R$ ' + o.liberado : ''; const b = o.banco ? ' ' + o.banco : ''; const c4 = String(o.cpf || '').slice(-4);
-        if (/^(nova|consultando)$/.test(e)) return 'ASSUMIU — consultando o CPF …' + c4 + '. Não responder por cima: a resposta sai sozinha.';
+        if (/^(nova|consultando)$/.test(e)) return 'ASSUMIU — ' + (o.nomeReal || o.nome || 'cliente') + ' mandou o CPF …' + c4 + '; o robô está consultando a margem. Não responder por cima: a simulação sai sozinha em ~1 min.';
         if (/^(simulada|sim_enviada)$/.test(e)) return 'simulação' + v + ' ' + (e === 'simulada' ? 'pronta (saindo)' : 'enviada — esperando o cliente') + '.';
         if (/^(ficha_ok|digitando|pronto|gravando|gravada)$/.test(e)) return 'DIGITANDO a proposta' + b + v + (o.valorVigia ? ' (valor pedido R$ ' + o.valorVigia + ')' : '') + '. O link sai sozinho.';
         if (/^(link|feito)$/.test(e) && o.link) return 'LINK ENVIADO' + b + v + (o.proposta ? ' nº ' + o.proposta : '') + '. ' + PROG1516(Date.now());
         if (/^(desfecho|desfecho_enviado|desfecho_chk891|desfecho_ok)$/.test(e)) return 'resultado: ' + String(o.acao || 'desfecho').replace(/_/g, ' ') + ' — respondido; etiqueta e fechamento automáticos.';
-        if (/^(erro|com_margem|aguarda_extrato|sim_resp|reverso_conferir)$/.test(e)) return 'PAROU — precisa de AGENTE (' + e + '): ' + String(o.erro || o.resumo || '').replace(/\s+/g, ' ').slice(0, 140);
+        if (/^(erro|com_margem|aguarda_extrato|sim_resp|reverso_conferir)$/.test(e)) return 'PAROU — precisa de AGENTE. ' + PAROU1528(o);
+        if (/^(desfecho|desfecho_enviado|desfecho_chk891|desfecho_ok)$/.test(e) && o.acao) return 'RESULTADO — ' + quem1528(o) + ' · ' + ({ sem_margem: 'SEM MARGEM', nao_localizado: 'CPF sem benefício do INSS (não é do público)', fora_publico: 'fora do público' }[o.acao] || String(o.acao).replace(/_/g, ' ')) + '. Cliente avisado pelo robô; etiqueta e fechamento automáticos. Nada a fazer.';
         return ''; };
+      /* 15.28 (Stefany 01/12 21:08 'o robô do Zap não ficou bem explicadinho igual o do Botmaker'): a nota do Zap diz QUEM é o cliente, O QUE o robô achou, POR QUE parou e O QUE o agente faz — sem códigos de versão */
+      const limpa1528 = t => String(t || '').replace(/\s*\(\d{1,2}\.\d{2}[a-z]?\)/g, '').replace(/\b\d{1,2}\.\d{2}:\s*/g, '').replace(/🛠️|⛔|🔴/g, '').replace(/\bVIGIA\b/g, 'agente').replace(/\s+/g, ' ').trim();
+      const quem1528 = o => { const f = o.ficha || {}; const r = String(o.resumo || ''); const esp = f.especie || (r.match(/esp (\d{1,2})/) || [])[1] || ''; const id = f.idade || (r.match(/(\d{2,3})a\b/) || [])[1] || ''; const mg = (r.match(/margem R\$ ?([\d.,]+)/) || [])[1] || '';
+        return [o.nomeReal || o.nome || 'cliente', o.cpf ? 'CPF …' + String(o.cpf).slice(-4) : '', esp ? 'espécie ' + esp : '', id ? id + ' anos' : '', mg ? 'margem R$ ' + mg : ''].filter(Boolean).join(' · '); };
+      const PAROU1528 = o => { const tx = String(o.erro || '') + ' ' + String(o.resumo || ''); let por = '', faz = '';
+        if (/SEM BANCO/i.test(tx)) { por = 'falta a conta bancária do cliente para gravar a proposta.'; faz = 'pedir banco, agência e conta ao cliente e pôr na ficha.'; }
+        else if (/mandou ARQUIVO/i.test(tx)) { por = 'a proposta foi gravada, mas o cliente mandou um arquivo (extrato?) depois.'; faz = 'abrir o arquivo, conferir se a margem continua a mesma e liberar o link.'; }
+        else if (/N[ÃA]O RESPONDEU|n[ãa]o respondeu/i.test(tx)) { por = 'o FullConsig não respondeu na consulta.'; faz = 'o robô consulta de novo sozinho; se continuar parado, consultar o CPF no FullConsig.'; }
+        else if (/n[ãa]o localizou|sem benef[íi]cio ATIVO/i.test(tx)) { por = 'o CPF não tem benefício ativo no Multicorban' + (/CESSADO/i.test(tx) ? ' (no FullConsig o benefício está CESSADO)' : '') + '.'; faz = 'confirmar o CPF com o cliente; sem benefício ativo = etiqueta 07 e fechar.'; }
+        else if (/proposta nossa h[áa] pouco/i.test(tx)) { por = 'deu sem margem, mas ele teve proposta nossa há pouco (a margem pode estar presa nela).'; faz = 'conferir a proposta anterior antes de dizer sem margem.'; }
+        else if (/valor escolhido/i.test(tx)) { por = 'a ficha já tem um valor escolhido.'; faz = 'conferir na conversa o valor que o cliente aceitou e mandar digitar.'; }
+        else if (/banco VIGIA|à mão/i.test(tx)) { por = 'o banco indicado é digitado à mão.'; faz = 'digitar a proposta no banco e mandar o link.'; }
+        else if (/WhatsApp do chat/i.test(tx)) { por = 'a ficha do Multicorban está sem o WhatsApp do cliente.'; faz = 'pôr o número na ficha e mandar seguir.'; }
+        else if (/interrompida|sumiu no meio/i.test(tx)) { por = 'a simulação/link foi interrompida no meio.'; faz = 'ver na conversa se o link saiu; se não saiu, mandar de novo.'; }
+        else if (/reverso/i.test(tx)) { por = 'a análise reversa precisa de conferência.'; faz = 'conferir os valores e decidir (Stefany).'; }
+        else if (/parado em/i.test(tx)) { por = 'o pedido ficou parado sem andar.'; faz = 'ver em que ponto parou e mandar seguir.'; }
+        else if (/extrato/i.test(tx)) { por = 'a margem é pequena e precisa do extrato de empréstimos.'; faz = 'pedir o extrato ao cliente e conferir.'; }
+        else if (/respondeu à simulação/i.test(tx)) { por = 'o cliente respondeu à simulação com algo que o robô não entendeu.'; faz = 'ler a resposta e continuar o atendimento.'; }
+        else { por = limpa1528(tx).slice(0, 160) || String(o.estado); faz = 'ler a conversa e resolver.'; }
+        return 'Cliente: ' + quem1528(o) + '. Por que parou: ' + por + ' O que fazer: ' + faz; };
       const grava1512 = async (cv, texto) => { const tk = localStorage.getItem('chatAttendantToken') || localStorage.getItem('token'); if (!tk || !cv) return 0; if (Date.now() - ver1512.t > 30 * 60000) { try { const j = await (await fetch('https://api.zapresponder.com.br/version/chat', { headers: { Authorization: 'Bearer ' + tk } })).json(); ver1512 = { v: String(j.versao || ''), t: Date.now() }; } catch (e) {} }
         const id = (Math.floor(Date.now() / 1000).toString(16) + [...crypto.getRandomValues(new Uint8Array(8))].map(b => b.toString(16).padStart(2, '0')).join('')).slice(0, 24);
         const r = await fetch('https://api.zapresponder.com.br/conversation/' + cv + '/comment', { method: 'POST', headers: { Authorization: 'Bearer ' + tk, 'Content-Type': 'application/json', 'version-chat': ver1512.v || '1.3.22' }, body: JSON.stringify({ text: String(texto).slice(0, 900), clientMessageId: id }) }); return r.status >= 200 && r.status < 300 ? 1 : 0; };
@@ -2315,7 +2336,7 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
       setInterval(async () => { if (ocup1512 || !/zapresponder\.com\.br$/.test(location.hostname)) return; ocup1512 = true; try { const ag = Date.now(); const hh = new Date().getHours();
           const O = GM_getValue('auto_ordens', {}) || {}; const E = GM_getValue('zr_nota_est', {}) || {}; let n = 0, mudE = false;
           for (const k in E) if (ag - (+E[k].t || 0) > 3 * 864e5) { delete E[k]; mudE = true; }
-          for (const h in O) { if (n >= 4) break; const o = O[h]; if (!o || o.tipo !== 'cpf' || !(o.zr1251 || /^ZR0/.test(h)) || ag - (+o.t || 0) > 2 * 3600000) continue; const et = ETAPA1512(o); if (!et || !/^(ASSUMIU|LINK ENVIADO|PAROU)/.test(et)) continue; if (/^ASSUMIU/.test(et) && E[h]) continue;   /* 15.15 (Stefany 19:13 'mandou nota pra caramba'): só 3 notas por pedido — assumiu (1x), link enviado, parou/precisa de agente */ const chave = et.replace(/\d{2}:\d{2}/g, '').slice(0, 60); if (E[h] && E[h].k === chave) continue; if (E[h] && /^ASSUMIU/.test(chave) && /^ASSUMIU/.test(String(E[h].k)) ) continue;   /* 15.14: nova↔consultando não repete a nota 'ASSUMIU' (Jeova 19:04/19:08/19:08) */
+          for (const h in O) { if (n >= 4) break; const o = O[h]; if (!o || o.tipo !== 'cpf' || !(o.zr1251 || /^ZR0/.test(h)) || ag - (+o.t || 0) > 2 * 3600000) continue; const et = ETAPA1512(o); if (!et || !/^(ASSUMIU|LINK ENVIADO|PAROU|RESULTADO)/.test(et)) continue; if (/^ASSUMIU/.test(et) && E[h]) continue;   /* 15.15 (Stefany 19:13 'mandou nota pra caramba'): só 3 notas por pedido — assumiu (1x), link enviado, parou/precisa de agente */ const chave = et.replace(/\d{2}:\d{2}/g, '').slice(0, 60); if (E[h] && E[h].k === chave) continue; if (E[h] && /^ASSUMIU/.test(chave) && /^ASSUMIU/.test(String(E[h].k)) ) continue;   /* 15.14: nova↔consultando não repete a nota 'ASSUMIU' (Jeova 19:04/19:08/19:08) */
             const cv = await conv1512(h, o); if (!cv) { E[h] = { k: chave, t: ag, sem: 1 }; mudE = true; continue; } let ok = 0; try { ok = await grava1512(cv, '🤖 ROBÔ ' + new Date().toTimeString().slice(0, 5) + ' — ' + et); } catch (e) {} if (ok) { E[h] = { k: chave, t: ag }; mudE = true; n++; } }
           const Q = GM_getValue('zr_nota_fila', []) || []; const resto = []; for (const q of Q) { if (n >= 8) { resto.push(q); continue; } let cv = /^[0-9a-f]{24}$/.test(q.alvo) ? q.alvo : await conv1512(q.alvo, (O[q.alvo] || { fone: q.alvo })); let ok = 0; if (cv) { try { ok = await grava1512(cv, q.texto); } catch (e) {} } if (!ok && ag - q.t < 30 * 60000) resto.push(q); n++; } GM_setValue('zr_nota_fila', resto);
           if (mudE) GM_setValue('zr_nota_est', E); } catch (e) {} finally { ocup1512 = false; } }, 8000);
