@@ -330,6 +330,15 @@ const aceitos = m => m.fila().aceitos || [];
   m = await novo('awaiting_formalization'); m.M.propostas[0].stage = 'canceled'; velho(m, FT, 6); await W.f2Relogio(m.env); T('S22 proposta cancelada no New Corban → sem toque, agente avisado', (await m.linha(FT)).st === 'fim' && /CANCELADA/.test(g(m)[0] || '') && !nossas(m).some(t => /conseguiu abrir/i.test(t)), g(m));
   m = await novo('awaiting_formalization'); velho(m, FT, 49 * 60); await W.f2Relogio(m.env); await W.f2Relogio(m.env); T('S22 2 dias sem assinar → acaba', (await m.linha(FT)).st === 'fim', (await m.linha(FT)).st); H(10); }
 
+{ console.log('S24 — CPF achado pelo telefone (Stefany 02/12 20:08): a nuvem consulta e simula sem pedir o CPF de novo');
+  const FR = '5531966665555'; const sims = m => nossas(m).filter(t => /Novo Crédito/.test(t));
+  let m = mundo({ env: { F2_TODOS: '1', F1_FONE: '1' } }); m.kv.set('cpf_f_' + FR.slice(-11), '52998224725'); await cli(m, FR, 'oi');
+  T('S24 "oi" de telefone com CPF guardado → boas-vindas e simulação pela nuvem, sem pedir CPF', sims(m).length === 1 && nossas(m).some(t => /Aqui é da \*Dinseguro\*/.test(t)) && !nossas(m).some(t => /CPF/.test(t) && /me (passa|manda|informa)/i.test(t)) && (await m.linha(FR)).st === 'sim' && !m.fila().ordens.length, { n: nossas(m).map(t => t.slice(0, 30)), o: m.fila().ordens.length });
+  m = mundo({ env: { F2_TODOS: '1' } }); m.kv.set('cpf_f_' + FR.slice(-11), '52998224725'); await cli(m, FR, 'oi'); T('S24 sem a chave F1_FONE → como antes: pedido vai para o Chrome', !sims(m).length && m.fila().ordens.length === 1 && m.fila().ordens[0].fonte === 'New Corban', m.fila().ordens);
+  m = mundo({ env: { F2_TODOS: '1', F1_FONE: '1' } }); m.kv.set('cpf_f_' + FR.slice(-11), '52998224725'); await W.trata(m.env, Object.assign(ev(FR, 'oi'), { contactName: 'Carlos Pereira' })); T('S24 nome do WhatsApp é de outra pessoa → não responde com os dados do CPF; vai para o Chrome', !sims(m).length && m.fila().ordens.length === 1, { o: m.fila().ordens.length, n: nossas(m).length });
+  m = mundo({ env: { F2_TODOS: '1', F1_FONE: '1' } }); m.kv.set('cpf_f_' + FR.slice(-11), '52998224725'); await W.trata(m.env, Object.assign(ev(FR, 'oi'), { contactName: '🌻' })); T('S24 nome do WhatsApp sem nome de gente → segue pela ficha', sims(m).length === 1, nossas(m).length);
+  m = mundo(); await cli(m, FT, 'oi'); T('S24 número de teste sem CPF guardado continua igual (boas-vindas)', nossas(m).some(t => /Aqui é da \*Dinseguro\*/.test(t))); }
+
 { console.log('S20 — apresentação da Monara no Zap: cliente novo, uma vez só, antes da 1ª mensagem');
   const FR = '5531988887777';   /* número que NÃO é de teste */
   let m = mundo({ env: { MONARA_ZAP: '1' } }); await cli(m, FR, 'oi'); T('S20 cliente novo → 1 foto, antes das boas-vindas, com a legenda do robô', m.M.fotos.length === 1 && m.M.fotos[0].antes === 0 && /monara-apresentacao\.jpg$/.test(m.M.fotos[0].url) && m.M.fotos[0].leg === undefined && /^Prazer, sou a Monara Souza/.test(nossas(m)[0]) && /Aqui é da \*Dinseguro\*/.test(nossas(m)[1]), nossas(m));
