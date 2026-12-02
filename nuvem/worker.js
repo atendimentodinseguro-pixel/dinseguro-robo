@@ -209,6 +209,15 @@ function f2Calc(f) { const nao = m => ({ ok: false, m }); if (!f || f.erro) retu
   return { ok: true, banco, parc, lib, marg, esp, idade }; }
 /* regra 149: a nuvem só digita com conta corrente completa (banco, agência e número) no FullConsig */
 function f2ContaOk(c) { c = c || {}; return !!(c.completa && c.corrente && so2(c.conta).length >= 2 && !/x/i.test(String(c.conta || ''))); }
+/* REGRA DA CONTA BANCÁRIA NA DIGITAÇÃO (Stefany 02/12 18:59), a parte que a nuvem enxerga (conta dos sistemas = FullConsig; extrato, flash e conta informada no chat são do Chrome/agente):
+   direto (sobra = 0): só conta corrente completa do FullConsig. Depois do tempo de espera do Chrome (sobra = 1), na ordem: conta completa do FullConsig (Caixa ou poupança = CP, os demais = CC) →
+   cartão magnético (banco e agência, sem conta: a conta é a agência, o dígito é o último dígito da agência, tipo corrente) → aleatória: Caixa 104, agência 0001 (3880 é só no Daycoval), conta 111113-1, poupança.
+   Banco 000 e 999 (V8 DIGITAL) não valem. Agência: 3 dígitos ganha zero na frente; 1, 2 ou vazia vira 0001 (agOk). Com a aleatória o link não fala o nome do banco. */
+function f2ContaUso(P, sobra) { const c = P.conta || {}; const b = so2(c.banco); const bc = b && !/^0+$/.test(b) && +b !== 999 ? b.padStart(3, '0') : ''; const agD = so2(c.agencia); const cc = String(c.conta || '').replace(/[^\dxX]/g, '');
+  if (bc && cc.length >= 2 && (sobra || (c.completa && c.corrente && !/x/i.test(cc)))) return { bc, ag: agOk2(agD), ct: cc.slice(0, -1).replace(/\D/g, ''), dv: cc.slice(-1).toUpperCase(), tipo: bc === '104' || /poup/i.test(c.tipo || '') ? 'CP' : 'CC', origem: 'conta do FullConsig' };
+  if (!sobra) return null;
+  if (bc && agD.length >= 3 && !/^0+$/.test(agD)) { const ag = agOk2(agD); return { bc, ag, ct: ag, dv: ag.slice(-1), tipo: 'CC', origem: 'cartão magnético: agência no lugar da conta' }; }
+  return { bc: '104', ag: '0001', ct: '111113', dv: '1', tipo: 'CP', aleat: 1, origem: 'conta aleatória: Caixa 104, agência 0001, conta 111113-1' }; }
 /* critério da flash do robô (naoFazerFlash): 8h–18h, margem ≥ R$ 100 (≥ R$ 200 se já tem empréstimo); número de teste nunca gasta flash (12.90) */
 function f2Flash(P) { if (P.teste) return false; const h = horaBR(); if (h < 8 || h >= 18) return false; const m = +P.marg || 0; if (m < 100) return false; if (m < 200 && P.temEmp) return false; return true; }
 /* textoSim755 do robô: padrão de 2 opções (janeiro/abril) */
@@ -256,8 +265,8 @@ async function f2Sim(env, x, f) { if (!(x.teste || String(env.F2_TODOS || '0') =
   const cad = f.cadastro || {}; const ctOk = f2ContaOk(f.conta); const cpf = so2(x.cpf).padStart(11, '0');
   const P = { st: 'sim', fone: String(x.fone), fEnvio: String(x.fEnvio || x.fone), sid: x.sid, conv: x.conv, nome: x.nome || '', teste: x.teste ? 1 : 0, cpf, nm: pn(f.nome) || pn(f2NomeZap(x.nome)), banco: c.banco, parc: brl2(c.parc), lib: brl2(c.lib), marg: c.marg, esp: c.esp, idade: c.idade, temEmp: (f.contratos || []).length ? 1 : 0,
     ficha: { nome: f.nome || '', mae: f.mae || '', nascimento: f.nascimento || '', beneficio: f.beneficio || '', ddb: f.ddb || '', renda: +f.valorBeneficio || 0, sexo: cad.genero || '', cep: cad.cep || '', endereco: cad.endereco || '', numero: cad.numero || '', bairro: cad.bairro || '', cidade: cad.cidade || '', uf: cad.uf || '', email: cad.email || '' },
-    conta: ctOk ? { banco: f.conta.banco, agencia: f.conta.agencia, conta: f.conta.conta, tipo: f.conta.tipo || '' } : null };
-  P.nuvemDigita = ctOk && P.ficha.nome && ncD2(P.ficha.nascimento) && so2(P.ficha.beneficio) ? 1 : 0;   /* regra 149: a nuvem só digita com conta corrente completa (e ficha legível) no FullConsig; senão o pedido aceito vai para o Chrome */
+    conta: f.conta ? { banco: f.conta.banco || '', agencia: f.conta.agencia || '', conta: f.conta.conta || '', tipo: f.conta.tipo || '', completa: f.conta.completa ? 1 : 0, corrente: f.conta.corrente ? 1 : 0 } : null };
+  P.fichaOk = P.ficha.nome && ncD2(P.ficha.nascimento) && so2(P.ficha.beneficio) ? 1 : 0; P.nuvemDigita = ctOk && P.fichaOk ? 1 : 0;   /* regra 149: a nuvem só digita com conta corrente completa (e ficha legível) no FullConsig; senão o pedido aceito vai para o Chrome */
   await dorme2(6000); P.tSim = Date.now(); P.tSt = P.tSim; await f2Poe(env, P);   /* grava ANTES de enviar: simulação sem memória não sai */
   if (!(await x.manda(f2Texto(P), 'F2: simulação R$ ' + P.lib + ' em 108x de R$ ' + P.parc))) { try { P.st = 'erro'; await f2Poe(env, f2Limpa(P)); } catch (e) {} return false; }
   let e1 = '?', e2 = '?', e4 = '?'; try { e1 = await zrApi(env, '/api/vincular_etiquetas', { chatId: String(P.fEnvio), labels_to_add: [F2_ET_A], labels_to_remove: [] }); } catch (e) {}
@@ -282,13 +291,13 @@ async function f2NcSimula(env, P) { const F = P.ficha || {}; const nasc = ncD2(F
   return d.result; }
 /* F3 — digitação (ncDigitaOrdem do robô, FACTA). Só entra com o pedido já reservado em 'digitando'. Envia e guarda o nº da operação; o relógio confere e manda o link (f2Confere) */
 async function f2Digita(env, P, tipo) { P.tipo = tipo; const para = m => f2Gente(env, P, m); const oque = (tipo === 'aceite' ? 'aceitou a simulação' : '30 min sem resposta à simulação') + ' de R$ ' + P.lib + ' (FACTA, 108x de R$ ' + P.parc + ')';
-  if (!P.nuvemDigita || !P.conta) return para(oque + ' → sem conta corrente completa: Multicorban (regra 149)');
+  const U = f2ContaUso(P, P.sobra); if (!U || !(P.fichaOk || P.nuvemDigita)) return para(oque + (U ? ' → ficha do FullConsig incompleta (nome, nascimento ou benefício)' : ' → sem conta corrente completa: Multicorban (regra 149)'));
   const n59 = await ncTem1559(env, P.cpf); if (n59) return para(oque + ' → antes de digitar achei no New Corban: ' + n59 + ' — conferir (não digitei)');
   const F = P.ficha || {}; let of = null;
   try { const res = await f2NcSimula(env, P); of = f2Escolhe(res.simulations); if (!of) { const mot = (res.simulations || []).map(s => s && s.rejection_reason).filter(Boolean)[0] || res.message || 'nenhuma tabela liberada que sirva'; return para(oque + ' → FACTA sem oferta pela API: ' + String(mot).slice(0, 120)); } }
   catch (e) { return para(oque + ' → simulação no New Corban não deu: ' + String((e && e.message) || e).slice(0, 120)); }
-  const bc = String(P.conta.banco || '').padStart(3, '0'), ag = agOk2(P.conta.agencia), cc = so2(P.conta.conta), ct = cc.slice(0, -1), dv = cc.slice(-1);   /* contaApi1419: conta da ficha */
-  const conta = { account_type: bc === '104' || /poup/i.test(P.conta.tipo || '') ? 'CP' : 'CC', bank_code: bc, agency_number: ag, account_number: String(ct).replace(/^0+(?=\d)/, ''), account_digit: dv };
+  const bc = U.bc, ag = U.ag, ct = U.ct, dv = U.dv;   /* contaApi1419 + regra da conta (f2ContaUso) */
+  const conta = { account_type: U.tipo, bank_code: bc, agency_number: ag, account_number: String(ct).replace(/^0+(?=\d)/, ''), account_digit: dv };
   const tel = so2(P.fone).replace(/^55(?=\d{10,11}$)/, ''); if (tel.length < 10) return para(oque + ' → falta telefone (celular)');
   const sx = /^F/i.test(String(F.sexo || '')) ? 'FEMININO' : /^M/i.test(String(F.sexo || '')) ? 'MASCULINO' : (femNome2(F.nome) ? 'FEMININO' : 'MASCULINO');
   const end = { zip_code: so2(F.cep) || null, street: F.endereco || null, number: String(F.numero || 'SN'), neighborhood: F.bairro || null, city: F.cidade || null, state: F.uf || F2_UF_DDD[tel.slice(0, 2)] || null };
@@ -296,11 +305,11 @@ async function f2Digita(env, P, tipo) { P.tipo = tipo; const para = m => f2Gente
   const ben = { registration_number: so2(F.beneficio).replace(/^0+/, ''), benefit_species: +so2(P.esp), state: end.state, benefit_dispatch_date: ncD2(F.ddb) || null, receive_card: false };
   const idem = 'dins-nv' + so2(P.fone) + '-facta-' + of.table_id + '-' + Math.round(+of.installment * 100) + '-c' + bc + so2(ct).slice(-4);
   const corpo = { bank_username: F2_LOGIN, idempotency_key: idem, offer_token: of.offer_token, simulation_basis: 'by_installment_amount', covenant_group: 'inss', product_id: 1, covenant_id: 7000, client: Object.assign({ gender: sx[0] }, cli), address: end, phone: { area_code: tel.slice(0, 2), number: tel.slice(2) }, payment: { method: 'bank_account' }, liberation_account: conta, benefit: ben, seller_id: F2_SELLER };
-  Object.assign(P, { libReal: brl2(+of.released_amount), parcReal: brl2(+of.installment), prazo: String(of.term || 108), tabela: String(of.table_name || ''), bancoConta: (bc === '104' && ct === '111113') ? '' : (F2_NOME_BANCO[bc] || '') });
+  Object.assign(P, { libReal: brl2(+of.released_amount), parcReal: brl2(+of.installment), prazo: String(of.term || 108), tabela: String(of.table_name || ''), bancoConta: U.aleat ? '' : (F2_NOME_BANCO[bc] || ''), contaOrigem: U.origem });
   let opId = ''; try { const r = await ncReq2(env, 'POST', '/integrations/facta/send-margin', corpo); const d0 = (r && r.data) || r || {}; opId = String(d0.operation_id || ''); } catch (e) { return para(oque + ' → o envio da digitação falhou (' + String((e && e.message) || e).slice(0, 100) + ') — conferir na lista de propostas antes de refazer'); }
   if (!opId) return para(oque + ' → digitação sem operation_id — conferir na lista de propostas antes de refazer');
   P.opId = opId; P.tDig = Date.now(); P.st = 'dig'; P.tSt = P.tDig; await f2Poe(env, P);
-  try { await nvNota(env, P, 'DIGITANDO a proposta FACTA R$ ' + P.libReal + ' (' + (tipo === 'aceite' ? 'cliente aceitou' : '30 min sem resposta') + '). O link sai sozinho.'); } catch (e) {}
+  try { await nvNota(env, P, 'DIGITANDO a proposta FACTA R$ ' + P.libReal + ' (' + (tipo === 'aceite' ? 'cliente aceitou' : '30 min sem resposta') + '; ' + U.origem + '). O link sai sozinho.'); } catch (e) {}
   await f2Log(env, P, 'digitação enviada (' + tipo + ') · FACTA R$ ' + P.libReal + ' · operação ' + opId); return true; }
 /* b) da Stefany 02/12 16:57: pedido JÁ ACEITO (ou 30 min) que é do Chrome → fila 'aceitos' (lista nova: robô antigo não lê, então nunca sai simulação de novo). O robô 15.71 cria o pedido já marcado e faz só flash/Multicorban + digitação + link */
 async function f2Repassa(env, P, tipo, porque) { const ag = Date.now(); P.tipo = tipo; P.tRep = ag; P.st = 'chrome'; P.tSt = ag; P.porque = porque;
@@ -317,7 +326,7 @@ async function f2Segue(env, P, tipo) { const lig = String(env.F3_DIGITA || '0');
   return f2Digita(env, P, tipo); }
 /* pedido passado ao Chrome — Stefany 02/12 18:01: 'Multicorban falha muito, temos que colocar um tempo; se ele não resolver, faz com o que tem no FullConsig'.
    Depois da espera (variável F2_ESPERA_MIN, padrão 10 min) a nuvem olha o New Corban: tem proposta nossa deste CPF → o Chrome fez; não tem → tira o pedido da fila do Chrome e a nuvem digita com o que tem no FullConsig.
-   FullConsig sem conta corrente completa → gente; com a variável F2_SEM_CONTA = aleatoria, usa a conta aleatória da Caixa que o robô usa quando a ficha vem sem banco (contaApi1419). */
+   A conta segue a REGRA DA CONTA BANCÁRIA (f2ContaUso): completa do FullConsig → cartão magnético → aleatória da Caixa (104 / 0001 / 111113-1, poupança). */
 async function f2Chrome(env, P) { const ag = Date.now(); const min = Math.round((ag - (+P.tRep || 0)) / 60000); const n59 = await ncTem1559(env, P.cpf);
   if (/^erro/.test(n59)) return 0;   /* New Corban não respondeu → confere na próxima volta */
   if (n59) { if (await f2Troca(env, P, 'chrome', 'repassado')) { await f2Poe(env, f2Limpa(P)); await f2Log(env, P, 'o Chrome fez: ' + n59); } return 1; }
@@ -327,8 +336,7 @@ async function f2Chrome(env, P) { const ag = Date.now(); const min = Math.round(
   const oque = (P.tipo === 'aceite' ? 'aceitou a simulação' : '30 min sem resposta à simulação') + ' de R$ ' + P.lib + ' (FACTA, 108x de R$ ' + P.parc + '), passado ao Chrome (' + (P.porque || '') + ') e sem proposta no New Corban em ' + min + ' min'; const lig = String(env.F3_DIGITA || '0');
   await f2Log(env, P, 'o Chrome não resolveu em ' + min + ' min → a nuvem assume');
   if (!(lig === '1' || (lig === 'teste' && P.teste))) { await f2Gente(env, P, oque + ' → a digitação pela nuvem está desligada: fazer a proposta e mandar o link, sem simulação de novo'); return 1; }
-  if (!P.nuvemDigita) { const F0 = P.ficha || {}; if (String(env.F2_SEM_CONTA || '') === 'aleatoria' && F0.nome && ncD2(F0.nascimento) && so2(F0.beneficio)) { P.conta = { banco: '104', agencia: '3880', conta: '1111131', tipo: 'aleatoria' }; P.nuvemDigita = 1; P.aleat = 1; }
-    else { await f2Gente(env, P, oque + ' → o FullConsig não tem conta corrente completa: fazer a proposta e mandar o link, sem simulação de novo'); return 1; } }
+  P.sobra = 1;   /* o Chrome não resolveu: vale a regra da conta com o que o FullConsig tem (completa → cartão magnético → aleatória da Caixa) */
   await f2Digita(env, P, P.tipo); return 1; }
 /* o link está dentro da conversa? (15.57 / regra 154: nota "LINK ENVIADO" só com o link na conversa) */
 async function f2Conversa(env, P) { const r = await zrGet(env, '/api/v2/conversations/' + P.conv + '/messages'); if (r.http !== 200 || !r.j) return null; return (r.j.messages || []).filter(m => m && !m.isRemoved); }
