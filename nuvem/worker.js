@@ -461,7 +461,7 @@ async function f2Toque(env, P, ctx) { ctx = ctx || { chk: 0 }; const ag = Date.n
   if (ult) { await fim('os toques já saíram'); return 1; } await adia(ag + 60000); return 1; }
 /* ===== fim F4 ===== */
 /* relógio (scheduled): pedidos com 30 min de simulação, operações esperando o banco e reservas que ficaram presas. No máximo 3 pedidos com ação por volta (limite de chamadas do plano) */
-async function f2Relogio(env) { if (!(await f2Db(env))) return; const ag = Date.now();
+async function f2Relogio(env) { if (!(await f2Db(env))) return; const ag = Date.now(); try { await env.DB.prepare("UPDATE f2 SET t = ?1 WHERE st = 'feito' AND t > ?2").bind(ag, ag + 25 * 60000).run(); } catch (e) {}   /* pedido 'feito' nunca dorme mais de 20 min (vigia da assinatura); acorda os que foram agendados pela versão antiga */
   const q = await env.DB.prepare("SELECT st, v FROM f2 WHERE (st = 'sim' AND t <= ?1) OR st = 'dig' OR (st IN ('digitando', 'link') AND t <= ?2) OR (st = 'chrome' AND t <= ?3) OR (st IN ('feito', 'sem30', 'vig', 'ass') AND t <= ?4) ORDER BY t LIMIT 20").bind(ag - 30 * 60000, ag - 5 * 60000, ag - Math.max(1, +env.F2_ESPERA_MIN || 10) * 60000, ag).all(); let n = 0;
   let insistiu = 0; const ctx = { chk: 0 };   /* no máximo 6 conferências de assinatura por volta */
   for (const row of ((q && q.results) || [])) { if (n >= 3) break; let P = null; try { P = JSON.parse(row.v); P.st = String(row.st || P.st); } catch (e) { continue; } if (!P || !P.fone) continue;
