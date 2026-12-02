@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '15.40';  /* 15.36 (Stefany 01/12 21:18 'todos na janela de 24 h têm que ser resolvidos'): das 21h às 23h o robô responde no Zap quem escreveu e ficou sem resposta nas últimas 24 h (antes só quem escreveu há menos de 2 h); depois das 23h volta a regra das 2 h */
+  const VERSAO = '15.41';  /* 15.36 (Stefany 01/12 21:18 'todos na janela de 24 h têm que ser resolvidos'): das 21h às 23h o robô responde no Zap quem escreveu e ficou sem resposta nas últimas 24 h (antes só quem escreveu há menos de 2 h); depois das 23h volta a regra das 2 h */
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -2012,7 +2012,7 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
   try { if (/botmaker/.test(location.host)) setInterval(async () => { try {
       if (GM_getValue('crm1329', 1) !== 1) return;
       const pap = sessionStorage.getItem('dins_papel') || 'tudo'; if (/^(vigia|varredura)$/.test(pap)) return;
-      const ag = Date.now(); const AB = pap + '_' + (window.__ab1329c = window.__ab1329c || Math.random().toString(36).slice(2, 7)); const L = GM_getValue('crm1329_dono', null); if (L && L.aba !== AB && ag - (+L.t || 0) < 5 * 60000) return; GM_setValue('crm1329_dono', { aba: AB, t: ag });
+      const ag = Date.now(); const AB = pap + '_' + (window.__ab1329c = window.__ab1329c || Math.random().toString(36).slice(2, 7)); const L = GM_getValue('crm1329_dono', null); if (L && L.aba !== AB && ag - (+L.t || 0) < 150000) return; GM_setValue('crm1329_dono', { aba: AB, t: ag });   /* 15.41: aba que recarregou não segura o funil por 5 min */
       const O = GM_getValue('auto_ordens', {}) || {}; const C = GM_getValue('crm1329_cards', {}) || {}; let ops = 0;
       for (const h of Object.keys(O).sort((a, b) => (+(O[b] || {}).t || 0) - (+(O[a] || {}).t || 0))) { if (ops >= 12) break; const o = O[h]; if (!o || !(o.zr1251 || /^ZR0/.test(h)) || ag - (+o.t || 0) > 15 * 864e5) continue;   /* 15.38: os mais recentes primeiro (card e etiqueta saem junto com a simulação/link), 12 por volta */   /* 15.02 (Stefany 01/12 18:00 'não vi a movimentação do card do funil… tem que avançar'): pedidos do Zap sem a marca (14.96) também movem; 8 por volta, a cada 1 min */
         let e = etapaCrm1329(h, o); if (!e) continue; const c = C[h] || {}; if (c.st && e < c.st && e < 8) e = c.st;   /* 13.86 (Patricia 5513997606709 30/11 11:41: simulação enviada e o card voltou para 'Consultando CPF' quando o robô começou a digitar) — o card só anda para frente (exceto desfecho) */ if (c.st === e || (c.erroT && ag - c.erroT < 30 * 60000)) continue;
