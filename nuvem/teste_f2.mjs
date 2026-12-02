@@ -3,7 +3,8 @@ process.env.TZ = 'America/Sao_Paulo';
 import { DatabaseSync } from 'node:sqlite';
 import fs from 'node:fs';
 const SRC = process.argv[2] || new URL('./worker.js', import.meta.url).pathname, CORE = process.argv[3] || new URL('../dinseguro-core.js', import.meta.url).pathname;   // uso: node --no-warnings nuvem/teste_f2.mjs
-let src = fs.readFileSync(SRC, 'utf8') + '\nexport { f2Calc, f2Le, f2Texto, f2TextoLink, f2Sim, f2Resposta, f2Relogio, f2Pega, f2Poe, f2Flash, f2ContaOk, f2Escolhe, trata, f1Tri, horaBR };\n';
+let src = fs.readFileSync(SRC, 'utf8').replace('export default {', 'const WORKER8 = {') + '\nexport { f2Calc, f2Le, f2Texto, f2TextoLink, f2Sim, f2Resposta, f2Relogio, f2Pega, f2Poe, f2Flash, f2ContaOk, f2Escolhe, trata, f1Tri, horaBR };\nexport const nuvemPadrao = { fetch: (...a) => WORKER8.fetch(...a) };\n';
+{ const h0 = 'const horaBR = () => (new Date().getUTCHours() + 21) % 24;'; if (!src.includes(h0)) throw new Error('horaBR mudou'); src = src.replace(h0, 'const horaBR = () => globalThis.__hBR ?? ((new Date().getUTCHours() + 21) % 24);'); }
 fs.writeFileSync('/tmp/w_test.mjs', src);
 const rT = globalThis.setTimeout; globalThis.setTimeout = (f, ms, ...a) => rT(f, Math.min(ms || 0, 3), ...a);   // sem esperar de verdade
 const W = await import('/tmp/w_test.mjs');
@@ -80,7 +81,8 @@ const FT = '5531997640836', FC = '5511988887777';   // número de teste · núme
 const ev = (fone, txt, tipo = 'text') => ({ type: 'message_received', author: { type: 'usuario' }, chatId: fone, sessionId: 'sid1', conversationId: 'a'.repeat(24), contactName: 'Jose Teste', message: { type: tipo, mensagem: txt } });
 const cli = (m, fone, txt, tipo) => { m.M.msgs.push({ autor: 'usuario', createdAt: new Date().toISOString(), mensagem: { type: tipo || 'text', mensagem: txt } }); return W.trata(m.env, ev(fone, txt, tipo)); };
 const nossas = m => m.M.msgs.filter(x => x.autor !== 'usuario').map(x => x.mensagem.mensagem);
-const hBR = W.horaBR(); console.log('  hora de Brasília no teste:', hBR + 'h');
+const H = h => { globalThis.__hBR = h; }; const hBR = 10; H(10);   // 10h = dentro do horário da flash; os cenários trocam a hora quando precisa
+const aceitos = m => m.fila().aceitos || [];
 
 { console.log('S1 — número de teste: CPF → simulação → "1" → digitação → link');
   const m = mundo({ env: { F3_DIGITA: 'teste' } }); await cli(m, FT, '529.982.247-25'); let r = await m.linha(FT); const n = nossas(m); if (!r) console.log('DEBUG', JSON.stringify([...m.kv.entries()].filter(([k]) => /^log:/.test(k))).slice(0, 1500));
@@ -105,7 +107,7 @@ const hBR = W.horaBR(); console.log('  hora de Brasília no teste:', hBR + 'h');
 
 { console.log('S2 — 30 min sem resposta → digita → link "proposta pronta"');
   const m = mundo({ env: { F3_DIGITA: 'teste' }, opPendente: 0 }); await cli(m, FT, '52998224725'); await W.f2Relogio(m.env); T('S2 antes dos 30 min nada', !m.M.nc.length);
-  m.volta(FT, 31); await Promise.all([W.f2Relogio(m.env), W.f2Relogio(m.env)]); let r = await m.linha(FT);
+  H(10); m.volta(FT, 31); await Promise.all([W.f2Relogio(m.env), W.f2Relogio(m.env)]); let r = await m.linha(FT);
   if (hBR >= 8 && hBR < 21) { T('S2 digitou 1 vez só (2 relógios juntos)', m.M.nc.filter(x => x.t === 'digita').length === 1, m.M.nc.length); await W.f2Relogio(m.env); await W.f2Relogio(m.env); r = await m.linha(FT); const lk = nossas(m).filter(t => /facta\.ly/.test(t));
     T('S2 link "proposta pronta", 1 vez', lk.length === 1 && /^🎉 \*Jose, sua proposta está pronta!\*/.test(lk[0]), lk.map(t => t.slice(0, 60))); T('S2 feito', r.st === 'feito', r.st); }
   else T('S2 fora das 8h–21h: espera', r.st === 'sim' && !m.M.nc.length, r.st); }
@@ -117,19 +119,57 @@ const hBR = W.horaBR(); console.log('  hora de Brasília no teste:', hBR + 'h');
 
 { console.log('S4 — digitação desligada (padrão): aceite → "Perfeito" + gente');
   const m = mundo(); await cli(m, FT, '52998224725'); await cli(m, FT, 'sim'); const r = await m.linha(FT);
-  T('S4 não digitou', !m.M.nc.length); T('S4 gente com o motivo', r.st === 'gente' && /DIGITAR e mandar o link/.test(m.fila().gente[0].motivo), m.fila().gente); T('S4 Perfeito saiu', nossas(m).some(t => /^Perfeito/.test(t))); }
+  T('S4 não digitou', !m.M.nc.length); T('S4 gente com o motivo', r.st === 'gente' && /número de TESTE sem o OK/.test(m.fila().gente[0].motivo) && !aceitos(m).length, m.fila().gente); T('S4 Perfeito saiu', nossas(m).some(t => /^Perfeito/.test(t))); }
 
 { console.log('S5 — cliente comum com a F2 desligada (padrão) → Chrome, como hoje');
   const m = mundo(); await cli(m, FC, '52998224725'); T('S5 pedido na fila do Chrome', m.fila().ordens.length === 1 && m.fila().ordens[0].cpf === '52998224725', m.fila()); T('S5 nenhuma simulação da nuvem', !nossas(m).some(t => /Novo Crédito/.test(t))); T('S5 nada no D1', !(await m.linha(FC))); }
 
-{ console.log('S6 — cliente comum com F2_TODOS = 1');
-  const m = mundo({ env: { F2_TODOS: '1', F3_DIGITA: '1' } }); await cli(m, FC, '52998224725'); const r = await m.linha(FC);
-  if (hBR >= 8 && hBR < 18) { T('S6 horário da flash → Chrome (regra 149)', !r && m.fila().ordens.length === 1 && !nossas(m).some(t => /Novo Crédito/.test(t)), { r, f: m.fila() });
-    const m2 = mundo({ env: { F2_TODOS: '1', F3_DIGITA: '1', F2_DIA: '1' } }); await cli(m2, FC, '52998224725'); await cli(m2, FC, '1'); const r2 = await m2.linha(FC); T('S6 com F2_DIA: simula; aceitou na flash → gente (Multicorban), sem digitar', r2 && r2.st === 'gente' && !m2.M.nc.length && /regra 149/.test(m2.fila().gente[0].motivo), { st: r2 && r2.st, g: m2.fila().gente }); }
-  else { T('S6 fora da flash → nuvem simula', r && r.st === 'sim'); await cli(m, FC, '1'); T('S6 aceitou fora da flash → nuvem digita', m.M.nc.filter(x => x.t === 'digita').length === 1); } }
+{ console.log('S6 — cliente comum, F2_TODOS = 1: a nuvem vende o dia inteiro (Stefany 02/12 16:57)');
+  H(10); let m = mundo({ env: { F2_TODOS: '1', F3_DIGITA: '1' } }); await cli(m, FC, '52998224725'); let r = await m.linha(FC);
+  T('S6 10h: a nuvem manda a simulação', r && r.st === 'sim' && nossas(m).some(t => /Novo Crédito/.test(t)) && !m.fila().ordens.length, { st: r && r.st, f: m.fila() });
+  await cli(m, FC, '1'); r = await m.linha(FC); const a = aceitos(m)[0] || {};
+  T('S6 10h aceitou (flash) → Chrome marcado "aceitou" com os valores, nuvem não digita', r.st === 'chrome' && !m.M.nc.length && a.marca === 'aceitou' && a.cpf === '52998224725' && a.banco === 'FACTA' && a.liberado === '24.940,79' && a.parcela === '567,34' && a.prazo === 108 && a.fone === FC && a.conv && a.sid && /flash/.test(a.porque), a);
+  T('S6 "Perfeito" saiu e não foi para a fila comum (sem 2ª simulação) nem para gente', nossas(m).some(t => /^Perfeito/.test(t)) && !m.fila().ordens.length && !m.fila().gente.length, m.fila()); T('S6 dados do cliente apagados da nuvem ao passar', !JSON.parse(r.v).ficha && !JSON.parse(r.v).conta);
+  T('S6 nota "passado ao Chrome"', (m.fila().notas || []).some(x => /ACEITOU a simulação de R\$ 24\.940,79.*passado ao Chrome já marcado/.test(x.texto)));
+  H(19); m = mundo({ env: { F2_TODOS: '1', F3_DIGITA: '1' } }); await cli(m, FC, '52998224725'); await cli(m, FC, '1'); T('S6 19h aceitou (fora da flash, com conta) → a nuvem digita', m.M.nc.filter(x => x.t === 'digita').length === 1 && !aceitos(m).length && (await m.linha(FC)).st === 'dig');
+  H(10); m = mundo({ env: { F2_TODOS: '1', F3_DIGITA: '1' }, opPendente: 0 }); await cli(m, FC, '52998224725'); m.volta(FC, 31); await W.f2Relogio(m.env); T('S6 10h, 30 min sem resposta, com conta → a nuvem digita (digitação automática não é flash)', m.M.nc.filter(x => x.t === 'digita').length === 1 && !aceitos(m).length, (await m.linha(FC)).st);
+  H(10); m = mundo({ env: { F2_TODOS: '1', F3_DIGITA: '1' }, html: { margem: '150,00', contrato: 1 } }); await cli(m, FC, '52998224725'); await cli(m, FC, 'sim'); T('S6 10h aceitou, margem abaixo de R$ 200 com empréstimo (fora do critério da flash) → a nuvem digita', m.M.nc.filter(x => x.t === 'digita').length === 1 && !aceitos(m).length);
+  H(19); m = mundo({ env: { F2_TODOS: '1' } }); await cli(m, FC, '52998224725'); await cli(m, FC, '1'); T('S6 digitação da nuvem desligada (cliente comum) → Chrome marcado, sem digitar', !m.M.nc.length && aceitos(m).length === 1 && /desligada/.test(aceitos(m)[0].porque), aceitos(m));
+  H(23); m = mundo({ env: { F2_TODOS: '1', F3_DIGITA: '1' } }); await cli(m, FC, '52998224725'); T('S6 23h: simula (resposta a quem escreveu)', (await m.linha(FC)).st === 'sim'); m.volta(FC, 31); await W.f2Relogio(m.env); T('S6 23h, 30 min sem resposta → espera as 8h (nada proativo à noite)', (await m.linha(FC)).st === 'sim' && !m.M.nc.length && !aceitos(m).length);
+  H(8); await W.f2Relogio(m.env); T('S6 8h do dia seguinte → digita', m.M.nc.filter(x => x.t === 'digita').length === 1); H(10); }
 
-{ console.log('S7 — sem conta corrente completa no FullConsig → Chrome (Multicorban)');
-  for (const h of [{ banco: '' }, { tipo: 'Conta Poupança' }, { conta: '' }, { conta: '1234-X' }]) { const m = mundo({ html: h, env: { F3_DIGITA: 'teste' } }); await cli(m, FT, '52998224725'); T('S7 ' + JSON.stringify(h), m.fila().ordens.length === 1 && !(await m.linha(FT)) && !nossas(m).some(t => /Novo Crédito/.test(t)), m.fila().ordens.length); } }
+{ console.log('S7 — sem conta corrente completa no FullConsig: a nuvem simula; aceite ou 30 min → Chrome marcado');
+  for (const h of [{ banco: '' }, { tipo: 'Conta Poupança' }, { conta: '' }, { conta: '1234-X' }]) { H(19); const m = mundo({ html: h, env: { F2_TODOS: '1', F3_DIGITA: '1' } }); await cli(m, FC, '52998224725'); const r0 = await m.linha(FC); await cli(m, FC, '1'); const a = aceitos(m)[0] || {};
+    T('S7 ' + JSON.stringify(h) + ' aceitou → Chrome marcado', r0 && r0.st === 'sim' && !m.M.nc.length && a.marca === 'aceitou' && /sem conta/.test(a.porque) && (await m.linha(FC)).st === 'chrome', { r0: r0 && r0.st, a }); }
+  H(10); let m = mundo({ html: { banco: '' }, env: { F2_TODOS: '1', F3_DIGITA: '1' } }); await cli(m, FC, '52998224725'); m.volta(FC, 31); await W.f2Relogio(m.env); T('S7 sem conta, 30 min sem resposta → Chrome marcado "30min"', !m.M.nc.length && (aceitos(m)[0] || {}).marca === '30min', aceitos(m));
+  m = mundo({ html: { banco: '' } }); await cli(m, FT, '52998224725'); await cli(m, FT, '1'); T('S7 número de teste sem o OK → gente (nem nuvem nem Chrome fazem proposta)', !m.M.nc.length && !aceitos(m).length && (await m.linha(FT)).st === 'gente');
+  m = mundo({ html: { banco: '' }, env: { F3_DIGITA: 'teste' } }); await cli(m, FT, '52998224725'); await cli(m, FT, '1'); T('S7 número de teste com o OK (F3_DIGITA = teste), sem conta → Chrome marcado', aceitos(m).length === 1 && !m.M.nc.length); }
+
+{ console.log('S14 — pedido passado ao Chrome: o robô pegou? (fila_ok) · robô vivo que não pega → gente · computador desligado → espera');
+  H(10); const ctx = { waitUntil() {} }; const passa = async extra => { const m = mundo({ env: { F2_TODOS: '1', F3_DIGITA: '1' } }); await cli(m, FC, '52998224725'); await cli(m, FC, '1'); if (extra) extra(m); m.db.prepare("UPDATE f2 SET t = t - 960000 WHERE st = 'chrome'").run(); return m; };
+  let m = await passa(); const a = aceitos(m)[0]; const rr = await W.nuvemPadrao.fetch(new Request('https://x/fila_ok/seg?t=' + encodeURIComponent('a' + a.t + a.fone), { method: 'POST' }), m.env, ctx); T('S14 o robô confirma (fila_ok) e o pedido sai da fila', rr.status === 200 && !aceitos(m).length, aceitos(m));
+  await W.f2Relogio(m.env); T('S14 pegou → estado repassado, sem gente', (await m.linha(FC)).st === 'repassado' && !m.fila().gente.length);
+  m = await passa(x => x.kv.set('batida_t', String(Date.now()))); await W.f2Relogio(m.env); T('S14 robô vivo e não pegou em 15 min → gente e sai da fila', (await m.linha(FC)).st === 'gente' && !aceitos(m).length && /Chrome não pegou/.test(m.fila().gente[0].motivo), m.fila().gente);
+  m = await passa(); await W.f2Relogio(m.env); T('S14 computador desligado → o pedido espera na fila', (await m.linha(FC)).st === 'chrome' && aceitos(m).length === 1); }
+
+{ console.log('R — ROBÔ 15.71: trechos de verdade do dinseguro-core.js rodando com o pedido que a nuvem põe na fila');
+  const core = fs.readFileSync(CORE, 'utf8').split('\n'); const ix = (re, de = 0) => core.findIndex((l, n) => n >= de && re.test(l));
+  const iZ = ix(/window\.dinsZrOrdem = async \(/), jZ = ix(/return \{ ok, fonte, juntos: /, iZ), iA = ix(/window\.dinsAutoCpf = \(h, cpf/), jA = ix(/GM_setValue\('auto_ordens', O\); return true; \};/, iA), iL = ix(/for \(const a of \(\(FL && FL\.aceitos\) \|\| \[\]\)\)/), jL = ix(/15\.58 \(PLANO-NUVEM item 1/, iL);
+  T('R achei os trechos no robô', iZ > 0 && jZ >= iZ && iA > 0 && jA >= iA && iL > 0 && jL > iL, { iZ, jZ, iA, jA, iL, jL });
+  const monta = () => new Function('const GM = {}; const GM_getValue = (k, d) => (k in GM ? JSON.parse(JSON.stringify(GM[k])) : d); const GM_setValue = (k, v) => { GM[k] = JSON.parse(JSON.stringify(v)); }; const window = { dinsZrPonte: () => ({ ok: 1 }), dinsJaAssinou: () => false }; const diario = () => {}; const hhmm = () => "hh:mm"; const cpfDigitoOk = () => true; const cpfConv1559 = async () => ""; const jaAssinou1559 = async () => null; const gente = []; const gente1303 = (o, ac, det) => gente.push({ ac, det }); const zrCliEscreveu1256 = () => {};\n' + core.slice(iZ, jZ + 1).join('\n') + '\n' + core.slice(iA, jA + 1).join('\n') + '\n' + core.find(l => /const elegivel1287 = /.test(l)) + '\nconst laco = async (FL, ok85) => {\n' + core.slice(iL, jL).join('\n') + '\n};\nreturn { window, GM, elegivel1287, laco, gente };')();
+  const devolveSim = o => (o.tipo === 'cpf' && !o.aceite && !o.simGravar && !o.digitaDireto1063);   // a condição do ncDigitaOrdem que devolve só a SIMULAÇÃO
+  T('R a condição "devolve simulada" continua igual no robô', fs.readFileSync(CORE, 'utf8').includes("if (o.tipo === 'cpf' && !o.aceite && !o.simGravar && !o.digitaDireto1063) return { simulada: 1, dados };"));
+  H(10); const m = mundo({ env: { F2_TODOS: '1', F3_DIGITA: '1' } }); await cli(m, FC, '52998224725'); await cli(m, FC, '1'); const item = aceitos(m)[0];   // o pedido de verdade que a nuvem pôs na fila
+  let R = monta(); const ok85 = []; await R.laco(m.fila(), ok85); const hZ = 'ZR' + ('000000000000000000' + FC).slice(-18); let o = (R.GM.auto_ordens || {})[hZ] || {};
+  T('R pedido criado já ACEITO, com os valores da simulação da nuvem', o.estado === 'nova' && o.tipo === 'cpf' && o.cpf === '52998224725' && o.aceite === true && o.aceitouSim === 1 && o.simGravar === 1 && o.banco === 'FACTA' && o.liberado === '24.940,79' && o.parcela === '567,34' && o.prazo === 108 && o.zr1251 === 1 && o.fone === FC && o.tSimEnv === item.tSim, o);
+  T('R sem juntos1265 (não manda simulação + link)', !('juntos1265' in o)); T('R a consulta rápida NÃO roda de novo (sem 2ª simulação)', R.elegivel1287(o) === false); T('R a digitação NÃO devolve "simulada"', devolveSim(o) === false); T('R igual ao pedido do robô depois do aceite (12.87): vai à consulta completa no Multicorban', o.rapida1287 === 'ok' && !o.ficha);
+  T('R confirmação bate com a da nuvem', ok85.length === 1 && ok85[0] === 'a' + item.t + item.fone && !R.gente.length, ok85);
+  const rr = await W.nuvemPadrao.fetch(new Request('https://x/fila_ok/seg?t=' + encodeURIComponent(ok85.join(',')), { method: 'POST' }), m.env, { waitUntil() {} }); T('R depois da confirmação a nuvem tira o pedido da fila', rr.status === 200 && !aceitos(m).length);
+  R = monta(); await R.laco({ aceitos: [Object.assign({}, item, { marca: '30min' })] }, []); o = R.GM.auto_ordens[hZ]; T('R marca "30min": só simGravar (link "proposta pronta"), sem simulação de novo', o.simGravar === 1 && !o.aceite && !o.aceitouSim && R.elegivel1287(o) === false && devolveSim(o) === false, o);
+  R = monta(); R.GM.auto_ordens = { [hZ]: { hash: hZ, cpf: '52998224725', estado: 'feito', link: 'https://x', proposta: '1' } }; const k2 = []; await R.laco({ aceitos: [item] }, k2); T('R já tinha proposta/link → não cria outro; vai para gente e confirma', R.GM.auto_ordens[hZ].estado === 'feito' && R.gente.length === 1 && /JÁ ACEITO/.test(R.gente[0].det) && k2.length === 1, R.gente);
+  R = monta(); await R.laco({ aceitos: [{ t: 1, fone: FC, cpf: '123', liberado: '1', parcela: '1' }, null] }, []); T('R item quebrado não cria pedido', !R.GM.auto_ordens);
+  R = monta(); await R.window.dinsZrOrdem(hZ, FC, 's', 'c', 'Jose', '52998224725', '', null, 0); o = R.GM.auto_ordens[hZ]; T('R pedido comum (sem marca) continua igual: sem aceite, consulta rápida normal', !o.aceite && !o.simGravar && !o.liberado && R.elegivel1287(Object.assign({ chk1270: 1 }, o)) === true, o);
+  R = monta(); await R.window.dinsZrOrdem(hZ, FC, 's', 'c', 'Jose', '52998224725', 'New Corban', null, 1); T('R pedido comum com juntos continua com juntos1265', R.GM.auto_ordens[hZ].juntos1265 === 1); }
 
 { console.log('S8 — outros casos fora do corte → Chrome');
   for (const h of [{ idade: 72 }, { esp: 32 }]) { const m = mundo({ html: h }); await cli(m, FT, '52998224725'); T('S8 ' + JSON.stringify(h), m.fila().ordens.length === 1 && !(await m.linha(FT)), m.fila()); } }
