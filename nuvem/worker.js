@@ -170,7 +170,7 @@ async function f1Roda(env, x) { const t0 = Date.now(); const f = await fcFicha(x
      Stefany 02/12 18:01: o Chrome tem um tempo (F2_ESPERA_MIN, padrão 10 min); não saiu proposta → a nuvem digita com o que tem no FullConsig (f2Chrome).
    Chaves (variáveis do worker, sem publicar): F2_TODOS = 1 liga a simulação para todos (números de teste sempre) · F3_DIGITA = 1 liga a digitação pela nuvem para todos; = teste, só para os números de teste.
      Cliente comum com a digitação da nuvem desligada → o pedido aceito vai para o Chrome marcado. Número de teste sem F3_DIGITA → gente (NENHUMA proposta de verdade em teste sem o OK da Stefany).
-   Memória do pedido: tabela f2 do D1 (não gasta gravação do KV). Estados: sim → digitando → dig → link → feito · chrome → repassado · gente · sem30 · erro. Relógio: scheduled → f2Relogio (hoje de 5 em 5 min: o link sai na volta seguinte à digitação). ===== */
+   Memória do pedido: tabela f2 do D1 (não gasta gravação do KV). Estados: sim → digitando → dig → link → feito · chrome → repassado · gente · sem30 · erro. Relógio: scheduled → f2Relogio (de 1 em 1 min desde 02/12; digitação recém-enviada é conferida por até 45 s na mesma volta → o link da FACTA sai em ~35 s a 1 min). ===== */
 const F2_INVAL = ['04', '05', '06', '32', '33', '34', '51', '83', '92']; const F2_PENSAO = ['01', '02', '03', '21', '23', '27', '28', '29']; const F2_COEF = { FACTA: 0.02252 };   /* INVALIDEZ, PENSAO e COEF0_1287 do robô */
 const F2_ET_A = '6a43c01103ff79b4de767ef9'; const F2_ST_SIM = '6b0b477be2fe0358135f1ea3'; const F2_ST_LINK = '6b0b477be2fe0358135f1ea4';   /* etiqueta 01 A · card Simulação · card Link enviado (CRM1329) */
 const F2_LOGIN = '94271_STEFANY'; const F2_SELLER = 24549;   /* NC_LOGIN.facta e NC_SELLER do robô */
@@ -334,7 +334,8 @@ async function f2Chrome(env, P) { const ag = Date.now(); const min = Math.round(
 async function f2Conversa(env, P) { const r = await zrGet(env, '/api/v2/conversations/' + P.conv + '/messages'); if (r.http !== 200 || !r.j) return null; return (r.j.messages || []).filter(m => m && !m.isRemoved); }
 const f2TxtMsg = m => String(((m || {}).mensagem || {}).mensagem || (m || {}).content || '');
 /* operação enviada: confere no New Corban; terminou → manda o link, card, etiqueta e nota */
-async function f2Confere(env, P) { const velha = Date.now() - (+P.tDig || 0) > 10 * 60000; let d = null; try { const j = await ncReq2(env, 'GET', '/integrations/operations/' + P.opId); d = (j && j.data) || j || {}; } catch (e) { d = null; }
+async function f2Confere(env, P, insiste) { const velha = Date.now() - (+P.tDig || 0) > 10 * 60000; let d = null; const vezes = insiste ? 9 : 1;   /* Stefany 02/12 18:27 'dá para mandar na hora do FACTA?': digitação que acabou de sair → a mesma volta do relógio confere de 5 em 5 s por até 45 s (a FACTA termina em ~35 s) e já manda o link */
+  for (let k = 0; k < vezes; k++) { try { const j = await ncReq2(env, 'GET', '/integrations/operations/' + P.opId); d = (j && j.data) || j || {}; } catch (e) { d = null; } if ((d && /^(completed|failed)$/.test(d.status || '')) || k === vezes - 1) break; await dorme2(5000); }
   if (!d || !/^(completed|failed)$/.test(d.status || '')) { if (velha && await f2Troca(env, P, 'dig', 'erro')) await f2Gente(env, P, 'a digitação FACTA (operação New Corban ' + P.opId + ') não terminou em 10 min — conferir na lista de propostas antes de refazer'); return; }
   if (d.status !== 'completed' || !d.result || /fail|erro/i.test(d.result.flag || '')) { if (await f2Troca(env, P, 'dig', 'erro')) await f2Gente(env, P, 'não gravou (API FACTA): ' + String((d.error && (d.error.message || JSON.stringify(d.error))) || (d.result && d.result.message) || d.status).slice(0, 160)); return; }
   if (!(await f2Troca(env, P, 'dig', 'link'))) return;
@@ -361,12 +362,14 @@ async function f2Trinta(env, P) { const dt = Date.now() - (+P.tSim || 0); const 
 /* relógio (scheduled): pedidos com 30 min de simulação, operações esperando o banco e reservas que ficaram presas. No máximo 3 pedidos com ação por volta (limite de chamadas do plano) */
 async function f2Relogio(env) { if (!(await f2Db(env))) return; const ag = Date.now();
   const q = await env.DB.prepare("SELECT st, v FROM f2 WHERE (st = 'sim' AND t <= ?1) OR st = 'dig' OR (st IN ('digitando', 'link') AND t <= ?2) OR (st = 'chrome' AND t <= ?3) ORDER BY t LIMIT 20").bind(ag - 30 * 60000, ag - 5 * 60000, ag - Math.max(1, +env.F2_ESPERA_MIN || 10) * 60000).all(); let n = 0;
+  let insistiu = 0;
   for (const row of ((q && q.results) || [])) { if (n >= 3) break; let P = null; try { P = JSON.parse(row.v); P.st = String(row.st || P.st); } catch (e) { continue; } if (!P || !P.fone) continue;
     try { if (P.st === 'sim') n += await f2Trinta(env, P);
-      else if (P.st === 'dig') { n++; await f2Confere(env, P); }
+      else if (P.st === 'dig') { n++; const novo = !insistiu && Date.now() - (+P.tDig || 0) < 90000; if (novo) insistiu = 1; await f2Confere(env, P, novo); }
       else if (P.st === 'chrome') n += await f2Chrome(env, P);
       else if (P.st === 'digitando') { n++; if (await f2Troca(env, P, 'digitando', 'erro')) await f2Gente(env, P, 'a digitação de R$ ' + P.lib + ' (FACTA) ficou presa no meio — conferir na lista de propostas antes de refazer'); }
       else if (P.st === 'link') { n++; if (await f2Troca(env, P, 'link', 'erro')) await f2Gente(env, P, 'proposta FACTA' + (P.proposta ? ' nº ' + P.proposta : '') + ' gravada, mas o envio do link ficou preso → conferir a conversa e mandar o link'); }
+      if (P.st === 'dig' && !insistiu && row.st !== 'dig' && Date.now() - (+P.tDig || 0) < 90000) { insistiu = 1; await f2Confere(env, P, 1); }   /* digitou agora (30 min ou tempo de espera do Chrome) → confere e manda o link na mesma volta */
     } catch (e) { await log(env, 'erro', String(P.fone).slice(-4) + ' F2 relógio ' + String((e && e.message) || e).slice(0, 80)); } }
   if (Math.random() < 0.02) { try { await env.DB.prepare('DELETE FROM f2 WHERE t < ?1').bind(ag - 7 * 86400000).run(); } catch (e) {} } }
 /* resposta do cliente com simulação da nuvem pendente (estado sim, ou sem30 = abaixo de R$ 5 mil esperando a confirmação). true = tratou aqui */
