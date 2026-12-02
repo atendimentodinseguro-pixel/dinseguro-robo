@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '15.36';  /* 15.36 (Stefany 01/12 21:18 'todos na janela de 24 h têm que ser resolvidos'): das 21h às 23h o robô responde no Zap quem escreveu e ficou sem resposta nas últimas 24 h (antes só quem escreveu há menos de 2 h); depois das 23h volta a regra das 2 h */
+  const VERSAO = '15.37';  /* 15.36 (Stefany 01/12 21:18 'todos na janela de 24 h têm que ser resolvidos'): das 21h às 23h o robô responde no Zap quem escreveu e ficou sem resposta nas últimas 24 h (antes só quem escreveu há menos de 2 h); depois das 23h volta a regra das 2 h */
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -2288,7 +2288,7 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
       setInterval(async () => { if (ocup1493 || !/zapresponder\.com\.br$/.test(location.hostname)) return; ocup1493 = true; try { const C = GM_getValue('zr_cpf_contato', {}) || {}; const ag = Date.now(); let mud = false; for (const k in C) if (ag - (+C[k].t || 0) > 3 * 864e5) { delete C[k]; mud = true; }
           const P = GM_getValue('zr_cpf_pede', {}) || {}; const F = GM_getValue('zr_fila', null); const alvos = [];
           for (const f in P) { if (ag - (+P[f].t || 0) < 60000 && P[f].cv) alvos.push([f, P[f].cv]); }
-          for (const it of ((F && F.itens) || [])) { if (it && it.autor === 'usuario' && it.cv && /^55\d{10,11}$/.test(String(it.fone)) && ag - (+it.tm || 0) < 2 * 3600000) alvos.push([String(it.fone), it.cv]); }
+          for (const it of ((F && F.itens) || [])) { if (it && it.autor === 'usuario' && it.cv && /^55\d{10,11}$/.test(String(it.fone)) && ag - (+it.tm || 0) < 23 * 3600000) alvos.push([String(it.fone), it.cv]); }
           let n = 0; for (const [f, cv] of alvos) { if (n >= 8) break; const k = f.slice(-8); const x = C[k]; if (x && (x.cpf || ag - (+x.t || 0) < 6 * 3600000)) continue; n++; let c = null; try { c = await lerCpf1493(cv, f); } catch (e) { c = null; } if (c === null) continue; C[k] = { cpf: c || '', t: ag, cv }; mud = true; }
           if (mud) GM_setValue('zr_cpf_contato', C); } catch (e) {} finally { ocup1493 = false; } }, 3000); }
     setTimeout(() => { faxina48(); }, 30000); setInterval(() => { faxina48(); }, 45000);   /* 15.17 (Stefany 01/12 19:34, Sergio: sem margem às 19:32 e às 19:46 ainda aberto — de 19:33 a 19:46 a faxina não rodou nenhuma vez: a trava de 150 s entre abas segurava as rodadas de 3 min): faxina só na aba do Zap, a cada 45 s */   /* 14.89 (Stefany 01/12 17:10 'robô ainda não está fechando os sem margem', Rosenir Zap: a última mensagem era a da Comunidade e o fechamento só olhava 'não há margem disponível'): sem margem fecha em ~2–3 min */
