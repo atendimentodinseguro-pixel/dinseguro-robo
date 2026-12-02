@@ -170,7 +170,7 @@ async function f1Roda(env, x) { const t0 = Date.now(); const f = await fcFicha(x
      Stefany 02/12 18:01: o Chrome tem um tempo (F2_ESPERA_MIN, padrão 10 min); não saiu proposta → a nuvem digita com o que tem no FullConsig (f2Chrome).
    Chaves (variáveis do worker, sem publicar): F2_TODOS = 1 liga a simulação para todos (números de teste sempre) · F3_DIGITA = 1 liga a digitação pela nuvem para todos; = teste, só para os números de teste.
      Cliente comum com a digitação da nuvem desligada → o pedido aceito vai para o Chrome marcado. Número de teste sem F3_DIGITA → gente (NENHUMA proposta de verdade em teste sem o OK da Stefany).
-   Memória do pedido: tabela f2 do D1 (não gasta gravação do KV). Estados: sim → digitando → dig → link → feito · chrome → repassado · gente · sem30 · erro. Relógio: scheduled → f2Relogio (de 1 em 1 min desde 02/12; digitação recém-enviada é conferida por até 45 s na mesma volta → o link da FACTA sai em ~35 s a 1 min). ===== */
+   Memória do pedido: tabela f2 do D1 (não gasta gravação do KV). Estados: sim → digitando → dig → link → feito (toques do link, F4) → fim · chrome → repassado · gente · sem30 · erro. Relógio: scheduled → f2Relogio (de 1 em 1 min desde 02/12; digitação recém-enviada é conferida por até 45 s na mesma volta → o link da FACTA sai em ~35 s a 1 min). ===== */
 const F2_INVAL = ['04', '05', '06', '32', '33', '34', '51', '83', '92']; const F2_PENSAO = ['01', '02', '03', '21', '23', '27', '28', '29']; const F2_COEF = { FACTA: 0.02252 };   /* INVALIDEZ, PENSAO e COEF0_1287 do robô */
 const F2_ET_A = '6a43c01103ff79b4de767ef9'; const F2_ST_SIM = '6b0b477be2fe0358135f1ea3'; const F2_ST_LINK = '6b0b477be2fe0358135f1ea4';   /* etiqueta 01 A · card Simulação · card Link enviado (CRM1329) */
 const F2_LOGIN = '94271_STEFANY'; const F2_SELLER = 24549;   /* NC_LOGIN.facta e NC_SELLER do robô */
@@ -266,7 +266,7 @@ async function f2Sim(env, x, f) { if (!(x.teste || String(env.F2_TODOS || '0') =
   const P = { st: 'sim', fone: String(x.fone), fEnvio: String(x.fEnvio || x.fone), sid: x.sid, conv: x.conv, nome: x.nome || '', teste: x.teste ? 1 : 0, cpf, nm: pn(f.nome) || pn(f2NomeZap(x.nome)), banco: c.banco, parc: brl2(c.parc), lib: brl2(c.lib), marg: c.marg, esp: c.esp, idade: c.idade, temEmp: (f.contratos || []).length ? 1 : 0,
     ficha: { nome: f.nome || '', mae: f.mae || '', nascimento: f.nascimento || '', beneficio: f.beneficio || '', ddb: f.ddb || '', renda: +f.valorBeneficio || 0, sexo: cad.genero || '', cep: cad.cep || '', endereco: cad.endereco || '', numero: cad.numero || '', bairro: cad.bairro || '', cidade: cad.cidade || '', uf: cad.uf || '', email: cad.email || '' },
     conta: f.conta ? { banco: f.conta.banco || '', agencia: f.conta.agencia || '', conta: f.conta.conta || '', tipo: f.conta.tipo || '', completa: f.conta.completa ? 1 : 0, corrente: f.conta.corrente ? 1 : 0 } : null };
-  P.fichaOk = P.ficha.nome && ncD2(P.ficha.nascimento) && so2(P.ficha.beneficio) ? 1 : 0; P.nuvemDigita = ctOk && P.fichaOk ? 1 : 0;   /* regra 149: a nuvem só digita com conta corrente completa (e ficha legível) no FullConsig; senão o pedido aceito vai para o Chrome */
+  P.cliT = +x.ag || Date.now(); P.fichaOk = P.ficha.nome && ncD2(P.ficha.nascimento) && so2(P.ficha.beneficio) ? 1 : 0; P.nuvemDigita = ctOk && P.fichaOk ? 1 : 0;   /* regra 149: a nuvem só digita com conta corrente completa (e ficha legível) no FullConsig; senão o pedido aceito vai para o Chrome */
   await dorme2(6000); P.tSim = Date.now(); P.tSt = P.tSim; await f2Poe(env, P);   /* grava ANTES de enviar: simulação sem memória não sai */
   if (!(await x.manda(f2Texto(P), 'F2: simulação R$ ' + P.lib + ' em 108x de R$ ' + P.parc))) { try { P.st = 'erro'; await f2Poe(env, f2Limpa(P)); } catch (e) {} return false; }
   let e1 = '?', e2 = '?', e4 = '?'; try { e1 = await zrApi(env, '/api/vincular_etiquetas', { chatId: String(P.fEnvio), labels_to_add: [F2_ET_A], labels_to_remove: [] }); } catch (e) {}
@@ -354,27 +354,69 @@ async function f2Confere(env, P, insiste) { const velha = Date.now() - (+P.tDig 
   await dorme2(2500); let naConv = false; try { const ms = await f2Conversa(env, P); naConv = !!(ms && ms.some(m => f2TxtMsg(m).includes(P.link))); } catch (e) {}
   let e1 = '?', e2 = '?', e4 = '?'; try { e1 = await zrApi(env, '/api/vincular_etiquetas', { chatId: String(P.fEnvio), labels_to_add: [F2_ET_A], labels_to_remove: [] }); } catch (e) {}
   try { e2 = await nvCard(env, P, F2_ST_LINK, P.nome || P.fone); } catch (e) { e2 = 'erro'; }
-  try { e4 = await nvNota(env, P, (naConv ? 'LINK ENVIADO' : 'link mandado pela API (ainda não confirmei dentro da conversa)') + ' FACTA R$ ' + P.libReal + (P.proposta ? ' nº ' + P.proposta : '') + '. Proposta feita pela nuvem (' + (P.tipo === 'aceite' ? 'cliente aceitou' : '30 min sem resposta') + '). Os toques do link ainda não são da nuvem (fatia 4).'); } catch (e) {}
-  P.st = 'feito'; P.tSt = Date.now(); await f2Poe(env, f2Limpa(P)); await f2Log(env, P, 'link enviado · FACTA nº ' + P.proposta + ' R$ ' + P.libReal + ' · na conversa ' + (naConv ? 'sim' : 'não vi') + ' · etiqueta ' + e1 + ' · card ' + e2 + ' · nota ' + e4); }
+  try { e4 = await nvNota(env, P, (naConv ? 'LINK ENVIADO' : 'link mandado pela API (ainda não confirmei dentro da conversa)') + ' FACTA R$ ' + P.libReal + (P.proposta ? ' nº ' + P.proposta : '') + '. Proposta feita pela nuvem (' + (P.tipo === 'aceite' ? 'cliente aceitou' : '30 min sem resposta') + '). ' + f2Prog(Date.now())); } catch (e) {}
+  P.st = 'feito'; P.tLink = Date.now(); P.tq = {}; P.tSt = P.tLink + 40 * 60000; await f2Poe(env, f2Limpa(P));   /* F4: a coluna t do pedido 'feito' é a hora do próximo toque */ await f2Log(env, P, 'link enviado · FACTA nº ' + P.proposta + ' R$ ' + P.libReal + ' · na conversa ' + (naConv ? 'sim' : 'não vi') + ' · etiqueta ' + e1 + ' · card ' + e2 + ' · nota ' + e4); }
 /* 30 min sem resposta (10.64): digita e manda o link "proposta pronta". Exceções do robô: abaixo de R$ 5.000 não digita sem confirmação (7.67); cliente respondeu → gente (7.73); só das 8h às 21h; 22 h sem desfecho → gente */
 async function f2Trinta(env, P) { const dt = Date.now() - (+P.tSim || 0); const h = horaBR();
   if (dt > 22 * 3600000) { if (await f2Troca(env, P, 'sim', 'erro')) await f2Gente(env, P, 'simulação de R$ ' + P.lib + ' enviada às ' + hm2(P.tSim) + ' e sem desfecho em 22 h'); return 1; }
   if (!(h >= 8 && h < 21)) return 0;
-  const v = numL2(P.lib); if (v > 0 && v < 5000) { if (await f2Troca(env, P, 'sim', 'sem30')) { await f2Poe(env, P); await f2Log(env, P, '30 min sem resposta, mas R$ ' + P.lib + ' < 5 mil → não digita sem confirmação (7.67)'); } return 0; }
+  const v = numL2(P.lib); if (v > 0 && v < 5000) { if (await f2Troca(env, P, 'sim', 'sem30')) { P.tSt = (+P.tSim || Date.now()) + 60 * 60000; await f2Poe(env, P); await f2Log(env, P, '30 min sem resposta, mas R$ ' + P.lib + ' < 5 mil → não digita sem confirmação (7.67)'); } return 0; }
   let ms = null; try { ms = await f2Conversa(env, P); } catch (e) {} if (!ms) return 1;   /* não deu para ler a conversa → tenta na próxima volta */
   const resp = ms.some(m => m.autor === 'usuario' && (Date.parse(m.createdAt) || 0) > (+P.tSim || 0) + 3000 && !F2_ANUNCIO.test(f2TxtMsg(m).trim()));
   if (!ms.some(m => m.autor !== 'usuario' && f2TxtMsg(m).includes('Novo Crédito Disponível') && f2TxtMsg(m).includes(P.lib))) { if (await f2Troca(env, P, 'sim', 'gente')) await f2Gente(env, P, 'a simulação de R$ ' + P.lib + ' não aparece na conversa → não digitei; conferir e mandar a simulação (13.11)'); return 1; }
   if (resp) { if (await f2Troca(env, P, 'sim', 'gente')) await f2Gente(env, P, 'cliente respondeu à simulação de R$ ' + P.lib + ' (visto na hora dos 30 min) → responder; não digitei (7.73)'); return 1; }
   if (!(await f2Troca(env, P, 'sim', 'digitando'))) return 1;
   await f2Segue(env, P, '30min'); return 1; }
+/* ===== F4 (02/12/2026) — toques do link e da simulação pela nuvem, só para os pedidos que a NUVEM fez. Tempos e textos do robô (13.15 e 15.16):
+   link: 40 min depois (até 6 h) → dia seguinte 09:00 → dia seguinte 15:00 · simulação abaixo de R$ 5 mil sem resposta: 1 h depois (até 6 h).
+   Só das 8h às 21h. Para: cliente respondeu, janela de 24 h (23 h de folga), assinou (New Corban ou card), atendente escreveu depois do link, 2 dias.
+   Os toques do dia seguinte saem às 09:10 e 15:10: se o robô do Chrome já mandou o dele (15.16, mensagem nossa com o link depois das 9h/15h), a nuvem não repete. ===== */
+const f2Dia9 = t => { const d = new Date(t - 3 * 3600000); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + 1, 12, 0, 0); };   /* 09:00 de Brasília do dia seguinte */
+const f2Prox8 = ag => { const d = new Date(ag - 3 * 3600000); const h8 = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), 11, 0, 0); return h8 > ag ? h8 : h8 + 86400000; };   /* próxima 08:00 de Brasília */
+const f2Prog = t => { const h = (new Date(t - 3 * 3600000)).getUTCHours(); const h40 = (new Date(t + 40 * 60000 - 3 * 3600000)).getUTCHours(); const p1 = (h >= 8 && h40 >= 8 && h40 < 21) ? hm2(t + 40 * 60000) + ' (40 min) · ' : ''; return 'PROGRAMADO se não assinar nem responder: ' + p1 + 'amanhã 09:00 · amanhã 15:00 (toques com o link, pela nuvem). Cliente respondeu → atendimento normal.'; };   /* PROG1516 do robô */
+async function f2Assinou(env, P) { try { const cN = so2(P.cpf).replace(/^0+/, ''); const r = await fetch(NC + '/proposals?search=' + cN + '&search_type=cpf&per_page=30', { headers: { Authorization: 'Bearer ' + env.NC_TOKEN, Accept: 'application/json' } }); if (!r.ok) return 'erro'; const j = await r.json(); const a = ((j && j.data) || []).find(x => String(((x || {}).bank_reference || {}).proposal_number || '') === String(P.proposta || '?')); if (!a) return 'erro'; return a.stage === 'awaiting_formalization' ? '' : String(a.stage || 'mudou'); } catch (e) { return 'erro'; } }
+async function f2Toque(env, P) { const ag = Date.now(), h = horaBR(); const nm = P.nm || ''; const Q = P.tq = P.tq || {};
+  const fim = async m => { P.st = 'fim'; P.tSt = ag; P.fimToque = m; await f2Poe(env, P); await f2Log(env, P, 'toques encerrados · ' + m); return 0; };
+  const adia = async t => { P.tSt = t; await f2Poe(env, P); return 0; };
+  if (P.st === 'sem30') { if (Q.sim) return adia(ag + 3650 * 86400000); if (ag - (+P.tSim || 0) > 6 * 3600000 || ag - (+P.cliT || +P.tSim || 0) > 23 * 3600000) { Q.sim = -1; return adia(ag + 3650 * 86400000); } if (!(h >= 8 && h < 21)) return adia(f2Prox8(ag));
+    let ms = null; try { ms = await f2Conversa(env, P); } catch (e) {} if (!ms) return 1; if (ms.some(m => (Date.parse(m.createdAt) || 0) > (+P.tSim || 0) + 60000 && (m.autor === 'usuario' || (m.autor !== 'system' && m.autor !== 'comentario' && !f2TxtMsg(m).includes(MARCA))))) { Q.sim = -1; return adia(ag + 3650 * 86400000); }
+    const r = await zrEnvia(env, P.sid, P.fEnvio, (nm ? nm + ', c' : 'C') + 'onseguiu ver a simulação que te mandei? 😊 Se quiser, eu já deixo a sua proposta prontinha. Posso fazer?'); Q.sim = r.ok ? ag : -1; await adia(ag + 3650 * 86400000); await f2Log(env, P, 'follow-up da simulação (1 h) ' + (r.ok ? 'enviado' : 'NÃO saiu ' + r.http)); return 1; }
+  if (!P.tLink && P.link && +P.tSt) P.tLink = +P.tSt;   /* pedido 'feito' gravado antes da F4: a hora do estado é a hora do link */
+  if (!P.link || !P.tLink) return fim('pedido antigo, sem os dados do link');
+  if (P.respT && P.respT > P.tLink) return fim('cliente respondeu');
+  if (ag - P.tLink > 2 * 86400000) return fim('2 dias do link');
+  const t9 = f2Dia9(P.tLink), t15 = t9 + 6 * 3600000; let passo = '';
+  if (!Q.t40) { if (ag - P.tLink >= 6 * 3600000) Q.t40 = -1; else if (ag - P.tLink >= 40 * 60000) passo = 't40'; else return adia(P.tLink + 40 * 60000); }
+  if (!passo && !Q.d9) { if (ag >= t9 + 10 * 60000) passo = 'd9'; else return adia(t9 + 10 * 60000); }
+  if (!passo && !Q.d15) { if (ag >= t15 + 10 * 60000) passo = 'd15'; else return adia(t15 + 10 * 60000); }
+  if (!passo) return fim('os 3 toques já saíram');
+  if (!(h >= 8 && h < 21)) return adia(f2Prox8(ag));
+  if (ag - (+P.cliT || P.tLink) > 23 * 3600000) return fim('janela de 24 h fechou');
+  let ms = null; try { ms = await f2Conversa(env, P); } catch (e) {} if (!ms) return 1;   /* não deu para ler a conversa → tenta na próxima volta */
+  const T = m => Date.parse(m.createdAt) || 0; const nosso = m => m.autor !== 'usuario' && m.autor !== 'system' && m.autor !== 'comentario' && String((m.mensagem || {}).type || 'text').toLowerCase() !== 'template';
+  if (ms.some(m => m.autor === 'usuario' && T(m) > P.tLink + 60000)) return fim('cliente respondeu');
+  const deFora = ms.filter(m => nosso(m) && !f2TxtMsg(m).includes(MARCA) && T(m) > P.tLink + 60000);   /* mensagem nossa que não é da nuvem: robô do Chrome ou atendente */
+  if (passo !== 't40') { const base = passo === 'd9' ? t9 : t15; if (deFora.some(m => T(m) >= base && f2TxtMsg(m).includes(P.link))) { Q[passo] = ag; Q[passo + 'Por'] = 'robô'; await f2Log(env, P, 'toque ' + passo + ': o robô do Chrome já mandou → a nuvem não repete'); return adia(passo === 'd9' ? t15 + 10 * 60000 : ag); } }
+  if (deFora.some(m => !f2TxtMsg(m).includes(P.link))) return fim('atendente escreveu depois do link');
+  const c = await nvConv(env, P.fEnvio || P.fone); const st = c && String(c.stageId || (c.card && c.card.stageId) || ''); if (['6b0b477be2fe0358135f1ea5', '6b0b477be2fe0358135f1ea6', '6b0b477be2fe0358135f1ea7'].includes(st)) return fim('assinou (card)');
+  const as = await f2Assinou(env, P); if (as === 'erro') return 1; if (as) return fim('proposta ' + as + ' no New Corban');
+  const txt = passo === 't40' ? (nm ? nm + ', c' : 'C') + 'onseguiu abrir o link da sua proposta? Se travou em alguma parte, me fala que eu te ajudo 🙏\n\n' + P.link
+    : passo === 'd9' ? 'Bom dia' + (nm ? ', ' + nm : '') + '! 😊 A sua proposta continua separadinha aqui. Falta só abrir o link e confirmar pelo celular, leva uns 2 minutinhos:\n\n' + P.link + '\n\nSe travar em alguma parte, me chama que eu te ajudo agora 🙏'
+    : (nm ? nm + ', c' : 'C') + 'onsegue concluir hoje? 😊 Se quiser, faço com você agora, passo a passo, aqui pelo WhatsApp:\n\n' + P.link;
+  const r = await zrEnvia(env, P.sid, P.fEnvio, txt); Q[passo] = r.ok ? ag : -1; const rot = passo === 't40' ? '40 min' : passo === 'd9' ? 'dia seguinte 09:00' : 'dia seguinte 15:00';
+  try { await nvNota(env, P, 'toque do link (' + rot + ') ' + (r.ok ? 'enviado' : 'NÃO saiu: ' + r.http) + '. ' + (passo === 't40' ? 'Próximo: amanhã 09:00 se não responder.' : passo === 'd9' ? 'Próximo: hoje 15:00 se não responder.' : 'Último toque automático.')); } catch (e) {}
+  await f2Log(env, P, 'toque do link (' + rot + ') ' + (r.ok ? 'enviado' : 'NÃO saiu ' + r.http));
+  if (passo === 'd15') { await fim('os 3 toques já saíram'); return 1; } await adia(passo === 't40' ? t9 + 10 * 60000 : t15 + 10 * 60000); return 1; }
+/* ===== fim F4 ===== */
 /* relógio (scheduled): pedidos com 30 min de simulação, operações esperando o banco e reservas que ficaram presas. No máximo 3 pedidos com ação por volta (limite de chamadas do plano) */
 async function f2Relogio(env) { if (!(await f2Db(env))) return; const ag = Date.now();
-  const q = await env.DB.prepare("SELECT st, v FROM f2 WHERE (st = 'sim' AND t <= ?1) OR st = 'dig' OR (st IN ('digitando', 'link') AND t <= ?2) OR (st = 'chrome' AND t <= ?3) ORDER BY t LIMIT 20").bind(ag - 30 * 60000, ag - 5 * 60000, ag - Math.max(1, +env.F2_ESPERA_MIN || 10) * 60000).all(); let n = 0;
+  const q = await env.DB.prepare("SELECT st, v FROM f2 WHERE (st = 'sim' AND t <= ?1) OR st = 'dig' OR (st IN ('digitando', 'link') AND t <= ?2) OR (st = 'chrome' AND t <= ?3) OR (st IN ('feito', 'sem30') AND t <= ?4) ORDER BY t LIMIT 20").bind(ag - 30 * 60000, ag - 5 * 60000, ag - Math.max(1, +env.F2_ESPERA_MIN || 10) * 60000, ag).all(); let n = 0;
   let insistiu = 0;
   for (const row of ((q && q.results) || [])) { if (n >= 3) break; let P = null; try { P = JSON.parse(row.v); P.st = String(row.st || P.st); } catch (e) { continue; } if (!P || !P.fone) continue;
     try { if (P.st === 'sim') n += await f2Trinta(env, P);
       else if (P.st === 'dig') { n++; const novo = !insistiu && Date.now() - (+P.tDig || 0) < 90000; if (novo) insistiu = 1; await f2Confere(env, P, novo); }
       else if (P.st === 'chrome') n += await f2Chrome(env, P);
+      else if (P.st === 'feito' || P.st === 'sem30') n += await f2Toque(env, P);
       else if (P.st === 'digitando') { n++; if (await f2Troca(env, P, 'digitando', 'erro')) await f2Gente(env, P, 'a digitação de R$ ' + P.lib + ' (FACTA) ficou presa no meio — conferir na lista de propostas antes de refazer'); }
       else if (P.st === 'link') { n++; if (await f2Troca(env, P, 'link', 'erro')) await f2Gente(env, P, 'proposta FACTA' + (P.proposta ? ' nº ' + P.proposta : '') + ' gravada, mas o envio do link ficou preso → conferir a conversa e mandar o link'); }
       if (P.st === 'dig' && !insistiu && row.st !== 'dig' && Date.now() - (+P.tDig || 0) < 90000) { insistiu = 1; await f2Confere(env, P, 1); }   /* digitou agora (30 min ou tempo de espera do Chrome) → confere e manda o link na mesma volta */
@@ -383,7 +425,7 @@ async function f2Relogio(env) { if (!(await f2Db(env))) return; const ag = Date.
 /* resposta do cliente com simulação da nuvem pendente (estado sim, ou sem30 = abaixo de R$ 5 mil esperando a confirmação). true = tratou aqui */
 async function f2Resposta(env, P, txt, io) { const r = f2Le(txt);
   if (r === 'ignora') { await io.L('F2: mensagem pronta do anúncio → não é resposta'); return true; }
-  if (r === 'aceite') { if (!(await f2Troca(env, P, P.st, 'digitando'))) return false; await io.manda(f2MsgAceite(P.nm), 'F2: aceitou'); await f2Log(env, P, 'aceitou ("' + String(txt).slice(0, 30) + '")'); await f2Segue(env, P, 'aceite'); return true; }
+  if (r === 'aceite') { if (!(await f2Troca(env, P, P.st, 'digitando'))) return false; P.cliT = Date.now(); await io.manda(f2MsgAceite(P.nm), 'F2: aceitou'); await f2Log(env, P, 'aceitou ("' + String(txt).slice(0, 30) + '")'); await f2Segue(env, P, 'aceite'); return true; }
   if (!(await f2Troca(env, P, P.st, 'gente'))) return false;
   await io.aviso(); await f2Gente(env, P, 'respondeu à simulação de R$ ' + P.lib + ': ' + r + ' — "' + String(txt).slice(0, 80) + '"'); return true; }
 /* ===== fim F2 + F3 ===== */
@@ -407,7 +449,8 @@ async function trata(env, ev) {
   const ordem = async (cpf, fonte) => { if (cpf && fonte === 'informado' && (teste || String(env.F1_TODOS || '1') !== '0')   /* 02/12 00:26 Stefany 'liga agora': F1 ligada para todos; desligar = variável F1_TODOS = 0 */) { try { if (await f1Roda(env, { cpf, fone, fEnvio, sid, conv, nome, nm, ag, E, manda, L, teste })) return; } catch (e1) { await log(env, 'erro', fone.slice(-4) + ' F1 ' + String((e1 && e1.message) || e1).slice(0, 80)); } } await poeFila(env, 'ordens', { t: ag, fone, fEnvio, sid, conv, nome, cpf, fonte }); E.ordem = cpf ? ag : 0; E.cpf = cpf ? '***' + cpf.slice(-5) : ''; await L('pedido na fila (' + fonte + ')'); };
   const aviso = async () => { if (!(E.avisou && ag - E.avisou < 10 * 60000)) { const A = ['Oi' + (nm ? ', ' + nm : '') + '! Recebi sua mensagem \u{1F60A} Já te respondo, tá bom?', 'Oi' + (nm ? ', ' + nm : '') + '! Vi sua mensagem aqui. Só um minutinho que já te respondo \u{1F64F}']; if (await manda(A[ag % 2], 'aviso: já respondo')) E.avisou = ag; } };
   const gente = async motivo => { await poeFila(env, 'gente', { t: ag, fone, fEnvio, sid, conv, nome, txt: txt.slice(0, 200), motivo }); await L('precisa de gente: ' + motivo); await aviso(); try { await chamaClaude(env, ag, fone, nome, conv, motivo, txt); } catch (e) {} };
-  let P2 = await f2Pega(env, fone); if (P2 && ag - (+P2.tSim || 0) > 23 * 3600000) P2 = null; const f2Aberta = () => !!(P2 && (P2.st === 'sim' || P2.st === 'sem30')); const f2Mot = () => !P2 ? '' : P2.parou ? ' — a NUVEM parou este pedido: ' + String(P2.parou).slice(0, 160) : ' — pedido da nuvem em "' + P2.st + '" (simulação de R$ ' + P2.lib + ')';   /* 02/12 18:00: o agente respondeu 'a proposta já está sendo feita' sem saber que o pedido tinha parado */   /* F2: simulação da nuvem esperando a resposta deste cliente */
+  let P2 = await f2Pega(env, fone); if (P2 && ag - (+P2.tSim || 0) > 23 * 3600000) P2 = null; const f2Aberta = () => !!(P2 && (P2.st === 'sim' || P2.st === 'sem30')); if (P2 && P2.st === 'feito') { try { P2.respT = ag; await f2Poe(env, P2); } catch (e) {} }   /* F4: cliente escreveu depois do link → os toques param */
+  const f2Mot = () => !P2 ? '' : P2.parou ? ' — a NUVEM parou este pedido: ' + String(P2.parou).slice(0, 160) : ' — pedido da nuvem em "' + P2.st + '" (simulação de R$ ' + P2.lib + ')';   /* 02/12 18:00: o agente respondeu 'a proposta já está sendo feita' sem saber que o pedido tinha parado */   /* F2: simulação da nuvem esperando a resposta deste cliente */
   await L('cliente: ' + txt.slice(0, 80));
   if (ev.message && ev.message.type && ev.message.type !== 'text' && !/button|interactive|quick|reply|template/i.test(String(ev.message.type))) { if (f2Aberta() && await f2Troca(env, P2, P2.st, 'gente')) { await aviso(); await f2Gente(env, P2, 'mandou ' + ev.message.type + ' (foto/arquivo/áudio) depois da simulação de R$ ' + P2.lib + ' — o robô não interpreta (15.01)'); } else await gente('mandou ' + ev.message.type + ' (foto/arquivo/áudio)'); await grava(); return; }
   const so = txt.replace(/[.\-\s]/g, ''); const cpfT = (so.match(/(?:^|\D)(\d{11})(?!\d)/) || [])[1] || (/^\d{9,10}$/.test(so) ? so.padStart(11, '0') : '');
