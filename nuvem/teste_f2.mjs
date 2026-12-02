@@ -46,15 +46,15 @@ T('anúncio é ignorado', W.f2Le('Olá! Tenho interesse e queria mais informaç�
 const HTML = (o = {}) => `<div> x Nome JOSE TESTE DA SILVA Nome da Mãe MARIA TESTE Nascimento 10/05/1960 · ${o.idade || 66} Anos</div> <div>Benefício Situação 1234567890 ${o.esp || 41} - APOSENTADORIA POR IDADE Não Não Não ATIVO</div> <div>DDB 01/02/2015 Valor Benefício R$ 1.621,00 Valor Base de Cálculo R$ 1.621,00 Margem Disponível R$ ${o.margem || '567,35'} Margem Comprometida R$ 0,00</div> ${o.contrato ? '<div> 237 - BRADESCO SA 123456789 01/01/2024 02/2024 01/2031 R$ 10.000,00 1,80% R$ 250,00 30/84 - 54 Restantes R$ 8.000,00 </div>' : ''}
 <form><input type="text" name="banco_origem_pagamento_ab1" value="${o.banco === undefined ? '237 - BRADESCO' : o.banco}"><input name="agencia_ab1" value="1234"><input name="numero_conta_ab1" value="${o.conta === undefined ? '0012345-6' : o.conta}"><select name="tipo_conta_ab1"><option value="">x</option><option value="${o.tipo || 'Conta Corrente'}" selected>${o.tipo || 'Conta Corrente'}</option></select>
 <input name="cep_ab1" value="30140-000"><input name="endereco_ab1" value="RUA TESTE"><input name="numero_ab1" value="100"><input name="bairro_ab1" value="CENTRO"><input name="cidade_ab1" value="BELO HORIZONTE"><input name="uf_ab1" value="MG"><input name="genero_ab1" value="M"></form>`;
-function mundo(opt = {}) { const kv = new Map(); const db = new DatabaseSync(':memory:'); db.exec('CREATE TABLE IF NOT EXISTS f2 (fone TEXT PRIMARY KEY, st TEXT, t INTEGER, v TEXT)'); const M = { msgs: [], nc: [], etiquetas: [], cards: [], notasApi: 0, encerrou: 0, opLidas: 0, html: HTML(opt.html), propostas: opt.propostas || [] };
-  const env = Object.assign({ ZR_API_KEY: 'k', NC_TOKEN: 't', FC_LOGIN: 'l', FC_SENHA: 's', SEGREDO_URL: 'seg',
+function mundo(opt = {}) { const kv = new Map(); const db = new DatabaseSync(':memory:'); db.exec('CREATE TABLE IF NOT EXISTS f2 (fone TEXT PRIMARY KEY, st TEXT, t INTEGER, v TEXT)'); db.exec('CREATE TABLE IF NOT EXISTS monara (fone TEXT PRIMARY KEY, t INTEGER, r TEXT)'); const M = { fotos: [], msgs: [], nc: [], etiquetas: [], cards: [], notasApi: 0, encerrou: 0, opLidas: 0, html: HTML(opt.html), propostas: opt.propostas || [] };
+  const env = Object.assign({ MONARA_ZAP: '0', ZR_API_KEY: 'k', NC_TOKEN: 't', FC_LOGIN: 'l', FC_SENHA: 's', SEGREDO_URL: 'seg',
     KV: { async get(k, o) { const v = kv.has(k) ? kv.get(k) : null; return v != null && (o === 'json' || (o && o.type === 'json')) ? JSON.parse(v) : v; }, async put(k, v) { kv.set(k, String(v)); }, async delete(k) { kv.delete(k); } },
     DB: { prepare(sql) { let a = []; const o = { bind(...x) { a = x; return o; }, async first() { return db.prepare(sql).get(...a) ?? null; }, async run() { const r = db.prepare(sql).run(...a); return { meta: { changes: Number(r.changes) } }; }, async all() { return { results: db.prepare(sql).all(...a) }; } }; return o; } } }, opt.env || {});
   kv.set('fc_ck', 'sessao=abcdefghij');
   const J = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { 'content-type': 'application/json' } });
   globalThis.fetch = async (u, init = {}) => { u = String(u); const m = (init.method || 'GET').toUpperCase(); const body = init.body && /^[\[{]/.test(String(init.body)) ? JSON.parse(init.body) : init.body;
     if (u.includes('fullconsig')) return J({ consulta: M.html });
-    if (u.includes('/api/whatsapp/message/')) { if (opt.zapFora) return J({ e: 1 }, 500); M.msgs.push({ autor: 'atendente', createdAt: new Date().toISOString(), mensagem: { type: 'text', mensagem: body.message }, para: body.number }); return J({ ok: 1 }); }
+    if (u.includes('/api/whatsapp/message/')) { if (opt.zapFora) return J({ e: 1 }, 500); if (body.type === 'image') { M.fotos.push({ url: body.url, leg: body.caption, para: body.number, antes: M.msgs.filter(x => x.autor !== 'usuario').length }); return J({ ok: 1 }); } M.msgs.push({ autor: 'atendente', createdAt: new Date().toISOString(), mensagem: { type: 'text', mensagem: body.message }, para: body.number }); return J({ ok: 1 }); }
     if (/\/api\/v2\/conversations\/chatId\//.test(u)) return J({ conversation: { _id: 'a'.repeat(24) } });
     if (/\/api\/v2\/conversations\/[^/]+\/messages/.test(u)) return J({ messages: M.msgs });
     if (u.includes('/api/vincular_etiquetas')) { M.etiquetas.push(...body.labels_to_add); return J({}); }
@@ -254,5 +254,18 @@ const aceitos = m => m.fila().aceitos || [];
 { console.log('S12 — o resto da nuvem continua igual (F1)');
   const m = mundo({ html: { esp: 87, margem: '0,00' } }); await cli(m, FT, '52998224725'); T('S12 LOAS sem margem → linha + n30 e encerra', nossas(m).some(t => /sem margem disponível/.test(t)) && m.M.encerrou === 1 && !(await m.linha(FT)), nossas(m).map(t => t.slice(0, 40)));
   const m2 = mundo(); await cli(m2, FT, 'oi'); T('S12 "oi" → boas-vindas', nossas(m2).some(t => /Aqui é da \*Dinseguro\*/.test(t)), nossas(m2)); }
+
+{ console.log('S20 — apresentação da Monara no Zap: cliente novo, uma vez só, antes da 1ª mensagem');
+  const FR = '5531988887777';   /* número que NÃO é de teste */
+  let m = mundo({ env: { MONARA_ZAP: '1' } }); await cli(m, FR, 'oi'); T('S20 cliente novo → 1 foto, antes das boas-vindas, com a legenda do robô', m.M.fotos.length === 1 && m.M.fotos[0].antes === 0 && /monara-apresentacao\.jpg$/.test(m.M.fotos[0].url) && /^Prazer, sou a Monara Souza/.test(m.M.fotos[0].leg) && nossas(m).some(t => /Aqui é da \*Dinseguro\*/.test(t)), m.M.fotos);
+  { const core = fs.readFileSync(CORE, 'utf8'); const lg = (core.match(/const MONARA_LEG = '([^']+)'/) || [])[1]; const ur = (core.match(/const MONARA_URL = '([^']+)'/) || [])[1]; T('S20 foto e legenda iguais às do robô', m.M.fotos[0].leg === lg && m.M.fotos[0].url === ur, { a: m.M.fotos[0].leg, b: lg }); }
+  await cli(m, FR, 'bom dia'); await cli(m, FR, '52998224725'); T('S20 escreveu de novo → não repete', m.M.fotos.length === 1, m.M.fotos.length);
+  m.kv.delete('est:' + FR); await cli(m, FR, 'oi'); T('S20 voltou dias depois (estado vencido) → não repete (está no D1)', m.M.fotos.length === 1, m.M.fotos.length);
+  m = mundo({ env: { MONARA_ZAP: '1' } }); m.kv.set('cpf_f_' + FR.slice(-11), '52998224725'); await cli(m, FR, 'oi'); T('S20 telefone com CPF guardado (já era cliente) → não recebe', m.M.fotos.length === 0, m.M.fotos);
+  m = mundo({ env: { MONARA_ZAP: '1' } }); m.kv.set('est:' + FR, JSON.stringify({ conv: 'x', acolheu: Date.now() - 86400000 })); await cli(m, FR, 'oi'); T('S20 já estava em atendimento → não recebe', m.M.fotos.length === 0, m.M.fotos);
+  m = mundo({ env: { MONARA_ZAP: '0' } }); await cli(m, FR, 'oi'); T('S20 chave MONARA_ZAP = 0 → ninguém recebe', m.M.fotos.length === 0 && nossas(m).length >= 1, m.M.fotos);
+  m = mundo({ env: { MONARA_ZAP: '' } }); await cli(m, FR, 'oi'); T('S20 sem a chave → cliente de verdade não recebe', m.M.fotos.length === 0, m.M.fotos);
+  m = mundo({ env: { MONARA_ZAP: '' } }); await cli(m, FT, 'oi'); T('S20 sem a chave → número de teste recebe', m.M.fotos.length === 1 && m.M.fotos[0].antes === 0, m.M.fotos);
+  m = mundo({ env: { MONARA_ZAP: '1' } }); await cli(m, FR, '52998224725'); T('S20 cliente novo que já chega com o CPF → foto antes do "consultando"', m.M.fotos.length === 1 && m.M.fotos[0].antes === 0, m.M.fotos); }
 
 console.log('\nRESULTADO:', ok, 'certos ·', ruim, 'errados'); process.exit(ruim ? 1 : 0);
