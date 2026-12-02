@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '15.50';  /* 15.36 (Stefany 01/12 21:18 'todos na janela de 24 h têm que ser resolvidos'): das 21h às 23h o robô responde no Zap quem escreveu e ficou sem resposta nas últimas 24 h (antes só quem escreveu há menos de 2 h); depois das 23h volta a regra das 2 h */
+  const VERSAO = '15.51';  /* 15.36 (Stefany 01/12 21:18 'todos na janela de 24 h têm que ser resolvidos'): das 21h às 23h o robô responde no Zap quem escreveu e ficou sem resposta nas últimas 24 h (antes só quem escreveu há menos de 2 h); depois das 23h volta a regra das 2 h */
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -2014,15 +2014,16 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
       if (/^(sim_enviada|simulada)$/.test(est)) return 3;
       if (/^(nova|consultando|ficha_ok|digitando|gravando|gravada|com_margem|aguarda_extrato|erro|alerta|sim_resp)$/.test(est)) return 2;   /* 15.49: parado (erro) também tem card */
       return 0; } catch (e) { return 0; } }
-  try { if (/botmaker/.test(location.host)) setInterval(async () => { try {
+  let ocupCrm1551 = false;   /* 15.51: uma volta por vez (as voltas se sobrepunham e uma apagava o que a outra gravou) */
+  try { if (/botmaker/.test(location.host)) setInterval(async () => { if (ocupCrm1551) return; ocupCrm1551 = true; try {
       if (GM_getValue('crm1329', 1) !== 1) return;
       const pap = sessionStorage.getItem('dins_papel') || 'tudo'; if (/^(vigia|varredura)$/.test(pap)) return;
       const ag = Date.now(); const AB = pap + '_' + (window.__ab1329c = window.__ab1329c || Math.random().toString(36).slice(2, 7)); const L = GM_getValue('crm1329_dono', null); if (L && L.aba !== AB && ag - (+L.t || 0) < 150000) return; GM_setValue('crm1329_dono', { aba: AB, t: ag });   /* 15.41: aba que recarregou não segura o funil por 5 min */
-      const O = GM_getValue('auto_ordens', {}) || {}; const C = GM_getValue('crm1329_cards', {}) || {}; let ops = 0;
+      const O = GM_getValue('auto_ordens', {}) || {}; const C = GM_getValue('crm1329_cards', {}) || {}; let ops = 0; window.__gets1551 = 0;
       for (const h of Object.keys(O).sort((a, b) => (+(O[b] || {}).t || 0) - (+(O[a] || {}).t || 0))) { if (ops >= 12) break; const o = O[h]; if (!o || !(o.zr1251 || /^ZR0/.test(h) || ((typeof zrPonte1251 === 'function' && zrPonte1251(h)) || {}).conv) || ag - (+o.t || 0) > 15 * 864e5) continue;   /* 15.42: pedido do Botmaker atendido pelo Zap (ponte) também move card/etiqueta — caso Patricia 5574988216423 */   /* 15.38: os mais recentes primeiro (card e etiqueta saem junto com a simulação/link), 12 por volta */   /* 15.02 (Stefany 01/12 18:00 'não vi a movimentação do card do funil… tem que avançar'): pedidos do Zap sem a marca (14.96) também movem; 8 por volta, a cada 1 min */
         let e = etapaCrm1329(h, o); if (!e) continue; let c = C[h] || {}; if (c.st && e < c.st && e < 8) e = c.st;
         /* 15.45 (Stefany 01/12 22:03 'card, etiqueta e nota não estão funcionando para todos'): o robô movia o card de uma conversa ANTIGA do cliente (José, Rogaciano, Edna, Paulo: o robô achava que estava certo e a conversa aberta não tinha card ou estava em Consultando). Agora confere o card DA CONVERSA ABERTA (ponte): tem card → usa esse; não tem → cria nela; a etapa vale a da conversa, não a guardada. Link nosso na conversa (agente ou robô) depois do pedido = Link enviado. */
-        let cvA = null; try { cvA = await convAtual1549(h, o); } catch (e49) {}
+        let cvA = null; if (ag - (+o.t || 0) < 48 * 3600000 && (window.__gets1551 = (window.__gets1551 || 0) + 1) <= 25) { try { cvA = await convAtual1549(h, o); } catch (e49) {} }   /* 15.51: no máximo 25 consultas de conversa por volta, só pedidos de 48 h (antes consultava centenas e a volta não terminava) */
         try { if (cvA && cvA.id) { const idx = Object.keys(CRM1329.st).find(k => CRM1329.st[k] === cvA.stage);
             if (c.conv !== cvA.id) c = Object.assign({}, c, { id: cvA.stage ? (c.id || '') : '', st: idx ? +idx : 0, conv: cvA.id, erroT: 0, erro: '' });   /* conversa nova do cliente → card novo nela (o antigo fica na conversa velha) */
             else if (idx) c.st = Math.max(+c.st || 0, +idx);
@@ -2043,7 +2044,7 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
       }
       for (const k in C) if (ag - (+C[k].t || +C[k].erroT || 0) > 30 * 864e5) delete C[k];
       GM_setValue('crm1329_cards', C);
-    } catch (e) {} }, 60000); } catch (e) {}
+    } catch (e) {} finally { ocupCrm1551 = false; } }, 30000); } catch (e) {}
   try { const W29c = (typeof unsafeWindow !== 'undefined') ? unsafeWindow : window; W29c.dinsCrm1329 = v => { if (v !== undefined) GM_setValue('crm1329', v ? 1 : 0); const C = GM_getValue('crm1329_cards', {}) || {}; return { ligado: GM_getValue('crm1329', 1) === 1, dono: GM_getValue('crm1329_dono', null), cards: Object.entries(C).map(([h, c]) => ({ h, nome: c.nome, etapa: c.st, conv: c.conv || '', id: c.id || '', t: c.t || 0, erro: c.erro || '' })) }; }; W29c.dinsConvAtual = (h, fone) => convAtual1549(h, { fone }); } catch (e) {}
   /* 12.92 (Stefany 27/11 16:13 'quando o cliente confirmar a simulação, ele tem que receber uma mensagem rapidinha que a gente já está fazendo a proposta'): aviso curto no aceite, pelo mesmo canal da conversa */
   function msgAceite1292(y) { try { if (!y || !y.hash) return ''; const nm = String(y.nomeReal || y.nome || '').replace(/[^A-Za-zÀ-ÿ ]/g, ' ').trim().split(/\s+/)[0] || ''; const n = globalThis.__dinsNomeOk1308(nm.length >= 3 ? nm.charAt(0).toUpperCase() + nm.slice(1).toLowerCase() : ''); const t = 'Perfeito' + (n ? ', ' + n : '') + '! 🙏\n\nJá estou fazendo a sua proposta. Em poucos minutos te mando o link para você assinar.';
