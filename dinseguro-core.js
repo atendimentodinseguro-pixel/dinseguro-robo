@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '15.57';  /* 15.36 (Stefany 01/12 21:18 'todos na janela de 24 h têm que ser resolvidos'): das 21h às 23h o robô responde no Zap quem escreveu e ficou sem resposta nas últimas 24 h (antes só quem escreveu há menos de 2 h); depois das 23h volta a regra das 2 h */
+  const VERSAO = '15.58';  /* 15.36 (Stefany 01/12 21:18 'todos na janela de 24 h têm que ser resolvidos'): das 21h às 23h o robô responde no Zap quem escreveu e ficou sem resposta nas últimas 24 h (antes só quem escreveu há menos de 2 h); depois das 23h volta a regra das 2 h */
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -2852,6 +2852,7 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
             else if (res && !res.ok && !(busca83 && res.erro === 'sem cpf')) { if (res.erro === 'ja tem proposta' && !res.assinou && res.link) {} else gente1303(o, 'gente', 'pedido da nuvem: ' + String(res.erro || '?').slice(0, 40) + (res.assinou ? ' (JÁ ASSINOU)' : '') + ' → precisa de gente'); }   /* 13.03: resultado sem resposta automática → vai para a ronda (antes ficava só no diário) */
             try { diario(o.nome || '', '12.80: pedido da nuvem (Zap) → ' + (res && res.ok ? 'pedido criado' : 'não criou: ' + String((res && res.erro) || '?').slice(0, 60))); } catch (e) {}
           }
+          /* 15.58 (PLANO-NUVEM item 1, teste 02/12 01:12: a nota da nuvem não grava pela API com a chave): notas da nuvem (fila.notas) → zr_nota_fila, que a aba do Zap grava com o login da tela */ try { const NQ58 = GM_getValue('zr_nota_fila', []) || []; let m58 = 0; for (const q of ((FL && FL.notas) || [])) { if (!q || !q.texto) continue; NQ58.push({ alvo: String(q.conv || q.fone), texto: String(q.texto), t: Date.now() }); ok85.push('n' + q.t + q.fone); m58++; } if (m58) GM_setValue('zr_nota_fila', NQ58.slice(-200)); } catch (e58) {}
           if (ok85.length) await fetch(N.base + '/fila_ok/' + N.seg + '?t=' + encodeURIComponent(ok85.join(',')), { method: 'POST' }); }
         catch (e) {} finally { ocup1280 = false; } }, 5000);
       /* 15.56: CPF válido que o cliente já mandou nesta conversa do Zap (últimos 7 dias); '' se não tem */
