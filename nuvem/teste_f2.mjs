@@ -14,8 +14,13 @@ let ok = 0, ruim = 0; const T = (nome, cond, det) => { if (cond) ok++; else { ru
 // ---------- A. contas e triagem ----------
 const base = (o = {}) => Object.assign({ nome: 'JOSE TESTE DA SILVA', mae: 'MARIA TESTE', nascimento: '10/05/1960', idade: 66, beneficio: '1234567890', especie: '41', situacao: 'ATIVO', representante: 'Não', ddb: '01/02/2015', valorBeneficio: 1621, margem: 567.35, contratos: [], beneficios: 1 }, o);
 { const c = W.f2Calc(base()); T('Marchezoni: FACTA', c.ok && c.banco === 'FACTA', c); T('parcela 567,34', c.parc === 567.34, c.parc); T('liberado pelo coeficiente', c.lib === Math.floor(567.34 / 0.02252 * 0.99 * 100) / 100, c.lib); console.log('  simulação do exemplo do plano: R$', c.lib, 'em 108x de R$', c.parc, '(real do banco: 25.258,89)'); }
-T('invalidez → Chrome', !W.f2Calc(base({ especie: '32' })).ok);
-T('71 anos → Chrome', !W.f2Calc(base({ idade: 71 })).ok);
+{ const r = W.f2Calc(base({ especie: '32' })); T('invalidez 66 anos → FACTA, valor pela simulação do New Corban', r.ok && r.nc === 1 && r.banco === 'FACTA' && r.prazo === 108 && r.inval, r); }
+{ const r = W.f2Calc(base({ especie: '32', idade: 55 })); T('invalidez 55 anos → C6', r.ok && r.nc === 1 && r.banco === 'C6', r); }
+{ const r = W.f2Calc(base({ especie: '32', idade: 45 })); T('invalidez 45 anos → Daycoval: fora da nuvem (Chrome)', !r.ok && /DAYCOVAL/.test(r.m), r); }
+{ const r = W.f2Calc(base({ idade: 72 })); T('72 anos → FACTA em 96x pela simulação do New Corban', r.ok && r.nc === 1 && r.banco === 'FACTA' && r.prazo === 96, r); }
+{ const r = W.f2Calc(base({ idade: 75 })); T('75 anos → C6 em 60x', r.ok && r.nc === 1 && r.banco === 'C6' && r.prazo === 60, r); }
+T('77 anos → não é da nuvem', !W.f2Calc(base({ idade: 77 })).ok);
+T('até 70 anos, não invalidez → FACTA pela conta do robô (sem simulação extra)', (r => r.ok && !r.nc && r.banco === 'FACTA')(W.f2Calc(base({}))));
 T('2 benefícios → Chrome', !W.f2Calc(base({ beneficios: 2 })).ok);
 T('DDB recente → Chrome', !W.f2Calc(base({ ddb: '01/11/2026' })).ok);
 T('suspenso → Chrome', !W.f2Calc(base({ situacao: 'SUSPENSO' })).ok);
@@ -64,20 +69,24 @@ function mundo(opt = {}) { const kv = new Map(); const db = new DatabaseSync(':m
     if (u.includes('/api/conversa/encerrar')) { M.encerrou++; return J({}); }
     if (u.includes('/customers?')) return J({ data: [] });
     if (u.includes('/proposals?')) return J({ data: M.propostas });
-    if (u.includes('/integrations/facta/simulate-margin')) { M.nc.push({ t: 'simula', body }); return J({ data: { execution_id: 'ex1' } }); }
-    if (u.includes('/integrations/executions/ex1')) return J({ data: { status: 'completed', result: { simulations: opt.semOferta ? [{ status: 'error', rejection_reason: 'CPF não elegível' }] : [
+    { const mb = u.match(/\/integrations\/(facta|c6)\/simulate-margin/); if (mb) { M.nc.push({ t: 'simula', banco: mb[1], body }); M.ultSim = { banco: mb[1], term: body.term }; return J({ data: { execution_id: mb[1] === 'c6' ? 'exc6' : 'ex1' } }); } }
+    if (u.includes('/integrations/executions/exc6')) return J({ data: { status: 'completed', result: { simulations: (opt.semOferta || opt.c6SemOferta || (opt.c6SoCurta && M.ultSim.term !== opt.c6SoCurta)) ? [{ status: 'error', rejection_reason: 'prazo acima do permitido' }] : [
+      { status: 'success', eligibility: 'enabled_eligible', offer_token: 'c6-inv', released_amount: 21000.5, installment: 567.34, rate: 1.8, term: M.ultSim.term, table_id: 901, table_name: 'INSS Invalidez Tkt > 20k' },
+      { status: 'success', eligibility: 'enabled_eligible', offer_token: 'c6-normal', released_amount: 15000.25, installment: 567.34, rate: 1.85, term: M.ultSim.term, table_id: 902, table_name: 'INSS Novo Tkt 6k a 20k' },
+      { status: 'success', eligibility: 'enabled_eligible', offer_token: 'c6-errado', released_amount: 30000, installment: 567.34, rate: 1.85, term: M.ultSim.term, table_id: 903, table_name: 'INSS Novo Tkt até 6k' }] } } });
+    if (u.includes('/integrations/executions/ex1')) return J({ data: { status: 'completed', result: { simulations: (opt.semOferta || opt.factaSemOferta) ? [{ status: 'error', rejection_reason: 'CPF não elegível' }] : [
       { status: 'success', eligibility: 'enabled_eligible', offer_token: 'tk-normal', released_amount: 25258.89, installment: 567.34, rate: 1.85, term: 108, table_id: 72427, table_name: 'INSS NOVO SMART 1,85%' },
       { status: 'success', eligibility: 'enabled_eligible', offer_token: 'tk-car', released_amount: 26000, installment: 567.34, rate: 1.85, term: 108, table_id: 1, table_name: 'INSS NOVO (+90d Car) 1,85%' },
       { status: 'success', eligibility: 'enabled_eligible', offer_token: 'tk-flex', released_amount: 27000, installment: 567.34, rate: 1.85, term: 108, table_id: 2, table_name: 'INSS FLEX 1,85%' },
       { status: 'success', eligibility: 'enabled_eligible', offer_token: 'tk-taxa', released_amount: 28000, installment: 567.34, rate: 1.66, term: 108, table_id: 3, table_name: 'INSS NOVO 1,66%' },
       { status: 'success', eligibility: 'available_not_enabled', offer_token: 'tk-bloq', released_amount: 29000, installment: 567.34, rate: 1.85, term: 108, table_id: 4, table_name: 'INSS NOVO TOP' }] } } });
-    if (u.includes('/integrations/facta/send-margin')) { M.nc.push({ t: 'digita', body }); return J({ data: { operation_id: 'op1' } }); }
+    { const mb = u.match(/\/integrations\/(facta|c6)\/send-margin/); if (mb) { M.nc.push({ t: 'digita', banco: mb[1], body }); return J({ data: { operation_id: 'op1' } }); } }
     if (u.includes('/integrations/operations/op1')) { M.opLidas++; if (M.opLidas <= (opt.opPendente ?? 1)) return J({ data: { status: 'processing', retry_after_seconds: 3 } }); if (opt.opFalha) return J({ data: { status: 'failed', error: { message: 'Reprovado política interna' } } }); return J({ data: { status: 'completed', bank_external_id: '124987086', proposal_id: 55, result: { flag: 'ok', formalization_link: 'https://facta.ly/abc123' } } }); }
     throw new Error('fetch não previsto no teste: ' + m + ' ' + u); };
   const fila = () => JSON.parse(kv.get('fila') || '{"ordens":[],"gente":[]}');
   const linha = async f => db.prepare('SELECT fone, st, t, v FROM f2 WHERE fone = ?').get(f);
   const volta = (f, min) => { const r = db.prepare('SELECT v FROM f2 WHERE fone = ?').get(f); const P = JSON.parse(r.v); P.tSim -= min * 60000; db.prepare('UPDATE f2 SET t = t - ?, v = ? WHERE fone = ?').run(min * 60000, JSON.stringify(P), f); for (const x of M.msgs) x.createdAt = new Date(Date.parse(x.createdAt) - min * 60000).toISOString(); };
-  return { env, M, kv, db, fila, linha, volta }; }
+  return { env, M, kv, db, fila, linha, volta, opt }; }
 const FT = '5531997640836', FC = '5511988887777';   // número de teste · número de cliente (de mentira)
 const ev = (fone, txt, tipo = 'text') => ({ type: 'message_received', author: { type: 'usuario' }, chatId: fone, sessionId: 'sid1', conversationId: 'a'.repeat(24), contactName: 'Jose Teste', message: { type: tipo, mensagem: txt } });
 const cli = (m, fone, txt, tipo) => { m.M.msgs.push({ autor: 'usuario', createdAt: new Date().toISOString(), mensagem: { type: tipo || 'text', mensagem: txt } }); return W.trata(m.env, ev(fone, txt, tipo)); };
@@ -229,7 +238,29 @@ const aceitos = m => m.fila().aceitos || [];
   R = monta(); await R.window.dinsZrOrdem(hZ, FC, 's', 'c', 'Jose', '52998224725', 'New Corban', null, 1); T('R pedido comum com juntos continua com juntos1265', R.GM.auto_ordens[hZ].juntos1265 === 1); }
 
 { console.log('S8 — outros casos fora do corte → Chrome');
-  for (const h of [{ idade: 72 }, { esp: 32 }]) { const m = mundo({ html: h }); await cli(m, FT, '52998224725'); T('S8 ' + JSON.stringify(h), m.fila().ordens.length === 1 && !(await m.linha(FT)), m.fila()); } }
+  for (const h of [{ idade: 72 }, { esp: 32 }]) { const m = mundo({ html: h, env: { F2_TODOS: '1' } }); await cli(m, FC, '52998224725'); T('S8 cliente comum sem a chave F2_BANCOS ' + JSON.stringify(h) + ' → Chrome, sem gastar simulação', m.fila().ordens.length === 1 && !(await m.linha(FC)) && !m.M.nc.length, m.fila()); }
+  { const m = mundo({ html: { idade: 45, esp: 32 }, env: { F2_TODOS: '1', F2_BANCOS: '1' } }); await cli(m, FC, '52998224725'); T('S8 invalidez 45 anos (Daycoval) → Chrome', m.fila().ordens.length === 1 && !(await m.linha(FC)) && !m.M.nc.length, m.fila()); } }
+
+{ console.log('S23 — outros bancos pelo New Corban (Stefany 02/12 20:02): C6, invalidez, 71 a 76 anos, troca FACTA → C6');
+  const PP = async (m, f) => JSON.parse((await m.linha(f)).v); const dig = m => m.M.nc.filter(x => x.t === 'digita'); const sim = m => m.M.nc.filter(x => x.t === 'simula');
+  let m = mundo({ html: { esp: 32 }, env: { F3_DIGITA: 'teste' }, opPendente: 0 }); await cli(m, FT, '52998224725'); let P = await PP(m, FT);
+  T('S23 invalidez 66 anos: simula na FACTA de verdade e manda o valor do banco', P.st === 'sim' && P.banco === 'FACTA' && P.lib === '25.258,89' && P.ncSim === 1 && sim(m).length === 1 && sim(m)[0].banco === 'facta' && nossas(m).some(t => /Valor na conta: \*R\$ 25\.258,89\*[\s\S]*108x de \*R\$ 567,34\*/.test(t)), { st: P.st, lib: P.lib, n: sim(m).length });
+  await cli(m, FT, '1'); await W.f2Relogio(m.env); T('S23 invalidez aceitou → digita na FACTA e manda o link', dig(m).length === 1 && dig(m)[0].banco === 'facta' && (await m.linha(FT)).st === 'feito', (await m.linha(FT)).st);
+  m = mundo({ html: { esp: 32, idade: 55 }, env: { F3_DIGITA: 'teste' }, opPendente: 0 }); await cli(m, FT, '52998224725'); P = await PP(m, FT);
+  T('S23 invalidez 55 anos → C6: tabela de invalidez certa (não a de maior valor errada)', P.banco === 'C6' && P.lib === '21.000,50' && sim(m)[0].banco === 'c6' && sim(m)[0].body.client.enrollment.length === 10 && sim(m)[0].body.benefit.benefit_species === 32 && sim(m)[0].body.bank_username === '02267367688_005279', { b: P.banco, lib: P.lib, body: sim(m)[0].body });
+  await cli(m, FT, '1'); await W.f2Relogio(m.env); { const d = dig(m)[0] || {}; const b = d.body || {};
+    T('S23 C6: digitação com os campos do robô para o C6', d.banco === 'c6' && b.offer_token === 'c6-inv' && b.bank_username === '02267367688_005279' && /^(MASCULINO|FEMININO)$/.test(b.client.gender) && b.client.enrollment.length === 10 && b.benefit.registration_number.length === 10 && !!b.payment_benefit && b.payment_benefit.bank_code === b.liberation_account.bank_code && /-c6-901-/.test(b.idempotency_key), b);
+    T('S23 C6: nota e log falam C6, não FACTA', (m.fila().notas || []).some(x => /LINK ENVIADO C6 R\$ 21\.000,50/.test(x.texto)) && !(m.fila().notas || []).some(x => /FACTA/.test(x.texto)), (m.fila().notas || []).map(x => x.texto.slice(0, 60))); }
+  m = mundo({ html: { idade: 75 }, env: { F3_DIGITA: 'teste' }, opPendente: 0 }); await cli(m, FT, '52998224725'); P = await PP(m, FT);
+  T('S23 75 anos → C6 em 60x, tabela normal pela faixa de valor', P.banco === 'C6' && P.prazo === '60' && P.lib === '15.000,25' && sim(m)[0].body.term === 60 && nossas(m).some(t => /60x de \*R\$ 567,34\*/.test(t)) && !nossas(m).some(t => /108x/.test(t)), { prazo: P.prazo, lib: P.lib });
+  m = mundo({ html: { idade: 75 }, env: { F3_DIGITA: 'teste' }, opPendente: 0, c6SoCurta: 48 }); await cli(m, FT, '52998224725'); P = await PP(m, FT);
+  T('S23 75 anos: o banco recusa 60x → tenta o prazo curto (48x)', P && P.st === 'sim' && P.prazo === '48' && sim(m).length === 2, P && { st: P.st, prazo: P.prazo, n: sim(m).length });
+  m = mundo({ html: { idade: 75 }, env: { F3_DIGITA: 'teste' }, c6SemOferta: 1 }); await cli(m, FT, '52998224725'); T('S23 banco sem oferta na simulação → Chrome, sem mandar simulação', m.fila().ordens.length === 1 && !(await m.linha(FT)) && !nossas(m).some(t => /Novo Crédito/.test(t)), { o: m.fila().ordens.length, l: await m.linha(FT) });
+  m = mundo({ env: { F3_DIGITA: 'teste' }, opPendente: 0 }); await cli(m, FT, '52998224725'); m.opt.factaSemOferta = 1; await cli(m, FT, '1'); await W.f2Relogio(m.env); P = await PP(m, FT);
+  T('S23 aceitou e a FACTA não tem oferta → a nuvem digita no C6 (reprovou → C6)', dig(m).length === 1 && dig(m)[0].banco === 'c6' && dig(m)[0].body.offer_token === 'c6-normal' && P.banco === 'C6' && /FACTA não fez/.test(P.trocou || ''), { n: dig(m).length, b: P.banco, t: P.trocou });
+  m = mundo({ env: { F3_DIGITA: '1', F2_TODOS: '1' }, opPendente: 0 }); H(19); await cli(m, FC, '52998224725'); m.opt.factaSemOferta = 1; await cli(m, FC, '1'); T('S23 cliente comum sem a chave F2_BANCOS: FACTA sem oferta → gente (como antes), sem C6', !dig(m).length && (await m.linha(FC)).st === 'gente', (await m.linha(FC)).st); H(10);
+  m = mundo({ html: { esp: 32, idade: 55 }, env: { F2_TODOS: '1', F2_BANCOS: '1', F3_DIGITA: '1' }, opPendente: 0 }); H(19); await cli(m, FC, '52998224725'); T('S23 com a chave F2_BANCOS = 1, cliente comum invalidez 55 anos → simulação do C6', (await m.linha(FC)) && (await PP(m, FC)).banco === 'C6' && nossas(m).some(t => /Novo Crédito/.test(t)), await m.linha(FC)); H(10);
+  m = mundo({ html: { esp: 32 }, env: { F3_DIGITA: 'teste' } }); await cli(m, FT, '52998224725'); m.db.prepare("UPDATE f2 SET st = 'nsim', t = ?1 WHERE fone = ?2").run(Date.now() - 4 * 60000, FT); await W.f2Relogio(m.env); T('S23 simulação que ficou no meio → o relógio devolve o pedido ao Chrome', (await m.linha(FT)).st === 'erro' && m.fila().ordens.some(o => o.cpf === '52998224725'), (await m.linha(FT)).st); }
 
 { console.log('S9 — abaixo de R$ 5 mil: 30 min não digita; aceite depois digita');
   const m = mundo({ html: { margem: '100,00', contrato: 1 }, env: { F3_DIGITA: 'teste' } }); await cli(m, FT, '52998224725'); let r = await m.linha(FT); T('S9 simulou', r && r.st === 'sim', m.fila());
