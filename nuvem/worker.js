@@ -154,7 +154,7 @@ async function f1Roda(env, x) { const t0 = Date.now(); const f = await fcFicha(x
   else if (!(await x.manda(D.txt(nm), 'F1: ' + tr.d))) return false;
   const e1 = await zrApi(env, '/api/vincular_etiquetas', { chatId: String(x.fEnvio), labels_to_add: [D.et], labels_to_remove: [] });
   let e2 = '?'; try { e2 = await nvCard(env, x, F1_ST_SEM, x.nome || f.nome || x.fone); } catch (e) { e2 = 'erro ' + String((e && e.message) || e).slice(0, 50); }
-  let e4 = '?'; try { e4 = await nvNota(env, x, 'RESULTADO: ' + D.nome + ' (' + tr.m + '). Feito: ' + (D.n30 ? 'aviso + texto n30' : 'mensagem de retorno') + ' · etiqueta · card Sem margem · conversa encerrada.'); } catch (e) { e4 = 'erro'; }
+  const e4 = 'sem nota';   /* 02/12 01:15 Stefany: 'não precisa de nota para esses casos que já são encerrados sem possibilidade de negócio' (nvNota fica para as próximas fatias) */
   const e3 = await zrApi(env, '/api/conversa/encerrar', { chatId: String(x.fEnvio) });
   await log(env, 'f1', String(x.fone).slice(-4) + ' fechamento · etiqueta ' + e1 + ' · card ' + e2 + ' · nota ' + e4 + ' · encerrar ' + e3); await x.L('F1: etiqueta ' + e1 + ' · card ' + e2 + ' · nota ' + e4 + ' · encerrar ' + e3);
   x.E.ordem = x.ag; x.E.cpf = '***' + String(x.cpf).slice(-5); x.E.f1 = { t: x.ag, d: tr.d }; return true; }
