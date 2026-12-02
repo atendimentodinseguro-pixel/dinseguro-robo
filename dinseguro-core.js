@@ -104,7 +104,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
       _gSet(k, v); if (SNAP.has(k)) { try { SNAP.set(k, J(v)); } catch (e) {} } };
   } catch (e) {}
 
-  const VERSAO = '15.38';  /* 15.36 (Stefany 01/12 21:18 'todos na janela de 24 h têm que ser resolvidos'): das 21h às 23h o robô responde no Zap quem escreveu e ficou sem resposta nas últimas 24 h (antes só quem escreveu há menos de 2 h); depois das 23h volta a regra das 2 h */
+  const VERSAO = '15.39';  /* 15.36 (Stefany 01/12 21:18 'todos na janela de 24 h têm que ser resolvidos'): das 21h às 23h o robô responde no Zap quem escreveu e ficou sem resposta nas últimas 24 h (antes só quem escreveu há menos de 2 h); depois das 23h volta a regra das 2 h */
   // 13.11 (Stefany 28/11 13:42 'nenhum desses recebeu link… quero que aja na causa… ajuste para ele mesmo reconhecer sozinho'): 16 pedidos ficaram em 'simulação enviada' de 1 a 5 h sem o toque dos 15 min e sem digitar/mandar o link dos 30 min.
   //   CAUSA: um pedido em 'simulada' com a marca de envio (api790T) de uma simulação ANTIGA (cliente pediu outro valor → simulou de novo; ou o envio pela API foi cortado no meio) nunca saía — a API só pega quem não tem a marca —
   //   e o bloco 7.55 dava 'return' nesse pedido A CADA VOLTA (11.19), então o laço logo abaixo (toque de 15 min e '30 min sem resposta → digita + link') nunca rodava para NINGUÉM.
@@ -2300,7 +2300,7 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
     { let ocup1512 = false; let ver1512 = { v: '', t: 0 };
       /* 15.16 (Stefany 01/12 19:26: 'quem digitou, robô ou agente, já coloca uma nota: próximo contato se não responder até tal; já programa os próximos fluxos'): toda nota de LINK ENVIADO traz a programação, e o robô cumpre */
       const hm1516 = t => new Date(t).toTimeString().slice(0, 5);
-      const PROG1516 = t => { const h = new Date(t).getHours(); const t40 = t + 40 * 60000; const p1 = (h >= 8 && new Date(t40).getHours() < 21) ? hm1516(t40) + ' (40 min)' : 'amanhã 09:00'; return 'PROGRAMADO se não assinar nem responder: ' + p1 + ' · amanhã 09:00 · amanhã 15:00 (toques com o link, pelo robô). Cliente respondeu → atendimento normal.'; };
+      const PROG1516 = t => { const h = new Date(t).getHours(); const t40 = t + 40 * 60000; const p1 = (h >= 8 && new Date(t40).getHours() < 21) ? hm1516(t40) + ' (40 min)' : 'amanhã 09:00'; return 'PROGRAMADO se não assinar nem responder: ' + (p1 === 'amanhã 09:00' ? 'amanhã 09:00 · amanhã 15:00' : p1 + ' · amanhã 09:00 · amanhã 15:00') + ' (toques com o link, pelo robô). Cliente respondeu → atendimento normal.'; };
       const ETAPA1512 = (o) => { const e = String(o.estado || ''); const v = o.liberado ? ' R$ ' + o.liberado : ''; const b = o.banco ? ' ' + o.banco : ''; const c4 = String(o.cpf || '').slice(-4);
         if (/^(nova|consultando)$/.test(e)) return 'ASSUMIU — ' + (o.nomeReal || o.nome || 'cliente') + ' mandou o CPF …' + c4 + '; o robô está consultando a margem. Não responder por cima: a simulação sai sozinha em ~1 min.';
         if (/^(simulada|sim_enviada)$/.test(e)) return 'simulação' + v + ' ' + (e === 'simulada' ? 'pronta (saindo)' : 'enviada — esperando o cliente') + '.';
