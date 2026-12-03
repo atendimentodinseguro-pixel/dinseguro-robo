@@ -1,0 +1,459 @@
+# REGRAS POR SITUAÇÃO — ÍNDICE (01/12/2026)
+
+> **Para que serve:** o documento completo `claude/ESTADO-RONDA-AGORA.md` tem 428 trechos (regras numeradas e instruções, um por linha). Aqui eles estão separados pela SITUAÇÃO do atendimento, **copiados palavra por palavra — nada foi resumido nem apagado** (Stefany 01/12 22:19: "todo resumo perdeu coisas que já tinha ensinado").
+> **Como usar:** ler SEMPRE a situação 01 e a 00 (gerais); depois só a situação do caso (o chamado do robô diz o motivo). Uma regra pode aparecer em mais de uma situação. O documento completo continua valendo e é onde as regras novas são escritas; este índice é gerado de novo a partir dele.
+
+| Situação | Quando ler | Trechos | Documento |
+|---|---|---|---|
+| ANTES DE QUALQUER MENSAGEM — vale em todo atendimento | Ler SEMPRE, antes de escrever para qualquer cliente. | 79 | `claude/REGRAS-POR-SITUACAO-01-SEMPRE.md` |
+| CLIENTE NOVO, PEDIR OU ACHAR O CPF | Cliente chegou, clicou no disparo, parou no menu do bot, mandou ou não mandou o CPF. | 38 | `claude/REGRAS-POR-SITUACAO-02-CPF-E-CLIENTE-NOVO.md` |
+| SEM MARGEM, NÃO LOCALIZADO, FORA DO PÚBLICO | A consulta deu sem margem, sem benefício, LOAS, representante, idade, espécie fora, ou não é do nosso público. | 44 | `claude/REGRAS-POR-SITUACAO-03-DESFECHO-NEGATIVO.md` |
+| SIMULAÇÃO, VALOR, PRAZO E OBJEÇÕES | Mandar simulação, cliente pede outro valor ou prazo, tem medo de golpe, quer adiar, compara com concorrente. | 62 | `claude/REGRAS-POR-SITUACAO-04-VENDA-SIMULACAO-OBJECAO.md` |
+| BANCOS, RÉGUA E DIGITAÇÃO | Escolher banco, digitar, banco recusou ou reprovou, tabela, conta, cancelamento. | 125 | `claude/REGRAS-POR-SITUACAO-05-BANCOS-E-DIGITACAO.md` |
+| LINK ENVIADO, ASSINATURA E DOCUMENTO | Link enviado, follow-up do link, cliente diz que assinou ou que o link não abre, banco pede documento. | 68 | `claude/REGRAS-POR-SITUACAO-06-LINK-ASSINATURA-DOCUMENTO.md` |
+| FASE FINAL: DESBLOQUEIO, ANUÊNCIA, AVERBAÇÃO, VIDEOCHAMADA | Cliente assinou e falta desbloquear, confirmar a anuência, averbar, videochamada, ou é benefício novo (data dos 90 dias). | 41 | `claude/REGRAS-POR-SITUACAO-07-FASE-FINAL-DESBLOQUEIO-ANUENCIA.md` |
+| PAGO, PÓS-VENDA E PDF DA CONVERSA | Proposta paga/integrada, confirmar que recebeu, pós-venda, margem que sobrou, PDF da conversa. | 20 | `claude/REGRAS-POR-SITUACAO-08-PAGO-POS-VENDA-PDF.md` |
+| ZAP RESPONDER: NOTA, CARD, ETIQUETA, FAXINA, NUVEM | Tudo que é específico do Zap Responder. | 97 | `claude/REGRAS-POR-SITUACAO-09-ZAP-RESPONDER.md` |
+| SISTEMAS, ABAS, LOGINS, ROBÔ E CHAMADAS | Aba fechada ou deslogada, robô parado ou em versão velha, chamadas do agente, economia de token, avisos. | 81 | `claude/REGRAS-POR-SITUACAO-10-SISTEMAS-ABAS-ROBO.md` |
+| EXTRATO, CONSULTA FLASH E CONFERÊNCIA DE MARGEM | Cliente mandou extrato, dúvida de margem, flash, IN100. | 20 | `claude/REGRAS-POR-SITUACAO-11-EXTRATO-FLASH-MARGEM.md` |
+| RETORNO COMBINADO, HORÁRIO, NÃO MEXER, DESISTIU | Combinou outro dia/hora, cliente desistiu ou pediu para parar, espera do cliente. | 18 | `claude/REGRAS-POR-SITUACAO-12-RETORNO-COMBINADO-NAO-MEXER.md` |
+| PORTABILIDADE E REFINANCIAMENTO | Portabilidade, refin, portabilidade de saída (hoje suspensa no atendimento — ver a regra). | 7 | `claude/REGRAS-POR-SITUACAO-13-PORTABILIDADE-REFIN.md` |
+| AUTORIZAÇÕES PERMANENTES — o que fazer SEM perguntar à Stefany | Antes de mandar qualquer pergunta à Stefany. | 29 | `claude/REGRAS-POR-SITUACAO-14-AUTORIZACOES.md` |
+| REGRAS GERAIS (não couberam numa situação só) | Ler junto com a situação 01 quando o caso não estiver claro. | 36 | `claude/REGRAS-POR-SITUACAO-00-GERAIS.md` |
+
+## Conferência (nenhuma regra ficou de fora)
+
+- Trechos no documento completo: 428 · trechos que aparecem em pelo menos uma situação: 428 · fora: 0
+
+## Onde está cada regra
+
+| Código | Começo da regra | Situações |
+|---|---|---|
+| B002 | > Prioridade 1 da Stefany: **não perder venda por demora.** Prioridade 2: **não gastar Cla… | 01 |
+| B003 | > ⛔ **Não ler a skill vigia-dinseguro além do nome, nem PROMPT-CONTINUACAO, PADRAO-*, ERRO… | 01 |
+| B004 | > ⛔⛔ **NÃO REESCREVER ESTE ARQUIVO** (nem "atualizar o horário"). Só o chat principal mexe… | 01 |
+| B005 | > A entrada escreve só em `claude/ESTADO-CLIENTES.md` (ler antes; 1 linha, só quando a sit… | 01 |
+| B006 | > ⛔ **Nunca apagar documento do projeto** (Stefany 26/11: "não posso perder nada que eu já… | 01, 06 |
+| B008 | > **Regra nº 1:** antes de mandar QUALQUER pergunta à Stefany, conferir esta lista. Está a… | 14, 01 |
+| B009 | **A. Abas, logins e computador**… | 14, 10 |
+| B010 | - Abrir/reabrir **de uma vez** todas as abas que faltarem (regra 89: [ATENDIMENTO], [FOLLO… | 14, 06, 10 |
+| B011 | - **Login em qualquer sistema:** clique REAL em Entrar/Login/Conectar com os dados salvos … | 14, 10 |
+| B012 | - **F5** nas abas fixas do Botmaker para pegar versão nova; Daycoval deslogado → atualizar… | 14, 05, 10 |
+| B013 | - Ronda/agente abre a **própria aba** do Botmaker e fecha no fim (28/11).… | 14, 10 |
+| B014 | - Escolher direto o Chrome do atendimento (029ef019) quando houver vários (05/11).… | 14, 10 |
+| B015 | **B. Robô, nuvem, Zap e tarefas**… | 14, 09, 10 |
+| B016 | - Corrigir a causa no robô/nuvem **na hora**, publicar, testar e conferir a versão nas aba… | 14, 09, 10 |
+| B017 | - Ajustar a configuração do Zap Responder (departamentos do usuário do agente, webhook, re… | 14, 09 |
+| B018 | - Ajustar o **texto** das tarefas agendadas de ronda que já existem quando uma regra mudar… | 14, 10 |
+| B019 | - Desligar/religar o robô do Daycoval para trabalho manual; trazer sugestões de automação … | 14, 05 |
+| B020 | - Silenciar o bot do Botmaker sempre que sair mensagem nossa (regra 97).… | 14 |
+| B021 | **C. Atender o cliente (sem pedir OK)**… | 14 |
+| B022 | - Responder direto, mensagem curta dentro das regras, inclusive sem modelo (pedido de CPF,… | 14, 02, 04, 09 |
+| B023 | - Pedir CPF, extrato, documento (CLT1), conta (bancos_aceitos); mandar simulação, link, /i… | 14, 02, 04, 05, 06, 11 |
+| B024 | - Cliente pediu outro valor com proposta não assinada → fazer a nova nesse valor (a antiga… | 14, 04 |
+| B025 | - Contorno de objeção, retenção, carta de crédito, "fechou com outro" → negociar (22/11, 2… | 14, 04 |
+| B026 | - Fechar e etiquetar pelas regras (sem margem, 07, 01 C, Política interna C6) (regras 16, … | 14, 03, 05, 09 |
+| B027 | - Achar a conta e mandar ao cliente; conta provisória → refazer no mesmo banco (24/11).… | 14, 05 |
+| B028 | **D. Bancos e propostas**… | 14, 05 |
+| B029 | - Conferir status no banco quando quiser (C6 Autorizador, Daycoval, Quali, FACTA/observaçõ… | 14, 05, 09 |
+| B030 | - Digitar pelo robô/API em qualquer banco da régua; banco recusou/reprovou/indisponível/to… | 14, 05 |
+| B031 | - **Anexar documento** (Quali, Daycoval, C6); **averbar no Quali** (Nova tentativa de aver… | 14, 06 |
+| B032 | - **Liberar tabela nova** no New Corban pela regra 51 (comissão igual/maior, ou maior que … | 14, 05 |
+| B033 | - **Cancelar** só nas exceções: Daycoval não assinada com valor diferente (regra 42); C6 n… | 14, 04, 05 |
+| B034 | - Clicar "Gravar Proposta" no Happy (24/11). Simular refin no C6 pelo robô, sem gravar (re… | 14, 04, 05, 13 |
+| B035 | - Consulta flash dentro da regra (1 por cliente a cada 15 dias, 8h–18h; nunca em número de… | 14, 02, 11 |
+| B036 | ⛔ **SÓ PERGUNTAR À STEFANY (fora da lista):** digitar senha, token, código ou reCAPTCHA · … | 14 |
+| B038 | 0. **ABAS (28/11 11:58, autorizado pela Stefany):** a ronda é uma sessão nova e **não enxe… | 10 |
+| B039 | 1. **Velocidade:** o chat principal **não usa mais** `dins_claude_ocupado`. Às 10:34 essa … | 10 |
+| B040 | 2. **Zap: olhar os 5 departamentos** pelo conector (`chat_conversations` list tab `all`). … | 09 |
+| B041 | 3. **"Cliente", "Oi", "Olá", "Bom dia", "Whats" e afins NÃO são nome.** Escrever sem nome.… | 01 |
+| B042 | 4. **Nunca repetir mensagem.** Ler a conversa antes. O CPF é pedido **uma vez só** (12 h).… | 01 |
+| B043 | 5. **Cliente que respondeu "1", "N 1", "opção 1" à nossa simulação ACEITOU aquele valor** … | 04 |
+| B044 | 6. **Valor que o cliente pediu vale exato** (`valorVigia`). Bom senso de margem: quem ganh… | 04 |
+| B045 | 7. **Proposta já em andamento** ("9.36") → não redigitar; responder sobre a proposta que e… | 06 |
+| B046 | 8. **Nunca pedir à Stefany para clicar em Entrar** nem consertar aba: fazer você mesmo (cl… | 10 |
+| B047 | 9. **Humanizar:** primeira resposta rápida, pouca cobrança; no Botmaker um lembrete só. "É… | 01, 06 |
+| B048 | 10. **Cliente com proposta NÃO assinada que pede outro valor** → fazer a nova no valor ped… | 04 |
+| B049 | 11. ⭐ **Cliente que escolheu/assinou um valor MENOR do que o benefício libera** (Stefany 2… | 04, 06 |
+| B050 | 12. **Nuvem do Zap:** espera 5 s antes de responder, não duplica e não pede CPF de quem vo… | 09 |
+| B051 | 13. ⭐ **ECONOMIA DE TOKEN (Stefany 28/11 14:47 "Sim"):** (a) a ronda confere a trava **log… | 05, 10 |
+| B053 | 14. **Daycoval "CPF pendente de aprovação" = o cliente NÃO passa no Daycoval** (Stefany 15… | 02, 05 |
+| B054 | 15. **"Travou um, não trava todos"** (Stefany 15:52): um cliente parado nunca segura a fil… | 10 |
+| B055 | 16. **Nenhum banco da régua faz o cliente** (ex.: invalidez 40–57 anos com Daycoval "pende… | 05 |
+| B056 | 17. **Follow-up humanizado no Zap** (Stefany 28/11 15:07): **só no Atendimento 5** (depart… | 01, 06, 09 |
+| B057 | 19. **Botmaker sem "[Dinseguro]" (Stefany 28/11 16:11 "pode tirar Dinseguro sim"):** desde… | 00 |
+| B058 | 20. ⭐ **Encerramento sem resposta (Stefany 28/11 18:10):** CPF pedido e não veio, simulaçã… | 12 |
+| B059 | 21. ⛔ **Canal de AVISOS (atualizado 28/11 20:40):** (a) com o computador ligado, o robô ma… | 10 |
+| B060 | 18. **Daycoval mudou a tela (28/11):** "UF do Benefício" agora vem preenchido e travado (o… | 05 |
+| B061 | 22. ⭐ **Robô 13.29 (Stefany 28/11 20:54–20:56):** (a) **as cobranças do Zap (AVERBE JÁ / A… | 00 |
+| B062 | 23. ⭐ **Nunca fez empréstimo = margem do salário mínimo (Stefany 28/11 21:47, caso Andre 5… | 04 |
+| B063 | 24. ⛔ **Data da liberação → PDF da conversa, SEMPRE (Stefany 29/11 07:43, 'isso não pode s… | 03, 07, 08 |
+| B064 | 25. ⭐ **Robô e nuvem CHAMAM O AGENTE em tudo que não resolvem sozinhos (Stefany 29/11 08:0… | 09 |
+| B065 | 26. ⭐ **Robô 13.36/13.37 (Stefany 29/11 10:12–10:19):** o CHAMADO (`F.dinsUrgente()`) tamb… | 00 |
+| B066 | 27. ⛔⛔ **CLIENTE PEDE MENOS PARCELAS / PRAZO MENOR (12x, 24x, 36x, 48x, 60x, 72x, 84x, "me… | 04, 10 |
+| B067 | 28. ⛔⛔ **PROMETEU, MANDA NA HORA (Stefany 29/11 10:29: "promete de mandar e não manda acon… | 01 |
+| B068 | 29. ⛔⛔ **SEM TEXTÃO, JEITO DE GENTE (Stefany 29/11 11:01, "Textão igual robô"; caso Tatian… | 01 |
+| B069 | 30. ⭐ **ATÉ 3 AGENTES AO MESMO TEMPO (Stefany 29/11 10:55 "Sim"):** a trava `dins_ronda_lo… | 01 |
+| B070 | 31. ⛔⛔ **CONEXÃO COM O CLIENTE — ATENDER DE ACORDO COM ELE (Stefany 29/11 11:07):** antes … | 01, 03 |
+| B071 | 32. ⭐ **RESPONDEU E AGORA ESPERA O CLIENTE → AVISAR O ROBÔ (robô 13.46, 29/11 12:05; caso … | 03, 10, 11 |
+| B072 | 33. ⛔⛔⛔ **LINGUAGEM DE GENTE SIMPLES — O CLIENTE É LEIGO (Stefany 29/11 12:22, caso Tatian… | 01 |
+| B073 | 34. ⭐ **ZAP: FECHAR E ETIQUETAR É DO ROBÔ (Stefany 29/11 12:14 "passou a janela de 24 hora… | 03, 09 |
+| B074 | 35. ⛔⛔ **RESPOSTA RÁPIDA NUNCA COMO TEXTO (Stefany 29/11 12:37, caso Tatiana: saiu "/golpe… | 01, 04 |
+| B075 | 36. ⭐ **O ROBÔ CHAMA O AGENTE SEMPRE QUE O CLIENTE ESPERA (Stefany 29/11 12:44: "como agor… | 10 |
+| B076 | 37. ⛔ **BENEFÍCIO NOVO (menos de 91 dias de DDB) NUNCA RECEBE COBRANÇA DE DESBLOQUEIO (29/… | 06, 07, 08 |
+| B077 | 38. ⛔ **PROMETEU CONFERIR, CONFERE (29/11 13:08, caso Tatiana "Fiz": o agente disse "vou c… | 01, 06, 10, 12 |
+| B078 | 39. ⛔ **COMBINOU COM O CLIENTE, O ROBÔ NÃO ATROPELA (29/11 14:45, caso Eduardo [número removido]… | 01, 04, 09, 12 |
+| B079 | 40. ⛔⛔⛔ **VIU O PROBLEMA, CONSERTA NA HORA (Stefany 29/11 14:51: "se você sabia do problem… | 01 |
+| B080 | 41. ⛔ **LINK FUNCIONA 24 HORAS, TODO DIA (Stefany 29/11 15:34, caso cliente [telefone removido] Za… | 06, 09 |
+| B081 | 42. ⭐ **PADRÃO DAYCOVAL — PROPOSTA ANTERIOR (Stefany 29/11 17:38):** cliente com proposta … | 05 |
+| B082 | 43. ⭐ **FOLLOW-UP DO LINK É DO SISTEMA (Stefany 29/11 17:39–17:41: "não teve follow-up do … | 06, 09 |
+| B083 | 44. ⭐ **ECONOMIA DE TOKEN (Stefany 30/11 11:21: "em poucos minutos consumiu 2% do limite s… | 05, 10, 12 |
+| B084 | 45. ⭐ **O ROBÔ RESPONDE SOZINHO O QUE É REPETITIVO (Stefany 30/11 11:29 "pode colocar para… | 00 |
+| B085 | 46. ⭐ **ZAP RESPONDE SOZINHO IGUAL AO BOTMAKER (Stefany 30/11 11:41; robô 13.83):** no Zap… | 09 |
+| B086 | 47. ⛔ **NÃO ATROPELAR O SISTEMA NO ZAP (Stefany 30/11 12:12):** depois do "Recebi sua mens… | 01, 09 |
+| B087 | 48. ⏸ **SUSPENSA desde 01/12 16:50 (Stefany: "refinanciamento e portabilidade a gente não … | 03, 13 |
+| B088 | 49. ⛔ (30/11 13:32 — cliente [telefone removido]) Cliente escolheu a OPÇÃO 2 (carência) e a tabel… | 05 |
+| B089 | 50. ⛔ (13.97, 30/11 13:27 — cliente [telefone removido] Zap) Cliente que só agradece/se despede ("… | 03, 09 |
+| B090 | 51. ⭐ **TABELA NOVA DO BANCO — QUANDO O AGENTE PODE LIBERAR (Stefany 30/11 13:34):** o ban… | 05 |
+| B091 | 52. ⭐ **INVALIDEZ 60+ RECUSADA NA FACTA (Stefany 30/11 13:49; robô 14.00):** FACTA recusou… | 05 |
+| B093 | > Os documentos de origem continuam no projeto, inteiros (entre parênteses). Em caso de dú… | 06 |
+| B094 | - **Prazo menor / quitação / juros altos** → regra 27 acima: linha + /inss6 + /inss6a; nun… | 04 |
+| B095 | - **Pergunta da 1ª parcela (antes de assinar)** → duas simulações: 1ª parcela em janeiro e… | 04 |
+| B096 | - **Aceite do bot** (clicou "1️⃣ R$ X") = aceite: digitar direto nessa parcela/prazo, sem … | 04 |
+| B097 | - **Medo de golpe / onde fica o escritório** → **/golpe_medo** (tem o link do endereço; nu… | 04 |
+| B098 | - **Oferta de concorrente** ("parcela reduz depois", "cartão consignado aprovado") → alert… | 04 |
+| B099 | - **Cartão consignado pedido** → está suspenso pelo INSS; avisamos quando liberar. ⛔ Nunca… | 04 |
+| B100 | - **Quer valor acima da margem** → oferecer somar com familiar e empréstimo com veículo em… | 04 |
+| B101 | - **Valor:** vale o que o cliente pediu (regra 6, 28/11) e oferecer o máximo dizendo os do… | 04 |
+| B102 | - **Proposta antiga** (cliente refez valor/conta): ⛔ não cancelar — a antiga fica (28/11, … | 00 |
+| B103 | - **LOAS (87/88):** nunca fazemos. Com margem ≥ R$ 400 → mensagem de "não conseguimos apro… | 03 |
+| B104 | - **Representante legal** (consulta ou extrato) → não fazemos: TAG primeiro (03 A com marg… | 03 |
+| B105 | - **Não Perturbe** (C6 grava e o link nunca sai / FACTA recusa) → Qualibank; invalidez com… | 03, 05, 06 |
+| B106 | - **Bancos:** BMG fora (nem citar o nome). Presença não, por enquanto. 74–76 anos não inva… | 03, 05 |
+| B107 | - **Conta:** o valor cai na MESMA conta em que ele recebe o INSS. "Essa conta não é minha"… | 04, 05 |
+| B108 | - **CNPJ:** só se o cliente pedir, e o do BANCO da proposta dele (56.689.115/0001-90 = Qua… | 05 |
+| B109 | - **Combinar horário:** sempre DUAS sugestões (mesmo dia: +2 h e +3 h; outro dia: 10h ou 1… | 12 |
+| B110 | - **Cliente diz que assinou** → conferir o status real no banco (C6 Autorizador / nuvem ve… | 06 |
+| B111 | - **Desbloqueio** (só AVERBE JÁ, nunca entrante) → linha pessoal + /dsg25a + /dsg25 (`F.di… | 07 |
+| B112 | - **Extrato** que o cliente manda → ABRIR o PDF e conferir a margem antes de liberar link;… | 06, 08, 11 |
+| B113 | - **Dois benefícios da mesma espécie** → usar o mais recente (DDB). Espécies diferentes → … | 03, 11 |
+| B114 | - **Portabilidade de consignado CLT** → não fazemos: informar, mandar o link do privado e … | 03, 13 |
+| B115 | - **Vaga de emprego** → "no momento não estamos contratando; avisamos quando abrir vagas" … | 03 |
+| B116 | - **Vídeo-chamada:** nunca oferecer de cara; ajudar por print; só para quem não consegue m… | 07, 10 |
+| B117 | - **Sem margem / desfecho:** a linha cordial sai primeiro; sem margem termina com a conver… | 03 |
+| B118 | - ⛔ Nunca o nome de usuário do WhatsApp; nunca "SMS"/autorização de consulta; nunca promet… | 01 |
+| B120 | - **Cliente quer deixar para depois** ("amanhã", "mês que vem", "vou pensar", "depois do d… | 04 |
+| B121 | - **NÃO são recusa:** desconfiança, reclamar dos juros, escolher valor menor/"outro valor"… | 03, 05 |
+| B122 | - **Recusas de verdade:** pensão alimentícia → avisa + tag 07 + fecha; acima de 76 anos → … | 03, 05 |
+| B123 | - **Cliente repete o número do menu já com o link na mão** → não é recusa: mensagem curta … | 06 |
+| B124 | - **Banco (régua de 27/11):** não invalidez → **FACTA** (qualquer valor; reprovou → C6 → Q… | 05 |
+| B125 | - **Link:** quem já aceitou → /bn54n; junto com a simulação → /parabens; sempre pela respo… | 04, 05, 06 |
+| B126 | - **C6 pedindo documento** ("AGUARDANDO ENVIO DOC."/"PENDENTE DOCUMENTOS") → pedir NA HORA… | 05, 06 |
+| B127 | - **Qualibank (quali.joinbank.com.br):** desbloqueou → Comandos → Averbar; anuência feita … | 05 |
+| B128 | - **IN100** (DDB entre ~90 e 120 dias): consultar na Quali depois do aceite e antes do lin… | 04, 05, 06, 07, 11 |
+| B129 | - **Desbloqueio travado no gov.br** → ligar no **135** (grátis, seg–sáb 7h–22h) pedindo "d… | 07, 10 |
+| B130 | - **C6 pago** → /22N (só ela) e o robô segue o pós-venda; anuência feita (print "ativo" no… | 05, 07, 08 |
+| B131 | - **Multicorban à mão:** antes de consultar, clicar "Inss" (nunca deixar em flash — flash … | 00 |
+| B133 | - **Qual número é o CPF:** vale o CPF que o bot guardou. Número junto com "PIX", "chave", … | 02 |
+| B134 | - **Sem CPF, mas aceitou/respondeu a simulação** → procurar o CPF pelo telefone (New Corba… | 02, 04 |
+| B135 | - **Não é do INSS** (CLT, servidor, autônomo, "não sou aposentado", sem benefício ativo) →… | 03 |
+| B136 | - **Extrato:** conferir **de qual benefício** ele é e a data. Quem tem dois benefícios: o … | 11 |
+| B137 | - **Flash:** margem numa consulta e sem margem em outra → conferir na flash antes de respo… | 03, 11 |
+| B138 | - **Sem margem** → nunca oferecer portabilidade nem refinanciamento; quem pede portabilida… | 03, 13 |
+| B139 | - **Tags:** nunca tirar tag antiga, só pôr a nova. Nenhuma conversa fechada sem tag. **Rep… | 02, 03 |
+| B140 | - **Cliente que só manda áudio** → pedir para escrever por texto, sem usar a palavra "áudi… | 00 |
+| B141 | - **Tabela nova / bloqueada** (cadeado no New Corban) → sempre perguntar à Stefany antes d… | 05 |
+| B142 | - **"O link não deu certo"** → ⛔ nunca digitar proposta nova. Conferir no banco se a propo… | 06 |
+| B143 | - **"O contrato está de R$ 24 mil"** (proposta de R$ 10 mil) → é o **valor total a pagar**… | 04 |
+| B144 | - **Pergunta se tem que pagar algo para liberar** → não paga nada + alerta de golpe (/golp… | 00 |
+| B145 | - **Respondeu "3" (não desejo)** → nunca digitar; perguntar o motivo (valor, parcela, segu… | 04 |
+| B146 | - **Não lembra de ter pedido nada / clicou "Encerrar agora"** → nenhum empréstimo foi feit… | 04 |
+| B147 | - **Assinou** → ⛔ nunca responder só "agora é aguardar": sempre dizer o próximo passo dele… | 05, 06, 07 |
+| B148 | - **Pós-pagamento:** pago → só a /22N; "já caiu?" respondido com "obrigado", "graças a Deu… | 08 |
+| B149 | - **Daycoval:** status sempre em Minhas Propostas (nunca chutar); "Integrada" → só a /22N,… | 05, 08 |
+| B150 | - **Antes de agir numa resposta curta da Stefany que contradiz o sistema** → confirmar de … | 00 |
+| B151 | - **Tag do pago e do sem margem:** pago com sobra de margem → 01 D + 01 J; pago sem sobra … | 03, 08 |
+| B152 | - **Assinatura pelo celular, qualquer celular:** pode ser o do filho, neto ou de alguém de… | 06 |
+| B153 | - **Margem que sobrou (pós-venda):** margem da consulta (Multicorban/ficha) − parcela do c… | 08 |
+| B154 | - **Antes de enviar:** conferir o texto (nunca "undefined" no lugar do link/valor) e o val… | 00 |
+| B155 | - **Quem já fechou volta pedindo mais** → o teto é a margem TOTAL; mandar só a simulação d… | 00 |
+| B156 | - **Cliente 01 D diz que o dinheiro não caiu** → "vamos consultar no banco e solicitar o r… | 08 |
+| B157 | - **Daycoval fora do ar à noite** (invalidez 40–52) → primeiro a regra 15 (outro banco da … | 05 |
+| B158 | - **Cliente com dificuldade para assinar** (já ajudou com passo a passo e print) → anexar … | 00 |
+| B159 | - **Proposta já digitada e nunca enviada (mesmo CPF)** → pode mandar simulação + link sem … | 02, 05, 06 |
+| B160 | - **"✅ Proposta aprovada! … acessar o link"** é o texto do nosso link, não aprovação do ba… | 06 |
+| B161 | - **Ordem que deu erro no meio** → ⛔ não reenviar inteira (sai repetido): ver na conversa … | 00 |
+| B162 | - **C6 sem margem real** (Autorizador → detalhe → "Valor da margem disponível: 0,00", só c… | 03, 05 |
+| B163 | - Conflito anotado: 15/11 mandava tirar a 01 A no acabamento; 19/11 decidiu **não tirar ta… | 00 |
+| B164 | - **Cliente que já fechou (01 D, pago ou na esteira) volta a escrever** → nunca pedir CPF,… | 07, 08 |
+| B165 | - **C6 com 2 propostas abertas no mesmo CPF → a 3ª é REPROVADA em 1 minuto**, sem motivo (… | 02, 05 |
+| B166 | - **Antes de responder quem volta depois de simulação/link/negociação** → ler o histórico … | 04, 06 |
+| B167 | - **Vários benefícios:** só benefício ATIVO conta; mesmo número em mais de uma linha → o m… | 11 |
+| B168 | - **Horário combinado** (quando ele insistir de novo em deixar para depois): firmar o horá… | 12 |
+| B169 | - **Nome:** nunca o nome de outro cliente na simulação — conferir que o nome da ficha é o … | 01, 04, 05 |
+| B170 | - **Esteira sem pular etapa:** assinatura → desbloqueio → averbação → **anuência** → pós-a… | 07 |
+| B171 | - **Videochamada do banco** (link nuvidio) → mandar com o passo a passo (permitir câmera e… | 05, 07, 10 |
+| B172 | - **Pago e recebeu** → antes da /W40, ver no Multicorban se sobrou margem; sobrou → oferec… | 08 |
+| B173 | - **Bot não é gente:** "[Rômulo Lima👤] Estou analisando…", "logo você será atendido por um… | 00 |
+| B174 | - **Antes de mandar a quem foi mexido há pouco** → reler as últimas mensagens: outra pesso… | 01 |
+| B175 | - **Tabela:** sem pedido do cliente ou da Stefany, nunca tabela com carência ("90 DIAS", "… | 04, 05, 07 |
+| B176 | - **Endereço errado na proposta** → explicar que entrou automático porque ainda não tínham… | 05 |
+| B177 | - **Desbloqueio pelo WhatsApp Web** (sem resposta rápida) → texto à mão: linha pessoal + 1… | 07, 10 |
+| B178 | - **Todo envio só vale depois de ver no chat DO CLIENTE que a mensagem está lá.** Antes de… | 00 |
+| B179 | - **Banco é o da régua:** só muda com motivo real (Não Perturbe, recusa do banco, valor, o… | 05 |
+| B180 | - **Nome:** nome real da consulta ("Seu Genivaldo", "Dona Marcia"). Sem CPF, o nome do Wha… | 02 |
+| B181 | - **Antes de pedir CPF:** olhar Variáveis (campo CPF) → notas → todas as sessões → Propost… | 02 |
+| B182 | - **Multicorban não localiza** → consultar como CPF **e** como matrícula, e conferir o Ful… | 00 |
+| B183 | - **Conversa vazia** (só o card do anúncio, o bot não respondeu) → Executar flow → "Início… | 02 |
+| B184 | - **Pediu para cancelar** ("3 - Cancelar" no /132) → **/n13**, nunca texto livre dizendo q… | 05, 12 |
+| B185 | - **Telefone da proposta = o WhatsApp do atendimento**, nunca o do cadastro do Multicorban… | 05 |
+| B186 | - **Link do C6 não saiu** → antes de trocar de banco, abrir a esteira (Autorizador → Aprov… | 05, 06 |
+| B187 | - **Pede para resolver algo no banco dele** (contrato, conta, desbloqueio no app do banco)… | 05 |
+| B188 | - **Status real antes de falar com o cliente:** C6 → Autorizador (Esteira → Aprovação/Cons… | 00 |
+| B189 | - **REPROVADA — o motivo decide:** "Margem insuficiente" → não refazer em lugar nenhum: re… | 05 |
+| B190 | - **Averbadora do C6 só roda a partir das 07:00:** quem assina de madrugada não é averbado… | 03, 05, 07 |
+| B191 | - **Texto pelo WhatsApp Web:** quebra de linha = Shift+Enter (Enter envia); os emojis 1️⃣ … | 10 |
+| B192 | - **Sistema de consulta fora do ar ou deslogado** → consultar no FullConsig ou na Consulta… | 10 |
+| B193 | - **Ficha do Multicorban:** conferir que o nome e o CPF da ficha são do cliente atendido (… | 05 |
+| B194 | - **Antes de simular, procurar a ÚLTIMA escolha de valor** lendo a conversa de trás para f… | 04 |
+| B195 | - **"Em que conta vai cair?" / "não pediram minha conta, é golpe?"** → desconfiança não é … | 04, 05 |
+| B196 | - **Data de pagamento (só para APROVADO e com DDB de menos de 91 dias):** DDB + 91 dias co… | 07 |
+| B197 | - **Cliente diz que finalizou** → conferir o status antes (nunca cobrar quem já concluiu).… | 06 |
+| B198 | - **Nova condição** (proposta refeita: outro valor, banco ou conta) → a mensagem com os va… | 00 |
+| B199 | - **Conta, complemento da ordem da seção 6** (extrato > flash > a que o cliente informou >… | 05 |
+| B200 | - **Risada, ironia ou deboche = desconfiança, não piada:** responder na hora, acolhendo, s… | 04 |
+| B201 | - **Juros:** taxa de 1,85% ao mês; nunca prometer taxa menor nem citar taxa de outro produ… | 01, 04 |
+| B202 | - **Mensagem padrão (resposta rápida) não se reescreve;** o tempero vai numa mensagem livr… | 00 |
+| B203 | - **Cliente que cancelou a formalização e pede de novo** → refazer no mesmo valor que ele … | 05 |
+| B204 | - **O cliente pode aparecer com outro nome no Botmaker** (quem fala é um parente: "Sofia" … | 00 |
+| B205 | - **Resposta rápida se escolhe pela etapa e se confere pelo CONTEÚDO:** antes de mandar, l… | 00 |
+| B206 | - **Consulta por CPF com várias linhas** → ler TODAS; cada benefício ATIVO de espécie aten… | 02, 11 |
+| B207 | - **Quem mandou a última mensagem:** na lista do Botmaker, ✔/✔✔ = nossa (áudio, imagem e a… | 00 |
+| B208 | - **Cliente com duas propostas aprovadas** → não se comenta com ele; a equipe resolve (ERR… | 00 |
+| B209 | - **Documento do cliente:** mandou frente e verso → linha + /n02; mandou só um lado → pedi… | 06 |
+| B210 | - **Margem que aparece como R$ 648,40 ou R$ 531,30** (salário mínimo antigo/erro do sistem… | 11 |
+| B211 | - **Mesmo número manda o CPF de OUTRA pessoa** (ex.: já tinha proposta da esposa e manda o… | 02 |
+| B212 | - **Não sabe responder** → "Entendi, [Nome]! Vou verificar agora as condições certinhas e … | 00 |
+| B213 | - **Parente que simula** (extrato ou CPF de outra pessoa) é normal: atender pelo CPF/extra… | 02, 04 |
+| B214 | - ⛔ Nunca dizer ao cliente que ele está falando com robô ou que "não é humano" (guias/00-R… | 01 |
+| B216 | - Os números de teste (31 98944-6187, 31 99764-0836, 31 97139-5811 — Rômulo/Stefany testan… | 02 |
+| B217 | - Continua valendo: número de teste nunca gasta consulta flash.… | 02, 11 |
+| B218 | - Os chats PESSOAIS do Rômulo (assunto que não é empréstimo) continuam sem mexer.… | 02 |
+| B220 | - Não mandar modelo/template para ninguém no Zap Responder, nem com a janela de 24 h fecha… | 09 |
+| B221 | - **Única exceção (Stefany 28/11 20:08):** a nuvem usa o modelo `acompanhamento_liberacao_… | 09 |
+| B223 | - Toda resposta tem que parecer de gente: curta, simples, carinhosa, sem termo técnico. O … | 01 |
+| B224 | - Adaptar ao cliente (idade, cidade/UF, jeito que ele escreve), nunca o contrário. Objetiv… | 01 |
+| B225 | - Sempre dar retorno do que está acontecendo; nunca deixar no silêncio. Não sabe agora → "… | 01, 12 |
+| B226 | - 13.03: o robô e a nuvem já mandam esse aviso na hora para tudo que vira 'precisa de gent… | 01, 09, 10 |
+| B227 | - Cliente que voltou numa conversa nova do Zap: a nuvem cumprimenta e o robô reenvia o lin… | 01, 06, 09 |
+| B228 | - ⭐ **Aba fixa "Tarefas agendadas - Claude" (claude.ai, tarefa Ronda imediata).** O script… | 01, 10 |
+| B230 | - ⛔ Nunca navegar, recarregar ou fechar uma aba fixa da Stefany (Botmaker [VIGIA]/[ATENDIM… | 10, 06, 09 |
+| B231 | - A ronda trabalha na **sua própria aba** (regra 0) e fecha só ela no fim.… | 10 |
+| B232 | - **Trava:** SUBSTITUÍDA pela regra 30 (até 3 agentes, dono por cliente).… | 10, 01 |
+| B233 | - **Login** (Stefany 27/11 21:18): senha salva **nunca está vazia** — o JavaScript lê vazi… | 10 |
+| B234 | - **Pedido parado por recusa do banco** (Stefany 27/11 20:50, "nunca repita isso"): "Fora … | 10, 05 |
+| B236 | 1. **Antes de escrever para QUALQUER cliente:** `await F.dinsCtx(h)` e ler as **primeiras … | 01 |
+| B237 | 2. **Pedido em `erro` com "12.70: JÁ TEM PROPOSTA NOSSA" ou "11.28 / JÁ FEZ" NÃO é para de… | 06, 10 |
+| B238 | 3. **Antes de refazer ou trocar de banco:** `await F.dinsJaFez(cpf)` (150 dias).… | 05 |
+| B239 | 4. **Pedido em `digitando` há mais de 5 min:** conferir com `F.dinsJaFez(cpf)` se a propos… | 05 |
+| B240 | 5. **Bot do Botmaker:** `F.dinsBmEnviar` silencia o bot. Se o cliente receber "Bem-vindo d… | 00 |
+| B241 | 6. **Um dono por cliente.** Se `dinsBmEnviar` recusar com "12.60" → parar, não reescrever … | 01 |
+| B242 | 7. **Comprovante de residência não precisa.** É só confirmar no link e fazer a selfie. End… | 00 |
+| B243 | 8. **Daycoval:** aba deslogada → clique REAL em ENTRAR e acessar (sem chamar a Stefany). ⭐… | 05, 10 |
+| B244 | 9. **Zap → documento para o C6:** caminho em `PADRAO-27-11-MANHA-BOT-SILENCIADO-ABAS-PDF-D… | 05, 06, 09 |
+| B245 | 10. **Cuidar do computador:** máquina fraca. Uma aba só por ronda, fechada no fim; foto de… | 10 |
+| B246 | 11. **Chrome reabriu sem as abas fixas do Botmaker** → avisar a Stefany "robô sem as três … | 10 |
+| B248 | 12. **O que olhar:** (a) `chat_conversations` list tab `all` (todas as páginas): conversa … | 09 |
+| B249 | 13. **Como atender no Zap:** ler com `chat_messages` list; áudio no campo `transcription`;… | 09 |
+| B250 | 14. **"Não encontrei benefício" só depois de conferir o FullConsig logado.** Multicorban d… | 09, 10 |
+| B251 | 15. ⛔ **REVOGADO:** pedir "foto do cartão do benefício" ou "número do benefício". Não acho… | 09, 03, 04 |
+| B252 | 16. **Ao citar cliente para a Stefany:** sempre **nome + telefone (55 + DDD + número) + pl… | 09 |
+| B253 | 17. **Banco reprovou → refazer direto no próximo banco**, sem perguntar à Stefany; avisar … | 09, 05 |
+| B254 | 18. **Clientes leigos:** linguagem simples, frases curtas.… | 09, 01 |
+| B255 | 19. **Desistiu e pediu cancelamento:** não insistir; proposta não assinada cancela sozinha… | 09, 05, 12 |
+| B256 | 20. **Prazo depois de APROVADO:** conferir o DDB. Menos de 91 dias → regra do INSS + a dat… | 09, 04, 07 |
+| B257 | 21. **Terminou o bot do Botmaker sem CPF** e ficou em "aguarde um atendente" → pedir o CPF… | 09, 02 |
+| B258 | **Robô em 29/11 14:45: 13.61 (13.52 atalho nunca sai como texto · 13.53–13.56 chama o agen… | 09, 01 |
+| B260 | > "Tem que ser um dos melhores vendedores do mundo… Nosso cliente é muito carente, com mui… | 01 |
+| B261 | 1. **Segurança primeiro:** não paga nada antes; nada é concluído sem a confirmação dele; e… | 01 |
+| B262 | 2. **Entender antes de responder:** qual é a dúvida de verdade? Não está claro → perguntar… | 01 |
+| B263 | 3. **Trazer a solução dele:** parcela menor, outro valor, outra conta, ajuda por print.… | 01 |
+| B264 | 4. **Benefício de fechar agora, sempre honesto:** ⭐ **a liberação sai em até 60 minutos de… | 01 |
+| B265 | 5. **Terminar SEMPRE com uma pergunta ou um passo fácil.** ⛔ Nunca "qualquer coisa me cham… | 01 |
+| B266 | 6. **"Vou pensar / depois" NÃO é fim:** acolher, descobrir o motivo, dar o caminho (`RONDA… | 01, 04 |
+| B267 | 7. ⛔ Sem mentira e sem pressão falsa.… | 01 |
+| B268 | ⛔⛔ **PRAZO — ANTES da aprovação:** "assim que você concluir a assinatura pelo celular, a l… | 01, 04 |
+| B270 | - COMPLETA (seção 5) quando o chamado mostrar `FISCALIZACAO_COMPLETA` (seg–sex 10h, 14h, 1… | 10 |
+| B272 | 1. `list_connected_browsers` → SÓ o Chrome 029ef019 (nunca afa7a10c nem 436ebe2e). Abrir a… | 10 |
+| B273 | 2. Trava (ver acima). Senão `localStorage.dins_ronda_lock = Date.now()`.… | 10 |
+| B274 | 3. Javascript com vários `await`: `(async()=>{… window.__o=…})()`, devolver 'ok' e ler `wi… | 10, 12 |
+| B275 | 4. **Saída:** medição `const L=JSON.parse(localStorage.dins_ronda_log//'[]');L.push({t:Dat… | 10 |
+| B277 | **a) Cliente esperando:** `F.dinsUrgente()` + quem escreveu no Botmaker nos últimos 20 min… | 00 |
+| B278 | - Cliente respondeu ao link com **outra conta** → redigitar com a conta dele (`contaFix = … | 05, 06 |
+| B279 | - **Portabilidade de saída** → a Dinseguro é correspondente; é entre os bancos; ajudar a a… | 13 |
+| B280 | - **Cópia do contrato** → baixar na tela da assinatura; 2ª via no banco.… | 00 |
+| B281 | **b) Ordens paradas ou em erro:** ``` const O=F.dinsAutoVer('x'),ag=Date.now(); Object.ent… | 10 |
+| B282 | - Parada há mais de **15 min** → resolver agora (refazer, trocar de banco, pedir o dado). … | 05 |
+| B283 | - **"gravada, mas o link não apareceu" (C6)** → conferir login do C6; sem link em 10 min →… | 05, 06 |
+| B284 | - **Link pronto e não enviado** → `F.dinsAutoMudar(h,{estado:'link',api879Falhou:0,api879P… | 06 |
+| B285 | - **"Sem margem" suspeito:** menos de 90 dias de DDB e margem zerada → salário mínimo (R$ … | 03 |
+| B286 | - **FullConsig deslogado** → clique REAL em Login na aba fixa (exceção permitida: só o cli… | 10 |
+| B287 | - **Resposta final negativa = desfecho pelo robô:** `F.dinsAutoMudar(h,{estado:'desfecho',… | 03 |
+| B288 | **c) LISTA QUENTE — quem assinou e não recebeu:** `F.dinsListaQuente()` + `F.dinsEsteiraDc… | 06, 07, 08 |
+| B289 | - AVERBE JA e ANUÊNCIA seguem os tempos da tabela acima (28/11 18:09). Os outros status: n… | 05, 06, 07 |
+| B290 | **d) Só com a), b) e c) vazios:** o que venceu em `claude/ESTADO-CLIENTES.md`.… | 00 |
+| B291 | **Congestionado** (mais de 5 esperando): não parar até zerar.… | 10 |
+| B293 | - Todas as conversas com a janela aberta cruzadas com o caderno: sem resposta, mensagem er… | 10, 04, 05 |
+| B295 | - Imagem/print/arquivo/áudio do cliente conta como cliente esperando.… | 01, 05 |
+| B296 | - ⛔ Nunca link para quem já assinou (`F.dinsJaAssinou(h)`); não escrever "link" para quem … | 01, 06 |
+| B297 | - ⛔ Anuência só depois de averbado.… | 01, 07 |
+| B298 | - ⛔ **Valor:** o máximo só para quem nunca mexeu em valor; quem escolheu (clicou, digitou … | 01, 04, 05 |
+| B299 | - ⛔ **Conta:** extrato > consulta flash > conta que o cliente informou > aleatória (Caixa … | 01, 05, 11 |
+| B300 | - ⛔ Cartão RMC/RCC nunca. Vídeo chamada só com ok da Stefany. Nunca pedir código. Nunca ca… | 01, 04, 05, 10 |
+| B301 | - ⛔ Travas do robô (reescrever, nunca contornar): "SMS"; CPF de quem já mandou; "link" sem… | 01, 02, 06, 07, 10 |
+| B302 | - ⛔ Desistiu / sem interesse / sem margem: agradecer uma vez. LOAS: não reabrir.… | 01, 03, 12 |
+| B303 | - Mandar: `await F.dinsCtx(h)` e `F.dinsBmEnviar(h, texto, true)`.… | 01 |
+| B304 | - **Primeira entrega do link sempre pelo robô:** `F.dinsAutoMudar(h,{estado:'link',api879F… | 01, 06 |
+| B305 | - Refazer pelo robô: `F.dinsAutoMudar(h,{estado:'nova',bancoStefany:<banco>,banco:'',propo… | 01, 05, 06 |
+| B306 | - Login: foto + clique REAL em Entrar. Nunca digitar senha, nunca reCAPTCHA.… | 01, 05, 10 |
+| B307 | - Roteiros delicados: `claude/RONDA-ROTEIROS-CASOS-DELICADOS.md`.… | 01, 10 |
+| B308 | - ⛔ Não criar tarefa agendada nova.… | 01, 10 |
+| B309 | - ⛔ **Uma mensagem por vez.**… | 01 |
+| B310 | **14.08 (30/11 14:19 — Susana Cordova, Zap: pedido de CPF saiu 3x no mesmo minuto):** caus… | 01, 02, 09 |
+| B311 | **14.09 + TROCA DE BANCO SEM CONSULTA NOVA (Stefany 30/11 14:28, cliente [telefone removido]):** … | 01, 05 |
+| B312 | **ABA FIXA DO WHATSAPP WEB (Stefany 30/11 14:54):** a aba do WhatsApp Web (WhatsApp Busine… | 01, 10 |
+| B313 | 53. ⛔ **LINK DO C6: CONFERIR O VALOR ANTES DE REENVIAR + CANCELAR AS ANTERIORES (Stefany 3… | 04, 05, 06, 09 |
+| B314 | 54. ⭐ **FUNIL E ETIQUETA ORIENTAM O ROBÔ NO ZAP (Stefany 30/11 16:42, caso Vanda [número removido]… | 02, 06, 09 |
+| B315 | 55. ⛔⛔ **NUNCA DIZER "ESTÁ TUDO CERTO / JÁ ESTÁ EM ANÁLISE" SEM OLHAR O BANCO — DOCUMENTO … | 01, 05, 06 |
+| B316 | 56. ⛔ **RESPOSTA RÁPIDA DO ZAP COM VÍDEO: ARQUIVO LEVE (Stefany 30/11 16:56–17:06, caso Va… | 03, 09 |
+| B317 | 57. **ABAS RECARREGANDO EM LAÇO (Stefany 30/11 16:58):** a aba do Zap recarregava a cada ~… | 10 |
+| B318 | 58. ⭐ **CONTA ALEATÓRIA → PEDIR A CONTA DEPOIS DO DESBLOQUEIO (Stefany 30/11 17:08, caso V… | 05, 07, 09 |
+| B319 | 59. **"O BANCO VAI RETER ALGUM VALOR?" (Stefany 30/11 17:10, caso cliente [telefone removido] Zap)… | 04, 05, 09 |
+| B320 | 60. **BANCOS ACEITOS PARA RECEBER (Stefany 30/11 17:12, caso Vanda que pediu PicPay):** cl… | 05 |
+| B321 | 61. ⛔ **C6 + CONTA ALEATÓRIA DA CAIXA = AGÊNCIA 0001 (Stefany 30/11 17:36):** no C6, a con… | 05 |
+| B322 | 62. ⭐ **TODA MUDANÇA É TESTADA (Stefany 30/11 17:38–17:43, "gostei disso"):** depois de mu… | 10 |
+| B323 | 63. ⭐ **REPROVADA DEPOIS DA ANÁLISE → PRÓXIMO BANCO (Stefany 30/11 17:46, caso Vanda 55679… | 05, 06, 09 |
+| B324 | 64. ⭐ **ANUÊNCIA/DESBLOQUEIO: STATUS VISTO NO BANCO = MANDA NA HORA (Stefany 30/11 17:50, … | 05, 07 |
+| B325 | 65. ⭐⭐ **DAYCOVAL / QUERO MAIS: RENDA SEMPRE R$ 50.000,00 (Stefany 30/11 17:59–18:00, caso… | 05, 09 |
+| B326 | 66. ⭐ **ANUÊNCIA: "EMPRÉSTIMO NÃO ENCONTRADO" NO MEU INSS (Stefany 30/11 18:03, caso Vanda… | 07, 09 |
+| B327 | 67. ⛔ **PROPOSTA FEITA À MÃO → ATUALIZA O PEDIDO DO ROBÔ NA HORA (30/11 18:10, caso Vanda … | 05, 09, 11, 12 |
+| B328 | 68. ⭐ **ZAP: CPF MANDADO PELO CLIENTE SEMPRE SEGUE (robô 14.23, caso cliente [telefone removido])… | 02, 09 |
+| B329 | 69. ⭐ **VALOR MUDOU → FALA TAMBÉM DA PARCELA (Stefany 30/11 18:13, caso cliente [telefone removido]… | 04, 09 |
+| B330 | 70. ⛔⛔ **FASE FINAL (DESBLOQUEIO / ANUÊNCIA) É COM O AGENTE — ROBÔ SÓ CHAMA (robô 14.24, S… | 07, 09, 11 |
+| B331 | 71. ⛔⛔ **DAYCOVAL: ANTES DE COBRAR OU EXPLICAR, O AGENTE CONSULTA A PROPOSTA NO PORTAL (St… | 05 |
+| B332 | 72. ⭐ **PDF DA CONVERSA DO ZAP SAI SOZINHO NA ASSINATURA (robô 14.25, caso Vanda):** o rob… | 06, 08, 09 |
+| B333 | 73. ⭐ **DAYCOVAL: O ROBÔ SABE SE O CLIENTE FORMALIZOU (robôs 14.26/14.27, teste André 8340… | 05 |
+| B334 | 74. ⭐ **FOLLOW-UP DO LINK NO ZAP (robô 14.28, caso cliente [telefone removido] Qualibank):** o t… | 05, 06, 09 |
+| B335 | 75. ⭐ **CHAMADAS DO ROBÔ (robôs 14.30/14.31, Stefany 30/11 19:20):** com 1 agente trabalha… | 10 |
+| B336 | 76. ⭐ **MESMO CLIENTE NAS DUAS PLATAFORMAS (robô 14.34, caso [telefone removido] Shelzia/Fernando… | 00 |
+| B337 | 77. ⭐ **PDF DA CONVERSA NAS DUAS PLATAFORMAS (robôs 14.29–14.33, Stefany 30/11 19:05–19:19… | 08 |
+| B338 | 78. ⭐ **CHAMADOS DO ROBÔ PRIMEIRO + PDF COM O HISTÓRICO TODO (robô 14.38, Stefany 30/11 20… | 08, 10 |
+| B339 | 79. ⭐ **SEM BIOMETRIA NO INSS → DESBLOQUEIO COM LOGIN DO BANCO (Stefany 30/11 20:31, caso … | 05, 06, 07, 09, 10 |
+| B340 | 80. ⛔⛔ **CHAMADA DO AGENTE QUE NÃO FALHA MAIS CALADA (Stefany 30/11 20:35 "não quero mais … | 02, 05, 09, 10 |
+| B341 | 81. ⭐ **RÉGUA DA PORTABILIDADE PELO WHATSAPP WEB (robô 14.44, Stefany 30/11 20:55; caso Is… | 05, 10, 13 |
+| B342 | 82. ⛔ **ASSINOU = O ROBÔ PRECISA SABER (robô 14.45, Stefany 30/11 21:00, caso Fernando 559… | 05, 06, 09 |
+| B343 | 83. ⛔⛔ **MALDADE COM DOCUMENTO: CONFERIR A DATA DO EXTRATO (Stefany 30/11 21:09, caso Clau… | 06, 09, 11 |
+| B344 | 84. ⭐ **SIMULAÇÃO DE REFIN NO C6 = ROBÔ (robô 14.51, ~35 s, Stefany 30/11 21:30 "em breve … | 04, 05, 13 |
+| B345 | 85. ⭐ **DAYCOVAL: ASSINOU DEPOIS DAS 18H → LIBERAÇÃO NO DIA SEGUINTE (Stefany 30/11 22:03,… | 05, 06, 07, 09 |
+| B346 | 86. ⛔ **LEAD QUE PAROU NO MENU DO BOT NUNCA FICA SEM NINGUÉM (robô 14.54, Stefany 30/11 22… | 02 |
+| B347 | 87. 📌 **PENDENTE 01/12 — cliente [telefone removido] (C6 [número removido], R$ 6.03… | 05 |
+| B348 | 88. ⛔⛔ **"ESPERANDO O CLIENTE" SÓ SE A ÚLTIMA MENSAGEM É NOSSA (robô 14.55, Stefany 30/11 … | 10, 12 |
+| B349 | 89. ⭐ **"COMPUTADOR LIGADO" = ABRIR AS 12 ABAS DE UMA VEZ (Stefany 01/12 07:29–07:31):** l… | 03, 10 |
+| B350 | 90. ⭐⭐ **O ATENDENTE AGORA É A MONARA SOUZA (Stefany 01/12 07:47–07:58):** em todo atendim… | 01, 03 |
+| B351 | 91. ⛔⛔ **QUALIBANK ASSINOU → CONFERIR NO QUALI E PEDIR O DOCUMENTO NA HORA (Stefany 01/12 … | 05, 06 |
+| B352 | 92. ⛔⛔ **FACTA "215 – AGUARDA AVERBAÇÃO" COM "BENEFÍCIO BLOQUEADO" = FALTA O DESBLOQUEIO, … | 05, 07 |
+| B353 | 93. ⛔⛔ **MENSAGEM DUPLICADA É ERRO GRAVE + 01 C SEM CPF FECHA (Stefany 01/12 08:44, caso E… | 01, 02, 10 |
+| B354 | 94. ⛔⛔ **DOCUMENTO NO PLÁSTICO / ILEGÍVEL → PEDIR DE NOVO ANTES DE ANEXAR (Stefany 01/12 0… | 05, 06, 09 |
+| B355 | 95. ⭐⭐⭐ **PRIORIDADE DO AGENTE (Stefany 01/12 08:54):** primeiro **quem já está na fase de… | 01 |
+| B356 | ## 96. Fase final — documento ilegível derruba a liberação (01/12, Eduardo e Fernando)… | 06, 07 |
+| B357 | - ANALISAR o documento NA HORA que chega (frente e verso, fora do plástico, inteiro, nítid… | 06 |
+| B358 | - Quali: status "Proposta em Análise - Crivo" + "Baixa qualidade de imagem" + "Análise Doc… | 05 |
+| B359 | - Persuasão na fase final: falar que "o banco pediu" e que é o último detalhe para liberar… | 05, 07 |
+| B360 | - Quando o cliente mandar: anexar e mandar o e-mail para o banco (Quali) → aprova → passar… | 05, 06, 10 |
+| B361 | - Daycoval (Fernando [número removido]): RG reanexado 01/12 09:05 (frente + verso, respondendo NÃO… | 05, 06 |
+| B362 | 97. ⛔⛔ **BOT LIGADO DEPOIS DA APRESENTAÇÃO DA MONARA (Stefany 01/12 09:07, caso Eunice… | 01, 03 |
+| B363 | 98. ⭐⭐ **FASE FINAL NUNCA FICA SEM DONO (Stefany 01/12 09:33 "quem controla, onde está con… | 05, 07 |
+| B364 | 99. ⛔⛔ **CHAT PRINCIPAL NÃO ATROPELA O AGENTE (01/12 09:41, caso Andre [número removido]… | 01, 07, 09, 10 |
+| B365 | 100. ⭐ **SENHA DO GOV.BR / CONTA BLOQUEADA / NÃO CONSEGUE ENTRAR NO MEU INSS (Stefany 01/1… | 05, 07, 09, 10 |
+| B366 | 101. ⛔⛔ **ANUÊNCIA/DESBLOQUEIO: O PADRÃO SAI SEMPRE, PARA TODOS (Stefany 01/12 10:10 "é um… | 05, 07, 09 |
+| B367 | 102. ⛔⛔ **"/ATALHO" ESCRITO PARA O CLIENTE — CAUSA ACHADA E FECHADA (Stefany 01/12 10:42, … | 01, 07 |
+| B368 | 103. ⛔ **SEM MARGEM → NÃO PEDIR EXTRATO (Stefany 01/12 10:55, caso Leonice Botmaker 7RFNYV… | 03, 07, 11 |
+| B369 | 104. ⛔⛔ **ROBÔ NÃO ENTRA EM QUEM JÁ TEM PROPOSTA (Stefany 01/12 11:05 "robô entrando em qu… | 06 |
+| B370 | 105. ⛔⛔ **PÓS-VENDA: /W40 SÓ DEPOIS QUE O CLIENTE CONFIRMA QUE RECEBEU (Stefany 01/12 11:1… | 08, 09 |
+| B371 | 106. ⭐ **NÃO CONSEGUE ENTRAR NO GOV.BR → ORDEM DAS SAÍDAS, COM O NUBANK NO FIM (Stefany 01… | 07, 09, 10 |
+| B372 | 107. ⭐⭐ **DAYCOVAL — ACOMPANHAMENTO ATÉ O PAGAMENTO (Stefany 01/12 11:42 "está sendo acomp… | 05, 07, 08, 09 |
+| B373 | 108. ⛔ **PÓS-VENDA: O AGENTE NÃO ENCERRA, SEGUE O FLUXO (Stefany 01/12 12:01, caso Vanda 5… | 08, 09, 10 |
+| B374 | 109. ⛔⛔⛔ **LINK PRONTO TEM QUE SAIR — VÁRIAS CAMADAS (Stefany 01/12 11:47 "inadmissível… o… | 06 |
+| B375 | 110. ⭐ **FOTO DA MONARA SÓ JUNTO COM A 1ª MENSAGEM NOSSA (Stefany 01/12 11:47, caso Deise … | 01, 02 |
+| B376 | 111. **"NÃO MEXER" NÃO BARRA O PÓS-VENDA (Stefany 01/12 12:35 "corrija o sistema no atendi… | 08, 09, 12 |
+| B377 | 112. ⭐⭐ **SOBROU MARGEM → OFERECER O VALOR EXTRA NO PÓS-VENDA (Stefany 01/12 12:43 "o clie… | 04, 06, 08 |
+| B378 | 113. ⛔⛔ **NOME ERRADO PELA PONTE — "SHELZIA" NO ZAP DO FERNANDO (01/12, 4 vezes 09:55–12:5… | 01, 09 |
+| B379 | 114. ⭐ **PICO (DISPARO) = ATÉ 3 AGENTES JUNTOS (Stefany 01/12 14:32 "sim"):** nuvem versão… | 01, 02, 10 |
+| B380 | 115. ⛔⛔⛔ **PORTEIRO + CARIMBO — FIM DA DUPLICAÇÃO (Stefany 01/12 16:13 "erro grave de dupl… | 01 |
+| B381 | 116. ⛔ **COMPLEMENTOS DO PORTEIRO (robô 14.82–14.84, Stefany 01/12 16:24–16:34):** (a) car… | 01 |
+| B382 | 117. ⛔⛔ **SEM MARGEM / SEM BENEFÍCIO NÃO OCUPA AGENTE (Stefany 01/12 16:46–16:51 "já pedi … | 03, 11 |
+| B383 | 118. ⛔⛔ **CPF: NUNCA PEDIR O QUE A GENTE JÁ TEM (Stefany 01/12 17:14–17:27, casos Macionil… | 02, 03, 04, 09 |
+| B384 | 119. ⭐ **EXTRATO SÓ SEGURA DEPOIS DA CONSULTA (Stefany 01/12 17:28, caso Tânia XIOT0P Botm… | 02, 11 |
+| B385 | 120. ⭐ **ROBÔ FAZ O PADRÃO, AGENTE SÓ O QUE FOGE DO PADRÃO (Stefany 01/12 17:14–17:27 "o r… | 04, 05 |
+| B386 | 121. ⛔⛔ **MULTICORBAN FECHADO = NINGUÉM É DIGITADO (Stefany 01/12 17:48–17:51 "mais de 2 h… | 05, 10 |
+| B387 | 122. ⛔ **PEDIDO DO ZAP SEMPRE COM A MARCA DO ZAP (robô 14.96, 01/12 17:45, Marcio [número removido]… | 04, 05, 09 |
+| B388 | 123. **"NÃO RECONHEÇO" (botão do disparo) = ATENDIMENTO NORMAL (Stefany 01/12 17:44):** se… | 02 |
+| B389 | 124. ⛔⛔ **O ROBÔ SABE O QUE É DELE: ÁUDIO/ARQUIVO → AGENTE NA HORA (Stefany 01/12 17:59, c… | 06, 09 |
+| B390 | 125. ⭐ **CARD DO FUNIL TEM QUE ANDAR (Stefany 01/12 18:00 "não vi a movimentação do card… … | 09 |
+| B391 | 126. ⛔⛔ **AGENTE NO ZAP MANDA TEXTO PELO ROBÔ, NÃO PELO CONECTOR (robô 15.05, Stefany 01/1… | 09 |
+| B392 | 127. ⭐ **NUVEM: BOTÃO DO DISPARO NÃO CHAMA AGENTE (nuvem [número removido], 01/12 18:08):** o cliqu… | 02, 09 |
+| B393 | 128. ⭐ **ZAP: SEM MARGEM ENVIADO TERMINA NO PEDIDO (robô 15.03):** pedido do Zap com retor… | 03, 09 |
+| B394 | 129. ⭐ **PLACAR DO DIA (robô 15.06):** `F.dinsPlacar()` mostra os pedidos do dia: robô soz… | 10 |
+| B395 | 130. 📌 **PENDENTE (item 8):** a intenção `fechar_loas_sem` do Botmaker fecha a conversa ma… | 00 |
+| B396 | 131. **Zap sem margem é do robô do começo ao fim (15.07, 01/12 18:22):** pedido do Zap em … | 03, 09 |
+| B397 | 132. ⛔⛔ **NOTA INTERNA NO ZAP — QUEM ESTÁ ATENDENDO (Stefany 01/12 18:47–18:53, casos Jeov… | 01, 09 |
+| B398 | 133. **Daycoval deslogado (robô 15.11):** o robô só clica em ENTRAR se a senha estiver pre… | 05, 10 |
+| B399 | 134. **Tabelas novas do Quali (01/12 18:40):** liberadas no New Corban 644 (Novo Sem Segur… | 05 |
+| B400 | 135. **Já tem proposta aguardando assinatura = NUNCA oferecer de novo (Stefany 01/12 19:26… | 06, 09 |
+| B401 | 136. **CPF válido não localizado = 07 e fecha (Stefany 01/12 19:28, cliente [telefone removido]… | 02, 03, 09 |
+| B402 | 137. **Link enviado = programação na nota (Stefany 01/12 19:26):** quem mandou o link (rob… | 06 |
+| B403 | 138. ⛔⛔ **SEM MARGEM DO ZAP FECHA EM ~1 MIN E NÃO SE REPETE (Stefany 01/12 19:34 "estou pe… | 03, 09 |
+| B404 | 139. ⭐⭐ **COMBINOU COM O CLIENTE = FICA PROGRAMADO NO ROBÔ (Stefany 01/12 19:40, Rogaciano… | 04, 05, 06, 09, 12 |
+| B405 | 140. ⛔⛔ **FORA DO PÚBLICO = 07 E FECHA, SEM PERGUNTAR (Stefany 01/12 19:56–19:57 "o robô t… | 03, 09 |
+| B406 | 141. ⭐⭐ **TRIAGEM PELO FULLCONSIG, MULTICORBAN SÓ NA DIGITAÇÃO (Stefany 01/12 20:40 "sim")… | 05, 10 |
+| B407 | 142. ⭐ **FULLCONSIG RÁPIDO E SEM TRAVAR (robôs 15.25/15.26, Stefany 01/12 20:51 "tem que t… | 10 |
+| B408 | 143. ⛔⛔ **ZAP: NINGUÉM FICA SÓ COM O "JÁ ESTOU VENDO" (robô 15.31, Stefany 01/12 21:18 "o … | 09 |
+| B409 | 144. 🌙 **DAYCOVAL FECHA À NOITE (Stefany 01/12 21:21 "tem dia que encerra 9, dia que encer… | 05 |
+| B410 | 145. ⛔⛔ **NUNCA DUAS RESPOSTAS NOSSAS SEGUIDAS — PORTEIRO DO ZAP (robô 15.44, Stefany 01/1… | 01, 04, 09 |
+| B411 | 146. ⛔⛔ **"JÁ ESTOU CONSULTANDO" = CRIAR O PEDIDO NA MESMA HORA (Stefany 01/12 21:44 "olha… | 02, 04 |
+| B412 | 147. ⛔⛔ **LER A NOTA E O PEDIDO ANTES DE PERGUNTAR (Stefany 01/12 22:08 "que tipo de pergu… | 01, 03, 05, 06, 09 |
+| B413 | 148. ⭐ **CARD + ETIQUETA + NOTA PARA TODOS (Stefany 01/12 21:37 e 22:03 "sempre… não está … | 09 |
+| B414 | 149. ⭐⭐ **DIGITAÇÃO DIRETO PELO FULLCONSIG × MULTICORBAN (decisão da Stefany 01/12 22:36, … | 05, 10 |
+| B415 | 150. ⛔⛔ **NOTA INTERNA NÃO É MENSAGEM NOSSA (robô 15.52, 01/12 22:42, José Raimundo 556299… | 01, 09 |
+| B416 | 151. ⛔⛔ **FORA DO PÚBLICO QUE VOLTA A ESCREVER = SEM RESPOSTA AUTOMÁTICA (robôs 15.53/15.5… | 03, 09 |
+| B417 | 152. ⛔⛔ **ROBÔ NÃO ENTRA EM ATENDIMENTO DE AGENTE (robô 15.55, Stefany 01/12 22:48 "robô e… | 09 |
+| B418 | 153. ⛔⛔ **CLIENTE ESPERANDO COM CPF JÁ MANDADO = CONSULTA NA HORA (robô 15.56, Stefany 01/… | 02, 09 |
+| B419 | 154. ⛔⛔ **NOTA "LINK ENVIADO" SÓ COM O LINK NA CONVERSA (robô 15.57, Stefany 01/12 22:55 "… | 05, 06, 09 |
+| B420 | 155. ⛔ **ATUALIZAÇÃO DO ROBÔ NÃO PODE CORTAR ENVIO (robô 15.57, 01/12 22:53–23:00):** vári… | 00 |
+| B421 | 156. ⭐⭐ **NOTA + CARD + ETIQUETA: ROBÔ E AGENTE, SEMPRE (Stefany 01/12 22:50 "robô e agent… | 09 |
+| B422 | 157. ⛔ **FECHAR QUEM NÃO TEM POSSIBILIDADE DE NEGÓCIO (Stefany 01/12 22:51):** sem margem,… | 00 |
+| B423 | 158. ⭐⭐ **FORMATO MELHOR PEDIDO PELA STEFANY (01/12 23:01: "todas as ferramentas que temos… | 09 |
+| B424 | 159. ⭐⭐ **FULLCONSIG PELA NUVEM — TESTE APROVADO (01/12 23:23–23:40, Stefany: "vamos tenta… | 07, 09, 10 |
+| B425 | 160. ⭐ **NUVEM — FATIA 1 PUBLICADA SÓ NOS NÚMEROS DE TESTE (02/12 00:20) · SEM MODO SOMBRA… | 02, 09 |
+| B426 | 161. ⭐⭐ **NUVEM — FATIA 1 LIGADA PARA TODOS OS CLIENTES DO ZAP (Stefany 02/12 00:26 "liga … | 09 |
+| B427 | 162. ⭐⭐ **TABELA DA FACTA COM CÓDIGO NOVO — LIBERAR NA HORA, SEM PERGUNTAR (Stefany 02/12 … | 05, 10 |
+| B428 | 163. **FULLCONSIG: NUVEM E CHROME DIVIDEM O MESMO USUÁRIO POR ENQUANTO (Stefany 02/12 09:4… | 09, 10 |
+| B429 |    ⚠ **Erro do chat principal em 02/12 09:41 (regra 99 de novo):** ao reativar os 4 pedido… | 00 |
+| B430 | 164. ⛔⛔ **ROBÔ 15.59 + NUVEM (Stefany 02/12 10:21–10:24 "corrige… isso é urgente"):** (1) … | 09 |
+| B431 | 165. ⭐ **FECHOU COM OUTRA EMPRESA = CONTORNO, NÃO DESPEDIDA (Stefany 02/12 10:23: "quem fe… | 04 |
+| B432 | 166. ⭐ **REGRA NOVA VAI PARA A NUVEM (Stefany 02/12 10:26: "com essa série de regras na nu… | 09 |
+| B433 | 167. ⭐ **PEDIU CARTÃO DE CRÉDITO → MANDA A SIMULAÇÃO DO EMPRÉSTIMO (Stefany 02/12 11:24: "… | 04 |
+| B434 | 168. **JANELA DE 24 H FECHA SEM NINGUÉM AVISAR (Stefany 02/12 11:00–11:21, caso Eduardo… | 04, 05, 07, 09 |
+| B435 | 169. **ROBÔ 15.60–15.63 (02/12 11:05–11:35, "resolver o sistema para o erro não repetir"):… | 00 |
+| B437 | - "facta não tem limite de proposta igual c6; as que não assina cancela automática com o t… | 05, 12 |
+| B438 | - FACTA repetida NÃO é problema: não cancelar, não tratar como erro. O cuidado é só mandar… | 05, 06 |
+| B439 | - C6 continua com limite (regra 53).… | 05, 12 |
+| B440 | - Robô 15.64–15.69 (02/12): valorVigia passa direto (Neivoir); trava anti-repetição no Zap… | 02, 04, 09, 10 |
+| B441 | - Desbloqueio (dsg25a/dsg25) só DEPOIS de o cliente assinar (Rosilene 02/12).… | 07 |
+| B442 | 171. ⛔⛔ **FACTA NO INVALIDEZ SÓ COM 60 ANOS OU MAIS, OU COM MAIS DE 15 ANOS DE DDB (Stefan… | 03, 05, 07 |
+| B443 | 172. ⭐ **NOME DA MÃE QUE NÃO APARECE → "NÃO INFORMADO" (Stefany 02/12 20:14, "quando não t… | 10 |
+| B444 | 173. ⭐ **DAYCOVAL "CPF FORA DA POLÍTICA DE CRÉDITO - 04" = QUERO MAIS TAMBÉM NÃO FAZ (Stef… | 02, 05 |
+| B445 | 174. ⭐ **CLIENTE QUE NÃO QUER O MÁXIMO → PERGUNTAR QUANTO QUER (Stefany 02/12 20:14, "ele … | 04 |
+| B446 | 175. ⭐ **PENSÃO POR MORTE COM FIM DATADO — FACTA "PRAZO DA OPERAÇÃO MAIOR QUE A DATA DE EX… | 03, 04, 05, 11 |
+| B447 | 176. ⛔⛔ **MULTICORBAN DESLOGADO TAMBÉM PARA A DIGITAÇÃO (02/12 21:17, caso Valderez … | 05, 10 |
+| B448 | 177. ⛔ **ROBÔ 15.70 — RETORNO NEGATIVO BARRADO NÃO CONTA COMO ENVIADO (02/12):** sem marge… | 05, 12 |

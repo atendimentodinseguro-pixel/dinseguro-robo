@@ -1,0 +1,168 @@
+# REGRAS POR SITUAÇÃO — SIMULAÇÃO, VALOR, PRAZO E OBJEÇÕES
+
+> **Quando ler:** Mandar simulação, cliente pede outro valor ou prazo, tem medo de golpe, quer adiar, compara com concorrente.
+> Cópia PALAVRA POR PALAVRA de `claude/ESTADO-RONDA-AGORA.md` (a fonte continua sendo ele; nada foi resumido nem cortado). Gerado em 01/12/2026 pelo script `regras_por_situacao.py`. Em caso de dúvida vale o documento completo; regra mais nova vale sobre a mais antiga.
+> 62 trechos nesta situação. O código [Bnnn] é a posição do trecho no documento completo.
+
+
+## (origem) ✅✅✅ AUTORIZAÇÕES PERMANENTES — FAZER SEM PERGUNTAR (Stefany 01/12 09:22–09:26: "como resolve uma vez por todas… nunca mais ficar me reperguntando"; "pega as atualizações todas que eu já passei e coloca aí, eu já passei a autorização")
+
+[B022] - Responder direto, mensagem curta dentro das regras, inclusive sem modelo (pedido de CPF, valor acima da margem, dúvida simples, cliente que voltou) (21/11, 10/11 "o que está no roteiro, fazer direto").
+
+[B023] - Pedir CPF, extrato, documento (CLT1), conta (bancos_aceitos); mandar simulação, link, /inss6+/inss6a, golpe_medo, desbloqueio (dsg25a+dsg25), anuência (anuencia+anuencia2), biometria (0/1/2biometria), videochamada do banco, data do aprovado (regras 27, 64, 79, 92).
+
+[B024] - Cliente pediu outro valor com proposta não assinada → fazer a nova nesse valor (a antiga fica) (28/11). Ordem dela "telefone + banco + valor" autoriza todos os passos daquela digitação (24/11).
+
+[B025] - Contorno de objeção, retenção, carta de crédito, "fechou com outro" → negociar (22/11, 23/11, 24/11).
+
+[B033] - **Cancelar** só nas exceções: Daycoval não assinada com valor diferente (regra 42); C6 não assinadas que não valem mais, antes de mandar o link novo (regra 53, 23/11); conta provisória não assinada (24/11).
+
+[B034] - Clicar "Gravar Proposta" no Happy (24/11). Simular refin no C6 pelo robô, sem gravar (regra 84).
+
+
+## (origem) ⭐⭐⭐ REGRAS DE 28/11 (Stefany) — valem acima do resto deste arquivo
+
+[B043] 5. **Cliente que respondeu "1", "N 1", "opção 1" à nossa simulação ACEITOU aquele valor** → proposta naquele valor e link na hora. Não mandar a do máximo por cima (caso Rivadal).
+
+[B044] 6. **Valor que o cliente pediu vale exato** (`valorVigia`). Bom senso de margem: quem ganha 1 salário mínimo e já fez proposta da margem toda não tem margem para outra (caso Consuelo).
+
+[B048] 10. **Cliente com proposta NÃO assinada que pede outro valor** → fazer a nova no valor pedido sem perguntar à Stefany (autorizado 28/11 11:58): `F.dinsAutoMudar(h,{estado:'nova',bancoStefany:<banco>,banco:'',proposta:'',link:'',erro:'',ficha:null,tMc:0,chk936:Date.now(),valorVigia:<v>,valorBot:<v>,jaFezOk:1,aceite:true,aceitouSim:1,adotada887:0})`. A antiga fica, sem cancelar. Conferir 30 s depois que não voltou para a antiga.
+
+[B049] 11. ⭐ **Cliente que escolheu/assinou um valor MENOR do que o benefício libera** (Stefany 28/11 12:41, caso Rivadal: assinou R$ 25.210,63 e o máximo é R$ 53.619,36): na próxima mensagem a ele, **confirmar com carinho se fica com o valor que fez ou se quer o máximo**, dizendo **os dois valores** (valor na conta e parcela de cada um), e terminar perguntando qual prefere. Nunca empurrar; é uma oportunidade que ele talvez não saiba que tem.
+
+
+## (origem) ⭐⭐⭐ REGRAS DE 28/11 TARDE (Stefany 15:52–16:05) — robô 13.15 / 13.16
+
+[B062] 23. ⭐ **Nunca fez empréstimo = margem do salário mínimo (Stefany 28/11 21:47, caso Andre 55 [telefone removido]):** cliente **sem nenhum empréstimo no Multicorban e no FullConsig** e com margem menor que R$ 567,35 → o salário do Multicorban está errado: **considerar a MAIOR margem, a do salário mínimo 2026 (R$ 1.621 → parcela R$ 567,34, 108x)**. ⛔ **Não citar isso para o cliente.** Fora: LOAS, auxílio-acidente (94/36), representante, 2+ benefícios. O robô 13.31 faz sozinho na consulta; caso que passou → refazer com `valorVigia`/parcela 567,34.
+
+[B066] 27. ⛔⛔ **CLIENTE PEDE MENOS PARCELAS / PRAZO MENOR (12x, 24x, 36x, 48x, 60x, 72x, 84x, "menos vezes") — Stefany 21/11 e 25/11, reforçado 29/11 10:25 (teste Tatiana: a ronda ofereceu 84/72/60x e depois aceitou 24x — ERRADO):** ⛔ **nunca oferecer, simular nem calcular prazo menor, e nunca perguntar "em quantas vezes".** Prazo = o máximo da idade (108x). Resposta padrão, nesta ordem: (1) linha curta — fazemos no prazo máximo porque garante o maior valor hoje, mas ele não fica preso: pode adiantar parcelas ou quitar antes com desconto dos juros (direito por lei); (2) **/inss6**; (3) **/inss6a**. Pelo robô: `F.dinsFilaVigia({hash, acao:'fase_msg', quem:'robo', permitido:true, forcar:true, linha:'<linha>', atalhos:['/inss6','/inss6a|1']})`. Não dizer "não dá". Detalhes: `claude/PADRAO-PRAZO-MENOR-CONVENCER-MAXIMO-21-11.md`.
+
+[B074] 35. ⛔⛔ **RESPOSTA RÁPIDA NUNCA COMO TEXTO (Stefany 29/11 12:37, caso Tatiana: saiu "/golpe_medo" escrito — "não cometa mais esses erros"):** atalho (/golpe_medo, /inss6, /bn54n…) só sai pela **fila**: `F.dinsFilaVigia({hash, acao:'fase_msg', quem:'vigia', linha:'<1 linha>', atalhos:['/golpe_medo'], forcar:true, permitido:true})` — nunca em `dinsBmEnviar`, nunca no `texto`, nunca no Zap (no Zap não existe atalho: mande o conteúdo de verdade). O robô 13.52 recusa texto que é só um atalho. Depois de mandar, confira na conversa que saiu o CONTEÚDO (não o "/atalho"); se saiu escrito, avise a Stefany na hora (a aba fixa [VIGIA] pode estar com robô velho → ela aperta F5).
+
+[B078] 39. ⛔ **COMBINOU COM O CLIENTE, O ROBÔ NÃO ATROPELA (29/11 14:45, caso cliente [telefone removido] Zap: combinou R$ 10 mil para amanhã à tarde e às 13:37 o robô mandou de novo a simulação de R$ 43 mil):** o robô 13.61 não manda simulação, toque de simulação nem digita sozinho quando o agente conversou com o cliente 10 min+ depois de o pedido ser criado, ou quando tem retorno combinado. Cliente pediu outro valor → `F.dinsAutoMudar(h,{valorPedidoCli:<valor>})`; combinou outro dia → `F.dinsRetorno(h,'<data>','<motivo>')`. Para o robô seguir com um pedido novo, crie o pedido (`dinsAutoCpf`) DEPOIS de conversar.
+
+
+## (origem) ⭐⭐ REGRAS DE ATENDIMENTO ANTIGAS QUE CONTINUAM VALENDO (resumo feito em 29/11 a pedido da Stefany: "não quero perder as instruções antigas")
+
+[B094] - **Prazo menor / quitação / juros altos** → regra 27 acima: linha + /inss6 + /inss6a; nunca oferecer prazo menor (PADRAO-PRAZO-MENOR-CONVENCER-MAXIMO-21-11, PADRAO-QUITACAO-ANTECIPADA). **Invalidez abaixo de 60 anos: só 108x**; valor pequeno → tentar no mínimo R$ 5 mil, ideal R$ 10 mil+ (PADRAO-INVALIDEZ-60-108X-VALOR-MINIMO-25-11).
+
+[B095] - **Pergunta da 1ª parcela (antes de assinar)** → duas simulações: 1ª parcela em janeiro e 1ª parcela em abril. ⛔ Nunca a palavra "carência". **Opção 2 escolhida = digitar COM carência** (PADRAO-SIMULACAO-DUAS-OPCOES-CARENCIA, PADRAO-CARENCIA-NUNCA-SEM-CARENCIA-23-11).
+
+[B096] - **Aceite do bot** (clicou "1️⃣ R$ X") = aceite: digitar direto nessa parcela/prazo, sem simular de novo. **Banco liberou mais com a mesma parcela** → linha curta ("mantivemos a parcela e aumentamos o valor") + link como APROVADO (/bn54n), sem reconfirmar (PADRAO-ACEITE-DO-BOT-DIGITA-DIRETO-22-11).
+
+[B097] - **Medo de golpe / onde fica o escritório** → **/golpe_medo** (tem o link do endereço; nunca inventar endereço) + fluxo **⚡ "Vídeo de avaliação"** (PADRAO-GOLPE-E-ESCRITORIO).
+
+[B098] - **Oferta de concorrente** ("parcela reduz depois", "cartão consignado aprovado") → alertar sem falar mal da empresa: portabilidade futura não está no contrato; cartão RMC/RCC está suspenso pelo INSS; aqui tudo está no contrato; terminar chamando para finalizar (PADRAO-OFERTA-FALSA-CONCORRENTE, PADRAO-CONCORRENTE-PARCELA-QUE-REDUZ-27-11). **Diz que fechou com outro** → perguntar quanto ofereceram e tentar melhorar (valor maior / 1ª parcela em abril) antes de desistir.
+
+[B099] - **Cartão consignado pedido** → está suspenso pelo INSS; avisamos quando liberar. ⛔ Nunca RMC/RCC (PADRAO-CARTAO-RMC-RCC-25-11).
+
+[B100] - **Quer valor acima da margem** → oferecer somar com familiar e empréstimo com veículo em garantia, se tiver carro.
+
+[B101] - **Valor:** vale o que o cliente pediu (regra 6, 28/11) e oferecer o máximo dizendo os dois valores (regra 11). ⛔ As regras antigas "faixa de 10 a 20 mil" (23/11) e "sem resposta em 30 min manda o máximo" (24/11) foram SUBSTITUÍDAS pelas de 28/11.
+
+[B107] - **Conta:** o valor cai na MESMA conta em que ele recebe o INSS. "Essa conta não é minha"/conta provisória → achar a conta (extrato > flash), mandar a ele e refazer no mesmo banco (PADRAO-CONTA-PROVISORIA-FLASH-24-11). Documento digital (CNH/RG do celular, print, PDF) é aceito; analisar a foto antes de anexar.
+
+
+## (origem) ⭐⭐ REGRAS ANTIGAS — 2ª PARTE (auditoria 29/11 11:15; origem entre parênteses)
+
+[B120] - **Cliente quer deixar para depois** ("amanhã", "mês que vem", "vou pensar", "depois do dia 16", "quando desbloquear", "90 dias") → nunca "combinado, te aguardo". Nesta ordem: acolher o motivo dele → urgência honesta (o valor garantido é o de **hoje**; margem pode cair, taxa subir, benefício ser bloqueado; "vou tentar, mas não garanto") → a data certa só aparece no banco **depois de assinar** → fechar agora ("o seu link já está pronto, leva uns minutinhos; vamos?"). Horário (2 opções) só se ele insistir DE NOVO (PADRAO-ADIAR-URGENCIA-FECHAR-AGORA-22-11, PADRAO-CLIENTE-ADIA-DATA-VENDER-AGORA-26-11). ⚠ Exceção: no **Atendimento (remarketing) do Zap** não insistir nem fazer follow-up — responde e para (PADRAO-ZAP-RESPONDER-NAO-FORCAR-SEM-FOLLOWUP-26-11).
+
+[B125] - **Link:** quem já aceitou → /bn54n; junto com a simulação → /parabens; sempre pela resposta rápida. Link do C6 às vezes junta propostas do mesmo CPF e às vezes não: cada proposta espera o link dela (REGRAS-BANCO-C6).
+
+[B128] - **IN100** (DDB entre ~90 e 120 dias): consultar na Quali depois do aceite e antes do link; saldo menor → refazer com o saldo; R$ 0 → sem margem. DDB < 90 dias não consulta (robô 10.68–10.72) (PADRAO-IN100-MARGEM-ATUALIZADA-22-11).
+
+
+## (origem) ⭐⭐ REGRAS ANTIGAS — 3ª PARTE (auditoria 29/11, documentos de 7 a 19/11 e guias, lidos um a um; origem entre parênteses)
+
+[B134] - **Sem CPF, mas aceitou/respondeu a simulação** → procurar o CPF pelo telefone (New Corban e FullConsig) antes de pedir. Achou com margem → simulação real, sem pedir dado. Achou sem margem/LOAS/espécie fora → pedir o CPF mesmo assim, para confirmar (o telefone pode ser de outra pessoa). Não achou → pedir uma vez (PADRAO-FOLLOWUP-POS-BLOQUEIO-META-18-11, 00-REGRAS-VIGENTES).
+
+[B143] - **"O contrato está de R$ 24 mil"** (proposta de R$ 10 mil) → é o **valor total a pagar** (as 108 parcelas somadas), que o banco é obrigado a mostrar; o que cai na conta é X. Antes, conferir no New Corban que só existe uma proposta. **Estranha o nome do banco no link** → a Dinseguro é a correspondente autorizada; quem libera é o banco parceiro. **Telefone errado no contrato** → perguntar o número certo (PADRAO-17-11-MANHA-DEMANDA-ALTA, caso Zilma).
+
+[B145] - **Respondeu "3" (não desejo)** → nunca digitar; perguntar o motivo (valor, parcela, segurança) e oferecer outro valor (PADRAO-17-11-TARDE, PADRAO-SIMULACAO-ANTES-DA-DIGITACAO).
+
+[B146] - **Não lembra de ter pedido nada / clicou "Encerrar agora"** → nenhum empréstimo foi feito no nome dele; a mensagem era só um aviso de crédito disponível; nada é feito sem o pedido dele; deixar a porta aberta ("é só mandar um Oi"). Quem mandou CPF/arquivo e depois clicou "Encerrar agora" não desistiu: consultar (PADRAO-17-11-MANHA-DEMANDA-ALTA).
+
+[B166] - **Antes de responder quem volta depois de simulação/link/negociação** → ler o histórico COMPLETO, inclusive "Ver sessões anteriores" e as **notas** do contato. O CPF pode estar no campo CPF das Variáveis ou numa nota; escolha de valor registrada em nota antiga vale (PADRAO-REGRAS-12-11-NOITE, PADRAO-REGRAS-12-11-2026, casos Ester e Josias).
+
+[B169] - **Nome:** nunca o nome de outro cliente na simulação — conferir que o nome da ficha é o da conversa antes de mandar (PADRAO-REGRAS-12-11-2026, erro 110 Fabiano/Josias).
+
+[B175] - **Tabela:** sem pedido do cliente ou da Stefany, nunca tabela com carência ("90 DIAS", "+90d Car") nem ILETRADO; entre as que sobram, a que libera mais (PADRAO-REGRAS-11-11-2026).
+
+[B194] - **Antes de simular, procurar a ÚLTIMA escolha de valor** lendo a conversa de trás para frente (os botões do bot ficam por último e escondem a escolha). "Outro valor"/"Simular outro valor" = ele recusou o valor que viu: nunca mandar o mesmo de novo. Clicou "Outro valor" e não disse qual → perguntar o valor ou a parcela (REGRA-VALOR-ESCOLHIDO-PELO-CLIENTE, caso Rosalda).
+
+[B195] - **"Em que conta vai cair?" / "não pediram minha conta, é golpe?"** → desconfiança não é recusa: abrir a consulta do benefício ATIVO e passar os dados que vêm do INSS (banco, agência com 4 dígitos, conta); explicar que o dinheiro só pode cair na conta do benefício, por isso ninguém precisa pedir + /golpe_medo se preciso. ⛔ Não perguntar em que banco ele recebe quando o dado já está no sistema. Proposta com conta aleatória → não passar dado de banco. Consulta só com banco e agência (cartão magnético) e o cliente reclama da conta → pedir a numeração certa da conta do benefício e refazer. Trocar conta de proposta assinada/aprovada → Stefany (PADRAO-EM-QUE-CONTA-VAI-CAIR, casos Kerliane e Lu).
+
+[B200] - **Risada, ironia ou deboche = desconfiança, não piada:** responder na hora, acolhendo, sem defensiva; linhas curtas de segurança (🔒); tirar a pressão; terminar com 1 seguir / 2 encerrar. Nunca discutir nem repetir a cobrança na mesma mensagem (DECISOES-STEFANY D1–D5, caso Carlos).
+
+[B201] - **Juros:** taxa de 1,85% ao mês; nunca prometer taxa menor nem citar taxa de outro produto (DECISOES-STEFANY J4).
+
+[B213] - **Parente que simula** (extrato ou CPF de outra pessoa) é normal: atender pelo CPF/extrato informado, sem estranhar; a confirmação do nome vai no link (robô 13.45) (guias/00-REGRAS-GERAIS 8.4 e 9.1).
+
+
+## (origem) ⭐⭐ ZAP RESPONDER NA RONDA (27/11 11:51; atualizado 28/11)
+
+[B251] 15. ⛔ **REVOGADO:** pedir "foto do cartão do benefício" ou "número do benefício". Não achou → desfecho `nao_localizado`.
+
+[B256] 20. **Prazo depois de APROVADO:** conferir o DDB. Menos de 91 dias → regra do INSS + a data. 91 ou mais → até 60 minutos. (Antes de aprovado o robô trava data — trava 10.95 — e isso está certo.)
+
+
+## (origem) 0. O OBJETIVO É VENDER (Stefany 26/11 14:22)
+
+[B266] 6. **"Vou pensar / depois" NÃO é fim:** acolher, descobrir o motivo, dar o caminho (`RONDA-ROTEIROS-CASOS-DELICADOS.md`). Desistiu com todas as letras → agradecer uma vez e não insistir.
+
+[B268] ⛔⛔ **PRAZO — ANTES da aprovação:** "assim que você concluir a assinatura pelo celular, a liberação sai em até 60 minutos; eu acompanho e te aviso". ⛔ Nunca "dias úteis", "alguns dias", 90 dias, DDB, bloqueio ou data. App bloqueado antes de assinar → "o app bloqueado não impede a sua proposta: você conclui a assinatura e, assim que o banco aprovar, eu te ajudo, tela por tela. A liberação sai em até 60 minutos. Vamos fazer agora?"
+
+
+## (origem) 5. COMPLETA (10h, 14h, 18h — até 20 min)
+
+[B293] - Todas as conversas com a janela aberta cruzadas com o caderno: sem resposta, mensagem errada, aceite sem digitação, link parado, oportunidade parada. Zap também (todas as abas). A lista quente inteira. Limpar `ESTADO-CLIENTES.md` (só clientes encerrados). Resumo curto à Stefany.
+
+
+## (origem) 6. Regras que nunca falham
+
+[B298] - ⛔ **Valor:** o máximo só para quem nunca mexeu em valor; quem escolheu (clicou, digitou "1"/"N 1"/"opção 1" ou escreveu o valor) é digitado nele — e, se o benefício libera mais, oferecer o máximo dizendo os dois valores (regra 11 de 28/11).
+
+[B300] - ⛔ Cartão RMC/RCC nunca. Vídeo chamada só com ok da Stefany. Nunca pedir código. Nunca cancelar proposta. Nunca nome do banco na simulação.
+
+
+## (origem) REGRAS 53 EM DIANTE (30/11 e 01/12/2026)
+
+[B313] 53. ⛔ **LINK DO C6: CONFERIR O VALOR ANTES DE REENVIAR + CANCELAR AS ANTERIORES (Stefany 30/11 15:44–15:45, caso cliente [telefone removido] Zap):** o C6 junta no MESMO link todas as propostas abertas do mesmo CPF. A Vanda aceitou R$ 25.149,57, recebeu o link e viu R$ 10.151 (uma proposta antiga junto). Antes de mandar/reenviar link do C6: `listar_propostas` pelo CPF no New Corban → se tiver **outra proposta C6 aberta** (Pendente Formalização/assinatura) com outro valor → **cancelar as anteriores que não valem mais** (autorizado: só as NÃO assinadas, "AGUARDA FORM DIG WEB"/"NÃO INICIADO") no Autorizador (Cadastro → Cancelamento de Proposta → motivo 000001 → Confirmar), atualizar no New Corban (nuvem verde) e só então mandar o link, dizendo o valor certo. Proposta já assinada → não cancelar, avisar a Stefany. ⭐ (Stefany 30/11 16:47) **Cliente JÁ ASSINOU uma das propostas → NÃO cancelar a outra** que ficou parada: proposta sem movimentação cancela sozinha. Sempre conferir que o valor do link é o que o cliente combinou por último. Robô 14.12: não manda link do C6 que tenha 2+ propostas abertas do mesmo CPF — para e avisa.
+
+[B319] 59. **"O BANCO VAI RETER ALGUM VALOR?" (Stefany 30/11 17:10, caso cliente [telefone removido] Zap):** resposta padrão: não, o banco não retém nada; o valor da proposta cai inteiro na conta dele. Curto e tranquilo, dizendo o valor.
+
+[B329] 69. ⭐ **VALOR MUDOU → FALA TAMBÉM DA PARCELA (Stefany 30/11 18:13, caso cliente [telefone removido] Zap: de R$ 25.212,49 para R$ 22.060,81):** sempre que o valor mudar, dizer ao cliente quanto a parcela ficou e a diferença por mês (ex.: "antes R$ 567,34, agora cerca de R$ 496 — uns R$ 70 a menos todo mês"). Gerar valor para convencer: dinheiro já aprovado, parcela menor, só falta a selfie. Não sabe a parcela nova exata → calcula pela mesma taxa e fala "cerca de".
+
+[B344] 84. ⭐ **SIMULAÇÃO DE REFIN NO C6 = ROBÔ (robô 14.51, ~35 s, Stefany 30/11 21:30 "em breve vai ter uma demanda alta para isso"; teste Cláudia [número removido]):** não fazer à mão. Na aba do **Autorizador do C6 logada** (aba própria): `dinsC6Refin('<CPF>')` → em ~1–2 min `dinsC6RefinVer('<CPF>')` (vale em qualquer aba). Ele faz Refinanciamento → 0002 Refinanciamento de Carteira → INSS → Digital → CPF → código do cliente → Data Contra Cheque 01/2000 + Obter Margem → Atualizar Lista de Contratos → marca os contratos → parcela = soma das parcelas → Calcular (todas as tabelas, com e sem carência) → escolhe a de **maior comissão** (cadastrada em `dinsC6RefinCom`) ou, sem comissão cadastrada, a de **maior taxa** → lê os Dados da Operação (Valor Cliente = troco). **NUNCA grava** — gravar só com o OK da Stefany. `trocoBaixo: true` (troco < R$ 300, Stefany 30/11 21:44) → não oferecer. Contrato com poucas parcelas pagas quase não dá troco (Cláudia: 0 pagas → R$ 81,70). Detalhes: `PADRAO-C6-AUTORIZADOR-REFIN-30-11`.
+
+[B377] 112. ⭐⭐ **SOBROU MARGEM → OFERECER O VALOR EXTRA NO PÓS-VENDA (Stefany 01/12 12:43 "o cliente que tem mais margem, como a gente faz o follow-up… para todos os clientes quando tem resto de margem"; caso cliente [telefone removido]: margem R$ 567,35, contrato com parcela R$ 225,70 — sobravam R$ 341,65 de parcela, cerca de R$ 15 mil, e a /W40 saiu sem oferecer):** robô 14.75 — quando o cliente pago CONFIRMA que recebeu: calcula a sobra (margem da consulta − parcela do contrato). **Sobra ≥ R$ 40** → antes da /W40 manda: "ainda sobrou margem… cerca de R$ X (sobra × 44) na mesma conta, parcela de até R$ Y — 1️⃣ Quero 2️⃣ Agora não". **Quero** → chama o agente: criar o pedido novo com a parcela da sobra (`dinsAutoCpf` com `valorVigia`), simular e mandar o link (a /W40 espera 2 h). **Agora não** ou 30 min sem resposta → segue a /W40. **Sem resposta** → 1 lembrete da oferta no dia seguinte às 10h. **Sem sobra** → /W40 na hora. Valor sempre "cerca de" até simular. Fernando: oferta mandada 12:5x (cerca de R$ 15.000, parcela até R$ 341,65; responde "QUERO").
+
+[B383] 118. ⛔⛔ **CPF: NUNCA PEDIR O QUE A GENTE JÁ TEM (Stefany 01/12 17:14–17:27, casos cliente [telefone removido] Zap e cliente [telefone removido] Zap — "mandamos o disparo com nome e valor e o robô pediu o CPF"):** ordem do robô antes de pedir CPF: **0º campo "CPF" do contato no Zap** (campo criado 01/12, id 6b0f2e033dada9a6d0eb132d — o CSV de disparo passa a levar o CPF nesse campo; robô 14.93) → 1º New Corban pelo telefone → 2º Botmaker: **Variáveis do chat** + toda a conversa antiga (até 12 meses, pela API; 14.91) → 3º FullConsig pelo telefone → só então pede, 1 vez. CPF escrito de qualquer jeito (ponto, traço, espaço, vírgula, barra) é lido (14.91). CPF com dígito errado: o robô pede de novo NA HORA e não cria pedido; nunca "recebi o seu CPF" para CPF inválido (14.90). **Agente:** antes de pedir CPF no Zap, `dinsReversoTeste(fone)` + campo CPF do contato; nunca pedir sem conferir.
+
+[B385] 120. ⭐ **ROBÔ FAZ O PADRÃO, AGENTE SÓ O QUE FOGE DO PADRÃO (Stefany 01/12 17:14–17:27 "o robô está passando casos que a gente já tinha treinado… triagem, simulação, consulta pela API, digitar… meu objetivo é um sistema autônomo, dentro das regras; o erro é de procedimento, não de comando"):** pergunta aberta (ex.: "quero saber quantos anos" — Tereza) vai para o agente; tudo que é repetitivo (achar CPF, consultar, simular, mandar link depois de 30 min, sem margem, fechar/taguear) é do robô. Cada caso que chegar ao agente e for padrão = ERRO DE PROCEDIMENTO do robô → corrigir no código na hora (não só atender). Fim do dia 01/12: **análise completa do projeto** — tirar duplicados e contradições sem resumir demais e sem perder conteúdo.
+
+[B387] 122. ⛔ **PEDIDO DO ZAP SEMPRE COM A MARCA DO ZAP (robô 14.96, 01/12 17:45, cliente [telefone removido] e cliente [telefone removido], Daycoval: simulação enviada e 2 h sem digitar):** pedido criado pelo agente com `dinsAutoCpf` no hash `ZR0…` ficava sem `zr1251` → o robô procurava a resposta no Botmaker, nunca dava "lido" e não digitava aos 30 min. 49 pedidos estavam assim. Agora o robô marca sozinho (no `dinsAutoCpf` e a cada 30 s).
+
+[B404] 139. ⭐⭐ **COMBINOU COM O CLIENTE = FICA PROGRAMADO NO ROBÔ (Stefany 01/12 19:40, cliente [telefone removido] Zap, FACTA [número removido]: achou a taxa alta, disse que outra empresa oferece menos e combinou mandar amanhã a parcela; nada ficou programado e às 19:38 o robô gravou uma nota errada "LINK ENVIADO 19:01 — 40 min às 19:41"):** robô 15.18 — (a) mensagem do agente pelo `F.dinsZrEnviar` que combina **amanhã** ("combinado", "me manda", "te chamo"…) vira **retorno programado** (amanhã 10:00, ou a hora citada) + nota "🧠 AGENTE — combinado… PROGRAMADO: retorno …"; com retorno combinado o robô NÃO manda simulação nova (13.61), nem cobrança/toque do link (15.16/15.18), e na hora chama o agente; (b) a nota "LINK ENVIADO … PROGRAMADO" só sai para link NOVO na conversa (o toque que reenvia o mesmo link não gera nota). **Agente:** combinou outro horário/dia e mandou pelo conector → registrar à mão: `F.dinsRetorno(h,'<data ISO>','<motivo>')` + nota `chat_send` "note": "🧠 AGENTE HH:MM — combinado …; PROGRAMADO: …". Rogaciano: retorno 02/12 10:00 registrado e nota de correção gravada.
+
+[B410] 145. ⛔⛔ **NUNCA DUAS RESPOSTAS NOSSAS SEGUIDAS — PORTEIRO DO ZAP (robô 15.44, Stefany 01/12 21:50 "CONSERTE"; caso cliente [telefone removido] Zap: agente respondeu 21:45, o chat principal 21:47 e o robô ia mandar a simulação 21:48):** texto ao cliente do Zap sai SEMPRE por `await F.dinsZrEnviar('<id da conversa ou 55DDDnúmero>', '<texto>')` (rodar na aba do Zap ou do Botmaker). Se depois da última mensagem do cliente já saiu mensagem nossa nos últimos 5 min, o robô recusa com "15.44 PORTEIRO… NÃO mande por cima" → **não reescrever, não mandar pelo conector**: esperar o cliente responder (ou os 5 min, se a mensagem anterior estava ERRADA e precisa de correção). O robô também espera 5 min depois que um agente respondeu. Conferir sem enviar: `await dinsZrPorteiroVer('<id da conversa>')`.
+
+[B411] 146. ⛔⛔ **"JÁ ESTOU CONSULTANDO" = CRIAR O PEDIDO NA MESMA HORA (Stefany 01/12 21:44 "olha o que a demora causa"; caso José: mandou o CPF 15:25, o agente respondeu "já estou consultando" 15:35, NÃO criou o pedido e o cliente esperou 6 h, com medo de golpe):** agente que recebe CPF cria o pedido (`F.dinsAutoCpf(h, cpf, nome, 0, false)`) ANTES de dizer que está consultando — ou não diz nada e deixa o robô (que acolhe e consulta sozinho). Robô 15.43: nossa última mensagem "já estou consultando / vou consultar" sem nada depois em 4 min → o cliente volta para a fila do robô.
+
+[B431] 165. ⭐ **FECHOU COM OUTRA EMPRESA = CONTORNO, NÃO DESPEDIDA (Stefany 02/12 10:23: "quem fechou com outra empresa temos que gerar valor para o cliente fazer com a gente"):** caso cliente [telefone removido] (Zap): disse "já assinei contrato, estou aguardando receber dia 10/12" e o agente respondeu "boa sorte / não vou mexer". Certo: mostrar o NOSSO valor (valor na conta + parcela) e perguntar quanto ofereceram lá, para tentar melhorar (valor maior, 1ª parcela em abril). Só parar se ele recusar de novo depois disso (limite da regra 40). Feito 10:24: reaberta a conversa e mandado "aqui o seu benefício libera R$ 25.274,65 na conta, em 108x de R$ 567,34. Quanto te ofereceram lá?".
+
+[B433] 167. ⭐ **PEDIU CARTÃO DE CRÉDITO → MANDA A SIMULAÇÃO DO EMPRÉSTIMO (Stefany 02/12 11:24: "mesmo que peça cartão de crédito mandamos a simulação do empréstimo"):** caso [telefone removido] (Zap): mandou o CPF [CPF removido] em 01/12 19:44 e pediu "cartão de crédito"; o agente respondeu "já estou vendo, inclusive o cartão, te falo em poucos minutos" e NINGUÉM consultou (de novo a regra 146 quebrada). Pedido criado 02/12 11:25. Regra: cliente que pede cartão (de crédito, consignado, RMC/RCC) → consultar e mandar a simulação do empréstimo normal; se citar o cartão, 1 linha: o cartão pelo INSS está suspenso no momento, mas libera dinheiro na conta. ⛔ Nunca oferecer RMC/RCC.
+
+[B434] 168. **JANELA DE 24 H FECHA SEM NINGUÉM AVISAR (Stefany 02/12 11:00–11:21, caso Eduardo de cliente [telefone removido] Zap, Qualibank QUA0003361970 R$ 5.018,39: aprovado, 1º desconto em janeiro, valor programado para cair hoje — a janela fechou 02/12 09:02 e ninguém mandou nada):** causas — (1) fase final não tem lembrete automático (o 15.16 para em Assinou/Desbloqueio/Pago) e o agente só é chamado às 9h; (2) das 21h às 8h40 as abas estavam fechadas; (3) os toques das 9h saem em fila (Rosalina recebeu 09:07). Além disso a aba do Zap travou entre ~10:15 e 11:05 (recarregada; robô 15.60 vigia a aba do Zap). **Proposta aguardando OK da Stefany:** vigia de "janela fechando" — toda conversa com próximo passo (link sem assinar, simulação sem resposta, fase final, aprovado) cuja janela fecha nas próximas 3 h recebe a mensagem da fase ANTES de fechar; janela que fecha de madrugada → até 20:30 da noite anterior; fase final → agente com prioridade e o horário da janela. Lugar certo: nuvem (fatia 4). Eduardo: sem caminho hoje (modelo proibido para cliente, WhatsApp Web parado desde 01/12 ~14h com 53 na fila) — texto pronto entregue à Stefany.
+
+
+## (origem) 170 — FACTA sem limite de propostas (Stefany 02/12 12:48)
+
+[B440] - Robô 15.64–15.69 (02/12): valorVigia passa direto (Neivoir); trava anti-repetição no Zap (CPF 1x/12h, mensagem igual 1x/4h — Dayane); simulação presa no Zap reenviada (13.11); digitação interrompida adota o link da própria operação New Corban; link pronto e não enviado → robô manda sozinho 8h–21h, só se a conversa não tiver outro link de banco.
+
+
+## (origem) REGRAS 53 EM DIANTE (30/11 e 01/12/2026)
+
+[B445] 174. ⭐ **CLIENTE QUE NÃO QUER O MÁXIMO → PERGUNTAR QUANTO QUER (Stefany 02/12 20:14, "ele não quer esse valor, tem que ver quanto ele quer"; caso Willian):** cliente que recusou o valor máximo → não digitar o máximo de novo em outro banco; esperar ou perguntar o valor/parcela que ele quer e simular ESSE valor.
+
+[B446] 175. ⭐ **PENSÃO POR MORTE COM FIM DATADO — FACTA "PRAZO DA OPERAÇÃO MAIOR QUE A DATA DE EXTINÇÃO DO BENEFÍCIO" (Stefany 02/12 16:3x, "ela tem que mandar o extrato de empréstimo para sabermos a data de extinção do benefício"; caso cliente [telefone removido] Botmaker RA86JD5G3WU3AYY4M7H6, espécie 21, FACTA operação 342155 recusada):** pedir o **extrato de empréstimo do Meu INSS tirado hoje**, ler a data de extinção do benefício e simular um prazo que termine antes dela. Cliente que não consegue entrar no Meu INSS → regras 79/100/106 (login pelo banco, senha_gov, Nubank). ⚠ No mesmo dia o robô fez 2 propostas C6 para ela ([número removido] e [número removido]) sem mandar link: não cancelar; decidir depois do extrato.

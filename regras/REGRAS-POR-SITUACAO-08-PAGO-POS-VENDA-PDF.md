@@ -1,0 +1,72 @@
+# REGRAS POR SITUAÇÃO — PAGO, PÓS-VENDA E PDF DA CONVERSA
+
+> **Quando ler:** Proposta paga/integrada, confirmar que recebeu, pós-venda, margem que sobrou, PDF da conversa.
+> Cópia PALAVRA POR PALAVRA de `claude/ESTADO-RONDA-AGORA.md` (a fonte continua sendo ele; nada foi resumido nem cortado). Gerado em 01/12/2026 pelo script `regras_por_situacao.py`. Em caso de dúvida vale o documento completo; regra mais nova vale sobre a mais antiga.
+> 20 trechos nesta situação. O código [Bnnn] é a posição do trecho no documento completo.
+
+
+## (origem) ⭐⭐⭐ REGRAS DE 28/11 TARDE (Stefany 15:52–16:05) — robô 13.15 / 13.16
+
+[B063] 24. ⛔ **Data da liberação → PDF da conversa, SEMPRE (Stefany 29/11 07:43, 'isso não pode ser esquecido'):** todo cliente que recebe a mensagem de aprovado + data da liberação tem o **PDF da conversa baixado** — inclusive quem já recebeu antes. Zap: o robô 13.32 gera sozinho. Botmaker: o chamado (`F.dinsUrgente()`) mostra `BAIXAR_PDF_CONVERSA` até baixar (⋮ → Baixar conversa → cada sessão) e marcar `F.dinsPdfOk(h)`. ⚠ O Botmaker só baixa sessão **concluída**: se a sessão com a mensagem da data ainda estiver aberta, baixar as concluídas e voltar quando ela fechar (só marcar `dinsPdfOk` com a sessão da data baixada).
+
+[B076] 37. ⛔ **BENEFÍCIO NOVO (menos de 91 dias de DDB) NUNCA RECEBE COBRANÇA DE DESBLOQUEIO (29/11 13:10, caso Rivadal: recebeu a data ontem e hoje às 8h o robô mandou "só falta o desbloqueio"):** robô 13.58 pula a cobrança de desbloqueio (Botmaker e Zap) de quem está marcado em `F.dinsAprovado90(h)`, está em "desbloq. entrante" ou tem DDB < 91 dias. Mandou a data → marcar `F.dinsAprovado90(h)` sempre.
+
+
+## (origem) ⭐⭐ REGRAS DE ATENDIMENTO ANTIGAS QUE CONTINUAM VALENDO (resumo feito em 29/11 a pedido da Stefany: "não quero perder as instruções antigas")
+
+[B112] - **Extrato** que o cliente manda → ABRIR o PDF e conferir a margem antes de liberar link; vale o extrato (PADRAO-EXTRATO-DE-EMPRESTIMO-CONFERIR-MARGEM).
+
+
+## (origem) ⭐⭐ REGRAS ANTIGAS — 2ª PARTE (auditoria 29/11 11:15; origem entre parênteses)
+
+[B130] - **C6 pago** → /22N (só ela) e o robô segue o pós-venda; anuência feita (print "ativo" no Meu INSS) → /pos_anuencia.
+
+
+## (origem) ⭐⭐ REGRAS ANTIGAS — 3ª PARTE (auditoria 29/11, documentos de 7 a 19/11 e guias, lidos um a um; origem entre parênteses)
+
+[B148] - **Pós-pagamento:** pago → só a /22N; "já caiu?" respondido com "obrigado", "graças a Deus", "deu certo" ou emoji = CAIU (ler pelo contexto, sem ser literal) → comemoração + /W40 → 30 min (ou quando responder) → /102 + /103. ⛔ Nunca /22N, /W40, /102 e /103 juntos. Caiu com atendente na conversa → faz igual. Disse que não caiu depois do prazo → conferir no banco e avisar a Stefany (PADRAO-POS-PAGAMENTO-CADENCIA, CHECKLIST-FIXO-VIGIA).
+
+[B149] - **Daycoval:** status sempre em Minhas Propostas (nunca chutar); "Integrada" → só a /22N, nunca escrever "já foi pago"; cliente sem conta corrente → pedir a conta onde quer receber (CHECKLIST-FIXO-VIGIA).
+
+[B151] - **Tag do pago e do sem margem:** pago com sobra de margem → 01 D + 01 J; pago sem sobra → 01 D + 01 k. **01 k só para quem contratou**; quem não contratou e está sem margem = 01 I (VARREDURA-CHAT-PROPRIO-17-11, CHECKLIST-FIXO-VIGIA, PADRAO-TAGS-01).
+
+[B153] - **Margem que sobrou (pós-venda):** margem da consulta (Multicorban/ficha) − parcela do contrato pago. Nunca usar a parcela de uma proposta antiga como margem. Valor ≈ parcela × 44 em 108x (ERROS-VIGIA-16-11-TARDE, caso Alessandro).
+
+[B156] - **Cliente 01 D diz que o dinheiro não caiu** → "vamos consultar no banco e solicitar o reenvio; assim que o pagamento for refeito, te aviso". O reenvio é da Stefany: lembrar ela a cada 2 h (8h–20h) até resolver (PADRAO-CLIENTE-01D-QUER-MUDAR-VALOR, caso Jeferson). **Daycoval integrado com conta aleatória / sem conta corrente** → pedir a conta onde quer receber (banco, agência, conta com dígito, corrente ou poupança); o valor é reenviado no dia seguinte (PADRAO-DAYCOVAL-APROVADO-DESBLOQUEIO).
+
+[B164] - **Cliente que já fechou (01 D, pago ou na esteira) volta a escrever** → nunca pedir CPF, nunca consulta nova, nunca "Recebi o seu CPF": responder com o andamento real da esteira (perguntar à Stefany se não souber). Só "ok/obrigado/combinado" não precisa de resposta (PADRAO-01D-PASSA-PARA-VIGIA, caso Jeniffer).
+
+[B172] - **Pago e recebeu** → antes da /W40, ver no Multicorban se sobrou margem; sobrou → oferecer o valor extra para liberar hoje na mesma conta (01 J) (PADRAO-CLIENTE-PAGO-E-VIDEO).
+
+
+## (origem) 3. A FILA (nesta ordem)
+
+[B288] **c) LISTA QUENTE — quem assinou e não recebeu:** `F.dinsListaQuente()` + `F.dinsEsteiraDc()`.
+| Status no banco | Significa | O que fazer |
+|---|---|---|
+| **AGUARDA DESBLOQ. ENTRANTE** | Aprovada; benefício com menos de 91 dias. **Cliente não consegue desbloquear.** | ⛔ NÃO mandar desbloqueio. Uma vez: aprovada + a **data** (DDB + 91 dias, próximo dia útil). Marcar `F.dinsAprovado90(h)`. |
+| **AVERBE JA** (mais de 90 dias de DDB) | Falta desbloquear no Meu INSS | `F.dinsMandaDesbloqueio(h)` (no Zap: passo a passo na mesma conversa). ⭐ Cobrar **30 min** depois, **1 h depois** dessa e **no dia seguinte a partir das 8h** (Stefany 28/11 18:09; no Botmaker o robô 13.21 e no Zap o robô 13.29 fazem sozinhos) |
+| **AGUARDA ANUENCIA** | Falta a anuência | /anuencia + /anuencia2. ⭐ Cobrar **30 min** depois, **1 h depois**, **2 h depois** e **no dia seguinte a partir das 8h** (Stefany 28/11 18:09; Botmaker: robô 13.21; Zap: robô 13.29) |
+| Em análise / averba online | Banco trabalhando | Aguardar; 24 h → Stefany |
+| Documento / vídeo / conta recusada | Falta algo | Pedir (vídeo: perguntar à Stefany) |
+| Pago | Recebeu | Pós-venda (robô) |
+| Recusada / cancelada | Banco recusou | Outro banco |
+
+
+## (origem) REGRAS 53 EM DIANTE (30/11 e 01/12/2026)
+
+[B332] 72. ⭐ **PDF DA CONVERSA DO ZAP SAI SOZINHO NA ASSINATURA (robô 14.25, caso Vanda):** o robô não via que o cliente do Zap tinha assinado (sem régua do Botmaker), então o PDF da assinatura não saía. Agora ele olha a esteira pelo link do pedido. Momentos do PDF: assinatura, mensagem de aprovado + data, pagamento.
+
+[B337] 77. ⭐ **PDF DA CONVERSA NAS DUAS PLATAFORMAS (robôs 14.29–14.33, Stefany 30/11 19:05–19:19):** pasta do dia: MÊS / DIA / NOME - telefone - CPF - Proposta / **Botmaker** (um PDF por sessão — TODAS as sessões — + Arquivos) e **Zap Responder** (PDF + Arquivos). Baixou um, o robô pede o outro. Botmaker: o agente roda numa aba PRÓPRIA (papel vigia): abrir `https://go.botmaker.com/#/chats/<hash>` e `await F.dinsBmBaixarConversa(hash)`; a aba do Zap salva; conferir com `F.dinsBmPdfVer()`. A API do Botmaker só dá arquivos dos últimos 30 dias (o resto fica dentro dos PDFs das sessões).
+
+[B338] 78. ⭐ **CHAMADOS DO ROBÔ PRIMEIRO + PDF COM O HISTÓRICO TODO (robô 14.38, Stefany 30/11 20:05–20:06 "sim"):** (a) Caso cliente [telefone removido] (Zap): mandou o RG e ficou ~10 min sem resposta. Causa: a nuvem grátis da Cloudflare tem limite de 1.000 gravações por dia; em 30/11 passou desse limite por volta de 16:15 e parou de guardar os pedidos do robô → a "Ronda imediata" não foi mais disparada (a aba de Tarefas mostrava "último chamado 16:15"); só as rondas de horário fixo rodaram. O limite volta à meia-noite UTC (21:00 de Brasília). (b) Robô 14.38: todo chamado fica anotado no localStorage do Botmaker (`dins_chamados`: nome, fone, conv, k, plat, motivo) e a nuvem é chamada no máximo 1 vez a cada 3 min (gasta menos gravações). (c) A Ronda imediata lê `dins_chamados` na entrada e atende ESSES clientes antes de olhar a fila; Zap olha da 1ª à 3ª página; foto/arquivo do cliente também conta como "esperando". (d) PDF do Zap (robôs 14.38–14.41): junta as conversas do número, da mais antiga à atual, com uma faixa "ATENDIMENTO ANTERIOR · desde dd/mm" separando cada atendimento. Sozinho, o robô junta as conversas que ele já viu desse número (a chave do robô não abre o histórico completo do Zap). Para o histórico INTEIRO (inclusive de meses atrás): o agente pega os ids no conector (`chat_conversations` action `contact_history` da conversa atual) e roda, em qualquer aba do robô, `F.dinsZrHist('<conversa atual>', ['<id1>','<id2>',…])` → a aba do Zap gera e salva o PDF completo na pasta do cliente (Zap Responder) e guarda os ids para os próximos PDFs. Conversa fechada continua baixável depois (testado com o Fernando: 6 atendimentos, 59 mensagens).
+
+[B370] 105. ⛔⛔ **PÓS-VENDA: /W40 SÓ DEPOIS QUE O CLIENTE CONFIRMA QUE RECEBEU (Stefany 01/12 11:12, caso cliente [telefone removido] Zap: /22N às 09:47 e a /W40 saiu sozinha às 11:03 sem ela confirmar):** fluxo novo (robô 14.69): (1) pago → **/22N** (só ela); (2) o cliente tem que confirmar **com todas as letras** que recebeu ("1", "recebi", "caiu", "chegou", "já está na conta") — "obrigada", "ok" ou emoji NÃO valem; (3) sem confirmação → **follow-up da /22N**: 2 h depois, dia seguinte 9h e mais um dia 9h ("o valor do seu empréstimo já caiu na sua conta? 1️⃣ Sim, recebi 2️⃣ Ainda não caiu"); depois do 3º sem resposta → agente confere no banco e fala com ele; (4) confirmou → o agente vê se sobrou margem (valor extra, 10 min) → **/W40** → 30 min ou resposta → **/102 + /103**; (5) disse que NÃO caiu ("3", "ainda não") → para tudo e chama o agente: conferir a proposta no banco (conta/data) e avisar a Stefany para o reenvio. ⛔ Isso substitui a regra antiga "não respondeu → /W40 30 min depois da /22N" e a de "obrigado/graças a Deus = caiu".
+
+[B372] 107. ⭐⭐ **DAYCOVAL — ACOMPANHAMENTO ATÉ O PAGAMENTO (Stefany 01/12 11:42 "está sendo acompanhado pelo robô? de quanto em quanto tempo?"; caso cliente [telefone removido] Zap, [número removido]: confirmou a anuência 10:30, o Daycoval marcou INTEGRADA por volta de 10:58 e a /22N só saiu 11:43, à mão):** como funciona — a aba fixa do Daycoval (Minhas Propostas) é lida pelo robô **a cada 10 min** (status + legado de cada proposta: Pendente Formalização → Formalização Concluída → AVERBA ONLINE / AGUARDA ANUENCIA → INTEGRADA = pago); ver `F.dinsEsteiraDc()` (campo `atualizado` = última leitura). Fase → ação: falta desbloqueio/anuência → padrão (regra 101) · **INTEGRADA → /22N na hora** e começa o pós-venda da regra 105. Furos fechados no robô 14.70: (1) a aba ficava na tela de simulação depois de uma digitação e a leitura parava (10:58–11:45) — agora volta sozinha para Minhas Propostas 5 min depois (só segura com digitação ativa nos últimos 20 min); (2) PAGO de cliente atendido no Zap não tinha como sair pela tela do Botmaker — agora a /22N sai pelo Zap e o pós-venda começa sozinho. Agente: `F.dinsEsteiraDc().atualizado` com mais de 20 min → clicar no menu Minhas Propostas da aba do Daycoval (nunca por endereço).
+
+[B373] 108. ⛔ **PÓS-VENDA: O AGENTE NÃO ENCERRA, SEGUE O FLUXO (Stefany 01/12 12:01, caso cliente [telefone removido] Zap: respondeu "1" (recebi) às 11:47; o agente chamado respondeu "Que alegria… qualquer coisa é só me chamar" e parou; o robô tentou a /W40, que já tinha saído às 11:03 pelo Zap, a trava de repetida 14.60 barrou e o pós-venda TRAVOU):** robô 14.71 — (1) /W40 barrada por já ter saído conta como enviada e o fluxo segue para /102 + /103; (2) o chamado de cliente pago em pós-venda diz "seguir a REGRA 105". **Agente com cliente pago:** confirmou que recebeu → conferir se sobrou margem (oferecer valor extra se tiver) → /W40 → /102 + /103 (no Botmaker pela fila; no Zap o robô manda pela ponte). ⛔ Nunca fechar com "qualquer coisa me chama" antes da /102 + /103.
+
+[B376] 111. **"NÃO MEXER" NÃO BARRA O PÓS-VENDA (Stefany 01/12 12:35 "corrija o sistema no atendimento do Fernando"; caso cliente [telefone removido] Zap: respondeu "1" (recebi) às 12:21, o agente respondeu "Que alegria…" e parou, e a /W40 do robô foi barrada por um "não mexer" que estava na conversa):** robô 14.74 — cliente PAGO que confirmou o recebimento recebe o pós-venda (/W40, /102, /103) mesmo com "não mexer". Fernando: "não mexer" tirado, /W40 saiu 12:36; /102 + /103 em 30 min ou quando ele responder.
+
+[B377] 112. ⭐⭐ **SOBROU MARGEM → OFERECER O VALOR EXTRA NO PÓS-VENDA (Stefany 01/12 12:43 "o cliente que tem mais margem, como a gente faz o follow-up… para todos os clientes quando tem resto de margem"; caso cliente [telefone removido]: margem R$ 567,35, contrato com parcela R$ 225,70 — sobravam R$ 341,65 de parcela, cerca de R$ 15 mil, e a /W40 saiu sem oferecer):** robô 14.75 — quando o cliente pago CONFIRMA que recebeu: calcula a sobra (margem da consulta − parcela do contrato). **Sobra ≥ R$ 40** → antes da /W40 manda: "ainda sobrou margem… cerca de R$ X (sobra × 44) na mesma conta, parcela de até R$ Y — 1️⃣ Quero 2️⃣ Agora não". **Quero** → chama o agente: criar o pedido novo com a parcela da sobra (`dinsAutoCpf` com `valorVigia`), simular e mandar o link (a /W40 espera 2 h). **Agora não** ou 30 min sem resposta → segue a /W40. **Sem resposta** → 1 lembrete da oferta no dia seguinte às 10h. **Sem sobra** → /W40 na hora. Valor sempre "cerca de" até simular. Fernando: oferta mandada 12:5x (cerca de R$ 15.000, parcela até R$ 341,65; responde "QUERO").

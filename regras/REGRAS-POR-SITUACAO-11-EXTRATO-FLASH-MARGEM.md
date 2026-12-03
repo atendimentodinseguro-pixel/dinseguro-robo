@@ -1,0 +1,69 @@
+# REGRAS POR SITUAÇÃO — EXTRATO, CONSULTA FLASH E CONFERÊNCIA DE MARGEM
+
+> **Quando ler:** Cliente mandou extrato, dúvida de margem, flash, IN100.
+> Cópia PALAVRA POR PALAVRA de `claude/ESTADO-RONDA-AGORA.md` (a fonte continua sendo ele; nada foi resumido nem cortado). Gerado em 01/12/2026 pelo script `regras_por_situacao.py`. Em caso de dúvida vale o documento completo; regra mais nova vale sobre a mais antiga.
+> 20 trechos nesta situação. O código [Bnnn] é a posição do trecho no documento completo.
+
+
+## (origem) ✅✅✅ AUTORIZAÇÕES PERMANENTES — FAZER SEM PERGUNTAR (Stefany 01/12 09:22–09:26: "como resolve uma vez por todas… nunca mais ficar me reperguntando"; "pega as atualizações todas que eu já passei e coloca aí, eu já passei a autorização")
+
+[B023] - Pedir CPF, extrato, documento (CLT1), conta (bancos_aceitos); mandar simulação, link, /inss6+/inss6a, golpe_medo, desbloqueio (dsg25a+dsg25), anuência (anuencia+anuencia2), biometria (0/1/2biometria), videochamada do banco, data do aprovado (regras 27, 64, 79, 92).
+
+[B035] - Consulta flash dentro da regra (1 por cliente a cada 15 dias, 8h–18h; nunca em número de teste).
+
+
+## (origem) ⭐⭐⭐ REGRAS DE 28/11 TARDE (Stefany 15:52–16:05) — robô 13.15 / 13.16
+
+[B071] 32. ⭐ **RESPONDEU E AGORA ESPERA O CLIENTE → AVISAR O ROBÔ (robô 13.46, 29/11 12:05; caso Benedito: o agente pediu o extrato às 07:50, o pedido ficou em `erro` e o robô chamou o agente a cada 30 min — rondas vazias, Claude gasto à toa):** sempre que você atender um pedido que estava em `erro`/`com_margem`/`aguarda_extrato`/`alerta` e a próxima ação for do CLIENTE (mandar extrato, CPF, responder), rodar `F.dinsEsperaCliente(h)`. O robô para de te chamar por esse pedido por 6 h; se o cliente escrever, ele chama de novo pelo vermelho/Zap. Chamado e não achou nada para fazer? Descobrir qual pedido chamou (`F.dinsDiario(80)`, linhas "13.05: chamei o Claude") e resolver ou marcar — nunca sair só com "vazio".
+
+
+## (origem) ⭐⭐ REGRAS DE ATENDIMENTO ANTIGAS QUE CONTINUAM VALENDO (resumo feito em 29/11 a pedido da Stefany: "não quero perder as instruções antigas")
+
+[B112] - **Extrato** que o cliente manda → ABRIR o PDF e conferir a margem antes de liberar link; vale o extrato (PADRAO-EXTRATO-DE-EMPRESTIMO-CONFERIR-MARGEM).
+
+[B113] - **Dois benefícios da mesma espécie** → usar o mais recente (DDB). Espécies diferentes → simular os dois.
+
+
+## (origem) ⭐⭐ REGRAS ANTIGAS — 2ª PARTE (auditoria 29/11 11:15; origem entre parênteses)
+
+[B128] - **IN100** (DDB entre ~90 e 120 dias): consultar na Quali depois do aceite e antes do link; saldo menor → refazer com o saldo; R$ 0 → sem margem. DDB < 90 dias não consulta (robô 10.68–10.72) (PADRAO-IN100-MARGEM-ATUALIZADA-22-11).
+
+
+## (origem) ⭐⭐ REGRAS ANTIGAS — 3ª PARTE (auditoria 29/11, documentos de 7 a 19/11 e guias, lidos um a um; origem entre parênteses)
+
+[B136] - **Extrato:** conferir **de qual benefício** ele é e a data. Quem tem dois benefícios: o extrato de um não muda a proposta do outro (caso Jandira). Extrato na página 2 ("Margem para Empréstimo") (00-REGRAS-VIGENTES, PADRAO-17-11-TARDE).
+
+[B137] - **Flash:** margem numa consulta e sem margem em outra → conferir na flash antes de responder. ⛔ Nunca desmentir um "sem margem" que saiu depois da simulação sem ver se foi feita flash (caso Eli). Margem mínima para simular e digitar: **R$ 25** (00-REGRAS-VIGENTES).
+
+[B167] - **Vários benefícios:** só benefício ATIVO conta; mesmo número em mais de uma linha → o mais recente; LOAS (87/88) fica de fora quando há outro consignável (PADRAO-REGRAS-12-11-2026).
+
+[B206] - **Consulta por CPF com várias linhas** → ler TODAS; cada benefício ATIVO de espécie atendida é consultado. Desfecho negativo só depois de olhar todos os ativos — um benefício fora não fecha o cliente se há outro ativo atendido (ERROS-NUNCA-REPETIR, erro 72).
+
+[B210] - **Margem que aparece como R$ 648,40 ou R$ 531,30** (salário mínimo antigo/erro do sistema) → considerar R$ 567,35 (parcela R$ 567,34), salvo se a flash mostrar margem menor (Prompt-Atendimento-Dinseguro, 06/11, casos Amélia e Luiz Henrique).
+
+
+## (origem) ⭐ NÚMEROS DE TESTE: RESPONDER IGUAL CLIENTE — Stefany 28/11 09:25
+
+[B217] - Continua valendo: número de teste nunca gasta consulta flash.
+
+
+## (origem) 6. Regras que nunca falham
+
+[B299] - ⛔ **Conta:** extrato > consulta flash > conta que o cliente informou > aleatória (Caixa 104 / 3880 / 1111131 poupança).
+
+
+## (origem) REGRAS 53 EM DIANTE (30/11 e 01/12/2026)
+
+[B327] 67. ⛔ **PROPOSTA FEITA À MÃO → ATUALIZA O PEDIDO DO ROBÔ NA HORA (30/11 18:10, caso cliente [telefone removido] Zap: o chat principal fez as propostas FACTA à mão, deixou o pedido do robô no C6 antigo e marcado "não mexer" — ela mandou o extrato e perguntou "falta alguma coisa?" e ninguém respondeu):** quem digitar/trocar proposta à mão grava no pedido do robô na mesma hora: `F.dinsAutoMudar(h,{estado:'feito',banco,bancoStefany,proposta,link,liberado,parcela,prazo:'108',erro:''})` (estado 'feito', não 'link_enviado' — senão a 7.01 transforma em erro) e tira o "não mexer" (`F.dinsNaoMexer(h,false)`) assim que o problema que motivou acabar. Conferir com `F.dinsFaseLink1323(link,h)` que o robô enxerga a fase certa.
+
+[B330] 70. ⛔⛔ **FASE FINAL (DESBLOQUEIO / ANUÊNCIA) É COM O AGENTE — ROBÔ SÓ CHAMA (robô 14.24, Stefany 30/11 18:15, caso cliente [telefone removido] Zap: ela já tinha confirmado no Meu INSS e mandado o extrato, e o robô mandou "o desbloqueio deu certo, agora confirme no Meu INSS"):** nos dois atendimentos (Botmaker e Zap) o robô não manda mais o passo a passo nem as cobranças de desbloqueio/anuência. Na hora em que mandaria, ele chama o agente (Ronda imediata, motivo "fase final (...) — hora do ..."). O agente: lê a conversa inteira, confere no banco (esteira) e no extrato do INSS o que já foi feito, e só então fala com o cliente (passo a passo, cobrança ou "já está certo, agora é aguardar"). Desligar: `__R.dinsPos1424(0)`.
+
+[B343] 83. ⛔⛔ **MALDADE COM DOCUMENTO: CONFERIR A DATA DO EXTRATO (Stefany 30/11 21:09, caso cliente [telefone removido] Zap: mandou extrato de 19/05/2026 em 30/11 e o agente disse "vi aqui a sua aposentadoria certinha"):** extrato de empréstimo só vale se for **de hoje ou de poucos dias** (até 7 dias). Antes de usar, ver a **data de emissão** (no PDF "Emitido em"/data no topo, ou no nome do arquivo do Meu INSS: `extrato_emprestimo_consignado_completo_DDMMAA.pdf` → `190526` = 19/05/2026). Extrato velho → não serve para margem: "Esse extrato é de <mês>, <Nome>, e a margem muda todo mês 🙏 Consegue me mandar um tirado hoje no Meu INSS?" — e conferir também o NOME/CPF e o número do benefício contra a consulta. Desconfiar sempre: documento de outra pessoa, de outro benefício, antigo ou editado não vale. Se a consulta (Multicorban/FullConsig) já mostra a margem certa, não precisa pedir extrato.
+
+[B368] 103. ⛔ **SEM MARGEM → NÃO PEDIR EXTRATO (Stefany 01/12 10:55, caso Leonice Botmaker 7RFNYV, margem R$ 19,66: o agente respondeu "Hoje, sem margem, não libera… me manda o extrato de empréstimo do Meu INSS tirado hoje?" — "não precisa ficar pedindo extrato de empréstimo para quem não tem margem"):** cliente com desfecho sem margem que volta a escrever ("será que libera?", "ok") → resposta curta e carinhosa, porta aberta ("assim que liberar margem eu te aviso"), **sem pedir extrato nem nada**. Robô 14.67 recusa (Botmaker e Zap) mensagem que pede extrato a quem terminou em sem margem nos últimos 15 dias. (Extrato só se pede para quem TEM margem e precisa conferir — regra 83.)
+
+[B382] 117. ⛔⛔ **SEM MARGEM / SEM BENEFÍCIO NÃO OCUPA AGENTE (Stefany 01/12 16:46–16:51 "já pedi 1000 vezes… não pode ficar tomando atendimento, gastando quem não tem condição e quem não tem benefício"; "quem está sem margem não precisa pedir extrato"):** robô 14.85–14.89 — (a) cliente que já recebeu o desfecho negativo (sem margem, LOAS, sem benefício, não localizado, espécie fora, idade) e volta a escrever: o robô responde sozinho 1x a cada 24 h ("conferi aqui de novo…"; agradecimento/ok nem responde), tagueia e FECHA, sem chamar agente; só volta ao fluxo com CPF de OUTRA pessoa; (b) sem margem nunca pede extrato; (c) Zap: depois da mensagem de sem margem (inclusive a da Comunidade) o robô põe a etiqueta 01 I e fecha em ~2–3 min (faxina de 3 em 3 min, 14.89); (d) conversa do Zap nunca abre na tela do Botmaker (14.86).
+
+[B384] 119. ⭐ **EXTRATO SÓ SEGURA DEPOIS DA CONSULTA (Stefany 01/12 17:28, caso Tânia XIOT0P Botmaker: mandou CPF + extrato e ficou 12 min parada esperando agente):** robô 14.92 — quem mandou extrato segue para a consulta normal; **deu sem margem → o robô responde, tagueia e fecha sozinho**, sem agente e sem ler extrato. O extrato só segura (e chama o agente para ler) quando a consulta mostra margem > 0, antes de simular/digitar (regra Isa 13.93).
+
+[B446] 175. ⭐ **PENSÃO POR MORTE COM FIM DATADO — FACTA "PRAZO DA OPERAÇÃO MAIOR QUE A DATA DE EXTINÇÃO DO BENEFÍCIO" (Stefany 02/12 16:3x, "ela tem que mandar o extrato de empréstimo para sabermos a data de extinção do benefício"; caso cliente [telefone removido] Botmaker RA86JD5G3WU3AYY4M7H6, espécie 21, FACTA operação 342155 recusada):** pedir o **extrato de empréstimo do Meu INSS tirado hoje**, ler a data de extinção do benefício e simular um prazo que termine antes dela. Cliente que não consegue entrar no Meu INSS → regras 79/100/106 (login pelo banco, senha_gov, Nubank). ⚠ No mesmo dia o robô fez 2 propostas C6 para ela ([número removido] e [número removido]) sem mandar link: não cancelar; decidir depois do extrato.

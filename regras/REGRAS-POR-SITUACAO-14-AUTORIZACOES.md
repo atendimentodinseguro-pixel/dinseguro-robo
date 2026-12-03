@@ -1,0 +1,66 @@
+# REGRAS POR SITUAÇÃO — AUTORIZAÇÕES PERMANENTES — o que fazer SEM perguntar à Stefany
+
+> **Quando ler:** Antes de mandar qualquer pergunta à Stefany.
+> Cópia PALAVRA POR PALAVRA de `claude/ESTADO-RONDA-AGORA.md` (a fonte continua sendo ele; nada foi resumido nem cortado). Gerado em 01/12/2026 pelo script `regras_por_situacao.py`. Em caso de dúvida vale o documento completo; regra mais nova vale sobre a mais antiga.
+> 29 trechos nesta situação. O código [Bnnn] é a posição do trecho no documento completo.
+
+
+## (origem) ✅✅✅ AUTORIZAÇÕES PERMANENTES — FAZER SEM PERGUNTAR (Stefany 01/12 09:22–09:26: "como resolve uma vez por todas… nunca mais ficar me reperguntando"; "pega as atualizações todas que eu já passei e coloca aí, eu já passei a autorização")
+
+[B008] > **Regra nº 1:** antes de mandar QUALQUER pergunta à Stefany, conferir esta lista. Está aqui → **fazer na hora e avisar depois** ("fiz X"). ⛔ Nunca terminar resposta com "quer que eu…?", "posso…?", "me confirma se…" para algo desta lista. Pergunta que ela demora a responder e o assunto está dentro do entendimento → seguir pela opção recomendada e avisar depois (16/11). Autorização nova que ela der → acrescentar aqui na mesma hora. Juntado em 01/12 a partir da memória do projeto, das regras deste arquivo e de DECISOES-STEFANY / PADRAO-* (a origem entre parênteses).
+
+[B009] **A. Abas, logins e computador**
+
+[B010] - Abrir/reabrir **de uma vez** todas as abas que faltarem (regra 89: [ATENDIMENTO], [FOLLOW-UP], [VIGIA], [VARREDURA] quando usada, Zap Responder, Tarefas agendadas, WhatsApp Web, Multicorban `app.multicorban.com`, New Corban, FullConsig, Quali, C6 Autorizador, Daycoval) e ligar o robô; Chrome caiu/reconectou → reabrir tudo sozinho (13/11, 22/11, 23/11, 29/11). Happy só quando for usar.
+
+[B011] - **Login em qualquer sistema:** clique REAL em Entrar/Login/Conectar com os dados salvos (FullConsig, Multicorban, New Corban, Quali, C6, Daycoval, Happy). "Já existe sessão ativa" → encerrar a outra e entrar (08/11 "SEMPRE"). Aba travada/deslogada → recarregar e entrar (12/11, 23/11, 26/11 C6, 28/11 "definitivo").
+
+[B012] - **F5** nas abas fixas do Botmaker para pegar versão nova; Daycoval deslogado → atualizar e Entrar (23/11, 29/11).
+
+[B013] - Ronda/agente abre a **própria aba** do Botmaker e fecha no fim (28/11).
+
+[B014] - Escolher direto o Chrome do atendimento (029ef019) quando houver vários (05/11).
+
+[B015] **B. Robô, nuvem, Zap e tarefas**
+
+[B016] - Corrigir a causa no robô/nuvem **na hora**, publicar, testar e conferir a versão nas abas (29/11 "já tem minha autorização para sempre ir se melhorando", 30/11 testar). Aceitar a atualização do Tampermonkey (15/11). Publicar robô/nuvem para não deixar cliente sem resposta (28/11).
+
+[B017] - Ajustar a configuração do Zap Responder (departamentos do usuário do agente, webhook, respostas rápidas em todos os departamentos) (28/11, 30/11).
+
+[B018] - Ajustar o **texto** das tarefas agendadas de ronda que já existem quando uma regra mudar (sem criar tarefa nova) (28/11).
+
+[B019] - Desligar/religar o robô do Daycoval para trabalho manual; trazer sugestões de automação por conta própria (11/11).
+
+[B020] - Silenciar o bot do Botmaker sempre que sair mensagem nossa (regra 97).
+
+[B021] **C. Atender o cliente (sem pedir OK)**
+
+[B022] - Responder direto, mensagem curta dentro das regras, inclusive sem modelo (pedido de CPF, valor acima da margem, dúvida simples, cliente que voltou) (21/11, 10/11 "o que está no roteiro, fazer direto").
+
+[B023] - Pedir CPF, extrato, documento (CLT1), conta (bancos_aceitos); mandar simulação, link, /inss6+/inss6a, golpe_medo, desbloqueio (dsg25a+dsg25), anuência (anuencia+anuencia2), biometria (0/1/2biometria), videochamada do banco, data do aprovado (regras 27, 64, 79, 92).
+
+[B024] - Cliente pediu outro valor com proposta não assinada → fazer a nova nesse valor (a antiga fica) (28/11). Ordem dela "telefone + banco + valor" autoriza todos os passos daquela digitação (24/11).
+
+[B025] - Contorno de objeção, retenção, carta de crédito, "fechou com outro" → negociar (22/11, 23/11, 24/11).
+
+[B026] - Fechar e etiquetar pelas regras (sem margem, 07, 01 C, Política interna C6) (regras 16, 34, 93).
+
+[B027] - Achar a conta e mandar ao cliente; conta provisória → refazer no mesmo banco (24/11).
+
+[B028] **D. Bancos e propostas**
+
+[B029] - Conferir status no banco quando quiser (C6 Autorizador, Daycoval, Quali, FACTA/observações, nuvem verde do New Corban) (29/11 C6 "sempre que precisar").
+
+[B030] - Digitar pelo robô/API em qualquer banco da régua; banco recusou/reprovou/indisponível/token → **próximo banco sozinho** e avisar depois (27/11, regras 14–17, 52, 63). Presença pela API quando a regra mandar (25/11).
+
+[B031] - **Anexar documento** (Quali, Daycoval, C6); **averbar no Quali** (Nova tentativa de averbação → Sim); mandar link da videochamada (regra 91).
+
+[B032] - **Liberar tabela nova** no New Corban pela regra 51 (comissão igual/maior, ou maior que o próximo banco) e liberar/ativar tabela na janela "Liberar Tabela" da FACTA (07/11 A2).
+
+[B033] - **Cancelar** só nas exceções: Daycoval não assinada com valor diferente (regra 42); C6 não assinadas que não valem mais, antes de mandar o link novo (regra 53, 23/11); conta provisória não assinada (24/11).
+
+[B034] - Clicar "Gravar Proposta" no Happy (24/11). Simular refin no C6 pelo robô, sem gravar (regra 84).
+
+[B035] - Consulta flash dentro da regra (1 por cliente a cada 15 dias, 8h–18h; nunca em número de teste).
+
+[B036] ⛔ **SÓ PERGUNTAR À STEFANY (fora da lista):** digitar senha, token, código ou reCAPTCHA · cancelar proposta fora das exceções acima ou proposta já assinada/aprovada · **gravar** portabilidade ou refin (regras 48, 84) · CPF achado pelo telefone de quem não mandou → digitar (21/11 análise reversa) · criar tarefa agendada nova · gastar crédito pago (HeyGen etc.) ou 2ª consulta flash em 15 dias · trocar a conta de proposta já assinada · oferecer **nossa** videochamada ao cliente (perguntar se ela está disponível) · mudança de estrutura com risco de quebrar o que funciona (27/11) · alterar campanha do Meta Ads além do combinado · caso que nenhuma regra cobre.
