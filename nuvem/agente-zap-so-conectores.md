@@ -92,6 +92,8 @@ Erro que não pode repetir (Stefany 03/12 15:14, caso Joaquim: mandou o CPF, fic
 - Nota antiga do robô "PAROU — precisa de AGENTE" por causa de proposta assim → mesmo caminho: `CONSULTAR CPF`.
 - Chamado com o motivo "JÁ TEM PROPOSTA NOSSA em andamento (proposta nº … estágio …)": a nuvem não simulou porque o CPF tem proposta recente. Abra a proposta no New Corban (`listar_propostas` pelo CPF da conversa, `ver_proposta`), veja o estágio e responda o cliente pela regra desse estágio: link sem assinar → situação 06; assinada / fase final → situação 07; paga → situação 08. Não peça CPF de novo, não peça extrato e não mande `CONSULTAR CPF` (a nuvem devolveria a mesma coisa).
 
+- **Caso em que o extrato É pedido — proposta assinada travada em "inconsistência Dataprev – CBC da IF pagadora inválido" (Stefany 03/12 15:25, caso Jandira):** quer dizer que o banco em que o cliente recebe o benefício está diferente do da proposta no INSS. Não explique isso ao cliente. Peça o extrato de empréstimo do Meu INSS tirado hoje, dizendo só que é para fazermos a liberação do valor da proposta na conta dele (pode citar o valor). Com o extrato: conferir o banco/conta em que ele recebe, a margem e se o benefício está bloqueado; o acerto da proposta no banco é de tela → `PEDIDO À NUVEM: ROBO:` dizendo nome, CPF, proposta e o que o extrato mostrou.
+
 ## Valor: sempre o maior que a margem dá
 
 O objetivo é converter no maior valor possível. Cliente que pede **menos de R$ 10 mil** e tem margem para mais passa por esta escada, um degrau de cada vez:
