@@ -131,7 +131,7 @@ const aceitos = m => m.fila().aceitos || [];
   else T('S2 fora das 8h–21h: espera', r.st === 'sim' && !m.M.nc.length, r.st); }
 
 { console.log('S3 — respostas que não são aceite → gente, sem digitar');
-  for (const [t, tipo] of [['3', 'text'], ['quero 10 mil', 'text'], ['', 'audio']]) { const m = mundo({ env: { F3_DIGITA: 'teste' } }); await cli(m, FT, '52998224725'); await cli(m, FT, t, tipo); const r = await m.linha(FT);
+  for (const [t, tipo] of [['quanto fica a parcela?', 'text'], ['', 'audio']]) { const m = mundo({ env: { F3_DIGITA: 'teste' } }); await cli(m, FT, '52998224725'); await cli(m, FT, t, tipo); const r = await m.linha(FT);
     T('S3 "' + (t || 'áudio') + '" → gente', r.st === 'gente' && !m.M.nc.length && m.fila().gente.length === 1 && /NUVEM: /.test(m.fila().gente[0].motivo), { st: r.st, g: m.fila().gente });
     m.volta(FT, 40); await W.f2Relogio(m.env); T('S3 "' + (t || 'áudio') + '" → relógio não digita depois', !m.M.nc.length); } }
 
@@ -337,6 +337,23 @@ const aceitos = m => m.fila().aceitos || [];
   m.M.propostas[0].stage = 'in_progress'; velho(m, FT, 6); await W.f2Relogio(m.env); T('S22 respondeu e depois assinou → card + 01 D + agente', (await m.linha(FT)).st === 'ass' && /ASSINOU/.test(g(m)[g(m).length - 1]) && m.M.etiquetas.includes('6b08ec6a6cadf2616f61e8eb'), g(m).slice(-1));
   m = await novo('awaiting_formalization'); m.M.propostas[0].stage = 'canceled'; velho(m, FT, 6); await W.f2Relogio(m.env); T('S22 proposta cancelada no New Corban → sem toque, agente avisado', (await m.linha(FT)).st === 'fim' && /CANCELADA/.test(g(m)[0] || '') && !nossas(m).some(t => /conseguiu abrir/i.test(t)), g(m));
   m = await novo('awaiting_formalization'); velho(m, FT, 49 * 60); await W.f2Relogio(m.env); await W.f2Relogio(m.env); T('S22 2 dias sem assinar → acaba', (await m.linha(FT)).st === 'fim', (await m.linha(FT)).st); H(10); }
+
+{ console.log('S34 — "3" SIMULAR OUTRO VALOR pela nuvem (Stefany 02/12 21:34; cópia do robô 12.10 / 10.97 / 10.96)');
+  const PP = async m => JSON.parse((await m.linha(FT)).v); const g = m => (m.fila().gente || []).map(x => x.motivo); const tem = (m, re) => nossas(m).filter(t => re.test(t)).length; const dig = m => m.M.nc.filter(x => x.t === 'digita'); const sim = m => m.M.nc.filter(x => x.t === 'simula');
+  const novo = async (o) => { const m = mundo(Object.assign({ env: { F3_DIGITA: 'teste' } }, o || {})); await cli(m, FT, '52998224725'); return m; };
+  let m = await novo(); await cli(m, FT, '3'); let r = await m.linha(FT);
+  T('S34 "3" → a nuvem pergunta o valor (texto do robô, com a faixa de R$ 10 mil a R$ 20 mil), sem chamar o agente', r.st === 'val' && tem(m, /^Jose, claro! Vamos simular outro valor 😊 Me diz \*quanto você precisa\*[\s\S]*qualquer valor de \*R\$ 10 mil até R\$ 20 mil\*[\s\S]*sem compromisso\. 🔒/) === 1 && !g(m).length && !m.M.nc.length, { st: r.st, u: nossas(m).slice(-1) });
+  await cli(m, FT, 'uns 10 mil'); r = await m.linha(FT); let P = await PP(m);
+  T('S34 disse "10 mil" → simulação pessoal com esse valor e parcela proporcional', r.st === 'sim' && P.vPed === 10000 && tem(m, /^Jose, fiz aqui com os \*R\$ 10\.000,00\* que você me pediu 😊[\s\S]*Valor na conta: \*R\$ 10\.0\d\d,\d\d\*[\s\S]*108x de \*R\$ 22\d,\d\d\*[\s\S]*É só responder \*SIM\* 👇/) === 1 && P.libMax === '24.940,79' && !g(m).length, { st: r.st, lib: P.lib, parc: P.parc });
+  m.volta(FT, 40); await W.f2Relogio(m.env); r = await m.linha(FT); T('S34 30 min sem o SIM → NÃO digita (só com a confirmação)', !dig(m).length && r.st === 'sem30', r.st);
+  await cli(m, FT, 'sim'); r = await m.linha(FT); P = await PP(m); const sm = sim(m).slice(-1)[0];
+  T('S34 respondeu SIM → digita com a parcela nova (não a máxima)', r.st === 'dig' && dig(m).length === 1 && sm && Math.abs(sm.body.installment_amount - parseFloat(P.parc.replace(/\./g, '').replace(',', '.'))) < 0.001 && sm.body.installment_amount < 300, { st: r.st, parc: sm && sm.body.installment_amount });
+  m = await novo(); await cli(m, FT, '3'); await cli(m, FT, 'preciso de 50 mil'); P = await PP(m);
+  T('S34 pediu acima do que a margem dá → "o máximo que o seu benefício libera hoje é…"', P.st === 'sim' && P.lib === '24.940,79' && P.parc === '567,34' && tem(m, /^Jose, conferi aqui: o máximo que o seu benefício libera hoje é \*R\$ 24\.940,79\*, em 108x de \*R\$ 567,34\* 😊[\s\S]*Não chega aos R\$ 50\.000,00/) === 1, { lib: P.lib });
+  m = await novo(); await cli(m, FT, '3'); await cli(m, FT, 'não sei, o que você acha?'); r = await m.linha(FT);
+  T('S34 perguntei o valor e veio resposta sem valor → agente, com o motivo', r.st === 'gente' && g(m).length === 1 && /OUTRO VALOR/.test(g(m)[0]) && !m.M.nc.length, g(m));
+  m = await novo(); await cli(m, FT, 'quero 10 mil'); r = await m.linha(FT); T('S34 respondeu a simulação já com o valor → simula direto, sem perguntar', r.st === 'sim' && tem(m, /fiz aqui com os \*R\$ 10\.000,00\*/) === 1 && !tem(m, /Vamos simular outro valor/) && !g(m).length, r.st);
+  m = await novo({ env: { F3_DIGITA: 'teste', F2_OP3: '0' } }); await cli(m, FT, '3'); r = await m.linha(FT); T('S34 chave F2_OP3 = 0 → como antes (agente)', r.st === 'gente' && g(m).length === 1 && /outro valor/.test(g(m)[0]) && !tem(m, /Vamos simular outro valor/), g(m)); }
 
 { console.log('S33 — OPÇÃO 2 (carência): a nuvem digita na tabela COM carência (Stefany 02/12 21:20, "pode fazer completo")');
   let m = mundo({ env: { F3_DIGITA: 'teste' } }); await cli(m, FT, '52998224725'); await cli(m, FT, '2'); let r = await m.linha(FT); let dg = m.M.nc.find(x => x.t === 'digita');
