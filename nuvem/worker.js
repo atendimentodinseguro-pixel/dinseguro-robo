@@ -635,7 +635,7 @@ async function agFaz(env, fone, conv, cmd) { const f4 = fone.slice(-4); const P 
     if (nn <= 2) { try { await chamaClaude(env, Date.now(), fone, (P && P.nome) || '', conv, mot, ''); } catch (e) {} } else await log(env, 'f2', f4 + ' já devolvi 2 pedidos ao agente em 30 min → não chamo de novo (fica na fila de gente)'); return 0; };
   const semP = 'não tenho a consulta desse cliente na memória (ele precisa mandar o CPF; a nuvem consulta e simula sozinha)';
   const temProp = P && (P.link || P.propNc || P.opId || ['digitando', 'dig', 'link', 'slink', 'feito', 'vig', 'ass', 'pos'].includes(P.st));
-  const io = { manda: async t => { const r = await zrEnvia(env, P.sid, P.fEnvio, t); return !!(r && r.ok); }, L: async () => {} };
+  const io = { manda: async t => { const r = await zrEnvia(env, P.sid, P.fEnvio, t); return !!(r && r.ok); }, L: async () => {}, folga: 40000 };
   if ((mm = cmd.match(/^SIMULAR\s+(VALOR|PARCELA)\b\s*:?\s*(.+)/i))) { if (!P || !P.cpf) return nao(semP); const v = agNum(mm[2]), parcela = /PARCELA/i.test(mm[1]); if (!(v > 0) || (!parcela && v < 500)) return nao('não entendi o número do pedido (valor a partir de R$ 500)');
     if (temProp) return nao('esse cliente já tem proposta/link deste pedido (' + (P.banco || '?') + (P.proposta ? ' nº ' + P.proposta : '') + ', estado ' + P.st + '): outro valor depois do link precisa tratar a proposta antiga na tela → pedir ROBO');
     if (!numL2(P.libMax || P.lib) || !numL2(P.parcMax || P.parc)) return nao('não tenho a simulação desse cliente na memória'); if (!P.ficha) { const e = await f2Reficha(env, P); if (e) return nao(e); }
@@ -806,10 +806,10 @@ async function f2Toque(env, P, ctx) { ctx = ctx || { chk: 0 }; const ag = Date.n
 /* ===== fim F4 ===== */
 /* relógio (scheduled): pedidos com 30 min de simulação, operações esperando o banco e reservas que ficaram presas. No máximo 3 pedidos com ação por volta (limite de chamadas do plano) */
 async function f2Relogio(env) { if (!(await f2Db(env))) return; const ag = Date.now(); try { await env.DB.prepare("UPDATE f2 SET t = ?1 WHERE st = 'feito' AND t > ?2").bind(ag, ag + 25 * 60000).run(); } catch (e) {}   /* pedido 'feito' nunca dorme mais de 20 min (vigia da assinatura); acorda os que foram agendados pela versão antiga */
-  const q = await env.DB.prepare("SELECT st, v FROM f2 WHERE (st = 'sim' AND t <= ?1) OR st = 'dig' OR (st IN ('digitando', 'link') AND t <= ?2) OR (st = 'chrome' AND t <= ?3) OR (st IN ('feito', 'sem30', 'vig', 'ass', 'pos', 'cpf', 'fk', 'slink', 'dcy', 'rob') AND t <= ?4) OR (st = 'nsim' AND t <= ?1 + 1725000) OR (st = 'nsimr' AND t <= ?2) ORDER BY t LIMIT 20").bind(ag - 30 * 60000, ag - 5 * 60000, ag - Math.max(1, +env.F2_ESPERA_MIN || 10) * 60000, ag).all(); let n = 0;
+  const q = await env.DB.prepare("SELECT st, t, v FROM f2 WHERE (st = 'sim' AND t <= ?1) OR st = 'dig' OR (st IN ('digitando', 'link') AND t <= ?2) OR (st = 'chrome' AND t <= ?3) OR (st IN ('feito', 'sem30', 'vig', 'ass', 'pos', 'cpf', 'fk', 'slink', 'dcy', 'rob') AND t <= ?4) OR (st = 'nsim' AND t <= ?1 + 1725000) OR (st = 'nsimr' AND t <= ?2) OR (st = 'sim' AND t <= ?5 AND instr(v, 'vsim') > 0) ORDER BY t LIMIT 20").bind(ag - 30 * 60000, ag - 5 * 60000, ag - Math.max(1, +env.F2_ESPERA_MIN || 10) * 60000, ag, ag - 75000).all(); let n = 0;
   let insistiu = 0; const ctx = { chk: 0 };   /* no máximo 6 conferências de assinatura por volta */
   for (const row of ((q && q.results) || [])) { if (n >= 3) break; let P = null; try { P = JSON.parse(row.v); P.st = String(row.st || P.st); } catch (e) { continue; } if (!P || !P.fone) continue;
-    try { if (P.st === 'sim') n += await f2Trinta(env, P);
+    try { if (P.st === 'sim') n += P.vsim ? await f2VsimRetoma(env, P) : (+row.t <= ag - 30 * 60000 ? await f2Trinta(env, P) : 0);
       else if (P.st === 'dig') { n++; const novo = !insistiu && Date.now() - (+P.tDig || 0) < 90000; if (novo) insistiu = 1; await f2Confere(env, P, novo); }
       else if (P.st === 'chrome') n += await f2Chrome(env, P);
       else if (P.st === 'feito' || P.st === 'sem30') n += await f2Toque(env, P, ctx);
@@ -861,15 +861,42 @@ async function f2Segundo(env, P) { const p1 = { proposta: P.proposta || '', banc
   P.prop1 = p1; P.b2Feito = Date.now(); P.st = 'digitando'; P.tSt = Date.now(); await f2Poe(env, P);
   await f2Log(env, P, '2 benefícios: 1º link entregue (' + p1.banco + ' nº ' + p1.proposta + ') → digitando o 2º benefício …' + so2(P.ficha.beneficio).slice(-4) + ' (' + P.banco + ', parcela R$ ' + P.parc + ') (12.93)');
   await f2Digita(env, P, P.tipo || 'aceite'); return true; }
+/* OUTRO VALOR CONFERIDO NO BANCO — Stefany 03/12 03:05 'simulou um valor e digitou outro' (simulação de R$ 11.033,31 pela conta proporcional do robô; o banco digitou R$ 10.996,80 com a mesma parcela). Decisão dela (03/12): 1) simula no New Corban com a parcela calculada: SIM · 2) se o banco liberar menos que o pedido, sobe a parcela e simula de novo: SIM · 3) mandar ao cliente os números do banco: NÃO (a mensagem segue com o valor que ele pediu).
+   f2ValorReal: até 2 simulações (cada uma gasta crédito do New Corban), dentro do tempo que sobra. Não deu (banco fora, sem oferta, sem tempo) → fica a conta proporcional de antes. Chave F2_VSIM = 0 desliga. */
+async function f2ValorReal(env, P, vp, par0, ate) { const R = { n: 0, ok: 0, mot: '' }; const voltas = () => Math.max(2, Math.min(5, Math.floor((ate - Date.now() - 2000) / 2000))); const parcE = numL2(P.parc), prazoE = P.prazo, tabE = P.qTab;
+  const um = async () => { R.n++; const res = await f2NcSimula(env, P, voltas()); const of = f2Escolhe(res.simulations, P.banco, !!P.inval, 0); if (!of) R.mot = String((res.simulations || []).map(q => q && q.rejection_reason).filter(Boolean)[0] || res.message || 'nenhuma tabela que sirva').slice(0, 90); return of; };
+  try { const of = await um(); if (!of) { P.prazo = prazoE; if (tabE) P.qTab = tabE; else delete P.qTab; return R; }
+    let parc = +of.installment > 0 ? +of.installment : parcE, rel = +of.released_amount; R.ok = 1;
+    if (vp > 0 && (rel < vp || rel > vp * 1.003)) { const p2 = Math.min(par0, Math.ceil(parc * vp / rel * 1.0005 * 100) / 100);   /* o banco liberou menos que o pedido → sobe a parcela (nunca acima da máxima); liberou mais de 0,3% acima → desce, para o link sair no valor pedido */
+      if (Math.abs(p2 - parc) >= 0.01) { let of2 = null; if (ate - Date.now() >= 7000) { P.parc = brl2(p2); try { of2 = await um(); } catch (e) { R.mot = String((e && e.message) || e).slice(0, 90); } }
+        if (of2) { parc = +of2.installment > 0 ? +of2.installment : p2; rel = +of2.released_amount; } else { rel = Math.floor(rel * p2 / parc * 100) / 100; parc = p2; R.aprox = 1; } } }   /* sem tempo para a 2ª: proporcional a partir do número do BANCO (erro de centavos) */
+    R.parc = parc; R.lib = rel; return R; }
+  catch (e) { R.mot = String((e && e.message) || e).slice(0, 90); P.parc = brl2(parcE); return R; } }
+async function f2ValorManda(env, P, io, txt, folga) { const vp = +P.vPed || 0, lib0 = numL2(P.libMax); let conf = '';
+  if (P.vsim) { const R = await f2ValorReal(env, P, +P.pPed > 0 ? 0 : vp, numL2(P.parcMax), Date.now() + (+folga || 17000)); delete P.vsim;
+    if (R.ok) { P.parc = brl2(R.parc); P.libBco = brl2(R.lib); if (+P.pPed > 0) { P.lib = brl2(R.lib); P.vPed = R.lib; } else P.lib = brl2(R.lib >= vp ? vp : R.lib);
+      conf = ' · conferido no banco em ' + R.n + ' simulaç' + (R.n > 1 ? 'ões' : 'ão') + ': ' + (P.banco || 'FACTA') + ' libera R$ ' + brl2(R.lib) + ' com essa parcela' + (R.aprox ? ' (2ª conta sem tempo: proporcional ao número do banco)' : ''); }
+    else conf = ' · NÃO conferido no banco (' + (R.mot || 'sem resposta') + '): valor pela conta proporcional';
+    P.tSim = Date.now(); P.tSt = P.tSim; const g = await env.DB.prepare("UPDATE f2 SET t = ?2, v = ?3 WHERE fone = ?1 AND st = 'sim'").bind(String(P.fone), P.tSt, JSON.stringify(P)).run();
+    if (!(g && g.meta && +g.meta.changes === 1)) { await f2Log(env, P, 'outro valor: o pedido mudou de estado enquanto eu conferia no banco → não mandei a simulação'); return false; } }
+  const vTxt = +P.pPed > 0 ? 'parcela R$ ' + brl2(+P.pPed) : 'R$ ' + brl2(vp);
+  await io.manda(f2TextoValor(P), 'F2: outro valor ' + vTxt + ' → R$ ' + P.lib + ' em ' + (P.prazo || 108) + 'x de R$ ' + P.parc);
+  await f2Log(env, P, 'pediu outro valor ("' + String(txt).slice(0, 30) + '") → simulação pessoal de R$ ' + P.lib + ' em ' + (P.prazo || 108) + 'x de R$ ' + P.parc + (lib0 > numL2(P.lib) ? ' (o máximo era R$ ' + P.libMax + ')' : ' (é o máximo)') + conf);
+  try { await nvNota(env, P, 'cliente pediu outro valor (' + vTxt + ') → simulação pessoal de R$ ' + P.lib + ' (' + (P.banco || 'FACTA') + ', ' + (P.prazo || 108) + 'x de R$ ' + P.parc + ') enviada — esperando o SIM. Não responder por cima.' + (P.libBco && P.libBco !== P.lib ? ' O link vai sair com R$ ' + P.libBco + ' (número do banco para essa parcela).' : '')); } catch (e) {}
+  return true; }
+/* a conferência no banco foi cortada no meio (o Cloudflare corta ~30 s depois da resposta) → o relógio retoma em ~75 s e manda a simulação */
+async function f2VsimRetoma(env, P) { const ag = Date.now(); const r = await env.DB.prepare("UPDATE f2 SET t = ?2 WHERE fone = ?1 AND st = 'sim' AND t <= ?3").bind(String(P.fone), ag, ag - 60000).run(); if (!(r && r.meta && +r.meta.changes === 1)) return 0; P.tSt = ag;
+  if (ag - (+P.vsim || 0) > 15 * 60000) { delete P.vsim; await f2Poe(env, P); return 0; }   /* marca velha (o cliente já respondeu outra coisa no meio): só limpa */
+  await f2Log(env, P, 'outro valor: a conferência no banco ficou no meio → o relógio retomou');
+  await f2ValorManda(env, P, { manda: async t => { const z = await zrEnvia(env, P.sid, P.fEnvio, t); return !!(z && z.ok); } }, P.vTxt || '', 40000); return 1; }
 async function f2ValorFaz(env, P, vp, txt, io, parcPed) { if (!(await f2Troca(env, P, P.st, 'sim'))) return false;
   if (!P.libMax) { P.libMax = P.lib; P.parcMax = P.parc; } const lib0 = numL2(P.libMax), par0 = numL2(P.parcMax); let parc = par0, lib = lib0; delete P.pPed;
   if (+parcPed > 0) { P.pPed = +parcPed; if (+parcPed < par0 * 0.97) { parc = Math.round(+parcPed * 100) / 100; lib = Math.floor(lib0 * parc / par0 * 100) / 100; } vp = lib; }   /* pediu pela PARCELA: valor proporcional */
   else if (vp < lib0 * 0.97) { parc = Math.ceil(par0 * vp / lib0 * 1.003 * 100) / 100; lib = Math.floor(lib0 * parc / par0 * 100) / 100; }   /* 10.96: parcela proporcional */
-  P.vPed = vp; P.parc = brl2(parc); P.lib = brl2(lib); P.car = 0; delete P.tq; delete P.ben2; P.cliT = Date.now(); P.tSim = Date.now(); P.tSt = P.tSim; await f2Poe(env, P);   /* grava ANTES de enviar */
-  await io.manda(f2TextoValor(P), 'F2: outro valor R$ ' + brl2(vp) + ' → R$ ' + P.lib + ' em ' + (P.prazo || 108) + 'x de R$ ' + P.parc);
-  await f2Log(env, P, 'pediu outro valor ("' + String(txt).slice(0, 30) + '") → simulação pessoal de R$ ' + P.lib + ' em ' + (P.prazo || 108) + 'x de R$ ' + P.parc + (lib0 > lib ? ' (o máximo era R$ ' + P.libMax + ')' : ' (é o máximo)'));
-  try { await nvNota(env, P, 'cliente pediu outro valor (R$ ' + brl2(vp) + ') → simulação pessoal de R$ ' + P.lib + ' (' + (P.banco || 'FACTA') + ', ' + (P.prazo || 108) + 'x de R$ ' + P.parc + ') enviada — esperando o SIM. Não responder por cima.'); } catch (e) {}
-  return true; }
+  P.vPed = vp; P.parc = brl2(parc); P.lib = brl2(lib); P.car = 0; delete P.tq; delete P.ben2; delete P.libBco; delete P.vsim; P.cliT = Date.now(); P.tSim = Date.now(); P.tSt = P.tSim;
+  if (parc < par0 && P.ficha && F2_SLUG[P.banco || 'FACTA'] && String(env.F2_VSIM || '') !== '0') { P.vsim = Date.now(); P.vTxt = String(txt || '').slice(0, 30); }   /* valor abaixo do máximo → confere no banco antes de mandar */
+  await f2Poe(env, P);   /* grava ANTES de enviar */
+  await f2ValorManda(env, P, io, txt, io && io.folga); return true; }
 /* cliente no estado 'val' (perguntei o valor): valor → simula; qualquer outra coisa → agente */
 async function f2ValResposta(env, P, txt, io) { const vp = f2Valor(txt); if (vp >= 500) return f2ValorFaz(env, P, vp, txt, io);
   { const so9 = f2Solto(txt); if (so9.tipo === 'valor' && so9.v >= 500) return f2ValorFaz(env, P, so9.v, txt, io); if (so9.tipo === 'parcela') return f2ValorFaz(env, P, 0, txt, io, so9.v); }
