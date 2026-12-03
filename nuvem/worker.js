@@ -451,6 +451,10 @@ async function f2Digita(env, P, tipo) { P.tipo = tipo; delete P.tEnv; const para
   P.tent = feitos.slice();
   if (!of && f2Np(falha) && f2NpSemBanco(P) && await f2NpCliente(env, P, true)) return true;
   if (!of) return para(oque + ' → ' + falha + (P.trocou ? ' · antes: ' + P.trocou : '') + (f2Np(falha) && inval ? ' · Não Perturbe com invalidez (' + (P.idade || '?') + ' anos): ' + ((+P.idade || 0) >= 60 ? 'fazer em outro banco (Daycoval / Qualibank)' : 'avisar o cliente do Não Perturbe, etiqueta e encerrar') : ''));
+  /* OUTRO VALOR + BANCO DIFERENTE (teste da Stefany 03/12 11:38: pediu R$ 12 mil, a FACTA não respondeu, a regra mandou para o C6 com a mesma parcela e o link saiu de R$ 11.981,74). Cliente que pediu um VALOR: se o banco em que vai digitar libera menos que o pedido (ou mais de 0,3% acima) com essa parcela, ajusta a parcela (nunca acima da máxima) e simula mais 1 vez neste banco. Não deu → segue com a oferta que tem. Desliga junto com F2_VSIM = 0. */
+  if (+P.vPed > 0 && !P.pPed && P.parcMax && String(env.F2_VSIM || '') !== '0') { const rel9 = +of.released_amount, parc9 = +of.installment > 0 ? +of.installment : numL2(P.parc), par9 = numL2(P.parcMax);
+    if (rel9 > 0 && (rel9 < +P.vPed || rel9 > +P.vPed * 1.003)) { const p9 = Math.min(par9, Math.ceil(parc9 * (+P.vPed) / rel9 * 1.0005 * 100) / 100);
+      if (Math.abs(p9 - parc9) >= 0.01) { const sv9 = P.parc; P.parc = brl2(p9); try { const r9 = await f2NcSimula(env, P); const of9 = f2Escolhe(r9.simulations, P.banco, inval, P.car); if (of9) { of = of9; await f2Log(env, P, 'outro valor: ' + P.banco + ' liberava R$ ' + brl2(rel9) + ' com a parcela de R$ ' + brl2(parc9) + ' → parcela ajustada para R$ ' + brl2(p9) + ' (libera R$ ' + brl2(+of9.released_amount) + '; o cliente pediu R$ ' + brl2(+P.vPed) + ')'); } else P.parc = sv9; } catch (e) { P.parc = sv9; } } } }
   const slug = F2_SLUG[P.banco] || 'facta', c6 = slug === 'c6';
   const bc = U.bc, ag = U.ag, ct = U.ct, dv = U.dv;   /* contaApi1419 + regra da conta (f2ContaUso) */
   const conta = { account_type: U.tipo, bank_code: bc, agency_number: ag, account_number: String(ct).replace(/^0+(?=\d)/, ''), account_digit: dv };
