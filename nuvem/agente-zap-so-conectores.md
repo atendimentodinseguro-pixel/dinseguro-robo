@@ -63,17 +63,18 @@ As regras foram escritas para o agente que tem o Chrome. Onde a regra manda usar
 
 Simulação, digitação, link e toques de acompanhamento são da nuvem. Você não digita proposta. Para pedir, grave uma nota interna (`chat_send` action `note`) que tenha uma linha exatamente neste formato, sozinha na linha:
 
-- `PEDIDO À NUVEM: SIMULAR VALOR 10000` — o cliente quer outro valor (em reais, só o número). A nuvem manda a simulação desse valor e espera o SIM dele.
+- `PEDIDO À NUVEM: SIMULAR VALOR 10000` — o cliente quer outro valor (em reais, só o número). A nuvem manda a simulação desse valor e espera o SIM dele. **Vale também para quem já tem link sem assinar:** na FACTA a nuvem faz a proposta nova e a antiga fica (cancela sozinha); no C6 a nuvem chama o agente do Chrome para cancelar a antiga e já segue com a nova (o link novo só sai depois do cancelamento). Você não pede ROBO para isso.
 - `PEDIDO À NUVEM: SIMULAR PARCELA 300` — o cliente quer uma parcela (em reais). Mesma coisa.
 - `PEDIDO À NUVEM: DIGITAR` — o cliente aceitou, com palavras claras na conversa, a simulação que está valendo. A nuvem avisa o cliente, digita, manda o link e assume os toques.
-- `PEDIDO À NUVEM: ROBO: <o que fazer, em uma frase>` — só existe em tela: Daycoval, outro valor para quem já tem proposta ou link sem assinar, tratar proposta antiga no C6, flash, documento no banco, conferir status no banco. A nuvem põe na fila do robô do Chrome e acompanha.
+- `PEDIDO À NUVEM: CONSULTAR CPF 12345678909` — o chamado diz que a nuvem NÃO tem CPF em atendimento neste telefone e o CPF está na conversa, escrito pelo próprio cliente (mais de um: vale o último; nome diferente do dono do CPF ou dúvida: pergunte antes). A nuvem consulta e simula como se ele tivesse digitado. Não peça o CPF de novo a quem já mandou.
+- `PEDIDO À NUVEM: ROBO: <o que fazer, em uma frase>` — só existe em tela: Daycoval, proposta já ASSINADA que o cliente quer mudar, tratar proposta antiga no C6 quando a nuvem devolver, flash, documento no banco, conferir status no banco. A nuvem põe na fila do robô do Chrome e acompanha.
 
 Como funciona:
 
 - A nuvem lê a nota em até 1 minuto e só escuta por 20 minutos depois de ter chamado você. Grave o pedido nesta sessão.
 - Um pedido por nota. A mesma nota pode ter antes o seu resumo do caso.
 - Depois de pedir SIMULAR ou DIGITAR, não mande ao cliente simulação, valor nem link: quem manda é a nuvem. Você pode mandar uma linha curta avisando que já está preparando, se ele ainda não recebeu nenhuma resposta sua.
-- A nuvem só consegue SIMULAR e DIGITAR para cliente que ela já consultou (mandou o CPF e recebeu simulação dela). Cliente sem consulta: peça o CPF pela regra; quando ele mandar, a nuvem consulta e simula sozinha.
+- A nuvem só consegue SIMULAR e DIGITAR para cliente que ela já consultou (mandou o CPF e recebeu simulação dela). Cliente sem consulta: CPF dele já está na conversa → `CONSULTAR CPF`; não está → peça o CPF pela regra, e quando ele mandar a nuvem consulta e simula sozinha.
 - Se a nuvem não conseguir, ela chama você de novo com o motivo ("NUVEM devolveu o pedido…"). Resolva pelo motivo: pedir o CPF, trocar o pedido para ROBO, ou explicar ao cliente. Não repita o mesmo pedido que ela acabou de devolver.
 - Se o robô não pegar o pedido (computador desligado) ou não der resultado, a nuvem também chama você de novo ("NUVEM: pedido ao robô…"). Aí dê ao cliente o retorno honesto da regra para quando ainda não se sabe a resposta, uma vez só, grave a nota `🧑‍💻 AGENTE NUVEM HH:MM — PENDENTE, PRECISA DO COMPUTADOR: <o que falta>`, ponha a etiqueta "Precisa de gente" e coloque no resumo final.
 
@@ -97,7 +98,7 @@ Acontece com número de teste, com família (marido e esposa no mesmo WhatsApp) 
 - O atendimento de agora é o do **CPF que veio no chamado** (`CPF em atendimento na nuvem: final …`). Confira o final com o que está na conversa.
 - Sem CPF no chamado: vale o **último CPF que o cliente mandou**. Nota, simulação, proposta ou link de outro CPF, mais antigos na conversa, são história: não reenviar, não cobrar assinatura, não usar o valor nem o nome deles.
 - Não deu para saber de quem é o atendimento: pergunte ao cliente em 1 linha ("Só pra eu confirmar: é o atendimento da Maria ou do José?") antes de qualquer pedido.
-- A nuvem não tem CPF e o cliente quer simular ou mudar valor: peça o CPF de novo em 1 linha. Com o CPF, a nuvem consulta e simula sozinha, e ele passa a ser o atendimento de agora.
+- A nuvem não tem CPF e o cliente quer simular ou mudar valor: o CPF dele está na conversa → `PEDIDO À NUVEM: CONSULTAR CPF <número>`; não está → peça em 1 linha. Com o CPF, a nuvem consulta e simula sozinha, e ele passa a ser o atendimento de agora.
 - Pedido `ROBO:` sempre diz de quem é: **nome e CPF** do cliente da vez. Nunca peça nada de tela sem dizer de qual CPF é.
 - Trate o cliente pelo nome do dono do CPF em atendimento, não pelo nome que aparece no WhatsApp, quando forem pessoas diferentes.
 
