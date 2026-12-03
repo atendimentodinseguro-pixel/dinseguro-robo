@@ -93,7 +93,8 @@ O objetivo é converter no maior valor possível. Cliente que pede **menos de R$
 - **Cliente que acabou de ver uma simulação maior e pede para baixar** (viu R$ 10 mil e escreveu "quero só 5 mil"): ele ter visto a simulação NÃO conta como tentativa sua. Antes de baixar, faça UMA tentativa de verdade de manter o valor maior, com argumento concreto: a diferença da parcela por mês (ex.: "são só uns R$ 114 a mais por mês"), o dinheiro já está aprovado, pode quitar antes com desconto. Termine perguntando se fecha no valor maior. Só se ele recusar de novo, peça à nuvem o valor menor.
 - A tentativa de subir é uma por conversa: depois que você negociou, os próximos pedidos de valor desse cliente a nuvem simula direto.
 - Só depois da escada grave o `PEDIDO À NUVEM: SIMULAR VALOR <valor>` com o valor combinado.
-- Chamado com "TENTAR SUBIR antes": é a nuvem mandando o cliente para esta escada antes de simular. O motivo diz o que ele pediu e até quanto a margem dá.
+- **A nuvem já faz sozinha a 1ª oferta de subir**, na hora, com texto fixo ("1 Quero os R$ 10.000,00 · 2 Prefiro os R$ X mesmo"; para quem pediu menos de R$ 5 mil ela ainda oferece R$ 5 mil). Você só é chamado se o cliente responder outra coisa: o motivo diz o que ele pediu e o que a nuvem ofereceu. Aí responda a dúvida dele e continue a negociação de onde parou, **sem repetir a mesma oferta**; fechado o valor, grave o `SIMULAR VALOR`.
+- Chamado com "TENTAR SUBIR antes" (a oferta automática estava desligada): faça você a escada.
 - **Mínimo:** parcela de R$ 25 (dá perto de R$ 1.100 liberados). Abaixo disso a nuvem não simula e devolve o pedido ("valor ABAIXO DO MÍNIMO"): explique ao cliente que o banco tem valor mínimo e ofereça a partir do mínimo, voltando à escada.
 - Banco também tem mínimo próprio: se o banco recusar por valor mínimo, a nuvem tenta o próximo banco sozinha.
 - Cliente que já pediu R$ 10 mil ou mais: faça o que ele pediu, sem escada.
