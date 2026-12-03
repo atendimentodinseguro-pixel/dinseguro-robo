@@ -533,12 +533,44 @@ async function f2NpVe(env, P) { const ag = Date.now(); if (P.npAviso || !P.propN
   try { const p = await ncReq2(env, 'GET', '/proposals/' + P.propNc); const br = (((p && p.data) || p || {}).bank_reference) || {}; if (!f2Np(br.bank_status_description)) return false; } catch (e) { return false; }
   P.npAviso = ag; const mot = 'NÃO PERTURBE — a proposta ' + (P.banco || 'FACTA') + ' nº ' + P.proposta + ' voltou "SEM COMISSAO" no banco. Refazer no QUALIBANK (Stefany 02/12 20:16); a proposta antiga fica aberta, sem cancelar. Os toques deste link pararam.';
   try { await nvNota(env, P, mot); } catch (e) {} await f2Chama(env, P, mot); await f2Log(env, P, 'Não Perturbe (SEM COMISSAO) → toques parados, agente chamado'); return true; }
+/* aviso de encerramento de porta aberta — texto do robô (13.86) */
+const F2_TENC = (nm, h) => (h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite') + (nm ? ', ' + nm : '') + '! ☀️ Como não tivemos o seu retorno, vou encerrar o seu atendimento por aqui, tudo bem? Mas a porta continua aberta: quando quiser, é só me chamar aqui que eu te atendo na hora 😊';
+const F2_ET_C = '6b08ec6a9af207d3eee3dabe';   /* etiqueta 01 C - INSS não informou CPF */
+async function f2Fecha(env, P, motivo) { let ok = 'não'; try { const r = await zrApi(env, '/api/conversa/encerrar', { chatId: String(P.fEnvio) }); ok = r && r.http >= 200 && r.http < 300 ? 'ok' : 'não (' + (r && r.http) + ')'; } catch (e) {} await f2Log(env, P, 'conversa fechada (' + motivo + '): ' + ok); return ok === 'ok'; }
+/* CPF pedido e não veio (Stefany 02/12 19:17, item 4): 2 h depois → aviso de encerramento + 01 C + fechar. A nuvem anota o pedido de CPF na tabela f2 (estado cpf); qualquer mensagem do cliente apaga a anotação */
+async function f2CpfMarca(env, o) { try { if (!(await f2Db(env))) return; const P = { st: 'cpf', fone: String(o.fone), fEnvio: String(o.fEnvio || o.fone), sid: o.sid, conv: o.conv, nome: o.nome || '', nm: o.nm || '', teste: o.teste ? 1 : 0, tPed: o.ag, tSt: o.ag + 2 * 3600000 }; await env.DB.prepare("INSERT OR IGNORE INTO f2 (fone, st, t, v) VALUES (?1, 'cpf', ?2, ?3)").bind(P.fone, P.tSt, JSON.stringify(P)).run(); } catch (e) {} }
+async function f2CpfFecha(env, P) { const ag = Date.now(), h = horaBR(); const some = async m => { try { await env.DB.prepare("DELETE FROM f2 WHERE fone = ?1 AND st = 'cpf'").bind(String(P.fone)).run(); } catch (e) {} await f2Log(env, P, 'CPF pedido e não veio: ' + m); return 0; };
+  if (!P.teste && !f2FuDep(env, P.sid)) return some('número sem follow-up → a nuvem não encerra');
+  if (ag - (+P.tPed || 0) > 23 * 3600000) { try { await zrApi(env, '/api/vincular_etiquetas', { chatId: String(P.fEnvio), labels_to_add: [F2_ET_C], labels_to_remove: [] }); } catch (e) {} await f2Fecha(env, P, 'janela de 24 h vencida, CPF não veio'); return some('janela vencida → 01 C e conversa fechada, sem mensagem'); }
+  if (!(h >= 8 && h < 21)) { P.tSt = f2Prox8(ag); await f2Poe(env, P); return 0; }
+  let ms = null; try { ms = await f2Conversa(env, P); } catch (e) {} if (!ms) return 1; const T0 = m => Date.parse(m.createdAt) || 0;
+  if (ms.some(m => m.autor === 'usuario' && T0(m) > (+P.tPed || 0) + 5000)) return some('cliente escreveu');
+  if (ms.some(m => m.autor !== 'usuario' && m.autor !== 'system' && m.autor !== 'comentario' && !f2TxtMsg(m).includes(MARCA) && T0(m) > (+P.tPed || 0) + 5000)) return some('atendente ou robô escreveu depois');
+  const r = await zrEnvia(env, P.sid, P.fEnvio, F2_TENC(P.nm || '', h)); if (r.ok) { try { await zrApi(env, '/api/vincular_etiquetas', { chatId: String(P.fEnvio), labels_to_add: [F2_ET_C], labels_to_remove: [] }); } catch (e) {} await f2Fecha(env, P, 'CPF não veio em 2 h'); }
+  await some('aviso de encerramento ' + (r.ok ? 'enviado, 01 C, conversa fechada' : 'NÃO saiu ' + r.http)); return 1; }
 async function f2Toque(env, P, ctx) { ctx = ctx || { chk: 0 }; const ag = Date.now(), h = horaBR(); const nm = P.nm || ''; const Q = P.tq = P.tq || {};
   const fim = async m => { const vig = !!(P.link && P.tLink && P.proposta && ag - P.tLink < 2 * 86400000); P.st = vig ? 'vig' : 'fim'; P.tSt = vig ? ag + f2Vg(P, ag) : ag; P.fimToque = m; await f2Poe(env, P); await f2Log(env, P, 'toques encerrados · ' + m + (vig ? ' · continua vigiando a assinatura' : '')); return 0; };
   const adia = async t => { P.tSt = (P.st === 'feito' && P.link && P.proposta) ? Math.min(t, ag + f2Vg(P, ag)) : t; await f2Poe(env, P); return 0; };
-  if (P.st === 'sem30') { if (Q.sim) return adia(ag + 3650 * 86400000); if (!P.teste && !f2FuDep(env, P.sid)) { Q.sim = -1; return adia(ag + 3650 * 86400000); } if (ag - (+P.tSim || 0) > 6 * 3600000 || ag - (+P.cliT || +P.tSim || 0) > 23 * 3600000) { Q.sim = -1; return adia(ag + 3650 * 86400000); } if (!(h >= 8 && h < 21)) return adia(f2Prox8(ag));
-    let ms = null; try { ms = await f2Conversa(env, P); } catch (e) {} if (!ms) return 1; if (ms.some(m => (Date.parse(m.createdAt) || 0) > (+P.tSim || 0) + 60000 && (m.autor === 'usuario' || (m.autor !== 'system' && m.autor !== 'comentario' && !f2TxtMsg(m).includes(MARCA))))) { Q.sim = -1; return adia(ag + 3650 * 86400000); }
-    const r = await zrEnvia(env, P.sid, P.fEnvio, (nm ? nm + ', c' : 'C') + 'onseguiu ver a simulação que te mandei? 😊 Se quiser, eu já deixo a sua proposta prontinha. Posso fazer?'); Q.sim = r.ok ? ag : -1; await adia(ag + 3650 * 86400000); await f2Log(env, P, 'follow-up da simulação (1 h) ' + (r.ok ? 'enviado' : 'NÃO saiu ' + r.http)); return 1; }
+  if (P.st === 'sem30') { const longe = ag + 3650 * 86400000; if (Q.fim) return adia(longe); const para = async m => { Q.fim = m; await adia(longe); await f2Log(env, P, 'simulação abaixo de R$ 5 mil: ' + m); return 0; };
+    /* Stefany 02/12 19:17, item 1: 1 h depois 'ficou com alguma dúvida?' → manhã seguinte 8h último toque → 2 h depois sem resposta: aviso de encerramento + 01 A + fechar. Respondeu → para */
+    if (!P.teste && !f2FuDep(env, P.sid)) return para('número sem follow-up');
+    const tS = +P.tSim || 0, t8 = f2Dia9(tS) - 3600000 + 10 * 60000; let passo = '';
+    if (!Q.sim) { if (ag - tS > 6 * 3600000) Q.sim = -1; else if (ag - tS >= 3600000) passo = 'sim'; else return adia(tS + 3600000); }
+    if (!passo && !Q.d8) { if (ag >= t8) passo = 'd8'; else return adia(t8); }
+    if (!passo && !Q.enc) { const tE = (Q.d8 > 0 ? Q.d8 : t8) + 2 * 3600000; if (ag >= tE) passo = 'enc'; else return adia(tE); }
+    if (!passo) return para('régua completa');
+    if (ag - (+P.cliT || tS) > 23 * 3600000) { await f2Fecha(env, P, 'janela de 24 h vencida'); return para('janela de 24 h vencida → conversa fechada'); }
+    if (!(h >= 8 && h < 21)) return adia(f2Prox8(ag));
+    let ms = null; try { ms = await f2Conversa(env, P); } catch (e) {} if (!ms) return 1; const T0 = m => Date.parse(m.createdAt) || 0;
+    if (ms.some(m => m.autor === 'usuario' && T0(m) > tS + 60000)) return para('cliente respondeu');
+    const fora = ms.filter(m => m.autor !== 'usuario' && m.autor !== 'system' && m.autor !== 'comentario' && !f2TxtMsg(m).includes(MARCA) && T0(m) > tS + 60000);
+    if (fora.some(m => /encerrar o seu atendimento/i.test(f2TxtMsg(m)))) return para('o robô já mandou o encerramento');
+    if (passo !== 'enc' && fora.some(m => /ficou (mais |com )?(alguma )?d[úu]vida|conseguiu ver a simula/i.test(f2TxtMsg(m)))) { Q[passo] = ag; Q[passo + 'Por'] = 'robô'; return adia(ag + 60000); }
+    if (fora.some(m => !/ficou (mais |com )?(alguma )?d[úu]vida|conseguiu ver a simula/i.test(f2TxtMsg(m)))) return para('atendente escreveu');
+    { const u = Math.max(0, ...ms.filter(m => m.autor !== 'usuario' && T0(m) > tS + 60000).map(T0)); if (u && ag - u < 60 * 60000) return adia(u + 60 * 60000); }
+    if (passo === 'enc') { const r = await zrEnvia(env, P.sid, P.fEnvio, F2_TENC(nm, h)); Q.enc = r.ok ? ag : -1; if (r.ok) await f2Fecha(env, P, 'simulação sem resposta'); try { await nvNota(env, P, 'simulação de R$ ' + P.lib + ' sem resposta desde ontem → aviso de encerramento ' + (r.ok ? 'enviado' : 'NÃO saiu: ' + r.http) + ', etiqueta 01 A, conversa fechada. Cliente voltou → atendimento normal.'); } catch (e) {} P.st = 'fim'; P.fimToque = 'simulação sem resposta: encerrada'; P.tSt = ag; await f2Poe(env, f2Limpa(P)); await f2Log(env, P, 'simulação abaixo de R$ 5 mil: encerramento ' + (r.ok ? 'enviado, conversa fechada' : 'NÃO saiu ' + r.http)); return 1; }
+    const txt = passo === 'sim' ? (nm ? nm + ', c' : 'C') + 'onseguiu ver a simulação que te mandei? 😊 Se quiser, eu já deixo a sua proposta prontinha. Posso fazer?' : 'Bom dia' + (nm ? ', ' + nm : '') + '! 😊 Ficou alguma dúvida sobre a simulação de ontem? Se quiser, já deixo a sua proposta prontinha 🙏';
+    const r = await zrEnvia(env, P.sid, P.fEnvio, txt); Q[passo] = r.ok ? ag : -1; await adia(ag + 60000); await f2Log(env, P, (passo === 'sim' ? 'follow-up da simulação (1 h) ' : 'último toque da simulação (manhã seguinte) ') + (r.ok ? 'enviado' : 'NÃO saiu ' + r.http)); return 1; }
   if (!P.tLink && P.link && +P.tSt) P.tLink = +P.tSt;   /* pedido 'feito' gravado antes da F4: a hora do estado é a hora do link */
   if (!P.link || !P.tLink) return fim('pedido antigo, sem os dados do link');
   if (P.proposta && ctx.chk < 6 && ag - (+P.tAs || 0) >= f2Vg(P, ag) - 30000) { ctx.chk++; const as0 = await f2Assinou(env, P); P.tAs = ag; if (as0 && as0 !== 'erro') return f2Mudou(env, P, as0); }   /* vigia da assinatura */
@@ -556,7 +588,7 @@ async function f2Toque(env, P, ctx) { ctx = ctx || { chk: 0 }; const ag = Date.n
   if (!passo && !Q.d15) { if (ag >= t15 + 10 * 60000) passo = 'd15'; else return adia(t15 + 10 * 60000); }
   if (!passo) return fim('os toques já saíram');
   if (!(h >= 8 && h < 21)) return adia(f2Prox8(ag));
-  if (ag - (+P.cliT || P.tLink) > 23 * 3600000) return fim('janela de 24 h fechou');
+  if (ag - (+P.cliT || P.tLink) > 23 * 3600000) { await f2Fecha(env, P, 'janela de 24 h vencida, link sem assinar'); return fim('janela de 24 h fechou → conversa fechada'); }
   let ms = null; try { ms = await f2Conversa(env, P); } catch (e) {} if (!ms) return 1;   /* não deu para ler a conversa → tenta na próxima volta */
   const T = m => Date.parse(m.createdAt) || 0; const nosso = m => m.autor !== 'usuario' && m.autor !== 'system' && m.autor !== 'comentario' && String((m.mensagem || {}).type || 'text').toLowerCase() !== 'template';
   if (ms.some(m => m.autor === 'usuario' && T(m) > P.tLink + 60000)) return fim('cliente respondeu');
@@ -579,7 +611,7 @@ async function f2Toque(env, P, ctx) { ctx = ctx || { chk: 0 }; const ag = Date.n
 /* ===== fim F4 ===== */
 /* relógio (scheduled): pedidos com 30 min de simulação, operações esperando o banco e reservas que ficaram presas. No máximo 3 pedidos com ação por volta (limite de chamadas do plano) */
 async function f2Relogio(env) { if (!(await f2Db(env))) return; const ag = Date.now(); try { await env.DB.prepare("UPDATE f2 SET t = ?1 WHERE st = 'feito' AND t > ?2").bind(ag, ag + 25 * 60000).run(); } catch (e) {}   /* pedido 'feito' nunca dorme mais de 20 min (vigia da assinatura); acorda os que foram agendados pela versão antiga */
-  const q = await env.DB.prepare("SELECT st, v FROM f2 WHERE (st = 'sim' AND t <= ?1) OR st = 'dig' OR (st IN ('digitando', 'link') AND t <= ?2) OR (st = 'chrome' AND t <= ?3) OR (st IN ('feito', 'sem30', 'vig', 'ass', 'pos') AND t <= ?4) OR (st = 'nsim' AND t <= ?1 + 27 * 60000) ORDER BY t LIMIT 20").bind(ag - 30 * 60000, ag - 5 * 60000, ag - Math.max(1, +env.F2_ESPERA_MIN || 10) * 60000, ag).all(); let n = 0;
+  const q = await env.DB.prepare("SELECT st, v FROM f2 WHERE (st = 'sim' AND t <= ?1) OR st = 'dig' OR (st IN ('digitando', 'link') AND t <= ?2) OR (st = 'chrome' AND t <= ?3) OR (st IN ('feito', 'sem30', 'vig', 'ass', 'pos', 'cpf') AND t <= ?4) OR (st = 'nsim' AND t <= ?1 + 27 * 60000) ORDER BY t LIMIT 20").bind(ag - 30 * 60000, ag - 5 * 60000, ag - Math.max(1, +env.F2_ESPERA_MIN || 10) * 60000, ag).all(); let n = 0;
   let insistiu = 0; const ctx = { chk: 0 };   /* no máximo 6 conferências de assinatura por volta */
   for (const row of ((q && q.results) || [])) { if (n >= 3) break; let P = null; try { P = JSON.parse(row.v); P.st = String(row.st || P.st); } catch (e) { continue; } if (!P || !P.fone) continue;
     try { if (P.st === 'sim') n += await f2Trinta(env, P);
@@ -590,6 +622,7 @@ async function f2Relogio(env) { if (!(await f2Db(env))) return; const ag = Date.
       else if (P.st === 'nsim') { n++; if (await f2Troca(env, P, 'nsim', 'erro')) { await poeFila(env, 'ordens', { t: Date.now(), fone: P.fone, fEnvio: P.fEnvio, sid: P.sid, conv: P.conv, nome: P.nome || '', cpf: P.cpf, fonte: 'informado' }); await f2Poe(env, f2Limpa(P)); await f2Log(env, P, 'simulação no New Corban ficou no meio → pedido devolvido ao Chrome'); } }
       else if (P.st === 'ass') n += await f2Fase(env, P, ctx);
       else if (P.st === 'pos') n += await f2Pos(env, P);
+      else if (P.st === 'cpf') n += await f2CpfFecha(env, P);
       else if (P.st === 'digitando') { n++; if (await f2Troca(env, P, 'digitando', 'erro')) await f2Gente(env, P, 'a digitação de R$ ' + P.lib + ' (' + (P.banco || 'FACTA') + ') ficou presa no meio — conferir na lista de propostas antes de refazer'); }
       else if (P.st === 'link') { n++; if (await f2Troca(env, P, 'link', 'erro')) await f2Gente(env, P, 'proposta ' + (P.banco || 'FACTA') + (P.proposta ? ' nº ' + P.proposta : '') + ' gravada, mas o envio do link ficou preso → conferir a conversa e mandar o link'); }
       if (P.st === 'dig' && !insistiu && row.st !== 'dig' && Date.now() - (+P.tDig || 0) < 90000) { insistiu = 1; await f2Confere(env, P, 1); }   /* digitou agora (30 min ou tempo de espera do Chrome) → confere e manda o link na mesma volta */
@@ -625,7 +658,7 @@ async function trata(env, ev) {
   const ordem = async (cpf, fonte) => { if (cpf && (fonte === 'informado' || (fonte === 'New Corban' && (teste || String(env.F1_FONE || '') === '1'))) && (teste || String(env.F1_TODOS || '1') !== '0')   /* 02/12 00:26 Stefany 'liga agora': F1 ligada para todos; desligar = variável F1_TODOS = 0 */) { try { if (await f1Roda(env, { cpf, fone, fEnvio, sid, conv, nome, nm, ag, E, manda, L, teste, fonte })) return; } catch (e1) { await log(env, 'erro', fone.slice(-4) + ' F1 ' + String((e1 && e1.message) || e1).slice(0, 80)); } } await poeFila(env, 'ordens', { t: ag, fone, fEnvio, sid, conv, nome, cpf, fonte }); E.ordem = cpf ? ag : 0; E.cpf = cpf ? '***' + cpf.slice(-5) : ''; await L('pedido na fila (' + fonte + ')'); };
   const aviso = async () => { if (!(E.avisou && ag - E.avisou < 10 * 60000)) { const A = ['Oi' + (nm ? ', ' + nm : '') + '! Recebi sua mensagem \u{1F60A} Já te respondo, tá bom?', 'Oi' + (nm ? ', ' + nm : '') + '! Vi sua mensagem aqui. Só um minutinho que já te respondo \u{1F64F}']; if (await manda(A[ag % 2], 'aviso: já respondo')) E.avisou = ag; } };
   const gente = async motivo => { await poeFila(env, 'gente', { t: ag, fone, fEnvio, sid, conv, nome, txt: txt.slice(0, 200), motivo }); await L('precisa de gente: ' + motivo); await aviso(); try { await chamaClaude(env, ag, fone, nome, conv, motivo, txt); } catch (e) {} };
-  let P2 = await f2Pega(env, fone); const Ppos = P2 && P2.st === 'pos' ? P2 : null; if (P2 && ag - (+P2.tSim || 0) > 23 * 3600000) P2 = null; const f2Aberta = () => !!(P2 && (P2.st === 'sim' || P2.st === 'sem30')); if (P2 && P2.st === 'feito') { try { P2.respT = ag; await f2Poe(env, P2); } catch (e) {} }   /* F4: cliente escreveu depois do link → os toques param */
+  let P2 = await f2Pega(env, fone); if (P2 && P2.st === 'cpf') { try { await env.DB.prepare("DELETE FROM f2 WHERE fone = ?1 AND st = 'cpf'").bind(fone).run(); } catch (e) {} P2 = null; }   /* tinha pedido de CPF esperando: o cliente escreveu → não encerra */ const Ppos = P2 && P2.st === 'pos' ? P2 : null; if (P2 && ag - Math.max(+P2.tSim || 0, +((P2.tq || {}).d8) || 0) > 23 * 3600000) P2 = null;   /* a resposta ao último toque da manhã seguinte ainda vale como resposta à simulação */ const f2Aberta = () => !!(P2 && (P2.st === 'sim' || P2.st === 'sem30')); if (P2 && P2.st === 'feito') { try { P2.respT = ag; await f2Poe(env, P2); } catch (e) {} }   /* F4: cliente escreveu depois do link → os toques param */
   const f2Mot = () => !P2 ? '' : P2.parou ? ' — a NUVEM parou este pedido: ' + String(P2.parou).slice(0, 160) : ' — pedido da nuvem: ' + (F2_NOME_ST[P2.st] || P2.st) + (P2.proposta ? ', proposta ' + (P2.banco || 'FACTA') + ' nº ' + P2.proposta : '') + ' (R$ ' + P2.lib + ')';   /* 02/12 18:00: o agente respondeu 'a proposta já está sendo feita' sem saber que o pedido tinha parado */   /* F2: simulação da nuvem esperando a resposta deste cliente */
   await L('cliente: ' + txt.slice(0, 80));
   if (ev.message && ev.message.type && ev.message.type !== 'text' && !/button|interactive|quick|reply|template/i.test(String(ev.message.type))) { if (f2Aberta() && await f2Troca(env, P2, P2.st, 'gente')) { await aviso(); await f2Gente(env, P2, 'mandou ' + ev.message.type + ' (foto/arquivo/áudio) depois da simulação de R$ ' + P2.lib + ' — o robô não interpreta (15.01)'); } else await gente('mandou ' + ev.message.type + ' (foto/arquivo/áudio)'); await grava(); return; }
@@ -639,7 +672,7 @@ if (!(E.acolheu && ag - E.acolheu < 12 * 3600000)) {
   await manda(T.acolhe(nm), 'boas-vindas'); E.acolheu = ag;
   const c = await cpfFone();   /* 29/11 (Stefany: 'não pedir de novo o CPF de quem já mandou'): primeiro o CPF guardado deste telefone */
   if (c) { await ordem(c, 'New Corban'); }   /* 13.11 (Stefany 28/11 14:12 'ainda duplicando', Adyson): o aviso de boas-vindas já diz que estou vendo — sem segundo aviso 'Recebi!' */
-  else if (E.semNC && !E.cpf && !(E.pediuCpf && ag - E.pediuCpf < 12 * 3600000)) { await manda(T.cpf(nm), 'pedi o CPF'); E.pediuCpf = ag; }   /* 13.08: CPF pedido uma vez só (12 h) */   // 13.07: nunca pede CPF a quem já mandou
+  else if (E.semNC && !E.cpf && !(E.pediuCpf && ag - E.pediuCpf < 12 * 3600000)) { await manda(T.cpf(nm), 'pedi o CPF'); E.pediuCpf = ag; await f2CpfMarca(env, { fone, fEnvio, sid, conv, nome, nm, teste, ag }); }   /* 13.08: CPF pedido uma vez só (12 h) */   // 13.07: nunca pede CPF a quem já mandou
   else { await ordem('', 'busca'); E.pediuCpf = ag; }
   await grava(); return;
   }
