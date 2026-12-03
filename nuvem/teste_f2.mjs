@@ -248,7 +248,7 @@ const aceitos = m => m.fila().aceitos || [];
 
 { console.log('S8 — outros casos fora do corte → Chrome');
   for (const h of [{ idade: 72 }, { esp: 32 }]) { const m = mundo({ html: h, env: { F2_TODOS: '1' } }); await cli(m, FC, '52998224725'); T('S8 cliente comum sem a chave F2_BANCOS ' + JSON.stringify(h) + ' → Chrome, sem gastar simulação', m.fila().ordens.length === 1 && !(await m.linha(FC)) && !m.M.nc.length, m.fila()); }
-  { const m = mundo({ html: { idade: 45, esp: 32 }, env: { F2_TODOS: '1', F2_BANCOS: '1' } }); await cli(m, FC, '52998224725'); T('S8 invalidez 45 anos (Daycoval) → Chrome', m.fila().ordens.length === 1 && !(await m.linha(FC)) && !m.M.nc.length, m.fila()); } }
+  { const m = mundo({ html: { idade: 45, esp: 32 }, env: { F2_TODOS: '1', F2_BANCOS: '1' } }); await cli(m, FC, '52998224725'); T('S8 invalidez 45 anos (Daycoval), de dia → Chrome, sem simular nada ainda (fica guardado para os 10 min)', m.fila().ordens.length === 1 && (await m.linha(FC)).st === 'dcy' && !m.M.nc.length && !nossas(m).some(t => /Novo Crédito/.test(t)), m.fila()); } }
 
 { console.log('S23 — outros bancos pelo New Corban (Stefany 02/12 20:02): C6, invalidez, 71 a 76 anos, troca FACTA → C6');
   const PP = async (m, f) => JSON.parse((await m.linha(f)).v); const dig = m => m.M.nc.filter(x => x.t === 'digita'); const sim = m => m.M.nc.filter(x => x.t === 'simula');
@@ -347,8 +347,14 @@ const aceitos = m => m.fila().aceitos || [];
   const tem = (m, re) => nossas(m).filter(t => re.test(t)).length; const um = async (h) => { H(h); const m = mundo({ html: { esp: 32, idade: 45 }, env: { F3_DIGITA: 'teste' } }); await cli(m, FT, '52998224725'); return m; };
   let m = await um(22); let r = await m.linha(FT); T('S39 invalidez 45 anos às 22h → simulação pela nuvem no C6 (não vai para o Chrome)', r && r.st === 'sim' && JSON.parse(r.v).banco === 'C6' && JSON.parse(r.v).dcyNoite === 1 && tem(m, /Novo Crédito/) === 1 && !m.fila().ordens.length, { st: r && r.st, o: m.fila().ordens.length });
   m = await um(3); r = await m.linha(FT); T('S39 … e às 3h da manhã também', r && r.st === 'sim' && JSON.parse(r.v).banco === 'C6', r && r.st);
-  m = await um(10); r = await m.linha(FT); T('S39 de dia (10h) continua Daycoval → Chrome', !r && m.fila().ordens.length === 1 && !tem(m, /Novo Crédito/), { r: r && r.st, o: m.fila().ordens.length });
-  m = await um(8); T('S39 às 8h em ponto já é Daycoval (Chrome)', !(await m.linha(FT)) && m.fila().ordens.length === 1);
+  m = await um(10); r = await m.linha(FT); T('S39 de dia (10h) continua Daycoval → Chrome, e o pedido fica guardado para a espera de 10 min', r && r.st === 'dcy' && m.fila().ordens.length === 1 && !tem(m, /Novo Crédito/), { r: r && r.st, o: m.fila().ordens.length });
+  await W.f2Relogio(m.env); T('S39 antes dos 10 min a nuvem não mexe', (await m.linha(FT)).st === 'dcy' && !tem(m, /Novo Crédito/));
+  m.db.prepare('UPDATE f2 SET t = ?1 WHERE fone = ?2').run(Date.now() - 1000, FT); await W.f2Relogio(m.env); r = await m.linha(FT);
+  T('S39 10 min e o Chrome não fez → a nuvem tira o pedido da fila do Chrome e manda a simulação no C6 (Stefany 00:10)', r.st === 'sim' && JSON.parse(r.v).banco === 'C6' && JSON.parse(r.v).dcy10 === 1 && tem(m, /Novo Crédito/) === 1 && !m.fila().ordens.length, { st: r.st, o: m.fila().ordens.length });
+  m = await um(10); m.M.msgs.push({ autor: 'atendente', createdAt: new Date(Date.now() + 60000).toISOString(), mensagem: { type: 'text', mensagem: 'Novo Crédito Disponível R$ 10.000,00 (Daycoval)' } }); m.db.prepare('UPDATE f2 SET t = ?1 WHERE fone = ?2').run(Date.now() - 1000, FT); await W.f2Relogio(m.env); r = await m.linha(FT);
+  T('S39 o Chrome já mandou a simulação dele nesses 10 min → a nuvem não manda outra', r.st === 'repassado' && tem(m, /Novo Crédito/) === 1 && m.fila().ordens.length === 1, { st: r.st });
+  H(10); m = mundo({ html: { esp: 32, idade: 45 }, env: { F3_DIGITA: 'teste', F2_DCY10: '0' } }); await cli(m, FT, '52998224725'); T('S39 chave F2_DCY10 = 0 → só Chrome, como antes', !(await m.linha(FT)) && m.fila().ordens.length === 1);
+  m = await um(8); T('S39 às 8h em ponto já é Daycoval (Chrome)', (await m.linha(FT)).st === 'dcy' && m.fila().ordens.length === 1);
   H(22); m = mundo({ html: { esp: 32, idade: 56 }, env: { F3_DIGITA: 'teste' } }); await cli(m, FT, '52998224725'); T('S39 invalidez 56 anos (já era C6) não muda nem ganha a marca', JSON.parse((await m.linha(FT)).v).banco === 'C6' && !JSON.parse((await m.linha(FT)).v).dcyNoite); H(10); }
 
 { console.log('S38 — PROPOSTA GRAVADA SEM LINK (C6 demora) e NÃO PERTURBE visto antes do link (teste da Stefany de 02/12 23:33)');
