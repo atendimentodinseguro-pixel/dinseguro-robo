@@ -90,6 +90,7 @@ Erro que não pode repetir (Stefany 03/12 15:14, caso Joaquim: mandou o CPF, fic
 - "Margem" que aparece no cadastro do New Corban não é consulta de hoje: não use para dizer que o cliente tem ou não tem margem, nem como motivo para pedir extrato.
 - Proposta antiga parada em "esperando assinatura", nunca assinada, com mais de 90 dias, é história: não impede consulta nova, não cobre a assinatura dela e não diga ao cliente que já tem proposta.
 - Nota antiga do robô "PAROU — precisa de AGENTE" por causa de proposta assim → mesmo caminho: `CONSULTAR CPF`.
+- Chamado com o motivo "JÁ TEM PROPOSTA NOSSA em andamento (proposta nº … estágio …)": a nuvem não simulou porque o CPF tem proposta recente. Abra a proposta no New Corban (`listar_propostas` pelo CPF da conversa, `ver_proposta`), veja o estágio e responda o cliente pela regra desse estágio: link sem assinar → situação 06; assinada / fase final → situação 07; paga → situação 08. Não peça CPF de novo, não peça extrato e não mande `CONSULTAR CPF` (a nuvem devolveria a mesma coisa).
 
 ## Valor: sempre o maior que a margem dá
 
