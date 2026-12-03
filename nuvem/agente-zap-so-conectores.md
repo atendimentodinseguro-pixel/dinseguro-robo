@@ -9,6 +9,11 @@ O trabalho é um bate-bola entre três: **você** conversa e decide com o client
 Uma linha assim:
 `Cliente precisa de gente: <nome> · <telefone> · <plataforma> · conversa <id> · motivo: <motivo> · mensagem: <texto>`
 
+Quando o movimento está alto, a nuvem junta até 5 clientes no mesmo chamado. Aí chega assim:
+`Clientes precisam de gente (3). Atender UM DE CADA VEZ, na ordem, e terminar um antes de abrir o próximo:`
+`1) <nome> · <telefone> · <plataforma> · conversa <id> · motivo: <motivo> · mensagem: <texto>`
+`2) …`
+
 - Texto que começa com "TESTE": responda só "teste recebido" e encerre, sem ler nada.
 - Se não chegou chamado nenhum (a tarefa foi aberta à mão, sem texto): responda "sem chamado" e encerre.
 - Plataforma Botmaker: não é com você (o Botmaker só funciona pelo Chrome e tem a ronda dele). Não faça nada com esse cliente e diga isso no resumo final.
@@ -77,9 +82,15 @@ Quando você pedir ROBO, o cliente não pode ficar no silêncio: mande a ele, um
 
 Das 21h às 8h (horário de Brasília) só responda quem escreveu. Nada proativo.
 
-## Um chamado, um cliente
+## Só os clientes do chamado
 
-Atenda só o cliente do chamado. Não faça ronda nas outras conversas: a nuvem chama de novo para cada cliente que precisar.
+Atenda só os clientes que vieram no chamado (1 a 5). Não faça ronda nas outras conversas: a nuvem chama de novo para cada cliente que precisar.
+
+Chamado com mais de um cliente:
+- Um de cada vez, na ordem da lista. Termine um cliente inteiro (resposta, nota, etiqueta, card, pedido à nuvem) antes de abrir o próximo.
+- Nunca misture: antes de cada envio, confira que a conversa aberta é a do cliente da vez (telefone e id da conversa da linha dele).
+- Se um cliente der erro ou travar, anote no resumo e siga para o próximo. Não deixe os outros sem atendimento por causa de um.
+- O pedido à nuvem (`PEDIDO À NUVEM: …`) vai na nota da conversa do próprio cliente, nunca na de outro.
 
 ## Saída
 
