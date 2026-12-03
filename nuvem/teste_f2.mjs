@@ -411,6 +411,18 @@ const aceitos = m => m.fila().aceitos || [];
     m = mundo({ env: AG }); await cli(m, FT, '52998224725'); await cli(m, FT, 'quanto fica a parcela?'); const a1 = av(m); m.kv.delete('est:' + FT); await cli(m, FT, 'e posso quitar antes?'); T('S47 o agente da nuvem foi chamado para este cliente há menos de 5 min → nova pergunta não ganha outro "já te respondo"', a1 === 1 && av(m) === 1, { a1, a2: av(m) });
     m = mundo({ env: { F3_DIGITA: 'teste', AVISO_LE: '0' } }); await cli(m, FT, '52998224725'); m.M.msgs.push({ autor: 'atendente', createdAt: new Date(Date.now() - 60000).toISOString(), mensagem: { type: 'text', mensagem: 'Oi Jose' } }); await cli(m, FT, 'e posso quitar antes?'); T('S47 chave AVISO_LE = 0 → como antes', av(m) === 1, av(m)); } }
 
+{ console.log('S50 — ZAP SEM DEPENDER DO ROBÔ, passo 1: robô sem sinal → a nuvem assume as conversas que eram do Chrome (Stefany 03/12 10:47)');
+  const AG = { F2_TODOS: '1', F3_DIGITA: '1', AG_URL: 'https://api.anthropic.com/v1/claude_code/routines/trig_01TESTEabc/fire', AG_TOKEN: 'sk-ant-oat01-token-de-mentira-0123456789' }; H(10); const g = m => (m.fila().gente || []).map(x => x.motivo); const ag = m => m.M.ag || [];
+  const doChrome = m => m.M.msgs.push({ autor: 'atendente', createdAt: new Date(Date.now() - 3600000).toISOString(), mensagem: { type: 'text', mensagem: 'Edna, deu certo sim 🎉 Agora o banco confere e eu te aviso aqui.' } });
+  let m = mundo({ env: AG }); doChrome(m); m.kv.set('batida_t', String(Date.now() - 30000)); await cli(m, FC, 'Bom dia'); T('S50 conversa do Chrome e robô VIVO → a nuvem não mexe (como antes)', nossas(m).length === 1 && !g(m).length && !ag(m).length, { n: nossas(m).length, g: g(m) });
+  m = mundo({ env: AG }); doChrome(m); await cli(m, FC, 'Bom dia'); T('S50 robô que nunca bateu o ponto → como antes', nossas(m).length === 1 && !g(m).length && !ag(m).length);
+  m = mundo({ env: AG }); doChrome(m); m.kv.set('batida_t', String(Date.now() - 20 * 60000)); await cli(m, FC, 'Bom dia');
+  T('S50 conversa do Chrome e robô SEM SINAL há 20 min → a nuvem assume: chama o agente da nuvem com o motivo, sem boas-vindas, sem pedir CPF, sem Monara', ag(m).length === 1 && /era do CHROME[\s\S]*sem sinal há 20 min/.test(ag(m)[0].body.text) && g(m).length === 1 && !nossas(m).some(t => /Aqui é da \*Dinseguro\*|me envie por favor o seu \*CPF\*|Monara/.test(t)) && !m.M.fotos.length && !m.fila().ordens.length, { ag: ag(m).length, n: nossas(m).map(t => t.slice(0, 40)), f: m.M.fotos.length });
+  m = mundo({ env: AG }); doChrome(m); m.kv.set('batida_t', String(Date.now() - 20 * 60000)); await cli(m, FC, '52998224725'); let r = await m.linha(FC);
+  T('S50 … e se o cliente manda o CPF → a nuvem consulta e manda a simulação (caso do Ronaldo: CPF às 08:11 e nada)', r && r.st === 'sim' && nossas(m).some(t => /Novo Crédito Disponível/.test(t)) && !m.M.fotos.length, { st: r && r.st });
+  await cli(m, FC, 'sim'); T('S50 … e o SIM dele vale (o pedido agora é da nuvem)', m.M.nc.filter(x => x.t === 'digita').length === 1 || (await m.linha(FC)).st === 'chrome', (await m.linha(FC)).st);
+  m = mundo({ env: Object.assign({}, AG, { ZAP_NUVEM: '0' }) }); doChrome(m); m.kv.set('batida_t', String(Date.now() - 20 * 60000)); await cli(m, FC, 'Bom dia'); T('S50 chave ZAP_NUVEM = 0 → como antes (a nuvem não mexe)', nossas(m).length === 1 && !g(m).length && !ag(m).length); }
+
 { console.log('S49 — o banco ainda está simulando ("running") não é recusa (caso real 03/12 09:56, final 0322)');
   const PP = async (m, f) => JSON.parse((await m.linha(f)).v); const sim = m => m.M.nc.filter(x => x.t === 'simula'); H(10);
   let m = mundo({ html: { esp: 32 }, env: { F3_DIGITA: 'teste' }, opPendente: 0, factaLenta: 5 }); await cli(m, FT, '52998224725'); let r = await m.linha(FT);
