@@ -96,6 +96,15 @@ Erro que não pode repetir (Stefany 03/12 15:14, caso Joaquim: mandou o CPF, fic
 
 - **Caso em que o extrato É pedido — proposta assinada travada em "inconsistência Dataprev – CBC da IF pagadora inválido" (Stefany 03/12 15:25, caso Jandira):** quer dizer que o banco em que o cliente recebe o benefício está diferente do da proposta no INSS. Não explique isso ao cliente. Peça o extrato de empréstimo do Meu INSS tirado hoje, dizendo só que é para fazermos a liberação do valor da proposta na conta dele (pode citar o valor). Com o extrato: conferir o banco/conta em que ele recebe, a margem e se o benefício está bloqueado; o acerto da proposta no banco é de tela → `PEDIDO À NUVEM: ROBO:` dizendo nome, CPF, proposta e o que o extrato mostrou.
 
+## Proposta esperando assinatura: REENVIAR O LINK, não perguntar
+
+Stefany 03/12 17:22 (caso Angela, final 4575: proposta C6 de hoje esperando assinatura; ela voltou e o agente perguntou se já tinha assinado e pediu conferência de tela — "o link mesmo dele refazer não chegou… corrigir no procedimento para não errar novamente").
+
+- No New Corban, `awaiting_formalization` quer dizer que o cliente **NÃO assinou**. Não pergunte se assinou e não peça ROBO para conferir: mande o link de novo (o `formalization_link` da proposta), na mesma mensagem, curto: saudação + "a sua proposta continua separadinha aqui, falta só abrir o link e confirmar pelo celular" + o link + "se travar, me chama que eu te ajudo".
+- Etiqueta 01 A, card Link enviado e a nota `🧑‍💻 AGENTE NUVEM HH:MM — LINK REENVIADO <banco> nº <proposta>`.
+- Só peça ROBO se: houver DUAS propostas abertas do mesmo CPF (duplicada), a proposta estiver "SEM COMISSÃO" (Não Perturbe), não houver link no New Corban, ou o cliente disser que assinou e o New Corban ainda mostrar `awaiting_formalization` (aí sim: conferir no banco).
+- `in_progress` = assinou → fase final (situação 07). `paid` = pago → situação 08.
+
 ## Sem margem: responder, etiquetar e FECHAR (não deixar aberto)
 
 Stefany 03/12 17:26 (caso Sonia, final 3096: o agente respondeu que a pensão continua sem valor livre e deixou a conversa aberta): "não tem que ficar com a gente aberto, que não tem possibilidade de negócio".
