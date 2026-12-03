@@ -338,6 +338,12 @@ const aceitos = m => m.fila().aceitos || [];
   m = await novo('awaiting_formalization'); m.M.propostas[0].stage = 'canceled'; velho(m, FT, 6); await W.f2Relogio(m.env); T('S22 proposta cancelada no New Corban → sem toque, agente avisado', (await m.linha(FT)).st === 'fim' && /CANCELADA/.test(g(m)[0] || '') && !nossas(m).some(t => /conseguiu abrir/i.test(t)), g(m));
   m = await novo('awaiting_formalization'); velho(m, FT, 49 * 60); await W.f2Relogio(m.env); await W.f2Relogio(m.env); T('S22 2 dias sem assinar → acaba', (await m.linha(FT)).st === 'fim', (await m.linha(FT)).st); H(10); }
 
+{ console.log('S28 — robô 15.72: a nuvem avisa quais links são dela (o robô não manda toque neles)');
+  const m = mundo({ env: { F3_DIGITA: 'teste' }, opPendente: 0 }); let r = await (await W.nuvemPadrao.fetch(new Request('https://x/fila/seg'), m.env, { waitUntil() {} })).json(); T('S28 sem pedido da nuvem → lista vazia', Array.isArray(r.nuvemToca) && !r.nuvemToca.length && Array.isArray(r.ordens), r.nuvemToca);
+  await cli(m, FT, '52998224725'); r = await (await W.nuvemPadrao.fetch(new Request('https://x/fila/seg'), m.env, { waitUntil() {} })).json(); T('S28 só simulação (sem link) → ainda não entra', !r.nuvemToca.length, r.nuvemToca);
+  await cli(m, FT, '1'); await W.f2Relogio(m.env); r = await (await W.nuvemPadrao.fetch(new Request('https://x/fila/seg'), m.env, { waitUntil() {} })).json(); T('S28 link mandado pela nuvem → o telefone entra na lista', r.nuvemToca.length === 1 && r.nuvemToca[0] === FT, r.nuvemToca);
+  const core = fs.readFileSync(CORE, 'utf8'); T('S28 o robô 15.72 lê a lista e tem a guarda antes do toque', /const VERSAO = '15\.72'/.test(core) && /GM_setValue\('nuvem_toca1572'/.test(core) && /pedido da NUVEM — os toques deste link são dela/.test(core) && core.indexOf('pedido da NUVEM — os toques deste link são dela') < core.indexOf("if ((toque.tipo === '10' || toque.tipo === '60') && !dentroDoHorario(agora)) {")); }
+
 { console.log('S27 — FLASH pela nuvem nos casos combinados (Stefany 02/12 20:52)');
   const PP = async (m, f) => JSON.parse((await m.linha(f)).v); const dig = m => m.M.nc.filter(x => x.t === 'digita'); const E = { F2_TODOS: '1', F3_DIGITA: '1', MC_LOGIN: 'u', MC_SENHA: 's', MC_FLASH: '1' }; const g = m => (m.fila().gente || []).map(x => x.motivo);
   H(10); let m = mundo({ env: E, opPendente: 0 }); await cli(m, FC, '52998224725'); await cli(m, FC, '1'); await W.f2Relogio(m.env); let b = (dig(m)[0] || {}).body || {};
