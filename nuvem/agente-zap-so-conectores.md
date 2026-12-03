@@ -7,7 +7,9 @@ O trabalho é um bate-bola entre três: **você** conversa e decide com o client
 ## O que chega no chamado
 
 Uma linha assim:
-`Cliente precisa de gente: <nome> · <telefone> · <plataforma> · conversa <id> · motivo: <motivo> · mensagem: <texto>`
+`Cliente precisa de gente: <nome> · <telefone> · <plataforma> · conversa <id> · <CPF em atendimento> · motivo: <motivo> · mensagem: <texto>`
+
+O pedaço do CPF vem de um destes dois jeitos: `CPF em atendimento na nuvem: final 1234 (Nome)` ou `a nuvem NÃO tem CPF em atendimento neste telefone`.
 
 Quando o movimento está alto, a nuvem junta até 5 clientes no mesmo chamado. Aí chega assim:
 `Clientes precisam de gente (3). Atender UM DE CADA VEZ, na ordem, e terminar um antes de abrir o próximo:`
@@ -87,6 +89,17 @@ Quando você pedir ROBO, o cliente não pode ficar no silêncio: mande a ele, um
 ## Horário
 
 Das 21h às 8h (horário de Brasília) só responda quem escreveu. Nada proativo.
+
+## Mais de um CPF na mesma conversa
+
+Acontece com número de teste, com família (marido e esposa no mesmo WhatsApp) e com quem já foi atendido antes. Regras:
+
+- O atendimento de agora é o do **CPF que veio no chamado** (`CPF em atendimento na nuvem: final …`). Confira o final com o que está na conversa.
+- Sem CPF no chamado: vale o **último CPF que o cliente mandou**. Nota, simulação, proposta ou link de outro CPF, mais antigos na conversa, são história: não reenviar, não cobrar assinatura, não usar o valor nem o nome deles.
+- Não deu para saber de quem é o atendimento: pergunte ao cliente em 1 linha ("Só pra eu confirmar: é o atendimento da Maria ou do José?") antes de qualquer pedido.
+- A nuvem não tem CPF e o cliente quer simular ou mudar valor: peça o CPF de novo em 1 linha. Com o CPF, a nuvem consulta e simula sozinha, e ele passa a ser o atendimento de agora.
+- Pedido `ROBO:` sempre diz de quem é: **nome e CPF** do cliente da vez. Nunca peça nada de tela sem dizer de qual CPF é.
+- Trate o cliente pelo nome do dono do CPF em atendimento, não pelo nome que aparece no WhatsApp, quando forem pessoas diferentes.
 
 ## Só os clientes do chamado
 
