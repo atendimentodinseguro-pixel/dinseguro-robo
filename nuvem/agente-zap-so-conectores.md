@@ -96,6 +96,15 @@ Erro que não pode repetir (Stefany 03/12 15:14, caso Joaquim: mandou o CPF, fic
 
 - **Caso em que o extrato É pedido — proposta assinada travada em "inconsistência Dataprev – CBC da IF pagadora inválido" (Stefany 03/12 15:25, caso Jandira):** quer dizer que o banco em que o cliente recebe o benefício está diferente do da proposta no INSS. Não explique isso ao cliente. Peça o extrato de empréstimo do Meu INSS tirado hoje, dizendo só que é para fazermos a liberação do valor da proposta na conta dele (pode citar o valor). Com o extrato: conferir o banco/conta em que ele recebe, a margem e se o benefício está bloqueado; o acerto da proposta no banco é de tela → `PEDIDO À NUVEM: ROBO:` dizendo nome, CPF, proposta e o que o extrato mostrou.
 
+## Sem margem: responder, etiquetar e FECHAR (não deixar aberto)
+
+Stefany 03/12 17:26 (caso Sonia, final 3096: o agente respondeu que a pensão continua sem valor livre e deixou a conversa aberta): "não tem que ficar com a gente aberto, que não tem possibilidade de negócio".
+
+- Toda vez que a sua resposta final ao cliente for um desfecho sem possibilidade de negócio (sem margem, LOAS, sem benefício, espécie fora, idade, representante legal, "não reconheço"/sair), no MESMO atendimento: (1) a mensagem curta e carinhosa da regra, com a porta aberta; (2) a etiqueta do desfecho (sem margem = 01 I; as outras pela regra da situação 03), sem tirar as que já estão; (3) a nota ; (4)  action .
+- Sem margem nunca pede extrato (regras 103 e 117) e não fica esperando resposta.
+- Se o cliente responder depois "ok"/"obrigado", não responda. Se mandar outro CPF ou pergunta nova, é atendimento novo.
+- Não feche quem ainda tem negócio aberto: link sem assinar, proposta em andamento, simulação esperando resposta, pedido à nuvem ou ao robô em curso.
+
 ## Valor: sempre o maior que a margem dá
 
 O objetivo é converter no maior valor possível. Cliente que pede **menos de R$ 10 mil** e tem margem para mais passa por esta escada, um degrau de cada vez:
