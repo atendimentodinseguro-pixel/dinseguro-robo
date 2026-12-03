@@ -131,7 +131,7 @@ const aceitos = m => m.fila().aceitos || [];
   else T('S2 fora das 8h–21h: espera', r.st === 'sim' && !m.M.nc.length, r.st); }
 
 { console.log('S3 — respostas que não são aceite → gente, sem digitar');
-  for (const [t, tipo] of [['2', 'text'], ['3', 'text'], ['quero 10 mil', 'text'], ['', 'audio']]) { const m = mundo({ env: { F3_DIGITA: 'teste' } }); await cli(m, FT, '52998224725'); await cli(m, FT, t, tipo); const r = await m.linha(FT);
+  for (const [t, tipo] of [['3', 'text'], ['quero 10 mil', 'text'], ['', 'audio']]) { const m = mundo({ env: { F3_DIGITA: 'teste' } }); await cli(m, FT, '52998224725'); await cli(m, FT, t, tipo); const r = await m.linha(FT);
     T('S3 "' + (t || 'áudio') + '" → gente', r.st === 'gente' && !m.M.nc.length && m.fila().gente.length === 1 && /NUVEM: /.test(m.fila().gente[0].motivo), { st: r.st, g: m.fila().gente });
     m.volta(FT, 40); await W.f2Relogio(m.env); T('S3 "' + (t || 'áudio') + '" → relógio não digita depois', !m.M.nc.length); } }
 
@@ -337,6 +337,14 @@ const aceitos = m => m.fila().aceitos || [];
   m.M.propostas[0].stage = 'in_progress'; velho(m, FT, 6); await W.f2Relogio(m.env); T('S22 respondeu e depois assinou → card + 01 D + agente', (await m.linha(FT)).st === 'ass' && /ASSINOU/.test(g(m)[g(m).length - 1]) && m.M.etiquetas.includes('6b08ec6a6cadf2616f61e8eb'), g(m).slice(-1));
   m = await novo('awaiting_formalization'); m.M.propostas[0].stage = 'canceled'; velho(m, FT, 6); await W.f2Relogio(m.env); T('S22 proposta cancelada no New Corban → sem toque, agente avisado', (await m.linha(FT)).st === 'fim' && /CANCELADA/.test(g(m)[0] || '') && !nossas(m).some(t => /conseguiu abrir/i.test(t)), g(m));
   m = await novo('awaiting_formalization'); velho(m, FT, 49 * 60); await W.f2Relogio(m.env); await W.f2Relogio(m.env); T('S22 2 dias sem assinar → acaba', (await m.linha(FT)).st === 'fim', (await m.linha(FT)).st); H(10); }
+
+{ console.log('S33 — OPÇÃO 2 (carência): a nuvem digita na tabela COM carência (Stefany 02/12 21:20, "pode fazer completo")');
+  let m = mundo({ env: { F3_DIGITA: 'teste' } }); await cli(m, FT, '52998224725'); await cli(m, FT, '2'); let r = await m.linha(FT); let dg = m.M.nc.find(x => x.t === 'digita');
+  T('S33 "2" → "Perfeito" e a nuvem digita (não chama o agente)', r.st === 'dig' && nossas(m).some(t => /^Perfeito, Jose! 🙏/.test(t)) && !m.fila().gente.length && !m.fila().ordens.length, { st: r.st, g: m.fila().gente });
+  T('S33 escolheu a tabela COM carência (não a normal)', dg && dg.body.offer_token === 'tk-car', dg && dg.body.offer_token);
+  m = mundo({ env: { F3_DIGITA: 'teste' } }); await cli(m, FT, '52998224725'); await cli(m, FT, '1'); dg = m.M.nc.find(x => x.t === 'digita'); T('S33 a opção 1 continua na tabela SEM carência', dg && dg.body.offer_token === 'tk-normal', dg && dg.body.offer_token);
+  m = mundo({ env: { F3_DIGITA: 'teste', F2_OP2: '0' } }); await cli(m, FT, '52998224725'); await cli(m, FT, 'quero a opção 2'); r = await m.linha(FT); T('S33 chave F2_OP2 = 0 → como antes (agente)', r.st === 'gente' && !m.M.nc.some(x => x.t === 'digita') && m.fila().gente.length === 1 && /opção 2/.test(m.fila().gente[0].motivo), { st: r.st, g: m.fila().gente });
+  m = mundo({ env: { F3_DIGITA: 'teste' }, factaSemOferta: 1, c6SemOferta: 1 }); await cli(m, FT, '52998224725'); if ((await m.linha(FT)).st === 'sim') { await cli(m, FT, '2'); r = await m.linha(FT); T('S33 sem tabela com carência em nenhum banco → agente, nada digitado sem carência', r.st === 'gente' && !m.M.nc.some(x => x.t === 'digita') && /CARÊNCIA|carência/.test((m.fila().gente[0] || {}).motivo || ''), { st: r.st, g: m.fila().gente }); } }
 
 { console.log('S32 — cliente 01 D (proposta paga) que volta SEM MARGEM → 01 k e só fecha 2 h depois (Stefany 02/12 19:17, item 8)');
   const paga = { customer: { cpf: '52998224725' }, stage: 'paid', dates: { created_at: new Date(Date.now() - 20 * 86400000).toISOString().slice(0, 19).replace('T', ' ') }, bank_reference: { proposal_number: '555' } };
