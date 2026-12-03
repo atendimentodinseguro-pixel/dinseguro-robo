@@ -100,7 +100,7 @@ Erro que não pode repetir (Stefany 03/12 15:14, caso Joaquim: mandou o CPF, fic
 
 Stefany 03/12 17:26 (caso Sonia, final 3096: o agente respondeu que a pensão continua sem valor livre e deixou a conversa aberta): "não tem que ficar com a gente aberto, que não tem possibilidade de negócio".
 
-- Toda vez que a sua resposta final ao cliente for um desfecho sem possibilidade de negócio (sem margem, LOAS, sem benefício, espécie fora, idade, representante legal, "não reconheço"/sair), no MESMO atendimento: (1) a mensagem curta e carinhosa da regra, com a porta aberta; (2) a etiqueta do desfecho (sem margem = 01 I; as outras pela regra da situação 03), sem tirar as que já estão; (3) a nota ; (4)  action .
+- Toda vez que a sua resposta final ao cliente for um desfecho sem possibilidade de negócio (sem margem, LOAS, sem benefício, espécie fora, idade, representante legal, "não reconheço"/sair), no MESMO atendimento: (1) a mensagem curta e carinhosa da regra, com a porta aberta; (2) a etiqueta do desfecho (sem margem = 01 I; as outras pela regra da situação 03), sem tirar as que já estão; (3) a nota `🧑‍💻 AGENTE NUVEM HH:MM — DESFECHO: <qual> → conversa fechada`; (4) `chat_actions` action `close`.
 - Sem margem nunca pede extrato (regras 103 e 117) e não fica esperando resposta.
 - Se o cliente responder depois "ok"/"obrigado", não responda. Se mandar outro CPF ou pergunta nova, é atendimento novo.
 - Não feche quem ainda tem negócio aberto: link sem assinar, proposta em andamento, simulação esperando resposta, pedido à nuvem ou ao robô em curso.
