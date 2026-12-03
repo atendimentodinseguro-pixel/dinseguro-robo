@@ -16,7 +16,7 @@ const base = (o = {}) => Object.assign({ nome: 'JOSE TESTE DA SILVA', mae: 'MARI
 { const c = W.f2Calc(base()); T('Marchezoni: FACTA', c.ok && c.banco === 'FACTA', c); T('parcela 567,34', c.parc === 567.34, c.parc); T('liberado pelo coeficiente', c.lib === Math.floor(567.34 / 0.02252 * 0.99 * 100) / 100, c.lib); console.log('  simulação do exemplo do plano: R$', c.lib, 'em 108x de R$', c.parc, '(real do banco: 25.258,89)'); }
 { const r = W.f2Calc(base({ especie: '32' })); T('invalidez 66 anos → FACTA, valor pela simulação do New Corban', r.ok && r.nc === 1 && r.banco === 'FACTA' && r.prazo === 108 && r.inval, r); }
 { const r = W.f2Calc(base({ especie: '32', idade: 55 })); T('invalidez 55 anos → C6', r.ok && r.nc === 1 && r.banco === 'C6', r); }
-{ const r = W.f2Calc(base({ especie: '32', idade: 45 })); T('invalidez 45 anos → Daycoval: fora da nuvem (Chrome)', !r.ok && /DAYCOVAL/.test(r.m), r); }
+{ globalThis.__hBR = 10; const r = W.f2Calc(base({ especie: '32', idade: 45 })); T('invalidez 45 anos, de dia → Daycoval: fora da nuvem (Chrome)', !r.ok && /DAYCOVAL/.test(r.m), r); globalThis.__hBR = 23; const n = W.f2Calc(base({ especie: '32', idade: 45 })); T('invalidez 45 anos, das 21h às 8h → C6 (o Daycoval não abre)', n.ok && n.banco === 'C6' && n.dcyNoite === 1 && n.nc === 1, n); globalThis.__hBR = 10; }
 { const r = W.f2Calc(base({ idade: 72 })); T('72 anos → FACTA em 96x pela simulação do New Corban', r.ok && r.nc === 1 && r.banco === 'FACTA' && r.prazo === 96, r); }
 { const r = W.f2Calc(base({ idade: 75 })); T('75 anos → C6 em 60x', r.ok && r.nc === 1 && r.banco === 'C6' && r.prazo === 60, r); }
 T('77 anos → não é da nuvem', !W.f2Calc(base({ idade: 77 })).ok);
@@ -342,6 +342,14 @@ const aceitos = m => m.fila().aceitos || [];
   m.M.propostas[0].stage = 'in_progress'; velho(m, FT, 6); await W.f2Relogio(m.env); T('S22 respondeu e depois assinou → card + 01 D + agente', (await m.linha(FT)).st === 'ass' && /ASSINOU/.test(g(m)[g(m).length - 1]) && m.M.etiquetas.includes('6b08ec6a6cadf2616f61e8eb'), g(m).slice(-1));
   m = await novo('awaiting_formalization'); m.M.propostas[0].stage = 'canceled'; velho(m, FT, 6); await W.f2Relogio(m.env); T('S22 proposta cancelada no New Corban → sem toque, agente avisado', (await m.linha(FT)).st === 'fim' && /CANCELADA/.test(g(m)[0] || '') && !nossas(m).some(t => /conseguiu abrir/i.test(t)), g(m));
   m = await novo('awaiting_formalization'); velho(m, FT, 49 * 60); await W.f2Relogio(m.env); await W.f2Relogio(m.env); T('S22 2 dias sem assinar → acaba', (await m.linha(FT)).st === 'fim', (await m.linha(FT)).st); H(10); }
+
+{ console.log('S39 — INVALIDEZ DO DAYCOVAL À NOITE → C6 (Stefany 03/12 00:07: "de 21h a 8h leva para o C6 porque o Daycoval não abre")');
+  const tem = (m, re) => nossas(m).filter(t => re.test(t)).length; const um = async (h) => { H(h); const m = mundo({ html: { esp: 32, idade: 45 }, env: { F3_DIGITA: 'teste' } }); await cli(m, FT, '52998224725'); return m; };
+  let m = await um(22); let r = await m.linha(FT); T('S39 invalidez 45 anos às 22h → simulação pela nuvem no C6 (não vai para o Chrome)', r && r.st === 'sim' && JSON.parse(r.v).banco === 'C6' && JSON.parse(r.v).dcyNoite === 1 && tem(m, /Novo Crédito/) === 1 && !m.fila().ordens.length, { st: r && r.st, o: m.fila().ordens.length });
+  m = await um(3); r = await m.linha(FT); T('S39 … e às 3h da manhã também', r && r.st === 'sim' && JSON.parse(r.v).banco === 'C6', r && r.st);
+  m = await um(10); r = await m.linha(FT); T('S39 de dia (10h) continua Daycoval → Chrome', !r && m.fila().ordens.length === 1 && !tem(m, /Novo Crédito/), { r: r && r.st, o: m.fila().ordens.length });
+  m = await um(8); T('S39 às 8h em ponto já é Daycoval (Chrome)', !(await m.linha(FT)) && m.fila().ordens.length === 1);
+  H(22); m = mundo({ html: { esp: 32, idade: 56 }, env: { F3_DIGITA: 'teste' } }); await cli(m, FT, '52998224725'); T('S39 invalidez 56 anos (já era C6) não muda nem ganha a marca', JSON.parse((await m.linha(FT)).v).banco === 'C6' && !JSON.parse((await m.linha(FT)).v).dcyNoite); H(10); }
 
 { console.log('S38 — PROPOSTA GRAVADA SEM LINK (C6 demora) e NÃO PERTURBE visto antes do link (teste da Stefany de 02/12 23:33)');
   const g = m => (m.fila().gente || []).map(x => x.motivo); const tem = (m, re) => nossas(m).filter(t => re.test(t)).length; const dig = m => m.M.nc.filter(x => x.t === 'digita'); const PP = async m => JSON.parse((await m.linha(FT)).v);
