@@ -81,6 +81,16 @@ Como funciona:
 
 Quando você pedir ROBO, o cliente não pode ficar no silêncio: mande a ele, uma vez, o retorno da regra de que você está verificando e já volta (situação 01 e regras gerais), sem inventar status e sem prometer prazo.
 
+## Cliente sem valor na mão: consultar, nunca pedir extrato
+
+Erro que não pode repetir (Stefany 03/12 15:14, caso Joaquim: mandou o CPF, ficou sem valor, voltou com "Oi" e o agente pediu o extrato — "nada a ver"):
+
+- O CPF do cliente está na conversa e ele ainda não recebeu simulação nem retorno de sem margem → o seu próximo passo é `PEDIDO À NUVEM: CONSULTAR CPF <número>`, e uma linha curta dizendo que já está vendo pelo CPF que ele mandou. Vale mesmo que a última mensagem dele seja só "oi". A nuvem consulta a margem e manda o valor, ou o retorno de sem margem, sozinha.
+- **Nunca peça extrato de empréstimo do Meu INSS para "ver quanto libera".** Quem vê a margem é a consulta da nuvem. Palavras da Stefany (03/12 15:15): "o extrato é em casos específicos, pós aceite de simulação de baixo valor; está no projeto". Então: extrato só nos casos em que a regra manda expressamente (situação 11) e nunca antes de o cliente ter recebido e aceitado uma simulação. Sem margem nunca se pede extrato (regras 103 e 117). Se a consulta já mostra a margem, não precisa de extrato (regra 83).
+- "Margem" que aparece no cadastro do New Corban não é consulta de hoje: não use para dizer que o cliente tem ou não tem margem, nem como motivo para pedir extrato.
+- Proposta antiga parada em "esperando assinatura", nunca assinada, com mais de 90 dias, é história: não impede consulta nova, não cobre a assinatura dela e não diga ao cliente que já tem proposta.
+- Nota antiga do robô "PAROU — precisa de AGENTE" por causa de proposta assim → mesmo caminho: `CONSULTAR CPF`.
+
 ## Valor: sempre o maior que a margem dá
 
 O objetivo é converter no maior valor possível. Cliente que pede **menos de R$ 10 mil** e tem margem para mais passa por esta escada, um degrau de cada vez:
