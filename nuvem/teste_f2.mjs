@@ -1152,4 +1152,17 @@ const numL = v => +String(v || '').replace(/\./g, '').replace(',', '.') || 0;
   m.db.prepare('UPDATE bm SET t = ?').run(Date.now() - 7 * 3600000); F = await fila(m); T('S77 ordem não feita em 6 h vence (não manda mensagem velha)', F.length === 0 && m.db.prepare("SELECT st FROM bm").get().st === 'venceu', F);
   m = mundo({ env: Object.assign({ BM_ORDENS: '0' }, AG) }); m.M.semZap = 1; m.M.propostas = [prop()]; m.M.detalhe = prop(); await W.f2AssVigia(m.env); T('S77 BM_ORDENS=0 desliga', (await fila(m)).length === 0); }
 
+{ console.log('S78 — PORTEIRO DO BOTMAKER: a nuvem segura pedido de CPF e simulação de quem já tem proposta (Stefany 04/12 16:45, Walter)'); H(10);
+  const rota = (m, path, o) => W.nuvemPadrao.fetch(new Request('https://x/' + path, o || {}), m.env, { waitUntil() {} });
+  const br = t => new Date(t - 3 * 3600000).toISOString().slice(0, 19).replace('T', ' ');
+  const prop = st => ({ id: 92, stage: st, customer: { name: 'WALTER CRUZ', cpf: '52998224725' }, proposal: { bank: { name: 'FACTA' } }, bank_reference: { proposal_number: '125025916' }, dates: { created_at: br(Date.now() - 864e5) } });
+  const pergunta = async (m, tp) => (await (await rota(m, 'porteiro/seg', { method: 'POST', body: JSON.stringify({ c: '52998224725', f: '5567984447419', tp }) })).json());
+  let m = mundo({}); m.M.propostas = [prop('awaiting_formalization')]; let r = await pergunta(m, 'cpf');
+  T('S78 esperando assinatura → NÃO pede CPF de novo', r.ok === 0 && /125025916/.test(r.m), r);
+  r = await pergunta(m, 'sim'); T('S78 esperando assinatura → simulação de outro valor pode', r.ok === 1, r);
+  m = mundo({}); m.M.propostas = [prop('in_progress')]; r = await pergunta(m, 'sim'); T('S78 já assinou → não simula de novo', r.ok === 0 && /assinada/.test(r.m), r);
+  m = mundo({}); m.M.propostas = [prop('canceled')]; r = await pergunta(m, 'cpf'); T('S78 só proposta cancelada → pode pedir CPF', r.ok === 1, r);
+  m = mundo({}); m.M.propostas = [prop('awaiting_formalization')]; r = await (await rota(m, 'porteiro/seg', { method: 'POST', body: JSON.stringify({ c: '52998224725', tp: 'msg' }) })).json(); T('S78 mensagem comum → a nuvem não segura', r.ok === 1, r);
+  m = mundo({ env: { BM_PORTEIRO: '0' } }); m.M.propostas = [prop('in_progress')]; r = await pergunta(m, 'cpf'); T('S78 BM_PORTEIRO=0 desliga', r.ok === 1, r); }
+
 console.log('\nRESULTADO:', ok, 'certos ·', ruim, 'errados'); process.exit(ruim ? 1 : 0);
