@@ -220,7 +220,7 @@ const F1_DESF = {
   rep_sem: { et: '6a43c0434c8d0941f8a3a28a', nome: 'REPRESENTANTE LEGAL (03 b)', txt: () => F1_REP },
   nao_localizado: { et: '6a43c00537dcd38f1bb56633', nome: 'NÃO LOCALIZADO', txt: () => F1_SEM_BEN }
 };
-const F1_ET_SEM = '6a43bfc737dcd38f1bb54e56'; const F1_ST_SEM = '6b0b477be2fe0358135f1ea8';
+const F1_ET_SEM = '6a43bfc737dcd38f1bb54e56'; const F1_ST_SEM = '6b0b477be2fe0358135f1ea8'; const F1_ST_BNF = '6b12a0c7fb23a28b5a3d9853';   /* Stefany 04/12 08:15: 'Sem margem' e 'Banco não faz' separados no funil */
 const F1_LINHA = n => 'Obrigado por mandar' + (n ? ', ' + n : '') + ' 🙏 Já consultei aqui com calma. No momento o seu benefício está sem margem disponível para um novo empréstimo, então infelizmente não conseguimos fazer uma proposta agora. Fique tranquilo(a): não foi feito nada no seu nome. Te explico abaixo 👇';
 const F1_N30 = "Olá! 👋\n\nInfelizmente, no momento *não há margem disponível* para liberar seu empréstimo. 😔  \nMas fique tranquilo(a)! Vamos monitorar sua situação e avisar assim que surgir margem de crédito. 📈  \n\n*Novo benefício gratuito!* 🎁  \nVocê ganhou acesso à *Comunidade Dinseguro – BPC, LOAS & INSS* no WhatsApp, onde poderá:  \n* 📲 Receber *alertas automáticos* quando houver *nova margem* ou *aumento de margem* Dinheiro liberado para você.  \n* 🗞️ Acompanhar *notícias em tempo real* sobre INSS, BPC, aposentadorias e pensões.  \n* ✅ Obter informações *seguras*, sem risco de fake news.  \n\n🔒 *Privacidade garantida:* só os administradores veem a lista de participantes.  \n\n👉 *Clique aqui para entrar agora mesmo:* https://chat.whatsapp.com/BmSXjGqkBRF4yRm3u0q37V  \n\n\n*Para não perder nenhuma atualização:*  \n1. *Salve nosso contato* no celular.  \n2. *Siga nossas redes sociais:*  \n\n   - Instagram: https://www.instagram.com/dinseguro_?igsh=MW90bnoybGIwczA3MA==  \n\n\n   - Facebook: https://www.facebook.com/Dinseguro?mibextid=ZbWKw  \n\n\nQualquer dúvida, estamos à disposição. 🤝  \n*Um grande abraço da equipe Dinseguro!* 💙";
 async function zrApi(env, caminho, corpo) { try { const r = await fetch(ZR + caminho, { method: 'POST', headers: { Authorization: 'Bearer ' + env.ZR_API_KEY, 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(corpo) }); return r.ok ? 'ok' : (r.status + ' ' + (await r.text()).slice(0, 70)); } catch (e) { return 'erro ' + String((e && e.message) || e).slice(0, 60); } }
@@ -252,7 +252,7 @@ async function f1Roda(env, x) { const t0 = Date.now(); let f = await fcFicha(x.c
   if (D.n30) { if (!(await x.manda(F1_LINHA(nm), 'F1: ' + tr.d + ' (1/2)'))) return false; await new Promise(r => setTimeout(r, 1500)); await x.manda(F1_N30, 'F1: ' + tr.d + ' (2/2)'); }
   else if (!(await x.manda(D.txt(nm), 'F1: ' + tr.d))) return false;
   const e1 = await zrApi(env, '/api/vincular_etiquetas', { chatId: String(x.fEnvio), labels_to_add: [D.et], labels_to_remove: [] });
-  let e2 = k01 ? 'não mexe (cliente 01 D)' : '?'; if (!k01) { try { e2 = await nvCard(env, x, F1_ST_SEM, x.nome || f.nome || x.fone); } catch (e) { e2 = 'erro ' + String((e && e.message) || e).slice(0, 50); } }
+  let e2 = k01 ? 'não mexe (cliente 01 D)' : '?'; if (!k01) { try { e2 = await nvCard(env, x, /^(sem_margem|loas_sem|rep_sem)$/.test(tr.d) ? F1_ST_SEM : F1_ST_BNF, x.nome || f.nome || x.fone); } catch (e) { e2 = 'erro ' + String((e && e.message) || e).slice(0, 50); } }
   const e4 = 'sem nota';   /* 02/12 01:15 Stefany: 'não precisa de nota para esses casos que já são encerrados sem possibilidade de negócio' (nvNota fica para as próximas fatias) */
   let e3 = 'daqui a 2 h (01 D sem margem)'; if (k01) { try { if (await f2Db(env)) { const Pk = { st: 'fk', fone: String(x.fone), fEnvio: String(x.fEnvio || x.fone), sid: x.sid, conv: x.conv, nome: x.nome || '', teste: x.teste ? 1 : 0, tPed: Date.now(), tSt: Date.now() + 2 * 3600000 }; await env.DB.prepare("INSERT INTO f2 (fone, st, t, v) VALUES (?1, 'fk', ?2, ?3) ON CONFLICT(fone) DO UPDATE SET st = 'fk', t = excluded.t, v = excluded.v WHERE f2.st IN ('fim', 'erro', 'gente', 'cpf', 'fk', 'repassado')").bind(Pk.fone, Pk.tSt, JSON.stringify(Pk)).run(); } } catch (e) { e3 = 'não agendou: ' + String((e && e.message) || e).slice(0, 50); } }
   else e3 = await zrApi(env, '/api/conversa/encerrar', { chatId: String(x.fEnvio) });
@@ -1196,10 +1196,11 @@ async function confereBatida(env) { try { const ag = Date.now(); const h = horaB
 /* ===== JANELA DE 24 H VENCIDA → ETIQUETA + CARD + PDF + FECHAR (Stefany 04/12 07:54–08:01: "a nuvem fechar os clientes do Zap Responder em massa quando passarem da janela de 24 horas… antes clicar lá em PDF para baixar e taguear e colocar eles no card que é o funil correto"; PDF: "sim, espera o computador ligar")
    Toda mensagem do cliente grava a hora em zj.tCli. A cada 5 min: quem passou de 24 h sem escrever → etiqueta + etapa do funil (tabela de 04/12) → st 'pdf' (o robô do Chrome baixa o PDF pela /fila e confirma em /pdf_ok) → só com o PDF confirmado a conversa é FECHADA. Sem PDF não fecha (computador desligado → espera).
    Cliente escreveu de novo → zj volta a '' (novo ciclo). Chave ZJ_FECHA = 0 desliga. */
-const ZJ_ST = { sim: '6b0b477be2fe0358135f1ea3', link: '6b0b477be2fe0358135f1ea4', ass: '6b0b477be2fe0358135f1ea5', desb: '6b0b477be2fe0358135f1ea6', pago: '6b0b477be2fe0358135f1ea7', semm: '6b0b477be2fe0358135f1ea8', desist: '6b0b477be2fe0358135f1ea9', apr90: '6b129d277a7e57aaf97cea7f' };
-const ZJ_NOME = { [ZJ_ST.sim]: 'Simulação enviada', [ZJ_ST.link]: 'Link enviado', [ZJ_ST.ass]: 'Assinou - em análise no banco', [ZJ_ST.desb]: 'Falta desbloqueio ou anuência', [ZJ_ST.pago]: 'Pago', [ZJ_ST.semm]: 'Sem margem ou banco não faz', [ZJ_ST.desist]: 'Desistiu ou sem resposta', [ZJ_ST.apr90]: 'Aprovado - aguardando prazo de 90 dias' };
+const ZJ_ST = { sim: '6b0b477be2fe0358135f1ea3', link: '6b0b477be2fe0358135f1ea4', ass: '6b0b477be2fe0358135f1ea5', desb: '6b0b477be2fe0358135f1ea6', pago: '6b0b477be2fe0358135f1ea7', semm: '6b0b477be2fe0358135f1ea8', bnf: '6b12a0c7fb23a28b5a3d9853', desist: '6b0b477be2fe0358135f1ea9', apr90: '6b129d277a7e57aaf97cea7f' };
+const ZJ_NOME = { [ZJ_ST.sim]: 'Simulação enviada', [ZJ_ST.link]: 'Link enviado', [ZJ_ST.ass]: 'Assinou - em análise no banco', [ZJ_ST.desb]: 'Falta desbloqueio ou anuência', [ZJ_ST.pago]: 'Pago', [ZJ_ST.semm]: 'Sem margem', [ZJ_ST.bnf]: 'Banco não faz', [ZJ_ST.desist]: 'Desistiu ou sem resposta', [ZJ_ST.apr90]: 'Aprovado - aguardando prazo de 90 dias' };
 const ZJ_ET = { A: '6a43c01103ff79b4de767ef9', C: '6b08ec6a9af207d3eee3dabe', D: '6b08ec6a6cadf2616f61e8eb', teste: '6a43c09bf9498141eb156755' };
-const ZJ_NEG = ['6a43bfc737dcd38f1bb54e56', '6a441177430d92a15e950623', '6a43c00537dcd38f1bb56633', '6b08ec73d90aaed56a66edcb', '6b08ec6b4e1fb1a52dfa6957'];   /* 01 I · 02 I · 07 · Acima de 80 · 01 k */
+const ZJ_NEG = ['6a43bfc737dcd38f1bb54e56', '6a441177430d92a15e950623', '6b08ec6b4e1fb1a52dfa6957', '6a43c0434c8d0941f8a3a28a'];   /* sem margem: 01 I · 02 I · 01 k · 03 b */
+const ZJ_BNF = ['6a43c00537dcd38f1bb56633', '6b08ec73d90aaed56a66edcb', '6b08ec6b4e1fb1a52dfa6958', '6a43c02f03ff79b4de7688a4'];   /* banco não faz: 07 · Acima de 80 · 02 A (LOAS com margem) · 03 a */
 const ZJ_SAIR = ['6a2b1ae8c7be57bca35905bc', '6a357976d418166b8644a8ac'];
 let ZJDB = false;
 async function zjDb(env) { if (!env.DB) return false; if (!ZJDB) { await env.DB.prepare("CREATE TABLE IF NOT EXISTS zj (fone TEXT PRIMARY KEY, chat TEXT, tCli INTEGER, st TEXT, t INTEGER, v TEXT)").run(); ZJDB = true; } return true; }
@@ -1214,7 +1215,8 @@ function zjDecide(et, st, L, P) { const so = (stage, add, mot) => ({ stage, add:
   if (et.some(e => ZJ_SAIR.includes(e))) return so(ZJ_ST.desist, '', 'pediu para sair');
   if (L && L.includes('awaiting_formalization')) return so(ZJ_ST.link, ZJ_ET.A, 'recebeu o link e não assinou');
   if (st === ZJ_ST.link) return so(ZJ_ST.link, ZJ_ET.A, 'recebeu o link e não assinou');
-  if (et.some(e => ZJ_NEG.includes(e)) || st === ZJ_ST.semm) return so(ZJ_ST.semm, '', 'sem margem / banco não faz');
+  if (et.some(e => ZJ_NEG.includes(e)) || st === ZJ_ST.semm) return so(ZJ_ST.semm, '', 'sem margem');
+  if (et.some(e => ZJ_BNF.includes(e)) || st === ZJ_ST.bnf) return so(ZJ_ST.bnf, '', 'banco não faz');
   if (st === ZJ_ST.sim || (P && numL2(P.lib) > 0)) return so(ZJ_ST.sim, ZJ_ET.A, 'recebeu simulação e sumiu');
   if (!(P && P.cpf) && !et.includes(ZJ_ET.A)) return so(ZJ_ST.desist, ZJ_ET.C, 'não mandou o CPF');
   return so(ZJ_ST.desist, '', 'sem resposta'); }
