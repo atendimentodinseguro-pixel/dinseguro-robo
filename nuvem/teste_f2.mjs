@@ -3,7 +3,7 @@ process.env.TZ = 'America/Sao_Paulo';
 import { DatabaseSync } from 'node:sqlite';
 import fs from 'node:fs';
 const SRC = process.argv[2] || new URL('./worker.js', import.meta.url).pathname, CORE = process.argv[3] || new URL('../dinseguro-core.js', import.meta.url).pathname;   // uso: node --no-warnings nuvem/teste_f2.mjs
-let src = fs.readFileSync(SRC, 'utf8').replace('export default {', 'const WORKER8 = {') + '\nexport { f2Calc, f2Le, f2Texto, f2TextoLink, f2Sim, f2Resposta, f2Relogio, f2Pega, f2Poe, f2Flash, f2ContaOk, f2Escolhe, trata, f1Tri, horaBR, f2Dia9, mcLer, mcConta, f2HoraDita, F2_DEPOIS, f2ContaSeq, mcParaFicha, f2UfCep, f2Solto, f2Valor, agRelogio, zjRelogio, zjDecide, zjCli, c6Linha, c6Vigia };\nexport const nuvemPadrao = { fetch: (...a) => WORKER8.fetch(...a) };\n';
+let src = fs.readFileSync(SRC, 'utf8').replace('export default {', 'const WORKER8 = {') + '\nexport { f2Calc, f2Le, f2Texto, f2TextoLink, f2Sim, f2Resposta, f2Relogio, f2Pega, f2Poe, f2Flash, f2ContaOk, f2Escolhe, trata, f1Tri, horaBR, f2Dia9, mcLer, mcConta, f2HoraDita, F2_DEPOIS, f2ContaSeq, mcParaFicha, f2UfCep, f2Solto, f2Valor, agRelogio, zjRelogio, zjDecide, zjCli, c6Linha, c6Vigia, f2VideoVigia };\nexport const nuvemPadrao = { fetch: (...a) => WORKER8.fetch(...a) };\n';
 { const h1 = 'const f2HoraDe = t => (new Date(t - 3 * 3600000)).getUTCHours();'; if (!src.includes(h1)) throw new Error('f2HoraDe mudou'); src = src.replace(h1, 'const f2HoraDe = t => globalThis.__hBR == null ? (new Date(t - 3 * 3600000)).getUTCHours() : (((Math.floor((globalThis.__hBR * 60 + new Date().getUTCMinutes() + (t - Date.now()) / 60000) / 60)) % 24) + 24) % 24;'); }
 { const h0 = 'const horaBR = () => (new Date().getUTCHours() + 21) % 24;'; if (!src.includes(h0)) throw new Error('horaBR mudou'); src = src.replace(h0, 'const horaBR = () => globalThis.__hBR ?? ((new Date().getUTCHours() + 21) % 24);'); }
 fs.writeFileSync('/tmp/w_test.mjs', src);
@@ -76,6 +76,7 @@ function mundo(opt = {}) { const kv = new Map(); const db = new DatabaseSync(':m
     if (/\/conversation\/[^/]+\/comment/.test(u)) { M.notasApi++; return J({}, 401); }
     if (u.includes('/api/conversa/encerrar')) { M.encerrou++; return J({}); }
     if (u.includes('/customers?')) return J({ data: [] });
+    if (/\/proposals\/\d+\/observations/.test(u)) return J({ data: M.obs || [] });
     if (u.includes('/proposals?')) return J({ data: M.propostas });
     if (M.detalhe && /\/proposals\/\d+$/.test(u)) return J({ data: M.detalhe });
     if (/\/proposals\/55$/.test(u)) return J({ data: { id: 55, stage: opt.estagio55 || 'awaiting_formalization', bank_reference: { proposal_number: '124987086', formalization_link: opt.link55 || null, bank_status: 'PENDENTE', bank_status_description: opt.motivoCancel || (opt.semComissao ? 'PROPOSTA SEM COMISSAO' : 'AGUARDANDO ASSINATURA') } } });
@@ -1101,5 +1102,25 @@ const numL = v => +String(v || '').replace(/\./g, '').replace(',', '.') || 0;
   let L = await W.c6Linha(m.env, '52998224725'); T('S75 chamado do agente leva o status REAL do C6 da proposta do cliente', /C6 AUTORIZADOR/.test(L) && /980373560 = PEN · AGUARDA FORM DIG WEB · AGUARDANDO ENVIO DOC\./.test(L), L);
   m = mundo({ propostas: [prop('980999999')] }); await rota(m, 'c6_esteira/seg', { method: 'POST', body: JSON.stringify({ t: Date.now(), p: { '980373560': { s: 'PEN', a: 'X', f: 'Y' } } }) }); L = await W.c6Linha(m.env, '52998224725'); T('S75 proposta C6 que não aparece na leitura → o agente é mandado pedir ROBO para conferir', /980999999 = não aparece na leitura do robô → PEDIDO À NUVEM: ROBO/.test(L), L);
   m = mundo({ propostas: [prop('124000000', 'FACTA')] }); L = await W.c6Linha(m.env, '52998224725'); T('S75 cliente sem proposta C6 → nada a acrescentar', L === '', L); }
+
+{ console.log('S76 — PÓS-VENDA: link de validação por vídeo vai sozinho à cliente (Stefany 04/12 15:33, caso Sonia Quali)'); H(10);
+  const LK = 'https://nuvidio.me/yzimXXG2mn';
+  const prop = (bs) => ({ id: 88, stage: 'in_progress', customer: { name: 'SONIA APARECIDA DOS SANTOS', cpf: '02868971806', phones: [{ area_code: 14, number: '991636466' }] }, proposal: { bank: { name: 'Quali Banking' }, released_amount: 1570.94 }, bank_reference: { proposal_number: 'QUA0003256015', bank_status: bs || 'PENDENTE' } });
+  const obs = () => [{ source: 'API', created_at: new Date(Date.now() - 3600000).toISOString(), text: 'Proposta Pendente: Pendente contato pós venda: 14991636466 Tentativa de contato sem sucesso. Por gentileza orientar o cliente a acessar o link para a validação da proposta: ' + LK }];
+  const novo = (extra) => { const m = mundo(extra || {}); m.M.propostas = [prop()]; m.M.detalhe = prop(); m.M.obs = obs(); m.M.convExtra = { departamento_responsavel_atendimento: 'dep9', chatId: '5514991636466' }; m.M.msgs.push({ autor: 'usuario', createdAt: new Date(Date.now() - 2 * 3600000).toISOString(), mensagem: { type: 'text', mensagem: 'Ok' } }); return m; };
+  let m = novo(); let n = await W.f2VideoVigia(m.env); let ns = nossas(m);
+  T('S76 achou o link do banco na observação → mandou à cliente o texto do robô com o link', n === 1 && ns.length === 1 && ns[0].includes(LK) && /^Sonia, sua proposta já foi aprovada/.test(ns[0]), { n, ns });
+  T('S76 manda pelo número/departamento da conversa', m.M.msgs.some(x => x.para === '5514991636466'), m.M.msgs.slice(-1));
+  m.db.prepare("DELETE FROM kv WHERE k = 'vidvig_t'").run(); n = await W.f2VideoVigia(m.env); T('S76 não manda o mesmo link duas vezes', nossas(m).length === 1, nossas(m));
+  m.db.prepare("UPDATE kv SET v = ? WHERE k LIKE 'vidfu_%'").run(JSON.stringify(Object.assign(JSON.parse(m.db.prepare("SELECT v FROM kv WHERE k LIKE 'vidfu_%'").get().v), { t: Date.now() - 11 * 60000 })));
+  for (const x of m.M.msgs) if (x.autor !== 'usuario') x.createdAt = new Date(Date.now() - 11 * 60000).toISOString();
+  m.db.prepare("DELETE FROM kv WHERE k = 'vidvig_t'").run(); n = await W.f2VideoVigia(m.env); ns = nossas(m);
+  T('S76 10 min sem resposta → pergunta se conseguiu (uma vez)', ns.length === 2 && /^Sonia, conseguiu finalizar a chamada de vídeo/.test(ns[1]), ns);
+  m.db.prepare("DELETE FROM kv WHERE k = 'vidvig_t'").run(); await W.f2VideoVigia(m.env); T('S76 a pergunta não repete', nossas(m).length === 2, nossas(m));
+  m = novo(); m.M.msgs.push({ autor: 'atendente', createdAt: new Date().toISOString(), mensagem: { type: 'text', mensagem: 'segue o link ' + LK } }); await W.f2VideoVigia(m.env); T('S76 link já estava na conversa → não repete', nossas(m).length === 1, nossas(m));
+  m = novo(); m.M.msgs[0].createdAt = new Date(Date.now() - 30 * 3600000).toISOString(); await W.f2VideoVigia(m.env); T('S76 janela de 24 h fechada → não manda', nossas(m).length === 0, nossas(m));
+  m = novo(); m.M.obs = [{ source: 'API', created_at: new Date().toISOString(), text: 'Aguardando Análise de Auditoria NuVidio' }]; await W.f2VideoVigia(m.env); T('S76 sem link na observação → nada', nossas(m).length === 0, nossas(m));
+  m = novo(); H(22); await W.f2VideoVigia(m.env); T('S76 fora do horário (22h) → espera', nossas(m).length === 0, nossas(m)); H(10);
+  m = novo({ env: { F2_VIDEO: '0' } }); await W.f2VideoVigia(m.env); T('S76 F2_VIDEO=0 desliga', nossas(m).length === 0, nossas(m)); }
 
 console.log('\nRESULTADO:', ok, 'certos ·', ruim, 'errados'); process.exit(ruim ? 1 : 0);
