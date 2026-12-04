@@ -460,4 +460,4 @@
 | B453 | 182. ⛔⛔ **135 DO INSS: NUNCA sugerir ao cliente (agente, robô e nuvem)** — não faz desbloqueio… | 01, 07 |
 | B454 | 183. ⛔⛔ **PRAZO: o dinheiro cai em até 60 minutos depois de terminar pelo celular** — nunca "não entra hoje"… | 01, 06 |
 | B455 | 184. ⛔⛔ **SEM CPF NÃO EXISTE TETO** — simulação do disparo é por alto; objeção de valor/outro banco → pedir o CPF antes de falar valor… | 01, 04 |
-| B456 | 185. ⭐ **LINK DA FACTA NÃO ABRE NO CELULAR (erro 403 / incompatibilidade)** → proposta no C6 ou no próximo banco e link novo… | 05, 06 |
+| B456 | 185. ⭐ **LINK DA FACTA NÃO ABRE NO CELULAR (403)** → iPhone: navegador Edge; ou celular Android; só depois C6/próximo banco — invalidez 60+ fica na FACTA… | 05, 06 |
