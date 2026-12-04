@@ -151,7 +151,7 @@
 | B126 | - **C6 pedindo documento** ("AGUARDANDO ENVIO DOC."/"PENDENTE DOCUMENTOS") → pedir NA HORA… | 05, 06 |
 | B127 | - **Qualibank (quali.joinbank.com.br):** desbloqueou → Comandos → Averbar; anuência feita … | 05 |
 | B128 | - **IN100** (DDB entre ~90 e 120 dias): consultar na Quali depois do aceite e antes do lin… | 04, 05, 06, 07, 11 |
-| B129 | - **Desbloqueio travado no gov.br** → ligar no **135** (grátis, seg–sáb 7h–22h) pedindo "d… | 07, 10 |
+| B129 | - ⛔⛔ **NUNCA mandar o cliente ligar no 135** (o INSS não faz desbloqueio por lá) → print guiado + profis… | 07, 10 |
 | B130 | - **C6 pago** → /22N (só ela) e o robô segue o pós-venda; anuência feita (print "ativo" no… | 05, 07, 08 |
 | B131 | - **Multicorban à mão:** antes de consultar, clicar "Inss" (nunca deixar em flash — flash … | 00 |
 | B133 | - **Qual número é o CPF:** vale o CPF que o bot guardou. Número junto com "PIX", "chave", … | 02 |
@@ -457,3 +457,5 @@
 | B446 | 175. ⭐ **PENSÃO POR MORTE COM FIM DATADO — FACTA "PRAZO DA OPERAÇÃO MAIOR QUE A DATA DE EX… | 03, 04, 05, 11 |
 | B447 | 176. ⛔⛔ **MULTICORBAN DESLOGADO TAMBÉM PARA A DIGITAÇÃO (02/12 21:17, caso Valderez … | 05, 10 |
 | B448 | 177. ⛔ **ROBÔ 15.70 — RETORNO NEGATIVO BARRADO NÃO CONTA COMO ENVIADO (02/12):** sem marge… | 05, 12 |
+| B453 | 182. ⛔⛔ **135 DO INSS: NUNCA sugerir ao cliente (agente, robô e nuvem)** — não faz desbloqueio… | 01, 07 |
+| B454 | 183. ⛔⛔ **PRAZO: o dinheiro cai em até 60 minutos depois de terminar pelo celular** — nunca "não entra hoje"… | 01, 06 |
