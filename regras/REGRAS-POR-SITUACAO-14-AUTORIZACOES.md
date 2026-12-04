@@ -64,3 +64,5 @@
 [B035] - Consulta flash dentro da regra (1 por cliente a cada 15 dias, 8h–18h; nunca em número de teste).
 
 [B036] ⛔ **SÓ PERGUNTAR À STEFANY (fora da lista):** digitar senha, token, código ou reCAPTCHA · cancelar proposta fora das exceções acima ou proposta já assinada/aprovada · **gravar** portabilidade ou refin (regras 48, 84) · CPF achado pelo telefone de quem não mandou → digitar (21/11 análise reversa) · criar tarefa agendada nova · gastar crédito pago (HeyGen etc.) ou 2ª consulta flash em 15 dias · trocar a conta de proposta já assinada · oferecer **nossa** videochamada ao cliente (perguntar se ela está disponível) · mudança de estrutura com risco de quebrar o que funciona (27/11) · alterar campanha do Meta Ads além do combinado · caso que nenhuma regra cobre.
+
+[B458] 187. ✅ **ANEXAR DOCUMENTO NO C6 SEM PERGUNTAR (Stefany 04/12 20:51):** C6 pedindo documento e o cliente já mandou → conferir a foto e anexar + Aprova na hora, pelo passo a passo da regra 186 (B457); foto ruim → pedir de novo ao cliente. Não avisar nem perguntar à Stefany antes.

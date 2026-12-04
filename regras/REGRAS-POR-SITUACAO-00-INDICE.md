@@ -462,3 +462,4 @@
 | B455 | 184. ⛔⛔ **SEM CPF NÃO EXISTE TETO** — simulação do disparo é por alto; objeção de valor/outro banco → pedir o CPF antes de falar valor… | 01, 04 |
 | B456 | 185. ⭐ **LINK DA FACTA NÃO ABRE NO CELULAR (403)** → iPhone: navegador Edge; ou celular Android; só depois C6/próximo banco — invalidez 60+ fica na FACTA… | 05, 06 |
 | B457 | 186. ⭐ **COMO ANEXAR DOCUMENTO NO C6 AUTORIZADOR** — passo a passo (Upload de Arquivos, Adicionar, aviso OK, Anexar)… | 05, 06, 10 |
+| B458 | 187. ✅ **ANEXAR DOCUMENTO NO C6 SEM PERGUNTAR** — cliente mandou → conferir e anexar na hora; ruim → pedir de novo… | 14 |
