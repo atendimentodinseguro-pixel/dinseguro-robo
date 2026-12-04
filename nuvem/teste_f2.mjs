@@ -3,7 +3,7 @@ process.env.TZ = 'America/Sao_Paulo';
 import { DatabaseSync } from 'node:sqlite';
 import fs from 'node:fs';
 const SRC = process.argv[2] || new URL('./worker.js', import.meta.url).pathname, CORE = process.argv[3] || new URL('../dinseguro-core.js', import.meta.url).pathname;   // uso: node --no-warnings nuvem/teste_f2.mjs
-let src = fs.readFileSync(SRC, 'utf8').replace('export default {', 'const WORKER8 = {') + '\nexport { f2Calc, f2Le, f2Texto, f2TextoLink, f2Sim, f2Resposta, f2Relogio, f2Pega, f2Poe, f2Flash, f2ContaOk, f2Escolhe, trata, f1Tri, horaBR, f2Dia9, mcLer, mcConta, f2HoraDita, F2_DEPOIS, f2ContaSeq, mcParaFicha, f2UfCep, f2Solto, f2Valor, agRelogio, zjRelogio, zjDecide, zjCli };\nexport const nuvemPadrao = { fetch: (...a) => WORKER8.fetch(...a) };\n';
+let src = fs.readFileSync(SRC, 'utf8').replace('export default {', 'const WORKER8 = {') + '\nexport { f2Calc, f2Le, f2Texto, f2TextoLink, f2Sim, f2Resposta, f2Relogio, f2Pega, f2Poe, f2Flash, f2ContaOk, f2Escolhe, trata, f1Tri, horaBR, f2Dia9, mcLer, mcConta, f2HoraDita, F2_DEPOIS, f2ContaSeq, mcParaFicha, f2UfCep, f2Solto, f2Valor, agRelogio, zjRelogio, zjDecide, zjCli, c6Linha, c6Vigia };\nexport const nuvemPadrao = { fetch: (...a) => WORKER8.fetch(...a) };\n';
 { const h1 = 'const f2HoraDe = t => (new Date(t - 3 * 3600000)).getUTCHours();'; if (!src.includes(h1)) throw new Error('f2HoraDe mudou'); src = src.replace(h1, 'const f2HoraDe = t => globalThis.__hBR == null ? (new Date(t - 3 * 3600000)).getUTCHours() : (((Math.floor((globalThis.__hBR * 60 + new Date().getUTCMinutes() + (t - Date.now()) / 60000) / 60)) % 24) + 24) % 24;'); }
 { const h0 = 'const horaBR = () => (new Date().getUTCHours() + 21) % 24;'; if (!src.includes(h0)) throw new Error('horaBR mudou'); src = src.replace(h0, 'const horaBR = () => globalThis.__hBR ?? ((new Date().getUTCHours() + 21) % 24);'); }
 fs.writeFileSync('/tmp/w_test.mjs', src);
@@ -1091,5 +1091,14 @@ const numL = v => +String(v || '').replace(/\./g, '').replace(',', '.') || 0;
   T('S74 regra: tinha CPF e nada mais → Desistiu, sem etiqueta nova', D([], '', null, { cpf: '1' }).stage === S.desist && !D([], '', null, { cpf: '1' }).add.length);
   m = prep(30); const rs = await (await rota(m, 'zj_semente/seg', { method: 'POST', body: JSON.stringify([{ f: '5511977776666', tm: Date.now() - 30 * 3600000 }, { f: 'lixo', tm: 1 }]) })).json(); T('S74 o robô manda as conversas que viu → entram na vigia (só telefone válido)', rs.m === 1 && m.db.prepare("SELECT COUNT(*) AS n FROM zj").get().n === 1, rs);
   m = prep(30, {}); m.env.ZJ_FECHA = '0'; await W.zjCli(m.env, F9, F9); T('S74 chave ZJ_FECHA = 0 → desligado', !linha(m)); }
+
+{ console.log('S75 — C6: o agente responde pelo status REAL do Autorizador (Stefany 04/12 09:42, caso Fernando)'); H(10);
+  const rota = (m, path, o) => W.nuvemPadrao.fetch(new Request('https://x/' + path, o || {}), m.env, { waitUntil() {} });
+  const prop = (num, banco, stage) => ({ id: 77, stage: stage || 'awaiting_formalization', customer: { name: 'FERNANDO DA SILVA', cpf: '52998224725' }, proposal: { bank: { name: banco || 'C6' }, released_amount: 24828.22 }, bank_reference: { proposal_number: num }, dates: { created_at: new Date(Date.now() - 864e5).toISOString().slice(0, 19).replace('T', ' ') } });
+  let m = mundo({ propostas: [prop('980373560')] }); let r = await (await rota(m, 'c6_esteira/seg', { method: 'POST', body: JSON.stringify({ t: Date.now() - 60000, p: { '980373560': { s: 'PEN', a: 'AGUARDA FORM DIG WEB', f: 'AGUARDANDO ENVIO DOC.' }, 'lixo': {} } }) })).json();
+  T('S75 o robô manda a leitura da esteira do C6 → a nuvem guarda (só números de proposta)', r.m === 1, r);
+  let L = await W.c6Linha(m.env, '52998224725'); T('S75 chamado do agente leva o status REAL do C6 da proposta do cliente', /C6 AUTORIZADOR/.test(L) && /980373560 = PEN · AGUARDA FORM DIG WEB · AGUARDANDO ENVIO DOC\./.test(L), L);
+  m = mundo({ propostas: [prop('980999999')] }); await rota(m, 'c6_esteira/seg', { method: 'POST', body: JSON.stringify({ t: Date.now(), p: { '980373560': { s: 'PEN', a: 'X', f: 'Y' } } }) }); L = await W.c6Linha(m.env, '52998224725'); T('S75 proposta C6 que não aparece na leitura → o agente é mandado pedir ROBO para conferir', /980999999 = não aparece na leitura do robô → PEDIDO À NUVEM: ROBO/.test(L), L);
+  m = mundo({ propostas: [prop('124000000', 'FACTA')] }); L = await W.c6Linha(m.env, '52998224725'); T('S75 cliente sem proposta C6 → nada a acrescentar', L === '', L); }
 
 console.log('\nRESULTADO:', ok, 'certos ·', ruim, 'errados'); process.exit(ruim ? 1 : 0);
