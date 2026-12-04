@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Dinseguro - Chama o Claude (Ronda imediata)
 // @namespace    dinseguro
-// @version      1.2
+// @version      1.3
 // @description  Aba fixa da tarefa "Ronda imediata": quando a nuvem avisa que um cliente precisa de gente, clica em "Executar agora".
 // @updateURL    https://raw.githubusercontent.com/atendimentodinseguro-pixel/dinseguro-robo/main/dinseguro-claude.user.js
 // @downloadURL  https://raw.githubusercontent.com/atendimentodinseguro-pixel/dinseguro-robo/main/dinseguro-claude.user.js
@@ -20,9 +20,12 @@
   'use strict';
   /* 1.1 (29/11 10:55): a aba fixa tinha saído para claude.ai/code/routines e ficou de 28/11 14:42 até 29/11 10:55 SEM chamar o Claude.
      Agora a aba marca a si mesma (sessionStorage) e, se sair da página da Ronda imediata, volta sozinha. As outras abas do claude.ai não são tocadas. */
-  const ALVO = 'https://claude.ai/scheduled-task/trig_01YMkjmG4bSPSMyBQhKzqfrY';
-  if (location.href.indexOf('/scheduled-task/trig_01YMkjmG4bSPSMyBQhKzqfrY') < 0) {
-    if (sessionStorage.getItem('dins_aba_chama') === '1') setTimeout(() => { if (location.href.indexOf('/scheduled-task/trig_01YMkjmG4bSPSMyBQhKzqfrY') < 0) location.href = ALVO; }, 20000);
+  /* 1.3 (04/12 11:15, Stefany "pode fazer"): a Ronda imediata foi recriada na conta 2 (a antiga, trig_01YMkjmG…, era da conta 1 e
+     aparecia "não encontrada" no Chrome do atendimento). Vale qualquer endereço que tenha o id da tarefa (/scheduled-task/ ou /code/routines/). */
+  const TID = 'trig_01UMtbkC2yAfcvp95XDHqYA2';
+  const ALVO = 'https://claude.ai/scheduled-task/' + TID;
+  if (location.href.indexOf(TID) < 0) {
+    if (sessionStorage.getItem('dins_aba_chama') === '1') setTimeout(() => { if (location.href.indexOf(TID) < 0) location.href = ALVO; }, 20000);
     return;
   }
   sessionStorage.setItem('dins_aba_chama', '1');
