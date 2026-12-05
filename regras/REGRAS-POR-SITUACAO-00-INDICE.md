@@ -117,7 +117,7 @@
 | B090 | 51. ⭐ **TABELA NOVA DO BANCO — QUANDO O AGENTE PODE LIBERAR (Stefany 30/11 13:34):** o ban… | 05 |
 | B091 | 52. ⭐ **INVALIDEZ 60+ RECUSADA NA FACTA (Stefany 30/11 13:49; robô 14.00):** FACTA recusou… | 05 |
 | B093 | > Os documentos de origem continuam no projeto, inteiros (entre parênteses). Em caso de dú… | 06 |
-| B094 | - **Prazo menor / quitação / juros altos** → regra 27 acima: linha + /inss6 + /inss6a; nun… | 04 |
+| B094 | - **Prazo menor / quitação / juros altos** → INSS6B (3 mensagens com os números + /inss6a; INSS6B-OBJECAO-JUROS.md)… | 04 |
 | B095 | - **Pergunta da 1ª parcela (antes de assinar)** → duas simulações: 1ª parcela em janeiro e… | 04 |
 | B096 | - **Aceite do bot** (clicou "1️⃣ R$ X") = aceite: digitar direto nessa parcela/prazo, sem … | 04 |
 | B097 | - **Medo de golpe / onde fica o escritório** → **/golpe_medo** (tem o link do endereço; nu… | 04 |

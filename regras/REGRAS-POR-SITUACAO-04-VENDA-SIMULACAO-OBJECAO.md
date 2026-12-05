@@ -44,7 +44,7 @@
 
 ## (origem) ⭐⭐ REGRAS DE ATENDIMENTO ANTIGAS QUE CONTINUAM VALENDO (resumo feito em 29/11 a pedido da Stefany: "não quero perder as instruções antigas")
 
-[B094] - **Prazo menor / quitação / juros altos** → regra 27 acima: linha + /inss6 + /inss6a; nunca oferecer prazo menor (PADRAO-PRAZO-MENOR-CONVENCER-MAXIMO-21-11, PADRAO-QUITACAO-ANTECIPADA). **Invalidez abaixo de 60 anos: só 108x**; valor pequeno → tentar no mínimo R$ 5 mil, ideal R$ 10 mil+ (PADRAO-INVALIDEZ-60-108X-VALOR-MINIMO-25-11).
+[B094] - **Prazo menor / quitação / juros altos** → ⭐ **INSS6B (Stefany 05/12 08:28): as 3 mensagens com os números do cliente (tabela por prazo) + /inss6a — ver INSS6B-OBJECAO-JUROS.md; o /inss6 sai dessa situação** (regra 27 acima continua); nunca oferecer prazo menor (PADRAO-PRAZO-MENOR-CONVENCER-MAXIMO-21-11, PADRAO-QUITACAO-ANTECIPADA). **Invalidez abaixo de 60 anos: só 108x**; valor pequeno → tentar no mínimo R$ 5 mil, ideal R$ 10 mil+ (PADRAO-INVALIDEZ-60-108X-VALOR-MINIMO-25-11).
 
 [B095] - **Pergunta da 1ª parcela (antes de assinar)** → duas simulações: 1ª parcela em janeiro e 1ª parcela em abril. ⛔ Nunca a palavra "carência". **Opção 2 escolhida = digitar COM carência** (PADRAO-SIMULACAO-DUAS-OPCOES-CARENCIA, PADRAO-CARENCIA-NUNCA-SEM-CARENCIA-23-11).
 
