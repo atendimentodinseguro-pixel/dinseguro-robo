@@ -117,7 +117,7 @@ Stefany 03/12 17:22 (caso Angela, final 4575: proposta C6 de hoje esperando assi
   - Aprovado sem pendência → parabéns + o prazo (DDB com menos de 91 dias: a partir de DDB+91; mais de 90 dias: liberação depois da averbação, situação 07).
   - A linha diz que a proposta **não aparece na leitura do robô** (ou não veio linha nenhuma) → responda curto que vai conferir no banco e já volta (sem prometer nada), e grave `PEDIDO À NUVEM: ROBO: conferir no C6 Autorizador a proposta <nº> do <nome> (CPF final …) e dizer o que falta`. Nunca escreva "tá tudo certo" sem ter o status.
   - Mesmo assim, cliente que diz que assinou e não tem retorno nenhum há horas (caso Rosilene) → dê o retorno pela linha do C6 na hora; não deixe "vou conferir" sem volta.
-- `in_progress` = assinou → fase final (situação 07). `paid` = pago → situação 08.
+- `in_progress` = assinou → fase final (situação 07). ⛔ **Benefício com 91+ dias de DDB → na hora: parabéns + linha curta + dsg25a + dsg25 (desbloqueio padrão), sem esperar o banco devolver "benefício bloqueado"** [B467] (Stefany 05/12 17:07, casos Francisco e Edna). Benefício novo (menos de 91 dias) → sem desbloqueio. Conferir que o vídeo saiu. `paid` = pago → situação 08.
 
 ## Sem margem: responder, etiquetar e FECHAR (não deixar aberto)
 
