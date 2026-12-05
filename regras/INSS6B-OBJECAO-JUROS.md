@@ -6,6 +6,12 @@
 
 Cliente que acha os juros altos, que vai "pagar o dobro", que quer prazo menor / menos parcelas, ou que pergunta como quitar antes.
 
+**Também a objeção que fica guardada (Stefany 05/12 10:30 "pode ligar"):**
+- "vou pensar", "vou ver com meu filho/marido", "depois te falo" → INSS6B com a mensagem 1 começando por "Fica à vontade 🙏 Só te deixo uma informação que ajuda a decidir:" (no lugar de "entendo a sua preocupação com os juros").
+- "tá caro", "108 vezes?", "é muito tempo" → INSS6B normal.
+- quer baixar o valor ("quero só 5 mil") → na tentativa de manter o valor maior, use o argumento "pega o maior e, se sobrar, adianta: você não paga juros do que adiantar" e mande o INSS6B do valor MAIOR.
+- silêncio (simulação sem resposta / link sem assinar): a nuvem (Zap) e o robô já mandam sozinhos, no toque do dia seguinte, uma linha com a economia de adiantar parcelas. Se o cliente responder perguntando, mande o INSS6B completo.
+
 - **Precisa ter simulação ou proposta com valor e prazo.** Sem CPF consultado não existe número dele [B455]: mande só a mensagem 1 e peça o CPF.
 - **Nunca faça conta.** Os números vêm da tabela, pela linha do valor mais próximo da simulação/proposta do cliente:
   - 108x (o normal): `INSS6B-TABELA-108x.md`
