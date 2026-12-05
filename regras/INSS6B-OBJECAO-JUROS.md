@@ -27,23 +27,25 @@ Se você adiantar, o banco é obrigado a tirar os juros do tempo que sobrou, *se
 
 **Mensagem 2** — um bloco por coluna "Terminar em N anos" da linha da tabela, na ordem da tabela (2 anos primeiro). A quantidade de vezes é anos × 12:
 ```
-📅 *Se quiser terminar antes* (valores aproximados):
+📅 *Se quiser terminar antes:*
 
 *Em {2} anos ({24}x)*
-💵 parcela de uns {R$ 1.381} por mês
+💵 parcela de {R$ 1.381} por mês
 💰 economiza cerca de {R$ 28 mil}
 
 *Em {3} anos ({36}x)*
-💵 parcela de uns {R$ 1.017} por mês
+💵 parcela de {R$ 1.017} por mês
 💰 economiza cerca de {R$ 25 mil}
 
 *Em {4} anos ({48}x)*
-💵 parcela de uns {R$ 840} por mês
+💵 parcela de {R$ 840} por mês
 💰 economiza cerca de {R$ 21 mil}
 
 *Em {6} anos ({72}x)*
-💵 parcela de uns {R$ 671} por mês
+💵 parcela de {R$ 671} por mês
 💰 economiza cerca de {R$ 13 mil}
+
+_* Cálculo aproximado. O valor exato quem informa é o banco na hora de adiantar._
 ```
 
 **Depois da mensagem 2:** o PDF /inss6a, com a linha "Te mando também um manual com mais dicas pra economizar 👇" (Stefany 05/12 09:31: manual antes, chamada para ação por último).
@@ -55,7 +57,7 @@ Uma parcela de {R$ 570} do final, adiantada, pode sair por *menos de {R$ 100}* �
 
 🎁 Usando o seu *13º* pra adiantar todo ano, você pode terminar bem antes.
 
-Você escolhe: pode pagar só a parcela normal e adiantar quando der. O valor exato quem informa é o banco na hora 🤝
+Você escolhe: pode pagar só a parcela normal e adiantar quando der 🤝
 
 Seu dinheiro já está aprovado. Vamos seguir? 😊
 ```
