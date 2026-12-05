@@ -56,6 +56,7 @@ Nome = primeiro nome do WhatsApp quando ele está dentro do nome oficial (B470);
 
 ## Antes de cada envio [B364, B380, B410]
 
+- ⛔ **CANAL = ONDE O CLIENTE ESCREVEU POR ÚLTIMO** [B472] (Stefany 05/12 20:15, caso José Carlos: procurei no Botmaker e ele estava no Zap). O mesmo cliente pode ter conversa no Zap e no Botmaker: olhar os DOIS pelo telefone antes de dizer que a janela fechou, e mandar onde ele falou por último (janela de 24 h aberta).
 - Reler as últimas mensagens NA HORA de enviar; se já saiu mensagem nossa depois da última do cliente → não mandar (exceto TAREFA DA NUVEM, item 3).
 - Conferir o dono do cliente (dins_donos) e se outro agente foi chamado nos últimos 10 min.
 - Cliente diz que assinou → olhar o status NO BANCO antes de dizer "está tudo certo" [B315]; documento pendente → pedir na hora (CLT1).
