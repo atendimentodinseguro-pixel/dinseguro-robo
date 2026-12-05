@@ -3,7 +3,7 @@ process.env.TZ = 'America/Sao_Paulo';
 import { DatabaseSync } from 'node:sqlite';
 import fs from 'node:fs';
 const SRC = process.argv[2] || new URL('./worker.js', import.meta.url).pathname, CORE = process.argv[3] || new URL('../dinseguro-core.js', import.meta.url).pathname;   // uso: node --no-warnings nuvem/teste_f2.mjs
-let src = fs.readFileSync(SRC, 'utf8').replace('export default {', 'const WORKER8 = {') + '\nexport { f2Calc, f2Le, f2Texto, f2TextoLink, f2Sim, f2Resposta, f2Relogio, f2Pega, f2Poe, f2Flash, f2ContaOk, f2Escolhe, trata, f1Tri, horaBR, f2Dia9, mcLer, mcConta, f2HoraDita, F2_DEPOIS, f2ContaSeq, mcParaFicha, f2UfCep, f2Solto, f2Valor, agRelogio, zjRelogio, zjDecide, zjCli, c6Linha, c6Vigia, f2VideoVigia, f2AssVigia, bmPendentes };\nexport const nuvemPadrao = { fetch: (...a) => WORKER8.fetch(...a) };\n';
+let src = fs.readFileSync(SRC, 'utf8').replace('export default {', 'const WORKER8 = {') + '\nexport { f2Calc, f2Le, f2Texto, f2TextoLink, f2Sim, f2Resposta, f2Relogio, f2Pega, f2Poe, f2Flash, f2ContaOk, f2Escolhe, trata, f1Tri, horaBR, f2Dia9, mcLer, mcConta, f2HoraDita, F2_DEPOIS, f2ContaSeq, mcParaFicha, f2UfCep, f2Solto, f2Valor, agRelogio, zjRelogio, zjDecide, zjCli, c6Linha, c6Vigia, f2VideoVigia, f2AssVigia, bmPendentes, bmPoll };\nexport const nuvemPadrao = { fetch: (...a) => WORKER8.fetch(...a) };\n';
 { const h1 = 'const f2HoraDe = t => (new Date(t - 3 * 3600000)).getUTCHours();'; if (!src.includes(h1)) throw new Error('f2HoraDe mudou'); src = src.replace(h1, 'const f2HoraDe = t => globalThis.__hBR == null ? (new Date(t - 3 * 3600000)).getUTCHours() : (((Math.floor((globalThis.__hBR * 60 + new Date().getUTCMinutes() + (t - Date.now()) / 60000) / 60)) % 24) + 24) % 24;'); }
 { const h0 = 'const horaBR = () => (new Date().getUTCHours() + 21) % 24;'; if (!src.includes(h0)) throw new Error('horaBR mudou'); src = src.replace(h0, 'const horaBR = () => globalThis.__hBR ?? ((new Date().getUTCHours() + 21) % 24);'); }
 fs.writeFileSync('/tmp/w_test.mjs', src);
@@ -60,6 +60,13 @@ function mundo(opt = {}) { const kv = new Map(); const db = new DatabaseSync(':m
   kv.set('fc_ck', 'sessao=abcdefghij');
   const J = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { 'content-type': 'application/json' } });
   globalThis.fetch = async (u, init = {}) => { u = String(u); const m = (init.method || 'GET').toUpperCase(); const body = init.body && /^[\[{]/.test(String(init.body)) ? JSON.parse(init.body) : init.body;
+    if (u.includes('api.botmaker.com')) { M.bm = M.bm || { env: [], it: [], int: [] }; const B = M.bm; const H0 = opt.bmH || 'BMTESTE0000000000001';
+      if (m === 'POST' && u.includes('send-messages')) { B.env.push(body); B.it.push({ from: 'bot', creationTime: new Date().toISOString(), content: { text: (body.messages[0] || {}).text } }); return J({ ok: 1 }); }
+      if (m === 'POST' && u.includes('trigger-intent')) { B.int.push(body); return J({ ok: 1 }); }
+      if (u.includes('/chats?')) return J({ items: [{ chat: { chatId: H0, contactId: opt.bmFone }, firstName: 'Jose', lastName: 'Teste', lastUserMessageDatetime: new Date().toISOString() }] });
+      if (u.includes('/chats/')) return J({ chat: { chatId: H0, contactId: opt.bmFone }, firstName: 'Jose', lastUserMessageDatetime: new Date().toISOString() });
+      if (u.includes('/messages?')) return J({ items: B.it });
+      return J({}, 404); }
     if (u.includes('api.anthropic.com')) { M.ag = M.ag || []; M.ag.push({ u, h: init.headers || {}, body }); return opt.agFora ? J({ type: 'error', error: { type: 'rate_limit_error' } }, 429) : J({ type: 'routine_fire', claude_code_session_id: 'session_x', claude_code_session_url: 'https://claude.ai/code/session_x' }); }
     if (u.includes('fullconsig')) { if (opt.fcNao) { if (u.includes('validaConsultaOffline')) return J({ title: 'CPF não encontrado na base' }); return new Response('{}', { status: 200, headers: { 'content-type': 'application/json', 'set-cookie': 'ci_session=sessaodementira999; path=/' } }); } if (opt.dois) { const raw = String(init.body || ''); if (!/nb=true|"nb":"true"/.test(raw)) return J({ consulta: '<a onclick="consultar_nb(\'1234567890\')">a</a> <a onclick="consultar_nb(\'9876543210\')">b</a>' }); return J({ consulta: /9876543210/.test(raw) ? HTML(Object.assign({}, opt.html || {}, { nb: '9876543210', margem: '300,00', esp: 21 }, opt.dois)) : M.html }); } return J({ consulta: M.html }); }
     if (u.includes('app.multicorban.com')) { M.mc = (M.mc || 0) + 1; const H = (t, st = 200) => new Response(t, { status: st, headers: { 'content-type': 'text/html', 'set-cookie': 'PHPSESSID=sessaodementira123; path=/' } }); if (opt.mcFora) return H('erro', 500);
@@ -1166,5 +1173,17 @@ const numL = v => +String(v || '').replace(/\./g, '').replace(',', '.') || 0;
   m = mundo({}); m.M.propostas = [prop('canceled')]; r = await pergunta(m, 'cpf'); T('S78 só proposta cancelada → pode pedir CPF', r.ok === 1, r);
   m = mundo({}); m.M.propostas = [prop('awaiting_formalization')]; r = await (await rota(m, 'porteiro/seg', { method: 'POST', body: JSON.stringify({ c: '52998224725', tp: 'msg' }) })).json(); T('S78 mensagem comum → a nuvem não segura', r.ok === 1, r);
   m = mundo({ env: { BM_PORTEIRO: '0' } }); m.M.propostas = [prop('in_progress')]; r = await pergunta(m, 'cpf'); T('S78 BM_PORTEIRO=0 desliga', r.ok === 1, r); }
+
+{ console.log('S79 — ETAPA 5: venda do Botmaker na nuvem (BM_NUVEM teste)');
+  const PP = async (m, f) => JSON.parse((await m.linha(f)).v);
+  const m = mundo({ env: { F3_DIGITA: 'teste', BM_NUVEM: 'teste', BM_TOKEN: 'tk' }, bmFone: FT }); m.M.bm = { env: [], it: [{ from: 'user', creationTime: new Date().toISOString(), content: { text: 'meu cpf 529.982.247-25' } }], int: [] };
+  await W.bmPoll(m.env); const B = m.M.bm; let P = null; try { P = await PP(m, FT); } catch (e) {}
+   T('S79 CPF no Botmaker → a nuvem simula e responde PELO BOTMAKER (não pelo Zap)', P && P.st === 'sim' && B.env.some(b => /Novo Cr|Valor na conta/.test(JSON.stringify(b))) && !nossas(m).some(t => /Novo Cr/.test(t)), { st: P && P.st, bm: B.env.map(b => JSON.stringify(b).slice(0, 90)), zap: nossas(m).map(t => String(t).slice(0, 40)) });
+  T('S79 cala o bot do Botmaker ao assumir', B.int.length === 1 && B.int[0].intentIdOrName === 'silenciar_bot_robo', B.int);
+  const n0 = B.env.length; await W.bmPoll(m.env); T('S79 mesma mensagem não é tratada 2x', B.env.length === n0, B.env.length - n0);
+  B.it.push({ from: 'user', creationTime: new Date(Date.now() + 1000).toISOString(), content: { text: '1' } }); await W.bmPoll(m.env); await W.f2Relogio(m.env); const P2 = await PP(m, FT); const dg = m.M.nc.filter(x => x.t === 'digita');
+  T('S79 "1" no Botmaker → digita e o LINK sai pelo Botmaker', dg.length === 1 && P2.st === 'feito' && B.env.some(b => /facta|https?:\/\//i.test(JSON.stringify(b)) && /link|proposta/i.test(JSON.stringify(b))), { dg: dg.length, st: P2.st, bm: B.env.map(b => JSON.stringify(b).slice(40, 120)) });
+  const m2 = mundo({ env: { BM_NUVEM: 'teste', BM_TOKEN: 'tk' }, bmFone: FC }); m2.M.bm = { env: [], it: [{ from: 'user', creationTime: new Date().toISOString(), content: { text: '52998224725' } }], int: [] }; await W.bmPoll(m2.env); T('S79 modo teste: cliente comum do Botmaker fica com o robô', !m2.M.bm.env.length, m2.M.bm.env.length);
+  const m3 = mundo({ env: { BM_TOKEN: 'tk' }, bmFone: FT }); m3.M.bm = { env: [], it: [{ from: 'user', creationTime: new Date().toISOString(), content: { text: '52998224725' } }], int: [] }; await W.bmPoll(m3.env); T('S79 BM_NUVEM desligado → não mexe', !m3.M.bm.env.length); }
 
 console.log('\nRESULTADO:', ok, 'certos ·', ruim, 'errados'); process.exit(ruim ? 1 : 0);
