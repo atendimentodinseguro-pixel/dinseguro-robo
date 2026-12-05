@@ -25,26 +25,28 @@ Pensa assim: *juro é como aluguel do dinheiro*. Você paga pelo tempo que fica 
 Se você adiantar, o banco é obrigado a tirar os juros do tempo que sobrou, *sem multa* 😊
 ```
 
-**Mensagem 2** — um bloco por coluna "Terminar em N anos" da linha da tabela (na ordem da tabela, do mais leve ao mais pesado):
+**Mensagem 2** — um bloco por coluna "Terminar em N anos" da linha da tabela, na ordem da tabela (2 anos primeiro). A quantidade de vezes é anos × 12:
 ```
 📅 *Se quiser terminar antes* (valores aproximados):
 
-*Em {6} anos*
-💵 uns {R$ 671} por mês
-💰 economiza cerca de {R$ 13 mil}
+*Em {2} anos ({24}x)*
+💵 parcela de uns {R$ 1.381} por mês
+💰 economiza cerca de {R$ 28 mil}
 
-*Em {4} anos*
-💵 uns {R$ 840} por mês
-💰 economiza cerca de {R$ 21 mil}
-
-*Em {3} anos*
-💵 uns {R$ 1.017} por mês
+*Em {3} anos ({36}x)*
+💵 parcela de uns {R$ 1.017} por mês
 💰 economiza cerca de {R$ 25 mil}
 
-*Em {2} anos*
-💵 uns {R$ 1.381} por mês
-💰 economiza cerca de {R$ 28 mil}
+*Em {4} anos ({48}x)*
+💵 parcela de uns {R$ 840} por mês
+💰 economiza cerca de {R$ 21 mil}
+
+*Em {6} anos ({72}x)*
+💵 parcela de uns {R$ 671} por mês
+💰 economiza cerca de {R$ 13 mil}
 ```
+
+**Depois da mensagem 2:** o PDF /inss6a, com a linha "Te mando também um manual com mais dicas pra economizar 👇" (Stefany 05/12 09:31: manual antes, chamada para ação por último).
 
 **Mensagem 3**
 ```
@@ -59,11 +61,11 @@ Seu dinheiro já está aprovado. Vamos seguir? 😊
 ```
 (Cliente com proposta já assinada: troque a última linha por "Qualquer dúvida, é só me chamar 😊".)
 
-**Depois:** o PDF /inss6a, com a linha "Te mando também um manual com mais dicas pra economizar 👇".
+**Ordem de envio:** mensagem 1 → mensagem 2 → manual (/inss6a) → mensagem 3 (a chamada para ação fica por último).
 
 ## Como mandar
 
-- **Botmaker:** `const r = await F.dinsInss6bMsgs(h)` monta as 3 mensagens sozinho (valor, prazo e nome do pedido do cliente, linha certa da tabela; opcional `{ valor, prazo, nome, assinou }`). Confira `r.linha` e o texto, e mande com `await F.dinsEnviaInss6b(h, r.msgs)` — manda as 3 com uns segundos entre elas e põe o /inss6a na fila. Não use `dinsBmEnviar` para estas mensagens (as travas de tamanho recusam).
-- **Zap:** `chat_send` action `message` com m1, m2 e m3 (uma de cada vez, na ordem) e depois `chat_send` action `quick_reply` com a INSS6A.
+- **Botmaker:** `const r = await F.dinsInss6bMsgs(h)` monta as 3 mensagens sozinho (valor, prazo e nome do pedido do cliente, linha certa da tabela; opcional `{ valor, prazo, nome, assinou }`). Confira `r.linha` e o texto, e mande com `await F.dinsEnviaInss6b(h, r.msgs)` — manda a 1 e a 2, põe o /inss6a na fila, espera o PDF sair (até 2 min) e manda a 3. Não use `dinsBmEnviar` para estas mensagens (as travas de tamanho recusam).
+- **Zap:** `chat_send` action `message` com m1 e m2; depois a linha do manual e `chat_send` action `quick_reply` com a INSS6A; por último m3.
 - Antes de mandar, releia a conversa: se o INSS6B já saiu para esse cliente hoje, não repita; responda a dúvida nova em 1 linha.
 - Nunca ofereça nem simule prazo menor por causa disso: o caminho é adiantar parcelas (regra 27 continua).
