@@ -6,6 +6,7 @@ const SRC = process.argv[2] || new URL('./worker.js', import.meta.url).pathname,
 let src = fs.readFileSync(SRC, 'utf8').replace('export default {', 'const WORKER8 = {') + '\nexport { f2Calc, f2Le, f2Texto, f2TextoLink, f2Sim, f2Resposta, f2Relogio, f2Pega, f2Poe, f2Flash, f2ContaOk, f2Escolhe, trata, f1Tri, horaBR, f2Dia9, mcLer, mcConta, f2HoraDita, F2_DEPOIS, f2ContaSeq, mcParaFicha, f2UfCep, f2Solto, f2Valor, agRelogio, zjRelogio, zjDecide, zjCli, c6Linha, c6Vigia, f2VideoVigia, f2AssVigia, bmPendentes, bmPoll, bmFaxina, bmAssume };\nexport const nuvemPadrao = { fetch: (...a) => WORKER8.fetch(...a) };\n';
 { const h1 = 'const f2HoraDe = t => (new Date(t - 3 * 3600000)).getUTCHours();'; if (!src.includes(h1)) throw new Error('f2HoraDe mudou'); src = src.replace(h1, 'const f2HoraDe = t => globalThis.__hBR == null ? (new Date(t - 3 * 3600000)).getUTCHours() : (((Math.floor((globalThis.__hBR * 60 + new Date().getUTCMinutes() + (t - Date.now()) / 60000) / 60)) % 24) + 24) % 24;'); }
 { const h0 = 'const horaBR = () => (new Date().getUTCHours() + 21) % 24;'; if (!src.includes(h0)) throw new Error('horaBR mudou'); src = src.replace(h0, 'const horaBR = () => globalThis.__hBR ?? ((new Date().getUTCHours() + 21) % 24);'); }
+globalThis.__dBR = 3;   /* dia útil fixo (quarta) para os cenários; B468 testa o fim de semana à parte */
 fs.writeFileSync('/tmp/w_test.mjs', src);
 const rT = globalThis.setTimeout; globalThis.setTimeout = (f, ms, ...a) => rT(f, Math.min(ms || 0, 3), ...a);   // sem esperar de verdade
 const W = await import('/tmp/w_test.mjs');
@@ -1199,4 +1200,10 @@ const numL = v => +String(v || '').replace(/\./g, '').replace(',', '.') || 0;
     const m8 = mundo({ env: { BM_NUVEM: 'teste', BM_TOKEN: 'tk' }, bmFone: FC }); m8.M.bm = { env: [], int: [], it: [] }; const r8 = await W.bmAssume(m8.env, { h: 'BMTESTE0000000000001', cpf: '52998224725' }); T('S79 16.09: modo teste e cliente normal → ok 0', r8.ok === 0 && !m8.M.bm.env.length, r8); }
   const m3 = mundo({ env: { BM_TOKEN: 'tk' }, bmFone: FT }); m3.M.bm = { env: [], it: [{ from: 'user', creationTime: new Date().toISOString(), content: { text: '52998224725' } }], int: [] }; await W.bmPoll(m3.env); T('S79 BM_NUVEM desligado → não mexe', !m3.M.bm.env.length); }
 
+{ console.log('B468 — sem flash no sábado e no domingo (Stefany 05/12 17:23)');
+  const hb = globalThis.__hBR; globalThis.__hBR = 10; const P = { marg: 300 };
+  globalThis.__dBR = 3; T('B468 quarta 10h, margem 300 → flash', W.f2Flash(P) === true);
+  globalThis.__dBR = 6; T('B468 sábado 10h → sem flash', W.f2Flash(P) === false);
+  globalThis.__dBR = 0; T('B468 domingo 10h → sem flash', W.f2Flash(P) === false);
+  globalThis.__dBR = 3; globalThis.__hBR = hb; }
 console.log('\nRESULTADO:', ok, 'certos ·', ruim, 'errados'); process.exit(ruim ? 1 : 0);
