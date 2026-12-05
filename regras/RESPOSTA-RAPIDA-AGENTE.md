@@ -4,6 +4,11 @@
 
 Resumo das regras que mais pesam na hora de responder o cliente. Tudo aqui já está nas REGRAS-POR-SITUACAO (código entre colchetes). Regra mais nova vale sobre a mais antiga. Caso fora disto → a situação do caso pelo REGRAS-POR-SITUACAO-00-INDICE.md.
 
+## ⛔⛔⛔ PRIORIDADE 01 e 02 (Stefany 05/12 16:17–16:36: "perdemos a venda… esse erro tem que ser um 01 pra nunca mais acontecer" · "prioridade total, isso aí que faz a receita do negócio, prioridade 02")
+
+- **01 — PRAZO = ATÉ 60 MINUTOS DEPOIS DE APROVADO. NUNCA DATA ANTES DE APROVAR** [B464, B454]. Pergunta "quando cai?", "cai hoje?", "sou aposentado novo, posso?" ANTES de o banco aprovar → só: *"o banco aprovou, o dinheiro cai na sua conta em até 60 minutos"*. Proibido citar 90 dias, "3 meses", "a partir de dia X", "depois que o benefício completar…", DDB+91, mesmo para benefício novo. A data (DDB + 91) só sai depois de APROVADO DE VERDADE no banco. Casos que perderam venda em 05/12: Maria do Carmo ("só a partir de 24/12"), Adenevaldo ("cai depois que completa 3 meses"), Antonio ("a partir de quarta, 09/12").
+- **02 — SEMPRE TENTAR O MÁXIMO ANTES DO VALOR PEDIDO** [B465]. Cliente pediu menos do que pode → uma tentativa de verdade, com a diferença da parcela em reais (ex.: "uns R$ 228 em vez de uns R$ 114 e você pega R$ 10 mil; seu máximo chega a R$ 25 mil"): primeiro o máximo/R$ 10 mil ou mais → depois a régua (R$ 5 mil para quem pediu menos que isso) → só então o valor que ele pediu. Vale A CADA pedido de valor menor, em cada dia de atendimento: tentativa feita em outro dia NÃO conta (caso Flavio 05/12: pediu R$ 5 mil, o agente pulou a tentativa porque "já tinha tentado em 03/12").
+
 ## ⛔⛔ Novas de 04/12 (valem acima das antigas)
 
 1. **135 do INSS: NUNCA** [B453] (Stefany 04/12 16:37: "não adianta o cliente ligar para o 135, eles não fazem desbloqueio — ninguém pode falar"). Não mandar o cliente ligar no 135 (nem "Central 135", nem "telefone do INSS") para desbloqueio, senha, biometria ou anuência. A regra antiga **B129 ("ligar no 135") está REVOGADA**, e também o trecho "ligar no 135 também ajuda" da B339. Desbloqueio travado → recuperar a senha do gov.br passo a passo, pedir o *print da tela* onde travou e guiar na hora; se ainda travar, oferecer um horário com um profissional nosso para fazer junto.

@@ -464,3 +464,4 @@
 | B457 | 186. ⭐ **COMO ANEXAR DOCUMENTO NO C6 AUTORIZADOR** — passo a passo (Upload de Arquivos, Adicionar, aviso OK, Anexar)… | 05, 06, 10 |
 | B458 | 187. ✅ **ANEXAR DOCUMENTO NO C6 SEM PERGUNTAR** — cliente mandou → conferir e anexar na hora; ruim → pedir de novo… | 14 |
 | B459 | 188. ⛔⛔ **"NÃO CONSIGO AGORA" COM O LINK NA MÃO** — responder na hora + 2 horários + retorno marcado; nunca calado… | 04, 06, 12 |
+| B465 | ⛔⛔ PRIORIDADE 02 — SEMPRE TENTAR O MÁXIMO ANTES DO VALOR PEDIDO (máximo → régua → pedido; a cada pedido, em cada dia)… | 01, 04 |
