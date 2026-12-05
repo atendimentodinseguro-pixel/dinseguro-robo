@@ -63,7 +63,7 @@ Seu dinheiro já está aprovado. Vamos seguir? 😊
 
 ## Como mandar
 
-- **Botmaker:** `await F.dinsEnviaInss6b(h, [m1, m2, m3])` — manda as 3 com uns segundos entre elas e põe o /inss6a na fila. Não use `dinsBmEnviar` para estas mensagens (as travas de tamanho recusam).
+- **Botmaker:** `const r = await F.dinsInss6bMsgs(h)` monta as 3 mensagens sozinho (valor, prazo e nome do pedido do cliente, linha certa da tabela; opcional `{ valor, prazo, nome, assinou }`). Confira `r.linha` e o texto, e mande com `await F.dinsEnviaInss6b(h, r.msgs)` — manda as 3 com uns segundos entre elas e põe o /inss6a na fila. Não use `dinsBmEnviar` para estas mensagens (as travas de tamanho recusam).
 - **Zap:** `chat_send` action `message` com m1, m2 e m3 (uma de cada vez, na ordem) e depois `chat_send` action `quick_reply` com a INSS6A.
 - Antes de mandar, releia a conversa: se o INSS6B já saiu para esse cliente hoje, não repita; responda a dúvida nova em 1 linha.
 - Nunca ofereça nem simule prazo menor por causa disso: o caminho é adiantar parcelas (regra 27 continua).
