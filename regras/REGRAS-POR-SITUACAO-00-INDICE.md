@@ -465,3 +465,4 @@
 | B458 | 187. ✅ **ANEXAR DOCUMENTO NO C6 SEM PERGUNTAR** — cliente mandou → conferir e anexar na hora; ruim → pedir de novo… | 14 |
 | B459 | 188. ⛔⛔ **"NÃO CONSIGO AGORA" COM O LINK NA MÃO** — responder na hora + 2 horários + retorno marcado; nunca calado… | 04, 06, 12 |
 | B465 | ⛔⛔ PRIORIDADE 02 — SEMPRE TENTAR O MÁXIMO ANTES DO VALOR PEDIDO (máximo → régua → pedido; a cada pedido, em cada dia)… | 01, 04 |
+| B466 | ⭐⭐ PEQUENO AJUSTE NO VALOR (até 2%, mesma parcela e prazo, já aceitou) → avisa e manda o link, sem simular de novo | 01, 05 |
