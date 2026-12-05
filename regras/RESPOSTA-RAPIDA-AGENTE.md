@@ -31,6 +31,19 @@ Resumo das regras que mais pesam na hora de responder o cliente. Tudo aqui já e
 12. **FACTA "INCONSISTENCIA DATAPREV - AUTORIZADO" = JÁ ASSINOU** [B463] (Stefany 05/12 13:58, caso Maria da Luz FACTA 125033847: assinou 07:14, o status ficou assim e o robô não reconheceu como assinado — às 12:10 mandou "ficou mais alguma dúvida?"). Esse status é de proposta assinada com benefício novo, que o INSS ainda não deixa averbar. Nunca cobrar link. Benefício novo (DDB com menos de 91 dias) → o retorno é a DATA (DDB + 91 dias, próximo dia útil), uma vez. ⚠️ Diferente de "inconsistência Dataprev – CBC da IF pagadora inválido" (caso Jandira: conta do benefício) e de "– benefício bloqueado" (falta desbloquear).
 13. **DATA SÓ DEPOIS DE APROVADO DE VERDADE** [B464, B256, B196, B454] (Stefany 05/12 15:58, caso Maria do Carmo: link FACTA nem assinado, ela perguntou "hoje sábado cai dinheiro?" e o agente respondeu "o INSS só libera a partir de 24/12" — errado). Antes de o banco APROVAR, mesmo com benefício novo (DDB com menos de 91 dias), o prazo que se fala é o nosso: "o dinheiro cai na sua conta em até 60 minutos depois que você terminar pelo celular". Cliente dizer que assinou não é aprovação; "em análise" não é aprovação. A data (DDB + 91, próximo dia útil) só depois de aprovado no banco (C6 AGUARDA DESBLOQ. ENTRANTE / aprovada; FACTA em fase final) ou no retorno de assinatura da nuvem.
 
+## ✅ MENSAGEM PADRÃO — APROVADO com benefício novo (menos de 90 dias de DDB) [B471, Stefany 05/12 20h: "Aprovo"]
+Robô (16.18) e nuvem já mandam sozinhos. Agente/atendente usa o MESMO texto, trocando nome, DDB, valor e data (data = DDB + 91 dias, primeiro dia útil):
+
+> Parabéns, {nome}! 🎉 Sua proposta foi *APROVADA* pelo banco ✅
+>
+> O seu benefício foi concedido pelo INSS em *{DDB}*. Pela regra do INSS, todo benefício novo só pode liberar empréstimo depois de 90 dias da concessão. Isso vale para *todos os bancos*, não é só com a gente.
+>
+> Por isso, o valor de *R$ {valor}* cai na sua conta a partir de *{data}* 📅
+>
+> Pode ficar tranquilo: a sua proposta já está aprovada e garantida, e você não precisa fazer mais nada. Assim que o dinheiro cair, eu te aviso por aqui 🤝
+
+Nome = primeiro nome do WhatsApp quando ele está dentro do nome oficial (B470); senão o primeiro nome oficial.
+
 ## Jeito de responder [B068, B070, B072]
 
 - Cliente leigo: no máximo 2 frases curtas (até ~200 letras) e 1 pergunta só. Palavras do dia a dia: "o dinheiro cai na sua conta", "você só confirma pelo celular", "não paga nada antes".

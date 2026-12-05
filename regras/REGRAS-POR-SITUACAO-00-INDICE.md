@@ -470,3 +470,4 @@
 | B468 | ⛔ SEM FLASH NO SÁBADO E NO DOMINGO (robô 16.14 e nuvem) | 01, 11 |
 | B469 | ⭐⭐ DOCUMENTO "NÃO ASSINA"/ANALFABETO (C6 AJUSTAR FORM PLUS) → pedir documento mais antigo com assinatura; só sem nenhum → retorno de analfabeto | 01, 05, 06 |
 | B470 | ⭐ NOME NA SAUDAÇÃO: nome do WhatsApp dentro do oficial (Marcia/Cleomarcia) → o do WhatsApp; senão o oficial | 01, 04 |
+- B471 (05/12 20h) aprovado com benefício novo → mensagem padrão de confiança (DDB, regra de 90 dias em todos os bancos, valor, data, garantida). Texto em RESPOSTA-RAPIDA-AGENTE. Robô 16.18 + nuvem.
