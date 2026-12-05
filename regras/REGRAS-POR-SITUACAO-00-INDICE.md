@@ -469,3 +469,4 @@
 | B467 | ⛔⛔ ASSINOU (benefício com 91+ dias) → parabéns + desbloqueio padrão (linha + dsg25a + dsg25) NA HORA, sem esperar o banco | 01, 07 |
 | B468 | ⛔ SEM FLASH NO SÁBADO E NO DOMINGO (robô 16.14 e nuvem) | 01, 11 |
 | B469 | ⭐⭐ DOCUMENTO "NÃO ASSINA"/ANALFABETO (C6 AJUSTAR FORM PLUS) → pedir documento mais antigo com assinatura; só sem nenhum → retorno de analfabeto | 01, 05, 06 |
+| B470 | ⭐ NOME NA SAUDAÇÃO: nome do WhatsApp dentro do oficial (Marcia/Cleomarcia) → o do WhatsApp; senão o oficial | 01, 04 |
