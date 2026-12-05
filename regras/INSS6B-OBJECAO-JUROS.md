@@ -14,13 +14,15 @@ Cliente que acha os juros altos, que vai "pagar o dobro", que quer prazo menor /
 - Acima de R$ 150 mil: não tem tabela (quase nunca acontece) → mande só as mensagens 1 e 3, sem a 2.
 - Taxa da tabela: 1,85% ao mês (teto do INSS). Diferença pequena entre bancos não importa: tudo é "cerca de". Se o teto mudar, a Stefany avisa e a tabela é gerada de novo (`python3 tools/gera-inss6b.py`).
 
-## As 3 mensagens (troque só o que está entre chaves)
+## O manual e as 3 mensagens (troque só o que está entre chaves)
+
+**Primeiro:** o PDF /inss6a, sozinho (Stefany 05/12 09:35: o manual vai primeiro; a mensagem 1 aponta para ele).
 
 **Mensagem 1**
 ```
-{Nome}, entendo a sua preocupação com os juros 🙏
+{Nome}, aí em cima está o nosso manual com dicas pra economizar 📘
 
-Pensa assim: *juro é como aluguel do dinheiro*. Você paga pelo tempo que fica com ele.
+Entendo a sua preocupação com os juros 🙏 Pensa assim: *juro é como aluguel do dinheiro*. Você paga pelo tempo que fica com ele.
 
 Se você adiantar, o banco é obrigado a tirar os juros do tempo que sobrou, *sem multa* 😊
 ```
@@ -48,8 +50,6 @@ Se você adiantar, o banco é obrigado a tirar os juros do tempo que sobrou, *se
 _* Cálculo aproximado. O valor exato quem informa é o banco na hora de adiantar._
 ```
 
-**Depois da mensagem 2:** o PDF /inss6a, com a linha "Te mando também um manual com mais dicas pra economizar 👇" (Stefany 05/12 09:31: manual antes, chamada para ação por último).
-
 **Mensagem 3**
 ```
 📉 *As últimas parcelas saem baratinhas*
@@ -63,11 +63,11 @@ Seu dinheiro já está aprovado. Vamos seguir? 😊
 ```
 (Cliente com proposta já assinada: troque a última linha por "Qualquer dúvida, é só me chamar 😊".)
 
-**Ordem de envio:** mensagem 1 → mensagem 2 → manual (/inss6a) → mensagem 3 (a chamada para ação fica por último).
+**Ordem de envio:** manual (/inss6a) → mensagem 1 → mensagem 2 → mensagem 3 (a chamada para ação fica por último).
 
 ## Como mandar
 
-- **Botmaker:** `const r = await F.dinsInss6bMsgs(h)` monta as 3 mensagens sozinho (valor, prazo e nome do pedido do cliente, linha certa da tabela; opcional `{ valor, prazo, nome, assinou }`). Confira `r.linha` e o texto, e mande com `await F.dinsEnviaInss6b(h, r.msgs)` — manda a 1 e a 2, põe o /inss6a na fila, espera o PDF sair (até 2 min) e manda a 3. Não use `dinsBmEnviar` para estas mensagens (as travas de tamanho recusam).
-- **Zap:** `chat_send` action `message` com m1 e m2; depois a linha do manual e `chat_send` action `quick_reply` com a INSS6A; por último m3.
+- **Botmaker:** `const r = await F.dinsInss6bMsgs(h)` monta as 3 mensagens sozinho (valor, prazo e nome do pedido do cliente, linha certa da tabela; opcional `{ valor, prazo, nome, assinou }`). Confira `r.linha` e o texto, e mande com `await F.dinsEnviaInss6b(h, r.msgs)` — põe o /inss6a na fila, espera o PDF sair (até 2 min) e manda a 1, a 2 e a 3. Não use `dinsBmEnviar` para estas mensagens (as travas de tamanho recusam).
+- **Zap:** primeiro `chat_send` action `quick_reply` com a INSS6A; depois `chat_send` action `message` com m1, m2 e m3, uma de cada vez, na ordem.
 - Antes de mandar, releia a conversa: se o INSS6B já saiu para esse cliente hoje, não repita; responda a dúvida nova em 1 linha.
 - Nunca ofereça nem simule prazo menor por causa disso: o caminho é adiantar parcelas (regra 27 continua).
