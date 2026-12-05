@@ -468,3 +468,4 @@
 | B466 | ⭐⭐ PEQUENO AJUSTE NO VALOR (até 2%, mesma parcela e prazo, já aceitou) → avisa e manda o link, sem simular de novo | 01, 05 |
 | B467 | ⛔⛔ ASSINOU (benefício com 91+ dias) → parabéns + desbloqueio padrão (linha + dsg25a + dsg25) NA HORA, sem esperar o banco | 01, 07 |
 | B468 | ⛔ SEM FLASH NO SÁBADO E NO DOMINGO (robô 16.14 e nuvem) | 01, 11 |
+| B469 | ⭐⭐ DOCUMENTO "NÃO ASSINA"/ANALFABETO (C6 AJUSTAR FORM PLUS) → pedir documento mais antigo com assinatura; só sem nenhum → retorno de analfabeto | 01, 05, 06 |

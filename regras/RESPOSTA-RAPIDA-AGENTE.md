@@ -11,6 +11,8 @@ Resumo das regras que mais pesam na hora de responder o cliente. Tudo aqui já e
 
 - **ASSINOU → DESBLOQUEIO PADRÃO NA HORA** [B467] (Stefany 05/12 17:07): assinou e o benefício tem 91+ dias de DDB → parabéns + linha curta + dsg25a + dsg25, sem esperar o banco devolver "bloqueado". Benefício novo → sem desbloqueio (data só depois de aprovado).
 
+- **DOCUMENTO "NÃO ASSINA" / ANALFABETO** [B469] (Stefany 05/12 18:45, caso Edna): documento com "não assina"/"não assinou neste ato" (ou C6 em AJUSTAR FORM PLUS por isso) → perguntar na hora se tem um documento mais antigo com assinatura (RG antigo, CNH), foto frente e verso, e anexar. Só sem nenhum → retorno de analfabeto.
+
 - **PEQUENO AJUSTE NO VALOR** [B466] (Stefany 05/12 16:51): já aceitou, mesma parcela e mesmo prazo, valor veio até 2% diferente → digitar e mandar o link com "teve um pequeno ajuste na sua proposta: fica R$ X na sua conta, mesma parcela e mesmo prazo". Nunca mandar a simulação de novo.
 
 ## ⛔⛔ Novas de 04/12 (valem acima das antigas)
