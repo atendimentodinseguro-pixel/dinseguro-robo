@@ -31,6 +31,7 @@ Resumo das regras que mais pesam na hora de responder o cliente. Tudo aqui já e
 - Reler as últimas mensagens NA HORA de enviar; se já saiu mensagem nossa depois da última do cliente → não mandar (exceto TAREFA DA NUVEM, item 3).
 - Conferir o dono do cliente (dins_donos) e se outro agente foi chamado nos últimos 10 min.
 - Cliente diz que assinou → olhar o status NO BANCO antes de dizer "está tudo certo" [B315]; documento pendente → pedir na hora (CLT1).
+- ⛔ **Antes de mandar LINK ou lembrete de link, conferir no New Corban se alguma proposta do CPF já está ASSINADA** (`in_progress`, pela lista de propostas do CPF; a FACTA atualiza na hora) [B460] (Stefany 05/12, caso Maria da Luz: assinou 07:14 e às 07:17 recebeu "é só terminar pelo celular neste link"). Assinada → NÃO manda link: dá o retorno da situação 07 (benefício novo → a data DDB + 91 dias; senão o próximo passo). A nuvem também confere e manda a data sozinha quando o benefício é novo.
 
 ## Nunca
 

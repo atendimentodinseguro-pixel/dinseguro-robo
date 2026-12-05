@@ -1141,7 +1141,7 @@ const numL = v => +String(v || '').replace(/\./g, '').replace(',', '.') || 0;
   m.db.prepare("DELETE FROM kv WHERE k = 'vidvig_t'").run(); await W.f2VideoVigia(m.env); T('S77 o mesmo link não gera ordem de novo', (await fila(m)).length === 0);
   /* assinou sem retorno */
   m = mundo({ env: AG }); m.M.semZap = 1; m.M.propostas = [prop()]; m.M.detalhe = prop(); await W.f2AssVigia(m.env); F = await fila(m);
-  T('S77 assinou sem conversa no Zap → ordem "agente" com a tarefa (situação 07) e a condição "ninguém respondeu"', F.length === 1 && F[0].tp === 'agente' && /ASSINOU e NINGUÉM deu retorno/.test(F[0].m) && F[0].se.semNossaDesde > 0, F);
+  T('S77 assinou sem conversa no Zap → ordem "agente" com a tarefa (situação 07) e a condição "sem RETORNO (lembrete de link não conta)"', F.length === 1 && F[0].tp === 'agente' && /ASSINOU e NINGUÉM deu retorno/.test(F[0].m) && /parab/.test(String(F[0].se.semNossaRe || '')), F);
   /* cancelada */
   m = mundo({ env: AG }); m.M.semZap = 1; m.M.propostas = [prop({ stage: 'canceled', dates: { cancellation_date: br(Date.now() - 20 * 60000), updated_at: br(Date.now() - 20 * 60000) } })]; m.M.detalhe = m.M.propostas[0]; await W.f2AssVigia(m.env); F = await fila(m);
   T('S77 cancelada sem conversa no Zap → ordem "agente" com motivo e banco para refazer', F.length === 1 && F[0].tp === 'agente' && /CANCELADA/.test(F[0].m) && /REFAZER em C6|outra proposta/.test(F[0].m), F);
