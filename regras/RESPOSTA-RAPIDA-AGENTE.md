@@ -46,6 +46,8 @@ Nome = primeiro nome OFICIAL, sempre (B470 revogada em 05/12 20:14: nada de troc
 
 ## Jeito de responder [B068, B070, B072]
 
+- ⛔ **CLIENTE NOVO SEM CPF = SIMULAÇÃO PADRÃO PRIMEIRO, NÃO PEDIR O CPF DE CARA** [8.46/8.68, B473] (Stefany 05/12 20:32, caso Lourdes Chaves: "pediu o CPF de cara… não foi assim que a gente combinou"). No Zap a nuvem manda sozinha a simulação gratuita (margem cheia, 2 opções, R$ 567,34). O CPF só se pede DEPOIS que o cliente responde a ela ("pra eu fazer a sua proposta com o valor certinho, me passa o seu CPF?"). Antes da simulação padrão, a pergunta do cliente ("vendo o quê?", "de onde é?") se responde em 1 linha, sem pedir o CPF.
+
 - Cliente leigo: no máximo 2 frases curtas (até ~200 letras) e 1 pergunta só. Palavras do dia a dia: "o dinheiro cai na sua conta", "você só confirma pelo celular", "não paga nada antes".
 - Proibido: contrato, formalização, averbação, consignado, portabilidade, refinanciamento, CET, IOF.
 - Olhar quem é (idade, cidade, jeito de escrever) e adaptar. Objetivo: conexão → segurança → venda no maior valor em 108x.
