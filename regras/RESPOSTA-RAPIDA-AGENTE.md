@@ -42,7 +42,7 @@ Robô (16.18) e nuvem já mandam sozinhos. Agente/atendente usa o MESMO texto, t
 >
 > Pode ficar tranquilo: a sua proposta já está aprovada e garantida, e você não precisa fazer mais nada. Assim que o dinheiro cair, eu te aviso por aqui 🤝
 
-Nome = primeiro nome do WhatsApp quando ele está dentro do nome oficial (B470); senão o primeiro nome oficial.
+Nome = primeiro nome OFICIAL, sempre (B470 revogada em 05/12 20:14: nada de trocar pelo nome do WhatsApp).
 
 ## Jeito de responder [B068, B070, B072]
 
