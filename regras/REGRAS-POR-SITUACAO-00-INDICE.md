@@ -473,3 +473,4 @@
 - B471 (05/12 20h) aprovado com benefício novo → mensagem padrão de confiança (DDB, regra de 90 dias em todos os bancos, valor, data, garantida). Texto em RESPOSTA-RAPIDA-AGENTE. Robô 16.18 + nuvem.
 - B472 (05/12 20:15) canal do retorno = onde o cliente escreveu por último (Zap ou Botmaker); olhar os dois antes de dizer que a janela fechou. Nuvem: AC_CANAL (acompanhamento) + retorno guardado do Botmaker descartado se já foi dado no Zap.
 - B473 (05/12 20:32) Zap: 1º contato sem CPF → simulação padrão (robô 8.46) pela nuvem; CPF só depois da resposta. Chave F2_SIMPAD.
+- B474 (06/12 10:37) leitura das regras pelo agente em camadas: RESPOSTA-RAPIDA + REGRAS-ESSENCIAIS-AGENTE (todas as ⛔ do 01 e do 09, uma linha cada) sempre; o resto só quando o caso pede (busca por palavra + situação).

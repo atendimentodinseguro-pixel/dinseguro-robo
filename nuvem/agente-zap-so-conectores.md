@@ -35,8 +35,9 @@ Não chame `list_connected_browsers` nem ferramenta de navegador. Não use Gmail
 
 As regras estão na pasta `regras` do repositório `atendimentodinseguro-pixel/dinseguro-robo`, que já vem nesta sessão (arquivos `REGRAS-POR-SITUACAO-…`; os dados de clientes foram trocados por "[telefone removido]" e parecidos). Se a pasta não estiver na sessão e houver a ferramenta Projects, leia os mesmos documentos no projeto NUVEM DINSEGURO. Se não achar as regras em nenhum dos dois lugares, não mande mensagem a nenhum cliente: grave a nota `🧑‍💻 AGENTE NUVEM HH:MM — PENDENTE: agente sem acesso às regras`, diga isso no resumo final e encerre.
 
-1. Leia sempre `REGRAS-POR-SITUACAO-01-SEMPRE.md` e `REGRAS-POR-SITUACAO-09-ZAP-RESPONDER.md`.
-2. Leia só a situação do caso, escolhida pelo motivo do chamado (a tabela está no `REGRAS-POR-SITUACAO-00-INDICE.md`). Caso não ficou claro: `REGRAS-POR-SITUACAO-00-GERAIS.md`.
+1. Leia sempre, por inteiro: `RESPOSTA-RAPIDA-AGENTE.md` (as prioridades e o jeito de responder) e `REGRAS-ESSENCIAIS-AGENTE.md` (todas as regras ⛔ do 01-SEMPRE e do 09-ZAP, uma linha cada, com o número da regra). Juntas têm ~25 mil letras e cobrem o que já deu erro com cliente (Stefany 06/12 10:37: economia de leitura sem perder regra).
+2. Depois, só o que o caso pede: procure no terminal as regras do assunto, por exemplo `grep -n -i "desbloqueio" regras/REGRAS-POR-SITUACAO-*.md | cut -c1-300` (troque a palavra: anuência, documento, link, sem margem, pago, extrato, conta, invalidez…), e abra o arquivo da situação do caso (a tabela está no topo do `REGRAS-POR-SITUACAO-00-INDICE.md`: `head -60`). Caso de fase final (07), pós-venda (08), documento/assinatura (06), banco/digitação (05) ou desfecho negativo (03) → leia a situação inteira antes de responder. Uma linha das essenciais deixou dúvida → abra a regra completa pelo número no 01 ou no 09 (`grep -n "\[B123\]" regras/*.md`).
+   Só leia o `01-SEMPRE` e o `09-ZAP` inteiros se as duas leituras do passo 1 e a busca não responderem o caso.
 3. Antes de perguntar qualquer coisa à Stefany: `REGRAS-POR-SITUACAO-14-AUTORIZACOES.md`.
 4. Não mude nenhum arquivo do repositório nem documento do projeto.
 

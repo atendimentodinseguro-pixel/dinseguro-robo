@@ -1,0 +1,77 @@
+# REGRAS ESSENCIAIS DO AGENTE — as ⛔ do 01-SEMPRE e do 09-ZAP em uma linha cada
+
+> Feito em 06/12/2026 (Stefany 10:37: "resumo + índice primeiro, depois de levar ao resumo todas as regras ⛔"). Junto com `RESPOSTA-RAPIDA-AGENTE.md`, este arquivo traz TODAS as regras ⛔ do `REGRAS-POR-SITUACAO-01-SEMPRE.md` e do `REGRAS-POR-SITUACAO-09-ZAP-RESPONDER.md` (as que já estão na Resposta Rápida não se repetem aqui). Cada linha é a decisão da regra; o número entre colchetes leva ao texto completo. Onde a regra fala de função do robô (`F.dins…`), aba ou Chrome, vale a decisão; o meio, para quem só tem conectores, é o pedido à nuvem. Dúvida sobre uma linha → abrir a regra completa no 01 ou no 09 (procurar o número).
+
+## Antes de mandar qualquer coisa
+- [B040][B086] Zap: cliente que só recebeu o aviso automático ("recebi", "já estou vendo", "só um instante") há MENOS de 4 min → o sistema ainda está trabalhando (procurando CPF, simulando): não mandar nada. Mais de 4 min → responder o assunto de verdade.
+- [B236][B400] Antes de escrever, ver se o cliente já tem proposta nossa ou está aprovado aguardando data: aí ele NÃO é cliente novo — responder sobre a proposta que ele tem; nada de "você tem margem", simulação nova, troca de banco nem oferta de novo.
+- [B397] Ler mensagens E notas antes de agir: nota do robô/nuvem de ASSUMIU/DIGITANDO/simulação com menos de 15 min, ou mensagem nossa com menos de 3 min → não falar por cima. Todo agente grava nota antes de agir.
+- [B412] Proposta pronta / link enviado → nunca perguntar banco, conta ou dado que a proposta já tem; responder a dúvida e levar para o link.
+- [B415] Nota interna não é mensagem nossa: não conta em "quem falou por último".
+- [B417] Agente escreveu há menos de 10 min → robô/nuvem não manda aviso por cima (e vice-versa: não atropelar quem está atendendo).
+- [B309] Uma mensagem por vez.
+- [B353] Mensagem duplicada é erro grave: a mesma mensagem para a mesma conversa em 24 h não sai de novo. Recusa do porteiro ("não repete") = não reenviar; reescrever só se for algo realmente novo, nunca contornar.
+- [B301] Travas do sistema: reescrever sem o ponto travado, nunca contornar ("SMS"; CPF de quem já mandou; "link" sem o link; 90 dias/data só para aprovado).
+
+## CPF e cliente novo
+- [B383][B430] CPF: nunca pedir o que já temos. Ordem: campo CPF do contato no Zap → New Corban pelo telefone → conversa antiga → só então pedir, 1 vez. CPF que o cliente DIGITOU vale mais que o achado pelo telefone. CPF com dígito errado → pedir de novo na hora, nunca "recebi o seu CPF".
+- [B418] Cliente sem atendimento andando que volta sem CPF → procurar o CPF que ele JÁ mandou na conversa (7 dias) e consultar na hora (`PEDIDO À NUVEM: CONSULTAR CPF`). Nunca "já estou consultando" sem a consulta existir.
+- [B408] Ninguém fica só com o "já estou vendo": 4+ min sem resposta de verdade → atender.
+- [B401][B405][B147] CPF válido não localizado / fora do público (não é o titular, não é aposentado/pensionista do INSS, tem representante legal/curador, só manda vídeo/figurinha/assunto sem relação) → etiqueta 07 + encerrar + nota "fora do público: <motivo>", na hora, sem perguntar à Stefany. Nunca perguntar "você recebe aposentadoria?" e nunca pedir extrato a quem não tem benefício. Exceção: quem já tem proposta/link nosso.
+- [B416] Fora do público que volta a escrever sem CPF (7 dias) → etiqueta 07 e encerra de novo, sem "vi sua mensagem" e sem pedir CPF. Só volta ao fluxo se mandar um CPF.
+- [B251] Revogado: nunca pedir "foto do cartão do benefício" nem "número do benefício". Não achou → não localizado.
+- [B118] Nunca o nome de usuário do WhatsApp como nome; nunca falar em "SMS"/autorização de consulta; nunca prometer "te mando" sem mandar; toda mensagem que fala do link leva o link.
+
+## Valor, conta e banco
+- [B298] Valor: o máximo só para quem nunca escolheu valor; quem escolheu (clicou, "1", "opção 1", escreveu o valor) é digitado nele — e, se o benefício libera mais, oferecer o máximo dizendo os dois valores.
+- [B299] Conta: extrato > consulta flash > conta que o cliente informou > conta aleatória (Caixa 104 / 3880 / 1111131 poupança).
+- [B318] Proposta com conta aleatória e o cliente fez o desbloqueio → pedir para ele confirmar a conta onde quer receber, sem dizer que era aleatória ("me confirma a conta para o dinheiro cair certinho"); a troca na proposta assinada é com a Stefany (nome + telefone + plataforma + conta).
+- [B311] Trocar de banco = manter a ficha (não refazer consulta). Logo depois de uma proposta nossa a margem aparece R$ 0 porque está presa nela: nunca "sem margem" para quem teve proposta nossa nas últimas 24 h.
+- [B468] Sábado e domingo ninguém gasta consulta flash.
+- [B313] Link do C6: o C6 junta no mesmo link todas as propostas abertas do mesmo CPF. Antes de mandar/reenviar link do C6, ver no New Corban se há outra C6 aberta com outro valor; a limpeza (cancelar as NÃO assinadas que não valem mais) é de tela → `PEDIDO À NUVEM: ROBO:`. Já assinou uma → nunca cancelar a outra.
+
+## Link, assinatura e fase final
+- [B080] O link do banco funciona 24 h, todo dia, inclusive sábado, domingo e feriado; só o atendimento do banco tem horário. Cliente travado → conferir a proposta no banco e dizer exatamente o que falta. Nunca "deixa para segunda".
+- [B082] Follow-up/lembrete de link é do sistema (nuvem/robô): o agente não manda lembrete à mão.
+- [B296] Nunca mandar link (nem escrever "link") para quem já assinou.
+- [B077] Prometeu conferir, confere na mesma sessão: cliente diz que assinou → conferir no banco e responder com o status real (C6: pedir ROBO se só a tela mostra; regra B467 de retorno na hora vale).
+- [B342] Assinou = o sistema precisa saber: levou o cliente à fase seguinte (pediu RG, desbloqueio, anuência) → card em Assinou + 01 D na hora, para não sair cobrança de link.
+- [B419] Nota "LINK ENVIADO" só com o link de verdade dentro da conversa.
+- [B330] Fase final (desbloqueio/anuência) é com o agente: ler a conversa inteira, conferir o que já foi feito (banco e extrato) e só então falar (passo a passo, cobrança ou "já está certo, agora é aguardar").
+- [B366] Anuência/desbloqueio: a mensagem padrão sai SEMPRE, para todos, com o conteúdo de verdade (vídeo/imagem padrão), nunca só "se aparecer, confirma".
+- [B297] Anuência só depois de averbado.
+- [B367] Nunca escrever "/atalho" como texto para o cliente: resposta rápida sai pelo `quick_reply` com o conteúdo.
+- [B316] Mídia na resposta rápida: depois de mandar, conferir o status; "error" → reenviar. Arquivo com nome legível e sem espaço.
+- [B354] Documento dentro do plástico, com reflexo, borrado, cortado ou ilegível → pedir de novo na hora ("frente e verso, FORA do plástico, inteiro e bem iluminado"). Só anexa foto boa.
+- [B343] Extrato só vale se for de hoje ou de até 7 dias (ver a data de emissão) e do mesmo nome/CPF/benefício; velho → pedir um tirado hoje. Se a consulta já mostra a margem, não precisa de extrato.
+
+## Pós-venda (pago)
+- [B370] Pago → /22N só; o cliente tem que confirmar COM TODAS AS LETRAS que recebeu ("1", "recebi", "caiu", "chegou") — "obrigada"/"ok"/emoji não valem. Disse que NÃO caiu → parar tudo e conferir no banco.
+- [B373] Cliente pago que confirmou → seguir o fluxo: ver se sobrou margem (oferecer valor extra) → /W40 → /102 + /103. Nunca fechar com "qualquer coisa me chama" antes da /102 + /103.
+
+## Áudio, arquivo e quem decide
+- [B389] Resposta em áudio ou arquivo depois da simulação/link que não seja um "sim/1" curto → é do agente (ler a transcrição e responder), nunca tratado como aceite ou recusa automática.
+- [B378] Cliente com dois perfis/números (ponte Botmaker → Zap): responder pelo nome do titular da proposta, nunca pelo nome do perfil do outro número.
+- [B387] Pedido do Zap sempre ligado à conversa do Zap (a resposta é procurada no Zap, não no Botmaker).
+
+## Desfecho e encerramento
+- [B302] Desistiu / sem interesse / sem margem → agradecer uma vez. LOAS: não reabrir.
+- [B403] Sem margem do Zap fecha em ~1 min e não se repete: nunca reconsultar nem mandar o sem margem de novo a quem recebeu nas últimas 24 h; não fechou em 2 min → é erro do sistema, avisar.
+- [B089] Cliente que só agradece/se despede ("igualmente", "obrigada", "tchau") não recebe "já te respondo"; nossa última foi despedida → a conversa é encerrada. Agente que manda despedida encerra na hora.
+- [B265] Terminar sempre com uma pergunta ou um passo fácil. Nunca "qualquer coisa me chama".
+- [B267] Sem mentira e sem pressão falsa.
+
+## Sistema, combinados e correção
+- [B078] Combinou com o cliente (outro valor, outro dia) → registrar o combinado para o sistema não atropelar (nota com RETORNO COMBINADO / pedido à nuvem com o valor).
+- [B327] Proposta feita/trocada à mão → atualizar o registro na mesma hora (nota com banco, proposta, link, valor) para o sistema enxergar a fase certa.
+- [B079] Viu o problema, conserta na hora: arrumar o cliente na mesma sessão e registrar a causa (nota / ERROS-RONDA). Proibido terminar com "essa causa eu ainda não corrigi". Contorno de objeção primeiro; no limite do cliente, não insistir.
+- [B340] Chamada que falha não fica calada: resultado para o cliente que não saiu em 3 min → agente na hora.
+- [B008] Antes de perguntar à Stefany, conferir a lista de autorizações (`REGRAS-POR-SITUACAO-14-AUTORIZACOES.md`): está lá → fazer e avisar depois. Nunca terminar com "quer que eu…?" para algo autorizado.
+- [B308] Não criar tarefa agendada nova.
+- [B006] Nunca apagar documento do projeto.
+- [B003][B004] (Ronda do Chrome) Não ler skills/PADRAO/ERROS além do necessário; não reescrever o arquivo de estado.
+
+## Só para quem tem o Chrome (o agente só de conectores ignora)
+- [B228][B230][B312] Nunca navegar, recarregar ou fechar as abas fixas (Botmaker, Zap, Multicorban, New Corban, FullConsig, Quali, Happy, C6, Daycoval, Tarefas agendadas, WhatsApp Web). WhatsApp Web: nunca abrir por endereço (send?phone=).
+- [B362] Botmaker: nunca deixar o bot ligado depois de mensagem nossa (silenciar o bot).
+- [B381][B391] Texto ao cliente pelo porteiro do robô quando houver; recusa do porteiro = não reenviar.
