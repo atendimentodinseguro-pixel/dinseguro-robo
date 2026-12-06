@@ -3,7 +3,7 @@ process.env.TZ = 'America/Sao_Paulo';
 import { DatabaseSync } from 'node:sqlite';
 import fs from 'node:fs';
 const SRC = process.argv[2] || new URL('./worker.js', import.meta.url).pathname, CORE = process.argv[3] || new URL('../dinseguro-core.js', import.meta.url).pathname;   // uso: node --no-warnings nuvem/teste_f2.mjs
-let src = fs.readFileSync(SRC, 'utf8').replace('export default {', 'const WORKER8 = {') + '\nexport { f2Calc, f2Le, f2Texto, f2TextoLink, f2Sim, f2Resposta, f2Relogio, f2Pega, f2Poe, f2Flash, f2ContaOk, f2Escolhe, trata, f1Tri, horaBR, f2Dia9, mcLer, mcConta, f2HoraDita, F2_DEPOIS, f2ContaSeq, mcParaFicha, f2UfCep, f2Solto, f2Valor, agRelogio, zjRelogio, zjDecide, zjCli, c6Linha, c6Vigia, f2VideoVigia, f2AssVigia, bmPendentes, bmPoll, bmFaxina, bmAssume };\nexport const nuvemPadrao = { fetch: (...a) => WORKER8.fetch(...a) };\n';
+let src = fs.readFileSync(SRC, 'utf8').replace('export default {', 'const WORKER8 = {') + '\nexport { f2Calc, f2Le, f2Texto, f2TextoLink, f2Sim, f2Resposta, f2Relogio, f2Pega, f2Poe, f2Flash, f2ContaOk, f2Escolhe, trata, f1Tri, horaBR, f2Dia9, mcLer, mcConta, f2HoraDita, F2_DEPOIS, f2ContaSeq, mcParaFicha, f2UfCep, f2Solto, f2Valor, agRelogio, zjRelogio, zjDecide, zjCli, c6Linha, c6Vigia, f2VideoVigia, f2AssVigia, bmPendentes, bmPoll, bmFaxina, bmAssume, cliqueReg };\nexport const nuvemPadrao = { fetch: (...a) => WORKER8.fetch(...a) };\n';
 { const h1 = 'const f2HoraDe = t => (new Date(t - 3 * 3600000)).getUTCHours();'; if (!src.includes(h1)) throw new Error('f2HoraDe mudou'); src = src.replace(h1, 'const f2HoraDe = t => globalThis.__hBR == null ? (new Date(t - 3 * 3600000)).getUTCHours() : (((Math.floor((globalThis.__hBR * 60 + new Date().getUTCMinutes() + (t - Date.now()) / 60000) / 60)) % 24) + 24) % 24;'); }
 { const h0 = 'const horaBR = () => (new Date().getUTCHours() + 21) % 24;'; if (!src.includes(h0)) throw new Error('horaBR mudou'); src = src.replace(h0, 'const horaBR = () => globalThis.__hBR ?? ((new Date().getUTCHours() + 21) % 24);'); }
 globalThis.__dBR = 3;   /* dia útil fixo (quarta) para os cenários; B468 testa o fim de semana à parte */
@@ -1209,4 +1209,16 @@ const numL = v => +String(v || '').replace(/\./g, '').replace(',', '.') || 0;
   globalThis.__dBR = 6; T('B468 sábado 10h → sem flash', W.f2Flash(P) === false);
   globalThis.__dBR = 0; T('B468 domingo 10h → sem flash', W.f2Flash(P) === false);
   globalThis.__dBR = 3; globalThis.__hBR = hb; }
+{ console.log('CLIQUE — a aba que clica na Ronda não recebe o registro de chamada (06/12, economia de token)');
+  T('CLIQUE aba do claude.ai (sem origem) → só o pedido de verdade', W.cliqueReg({}, null, null) === false);
+  T('CLIQUE aba do claude.ai (origem claude.ai) → só o pedido de verdade', W.cliqueReg({}, null, 'https://claude.ai') === false);
+  T('CLIQUE extensão (origem chrome-extension) → só o pedido de verdade', W.cliqueReg({}, null, 'chrome-extension://abc') === false);
+  T('CLIQUE robô 16.21 (?reg=1) → vê o registro', W.cliqueReg({}, '1', null) === true);
+  T('CLIQUE robô antigo, página do Botmaker → vê o registro', W.cliqueReg({}, null, 'https://go.botmaker.com') === true);
+  T('CLIQUE robô antigo, página do Zap → vê o registro', W.cliqueReg({}, null, 'https://app.zapresponder.com.br') === true);
+  T('CLIQUE_REG = 0 → volta ao de antes (todos veem)', W.cliqueReg({ CLIQUE_REG: '0' }, null, null) === true);
+  { const m = mundo({}); const pede = async (qs, og) => { const r = await W.nuvemPadrao.fetch(new Request('https://x.dev/clique' + qs, og ? { headers: { Origin: og } } : {}), m.env, { waitUntil() {} }); return r.json(); };
+    await m.env.DB.prepare("CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT, exp INTEGER)").run(); await m.env.DB.prepare("INSERT OR REPLACE INTO kv (k, v, exp) VALUES ('chama_reg', ?1, ?2)").bind(JSON.stringify({ t: 777, r: 'agente chamado pela nuvem' }), Date.now() + 86400000).run();
+    const a = await pede('?n=1'); const b = await pede('?reg=1&n=1'); const c = await pede('?n=1', 'https://go.botmaker.com');
+    T('CLIQUE rota: chamada que foi para o agente da API não faz a aba clicar (t = 0) e o robô vê o registro', a.t === 0 && a.reg === 777 && b.t === 777 && c.t === 777, { a, b, c }); } }
 console.log('\nRESULTADO:', ok, 'certos ·', ruim, 'errados'); process.exit(ruim ? 1 : 0);
