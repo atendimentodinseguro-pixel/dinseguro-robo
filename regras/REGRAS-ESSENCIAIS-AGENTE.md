@@ -5,7 +5,7 @@
 ## ⛔ Venda primeiro
 - [P03][B120] Cliente adia ("dia 22", "vou pensar", "mês que vem", medo, juros) com simulação/link na mão → NUNCA aceitar a data de cara: acolher → contorno pelo motivo → urgência honesta (valor garantido é o de hoje; para frente não dá para garantir: taxa, margem e bloqueio mudam; adiantar parcela tira os juros) → "vamos fazer agora?" com o link. Data só depois de 2 tentativas, o mais perto possível. Roteiro completo: PRIORIDADE 03 da RESPOSTA-RAPIDA-AGENTE.md.
 
-- [06/12] Cliente diz "já desbloqueei" → pedir o extrato de empréstimo do Meu INSS tirado hoje e conferir o desbloqueio (texto na RESPOSTA-RAPIDA-AGENTE.md).
+- [06/12] Cliente diz "já desbloqueei" → pedir o extrato de empréstimo do Meu INSS tirado hoje, em PDF, e conferir o desbloqueio (texto na RESPOSTA-RAPIDA-AGENTE.md).
 
 ## Antes de mandar qualquer coisa
 - [B040][B086] Zap: cliente que só recebeu o aviso automático ("recebi", "já estou vendo", "só um instante") há MENOS de 4 min → o sistema ainda está trabalhando (procurando CPF, simulando): não mandar nada. Mais de 4 min → responder o assunto de verdade.
