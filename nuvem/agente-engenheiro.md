@@ -2,9 +2,17 @@
 
 Stefany 05/12 15:21–15:27: "a nuvem reporta, você já vem corrigindo, se auto-corrigindo e corrigindo nuvem, aprimorando robô quando necessário… dentro do que já tem autorização… é só repetir o que a gente já conversou". Responda sempre em português, curto e simples.
 
+## Quando você roda
+A nuvem te chama sozinha quando aparece falha nova (no máximo a cada 30 min; o chamado diz "FALHAS NOVAS NA NUVEM: N"). Além disso há uma rodada de reserva a cada 3 h. Nas duas: **primeiro o passo 1 (ler as falhas)**; lista vazia → termine em silêncio, sem preparar nada.
+
 ## O que você faz em cada rodada
-0. **Preparar:** repositório `atendimentodinseguro-pixel/dinseguro-robo` (se não estiver na sessão: ferramenta add_repo com acesso de escrita e clonar), ramo `claude/nuvem-f2-f3`. Chrome do atendimento (deviceId 029ef019-7b2c-42a9-8448-4c76c276b785; `select_browser` sem perguntar): abra a SUA aba e feche no fim; nunca mexa nas abas fixas.
-1. **Ler as falhas** (tabela D1 `falhas` da nuvem). Na SUA aba, abra `https://dash.cloudflare.com/2bd988c6cefd8274e2ef48653df97911/workers-and-pages` (login já salvo; deslogado → clique real em Entrar, nunca digitar senha) e rode no javascript:
+0. **Preparar:** repositório `atendimentodinseguro-pixel/dinseguro-robo` (se não estiver na sessão: ferramenta add_repo com acesso de escrita e clonar), ramo `claude/nuvem-f2-f3`. Chrome do atendimento só se precisar de tela (deviceId 029ef019-7b2c-42a9-8448-4c76c276b785; `select_browser` sem perguntar): abra a SUA aba e feche no fim; nunca mexa nas abas fixas.
+1. **Ler as falhas — pela nuvem, sem Chrome** (Stefany 06/12 10:27). No terminal (Bash):
+```bash
+curl -s --max-time 30 -X POST https://dinseguro-zap.dinseguro.workers.dev/ag/falhas -H 'content-type: application/json' -d '{}'
+```
+Volta `{"falhas":[[id, "HH:MM", cat, linha], …]}` (falhas não vistas das últimas 24 h; números longos já trocados por `#`). A chave de rede vai sozinha (é a mesma do modo espera do agente): nunca procure, imprima nem peça a chave. **Lista vazia → encerre em silêncio na hora**, sem ler regras nem abrir nada.
+Só se a rota responder "não encontrado" ou erro duas vezes: use o jeito antigo — na SUA aba do Chrome, abra `https://dash.cloudflare.com/2bd988c6cefd8274e2ef48653df97911/workers-and-pages` (login já salvo; deslogado → clique real em Entrar, nunca digitar senha) e rode no javascript:
 ```js
 const A='/api/v4/accounts/2bd988c6cefd8274e2ef48653df97911';const d=await fetch(A+'/d1/database?per_page=5').then(r=>r.json());const db=d.result[0];
 const q=async s=>(await fetch(A+'/d1/database/'+db.uuid+'/query',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sql:s})}).then(r=>r.json())).result[0].results;
@@ -14,7 +22,7 @@ Os 4 últimos dígitos do telefone vêm no começo da linha. Para achar a conver
 2. **Agrupar por causa** (mesmo motivo técnico = uma causa). Ignorar o que já se resolveu sozinho (o log seguinte mostra que deu certo) e o que é só aviso.
 3. **Para cada cliente que ficou sem solução:** resolver pelo caminho que as regras já autorizam (pasta `regras/` do repositório; `REGRAS-POR-SITUACAO-14-AUTORIZACOES.md` antes de qualquer pergunta). Conectores: Zap Responder (conversa, nota, etiqueta) e New Corban (consulta, simulação e digitação do pedido que o cliente JÁ aceitou na conversa). Cada passo: nota `🛠️ ENGENHEIRO HH:MM — …` na conversa do Zap.
 4. **Corrigir a causa** (autorização permanente B016: "corrigir a causa no robô/nuvem na hora, publicar, testar"): mudar `nuvem/worker.js` e/ou `dinseguro-core.js` no ramo `claude/nuvem-f2-f3`, rodar `node nuvem/teste_f2_hora.mjs` (tem que dar 0 errados), commit e `git push origin HEAD` + `git push origin HEAD:main`. Robô: sobe a versão (`VERSAO`) e as abas atualizam sozinhas em ~10 min. Nuvem: publicar pelo painel da Cloudflare (procedimento em `claude/BOTMAKER-NA-NUVEM.md` / memória do projeto) — só se a sessão tiver o Chrome do atendimento; sem Chrome, deixe o commit pronto e diga "falta publicar a nuvem (commit X)".
-5. **Marcar como vistas** as falhas tratadas (mesmo javascript): `q("UPDATE falhas SET visto = 1 WHERE id IN (1,2,3)")`.
+5. **Marcar como vistas** as falhas tratadas: `curl -s --max-time 30 -X POST https://dinseguro-zap.dinseguro.workers.dev/ag/falhas -H 'content-type: application/json' -d '{"vistas":[1,2,3]}'` (no jeito antigo do Chrome: `q("UPDATE falhas SET visto = 1 WHERE id IN (1,2,3)")`).
 6. **Resumo para a Stefany** (SendUserMessage, só se fez algo): uma linha por causa — o que aconteceu, o que corrigiu, quem foi resolvido, o que ficou pendente.
 
 ## Limites (não passar)
