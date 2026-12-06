@@ -3,7 +3,7 @@ process.env.TZ = 'America/Sao_Paulo';
 import { DatabaseSync } from 'node:sqlite';
 import fs from 'node:fs';
 const SRC = process.argv[2] || new URL('./worker.js', import.meta.url).pathname, CORE = process.argv[3] || new URL('../dinseguro-core.js', import.meta.url).pathname;   // uso: node --no-warnings nuvem/teste_f2.mjs
-let src = fs.readFileSync(SRC, 'utf8').replace('export default {', 'const WORKER8 = {') + '\nexport { f2Calc, f2Le, f2Texto, f2TextoLink, f2Sim, f2Resposta, f2Relogio, f2Pega, f2Poe, f2Flash, f2ContaOk, f2Escolhe, trata, f1Tri, horaBR, f2Dia9, mcLer, mcConta, f2HoraDita, F2_DEPOIS, f2ContaSeq, mcParaFicha, f2UfCep, f2Solto, f2Valor, agRelogio, zjRelogio, zjDecide, zjCli, c6Linha, c6Vigia, f2VideoVigia, f2AssVigia, bmPendentes, bmPoll, bmFaxina, bmAssume, cliqueReg };\nexport const nuvemPadrao = { fetch: (...a) => WORKER8.fetch(...a) };\n';
+let src = fs.readFileSync(SRC, 'utf8').replace('export default {', 'const WORKER8 = {') + '\nexport { f2Calc, f2Le, f2Texto, f2TextoLink, f2Sim, f2Resposta, f2Relogio, f2Pega, f2Poe, f2Flash, f2ContaOk, f2Escolhe, trata, f1Tri, horaBR, f2Dia9, mcLer, mcConta, f2HoraDita, F2_DEPOIS, f2ContaSeq, mcParaFicha, f2UfCep, f2Solto, f2Valor, agRelogio, zjRelogio, zjDecide, zjCli, c6Linha, c6Vigia, f2VideoVigia, f2AssVigia, bmPendentes, bmPoll, bmFaxina, bmAssume, cliqueReg, rondaChave, rondaRepDecide, rondaRep };\nexport const nuvemPadrao = { fetch: (...a) => WORKER8.fetch(...a) };\n';
 { const h1 = 'const f2HoraDe = t => (new Date(t - 3 * 3600000)).getUTCHours();'; if (!src.includes(h1)) throw new Error('f2HoraDe mudou'); src = src.replace(h1, 'const f2HoraDe = t => globalThis.__hBR == null ? (new Date(t - 3 * 3600000)).getUTCHours() : (((Math.floor((globalThis.__hBR * 60 + new Date().getUTCMinutes() + (t - Date.now()) / 60000) / 60)) % 24) + 24) % 24;'); }
 { const h0 = 'const horaBR = () => (new Date().getUTCHours() + 21) % 24;'; if (!src.includes(h0)) throw new Error('horaBR mudou'); src = src.replace(h0, 'const horaBR = () => globalThis.__hBR ?? ((new Date().getUTCHours() + 21) % 24);'); }
 globalThis.__dBR = 3;   /* dia útil fixo (quarta) para os cenários; B468 testa o fim de semana à parte */
@@ -1221,4 +1221,21 @@ const numL = v => +String(v || '').replace(/\./g, '').replace(',', '.') || 0;
     await m.env.DB.prepare("CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT, exp INTEGER)").run(); await m.env.DB.prepare("INSERT OR REPLACE INTO kv (k, v, exp) VALUES ('chama_reg', ?1, ?2)").bind(JSON.stringify({ t: 777, r: 'agente chamado pela nuvem' }), Date.now() + 86400000).run();
     const a = await pede('?n=1'); const b = await pede('?reg=1&n=1'); const c = await pede('?n=1', 'https://go.botmaker.com');
     T('CLIQUE rota: chamada que foi para o agente da API não faz a aba clicar (t = 0) e o robô vê o registro', a.t === 0 && a.reg === 777 && b.t === 777 && c.t === 777, { a, b, c }); } }
+{ console.log('RONDA REPETIDA — o mesmo item sem telefone não abre ronda atrás de ronda (06/12, economia de token)');
+  const M1 = 'chamado do robô: Jose ZR000005511910935954 · espera_vigia_20h 1200min · só no FullConsig', M2 = 'chamado do robô: Jose ZR000005511910935954 · espera_vigia_21h 1260min · só no FullConsig';
+  T('RONDA chave: a hora que passa não muda o item', W.rondaChave(M1, 'Jose') === W.rondaChave(M2, 'Jose') && /^uZR0+5511910935954espera_vigia$/.test(W.rondaChave(M1, 'Jose')), W.rondaChave(M1, 'Jose'));
+  T('RONDA chave: tipos diferentes = itens diferentes', W.rondaChave('chamado do robô: ANA SC93G82NNQP014ZTDL02 · BAIXAR_PDF_CONVERSA · x', 'ANA') !== W.rondaChave('chamado do robô: ANA SC93G82NNQP014ZTDL02 · RETORNO_COMBINADO · x', 'ANA'));
+  T('RONDA chave: sem formato do robô → nome + motivo sem números', W.rondaChave('esteira: averbar há 30 h (C6)', 'Maria') === W.rondaChave('esteira: averbar há 33 h (C6)', 'Maria'));
+  const H = 3600000, t0 = 1e12; let d = W.rondaRepDecide(null, t0); T('RONDA 1ª chamada → abre', d.ok === 1 && d.st.n === 1);
+  let d2 = W.rondaRepDecide(d.st, t0 + 3 * 60000); T('RONDA de novo em 3 min → não abre', d2.ok === 0 && !d2.fim);
+  d2 = W.rondaRepDecide(d.st, t0 + 30 * 60000); T('RONDA 2ª depois de 30 min → abre', d2.ok === 1 && d2.st.n === 2);
+  let d3 = W.rondaRepDecide(d2.st, t0 + 60 * 60000); T('RONDA 3ª só 30 min depois da 2ª → não abre', d3.ok === 0 && !d3.fim);
+  d3 = W.rondaRepDecide(d2.st, t0 + 30 * 60000 + 2 * H); T('RONDA 3ª depois de 2 h → abre', d3.ok === 1 && d3.st.n === 3);
+  let d4 = W.rondaRepDecide(d3.st, t0 + 6 * H); T('RONDA 4ª → não abre e avisa o engenheiro (uma vez)', d4.ok === 0 && d4.fim === 1 && d4.avisa === true);
+  const d5 = W.rondaRepDecide(d4.st, t0 + 7 * H); T('RONDA 5ª → não abre e não avisa de novo', d5.ok === 0 && d5.fim === 1 && d5.avisa === false);
+  const d6 = W.rondaRepDecide(d4.st, t0 + 12 * H + 60000); T('RONDA passou 12 h → começa de novo', d6.ok === 1 && d6.st.n === 1);
+  { const m = mundo({}); const ag = Date.now(); const a = await W.rondaRep(m.env, ag, M1, 'Jose'); const b2 = await W.rondaRep(m.env, ag + 60000, M2, 'Jose'); const c = await W.rondaRep(m.env, ag + 26 * 60000, M2, 'Jose'); const e = await W.rondaRep(m.env, ag + 3 * H, M1, 'Jose'); const f = await W.rondaRep(m.env, ag + 4 * H, M1, 'Jose');
+    T('RONDA na base: abre, segura, abre, abre, para', a === '' && /pedido repetido há pouco/.test(b2) && c === '' && e === '' && /pedido repetido 3x/.test(f), { a, b2, c, e, f });
+    await W.rondaRep(m.env, ag + 5 * H, M1, 'Jose'); let lf = []; try { lf = JSON.parse((await m.env.KV.get('log:fire')) || '[]'); } catch (e) {} const nf = lf.filter(l => /RONDA: chamado sem telefone repetido 3x em 12 h e sem resultado/.test(l)).length; T('RONDA parada → 1 linha de falha para o engenheiro (uma só, mesmo com mais chamadas)', nf === 1, { nf, lf: lf.slice(-3) });
+    const off = mundo({ env: { RONDA_REP: '0' } }); T('RONDA_REP = 0 → nunca segura', (await W.rondaRep(off.env, ag, M1, 'Jose')) === '' && (await W.rondaRep(off.env, ag + 1000, M1, 'Jose')) === ''); } }
 console.log('\nRESULTADO:', ok, 'certos ·', ruim, 'errados'); process.exit(ruim ? 1 : 0);
