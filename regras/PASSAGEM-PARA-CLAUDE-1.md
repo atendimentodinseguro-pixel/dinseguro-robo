@@ -1,0 +1,45 @@
+# PASSAGEM DE ATENDIMENTO — CONTA 2 → CLAUDE 1 (07/12/2026, 09:15)
+
+Leia este arquivo inteiro antes de agir. Depois, só o que o caso pedir.
+
+## Onde está tudo
+- Repositório: `atendimentodinseguro-pixel/dinseguro-robo` (branch `main`).
+  - `regras/RESPOSTA-RAPIDA-AGENTE.md` e `regras/REGRAS-ESSENCIAIS-AGENTE.md`: o que o agente lê primeiro. Prioridades 01, 01b, 02 e 03 no topo.
+  - `regras/REGRAS-POR-SITUACAO-*.md`: regras completas por situação.
+  - `nuvem/worker.js`: a nuvem (Cloudflare, worker `dinseguro-zap`). Testes: `node --no-warnings nuvem/teste_f2_hora.mjs` (hoje **837 certos · 0 errados**).
+  - `dinseguro-core.js`: o robô (Tampermonkey), versão **16.24**.
+- Publicar a nuvem: aba própria em dash.cloudflare.com → Workers → dinseguro-zap → editar → colar o `worker.js` do commit → Implantar → "Version saved". Robô novo: F5 nas abas do Botmaker e do C6.
+
+## Regras de segurança (sempre)
+- Nunca digitar nem imprimir senha, token, chave ou o caminho secreto do worker. Login só clicando Entrar/Conectar com os dados salvos.
+- Nunca cancelar proposta. Modelo (template) do Zap proibido para cliente. Sem mensagem proativa das 21h às 8h.
+- Não navegar, recarregar nem fechar as abas fixas; trabalhar em aba própria e fechar no fim.
+- Proposta de verdade em teste só com o OK da Stefany na hora. CPF de cliente em teste só com OK. Mascarar CPF nas respostas.
+- Regra nova nenhuma inventada: copiar do robô/regras; faltou → perguntar à Stefany em 1 linha.
+
+## O que mudou em 06/12 (já publicado)
+1. **Prioridade 03 — negociação final, fechar hoje** (caso Sandra): acolher → contorno pelo motivo → urgência honesta (o valor garantido é o de hoje; taxa, margem e bloqueio podem mudar; adiantar parcela tira os juros) → "vamos fazer agora?" com o link. Data só depois de 2 tentativas.
+2. **01b — "aprovado" só com status de aprovado NO BANCO** (caso David): assinou ≠ aprovado. C6: AGUARDA DESBLOQ / ENTRANTE / AVERBE; FACTA: DATAPREV AUTORIZADO / averbação. Documento pendente → pedir o documento (CLT1). A nuvem já faz assim.
+3. **C6 aprovou depois de assinar → a nuvem avisa** (com a data, se benefício novo), uma vez. O agente vê o status real do C6 pelo New Corban (`bank_status_description`).
+4. **Robô 16.24**: lê TODAS as páginas da esteira do C6 (lia só a 1ª); Autorizador deslogado → clica Entrar; não manda link de proposta parada quando outra do mesmo CPF (C6) já foi assinada; meses da 1ª parcela vêm da nuvem.
+5. **1ª parcela = o mês que a nuvem informa** (hoje **fevereiro/2027** normal e **maio/2027** com carência), também para proposta digitada antes e não assinada. Nunca abril/janeiro. Toda chamada do agente traz "1ª PARCELA HOJE".
+6. **CNPJ**: cliente pediu → "o CNPJ aparece no próprio link da proposta, durante a assinatura" + o link. Nunca prometer mandar depois.
+7. **"Já desbloqueei"** → pedir o *extrato de empréstimo* do Meu INSS tirado hoje, **em PDF**, e conferir.
+8. **Agente que fica esperando cliente**: fecha com 10 clientes; de dia fica aberto até 2 h sem cliente, à noite fecha com 15 min; teto 3 h; outra sessão só abre se o cliente esperar 90 s na fila (variáveis AG_MAXN, AG_OCIO_DIA_MIN, AG_OCIO_NOITE_MIN, AG_VIDA_MIN, AG_NOVA_S).
+
+## Pendências (em ordem)
+1. **Luciana Correia Chagas** (Botmaker, C6 980413815, R$ 20.048,42): APROVADA no C6 (aguarda desbloqueio entrante) desde 06/12 19:27 e recebeu "em análise". Benefício novo → a nuvem deve mandar hoje a partir das 8h o aviso de aprovado com a data **14/12/2026**. Conferir se saiu; se não, mandar o texto padrão de APROVADO (RESPOSTA-RAPIDA).
+2. **David Magalhães** (Zap, C6 980413776, R$ 29.657,37): desistiu por causa da data 26/01; mandamos correção (não estava aprovado) + contorno + CLT1. C6 em PENDENTE DOCUMENTOS. Chegou documento → conferir e anexar no C6 na hora. Não cancelar.
+3. **Alessandra Alves Pires** (Botmaker, C6 980413800, R$ 24.890,62): assinou; IN100 da Quali deu "benefício bloqueado devido à transferência de benefício". Pedido o extrato de empréstimo em PDF. Conferir quando chegar.
+4. **Francisco Carlos Nascimento** (Zap, FACTA 125070166, R$ 36.139,06): FACTA devolveu "266 – benefício bloqueado para empréstimo pelo beneficiário" (05/12 17:36 e 06/12 06:39); janela do Zap fechou 06/12 15:36. Stefany liga: (75) 99272-0428. Proposta à Stefany (sem resposta ainda): nuvem ler o "266 – benefício bloqueado" da FACTA e mandar na hora a explicação + vídeo do desbloqueio.
+5. **Celmo** (Zap): agente prometeu o CNPJ "com a simulação de abril" e não voltou → responder com a regra do CNPJ e o mês de maio.
+6. **Nelson** (Zap, FACTA 124986840): ouviu "1ª parcela só em abril" → corrigir para maio.
+7. **Sandra Withoeft** (Botmaker, FACTA 125072625, R$ 10.093,50): mandada a negociação da Prioridade 03 em 06/12 13:10; retorno combinado 22/12 10h. Proposta com conta aleatória.
+8. **Bot da Sara no Botmaker** ainda mostra janeiro/abril na simulação → trocar no fluxo do Botmaker (fora do nosso código).
+9. Perguntar à Stefany o **dia do corte** do mês da 1ª parcela (F2_CORTE_DIA) para a virada ficar automática.
+10. Lembrete automático de link do robô (o que sai sem o cliente escrever) ainda não confere C6 assinado do mesmo CPF.
+11. **Daycoval**: hoje pediu token de validação no login (app do celular da Stefany).
+12. **Segunda 08/12 após 11h**: terminar com a Stefany o estudo de portabilidade/refin (FACTA refin com contrato antigo, port múltipla FACTA, Quali, C6, usuário C6 dedicado à nuvem) — `claude/ESTUDO-PORTABILIDADE-REFIN-NUVEM.md` no projeto da conta 2.
+
+## Quem assinou (06/12)
+Alice Rosemar (FACTA 125070629, R$ 12.357,54) · Alessandra Alves Pires (C6 980413800, R$ 24.890,62) · David Magalhães (C6 980413776, R$ 29.657,37, documento pendente) · Luciana Correia Chagas (C6 980413815, R$ 20.048,42, aprovada).
