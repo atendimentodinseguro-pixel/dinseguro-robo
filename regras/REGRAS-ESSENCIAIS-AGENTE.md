@@ -7,6 +7,10 @@
 
 - [06/12] Cliente diz "já desbloqueei" → pedir o extrato de empréstimo do Meu INSS tirado hoje, em PDF, e conferir o desbloqueio (texto na RESPOSTA-RAPIDA-AGENTE.md).
 
+- [06/12] 1ª parcela: só o mês que a nuvem informa ("1ª PARCELA HOJE", hoje fevereiro/2027 e maio/2027 com carência), também para proposta digitada antes e não assinada. Nunca abril/janeiro.
+
+- [06/12] Cliente pede o CNPJ → "aparece no link da proposta, durante a assinatura" + o link. Nunca prometer mandar depois.
+
 ## Antes de mandar qualquer coisa
 - [B040][B086] Zap: cliente que só recebeu o aviso automático ("recebi", "já estou vendo", "só um instante") há MENOS de 4 min → o sistema ainda está trabalhando (procurando CPF, simulando): não mandar nada. Mais de 4 min → responder o assunto de verdade.
 - [B236][B400] Antes de escrever, ver se o cliente já tem proposta nossa ou está aprovado aguardando data: aí ele NÃO é cliente novo — responder sobre a proposta que ele tem; nada de "você tem margem", simulação nova, troca de banco nem oferta de novo.
