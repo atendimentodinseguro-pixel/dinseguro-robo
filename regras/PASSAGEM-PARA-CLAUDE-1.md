@@ -27,6 +27,13 @@ Leia este arquivo inteiro antes de agir. Depois, só o que o caso pedir.
 7. **"Já desbloqueei"** → pedir o *extrato de empréstimo* do Meu INSS tirado hoje, **em PDF**, e conferir.
 8. **Agente que fica esperando cliente**: fecha com 10 clientes; de dia fica aberto até 2 h sem cliente, à noite fecha com 15 min; teto 3 h; outra sessão só abre se o cliente esperar 90 s na fila (variáveis AG_MAXN, AG_OCIO_DIA_MIN, AG_OCIO_NOITE_MIN, AG_VIDA_MIN, AG_NOVA_S).
 
+## Webhook do New Corban (07/12, já no ar)
+- Webhook #115 no New Corban → `https://dinseguro-zap.dinseguro.workers.dev/nc/webhook` (todos os eventos, todas as origens, todas as credenciais).
+- O aviso só acorda a nuvem: em proposal.* ela roda o acompanhamento de assinatura/aprovação na hora (relê pela API, não confia no aviso). Conferência de sempre continua como reserva.
+- Segredo em NC_WH_SECRET (Cloudflare, colado pela Stefany; ninguém vê). Assinatura conferida (padrão whsec_): ping de teste chegou com assinatura ok.
+- Ver os últimos avisos (sem dado de cliente): abrir o mesmo endereço no navegador (GET). NC_WH=0 desliga; NC_WH_EXIGE=1 recusa aviso sem assinatura válida.
+- Falta conferir: se mudança de status no banco (FACTA 266, aprovação C6) gera proposal.status_changed.
+
 ## Pendências (em ordem)
 1. **Luciana Correia Chagas** (Botmaker, C6 980413815, R$ 20.048,42): APROVADA no C6 (aguarda desbloqueio entrante) desde 06/12 19:27 e recebeu "em análise". Benefício novo → a nuvem deve mandar hoje a partir das 8h o aviso de aprovado com a data **14/12/2026**. Conferir se saiu; se não, mandar o texto padrão de APROVADO (RESPOSTA-RAPIDA).
 2. **David Magalhães** (Zap, C6 980413776, R$ 29.657,37): desistiu por causa da data 26/01; mandamos correção (não estava aprovado) + contorno + CLT1. C6 em PENDENTE DOCUMENTOS. Chegou documento → conferir e anexar no C6 na hora. Não cancelar.
