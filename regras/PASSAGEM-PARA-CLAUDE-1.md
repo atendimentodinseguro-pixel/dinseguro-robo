@@ -16,6 +16,8 @@ Leia este arquivo inteiro antes de agir. Depois, só o que o caso pedir.
 - Não navegar, recarregar nem fechar as abas fixas; trabalhar em aba própria e fechar no fim.
 - Proposta de verdade em teste só com o OK da Stefany na hora. CPF de cliente em teste só com OK. Mascarar CPF nas respostas.
 - Regra nova nenhuma inventada: copiar do robô/regras; faltou → perguntar à Stefany em 1 linha.
+- **Não abrir aba nova do Botmaker**: o robô marca na hora como [ATENDIMENTO]/[FOLLOW-UP]/[ROBO] e pode atrapalhar. Para ler uma conversa do Botmaker, pedir à Stefany para abrir na aba [ATENDIMENTO].
+- Antes de responder cliente, ler as últimas mensagens e notas: o agente da nuvem também atende e pode já ter respondido.
 
 ## O que mudou em 06/12 (já publicado)
 1. **Prioridade 03 — negociação final, fechar hoje** (caso Sandra): acolher → contorno pelo motivo → urgência honesta (o valor garantido é o de hoje; taxa, margem e bloqueio podem mudar; adiantar parcela tira os juros) → "vamos fazer agora?" com o link. Data só depois de 2 tentativas.
@@ -47,6 +49,9 @@ Leia este arquivo inteiro antes de agir. Depois, só o que o caso pedir.
 10. Lembrete automático de link do robô (o que sai sem o cliente escrever) ainda não confere C6 assinado do mesmo CPF.
 11. **Daycoval**: hoje pediu token de validação no login (app do celular da Stefany).
 12. **Segunda 08/12 após 11h**: terminar com a Stefany o estudo de portabilidade/refin (FACTA refin com contrato antigo, port múltipla FACTA, Quali, C6, usuário C6 dedicado à nuvem) — `claude/ESTUDO-PORTABILIDADE-REFIN-NUVEM.md` no projeto da conta 2.
+
+13. **Maria do Carmo Leite Alves Barbosa** (Zap, contato salvo como "Rita", C6 980413071 + FACTA 125069966): disse que assinou 07/12 10:25 pelo celular do esposo, mas às 11h o C6 seguia AGUARDA FORM DIG WEB e a FACTA pendente. Pedido print da última tela + reenviado link C6 (11h). Benefício novo: sem desbloqueio; não prometer dinheiro hoje.
+14. **Raimunda Nonata da Silva de Sousa** (Botmaker, tel. 86 99966-1823, C6 980417009, R$ 24.890,62, digitada 07/12 09:37): Stefany quer saber de onde veio o CPF. Não está no Zap; no New Corban ela só passou a existir com a proposta. Ver na conversa do Botmaker (aba [ATENDIMENTO]). Busca por telefone no FullConsig pelo navegador foi barrada pelo filtro — não contornar.
 
 ## Quem assinou (06/12)
 Alice Rosemar (FACTA 125070629, R$ 12.357,54) · Alessandra Alves Pires (C6 980413800, R$ 24.890,62) · David Magalhães (C6 980413776, R$ 29.657,37, documento pendente) · Luciana Correia Chagas (C6 980413815, R$ 20.048,42, aprovada).
