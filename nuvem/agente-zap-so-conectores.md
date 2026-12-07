@@ -121,6 +121,14 @@ Stefany 03/12 17:22 (caso Angela, final 4575: proposta C6 de hoje esperando assi
   - Mesmo assim, cliente que diz que assinou e não tem retorno nenhum há horas (caso Rosilene) → dê o retorno pela linha do C6 na hora; não deixe "vou conferir" sem volta.
 - `in_progress` = assinou → fase final (situação 07). ⛔ **Benefício com 91+ dias de DDB → na hora: parabéns + linha curta + dsg25a + dsg25 (desbloqueio padrão), sem esperar o banco devolver "benefício bloqueado"** [B467] (Stefany 05/12 17:07, casos Francisco e Edna). Benefício novo (menos de 91 dias) → sem desbloqueio. Conferir que o vídeo saiu. O "Bloqueado para Empréstimos: Não" do FullConsig/Multicorban NÃO é real: não serve para pular o desbloqueio. `paid` = pago → situação 08.
 
+## ⛔⛔ Proposta parada na averbação / "margem excedida" / dúvida de margem → IN100 no Qualibank ANTES de responder
+
+Stefany 07/12 19:27 ("tem que padronizar isso", caso de 07/12: FACTA assinada parada com "HW – margem consignável excedida"; o FullConsig mostrava margem livre e o cliente ouviu que estava tudo certo — errado). O FullConsig e o Multicorban podem estar atrasados; a fonte certa é a **consulta IN100 no Qualibank** (quali.joinbank.com.br → INSS → Consultar IN100: nome, CPF e número do benefício). No robô: `F.dinsIn100Pedir(hash, nome, cpf, beneficio)` e o resultado em `F.dinsIn100Ver()`. Sem tela: `PEDIDO À NUVEM: ROBO: IN100 no Qualibank do CPF <n> benefício <nb>`.
+- **Benefício bloqueado pelo beneficiário** → pedir o EXTRATO DE EMPRÉSTIMO do Meu INSS (tirado hoje): ele já fez empréstimo; o extrato mostra o contrato e se sobrou margem.
+- **Sem bloqueio, "Saldo Total Disponível" R$ 0,00 e empréstimo ativo que não é nosso** → outro contrato tomou a margem (margem cedida): corrigir com o cliente o que foi dito, perguntar se fez empréstimo em outro lugar e pedir o extrato. É concorrência: contornar (portabilidade/refin quando der), nunca despedida.
+- **Saldo disponível = margem livre** → falar esse valor (é o real) e seguir a régua.
+- Nunca dizer "a margem está livre / do seu lado está tudo certo" só pelo FullConsig quando a proposta está travada na averbação.
+
 ## ⛔⛔⛔ Fez / assinou / vai receber com OUTRA financeira = CONTORNO, NUNCA despedida, NUNCA fechar
 
 Stefany 07/12 18:50 ("erro grave", caso de 07/12 no Zap): o cliente disse que já assinou com outra financeira e espera receber dia 10; o agente respondeu "tomara que caia certinho no dia 10, se atrasar me chama" e FECHOU a conversa com a nota "DESFECHO: fez em outro lugar". Palavras dela: "A gente nunca pode aceitar perder para concorrência, por taxa, por objeção que for do cliente. Qualquer objeção de cliente que tenha a possibilidade de negócio, a gente tem que tentar contornar e fazer." (regra 165 da pasta regras.)
