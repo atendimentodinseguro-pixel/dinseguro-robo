@@ -3,7 +3,7 @@ process.env.TZ = 'America/Sao_Paulo';
 import { DatabaseSync } from 'node:sqlite';
 import fs from 'node:fs';
 const SRC = process.argv[2] || new URL('./worker.js', import.meta.url).pathname, CORE = process.argv[3] || new URL('../dinseguro-core.js', import.meta.url).pathname;   // uso: node --no-warnings nuvem/teste_f2.mjs
-let src = fs.readFileSync(SRC, 'utf8').replace('export default {', 'const WORKER8 = {') + '\nexport { f2Calc, f2Le, f2Texto, f2TextoLink, f2Sim, f2Resposta, f2Relogio, f2Pega, f2Poe, f2Flash, f2ContaOk, f2Escolhe, trata, f1Tri, horaBR, f2Dia9, mcLer, mcConta, f2HoraDita, F2_DEPOIS, f2ContaSeq, mcParaFicha, f2UfCep, f2Solto, f2Valor, agRelogio, zjRelogio, zjDecide, zjCli, c6Linha, c6Vigia, f2VideoVigia, f2AssVigia, bmPendentes, bmPoll, bmFaxina, bmAssume, cliqueReg, rondaChave, rondaRepDecide, rondaRep, acRetData, acAprovado };\nexport const nuvemPadrao = { fetch: (...a) => WORKER8.fetch(...a) };\n';
+let src = fs.readFileSync(SRC, 'utf8').replace('export default {', 'const WORKER8 = {') + '\nexport { f2Calc, f2Le, f2Texto, f2TextoLink, f2Sim, f2Resposta, f2Relogio, f2Pega, f2Poe, f2Flash, f2ContaOk, f2Escolhe, trata, f1Tri, horaBR, f2Dia9, mcLer, mcConta, f2HoraDita, F2_DEPOIS, f2ContaSeq, mcParaFicha, f2UfCep, f2Solto, f2Valor, agRelogio, zjRelogio, zjDecide, zjCli, c6Linha, c6Vigia, f2VideoVigia, f2AssVigia, bmPendentes, bmPoll, bmFaxina, bmAssume, cliqueReg, rondaChave, rondaRepDecide, rondaRep, acRetData, acAprovado, ncWhHmac, ncWhAssinaOk };\nexport const nuvemPadrao = { fetch: (...a) => WORKER8.fetch(...a) };\n';
 { const h1 = 'const f2HoraDe = t => (new Date(t - 3 * 3600000)).getUTCHours();'; if (!src.includes(h1)) throw new Error('f2HoraDe mudou'); src = src.replace(h1, 'const f2HoraDe = t => globalThis.__hBR == null ? (new Date(t - 3 * 3600000)).getUTCHours() : (((Math.floor((globalThis.__hBR * 60 + new Date().getUTCMinutes() + (t - Date.now()) / 60000) / 60)) % 24) + 24) % 24;'); }
 { const h0 = 'const horaBR = () => (new Date().getUTCHours() + 21) % 24;'; if (!src.includes(h0)) throw new Error('horaBR mudou'); src = src.replace(h0, 'const horaBR = () => globalThis.__hBR ?? ((new Date().getUTCHours() + 21) % 24);'); }
 globalThis.__dBR = 3;   /* dia útil fixo (quarta) para os cenários; B468 testa o fim de semana à parte */
@@ -1262,4 +1262,9 @@ const numL = v => +String(v || '').replace(/\./g, '').replace(',', '.') || 0;
   r = await W.acRetData(env, P('INCONSISTENCIA DATAPREV - AUTORIZADO'), null, Date.now()); T('FACTA Dataprev autorizado → sai', !!r);
   r = await W.acRetData(env, P(''), null, Date.now()); T('sem status do banco → NÃO sai', r === null);
   T('acAprovado: AG DESBLOQ BNF = aprovado · PENDENTE DOCUMENTOS = não', W.acAprovado(P('AG DESBLOQ BNF')) && !W.acAprovado(P('PENDENTE DOCUMENTOS'))); }
+{ console.log('WEBHOOK DO NEW CORBAN — assinatura (07/12)'); const raw = '{"event":"proposal.status_changed","data":{"id":15}}'; const h = await W.ncWhHmac('segredoteste123', raw);
+  T('assinatura hex confere', await W.ncWhAssinaOk('segredoteste123', raw, new Headers({ 'x-newcorban-signature': 'sha256=' + h.hex })));
+  T('assinatura base64 confere', await W.ncWhAssinaOk('segredoteste123', raw, new Headers({ 'x-signature': h.b64 })));
+  T('assinatura errada NÃO confere', !(await W.ncWhAssinaOk('outro', raw, new Headers({ 'x-signature': h.hex }))));
+  const ts = '1796650000', h2 = await W.ncWhHmac('segredoteste123', ts + '.' + raw); T('assinatura com timestamp (t=…,v1=…) confere', await W.ncWhAssinaOk('segredoteste123', raw, new Headers({ 'x-webhook-signature': 't=' + ts + ',v1=' + h2.hex }))); }
 console.log('\nRESULTADO:', ok, 'certos ·', ruim, 'errados'); process.exit(ruim ? 1 : 0);
