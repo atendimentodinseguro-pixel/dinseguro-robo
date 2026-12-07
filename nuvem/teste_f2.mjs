@@ -1170,7 +1170,14 @@ const numL = v => +String(v || '').replace(/\./g, '').replace(',', '.') || 0;
   T('S77 C6 pede documento sem conversa no Zap → ordem "agente" com CLT1', F.length === 1 && F[0].tp === 'agente' && /C6 PEDE DOCUMENTO/.test(F[0].m) && /CLT1/.test(F[0].m) && /RG/.test(F[0].se.semNossaRe), F);
   /* vencimento */
   m.db.prepare('UPDATE bm SET t = ?').run(Date.now() - 7 * 3600000); F = await fila(m); T('S77 ordem não feita em 6 h vence (não manda mensagem velha)', F.length === 0 && m.db.prepare("SELECT st FROM bm").get().st === 'venceu', F);
-  m = mundo({ env: Object.assign({ BM_ORDENS: '0' }, AG) }); m.M.semZap = 1; m.M.propostas = [prop()]; m.M.detalhe = prop(); await W.f2AssVigia(m.env); T('S77 BM_ORDENS=0 desliga', (await fila(m)).length === 0); }
+  m = mundo({ env: Object.assign({ BM_ORDENS: '0' }, AG) }); m.M.semZap = 1; m.M.propostas = [prop()]; m.M.detalhe = prop(); await W.f2AssVigia(m.env); T('S77 BM_ORDENS=0 desliga', (await fila(m)).length === 0);
+  /* C6 assinou e DEPOIS aprovou (caso Luciana 06/12) */
+  { const ddbN = new Date(Date.now() - 80 * 864e5).toISOString().slice(0, 10); const pc6 = d => prop({ stage: 'awaiting_formalization', proposal: { bank: { name: 'Banco C6' }, released_amount: 20048.42 }, customer: { name: 'LUCIANA TESTE', cpf: '52998224725', phones: [{ area_code: 11, number: '945253552' }], benefits: [{ benefit_dispatch_date: ddbN }] }, bank_reference: { proposal_number: '980413815', bank_status: 'ANDAMENTO', bank_status_description: d, status_date: br(Date.now() - 40 * 60000) } });
+    m = mundo({ env: AG }); m.M.semZap = 1; m.M.propostas = [pc6('PENDENTE DOCUMENTOS')]; m.M.detalhe = pc6('PENDENTE DOCUMENTOS'); await W.f2AssVigia(m.env); F = await fila(m);
+    T('S77b C6 assinou com documento pendente → ordem ao agente, sem "aprovado" nem data', F.length === 1 && F[0].tp === 'agente' && !/a partir de/.test(JSON.stringify(F[0])), F);
+    m.db.prepare("UPDATE bm SET st = 'feito'").run(); m.M.propostas = [pc6('AGUARDA DESBLOQ ENTRANTE')]; m.M.detalhe = pc6('AGUARDA DESBLOQ ENTRANTE'); m.db.prepare("DELETE FROM kv WHERE k IN ('assvig_t','assvig_varre')").run(); await W.f2AssVigia(m.env); F = await fila(m);
+    T('S77b … depois o C6 APROVOU (benefício novo) → sai o aviso de aprovado com a data, mesmo já tendo tido o "parabéns pela assinatura"', F.some(x => /cai na sua conta a partir/.test(String(x.tx || ''))), F);
+    m.db.prepare("UPDATE bm SET st = 'feito'").run(); m.db.prepare("DELETE FROM kv WHERE k IN ('assvig_t','assvig_varre')").run(); await W.f2AssVigia(m.env); T('S77b … e não repete', (await fila(m)).length === 0); } }
 
 { console.log('S78 — PORTEIRO DO BOTMAKER: a nuvem segura pedido de CPF e simulação de quem já tem proposta (Stefany 04/12 16:45, Walter)'); H(10);
   const rota = (m, path, o) => W.nuvemPadrao.fetch(new Request('https://x/' + path, o || {}), m.env, { waitUntil() {} });
