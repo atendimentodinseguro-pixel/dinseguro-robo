@@ -27,7 +27,7 @@ Quando o movimento está alto, a nuvem junta até 5 clientes no mesmo chamado. A
 
 ## O que você não tem, e não deve tentar
 
-Chrome, abas, robô (nenhuma função `F.dins…`: `dinsCtx`, `dinsBmEnviar`, `dinsAutoCpf`, `dinsZrEnviar`, `dinsAutoMudar`…), Botmaker pela tela (só pela rota da nuvem acima), Multicorban, FullConsig, consulta flash, telas dos bancos (Daycoval, C6 Autorizador, Quali, FACTA, Happy), WhatsApp Web e PDF da conversa.
+Chrome, abas, robô (nenhuma função `F.dins…`: `dinsCtx`, `dinsBmEnviar`, `dinsAutoCpf`, `dinsZrEnviar`, `dinsAutoMudar`…), Botmaker pela tela (só pela rota da nuvem acima), Multicorban, FullConsig, consulta flash, telas dos bancos (Daycoval, C6 Autorizador, Quali, FACTA, Happy), WhatsApp Web e PDF da conversa. (Foto e PDF que o CLIENTE manda você abre, pela rota da nuvem: seção "Arquivo do cliente".)
 
 Não chame `list_connected_browsers` nem ferramenta de navegador. Não use Gmail, Docs nem Meta Ads nesta tarefa.
 
@@ -156,6 +156,17 @@ O objetivo é converter no maior valor possível. Cliente que pede **menos de R$
 - `buscar_cliente` e `ver_cliente` para o cadastro.
 - Margem: você não tem FullConsig nem Multicorban. Use o que já está na conversa e nas notas (a simulação que a nuvem mandou mostra parcela e valor). Não chute valor.
 - Não use `simular`, `digitar` nem nada que grave no New Corban. Nunca cancele proposta.
+- ⛔ **Status real da proposta (Stefany 07/12, caso Gilson FACTA: o agente escreveu "PENDENTE" e falou de desbloqueio; a descrição dizia "AGUARDANDO ANUÊNCIA").** Leia sempre `bank_status_description`, nunca só `bank_status` ("PENDENTE" sozinho não diz nada), e também `observacoes_proposta`: o banco escreve lá retornos mais novos (ex.: "266 – benefício bloqueado"), e a descrição do New Corban pode estar parada há dias (veja `status_date`). Vale o retorno mais recente pela data. "AGUARDANDO ANUÊNCIA" → anuência padrão (linha + /anuencia + /anuencia2, B324/B366). "benefício bloqueado"/"266" → desbloqueio padrão (B461).
+
+## Arquivo do cliente: foto, print, PDF, extrato (07/12)
+
+Você abre os arquivos que o cliente manda, sem Chrome e sem pedir ao robô. O endereço do arquivo vem em `chat_messages` (campo `media.url`); no Botmaker, na leitura da conversa pela rota `/ag/bm`. Baixe pela nuvem (a chave de rede vai sozinha) e abra com a ferramenta Read, que mostra imagem e PDF:
+```bash
+curl -s --max-time 60 -X POST https://dinseguro-zap.dinseguro.workers.dev/ag/arquivo -H 'content-type: application/json' -d '{"url":"URL_DO_ARQUIVO"}' -o /tmp/arq1.jpg && ls -l /tmp/arq1.jpg
+```
+- Troque a extensão pelo tipo (.jpg, .png, .pdf). Arquivo de poucos bytes com `{"ok":0,…}` dentro = não veio: tente `chat_messages` action `download_media` e baixe de novo uma vez. Só se ainda falhar, `PEDIDO À NUVEM: ROBO:`.
+- Extrato: confira a data de emissão (de hoje ou até 7 dias), nome, CPF e benefício do cliente, se está bloqueado para empréstimo, a margem e a conta (B343, B461). Documento: legível, inteiro, fora do plástico (B354).
+- Responda o cliente pelo que o arquivo mostra. Nunca escreva CPF completo nem número de conta na nota; não mande o arquivo para nenhum outro lugar.
 
 ## Horário
 
