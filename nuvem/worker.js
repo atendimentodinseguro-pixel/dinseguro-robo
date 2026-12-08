@@ -1357,9 +1357,9 @@ async function zelUm(env, r) {   /* uma conversa (chamada pela fila dinseguro-fi
       const quem = { sid, conv: String(c._id), fone: r.fone, fEnvio: r.fone };
       if (msg) { const rr = await zrEnvia(env, sid, r.fone, msg); if (!rr || !rr.ok) { await log(env, 'zel', r.fone.slice(-4) + ' mensagem não saiu (' + (rr && rr.http) + ')'); await grava(ag); return; } }
       if (acao === 'toque') { S[S.prox] = ag; delete S.prox; await grava(ag); try { await nvNota(env, quem, 'FOLLOW-UP da nuvem (' + (S.s2 ? 'último toque' : '1º toque') + '): "' + msg.slice(0, 60) + '…"'); } catch (e) {} n++; return; }
-      let e1 = '-', e2 = '?'; if (etq) { try { e1 = await zrApi(env, '/api/vincular_etiquetas', { chatId: r.fone, labels_to_add: [etq], labels_to_remove: [] }, quem); } catch (e) { e1 = 'erro'; } }
+      let e1 = '-', e2 = '?'; if (etq) { try { e1 = await zrApi(env, '/api/vincular_etiquetas', { chatId: String(c.chatId || c.chat_id || r.fone).replace(/@.*$/, ''), labels_to_add: [etq], labels_to_remove: [] }, quem); } catch (e) { e1 = 'erro'; } }
       try { await nvNota(env, quem, 'ZELADOR: ' + (janela ? 'follow-ups terminados sem resposta' : 'janela de 24 h fechada') + ' · fase ' + fase + (etq ? ' · etiqueta colocada' : '') + ' · conversa encerrada pela nuvem'); } catch (e) {}
-      try { e2 = await zrApi(env, '/api/conversa/encerrar', { chatId: r.fone }, quem); } catch (e) { e2 = 'erro'; }
+      const cid9 = String(c.chatId || c.chat_id || c.remoteJid || r.fone).replace(/@.*$/, ''); try { e2 = await zrApi(env, '/api/conversa/encerrar', { chatId: cid9 }, quem); if (e2 !== 'ok' && cid9 !== r.fone) e2 = await zrApi(env, '/api/conversa/encerrar', { chatId: r.fone }, quem); if (e2 !== 'ok') { const alt9 = r.fone.length === 13 ? r.fone.slice(0, 4) + r.fone.slice(5) : r.fone.slice(0, 4) + '9' + r.fone.slice(4); e2 = await zrApi(env, '/api/conversa/encerrar', { chatId: alt9 }, quem); } } catch (e) { e2 = 'erro'; }   /* 08/12 14:10: o Zap guarda muitos números SEM o 9 → o encerrar com o número com 9 não fechava (etiqueta entrava, conversa ficava aberta). Agora usa o chatId da conversa e tenta as duas formas */
       await log(env, 'zel', r.fone.slice(-4) + ' ' + resumo + ' · etiqueta ' + e1 + ' · encerrar ' + e2);
       S.feito = ag; await some(); n++;
     } catch (e) { try { await grava(ag); } catch (e2) {} }
