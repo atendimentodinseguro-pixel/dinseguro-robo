@@ -14,7 +14,7 @@ function fcLer(html) { const tx = fcTexto(html); const g = re => ((tx.match(re) 
     representante: g(/Situação \d{8,11} \d{1,2} - [A-ZÀ-Ú ]{4,70}? (Não|Sim)/), bloqueado: g(/Situação \d{8,11} \d{1,2} - [A-ZÀ-Ú ]{4,70}? (?:Não|Sim) (Não|Sim)/), pensaoAlim: g(/Situação \d{8,11} \d{1,2} - [A-ZÀ-Ú ]{4,70}? (?:Não|Sim) (?:Não|Sim) (Não|Sim)/),
     ddb: g(/DDB .{0,90}?(\d{2}\/\d{2}\/\d{4}) Valor Benef/) || g(/(\d{2}\/\d{2}\/\d{4}) Valor Benef[íi]cio/), valorBeneficio: fcNum(g(/Valor Benef[íi]cio R\$ ?([\d.,]+)/)), base: fcNum(g(/Valor Base de C[áa]lculo R\$ ?([\d.,]+)/)),
     margem: fcNum(g(/Margem Dispon[íi]vel R\$ ?(-?[\d.,]+)/)), margemComprometida: fcNum(g(/Margem Comprometida R\$ ?([\d.,]+)/)), contratos: [] };
-  const re = /(\d{1,3}) - ([A-Z .]+?) ([\d-]{5,22}(?: \d)?) (\d{2}\/\d{2}\/\d{4}) (\d{2}\/\d{4}) (\d{2}\/\d{4}) R\$ ([\d.,]+) ([\d,]+)% R\$ ([\d.,]+) (\d+)\/(\d+) - (\d+) Restantes R\$ ([\d.,]+)/g; let m; const visto = {};
+  const re = /(\d{1,3}) - ([A-Z .]+?) ([\d\/-]{5,24}(?: \d)?) (\d{2}\/\d{2}\/\d{4}) (\d{2}\/\d{4}) (\d{2}\/\d{4}) R\$ ([\d.,]+) ([\d,]+)% R\$ ([\d.,]+) (\d+)\/(\d+) - (\d+) Restantes R\$ ([\d.,]+)/g; let m; const visto = {};
   while ((m = re.exec(tx))) { if (visto[m[3]]) continue; visto[m[3]] = 1; o.contratos.push({ banco: m[1].padStart(3, '0'), bancoNome: m[2].trim(), contrato: m[3], inicio: m[5], fim: m[6], taxa: fcNum(m[8]), parcela: fcNum(m[9]), pagas: +m[10], total: +m[11], restantes: +m[12], quitacao: fcNum(m[13]) }); }
   return o; }
 // campos do formulário de cadastro que vem junto na consulta (os nomes vêm com um sufixo: banco_origem_pagamento_ab12…)
