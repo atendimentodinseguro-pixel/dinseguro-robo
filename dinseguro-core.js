@@ -1944,7 +1944,7 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
      3) não bate → usa o VALOR do Multicorban (taxa tirada do valor + parcela + prazo); nenhum bate → não calcula (avisar a Stefany);
      4) saldo = valor presente das parcelas restantes na taxa × 1,025 (margem de segurança — nunca prometer troco a mais).
      Calibração: quando chegar o saldo REAL do banco → dinsSaldoReal(cpf, contrato, valor) guarda real × calculado (GM saldo_calib1647).
-     Caso Israel (Caixa 10327315): FullConsig R$ 45.380,59 a 1,66% em 86x não bate (daria 3,19%) → Multicorban R$ 67.543,75 = 1,80% → 72x = R$ 62.275,89 → +2,5% = R$ 63.832,79 (real R$ 63.674,26). */
+     Caso real (Caixa): FullConsig R$ 45.380,59 a 1,66% em 86x não bate (daria 3,19%) → Multicorban R$ 67.543,75 = 1,80% → 72x = R$ 62.275,89 → +2,5% = R$ 63.832,79 (real R$ 63.674,26). */
   try { const W147 = (typeof unsafeWindow !== 'undefined') ? unsafeWindow : window;
     const vp147 = (i, n, p) => i > 0 ? p * (1 - Math.pow(1 + i, -n)) / i : p * n;
     const tx147 = (valor, n, p) => { let lo = 1e-6, hi = 0.2; for (let k = 0; k < 200; k++) { const m = (lo + hi) / 2; if (vp147(m, n, p) > valor) lo = m; else hi = m; } return (lo + hi) / 2; };
@@ -1957,7 +1957,7 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
       if (!taxa && +mc.valor > 0) { const t = tx147(+mc.valor, +mc.total || total, +mc.parcela || p); const ok = !(+mc.taxa > 0) || Math.abs(t * 100 - mc.taxa) <= 0.1; out.passos.push('Multicorban: R$ ' + r2(mc.valor) + ' em ' + (+mc.total || total) + 'x → taxa ' + (t * 100).toFixed(2) + '%' + (+mc.taxa > 0 ? ' (informada ' + mc.taxa + '%)' : '') + (ok ? '' : ' — NÃO bate'));
         if (ok) { taxa = t; fonte = 'Multicorban'; } }
       if (!taxa) return Object.assign(out, { erro: 'FullConsig e Multicorban não batem — não calculei (avisar a Stefany)' });
-      /* 16.50 (Stefany 07/12 23:36 'o saldo da CIP veio com 73 parcelas… o prazo do Multicorban tá melhor'): parcela do mês ainda conta como devida → valor presente com a 1ª parcela vencendo agora (× (1+taxa)), sem margem extra. Israel: 73x a 1,80% = R$ 63.825,89 (real R$ 63.674,26, +0,24%). */
+      /* 16.50 (Stefany 07/12 23:36 'o saldo da CIP veio com 73 parcelas… o prazo do Multicorban tá melhor'): parcela do mês ainda conta como devida → valor presente com a 1ª parcela vencendo agora (× (1+taxa)), sem margem extra. 1º caso: 73x a 1,80% = R$ 63.825,89 (real R$ 63.674,26, +0,24%). */
       const saldo = vp147(taxa, rest, p) * (1 + taxa); return Object.assign(out, { fonte, taxa: +(taxa * 100).toFixed(4), restantes: rest, parcela: p, saldo: r2(saldo), metodo: 'prazo do Multicorban (FullConsig +1), 1ª parcela vencendo agora, sem margem' }); };
     W147.dinsSaldoPort = async (cpf, contrato) => { try { const c = String(cpf || '').replace(/\D/g, '').padStart(11, '0'); const f = await fcFicha1254(c); if (!f || f.erro) return { erro: 'FullConsig: ' + ((f && f.erro) || 'sem resposta') };
         const L = (f.contratos || []).filter(x => !contrato || String(x.contrato).replace(/\D/g, '') === String(contrato).replace(/\D/g, '')); if (!L.length) return { erro: 'contrato não achado no FullConsig' };
@@ -11439,7 +11439,7 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
         alertas.length = 0; let clicou = false; try { clicou = await btn('JnBotoes_UcBotoes_btnGravar', 180000); await esp(3000); } finally { W.XMLHttpRequest.prototype.send = sd0; }
         const resumoResp = resp.map(r => { const p = r.split('|'); const o = []; for (let i = 0; i + 3 < p.length; i += 4) { const tipo = p[i + 1], id = p[i + 2], c = p[i + 3] || ''; if (/__VIEWSTATE|__EVENTVALIDATION|__PREVIOUSPAGE/.test(id)) continue; if (/scriptBlock|pageRedirect|error|alert|ScriptStartupBlock/i.test(tipo) || /alert|Mensagem|proposta|sucesso|erro/i.test(c.slice(0, 3000))) o.push(tipo + ':' + id + ':' + c.replace(/<[^>]+>/g, ' ').replace(/https?:\/\/\S+/g, '[url]').replace(/\s+/g, ' ').slice(0, 300)); } return o.join(' ~ '); }).join(' ## ').slice(0, 2500);
         PJset({ passo: 'gravar clicado=' + clicou + ' respostas=' + resp.length, respGravar: resumoResp });
-        /* 16.45 (Israel 07/12 23:05): o C6 confirma numa JANELA ("Proposta de portabilidade 98… e a proposta de Refinanciamento de Portabilidade 98… gravadas com sucesso. Deseja incluir uma nova proposta?") que aparece alguns segundos depois → espera até 40 s, lê os números e responde NÃO. */
+        /* 16.45 (07/12 23:05): o C6 confirma numa JANELA ("Proposta de portabilidade 98… e a proposta de Refinanciamento de Portabilidade 98… gravadas com sucesso. Deseja incluir uma nova proposta?") que aparece alguns segundos depois → espera até 40 s, lê os números e responde NÃO. */
         const okTx = await ate(() => { const tx = document.body.textContent || ''; const m = /Proposta[^.]{0,200}gravad[ao]s? com sucesso/i.exec(tx); return m ? m[0] : null; }, 40000, 300);
         const nums = [...new Set(((okTx || document.body.innerText).match(/\b98\d{7}\b/g) || []))];
         if (okTx) { const nao = [...document.querySelectorAll('a,input[type=button],input[type=submit],button,[id$="_dvBtn"]')].find(b => b.offsetParent && /^\s*N[ãa]o\s*$/i.test(String(b.textContent || b.value || ''))); if (nao) { try { nao.click(); } catch (e) {} } }
@@ -11455,7 +11455,7 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
         if (j.estado === 'abrindo' && rid === j.id) { if (document.querySelector('input[type=password]')) return; if (!/PropostaSintetizada/i.test(location.pathname)) { const u = RF.url(); if (u) location.href = u; return; } sessionStorage.removeItem('dins_port_run'); await esp(1500); await W.dinsC6PortRodaAqui(); return; }
         if (j.estado === 'rodando' && Date.now() - (+j.tIni || 0) > 3 * 60000) PJset({ estado: 'erro', erro: 'a aba do C6 recarregou no meio — mande de novo com dinsC6PortRefazer()' });
       } catch (e) {} })();
-      /* 16.46 (Israel 07/12 23:07): o LINK da formalização digital sai nas Observações da proposta (SVC_DIGITAL, web.c6consig.com.br/…) — Esteira → Aprovação / Consulta → AND da linha.
+      /* 16.46 (07/12 23:07): o LINK da formalização digital sai nas Observações da proposta (SVC_DIGITAL, web.c6consig.com.br/…) — Esteira → Aprovação / Consulta → AND da linha.
          Ordem em 'aguarda_link' → esta aba vai à esteira, abre o AND da proposta de port e lê o link (tenta a cada 1 min, até 20 min). ⛔ Nunca clica Cancelar/Reprova/Gravar nessa tela. */
       setInterval(async () => { try { const j = PJ(); if (!j || j.estado !== 'aguarda_link' || !(j.propostas || []).length || W.__c6linkBusy) return; if (document.querySelector('input[type=password]')) return;
         if (Date.now() - (+j.tAt || 0) > 20 * 60000 && j.tentLink > 15) { PJset({ estado: 'erro', erro: 'o link não apareceu nas Observações em 20 min' }); return; }
