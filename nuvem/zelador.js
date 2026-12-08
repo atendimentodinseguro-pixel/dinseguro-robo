@@ -32,9 +32,9 @@ async function zelSemeia(env) { try { if ((await kvGet1438(env, 'zel_semeado')) 
 async function zelRoda(env) {
   const modo = String(env.ZEL || '1'); if (modo === '0' || !(await zelDb(env))) return 0;
   const ag = Date.now(), hh = horaBR(); if (hh < 8 || hh >= 21) return 0;
-  const ult = Number((await kvGet1438(env, 'zel_t')) || 0); if (ag - ult < 5 * 60000) return 0; await kvPut1438(env, 'zel_t', String(ag));
+  const ult = Number((await kvGet1438(env, 'zel_t')) || 0); if (ag - ult < 3 * 60000) return 0; await kvPut1438(env, 'zel_t', String(ag));   /* Stefany 08/12 12:23: mais rápido — 15 conversas a cada 3 min */
   await zelSemeia(env);
-  const rs = ((await env.DB.prepare('SELECT fone, sid, v FROM zel WHERE chk < ?1 ORDER BY chk LIMIT 8').bind(ag - 50 * 60000).all()).results) || [];
+  const rs = ((await env.DB.prepare('SELECT fone, sid, v FROM zel WHERE chk < ?1 ORDER BY chk LIMIT 15').bind(ag - 50 * 60000).all()).results) || [];
   let n = 0; const T = m => Date.parse(m && m.createdAt) || 0;
   for (const r of rs) {
     let S = {}; try { S = JSON.parse(r.v || '{}') || {}; } catch (e) { S = {}; }
