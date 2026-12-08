@@ -357,8 +357,8 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
     f.parcela = margem > 0 ? brl(Math.max(0, margem - 0.01)) : '0,00';
     if (Math.abs(margem - 531.30) < 0.005) f.parcela = '567,34';
     const cartao = /CART[ÃA]O/i.test(String(fc.tipoContaPag || ''));
-    f.banco = (!cartao && fc.bancoPag) ? String(fc.bancoPag).padStart(3, '0').replace(/^000$/, '') : '';
-    f.agencia = (!cartao && fc.agenciaPag) ? agOk(fc.agenciaPag) : '';
+    f.banco = (fc.bancoPag && !/^0*999$/.test(String(fc.bancoPag).replace(/\D/g, ''))) ? String(fc.bancoPag).padStart(3, '0').replace(/^000$/, '') : '';   /* 16.71 (Stefany 08/12 16:55): cartão magnético NÃO apaga o banco nem a agência — banco + agência real → conta derivada da agência (REGRA-CONTA §2); banco 999 V8 não vale */
+    f.agencia = fc.agenciaPag && !/^0+$/.test(String(fc.agenciaPag).replace(/\D/g, '')) ? agOk(fc.agenciaPag) : '';
     f.conta = (!cartao && fc.contaPag) ? so(fc.contaPag) : '';
     f.tipo_conta = cartao ? 'CARTAO MAGNETICO' : String(fc.tipoContaPag || '').normalize('NFD').replace(/[̀-ͯ]/g, '');
     f.rg = ''; f.situacao = 'ATIVO'; f.margem = brl(margem); f.rmc = ''; f.rcc = '';
@@ -367,7 +367,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
     { const zap = zapDoCpf(f.cpf); if (zap) { f.telefone = zap; f.telefone_origem = 'WhatsApp do chat (Botmaker)'; } else { f.telefone = ''; f.telefone_origem = 'FALTA — o pedido põe o WhatsApp do chat'; } }
     { const agRaw = so(f.agencia), agReal = agRaw.length >= 3 && !/^0+$/.test(agRaw);
       if (so(f.conta)) f.conta_origem = 'FullConsig (16.10)';
-      else if (!so(f.banco)) f.conta_origem = 'SEM BANCO aqui — conferir New Corban; se não houver, /08';
+      else if (!so(f.banco)) f.conta_origem = 'SEM BANCO aqui — o robô confere New Corban e FullConsig (V8 não vale); se não houver em nenhum, Caixa aleatória (regra 02/12)';
       else if (agReal) { f.conta_origem = 'sem conta no FullConsig — conferir New Corban; se não tiver, usar a derivada da agência'; f.conta_sugerida = agOk(f.agencia) + '-' + agOk(f.agencia).slice(-1); }
       else f.conta_origem = 'só o banco — conferir New Corban; se não tiver, agência e conta aleatórias'; }
     const espF = f.especie, idadeF = parseInt(f.idade) || 0; f.recusa = '';
@@ -10570,7 +10570,7 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
         {
           const agRaw = so(f.agencia), agReal = agRaw.length >= 3 && !/^0+$/.test(agRaw);
           if (so(f.conta)) f.conta_origem = 'Multicorban';
-          else if (!so(f.banco)) f.conta_origem = 'SEM BANCO aqui — conferir New Corban e FullConsig; se não houver em nenhum, /08';
+          else if (!so(f.banco)) f.conta_origem = 'SEM BANCO aqui — o robô confere New Corban e FullConsig (V8 não vale); se não houver em nenhum, Caixa aleatória (regra 02/12)';
           else if (agReal) {
             f.conta_origem = 'sem conta aqui — conferir New Corban e FullConsig (V8 não vale); se não tiverem, usar a derivada da agência';
             f.conta_sugerida = agOk(f.agencia) + '-' + agOk(f.agencia).slice(-1);
