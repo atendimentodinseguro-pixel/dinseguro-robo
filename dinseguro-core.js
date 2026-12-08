@@ -1512,6 +1512,8 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
     let bc = bancoOk(f.banco), ag = agOk(f.agencia), cc = so(f.conta), ct, dv;
     if (bc && cc.length >= 2) { ct = cc.slice(0, -1); dv = cc.slice(-1); }
     else if (bc && so(f.agencia).length >= 3 && !/^0+$/.test(so(f.agencia))) { ct = ag; dv = ag.slice(-1); }
+    else if (bc === '104') { ag = banco === 'daycoval' ? '3880' : '0001'; ct = '111113'; dv = '1'; f.aleatoria_usada = 1; }   /* só a Caixa → a aleatória padrão da Caixa */
+    else if (bc) { ag = '0001'; const n71 = Math.max(GM_getValue('conta_seq', 14), 14); ct = String(n71); dv = '8'; GM_setValue('conta_seq', n71 + 1); f.aleatoria_usada = 1; }   /* 16.71: só o banco (sem agência) → agência e conta aleatórias DESSE banco (mesma sequência do caminho da tela) */
     else { bc = '104'; ag = banco === 'daycoval' ? '3880' : '0001'; ct = '111113'; dv = '1'; f.aleatoria_usada = 1; }   /* 16.71 (REGRA-CONTA-BANCARIA 02/12: 'não pedir conta ao cliente nem pedir autorização → digitar direto com a aleatória'; Daycoval 3880, demais 0001): antes só valia para quem ainda não tinha aceitado (aleatOk) e quem já aceitou parava em 'SEM BANCO → /08' (Aline Castro 08/12) */ void aleatOk;
     if ((banco === 'qualibank' || banco === 'c6') && bc === '104' && ag === '3880' && ct === '111113') ag = '0001';   /* 14.20: só a conta ALEATÓRIA (111113-1) — conta real da Caixa na 3880 (ex.: Caixa Tem da Vanda) fica como está */   // 4.62: o Qualibank recusa a 3880 · 14.19 (Stefany 30/11 17:36): no C6 a Caixa aleatória vai SEMPRE com agência 0001 (a 3880 atrapalha a liberação)
     return { bc, ag, ct, dv };
@@ -1548,6 +1550,7 @@ try { globalThis.__dinsNomeOk1308 = p => { const s = String(p || '').trim(); con
     // 7.55: quem ainda NÃO aceitou recebe só a SIMULAÇÃO (não grava)
     if (o.tipo === 'cpf' && !o.aceite && !o.simGravar && !o.digitaDireto1063) return { simulada: 1, dados };   // 10.64: 1º a simulação; 30 min sem resposta → digita + /parabens
     // conta: mesma hierarquia da tela (6191-6205): ficha com conta → ficha sem conta (deriva da agência) → aleatória Caixa (quem ainda não aceitou) → para
+    if (!bancoOk(f.banco) && typeof fcFicha1254 === 'function' && String(f.cpf || '').replace(/\D/g, '').length === 11) { try { const fx71 = await fcFicha1254(String(f.cpf || '').replace(/\D/g, '')); const bx71 = String((fx71 && fx71.bancoPag) || '').replace(/\D/g, ''); if (bx71 && !/^0*999$/.test(bx71) && !/^0+$/.test(bx71)) { f.banco = bx71.padStart(3, '0'); const cart71 = /CART/i.test(String(fx71.tipoContaPag || '')); if (!String(f.agencia || '').replace(/\D/g, '') && fx71.agenciaPag) f.agencia = String(fx71.agenciaPag); if (!cart71 && !String(f.conta || '').replace(/\D/g, '') && fx71.contaPag) f.conta = String(fx71.contaPag).replace(/\D/g, ''); f.conta_origem = 'FullConsig (16.71: o Multicorban não tinha banco)'; } } catch (e71) {} }   /* 16.71 (Stefany 08/12 16:53 'tem que olhar no Full e no Multicorban'): sem banco no Multicorban → pega banco/agência/conta do FullConsig (banco 999 V8 não vale) antes de cair na aleatória */
     let { bc, ag, ct, dv } = contaApi1419(f, o, banco);
     const conta = { account_type: bc === '104' || /poup/i.test(f.tipo_conta || '') ? 'CP' : 'CC', bank_code: bc, agency_number: ag, account_number: String(ct).replace(/^0+(?=\d)/, ''), account_digit: dv };
     const tel = so(f.telefone).replace(/^55(?=\d{10,11}$)/, ''); if (tel.length < 10) throw new Error('Falta telefone (celular) na ficha');
@@ -11069,6 +11072,7 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
       const tela = { banco: so((el('banco') || {}).value), agencia: so((el('agencia') || {}).value),
                      conta: so((el('conta') || {}).value), dv: so((el('conta_digito') || {}).value) };
       const vale = b => b && !/^0+$/.test(b);
+      if (!vale(so(f.banco)) && !vale(tela.banco) && typeof fcFicha1254 === 'function' && so(f.cpf).length === 11) { try { const fx71 = await fcFicha1254(String(f.cpf || '').replace(/\D/g, '')); const bx71 = String((fx71 && fx71.bancoPag) || '').replace(/\D/g, ''); if (bx71 && !/^0*999$/.test(bx71) && !/^0+$/.test(bx71)) { f.banco = bx71.padStart(3, '0'); const cart71 = /CART/i.test(String(fx71.tipoContaPag || '')); if (!String(f.agencia || '').replace(/\D/g, '') && fx71.agenciaPag) f.agencia = String(fx71.agenciaPag); if (!cart71 && !String(f.conta || '').replace(/\D/g, '') && fx71.contaPag) f.conta = String(fx71.contaPag).replace(/\D/g, ''); f.conta_origem = 'FullConsig (16.71: o Multicorban não tinha banco)'; } } catch (e71) {} }   /* 16.71: idem no caminho da tela */
       // Hierarquia: a ficha (flash > cliente > Multicorban) vence a tela; a tela vence o nada.
       // Lembrando que o auto-complete traz o banco ANTIGO do INSS, por isso é o segundo.
       let banco, agRaw, contaCheia, origemConta;
