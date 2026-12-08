@@ -53,7 +53,7 @@
 | B024 | - Cliente pediu outro valor com proposta não assinada → fazer a nova nesse valor (a antiga… | 14, 04 |
 | B025 | - Contorno de objeção, retenção, carta de crédito, "fechou com outro" → negociar (22/11, 2… | 14, 04 |
 | B026 | - Fechar e etiquetar pelas regras (sem margem, 07, 01 C, Política interna C6) (regras 16, … | 14, 03, 05, 09 |
-| B027 | - Achar a conta e mandar ao cliente; conta provisória → refazer no mesmo banco (24/11).… | 14, 05 |
+| B027 | - Conta provisória/errada na proposta: não refazer nem pedir nova assinatura; conta certa em nota interna, a Stefany ajusta manual (08/12).… | 14, 05 |
 | B028 | **D. Bancos e propostas**… | 14, 05 |
 | B029 | - Conferir status no banco quando quiser (C6 Autorizador, Daycoval, Quali, FACTA/observaçõ… | 14, 05, 09 |
 | B030 | - Digitar pelo robô/API em qualquer banco da régua; banco recusou/reprovou/indisponível/to… | 14, 05 |

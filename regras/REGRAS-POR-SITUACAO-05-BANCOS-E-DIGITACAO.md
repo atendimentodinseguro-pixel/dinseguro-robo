@@ -15,7 +15,7 @@
 
 [B026] - Fechar e etiquetar pelas regras (sem margem, 07, 01 C, Política interna C6) (regras 16, 34, 93).
 
-[B027] - Achar a conta e mandar ao cliente; conta provisória → refazer no mesmo banco (24/11).
+[B027] - Achar a conta e mandar ao cliente. ⭐ CONTA PROVISÓRIA/ERRADA NA PROPOSTA (ex.: agência 0001, conta inventada; Stefany 08/12 12:10): ⛔ NÃO refazer a proposta e ⛔ NÃO pedir nova assinatura. Pedir ao cliente banco, agência e conta (a mesma em que recebe o INSS), deixar a conta certa numa NOTA INTERNA no chat ("CONTA CERTA para ajustar no banco: banco · agência · conta — proposta nº") e avisar o cliente que vamos ajustar no sistema e que ele não precisa assinar nada de novo. A Stefany altera manualmente no banco. (Substitui o "refazer no mesmo banco" de 24/11.)
 
 [B028] **D. Bancos e propostas**
 
