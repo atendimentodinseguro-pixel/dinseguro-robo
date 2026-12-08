@@ -121,6 +121,7 @@
 | B095 | - **Pergunta da 1ª parcela (antes de assinar)** → duas simulações: 1ª parcela em janeiro e… | 04 |
 | B096 | - **Aceite do bot** (clicou "1️⃣ R$ X") = aceite: digitar direto nessa parcela/prazo, sem … | 04 |
 | B097 | - **Medo de golpe / onde fica o escritório** → **/golpe_medo** (tem o link do endereço; nu… | 04 |
+| B478 | - ⭐ **Cliente pede o endereço / onde fica a empresa** → mensagem padrão do endereço (avaliações Google + link g.co/kgs/xymmbjo)… | 04 |
 | B098 | - **Oferta de concorrente** ("parcela reduz depois", "cartão consignado aprovado") → alert… | 04 |
 | B099 | - **Cartão consignado pedido** → está suspenso pelo INSS; avisamos quando liberar. ⛔ Nunca… | 04 |
 | B100 | - **Quer valor acima da margem** → oferecer somar com familiar e empréstimo com veículo em… | 04 |
