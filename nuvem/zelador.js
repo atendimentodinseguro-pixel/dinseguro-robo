@@ -29,14 +29,10 @@ const ZEL_TX = {
 async function zelDb(env) { if (!env.DB) return false; await env.DB.prepare('CREATE TABLE IF NOT EXISTS zel (fone TEXT PRIMARY KEY, sid TEXT, t INTEGER, chk INTEGER, v TEXT)').run(); return true; }
 async function zelMarca(env, fone, sid) { try { const f = String(fone || '').replace(/\D/g, ''); if (!/^55\d{10,11}$/.test(f) || /^bm:/.test(String(sid || '')) || !(await zelDb(env))) return; await env.DB.prepare("INSERT INTO zel (fone, sid, t, chk, v) VALUES (?1, ?2, ?3, 0, '{}') ON CONFLICT(fone) DO UPDATE SET sid = CASE WHEN ?2 <> '' THEN ?2 ELSE sid END").bind(f, String(sid || ''), Date.now()).run(); } catch (e) {} }
 async function zelSemeia(env) { try { if ((await kvGet1438(env, 'zel_semeado')) === '1') return; const rs = ((await env.DB.prepare('SELECT fone, v FROM f2 WHERE t > ?1 LIMIT 400').bind(Date.now() - 7 * 864e5).all()).results) || []; for (const r of rs) { let P = {}; try { P = JSON.parse(r.v || '{}'); } catch (e) {} await zelMarca(env, P.fEnvio || r.fone, P.sid || ''); } try { const r2 = ((await env.DB.prepare('SELECT fone FROM semresp').all()).results) || []; for (const r of r2) await zelMarca(env, r.fone, ''); } catch (e) {} await kvPut1438(env, 'zel_semeado', '1'); } catch (e) {} }
-async function zelRoda(env) {
-  const modo = String(env.ZEL || '1'); if (modo === '0' || !(await zelDb(env))) return 0;
+async function zelUm(env, r) {   /* uma conversa (chamada pela fila dinseguro-fila ou direto) */
+  const modo = String(env.ZEL || '1'); if (modo === '0') return 0;
   const ag = Date.now(), hh = horaBR(); if (hh < 8 || hh >= 21) return 0;
-  const ult = Number((await kvGet1438(env, 'zel_t')) || 0); if (ag - ult < 2 * 60000) return 0; await kvPut1438(env, 'zel_t', String(ag));   /* LARGA ESCALA (Stefany 08/12 12:24 'mais de 1000 por hora'; plano Workers Paid 12:28): até 60 conversas a cada 2 min, 10 em paralelo (~1.800/h) */
-  await zelSemeia(env);
-  const rs = ((await env.DB.prepare('SELECT fone, sid, v FROM zel WHERE chk < ?1 ORDER BY chk LIMIT ' + Math.max(1, Math.min(200, +(env.ZEL_LOTE || 60)))).bind(ag - 50 * 60000).all()).results) || [];
   let n = 0; const T = m => Date.parse(m && m.createdAt) || 0;
-  const um = async (r) => {
     let S = {}; try { S = JSON.parse(r.v || '{}') || {}; } catch (e) { S = {}; }
     const grava = async (chk) => { await env.DB.prepare('UPDATE zel SET chk = ?2, v = ?3 WHERE fone = ?1').bind(r.fone, chk, JSON.stringify(S)).run(); };
     const some = async () => { await env.DB.prepare('DELETE FROM zel WHERE fone = ?1').bind(r.fone).run(); };
@@ -78,7 +74,20 @@ async function zelRoda(env) {
       await log(env, 'zel', r.fone.slice(-4) + ' ' + resumo + ' · etiqueta ' + e1 + ' · encerrar ' + e2);
       S.feito = ag; await some(); n++;
     } catch (e) { try { await grava(ag); } catch (e2) {} }
-  };
-  for (let k = 0; k < rs.length; k += 10) await Promise.all(rs.slice(k, k + 10).map(r => um(r).catch(() => {})));
   return n;
+}
+async function zelRoda(env) {
+  const modo = String(env.ZEL || '1'); if (modo === '0' || !(await zelDb(env))) return 0;
+  const ag = Date.now(), hh = horaBR(); if (hh < 8 || hh >= 21) return 0;
+  const ult = Number((await kvGet1438(env, 'zel_t')) || 0); if (ag - ult < 2 * 60000) return 0; await kvPut1438(env, 'zel_t', String(ag));   /* LARGA ESCALA (Stefany 08/12 12:24 'mais de 1000 por hora'; Workers Paid 12:28; fila 12:40): com a fila (env.FILA) vão até 300 conversas a cada 2 min para a fila dinseguro-fila, processadas em paralelo pelo consumidor (queue); sem a fila, 60 a cada 2 min, 10 em paralelo */
+  await zelSemeia(env);
+  const lote = Math.max(1, Math.min(1000, +(env.ZEL_LOTE || (env.FILA ? 300 : 60))));
+  const rs = ((await env.DB.prepare('SELECT fone, sid, v FROM zel WHERE chk < ?1 ORDER BY chk LIMIT ' + lote).bind(ag - 50 * 60000).all()).results) || [];
+  if (!rs.length) return 0;
+  if (env.FILA) { try { for (const r of rs) await env.DB.prepare('UPDATE zel SET chk = ?2 WHERE fone = ?1').bind(r.fone, ag).run(); for (let k = 0; k < rs.length; k += 100) await env.FILA.sendBatch(rs.slice(k, k + 100).map(r => ({ body: { t: 'zel', r } }))); return rs.length; } catch (e) { try { await log(env, 'zel', 'fila falhou, processando direto: ' + String((e && e.message) || e).slice(0, 80)); } catch (e2) {} } }   /* ANTIFRÁGIL: fila fora do ar → processa direto, não deixa de fazer */
+  let n = 0; for (let k = 0; k < rs.length; k += 10) { const rr = await Promise.all(rs.slice(k, k + 10).map(r => zelUm(env, r).catch(() => 0))); n += rr.reduce((a, b) => a + (+b || 0), 0); }
+  return n;
+}
+async function filaConsome(batch, env) {   /* consumidor da fila dinseguro-fila: cada mensagem é uma tarefa; erro → tenta de novo em 1 min (até o limite da fila) */
+  for (const m of batch.messages) { try { const b = m.body || {}; if (b.t === 'zel') await zelUm(env, b.r); m.ack(); } catch (e) { try { m.retry({ delaySeconds: 60 }); } catch (e2) {} } }
 }
