@@ -187,8 +187,8 @@ function fcLer(html) { const tx = fcTexto(html); const g = re => ((tx.match(re) 
     representante: g(/Situação \d{8,11} \d{1,2} - [A-ZÀ-Ú ]{4,70}? (Não|Sim)/), bloqueado: g(/Situação \d{8,11} \d{1,2} - [A-ZÀ-Ú ]{4,70}? (?:Não|Sim) (Não|Sim)/), pensaoAlim: g(/Situação \d{8,11} \d{1,2} - [A-ZÀ-Ú ]{4,70}? (?:Não|Sim) (?:Não|Sim) (Não|Sim)/),
     ddb: g(/DDB .{0,90}?(\d{2}\/\d{2}\/\d{4}) Valor Benef/) || g(/(\d{2}\/\d{2}\/\d{4}) Valor Benef[íi]cio/), valorBeneficio: fcNum(g(/Valor Benef[íi]cio R\$ ?([\d.,]+)/)), base: fcNum(g(/Valor Base de C[áa]lculo R\$ ?([\d.,]+)/)),
     margem: fcNum(g(/Margem Dispon[íi]vel R\$ ?(-?[\d.,]+)/)), margemComprometida: fcNum(g(/Margem Comprometida R\$ ?([\d.,]+)/)), contratos: [] };
-  const re = /(\d{1,3}) - ([A-Z .]+?) ([\d-]{5,22}(?: \d)?) (\d{2}\/\d{2}\/\d{4}) (\d{2}\/\d{4}) (\d{2}\/\d{4}) R\$ ([\d.,]+) ([\d,]+)% R\$ ([\d.,]+) (\d+)\/(\d+) - (\d+) Restantes R\$ ([\d.,]+)/g; let m; const visto = {};
-  while ((m = re.exec(tx))) { if (visto[m[3]]) continue; visto[m[3]] = 1; o.contratos.push({ banco: m[1].padStart(3, '0'), bancoNome: m[2].trim(), contrato: m[3], inicio: m[5], fim: m[6], taxa: fcNum(m[8]), parcela: fcNum(m[9]), pagas: +m[10], total: +m[11], restantes: +m[12], quitacao: fcNum(m[13]) }); }
+  const re = /(\d{1,3}) - ([A-Z0-9 .&\/-]+?) ([\d-]{5,22}(?: \d)?) (\d{2}\/\d{2}\/\d{4}) (\d{2}\/\d{4}) (\d{2}\/\d{4}) R\$ ([\d.,]+) ([\d,]+)% R\$ ([\d.,]+) (\d+)\/(\d+) - (\d+) Restantes(?: R\$ ?([\d.,]*))?/g;   /* 08/12 14:20 (Alessandra): contrato novo vem SEM o valor de quitação → antes o contrato não era lido, a nuvem achava que ela nunca tinha feito empréstimo e usava a margem cheia (R$ 567,35) */ let m; const visto = {};
+  while ((m = re.exec(tx))) { if (visto[m[3]]) continue; visto[m[3]] = 1; o.contratos.push({ banco: m[1].padStart(3, '0'), bancoNome: m[2].trim(), contrato: m[3], inicio: m[5], fim: m[6], taxa: fcNum(m[8]), parcela: fcNum(m[9]), pagas: +m[10], total: +m[11], restantes: +m[12], quitacao: fcNum(m[13] || '0') }); }
   return o; }
 // campos do formulário de cadastro que vem junto na consulta (os nomes vêm com um sufixo: banco_origem_pagamento_ab12…)
 function fcCampos(html) { const o = {}; const h = String(html || ''); const attr = (tag, n) => { const m = tag.match(new RegExp('\\b' + n + '\\s*=\\s*(?:"([^"]*)"|\'([^\']*)\'|([^\\s>]+))', 'i')); return m ? fcEntidades(m[1] != null ? m[1] : m[2] != null ? m[2] : m[3]) : null; };
@@ -289,7 +289,7 @@ function f1Tri(f) { const ch = m => ({ d: 'chrome', m }); if (f && f.erro && /n[
   if (esp !== '00' && !F1_ESP_OK.includes(esp)) return { d: 'especie_fora', m: 'espécie ' + esp };
   if (rep) return marg >= 20 ? { d: 'rep_com', m: 'representante, margem R$ ' + marg.toFixed(2) } : { d: 'rep_sem', m: 'representante, margem R$ ' + marg.toFixed(2) };   /* 02/12 01:02 Stefany mandou o texto do representante; ordem do robô: LOAS, espécie, representante (03 A se margem ≥ 20, senão 03 B), margem, idade */
   if (f.situacao && f.situacao !== 'ATIVO') return ch('benefício ' + f.situacao); const novo = !!ddbT && Date.now() - ddbT < 90 * 864e5; if (!ddbT || (novo && !f.ddb90ok)) return ch('DDB com menos de 90 dias (ou sem DDB)');
-  let m2 = marg; if (!ct.length && (+f.beneficios || 1) === 1 && !rep && !/^(94|36)$/.test(esp) && m2 < 567.35) m2 = 567.35; if (novo && m2 < 25) m2 = 567.35;   /* 12.34 */
+  let m2 = marg; if (!ct.length && !(+f.margemComprometida > 0) && (+f.beneficios || 1) === 1 && !rep && !/^(94|36)$/.test(esp) && m2 < 567.35) m2 = 567.35; if (novo && m2 < 25) m2 = 567.35;   /* 12.34 */
   if (m2 >= 25) { if (!rep && (parseInt(f.idade) || 0) > 76) return { d: 'idade_77', m: 'idade ' + parseInt(f.idade) + ', margem R$ ' + m2.toFixed(2) }; return ch('com margem R$ ' + m2.toFixed(2)); }
   if (!ct.length) return ch('sem margem e sem empréstimo'); if (rep) return ch('sem margem com representante');
   /* no lugar do 'proposta recente' do robô (a nuvem não tem a lista de pedidos do Chrome): empréstimo que começou do mês passado para cá → pode ser proposta nossa → Chrome confere */
@@ -392,7 +392,7 @@ function f2Calc(f) { const nao = m => ({ ok: false, m }); if (!f || f.erro) retu
   const esp = String(f.especie || '').padStart(2, '0'), idade = +f.idade || 0; let marg = +f.margem || 0; const ddb = (String(f.ddb || '').match(/(\d{2})\/(\d{2})\/(\d{4})/) || []); const ddbT = ddb[3] ? Date.parse(ddb[3] + '-' + ddb[2] + '-' + ddb[1]) : 0; const rep = /^sim$/i.test(String(f.representante || ''));
   if (/^(87|88)$/.test(esp)) return nao('LOAS'); if (rep) return nao('representante'); if (f.situacao && f.situacao !== 'ATIVO') return nao('benefício ' + f.situacao);
   const novo = !!ddbT && Date.now() - ddbT < 90 * 864e5; if (!ddbT || (novo && !f.ddb90ok)) return nao('DDB com menos de 90 dias (ou sem DDB)');
-  let marg2 = marg; if (!(f.contratos || []).length && (+f.beneficios || 1) === 1 && !rep && !/^(94|36)$/.test(esp) && marg2 < 567.35) marg2 = 567.35; if (novo && marg2 < 25) marg2 = 567.35;   /* 12.34 */
+  let marg2 = marg; if (!(f.contratos || []).length && !(+f.margemComprometida > 0) && (+f.beneficios || 1) === 1 && !rep && !/^(94|36)$/.test(esp) && marg2 < 567.35) marg2 = 567.35; if (novo && marg2 < 25) marg2 = 567.35;   /* 12.34 */
   if (!(marg2 >= 25)) return nao('sem margem'); marg = marg2;
   if (!idade || idade > 76) return nao('idade ' + (idade || '?'));
   const nBen = +f.beneficios || 1; let ben2 = null;
