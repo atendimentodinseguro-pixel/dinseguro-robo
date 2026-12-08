@@ -89,5 +89,5 @@ async function zelRoda(env) {
   return n;
 }
 async function filaConsome(batch, env) {   /* consumidor da fila dinseguro-fila: cada mensagem é uma tarefa; erro → tenta de novo em 1 min (até o limite da fila) */
-  for (const m of batch.messages) { try { const b = m.body || {}; if (b.t === 'zel') await zelUm(env, b.r); m.ack(); } catch (e) { try { m.retry({ delaySeconds: 60 }); } catch (e2) {} } }
+  for (const m of batch.messages) { try { const b = m.body || {}; if (b.t === 'zel') await zelUm(env, b.r); else if (b.t === 'd01') await d01Um(env, b.id, b.pago); m.ack(); } catch (e) { try { m.retry({ delaySeconds: 60 }); } catch (e2) {} } }
 }
