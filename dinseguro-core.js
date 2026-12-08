@@ -9897,11 +9897,11 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
       if (QM) throw new Error('Port no Quero Mais ainda não está no robô (só Daycoval).');
       if (/^0*707$/.test(String(P.banco).replace(/\D/g, ''))) throw new Error('Daycoval não porta contrato do próprio Daycoval (707).');
       const W = (typeof unsafeWindow !== 'undefined') ? unsafeWindow : window;
-      if (!(+P.saldo > 0) || !(+P.parcelas > 0)) { const s = await W.dinsSaldoPort(f.cpf, P.contrato); const s1 = Array.isArray(s) ? s[0] : s;
+      if (!(num(P.saldo) > 0) || !(+P.parcelas > 0)) { const s = await W.dinsSaldoPort(f.cpf, P.contrato); const s1 = Array.isArray(s) ? s[0] : s;
         if (!s1 || s1.erro || !(+s1.saldo > 0)) throw new Error('Saldo devedor não calculado: ' + ((s1 && s1.erro) || 'sem resposta') + ' — avisar a Stefany.');
-        if (!(+P.saldo > 0)) P.saldo = s1.saldo; if (!(+P.parcelas > 0)) P.parcelas = s1.restantes; if (!(+P.parcela > 0)) P.parcela = s1.parcela;
+        if (!(num(P.saldo) > 0)) P.saldo = s1.saldo; if (!(+P.parcelas > 0)) P.parcelas = s1.restantes; if (!(num(P.parcela) > 0)) P.parcela = s1.parcela;
         P._saldo_calc = s1; log('Saldo calculado (igual à port C6): R$ ' + s1.saldo + ' · ' + s1.restantes + 'x de R$ ' + s1.parcela + ' a ' + s1.taxa + '% (' + s1.fonte + ')'); }
-      if (!(+P.parcela > 0)) throw new Error('Falta o valor da parcela do contrato portado');
+      if (!(num(P.parcela) > 0)) throw new Error('Falta o valor da parcela do contrato portado');
       const menu = document.querySelector('a[href*="simulacao-ofertas/simulacao"]'); if (menu && !document.querySelector('input[formcontrolname=cpf]')) { menu.click(); await sleep(3000); }
       f._soAbrir = 1; try { await simular(f); } finally { delete f._soAbrir; }
       if (f._aviso1104) log('⚠ ' + f._aviso1104, 'erro');
@@ -9909,7 +9909,7 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
       await adicionaPort1676();
       let refin = await simulaRefin1676(P);
       const refins = await lerRefin1676(); const portas = linhasModal1676('EditarTabelaPort');
-      const esc = escolhePar1676(refins, portas, +P.saldo);
+      const esc = escolhePar1676(refins, portas, num(P.saldo));
       if (!esc) throw new Error('Nenhuma tabela de refin liberada para esta port (todas R$ 0,00).');
       const M = esc.melhor; log('Tabelas liberadas: ' + esc.pares.map(x => x.chave + ' troco R$ ' + x.refin.valor + (x.comissao != null ? ' (comissão R$ ' + x.comissao + ')' : '')).join(' · ') + ' → escolhido ' + M.chave + ' por ' + esc.criterio, 'ok');
       if (port.tabela !== M.port.cod) {   // port em outra tabela → tira a oferta, troca a tabela da port e refaz o refin
@@ -9918,7 +9918,7 @@ globalThis.__dinsEntr1358 = h => { try { const A = GM_getValue('aprovado90', {})
         await adicionaPort1676(); refin = await simulaRefin1676(P);
       }
       if (!refin || refin.tabela !== M.refin.cod) { await escolheLinha1676('EditarTabelaPortComRefin', 1, M.refin.cod); refin = await esperar(() => { const x = leRes1676(partesP1676().refin); return x && x.tabela === M.refin.cod && x; }, 30000); if (!refin) throw new Error('Não consegui pôr o refin na tabela ' + M.refin.cod); }
-      const res = { cpf: f.cpf, contrato: P.contrato, bancoOrigem: P.banco, saldo: +P.saldo, parcelas: +P.parcelas, parcela: +P.parcela, port: { tabela: port.tabela, nome: port.nome, valor: port.valor }, refin: { tabela: refin.tabela, nome: refin.nome, troco: refin.valor, prazo: P.prazoRefin || 108 }, criterio: esc.criterio, comissao: M.comissao != null ? M.comissao : null, pares: esc.pares.map(x => ({ par: x.chave, port: x.port.cod, refin: x.refin.cod, troco: x.refin.valor, comissao: x.comissao != null ? x.comissao : null })), aviso1104: f._aviso1104 || '', quando: new Date().toISOString() };
+      const res = { cpf: f.cpf, contrato: P.contrato, bancoOrigem: P.banco, saldo: num(P.saldo), parcelas: +P.parcelas, parcela: num(P.parcela), port: { tabela: port.tabela, nome: port.nome, valor: port.valor }, refin: { tabela: refin.tabela, nome: refin.nome, troco: refin.valor, prazo: P.prazoRefin || 108 }, criterio: esc.criterio, comissao: M.comissao != null ? M.comissao : null, pares: esc.pares.map(x => ({ par: x.chave, port: x.port.cod, refin: x.refin.cod, troco: x.refin.valor, comissao: x.comissao != null ? x.comissao : null })), aviso1104: f._aviso1104 || '', quando: new Date().toISOString() };
       GM_setValue('dc_port_resultado', res); log('PORT ' + port.tabela + ' R$ ' + port.valor + ' + REFIN ' + refin.tabela + ' troco R$ ' + refin.valor + ' (' + (P.prazoRefin || 108) + 'x)', 'ok');
       if (!(+P.digitar === 1 && String(P.ordem_stefany || '').trim())) { res.estado = 'simulado'; GM_setValue('dc_port_resultado', res); return res; }   // padrão: só simula
       if (f._aviso1104) throw new Error('Não digito: ' + f._aviso1104);
