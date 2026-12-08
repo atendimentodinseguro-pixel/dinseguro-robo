@@ -45,6 +45,8 @@
     else if (e.type === 'checkbox' || e.type === 'radio') { e.checked = !!valor; if (valor) e.setAttribute('checked', 'checked'); else e.removeAttribute('checked'); } else { e.value = String(valor); e.setAttribute('value', String(valor)); }
     if (!semPb && alvoDe(e)) await pb(S, e); return e; }
   M.poe = poe;
-  M.clica = async (S, fim) => { const e = el(S, fim); if (!e) throw new Error('botão não achado: ' + fim); await pb(S, e); return e; };
+  /* botões do C6 (FIImageButton): o clique fica no <div id=..._dvBtn onclick="Desabilitar_FIImageButton_Com_Validacao('id', 'ctl00$...$btnX', ...)"> → o alvo é o argumento com '$' */
+  M.clica = async (S, fim) => { const id = fim.replace(/\$/g, '_'); const dv = S.d.querySelector('[id$="' + id + '_dvBtn"]'); if (dv) { const a = (String(dv.getAttribute('onclick') || '').match(/['"][^'"]*\$[^'"]*['"]/) || [])[0]; if (a) { await pb(S, dv, { alvo: a.slice(1, -1) }); return dv; } }
+    const e = S.d.querySelector('[name$="' + fim + '"]') || S.d.querySelector('a[id$="' + id + '"]') || el(S, fim); if (!e) throw new Error('botão não achado: ' + fim); await pb(S, e); return e; };
   M.txt = txt; M.num = num; M.brl = brl;
 })();
