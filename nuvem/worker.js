@@ -1533,7 +1533,7 @@ async function c6Pb(S, painel, alvo, mudar, arg) { for (const [k, v] of Object.e
 async function c6Entra(env) { const S = { jar: {}, f: new Map(), own: new Map(), rad: new Map(), sel: new Map(), pan: {}, passos: [] };
   if (!env.C6_LOGIN || !env.C6_SENHA) throw new Error('faltam C6_LOGIN / C6_SENHA no cofre da Cloudflare');
   c6Pagina(S, await c6Http(S, C6W + '/Login/AC.UI.LOGIN.aspx'));
-  if (!S.f.has('EUsuario$CAMPO') && ![...S.own.get('__page') || []].includes('EUsuario$CAMPO')) throw new Error('tela de login do C6 mudou (sem campo de usuário)');
+  if (!S.f.has('EUsuario$CAMPO') && ![...S.own.get('__page') || []].includes('EUsuario$CAMPO')) throw new Error('tela de login do C6 mudou (sem campo de usuário) url=' + String(S.url || '').split('?')[0] + ' tam=' + String(S.html || '').length + ' campos=' + [...S.f.keys()].slice(0, 15).join(',') + ' txt=' + c6wTxt(S.html).slice(0, 400));
   S.f.set('EUsuario$CAMPO', String(env.C6_LOGIN)); S.f.set('ESenha$CAMPO', String(env.C6_SENHA)); const ag = new Date(); if (S.f.has('DataConexaoRemota') && !S.f.get('DataConexaoRemota')) S.f.set('DataConexaoRemota', ag.toISOString());
   const r = await c6Posta(S, 'lnkEntrar'); const tx = c6wTxt(r.tx);
   if (/\/Login\//i.test(r.url) || !/USU[ÁA]RIO:/i.test(tx)) { const msg = (/alert\(['"]([^'"]{3,200})['"]\)/i.exec(r.tx) || [])[1] || tx.slice(0, 160); throw new Error('login do C6 não entrou: ' + c6Dec(msg)); }
