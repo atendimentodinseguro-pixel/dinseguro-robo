@@ -69,6 +69,7 @@ Você escolhe: pode pagar só a parcela normal e adiantar quando der 🤝
 Seu dinheiro já está aprovado. Vamos seguir? 😊
 ```
 (Cliente com proposta já assinada: troque a última linha por "Qualquer dúvida, é só me chamar 😊".)
+(Cliente que já aceitou e espera o link: troque a última linha por "Sua proposta de R$ {valor} já está sendo preparada 😊". Stefany 07/12/2026 21:52: pergunta de antecipar/quitar SEMPRE recebe este padrão completo, nunca frase solta.)
 
 **Ordem de envio:** manual (/inss6a) → mensagem 1 → mensagem 2 → mensagem 3 (a chamada para ação fica por último).
 
