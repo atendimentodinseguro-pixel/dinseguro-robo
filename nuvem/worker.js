@@ -1338,7 +1338,7 @@ async function zelUm(env, r) {   /* uma conversa (chamada pela fila dinseguro-fi
       if (tU && tU > tN) { await grava(ag); return; }   /* a última é do cliente: é atendimento (semRespVarre) */
       const janela = tU && ag - tU < 24 * 3600000; const desdeNos = tN ? ag - tN : 9e15;
       const tem = id => et.includes(id); const d01 = tem(ZEL_ET.d);
-      const fase = ZEL_ANDAMENTO.includes(st) ? 'andamento' : ZEL_SEM.includes(st) || tem(ZEL_ET.i) || tem(ZEL_ET.k) || tem(ZEL_ET.n07) || tem(ZEL_ET.loasI) ? 'sem' : st === ZEL_ST.link ? 'link' : (st === ZEL_ST.sim || tem(ZEL_ET.a) || d01) ? 'sim' : 'semcpf';
+      const fase = ZEL_ANDAMENTO.includes(st) ? 'andamento' : ZEL_SEM.includes(st) || tem(ZEL_ET.i) || tem(ZEL_ET.k) || tem(ZEL_ET.n07) || tem(ZEL_ET.loasI) ? 'sem' : st === ZEL_ST.link ? 'link' : (st === ZEL_ST.sim || d01 || nos.some(m => /Valor na conta|Novo Cr[ée]dito|Valor liberado|cai na (sua )?conta|parcela de R\$/i.test(String(m.mensagem || m.text || m.body || (m.message && m.message.mensagem) || '')))) ? 'sim' : 'semcpf';   /* 08/12 13:40: etiqueta 01 A sozinha (lead da base) NÃO é simulação — só vira 'sim' com o card em Simulação enviada ou com a simulação na conversa */
       let acao = '', msg = '', etq = '';
       if (fase === 'andamento') acao = '';
       else if (d01 && fase !== 'sem') acao = '';   /* Stefany 08/12 12:12: 01 D = JÁ ASSINOU. Não se pede assinatura: o acompanhamento é desbloqueio, anuência ou aguardar os 90 dias (rffRoda / f2Evolucao). O zelador NUNCA fecha nem cobra cliente 01 D — fica como fase em andamento */
