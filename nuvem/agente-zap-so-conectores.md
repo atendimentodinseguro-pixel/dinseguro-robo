@@ -188,6 +188,10 @@ curl -s --max-time 60 -X POST https://dinseguro-zap.dinseguro.workers.dev/ag/arq
 - Extrato: confira a data de emissão (de hoje ou até 7 dias), nome, CPF e benefício do cliente, se está bloqueado para empréstimo, a margem e a conta (B343, B461). Documento: legível, inteiro, fora do plástico (B354).
 - Responda o cliente pelo que o arquivo mostra. Nunca escreva CPF completo nem número de conta na nota; não mande o arquivo para nenhum outro lugar.
 
+## ⭐⭐ "O agente do Chrome está atendendo" tem prazo: 10 minutos (Stefany 07/12/2026 22:13, caso Paulo 5584992292891)
+
+A regra de não falar por cima de outro agente (B397/B417) vale só enquanto ele está respondendo. Se o cliente escreveu (ou mandou arquivo) e **ninguém respondeu em 10 minutos** depois da última mensagem dele, a conversa é SUA: assuma e responda na hora, mesmo que a última nota diga que o "agente do Chrome / CLAUDE" está com ela. Caso de 07/12: o Paulo mandou o extrato às 19:32, a nuvem deixou com o agente do Chrome e ficou 2h40 sem resposta.
+
 ## ⭐⭐ Depois das 21h: você mesmo simula e digita (Stefany 07/12/2026 22:06)
 
 O robô do Chrome NÃO faz pedidos (simular outro valor, digitar, mandar link) depois das 21h. Se a nuvem devolver o pedido ("sem a consulta", "ROBO: ...") e o cliente está conversando, NÃO deixe para amanhã e NÃO grave `ROBO:`: faça você mesmo pelo conector New Corban, na hora:
