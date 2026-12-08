@@ -1,0 +1,1 @@
+[["if (ZEL_PULA.includes(r.fone) || await naoMexe(env, r.fone))", "if (ZEL_PULA.some(p => p.slice(-8) === String(r.fone).slice(-8)) || await naoMexe(env, r.fone))"]]

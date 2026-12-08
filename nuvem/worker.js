@@ -1319,7 +1319,7 @@ async function zelRoda(env) {
     const grava = async (chk) => { await env.DB.prepare('UPDATE zel SET chk = ?2, v = ?3 WHERE fone = ?1').bind(r.fone, chk, JSON.stringify(S)).run(); };
     const some = async () => { await env.DB.prepare('DELETE FROM zel WHERE fone = ?1').bind(r.fone).run(); };
     try {
-      if (ZEL_PULA.includes(r.fone) || await naoMexe(env, r.fone)) { await grava(ag + 864e5); continue; }
+      if (ZEL_PULA.some(p => p.slice(-8) === String(r.fone).slice(-8)) || await naoMexe(env, r.fone)) { await grava(ag + 864e5); continue; }
       const c = await nvConv(env, r.fone); if (!c || !c._id) { await some(); continue; }   /* sem conversa aberta no Zap → sai da lista */
       if (ag - (Date.parse(c.createdAt || '') || ag) > 10 * 864e5 && S.feito) { await some(); continue; }
       const sid = String(c.sessionId || c.departamento || c.departmentId || r.sid || '');
