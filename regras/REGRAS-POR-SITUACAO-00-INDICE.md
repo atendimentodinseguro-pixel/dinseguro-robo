@@ -467,7 +467,7 @@
 | B459 | 188. ⛔⛔ **"NÃO CONSIGO AGORA" COM O LINK NA MÃO** — responder na hora + 2 horários + retorno marcado; nunca calado… | 04, 06, 12 |
 | B465 | ⛔⛔ PRIORIDADE 02 — SEMPRE TENTAR O MÁXIMO ANTES DO VALOR PEDIDO (máximo → régua → pedido; a cada pedido, em cada dia)… | 01, 04 |
 | B466 | ⭐⭐ PEQUENO AJUSTE NO VALOR (até 2%, mesma parcela e prazo, já aceitou) → avisa e manda o link, sem simular de novo | 01, 05 |
-| B467 | ⛔⛔ ASSINOU (benefício com 91+ dias) → parabéns + desbloqueio padrão (linha + dsg25a + dsg25) NA HORA, sem esperar o banco | 01, 07 |
+| B467 | ⛔⛔ ASSINOU E APROVOU (benefício com 91+ dias) → parabéns + desbloqueio padrão (linha + dsg25a + dsg25) NA HORA, sem esperar o banco devolver "bloqueado" (ajustada em 08/12 18:47: ajuda com desbloqueio só para quem assinou E foi aprovado) | 01, 07 |
 | B468 | ⛔ SEM FLASH NO SÁBADO E NO DOMINGO (robô 16.14 e nuvem) | 01, 11 |
 | B469 | ⭐⭐ DOCUMENTO "NÃO ASSINA"/ANALFABETO (C6 AJUSTAR FORM PLUS) → pedir documento mais antigo com assinatura; só sem nenhum → retorno de analfabeto | 01, 05, 06 |
 | B470 | ❌ REVOGADA 05/12 20:14 → nome OFICIAL sempre. (Antes: NOME NA SAUDAÇÃO: nome do WhatsApp dentro do oficial (Marcia/Cleomarcia) → o do WhatsApp; senão o oficial | 01, 04 |
@@ -475,3 +475,4 @@
 - B472 (05/12 20:15) canal do retorno = onde o cliente escreveu por último (Zap ou Botmaker); olhar os dois antes de dizer que a janela fechou. Nuvem: AC_CANAL (acompanhamento) + retorno guardado do Botmaker descartado se já foi dado no Zap.
 - B473 (05/12 20:32) Zap: 1º contato sem CPF → simulação padrão (robô 8.46) pela nuvem; CPF só depois da resposta. Chave F2_SIMPAD.
 - B474 (06/12 10:37) leitura das regras pelo agente em camadas: RESPOSTA-RAPIDA + REGRAS-ESSENCIAIS-AGENTE (todas as ⛔ do 01 e do 09, uma linha cada) sempre; o resto só quando o caso pede (busca por palavra + situação).
+- (08/12 18:47) ajuda com desbloqueio (padrão dsg25a + dsg25, passo a passo, senha gov.br, biometria, horário com profissional) só para quem JÁ ASSINOU E JÁ FOI APROVADO pelo banco; não assinou → link e assinatura primeiro; assinou em análise → parabéns sem desbloqueio. Texto em RESPOSTA-RAPIDA-AGENTE, 01 e 07.
