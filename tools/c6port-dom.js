@@ -67,4 +67,31 @@
       W.__c6portRes = out; return out;
     } catch (e) { const out = { ok: 0, erro: String((e && e.message) || e), tempos: TT }; W.__c6portRes = out; return out; }
   };
+
+  /* GRAVAR (Stefany 07/12 22:25 "quero a proposta do israel digitada no c6 toda pelo robo e envio do link pelo robo" + 22:27 "Vai ser na tabela especial").
+     Marca a port e o refin pedidos (mesma família), confere o troco e clica Gravar. Alertas do C6 são capturados (não travam a aba). */
+  W.dinsC6PortGravar = async o => {
+    const TT = [], T0 = Date.now(); const mk = n => TT.push(n + ' ' + ((Date.now() - T0) / 1000).toFixed(1) + 's');
+    const alertas = []; const a0 = W.alert, c0 = W.confirm; W.alert = m => { alertas.push(String(m)); }; W.confirm = m => { alertas.push('confirm: ' + m); return true; };
+    try {
+      const SP = 'UcSimulacaoSnt_FIJanela1_FIJanelaPanel1_', RP = 'UcSimulacaoSntRefinPortabilidade_FIJanela1_FIJanelaPanel1_';
+      const GP = 'JnSimulacao_' + SP + 'grdCondicoes', GR = 'JnRefinRenegPortabilidade_' + RP + 'grdCondicoes';
+      for (const t of grade(GP)) { const quer = t.cod === String(o.port); if (t.marcada !== quer) await clica(() => q('#' + t.ckId), 40000); }
+      if (!grade(GP).some(t => t.cod === String(o.port) && t.marcada)) throw new Error('tabela de port ' + o.port + ' não ficou marcada'); mk('port ' + o.port);
+      await btn(RP + 'UcBtnCalc_btnCalcular', 120000); await ate(() => grade(GR).length, 20000);
+      const rr = grade(GR).find(t => t.cod === String(o.refin)); if (!rr) throw new Error('tabela de refin ' + o.refin + ' não apareceu');
+      if (fam(rr.nome) !== fam((grade(GP).find(t => t.cod === String(o.port)) || {}).nome)) throw new Error('refin ' + o.refin + ' não é da mesma família da port');
+      if (o.trocoMin && rr.cliente + 0.01 < +o.trocoMin) throw new Error('troco caiu para ' + brl(rr.cliente) + ' (esperado ' + brl(o.trocoMin) + ')');
+      for (const t of grade(GR)) { const quer = t.cod === String(o.refin); if (t.marcada !== quer) await clica(() => q('#' + t.ckId), 40000); }
+      if (!grade(GR).some(t => t.cod === String(o.refin) && t.marcada)) throw new Error('tabela de refin ' + o.refin + ' não ficou marcada'); mk('refin ' + o.refin + ' troco ' + brl(rr.cliente));
+      if (!o.gravar) return { ok: 1, pronto: 1, gravado: false, troco: rr.cliente, tempos: TT };
+      await btn('JnBotoes_UcBotoes_btnGravar', 180000); mk('gravar');
+      await esp(2500);
+      const txt0 = document.body.innerText; const nums = [...new Set((txt0.match(/\b98\d{7}\b/g) || []))];
+      const msgs = [...document.querySelectorAll('[id*="lblMensagem"],[id*="Mensagem"],[class*="erro"],[class*="Erro"],.validation-summary-errors')].map(e => e.innerText.trim()).filter(Boolean).slice(0, 6);
+      const out = { ok: nums.length ? 1 : 0, gravado: !!nums.length, propostas: nums, alertas, msgs, troco: rr.cliente, tempos: TT, url: location.pathname };
+      W.__c6gravRes = out; return out;
+    } catch (e) { const out = { ok: 0, erro: String((e && e.message) || e), alertas, tempos: TT }; W.__c6gravRes = out; return out; }
+    finally { setTimeout(() => { W.alert = a0; W.confirm = c0; }, 60000); }
+  };
 })();
