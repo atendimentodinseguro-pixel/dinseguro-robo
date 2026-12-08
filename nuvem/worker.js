@@ -1291,7 +1291,7 @@ async function rptRoda(env) { if (String(env.F2_RPT || '1') === '0' || !env.DB |
      · sem CPF → 01 C + fecha;
      · pendência "precisa de agente" → classifica pela fase e fecha, igual aos outros.
    - Só das 8h às 21h; nunca 2 mensagens nossas em menos de 1 h; cliente que escreveu por último → não mexe (é atendimento, o semRespVarre cuida).
-   Chave ZEL: 'teste' (padrão) = só anota o que faria (kv zelp:<fone>), sem mandar nem fechar · '1' = faz · '0' = desliga. */
+   Chave ZEL: '1' (padrão, Stefany 08/12 12:13 "quero tudo funcionando agora") = faz · 'teste' = só anota o que faria (kv zelp:<fone>) · '0' = desliga. */
 const ZEL_ST = { chegou: '6b0b477be2fe0358135f1ea1', cpf: '6b0b477be2fe0358135f1ea2', sim: '6b0b477be2fe0358135f1ea3', link: '6b0b477be2fe0358135f1ea4', assinou: '6b0b477be2fe0358135f1ea5', desbl: '6b0b477be2fe0358135f1ea6', aprov: '6b129d277a7e57aaf97cea7f', pago: '6b0b477be2fe0358135f1ea7', sem: '6b0b477be2fe0358135f1ea8', desistiu: '6b0b477be2fe0358135f1ea9', j01: '6b12a265c28272a1284a2621', n07: '6b12a1ba60f7f50aa636753b', bnf: '6b12a0c7fb23a28b5a3d9853' };
 const ZEL_ET = { a: '6a43c01103ff79b4de767ef9', c: '6b08ec6a9af207d3eee3dabe', d: '6b08ec6a6cadf2616f61e8eb', i: '6a43bfc737dcd38f1bb54e56', k: '6b08ec6b4e1fb1a52dfa6957', n07: '6a43c00537dcd38f1bb54e56', loasI: '6a441177430d92a15e950623', sair: '6a2b1ae8c7be57bca35905bc', sair2: '6a357976d418166b8644a8ac' };
 const ZEL_ANDAMENTO = [ZEL_ST.assinou, ZEL_ST.desbl, ZEL_ST.aprov, ZEL_ST.pago, ZEL_ST.j01];
@@ -1308,7 +1308,7 @@ async function zelDb(env) { if (!env.DB) return false; await env.DB.prepare('CRE
 async function zelMarca(env, fone, sid) { try { const f = String(fone || '').replace(/\D/g, ''); if (!/^55\d{10,11}$/.test(f) || /^bm:/.test(String(sid || '')) || !(await zelDb(env))) return; await env.DB.prepare("INSERT INTO zel (fone, sid, t, chk, v) VALUES (?1, ?2, ?3, 0, '{}') ON CONFLICT(fone) DO UPDATE SET sid = CASE WHEN ?2 <> '' THEN ?2 ELSE sid END").bind(f, String(sid || ''), Date.now()).run(); } catch (e) {} }
 async function zelSemeia(env) { try { if ((await kvGet1438(env, 'zel_semeado')) === '1') return; const rs = ((await env.DB.prepare('SELECT fone, v FROM f2 WHERE t > ?1 LIMIT 400').bind(Date.now() - 7 * 864e5).all()).results) || []; for (const r of rs) { let P = {}; try { P = JSON.parse(r.v || '{}'); } catch (e) {} await zelMarca(env, P.fEnvio || r.fone, P.sid || ''); } try { const r2 = ((await env.DB.prepare('SELECT fone FROM semresp').all()).results) || []; for (const r of r2) await zelMarca(env, r.fone, ''); } catch (e) {} await kvPut1438(env, 'zel_semeado', '1'); } catch (e) {} }
 async function zelRoda(env) {
-  const modo = String(env.ZEL || 'teste'); if (modo === '0' || !(await zelDb(env))) return 0;
+  const modo = String(env.ZEL || '1'); if (modo === '0' || !(await zelDb(env))) return 0;
   const ag = Date.now(), hh = horaBR(); if (hh < 8 || hh >= 21) return 0;
   const ult = Number((await kvGet1438(env, 'zel_t')) || 0); if (ag - ult < 5 * 60000) return 0; await kvPut1438(env, 'zel_t', String(ag));
   await zelSemeia(env);
