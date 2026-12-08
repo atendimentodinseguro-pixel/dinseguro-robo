@@ -1310,25 +1310,25 @@ async function zelSemeia(env) { try { if ((await kvGet1438(env, 'zel_semeado')) 
 async function zelRoda(env) {
   const modo = String(env.ZEL || '1'); if (modo === '0' || !(await zelDb(env))) return 0;
   const ag = Date.now(), hh = horaBR(); if (hh < 8 || hh >= 21) return 0;
-  const ult = Number((await kvGet1438(env, 'zel_t')) || 0); if (ag - ult < 3 * 60000) return 0; await kvPut1438(env, 'zel_t', String(ag));   /* Stefany 08/12 12:23: mais rápido — 15 conversas a cada 3 min */
+  const ult = Number((await kvGet1438(env, 'zel_t')) || 0); if (ag - ult < 2 * 60000) return 0; await kvPut1438(env, 'zel_t', String(ag));   /* LARGA ESCALA (Stefany 08/12 12:24 'mais de 1000 por hora'; plano Workers Paid 12:28): até 60 conversas a cada 2 min, 10 em paralelo (~1.800/h) */
   await zelSemeia(env);
-  const rs = ((await env.DB.prepare('SELECT fone, sid, v FROM zel WHERE chk < ?1 ORDER BY chk LIMIT 15').bind(ag - 50 * 60000).all()).results) || [];
+  const rs = ((await env.DB.prepare('SELECT fone, sid, v FROM zel WHERE chk < ?1 ORDER BY chk LIMIT ' + Math.max(1, Math.min(200, +(env.ZEL_LOTE || 60)))).bind(ag - 50 * 60000).all()).results) || [];
   let n = 0; const T = m => Date.parse(m && m.createdAt) || 0;
-  for (const r of rs) {
+  const um = async (r) => {
     let S = {}; try { S = JSON.parse(r.v || '{}') || {}; } catch (e) { S = {}; }
     const grava = async (chk) => { await env.DB.prepare('UPDATE zel SET chk = ?2, v = ?3 WHERE fone = ?1').bind(r.fone, chk, JSON.stringify(S)).run(); };
     const some = async () => { await env.DB.prepare('DELETE FROM zel WHERE fone = ?1').bind(r.fone).run(); };
     try {
-      if (ZEL_PULA.some(p => p.slice(-8) === String(r.fone).slice(-8)) || await naoMexe(env, r.fone)) { await grava(ag + 864e5); continue; }
-      const c = await nvConv(env, r.fone); if (!c || !c._id) { await some(); continue; }   /* sem conversa aberta no Zap → sai da lista */
-      if (ag - (Date.parse(c.createdAt || '') || ag) > 10 * 864e5 && S.feito) { await some(); continue; }
+      if (ZEL_PULA.some(p => p.slice(-8) === String(r.fone).slice(-8)) || await naoMexe(env, r.fone)) { await grava(ag + 864e5); return; }
+      const c = await nvConv(env, r.fone); if (!c || !c._id) { await some(); return; }   /* sem conversa aberta no Zap → sai da lista */
+      if (ag - (Date.parse(c.createdAt || '') || ag) > 10 * 864e5 && S.feito) { await some(); return; }
       const sid = String(c.sessionId || c.departamento || c.departmentId || r.sid || '');
       const et = (c.etiquetas || c.labels || []).map(e => String((e && e._id) || e)); const st = String(c.stageId || (c.card && c.card.stageId) || '');
-      const g = await zrGet(env, '/api/v2/conversations/' + c._id + '/messages'); if (!g || g.http !== 200 || !g.j) { await grava(ag); continue; }
+      const g = await zrGet(env, '/api/v2/conversations/' + c._id + '/messages'); if (!g || g.http !== 200 || !g.j) { await grava(ag); return; }
       const ms = (g.j.messages || []).filter(m => m && !m.isRemoved).sort((a, b) => T(a) - T(b));
       const us = ms.filter(m => m.autor === 'usuario'); const nos = ms.filter(m => !['usuario', 'system', 'comentario'].includes(m.autor));
       const tU = us.length ? T(us[us.length - 1]) : 0, tN = nos.length ? T(nos[nos.length - 1]) : 0;
-      if (tU && tU > tN) { await grava(ag); continue; }   /* a última é do cliente: é atendimento (semRespVarre) */
+      if (tU && tU > tN) { await grava(ag); return; }   /* a última é do cliente: é atendimento (semRespVarre) */
       const janela = tU && ag - tU < 24 * 3600000; const desdeNos = tN ? ag - tN : 9e15;
       const tem = id => et.includes(id); const d01 = tem(ZEL_ET.d);
       const fase = ZEL_ANDAMENTO.includes(st) ? 'andamento' : ZEL_SEM.includes(st) || tem(ZEL_ET.i) || tem(ZEL_ET.k) || tem(ZEL_ET.n07) || tem(ZEL_ET.loasI) ? 'sem' : st === ZEL_ST.link ? 'link' : (st === ZEL_ST.sim || tem(ZEL_ET.a) || d01) ? 'sim' : 'semcpf';
@@ -1344,19 +1344,20 @@ async function zelRoda(env) {
         else if (!S.s2 && zelDia(S.s1) !== zelDia(ag) && hh >= 8 && hh < 17)   /* Stefany 08/12 12:17: atrasou → sai até as 17h */ { acao = 'toque'; msg = ZEL_TX.s2(); S.prox = 's2'; }
         else if (S.s2 && S.s2 > tU && ag - S.s2 >= 2 * 3600000) { acao = 'fechar'; msg = ZEL_TX.fim(); etq = d01 || tem(ZEL_ET.a) ? '' : ZEL_ET.a; }
       }
-      if (!acao) { await grava(ag); continue; }
+      if (!acao) { await grava(ag); return; }
       const resumo = (acao === 'toque' ? 'TOQUE ' + S.prox : 'FECHAR') + ' · fase ' + fase + ' · janela ' + (janela ? 'aberta' : 'fechada') + (etq ? ' · etiqueta ' + etq.slice(-4) : '') + (msg ? ' · msg "' + msg.slice(0, 40) + '"' : '');
-      if (modo !== '1') { await kvPut1438(env, 'zelp:' + r.fone, JSON.stringify({ t: ag, a: resumo }), { expirationTtl: 2 * 86400 }); await grava(ag + 3 * 3600000); n++; continue; }
+      if (modo !== '1') { await kvPut1438(env, 'zelp:' + r.fone, JSON.stringify({ t: ag, a: resumo }), { expirationTtl: 2 * 86400 }); await grava(ag + 3 * 3600000); n++; return; }
       const quem = { sid, conv: String(c._id), fone: r.fone, fEnvio: r.fone };
-      if (msg) { const rr = await zrEnvia(env, sid, r.fone, msg); if (!rr || !rr.ok) { await log(env, 'zel', r.fone.slice(-4) + ' mensagem não saiu (' + (rr && rr.http) + ')'); await grava(ag); continue; } }
-      if (acao === 'toque') { S[S.prox] = ag; delete S.prox; await grava(ag); try { await nvNota(env, quem, 'FOLLOW-UP da nuvem (' + (S.s2 ? 'último toque' : '1º toque') + '): "' + msg.slice(0, 60) + '…"'); } catch (e) {} n++; continue; }
+      if (msg) { const rr = await zrEnvia(env, sid, r.fone, msg); if (!rr || !rr.ok) { await log(env, 'zel', r.fone.slice(-4) + ' mensagem não saiu (' + (rr && rr.http) + ')'); await grava(ag); return; } }
+      if (acao === 'toque') { S[S.prox] = ag; delete S.prox; await grava(ag); try { await nvNota(env, quem, 'FOLLOW-UP da nuvem (' + (S.s2 ? 'último toque' : '1º toque') + '): "' + msg.slice(0, 60) + '…"'); } catch (e) {} n++; return; }
       let e1 = '-', e2 = '?'; if (etq) { try { e1 = await zrApi(env, '/api/vincular_etiquetas', { chatId: r.fone, labels_to_add: [etq], labels_to_remove: [] }, quem); } catch (e) { e1 = 'erro'; } }
       try { await nvNota(env, quem, 'ZELADOR: ' + (janela ? 'follow-ups terminados sem resposta' : 'janela de 24 h fechada') + ' · fase ' + fase + (etq ? ' · etiqueta colocada' : '') + ' · conversa encerrada pela nuvem'); } catch (e) {}
       try { e2 = await zrApi(env, '/api/conversa/encerrar', { chatId: r.fone }, quem); } catch (e) { e2 = 'erro'; }
       await log(env, 'zel', r.fone.slice(-4) + ' ' + resumo + ' · etiqueta ' + e1 + ' · encerrar ' + e2);
       S.feito = ag; await some(); n++;
     } catch (e) { try { await grava(ag); } catch (e2) {} }
-  }
+  };
+  for (let k = 0; k < rs.length; k += 10) await Promise.all(rs.slice(k, k + 10).map(r => um(r).catch(() => {})));
   return n;
 }
 
