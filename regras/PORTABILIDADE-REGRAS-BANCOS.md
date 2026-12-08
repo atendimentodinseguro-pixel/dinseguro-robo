@@ -20,6 +20,12 @@ Só então simular, e só nos bancos que passaram.
   Vale o menor entre o cálculo e **1,83%**. Contrato portado acima de 1,80% → teto **1,84%**.
 - Escolher a tabela de refin **mais alta que cabe no teto** (maior comissão). Tabela acima do teto o banco recusa (Quali: "taxa do refinanciamento acima da máxima permitida"; FACTA: "taxa ponderada superior a 1,85%").
 
+## 2b. Escolha da tabela: o REFIN decide, a port acompanha (Stefany 08/12 20:01–20:04)
+1. Simular a port e abrir as tabelas do **refin da port**: ver quais liberam para o cliente (as que passam do teto de taxa vêm zeradas) e até qual taxa o refin foi.
+2. Entre as que liberaram, escolher pela **melhor condição comercial**: comissão da port (bruto, sobre o saldo portado) + comissão do refin (líquido, sobre o troco), pela tabela de comissões atual.
+3. **Voltar na port e selecionar a tabela da MESMA condição do refin** (mesmo número/nomenclatura). Daycoval e Quero Mais: port "INSS PORTAB N TABELAO DIG AOL" com refin "RFN - INSS N PORTAB DIG AOL" (N = 1, 2, 3, 4, 10K 5, 15K 6, 20K 7, 50K 8). Port e refin de números diferentes não pode.
+4. Daycoval/Quero Mais no portal: Simulação de Ofertas → CPF → matrícula → Empréstimo Consignado → aba "Port + Refin de Port" → banco, contrato, parcelas em aberto, parcela, saldo → simular → Adicionar oferta → aviso "cadastrar refinanciamento de portabilidade" → refin 108x → Editar Tabela. Proposta só nasce em "Cadastrar proposta" (no Resumo).
+
 ## 3. Bancos que a Dinseguro usa (resumo)
 | Banco | Não porta | Parcelas pagas mínimas | Outros mínimos |
 |---|---|---|---|
