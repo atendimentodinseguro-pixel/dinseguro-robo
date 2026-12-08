@@ -16,13 +16,13 @@
   M.abre = abre;
   const el = (S, fim) => S.d.querySelector('[name$="' + fim + '"]') || S.d.querySelector('[id$="' + fim.replace(/\$/g, '_') + '"]');
   M.el = el;
-  function alvoDe(e) { const a = String(e.getAttribute('onchange') || '') + ' ' + String(e.getAttribute('onclick') || '') + ' ' + String(e.getAttribute('href') || ''); const m = /__doPostBack\(\\?['"]([^'"\\]+)\\?['"]/.exec(a); return m ? m[1] : ''; }
+  function alvoDe(e) { const a = String(e.getAttribute('onchange') || '') + ' ' + String(e.getAttribute('onclick') || '') + ' ' + String(e.getAttribute('href') || ''); const m = /__doPostBack\(\\?['"]([^'"\\]+)\\?['"]/.exec(a) || /PostBackOptions\(\s*(?:&quot;|["'])([^"'&]+)/.exec(a); return m ? m[1] : ''; }
   function painelDe(S, e) { for (let n = e; n && n.getAttribute; n = n.parentElement) { const id = n.id; if (id) { const p = S.pan.find(x => x.replace(/\$/g, '_') === id); if (p) return p; } } return 'ctl00$Cph$UpdatePanel2'; }
   /* postback assíncrono a partir de um campo (ou de um alvo dado) */
   async function pb(S, e, op) {
     op = op || {}; const fd = new FormData(S.f); let alvo = op.alvo || '', painel = op.painel || '';
     if (e) { const tp = String(e.getAttribute('type') || '').toLowerCase(); if (!alvo && (tp === 'submit' || tp === 'image' || (e.tagName === 'INPUT' && tp === 'button' && !alvoDe(e)))) { fd.set(e.name, e.value || ''); painel = painel || painelDe(S, e); fd.set('ctl00$ToolkitScriptManager1', painel + '|' + e.name); fd.set('__EVENTTARGET', ''); }
-      else { alvo = alvo || alvoDe(e) || e.name; painel = painel || painelDe(S, e); } }
+      else { alvo = alvo || alvoDe(e) || e.name || ''; if (!alvo) throw new Error('não achei o alvo do clique em ' + (e.id || e.tagName)); painel = painel || painelDe(S, e); } }
     if (alvo) { fd.set('ctl00$ToolkitScriptManager1', (painel || 'ctl00$Cph$UpdatePanel2') + '|' + alvo); fd.set('__EVENTTARGET', alvo); }
     fd.set('__EVENTARGUMENT', op.arg || ''); fd.set('__ASYNCPOST', 'true');
     const r = await fetch(S.acao, { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8', 'X-MicrosoftAjax': 'Delta=true', 'X-Requested-With': 'XMLHttpRequest' }, body: new URLSearchParams(fd).toString() });
