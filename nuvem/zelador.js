@@ -63,7 +63,7 @@ async function zelRoda(env) {
       else if (fase === 'semcpf') { if (desdeNos >= 2 * 3600000) { acao = 'fechar'; msg = ZEL_TX.fim(); etq = tem(ZEL_ET.c) ? '' : ZEL_ET.c; } }
       else if (fase === 'sim') {
         if (!S.s1 || S.s1 < tU) { acao = 'toque'; msg = ZEL_TX.s1(); S.prox = 's1'; }
-        else if (!S.s2 && zelDia(S.s1) !== zelDia(ag) && hh >= 8 && hh < 12) { acao = 'toque'; msg = ZEL_TX.s2(); S.prox = 's2'; }
+        else if (!S.s2 && zelDia(S.s1) !== zelDia(ag) && hh >= 8 && hh < 17)   /* Stefany 08/12 12:17: atrasou → sai até as 17h */ { acao = 'toque'; msg = ZEL_TX.s2(); S.prox = 's2'; }
         else if (S.s2 && S.s2 > tU && ag - S.s2 >= 2 * 3600000) { acao = 'fechar'; msg = ZEL_TX.fim(); etq = d01 || tem(ZEL_ET.a) ? '' : ZEL_ET.a; }
       }
       if (!acao) { await grava(ag); continue; }
