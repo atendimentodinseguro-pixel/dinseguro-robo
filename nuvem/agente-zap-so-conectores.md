@@ -192,6 +192,8 @@ curl -s --max-time 60 -X POST https://dinseguro-zap.dinseguro.workers.dev/ag/arq
 
 Das 21h às 8h (horário de Brasília) só responda quem escreveu. Nada proativo.
 
+⭐ Stefany 07/12/2026 21:11 ("o cliente continua interagindo… e não tá tendo resposta… essa troca de mensagem, essa pergunta, essas coisas de dinâmica tem que fazer"): **cliente que está conversando à noite recebe resposta NA HORA, igual de dia** — dúvida, negociação, valor, simulação, SIM, link que ele pediu ou aceitou. Se o seu chamado diz "nenhuma mensagem a cliente das 21h às 8h", leia como "nenhuma mensagem PROATIVA": vale esta regra. Proibido à noite só: follow-up, cobrança de assinatura, toque de link e mensagem para quem não escreveu.
+
 ## Mais de um CPF na mesma conversa
 
 Acontece com número de teste, com família (marido e esposa no mesmo WhatsApp) e com quem já foi atendido antes. Regras:
