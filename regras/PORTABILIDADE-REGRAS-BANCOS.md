@@ -7,7 +7,7 @@ Para cada contrato que o cliente quer portar, nesta ordem:
 1. **Banco de origem na lista "não porta" do banco de destino** → esse banco não serve para esse contrato. Não simular.
 2. **Parcelas pagas** do contrato abaixo do mínimo do banco para aquela origem → não serve. "Acima de 12" = 13 ou mais.
 3. **Dias desde a data do contrato** abaixo do pedido (ex.: Quali: 360 dias para PAN, Daycoval, Facta e C6; 30 dias para os demais) → não serve.
-4. Mesmo banco de origem e destino não é portabilidade (é refin do próprio banco).
+4. ⛔ **O banco nunca porta contrato dele mesmo** (nem do mesmo grupo: Daycoval e Quero Mais). Contrato do próprio banco é refin no próprio banco, não portabilidade (Stefany 08/12 19:52).
 5. Saldo, parcela e troco abaixo do mínimo do banco → não serve.
 6. Origem que a tabela não cita para o banco e sem regra de "demais" (Daycoval e Quero Mais) → perguntar à Stefany.
 
@@ -29,7 +29,7 @@ Só então simular, e só nos bancos que passaram.
 | **Daycoval** | Alfa, Safra, C6, Master, Inbursa | FACTA 24 · NBC 24 · Agibank 15 · PAN 12 · QI ("QUA") 12 · BRB 12 · demais: a tabela não diz | sem port pura · parcela R$ 20 · troco 2% ou R$ 100 · unifica até 3 contratos no refin |
 | **Quero Mais** | C6, Safra, Alfa, Master, Inbursa | iguais ao Daycoval + Itaú 12 · Pine 6 | iguais ao Daycoval |
 | **Happy** | QI Tech, Pine, Inbursa, Paraná, Paulista | C6, Facta, PAN acima de 12 · demais 0 | saldo port+refin R$ 3.000 · troco R$ 100 |
-| **Paraná Banco** | nenhum (porta todos da CIP) | Agibank e Inbursa acima de 13 · C6 acima de 25 · demais 0 | parcela R$ 120 · troco R$ 100 |
+| **Paraná Banco** | contratos do próprio Paraná (porta os demais da CIP) | Agibank e Inbursa acima de 13 · C6 acima de 25 · demais 0 | parcela R$ 120 · troco R$ 100 |
 
 Os outros bancos da tabela (Acredito, Banrisul, Consig360 BRB, Diga, Digio, Easy Cred, iCred, Nossa Fintech, RedConsig BRB, Red Bank) estão no JSON.
 
