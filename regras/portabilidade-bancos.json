@@ -1,0 +1,155 @@
+{
+  "_sobre": "Regras de portabilidade INSS por banco — fonte única para agente, robô e nuvem. Origem: tabela 'PORTABILIDADE INSS | REGRAS E ACORDOS' da ConsiGo Negócios (pág. 1 de 12.11.26; pág. 2 de 31.08.26; pág. 3 sem data), enviada pela Stefany em 08/12/2026 19:47. Valores em R$. 'pagas' = parcelas pagas mínimas do contrato de origem para o banco portar. 'nao_porta' = bancos de origem que o banco NÃO compra. Quando a tabela fala em dias, vai em 'dias'.",
+  "_atualizado": "2026-12-08",
+  "regras_gerais": {
+    "refin_prazo": "108x sempre; só menos se o banco não aceitar pela idade (Stefany 08/12 19:08)",
+    "taxa_maxima_refin": {
+      "fonte": "comunicado repassado pelo Rômulo em 08/12 19:16 (regra Bacen, vigente desde 07/12)",
+      "formula": "(parcelas_portadas x taxa_do_contrato_portado + (prazo_refin - parcelas_portadas) x 2,35) / prazo_refin, só 2 casas sem arredondar",
+      "teto": "menor entre o cálculo e 1,83%; se a taxa do contrato portado passar de 1,80%, o teto é 1,84%"
+    },
+    "digitacao": "Portabilidade ainda está em ajuste: só simular. Digitar só com ordem expressa da Stefany (08/12 18:13). C6 só com o OK dela."
+  },
+  "bancos": {
+    "FACTA": {
+      "data": "31.08.26",
+      "port_pura": true, "saldo_min": null, "ticket_min": null, "parcela_min_refin_port": 50, "troco_min": 100,
+      "unifica_parcelas": false, "agrega_margem": "no refin", "margem_negativa": true, "margem_zerada": true, "reduz_parcela": true,
+      "nao_porta": ["Paulista (contrato originado pela Facta)", "Zema (contrato originado pela Facta)", "Inbursa", "BRB (contrato originado pela Facta)", "Pine", "Socicred", "NBC"],
+      "pagas": { "Agibank": 15, "BMG": 12, "C6": 12, "QI": 12, "Daycoval": 24, "PAN": 30, "Paraná": 15, "BRB": 0, "Santander/Olé": 12, "demais": 0 },
+      "obs": "BRB com 0 pagas desde que o contrato não seja cedido da Facta. Segue a Autorregulação."
+    },
+    "C6": {
+      "data": "12.11.26",
+      "port_pura": true, "saldo_min": 2000, "ticket_min": null, "parcela_min": null, "troco_min_refin": 50,
+      "unifica_parcelas": false, "agrega_margem": "no refin", "reduz_parcela": true, "margem_negativa": "sim, enquadra na port", "margem_zerada": true,
+      "nao_porta": ["Daycoval", "Agibank", "Inbursa", "BRB", "Safra"],
+      "pagas": { "PAN": 37, "Paraná": 12, "originacao_propria": 0, "originacao_corban": 12, "demais": 12 },
+      "dias": { "originacao_corban": 360 },
+      "obs": "Originação própria: 0 pagas. Originação por correspondente: 12 pagas ou 360 dias. Segue a Autorregulação."
+    },
+    "QUALI": {
+      "data": "sem data",
+      "port_pura": true, "saldo_min_port_refin": 2000, "saldo_min_port_pura": 8000, "parcela_min_port_refin": 50, "troco_min": "a partir de 2% do endividamento ou R$ 100",
+      "unifica_parcelas": false, "agrega_margem": false, "margem_negativa": "sim, pode abater na port e no refin da port", "margem_zerada": true, "reduz_parcela": true,
+      "nao_porta": ["Inbursa (012)", "Alfa (025)", "Banco do Sergipe / Est. de SE (047)", "Bradescard (063)", "Topázio (082)", "Original (212)", "Master (243)", "ABC Brasil (246)", "Paraná Banco (254)", "Senff (276)", "CCB Brasil (320)", "QI (329)", "Bari (330)", "ALS CFI (349)", "Zema CFI (359)", "Bradesco Financiamentos (394)", "Crediare (429)", "Industrial do Brasil (604)", "Paulista (611)", "Pine (643)", "Digimais (654)"],
+      "pagas": { "demais": 0 },
+      "dias": { "PAN": 360, "Daycoval": 360, "Facta": 360, "C6": 360, "demais_min_dias_do_contrato": 30 },
+      "obs": "PAN, Daycoval, Facta e C6: 360 dias da data do contrato. Demais: 0 pagas, com no mínimo 30 dias do contrato de origem."
+    },
+    "DAYCOVAL": {
+      "data": "12.11.26",
+      "port_pura": false, "saldo_min": null, "parcela_min": 20, "troco_min": "2% ou R$ 100 (o que for maior)",
+      "unifica_parcelas": "sim, no refin, até 3 contratos", "agrega_margem": "no refin", "reduz_margem": "sim, na port", "margem_negativa": "sim, na port",
+      "nao_porta": ["Alfa", "Safra", "C6", "Master", "Inbursa"],
+      "pagas": { "FACTA": 24, "NBC": 24, "Agibank": 15, "PAN": 12, "QI (contratos que começam com QUA)": 12, "BRB": 12 },
+      "obs": "A tabela não diz o mínimo para os demais bancos. Segue a Autorregulação."
+    },
+    "QUERO_MAIS": {
+      "data": "sem data",
+      "port_pura": false, "saldo_min": null, "parcela_min": 20, "troco_min": "2% ou R$ 100 (o que for maior)",
+      "unifica_parcelas": "sim, no refin, até 3 contratos", "agrega_margem": "no refin", "reduz_margem": "sim, na port", "margem_negativa": "sim, na port",
+      "nao_porta": ["C6", "Safra", "Alfa", "Master", "Inbursa"],
+      "pagas": { "FACTA": 24, "Agibank": 15, "PAN": 12, "Itaú": 12, "QI (contratos que começam com QUA)": 12, "BRB": 12, "Pine": 6 },
+      "obs": "Mesmas condições do Daycoval, com Itaú (12) e Pine (6) a mais. Segue a Autorregulação."
+    },
+    "HAPPY": {
+      "data": "31.08.26",
+      "port_pura": true, "saldo_min_port_refin": 3000, "parcela_min": null, "troco_min": 100,
+      "unifica_parcelas": false, "agrega_margem": false, "margem_negativa": true, "margem_zerada": true,
+      "nao_porta": ["QI Tech", "Pine", "Inbursa", "Paraná", "Paulista"],
+      "pagas": { "C6": 13, "Facta": 13, "PAN": 13, "demais": 0 },
+      "obs": "C6, Facta e PAN: ACIMA de 12 pagas (13 ou mais). Não participa da Autorregulação."
+    },
+    "PARANA_BANCO": {
+      "data": "sem data",
+      "port_pura": true, "saldo_min": null, "parcela_min": 120, "troco_min": 100,
+      "unifica_parcelas": "no refin", "agrega_margem": "no refin", "margem_negativa": "no refin", "reduz_parcela": true,
+      "nao_porta": [],
+      "pagas": { "Agibank": 14, "Inbursa": 14, "C6": 26, "demais": 0 },
+      "obs": "Porta todos os bancos da CIP. Agibank e Inbursa: ACIMA de 13 pagas. C6: ACIMA de 25. Parcela mínima de R$ 120 na port pura e com refin."
+    },
+    "ACREDITO": {
+      "data": "12.11.26",
+      "port_pura": true, "saldo_min_port_refin": 4000, "parcela_min": null, "troco_min": "5% do valor da dívida agregada",
+      "unifica_parcelas": false, "agrega_margem": false, "margem_negativa": true, "margem_zerada": true,
+      "nao_porta": ["QI Tech", "Pine", "Inbursa", "Paraná", "Paulista"],
+      "pagas": { "C6": 13, "Facta": 13, "PAN": 13, "demais": 0 },
+      "obs": "C6, Facta e PAN: ACIMA de 12 pagas. Não participa da Autorregulação."
+    },
+    "BANRISUL": {
+      "data": "12.11.26",
+      "port_pura": true, "saldo_min": 5000, "parcela_min": 8, "troco_min": 100,
+      "unifica_parcelas": true, "agrega_margem": true, "margem_negativa": true, "margem_zerada": true,
+      "nao_porta": ["BRB"],
+      "pagas": { "demais": 36 },
+      "obs": "36 pagas para todos desde 24/09/26. Segue a Autorregulação."
+    },
+    "CONSIG360_BRB": {
+      "data": "12.11.26",
+      "port_pura": false, "saldo_min": 5000, "parcela_min": 25, "troco_min": 100,
+      "unifica_parcelas": false, "agrega_margem": false, "margem_negativa": "no refin",
+      "nao_porta": ["BRB", "PicPay", "Agibank", "C6", "Inbursa"],
+      "pagas": { "bancos de rede": 1, "Daycoval": 1, "QI": 1, "Inter": 1, "Mercantil": 1, "Paraná (via correspondente)": 12, "originacao direta (agência/app)": 1, "demais": 12 },
+      "obs": "Segue a Autorregulação."
+    },
+    "DIGA_CONSIG360": {
+      "data": "12.11.26",
+      "port_pura": true, "saldo_min": 2000, "parcela_min": null, "troco_min": 100,
+      "unifica_parcelas": false, "agrega_margem": false, "margem_negativa": true, "margem_zerada": false,
+      "nao_porta": ["Facta (149/935)", "Portopar", "Inbursa", "BRB", "Pine", "Paraná", "Paulista"],
+      "pagas": { "C6": 12, "Ficsa": 12, "PAN": 36, "demais": 1 },
+      "obs": "Segue a Autorregulação."
+    },
+    "DIGIO": {
+      "data": "31.08.26",
+      "port_pura": false, "ticket_min": 4500, "parcela_min": 70, "troco_min": 250,
+      "unifica_parcelas": false, "agrega_margem": false, "reduz_parcela": false, "margem_negativa": false,
+      "nao_porta": ["Bradesco", "Banrisul", "Banco do Brasil"],
+      "pagas": { "bancos de rede": 1, "demais": 12 },
+      "dias": { "demais": 360 },
+      "obs": "Demais bancos da CIP: após 360 dias (12 pagas)."
+    },
+    "EASY_CRED": {
+      "data": "31.08.26",
+      "port_pura": true, "saldo_min_port_refin": 1000, "saldo_min_port_pura": 10000, "ticket_min": 5000, "troco_min": "5% valor/prazo, mínimo R$ 100",
+      "unifica_parcelas": false, "agrega_margem": false, "margem_negativa": "na digitação da port + refin", "reduz_parcela": "na port",
+      "nao_porta": ["Inbursa", "Paraná", "QI", "Bari Investimentos", "C6 Bank", "Paulista", "Ficsa C6", "Pine", "Bari Crédito"],
+      "pagas": { "Agibank": 12, "Facta": 12, "PAN": 12, "Financeira Facta": 12, "demais": 1 },
+      "obs": "Segue a Autorregulação."
+    },
+    "ICRED": {
+      "data": "31.08.26",
+      "port_pura": false, "min_financiado": 3000, "parcela_min": null, "troco_min": 100,
+      "unifica_parcelas": false, "agrega_margem": true, "margem_negativa": true, "reduz_parcela": "só com margem negativa",
+      "nao_porta": ["QI", "Pine", "Inbursa", "Paraná"],
+      "pagas": { "PAN": 12, "C6": 12, "FACTA": 12, "demais": 0 },
+      "dias": { "demais_min_dias_do_contrato": 30 },
+      "obs": "Demais bancos: 0 pagas desde que o contrato tenha 30 dias. Segue a Autorregulação."
+    },
+    "NOSSA_FINTECH": {
+      "data": "31.08.26",
+      "port_pura": true, "saldo_min": 2900, "parcela_min": null, "troco_min": "a partir de 2% do endividamento",
+      "unifica_parcelas": false, "agrega_margem": "no refin", "margem_negativa": true, "reduz_parcela": true, "margem_zerada": true,
+      "nao_porta": ["QI", "Pine", "Paraná", "Inbursa"],
+      "pagas": { "PAN": 12, "C6": 12, "Facta": 12, "demais": 1 },
+      "obs": "Segue a Autorregulação."
+    },
+    "REDCONSIG_BRB": {
+      "data": "sem data",
+      "port_pura": false, "saldo_min": 5000, "parcela_min": 25, "troco_min": 100,
+      "unifica_parcelas": false, "agrega_margem": false, "margem_negativa": "no refin",
+      "nao_porta": ["C6", "Agibank", "PicPay"],
+      "pagas": { "Santander (contratos que começam com 20, 30 e 40)": 1, "QI": 1, "Digimais": 1, "Mercantil": 1, "Inter": 1, "Nu Financeira": 1, "Banco do Brasil": 1, "Itaú": 1, "CEF": 1, "Bradesco": 1, "Sicoob": 1, "Alfa": 1, "Inbursa": 13, "demais": 13 },
+      "obs": "Demais bancos (inclusive Inbursa): ACIMA de 12 pagas."
+    },
+    "RED_BANK": {
+      "data": "sem data",
+      "port_pura": false, "saldo_min": 5000.01, "parcela_min": 110, "troco_min": 100,
+      "unifica_parcelas": "no refin", "agrega_margem": "no refin", "margem_negativa": "no refin",
+      "nao_porta": ["Inbursa", "BRB", "Agibank", "Daycoval", "Safra", "C6"],
+      "pagas": { "Pine": 1, "Facta": 1, "Paraná": 1, "bancos de rede": 1, "PAN": 37, "demais": 12 },
+      "obs": "Segue a Autorregulação."
+    }
+  }
+}
