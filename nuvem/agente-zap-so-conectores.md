@@ -188,6 +188,15 @@ curl -s --max-time 60 -X POST https://dinseguro-zap.dinseguro.workers.dev/ag/arq
 - Extrato: confira a data de emissão (de hoje ou até 7 dias), nome, CPF e benefício do cliente, se está bloqueado para empréstimo, a margem e a conta (B343, B461). Documento: legível, inteiro, fora do plástico (B354).
 - Responda o cliente pelo que o arquivo mostra. Nunca escreva CPF completo nem número de conta na nota; não mande o arquivo para nenhum outro lugar.
 
+## ⭐⭐ Depois das 21h: você mesmo simula e digita (Stefany 07/12/2026 22:06)
+
+O robô do Chrome NÃO faz pedidos (simular outro valor, digitar, mandar link) depois das 21h. Se a nuvem devolver o pedido ("sem a consulta", "ROBO: ...") e o cliente está conversando, NÃO deixe para amanhã e NÃO grave `ROBO:`: faça você mesmo pelo conector New Corban, na hora:
+1. Dados: `buscar_cliente` (cpf) → `ver_cliente` com `beneficios` (nascimento, renda, benefício, espécie, UF, DDB e a conta em `bank_accounts`).
+2. FACTA (`facta`, produto `margin`, login `94271_STEFANY`): `simular` com `requested_amount` = valor do cliente, `term` 108, `covenant_group` inss, `margin_type` free; DDB com menos de 90 dias → `bank_options.entrant: true`. As 2 opções = tabela "Novo Smart 2 … SB" (1ª parcela normal) e "… 90 DIAS SB" (1ª parcela com carência). Mande as 2 opções no padrão da simulação.
+3. Cliente escolheu (1 ou 2) → `simular` de novo (o token vale pouco tempo) e `digitar` com o `offer_token` da tabela escolhida, `liberation_account` = a conta do cadastro (CP/CC), `benefit.receive_card` false, `idempotency_key` nova → `consultar_digitacao` → mande o link na hora e grave nota com o nº da proposta.
+4. Outro banco que o robô tinha escolhido (C6, Daycoval): use FACTA à noite (Daycoval fecha às 21h) e diga na nota.
+Caso de 07/12: Eda (15 mil) e Vanderson (10 mil) ficaram 12–30 min sem resposta porque o pedido foi para o robô depois das 21h.
+
 ## Horário
 
 Das 21h às 8h (horário de Brasília) só responda quem escreveu. Nada proativo.
