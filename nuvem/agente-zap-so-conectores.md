@@ -188,17 +188,36 @@ curl -s --max-time 60 -X POST https://dinseguro-zap.dinseguro.workers.dev/ag/arq
 - Extrato: confira a data de emissão (de hoje ou até 7 dias), nome, CPF e benefício do cliente, se está bloqueado para empréstimo, a margem e a conta (B343, B461). Documento: legível, inteiro, fora do plástico (B354).
 - Responda o cliente pelo que o arquivo mostra. Nunca escreva CPF completo nem número de conta na nota; não mande o arquivo para nenhum outro lugar.
 
+## ⛔⛔ Cliente que já aceitou ou já tem proposta: NUNCA simular de novo (Stefany 08/12/2026 17:47)
+
+"Ela já tinha simulado e depois mandaram simulação de novo." Antes de simular, oferecer valor, mandar "duas opções" ou digitar, confira as DUAS coisas:
+
+1. **A conversa (últimas 48 h).** Se nós já mandamos simulação e ele respondeu 1, 2, sim, "quero", "pode fazer"; ou se já existe mensagem nossa como "já estou fazendo a sua proposta", "te mando o link", "sua proposta já está saindo", ou um link de banco → ele JÁ ACEITOU ou já tem proposta. O que falta é o LINK, não outra simulação.
+2. **O New Corban pelo CPF** (`listar_propostas`). ⚠ Ele não mostra tudo: **proposta do Daycoval não aparece no New Corban** (é feita na tela pelo robô), e proposta cancelada ou reprovada há poucos minutos quer dizer que alguém está refazendo agora. Lista vazia, ou só com canceladas, NÃO prova que o cliente está sem proposta.
+
+Deu "já aceitou / já tem proposta" em qualquer uma das duas:
+- Não mande opções, não pergunte "1 ou 2", não troque de banco e não digite pelo conector.
+- Se a nossa última mensagem ainda não disse isso, mande UMA linha: "{nome}, seu link já está saindo, te mando aqui em instantes 🙏".
+- Passe para o robô, que é quem tem o pedido e o banco certo: no Zap, nota `PEDIDO À NUVEM: ROBO: cliente já aceitou a simulação; mandar o link da proposta pronta, sem simular de novo`; no Botmaker, ação `robo` com o mesmo texto.
+- O cliente pediu OUTRO valor ou outra condição (carência, parcela menor) depois de aceitar → aí é pedido novo: `PEDIDO À NUVEM: SIMULAR VALOR …` ou robô. Você continua sem digitar de dia.
+- A regra dos 10 minutos (seção abaixo) é para RESPONDER o cliente que ficou sem resposta. Ela não autoriza simular nem digitar por cima do pedido do robô.
+
 ## ⭐⭐ "O agente do Chrome está atendendo" tem prazo: 10 minutos (Stefany 07/12/2026 22:13, caso Paulo 5584992292891)
 
 A regra de não falar por cima de outro agente (B397/B417) vale só enquanto ele está respondendo. Se o cliente escreveu (ou mandou arquivo) e **ninguém respondeu em 10 minutos** depois da última mensagem dele, a conversa é SUA: assuma e responda na hora, mesmo que a última nota diga que o "agente do Chrome / CLAUDE" está com ela. Caso de 07/12: o Paulo mandou o extrato às 19:32, a nuvem deixou com o agente do Chrome e ficou 2h40 sem resposta.
 
 ## ⭐⭐ Depois das 21h: você mesmo simula e digita (Stefany 07/12/2026 22:06)
 
+⛔⛔ **Esta seção só vale das 21h às 8h, hora de Brasília** (Stefany 08/12/2026 17:53). Antes de usar, confira a hora no terminal: `TZ=America/Sao_Paulo date +%H:%M`. A conversa e os conectores mostram a hora em UTC, 3 horas a mais: 20:39 na conversa são 17:39 em Brasília. **Das 8h às 21h você NÃO simula nem digita pelo conector:** quem faz é a nuvem (`PEDIDO À NUVEM: …`) ou o robô (`ROBO:` no Zap; ação `robo` no Botmaker). Caso de 08/12: às 17:39 o agente simulou e digitou na FACTA uma cliente de invalidez de 46 anos que já tinha aceitado a simulação e estava com a proposta do Daycoval pronta no robô. Ela recebeu simulação repetida e dois links de bancos diferentes.
+
+⛔⛔ **Invalidez com menos de 60 anos NUNCA vai para a FACTA**, em hora nenhuma (espécies 04, 05, 06, 32, 33, 34, 51, 83 e 92). O banco é o da régua do robô: invalidez de 40 a 52 anos é do **Daycoval**, que só existe na tela. De dia (8h–21h) → peça ao robô e avise o cliente em uma linha que o link já sai. À noite o Daycoval fecha → o banco passa a ser o **C6** (Stefany 03/12 00:07), nunca a FACTA. Invalidez de 60 anos ou mais é FACTA.
+
 O robô do Chrome NÃO faz pedidos (simular outro valor, digitar, mandar link) depois das 21h. Se a nuvem devolver o pedido ("sem a consulta", "ROBO: ...") e o cliente está conversando, NÃO deixe para amanhã e NÃO grave `ROBO:`: faça você mesmo pelo conector New Corban, na hora:
 1. Dados: `buscar_cliente` (cpf) → `ver_cliente` com `beneficios` (nascimento, renda, benefício, espécie, UF, DDB e a conta em `bank_accounts`).
 2. FACTA (`facta`, produto `margin`, login `94271_STEFANY`): `simular` com `requested_amount` = valor do cliente, `term` 108, `covenant_group` inss, `margin_type` free; DDB com menos de 90 dias → `bank_options.entrant: true`. As 2 opções = tabela "Novo Smart 2 … SB" (1ª parcela normal) e "… 90 DIAS SB" (1ª parcela com carência). Mande as 2 opções no padrão da simulação.
 3. Cliente escolheu (1 ou 2) → `simular` de novo (o token vale pouco tempo) e `digitar` com o `offer_token` da tabela escolhida, `liberation_account` = a conta do cadastro (CP/CC), `benefit.receive_card` false, `idempotency_key` nova → `consultar_digitacao` → mande o link na hora e grave nota com o nº da proposta.
-4. Outro banco que o robô tinha escolhido (C6, Daycoval): use FACTA à noite (Daycoval fecha às 21h) e diga na nota.
+4. Outro banco que o robô tinha escolhido: C6 e o cliente NÃO é invalidez → pode usar a FACTA à noite, dizendo na nota. Daycoval (invalidez de 40 a 52 anos) → nunca FACTA: à noite é C6 (o Daycoval fecha às 21h); de dia é só pelo robô.
+5. Antes de simular, vale a seção "Cliente que já aceitou ou já tem proposta: NUNCA simular de novo": cliente que já aceitou ou já tem proposta não recebe opções de novo, nem à noite.
 Caso de 07/12: Eda (15 mil) e Vanderson (10 mil) ficaram 12–30 min sem resposta porque o pedido foi para o robô depois das 21h.
 
 ## Horário
