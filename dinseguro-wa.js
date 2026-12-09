@@ -1,4 +1,4 @@
-// Dinseguro — envio da varredura pelo WhatsApp Web (módulo baixado do GitHub pelo carregador 3.28+). Versão WA: 1.12
+// Dinseguro — envio da varredura pelo WhatsApp Web (módulo baixado do GitHub pelo carregador 3.28+). Versão WA: 1.13
 // 1.12 (Stefany 28/11 19:15): no Chrome do ATENDIMENTO este WhatsApp manda SÓ avisos (nunca a varredura). Reconhece o Chrome do atendimento
 //      pela marca 'aviso1324_dono' (só as abas de atendimento do Botmaker gravam) ou por GM 'wa_so_avisos' = 1; 'wa_so_avisos' = 0 força o modo normal.
 // 1.11 (Stefany 28/11 18:38, robô 13.24): AVISOS para a Stefany (caso 'aviso') saem na frente da varredura, das 7h às 22h todos os dias,
@@ -173,9 +173,9 @@ const tick = async () => {
     bt.click(); await esp(3000);
     if (cx.innerText.trim()) { marca(alvo, { estado: 'erro', motivo: 'a caixa continuou cheia depois de enviar' }); (ehAviso || GM_setValue('wa_prox', Date.now() + 365 * 86400000)); return; }
     // 1.8: só é ENVIADA com o ✓ do WhatsApp (reloginho = ainda não saiu)
-    { const ini = msg.replace(/\s+/g, ' ').trim().slice(0, 25); let st = '';
+    { const lp113 = s => String(s || '').replace(/[*_~\u0060]/g, '').replace(/[^\p{L}\p{N}\s.,!?:;()-]/gu, '').replace(/\s+/g, ' ').trim(); const tl113 = lp113(msg); const ini = tl113.slice(0, 22), fim113 = tl113.length <= 400 ? tl113.slice(-14) : ''; let st = '';   /* 1.13 (09/12): negrito e emoji no começo do texto não aparecem iguais no balão — a conferência dava 'sem balão' para mensagem que tinha saído */
       for (let i = 0; i < 25; i++) { await esp(1000);
-        const rows = [...document.querySelectorAll('#main [role="row"]')].filter(x => (x.innerText || '').replace(/\s+/g, ' ').includes(ini));
+        const rows = [...document.querySelectorAll('#main [role="row"]')].filter(x => { const tx113 = lp113(x.innerText); return tx113.includes(ini) && tx113.includes(fim113); });
         const r0 = rows[rows.length - 1];
         // 1.9 (14:58: o ✓ do WhatsApp novo não tem mais o nome "msg-check" → deu "sem ícone" numa mensagem que saiu): ok = qualquer ícone de check; reloginho = ícone de relógio/pendente
         const relo = r0 && r0.querySelector('[data-icon*="time"],[data-icon*="clock"],[data-icon*="pending"],[aria-label*="endente"],[aria-label*="ending"]');
