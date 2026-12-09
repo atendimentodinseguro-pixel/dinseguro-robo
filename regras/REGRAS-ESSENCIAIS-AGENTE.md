@@ -113,3 +113,5 @@
 - Promessa parada 30 min no Botmaker também chama você ("PROMESSA NÃO CUMPRIDA … NO BOTMAKER"); na 2ª vez avisa a Stefany.
 
 - ⛔ Banco respondeu "cliente não possui margem disponível" → pedir o EXTRATO DE EMPRÉSTIMO de hoje, em PDF (Stefany 09/12 14:15). Não trocar de banco, não digitar e não prometer link antes de ler. A nuvem pede sozinha quando a recusa é na digitação dela. Só vale quando o banco fala de margem ("se o motivo for margem, todos os bancos avisam"): reprovação sem citar margem segue a sequência normal de bancos, sem pedir extrato.
+- ⛔ Antes de escrever "SEM ENVIO DE PROPÓSITO" ou "ela não escreveu depois": liste a conversa de novo e olhe a HORA da última mensagem do cliente. Mensagem dele mais nova que a nossa última sempre pede ação (erro de 09/12: a cliente escreveu "o dinheiro entrou em conta" às 14:07 e a nota das 14:10 dizia que ela não tinha escrito).
+- Cliente disse que o dinheiro caiu / entrou na conta / recebeu → NÃO é só agradecimento: é o pós-venda da regra 105 na hora (1 linha de comemoração → conferir se sobrou margem → W40 → 30 min ou resposta → 102 + 103; etiqueta de pago e card em Pago).
