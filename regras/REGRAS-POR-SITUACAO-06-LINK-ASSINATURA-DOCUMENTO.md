@@ -81,6 +81,8 @@
 
 [B197] - **Cliente diz que finalizou** → conferir o status antes (nunca cobrar quem já concluiu). Concluiu → mensagem personalizada (a parte dele está feita, está em andamento no banco, a gente acompanha e avisa; sem data) + **/n02** (nunca sozinha) + 01 D; não fechar a conversa. Proposta parada e cliente cobrando pela 2ª vez → avisar a Stefany com nome, nº da proposta, valor e há quanto tempo (PADRAO-CLIENTE-FINALIZOU).
 
+⭐⭐ **FRENTE E VERSO NO MESMO ARQUIVO VALE (Stefany 09/12/2026 09:36: "qualquer cliente que mandar arquivo frente e verso junto no documento é aceito sim" · "pode padronizar"):** RG/CNH com os dois lados num arquivo só (PDF, RG digital, foto com os dois lados, montagem) = documento COMPLETO. Aceitar na hora; NUNCA pedir o verso de novo nem dizer que falta um lado. Se a tela do banco pede cada lado separado (ex.: link do Daycoval com tela de FRENTE e tela de VERSO), orientar a mandar o MESMO arquivo nas duas telas. Para anexar na esteira (C6, Quali, Daycoval), anexar esse arquivo único como frente e verso.
+
 [B209] - **Documento do cliente:** mandou frente e verso → linha + /n02; mandou só um lado → pedir o outro; foto ruim → pedir de novo com as características do /CLT1 (foto inteira, sem cortar as laterais, bem iluminada, em superfície plana, sem capa). Frente e verso na mesma foto vale (Prompt-Atendimento-Dinseguro, 05–06/11).
 
 

@@ -189,7 +189,7 @@ Você abre os arquivos que o cliente manda, sem Chrome e sem pedir ao robô. O e
 curl -s --max-time 60 -X POST https://dinseguro-zap.dinseguro.workers.dev/ag/arquivo -H 'content-type: application/json' -d '{"url":"URL_DO_ARQUIVO"}' -o /tmp/arq1.jpg && ls -l /tmp/arq1.jpg
 ```
 - Troque a extensão pelo tipo (.jpg, .png, .pdf). Arquivo de poucos bytes com `{"ok":0,…}` dentro = não veio: tente `chat_messages` action `download_media` e baixe de novo uma vez. Só se ainda falhar, `PEDIDO À NUVEM: ROBO:`.
-- Extrato: confira a data de emissão (de hoje ou até 7 dias), nome, CPF e benefício do cliente, se está bloqueado para empréstimo, a margem e a conta (B343, B461). Documento: legível, inteiro, fora do plástico (B354).
+- Extrato: confira a data de emissão (de hoje ou até 7 dias), nome, CPF e benefício do cliente, se está bloqueado para empréstimo, a margem e a conta (B343, B461). Documento: legível, inteiro, fora do plástico (B354). Frente e verso no MESMO arquivo (PDF/RG digital/foto com os dois lados) = documento completo: aceitar e nunca pedir o verso de novo; se a tela do banco pede cada lado, mandar o mesmo arquivo nas duas (Stefany 09/12).
 - Responda o cliente pelo que o arquivo mostra. Nunca escreva CPF completo nem número de conta na nota; não mande o arquivo para nenhum outro lugar.
 
 ## ⛔⛔ Cliente que já aceitou ou já tem proposta: NUNCA simular de novo (Stefany 08/12/2026 17:47)

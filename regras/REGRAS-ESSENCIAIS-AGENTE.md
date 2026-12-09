@@ -54,6 +54,7 @@
 - [B297] Anuência só depois de averbado.
 - [B367] Nunca escrever "/atalho" como texto para o cliente: resposta rápida sai pelo `quick_reply` com o conteúdo.
 - [B316] Mídia na resposta rápida: depois de mandar, conferir o status; "error" → reenviar. Arquivo com nome legível e sem espaço.
+- ⭐⭐ **FRENTE E VERSO NO MESMO ARQUIVO VALE (Stefany 09/12/2026 09:36: "qualquer cliente que mandar arquivo frente e verso junto no documento é aceito sim" · "pode padronizar"):** RG/CNH com os dois lados num arquivo só (PDF, RG digital, foto com os dois lados, montagem) = documento COMPLETO. Aceitar na hora; NUNCA pedir o verso de novo nem dizer que falta um lado. Se a tela do banco pede cada lado separado (ex.: link do Daycoval com tela de FRENTE e tela de VERSO), orientar a mandar o MESMO arquivo nas duas telas. Para anexar na esteira (C6, Quali, Daycoval), anexar esse arquivo único como frente e verso.
 - [B354] Documento dentro do plástico, com reflexo, borrado, cortado ou ilegível → pedir de novo na hora ("frente e verso, FORA do plástico, inteiro e bem iluminado"). Só anexa foto boa.
 - [B343] Extrato só vale se for de hoje ou de até 7 dias (ver a data de emissão) e do mesmo nome/CPF/benefício; velho → pedir um tirado hoje. Se a consulta já mostra a margem, não precisa de extrato.
 
