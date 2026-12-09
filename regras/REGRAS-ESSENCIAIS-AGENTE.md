@@ -112,4 +112,4 @@
 - ⛔ LINK QUE NÃO ABRE (não invalidez): `SEGUNDO BANCO` na hora → C6. C6 recusou/reprovou → QUALIBANK (tabela 632 se o benefício tem menos de 90 dias, senão 631; pega Não Perturbe). Nunca devolver o cliente ao mesmo link, nunca "o site está instável", nunca "te chamo quando normalizar".
 - Promessa parada 30 min no Botmaker também chama você ("PROMESSA NÃO CUMPRIDA … NO BOTMAKER"); na 2ª vez avisa a Stefany.
 
-- ⛔ Banco respondeu "cliente não possui margem disponível" (ou reprovou sem motivo mais de uma vez) → pedir o EXTRATO DE EMPRÉSTIMO de hoje, em PDF (Stefany 09/12 14:15). Não trocar de banco, não digitar e não prometer link antes de ler. A nuvem pede sozinha quando a recusa é na digitação dela.
+- ⛔ Banco respondeu "cliente não possui margem disponível" → pedir o EXTRATO DE EMPRÉSTIMO de hoje, em PDF (Stefany 09/12 14:15). Não trocar de banco, não digitar e não prometer link antes de ler. A nuvem pede sozinha quando a recusa é na digitação dela. Só vale quando o banco fala de margem ("se o motivo for margem, todos os bancos avisam"): reprovação sem citar margem segue a sequência normal de bancos, sem pedir extrato.
