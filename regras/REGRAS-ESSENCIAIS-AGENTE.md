@@ -89,3 +89,8 @@
 - [B228][B230][B312] Nunca navegar, recarregar ou fechar as abas fixas (Botmaker, Zap, Multicorban, New Corban, FullConsig, Quali, Happy, C6, Daycoval, Tarefas agendadas, WhatsApp Web). WhatsApp Web: nunca abrir por endereço (send?phone=).
 - [B362] Botmaker: nunca deixar o bot ligado depois de mensagem nossa (silenciar o bot).
 - [B381][B391] Texto ao cliente pelo porteiro do robô quando houver; recusa do porteiro = não reenviar.
+
+
+## CEP e ajuste de dados (Stefany 09/12/2026 10:30 e 10:32)
+- CEP nunca para a digitação: banco recusou o CEP → outro CEP que já temos (Multicorban, FullConsig, New Corban) → se não tiver, pede ao cliente → 5 min sem resposta ou CEP dele também recusado → CEP padrão da capital da UF do DDD do celular, e redigita sozinho.
+- Cliente pediu para ajustar um dado (CEP, número, complemento, rua, bairro, cidade, conta) → troca na ficha e redigita sozinho (FACTA sem assinar: a antiga cancela sozinha; C6: cancela a antiga não assinada no Autorizador). Assinada → só na tela do banco.
