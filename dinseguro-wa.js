@@ -1,4 +1,8 @@
-// Dinseguro — envio da varredura pelo WhatsApp Web (módulo baixado do GitHub pelo carregador 3.28+). Versão WA: 1.13
+// Dinseguro — envio da varredura pelo WhatsApp Web (módulo baixado do GitHub pelo carregador 3.28+). Versão WA: 1.14
+// 1.14 (Stefany 09/12 20:10 'resolva tudo'): (a) número de CONTATO SALVO aparece na busca só pelo NOME (sem dígitos) e o robô dizia 'número não apareceu na busca'
+//      — 122 avisos para a Stefany falharam assim de 06 a 09/12; agora, resultado ÚNICO e estável na busca pelo número completo é aceito.
+//      (b) a conferência do balão dava 'sem balão' em mensagem que TINHA saído (3 clientes em 09/12, texto com prévia de link): agora também vale
+//      o último balão NOSSO novo na conversa (contagem antes/depois ou trecho do meio do texto), sem reloginho.
 // 1.12 (Stefany 28/11 19:15): no Chrome do ATENDIMENTO este WhatsApp manda SÓ avisos (nunca a varredura). Reconhece o Chrome do atendimento
 //      pela marca 'aviso1324_dono' (só as abas de atendimento do Botmaker gravam) ou por GM 'wa_so_avisos' = 1; 'wa_so_avisos' = 0 força o modo normal.
 // 1.11 (Stefany 28/11 18:38, robô 13.24): AVISOS para a Stefany (caso 'aviso') saem na frente da varredura, das 7h às 22h todos os dias,
@@ -80,12 +84,15 @@ async function abrirPeloMais(numero) {
   if (!campo) return 'sem campo de busca';
   await escrever(campo, dig(numero));
   // o resultado do número (contato salvo ou "não está nos seus contatos") — confere os 8 últimos dígitos
-  let item = null;
+  let item = null; let unico114 = null;
   for (let i = 0; i < 20 && !item; i++) {
     await esp(700);
     if (i > 8 && /nenhum resultado|no results/i.test(document.body.innerText.slice(0, 4000))) break;
     item = [...document.querySelectorAll('[role="button"], [role="listitem"], [role="option"]')].filter(vis)
       .find(e => !e.closest('#main') && !e.contains(campo) && String(e.innerText || '').length < 80 && dig(e.innerText).length >= 10 && dig(e.innerText).endsWith(k));
+    // 1.14: contato salvo → o resultado mostra só o nome. Vale quando é o ÚNICO resultado, igual em duas leituras seguidas (a partir da 3ª)
+    if (!item && i >= 2) { const so = [...document.querySelectorAll('[role="button"][data-testid="cell-frame-container"]')].filter(vis).filter(e => !e.closest('#main') && !e.contains(campo) && String(e.innerText || '').trim().length > 0 && String(e.innerText || '').length < 80);
+      if (so.length === 1) { if (unico114 === so[0]) item = so[0]; else unico114 = so[0]; } else unico114 = null; }
   }
   if (!item) return 'número não apareceu na busca';
   clicar(item);
@@ -170,13 +177,16 @@ const tick = async () => {
     const ic = document.querySelector('#main footer [data-icon="send"], #main footer [data-icon="wds-ic-send-filled"]');
     const bt = document.querySelector('#main footer button[aria-label="Enviar"]') || (ic && ic.closest('button, [role="button"]'));
     if (!bt) { marca(alvo, { estado: 'erro', motivo: 'botão de enviar não encontrado (rascunho na caixa)' }); (ehAviso || GM_setValue('wa_prox', Date.now() + 365 * 86400000)); return; }
+    const ehOut114 = x => !!(x && x.querySelector('[aria-label^="Você"], [aria-label^="You"], [data-icon*="tail-out"], .message-out')); const nAntes114 = [...document.querySelectorAll('#main [role="row"]')].filter(ehOut114).length;
     bt.click(); await esp(3000);
     if (cx.innerText.trim()) { marca(alvo, { estado: 'erro', motivo: 'a caixa continuou cheia depois de enviar' }); (ehAviso || GM_setValue('wa_prox', Date.now() + 365 * 86400000)); return; }
     // 1.8: só é ENVIADA com o ✓ do WhatsApp (reloginho = ainda não saiu)
     { const lp113 = s => String(s || '').replace(/[*_~\u0060]/g, '').replace(/[^\p{L}\p{N}\s.,!?:;()-]/gu, '').replace(/\s+/g, ' ').trim(); const tl113 = lp113(msg); const ini = tl113.slice(0, 22), fim113 = tl113.length <= 400 ? tl113.slice(-14) : ''; let st = '';   /* 1.13 (09/12): negrito e emoji no começo do texto não aparecem iguais no balão — a conferência dava 'sem balão' para mensagem que tinha saído */
       for (let i = 0; i < 25; i++) { await esp(1000);
         const rows = [...document.querySelectorAll('#main [role="row"]')].filter(x => { const tx113 = lp113(x.innerText); return tx113.includes(ini) && tx113.includes(fim113); });
-        const r0 = rows[rows.length - 1];
+        let r0 = rows[rows.length - 1];
+        if (!r0 && i >= 5) { const todas114 = [...document.querySelectorAll('#main [role="row"]')].filter(x => x.innerText.trim()); const ult114 = todas114[todas114.length - 1]; const meio114 = tl113.length >= 40 ? tl113.slice(Math.floor(tl113.length / 2) - 8, Math.floor(tl113.length / 2) + 8) : tl113.slice(0, 12);
+          if (ult114 && ehOut114(ult114) && (todas114.filter(ehOut114).length > nAntes114 || lp113(ult114.innerText).includes(meio114))) r0 = ult114; }   /* 1.14: o último balão é nosso e é novo → é a mensagem que acabou de sair */
         // 1.9 (14:58: o ✓ do WhatsApp novo não tem mais o nome "msg-check" → deu "sem ícone" numa mensagem que saiu): ok = qualquer ícone de check; reloginho = ícone de relógio/pendente
         const relo = r0 && r0.querySelector('[data-icon*="time"],[data-icon*="clock"],[data-icon*="pending"],[aria-label*="endente"],[aria-label*="ending"]');
         st = !r0 ? 'sem balão' : relo ? 'reloginho' : r0.querySelector('[data-icon*="check"],[aria-label*="Enviada"],[aria-label*="Entregue"],[aria-label*="Lida"],[aria-label*="Sent"],[aria-label*="Delivered"],[aria-label*="Read"]') ? 'ok' : 'sem ícone';
