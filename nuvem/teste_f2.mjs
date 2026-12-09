@@ -3,7 +3,7 @@ process.env.TZ = 'America/Sao_Paulo';
 import { DatabaseSync } from 'node:sqlite';
 import fs from 'node:fs';
 const SRC = process.argv[2] || new URL('./worker.js', import.meta.url).pathname, CORE = process.argv[3] || new URL('../dinseguro-core.js', import.meta.url).pathname;   // uso: node --no-warnings nuvem/teste_f2.mjs
-let src = fs.readFileSync(SRC, 'utf8').replace('export default {', 'const WORKER8 = {') + '\nexport { f2Calc, f2Le, f2Texto, f2TextoLink, f2Sim, f2Resposta, f2Relogio, f2Pega, f2Poe, f2Flash, f2ContaOk, f2Escolhe, trata, f1Tri, horaBR, f2Dia9, mcLer, mcConta, f2HoraDita, F2_DEPOIS, f2ContaSeq, mcParaFicha, f2UfCep, f2Solto, f2Valor, agRelogio, zjRelogio, zjDecide, zjCli, c6Linha, c6Vigia, f2VideoVigia, f2AssVigia, bmPendentes, bmPoll, bmFaxina, bmAssume, cliqueReg, rondaChave, rondaRepDecide, rondaRep, acRetData, acAprovado, ncWhHmac, ncWhAssinaOk, f2Banco, f2BancoVelho, reguaAcha, reguaLe, reguaValida, REGUA_PADRAO, f2Q5, robConfere, robDono, zapVivo, f2ContaSis, zelUm, F1_AG_RE, dcyAtiva, agNum, f2MargMcMenor, DESF_RE, desfSemPerg, feriadoNac, f2DesfSem, evoFase, rffRoda };\nexport const nuvemPadrao = { fetch: (...a) => WORKER8.fetch(...a) };\n';
+let src = fs.readFileSync(SRC, 'utf8').replace('export default {', 'const WORKER8 = {') + '\nexport { f2Calc, f2Le, f2Texto, f2TextoLink, f2Sim, f2Resposta, f2Relogio, f2Pega, f2Poe, f2Flash, f2ContaOk, f2Escolhe, trata, f1Tri, horaBR, f2Dia9, mcLer, mcConta, f2HoraDita, F2_DEPOIS, f2ContaSeq, mcParaFicha, f2UfCep, f2Solto, f2Valor, agRelogio, zjRelogio, zjDecide, zjCli, c6Linha, c6Vigia, f2VideoVigia, f2AssVigia, bmPendentes, bmPoll, bmFaxina, bmAssume, cliqueReg, rondaChave, rondaRepDecide, rondaRep, acRetData, acAprovado, ncWhHmac, ncWhAssinaOk, f2Banco, f2BancoVelho, reguaAcha, reguaLe, reguaValida, REGUA_PADRAO, f2Q5, robConfere, robDono, zapVivo, f2ContaSis, zelUm, F1_AG_RE, dcyAtiva, agNum, f2MargMcMenor, DESF_RE, desfSemPerg, feriadoNac, f2DesfSem, evoFase, rffRoda, anuWaVarre };\nexport const nuvemPadrao = { fetch: (...a) => WORKER8.fetch(...a) };\n';
 { const h1 = 'const f2HoraDe = t => (new Date(t - 3 * 3600000)).getUTCHours();'; if (!src.includes(h1)) throw new Error('f2HoraDe mudou'); src = src.replace(h1, 'const f2HoraDe = t => globalThis.__hBR == null ? (new Date(t - 3 * 3600000)).getUTCHours() : (((Math.floor((globalThis.__hBR * 60 + new Date().getUTCMinutes() + (t - Date.now()) / 60000) / 60)) % 24) + 24) % 24;'); }
 { const h0 = 'const horaBR = () => (new Date().getUTCHours() + 21) % 24;'; if (!src.includes(h0)) throw new Error('horaBR mudou'); src = src.replace(h0, 'const horaBR = () => globalThis.__hBR ?? ((new Date().getUTCHours() + 21) % 24);'); }
 globalThis.__dBR = 3;   /* dia útil fixo (quarta) para os cenários; B468 testa o fim de semana à parte */
@@ -1485,5 +1485,24 @@ const numL = v => +String(v || '').replace(/\./g, '').replace(',', '.') || 0;
   T('RFF mesmo cliente já acompanhado na outra conversa → encerra sem alarme', /outra conversa/.test(String(R9(m).fim)), R9(m).fim);
   m = prep({ RFF_QUIETO: '0' }); m.M.msgs.push(msg('usuario', 'oi', 400), msg('atendente', 'O seu benefício foi concedido pelo INSS em 12/11/2026, benefício novo', 200)); await W.rffRoda(m.env);
   T('RFF_QUIETO = 0 → como antes', /não saiu em 3 h/.test(String(R9(m).fim)), R9(m).fim);
+}
+{ console.log('ANUÊNCIA PELO WHATSAPP WEB: confere a proposta antes (09/12 21:05)');
+  H(10); const agora = Date.now(); const iso = t => new Date(t - 3 * 3600000).toISOString().slice(0, 19).replace('T', ' ');
+  const prep = (env) => { const m = mundo({ env: env || {} }); m.db.exec('CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT, exp INTEGER)'); m.db.prepare('INSERT OR REPLACE INTO kv (k, v, exp) VALUES (?, ?, ?)').run('evo_77', 'anuencia|' + (agora - 3 * 3600000), agora + 864e5);
+    m.M.propostas = [{ id: 77, stage: 'in_progress', customer: { name: 'Luiz Teste' }, proposal: { bank: { name: 'FACTA' } }, bank_reference: { proposal_number: '125000077' } }];
+    m.M.detalhe = { id: 77, stage: 'in_progress', customer: { name: 'Luiz Teste', phones: [{ area_code: '11', number: '988887777' }] }, proposal: { bank: { name: 'FACTA' } }, bank_reference: { proposal_number: '125000077', bank_status_description: 'AGUARDANDO ANUENCIA', status_date: iso(agora - 3 * 3600000) } }; m.M.obs = []; return m; };
+  const fila = m => { try { return JSON.parse((m.db.prepare("SELECT v FROM kv WHERE k = 'wa_ord'").get() || { v: '[]' }).v || '[]'); } catch (e) { return []; } };
+  let m = prep(); await W.anuWaVarre(m.env); const n1 = fila(m).length;
+  T('ANUWA proposta ainda aguardando anuência → mensagem entra na fila do WhatsApp Web', n1 === 1, n1);
+  m = prep(); m.M.obs = [{ text: '77 - Cliente concedeu a anuência ao contrato', source: 'API', created_at: new Date(agora - 600000).toISOString() }]; await W.anuWaVarre(m.env);
+  T('ANU_WA_CONF anuência já concedida (observação mais nova) → não manda', fila(m).length === 0, fila(m).length);
+  m = prep(); m.M.detalhe.stage = 'cancelled'; await W.anuWaVarre(m.env);
+  T('ANU_WA_CONF proposta cancelada → não manda', fila(m).length === 0, fila(m).length);
+  m = prep(); m.M.obs = [{ text: 'PROPOSTA CANCELADA A PEDIDO DO CLIENTE', source: 'API', created_at: new Date(agora - 600000).toISOString() }]; await W.anuWaVarre(m.env);
+  T('ANU_WA_CONF observação de cancelamento mais nova que o pedido de anuência → não manda', fila(m).length === 0, fila(m).length);
+  m = prep(); m.M.obs = [{ text: 'Documento da Proposta Alterado: Adicionado o Verso do Documento', source: 'API', created_at: new Date(agora - 600000).toISOString() }]; await W.anuWaVarre(m.env);
+  T('ANU_WA_CONF observação mais nova que não diz nada sobre a fase → vale o pedido de anuência (manda)', fila(m).length === 1, fila(m).length);
+  m = prep({ ANU_WA_CONF: '0' }); m.M.obs = [{ text: '77 - Cliente concedeu a anuência ao contrato', source: 'API', created_at: new Date(agora - 600000).toISOString() }]; await W.anuWaVarre(m.env);
+  T('ANU_WA_CONF = 0 → como antes (manda)', fila(m).length === 1, fila(m).length);
 }
 console.log('\nRESULTADO:', ok, 'certos ·', ruim, 'errados'); process.exit(ruim ? 1 : 0);
