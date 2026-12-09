@@ -3,7 +3,7 @@ process.env.TZ = 'America/Sao_Paulo';
 import { DatabaseSync } from 'node:sqlite';
 import fs from 'node:fs';
 const SRC = process.argv[2] || new URL('./worker.js', import.meta.url).pathname, CORE = process.argv[3] || new URL('../dinseguro-core.js', import.meta.url).pathname;   // uso: node --no-warnings nuvem/teste_f2.mjs
-let src = fs.readFileSync(SRC, 'utf8').replace('export default {', 'const WORKER8 = {') + '\nexport { f2Calc, f2Le, f2Texto, f2TextoLink, f2Sim, f2Resposta, f2Relogio, f2Pega, f2Poe, f2Flash, f2ContaOk, f2Escolhe, trata, f1Tri, horaBR, f2Dia9, mcLer, mcConta, f2HoraDita, F2_DEPOIS, f2ContaSeq, mcParaFicha, f2UfCep, f2Solto, f2Valor, agRelogio, zjRelogio, zjDecide, zjCli, c6Linha, c6Vigia, f2VideoVigia, f2AssVigia, bmPendentes, bmPoll, bmFaxina, bmAssume, cliqueReg, rondaChave, rondaRepDecide, rondaRep, acRetData, acAprovado, ncWhHmac, ncWhAssinaOk, f2Banco, f2BancoVelho, reguaAcha, reguaLe, reguaValida, REGUA_PADRAO, f2Q5, robConfere, robDono, zapVivo, f2ContaSis, zelUm, F1_AG_RE, dcyAtiva, agNum, f2MargMcMenor, DESF_RE, desfSemPerg, feriadoNac };\nexport const nuvemPadrao = { fetch: (...a) => WORKER8.fetch(...a) };\n';
+let src = fs.readFileSync(SRC, 'utf8').replace('export default {', 'const WORKER8 = {') + '\nexport { f2Calc, f2Le, f2Texto, f2TextoLink, f2Sim, f2Resposta, f2Relogio, f2Pega, f2Poe, f2Flash, f2ContaOk, f2Escolhe, trata, f1Tri, horaBR, f2Dia9, mcLer, mcConta, f2HoraDita, F2_DEPOIS, f2ContaSeq, mcParaFicha, f2UfCep, f2Solto, f2Valor, agRelogio, zjRelogio, zjDecide, zjCli, c6Linha, c6Vigia, f2VideoVigia, f2AssVigia, bmPendentes, bmPoll, bmFaxina, bmAssume, cliqueReg, rondaChave, rondaRepDecide, rondaRep, acRetData, acAprovado, ncWhHmac, ncWhAssinaOk, f2Banco, f2BancoVelho, reguaAcha, reguaLe, reguaValida, REGUA_PADRAO, f2Q5, robConfere, robDono, zapVivo, f2ContaSis, zelUm, F1_AG_RE, dcyAtiva, agNum, f2MargMcMenor, DESF_RE, desfSemPerg, feriadoNac, f2DesfSem };\nexport const nuvemPadrao = { fetch: (...a) => WORKER8.fetch(...a) };\n';
 { const h1 = 'const f2HoraDe = t => (new Date(t - 3 * 3600000)).getUTCHours();'; if (!src.includes(h1)) throw new Error('f2HoraDe mudou'); src = src.replace(h1, 'const f2HoraDe = t => globalThis.__hBR == null ? (new Date(t - 3 * 3600000)).getUTCHours() : (((Math.floor((globalThis.__hBR * 60 + new Date().getUTCMinutes() + (t - Date.now()) / 60000) / 60)) % 24) + 24) % 24;'); }
 { const h0 = 'const horaBR = () => (new Date().getUTCHours() + 21) % 24;'; if (!src.includes(h0)) throw new Error('horaBR mudou'); src = src.replace(h0, 'const horaBR = () => globalThis.__hBR ?? ((new Date().getUTCHours() + 21) % 24);'); }
 globalThis.__dBR = 3;   /* dia útil fixo (quarta) para os cenários; B468 testa o fim de semana à parte */
@@ -1394,5 +1394,64 @@ const numL = v => +String(v || '').replace(/\./g, '').replace(',', '.') || 0;
   const m = mundo({ env: { F2_TODOS: '1', F3_DIGITA: '1' } }); H(10); m.db.exec("CREATE TABLE IF NOT EXISTS f2 (fone TEXT PRIMARY KEY, st TEXT, t INTEGER, v TEXT)"); m.db.prepare('INSERT OR REPLACE INTO f2 (fone, st, t, v) VALUES (?, ?, ?, ?)').run('5511988887777', 'sim', Date.now(), JSON.stringify({ fone: '5511988887777', st: 'sim', cpf: '52998224725' }));
   const a = await W.f2Pega(m.env, '551188887777'), b = await W.f2Pega(m.env, '5511988887777'), c = await W.f2Pega(m.env, '5511977776666');
   T('pedido gravado com 13 dígitos é achado também pelo telefone de 12 (e continua com o telefone em que nasceu); outro número não acha', !!a && a.fone === '5511988887777' && !!b && c === null, { a: a && a.fone, c });
+}
+{ console.log('ZELADOR: janela pelo aviso do Zap e pedido vivo (09/12 20:15)');
+  H(10); const SIM = '6b0b477be2fe0358135f1ea3', C01 = '6b08ec6a9af207d3eee3dabe'; const F1 = '5511988887777';
+  const zdb = m => { m.db.exec('CREATE TABLE IF NOT EXISTS zel (fone TEXT PRIMARY KEY, sid TEXT, t INTEGER, chk INTEGER, v TEXT)'); m.db.exec('CREATE TABLE IF NOT EXISTS zj (fone TEXT PRIMARY KEY, chat TEXT, tCli INTEGER, st TEXT, t INTEGER, v TEXT)'); m.db.exec('CREATE TABLE IF NOT EXISTS f2 (fone TEXT PRIMARY KEY, st TEXT, t INTEGER, v TEXT)'); };
+  const msg = (autor, txt, minAtras) => ({ autor, createdAt: new Date(Date.now() - minAtras * 60000).toISOString(), mensagem: { type: 'text', mensagem: txt } });
+  const sim = () => msg('atendente', 'Valor na conta: R$ 1.279,31 em 60x de R$ 37,47', 50);
+  /* 1) sem mensagem do cliente na lista, sem registro em zj → como antes: fecha por janela fechada */
+  let m = mundo({ env: {} }); zdb(m); m.M.convExtra = { stageId: SIM, cardId: 'c'.repeat(24), sessionId: 'sid1' }; m.M.msgs.push(sim()); let e0 = m.M.encerrou; await W.zelUm(m.env, { fone: F1, sid: 'sid1', v: '{}' });
+  T('ZEL sem mensagem do cliente e sem registro do aviso do Zap → fecha como antes', m.M.encerrou > e0, m.M.encerrou - e0);
+  /* 2) zj diz que o cliente escreveu há 1 h (telefone na outra forma) → janela aberta, não fecha */
+  m = mundo({ env: {} }); zdb(m); m.M.convExtra = { stageId: SIM, cardId: 'c'.repeat(24), sessionId: 'sid1' }; m.M.msgs.push(sim()); m.db.prepare('INSERT INTO zj (fone, chat, tCli, st, t, v) VALUES (?, ?, ?, ?, ?, ?)').run('551188887777', '551188887777', Date.now() - 3600000, '', Date.now(), '{}'); e0 = m.M.encerrou; await W.zelUm(m.env, { fone: F1, sid: 'sid1', v: '{}' });
+  T('ZEL_ZJ o aviso do Zap registrou mensagem do cliente há 1 h (telefone de 12 dígitos) → janela aberta, não fecha', m.M.encerrou === e0, m.M.encerrou - e0);
+  /* 3) chave desligada → como antes */
+  m = mundo({ env: { ZEL_ZJ: '0' } }); zdb(m); m.M.convExtra = { stageId: SIM, cardId: 'c'.repeat(24), sessionId: 'sid1' }; m.M.msgs.push(sim()); m.db.prepare('INSERT INTO zj (fone, chat, tCli, st, t, v) VALUES (?, ?, ?, ?, ?, ?)').run(F1, F1, Date.now() - 3600000, '', Date.now(), '{}'); e0 = m.M.encerrou; await W.zelUm(m.env, { fone: F1, sid: 'sid1', v: '{}' });
+  T('ZEL_ZJ = 0 → como antes (fecha)', m.M.encerrou > e0, m.M.encerrou - e0);
+  /* 4) registro velho (30 h) → fecha */
+  m = mundo({ env: {} }); zdb(m); m.M.convExtra = { stageId: SIM, cardId: 'c'.repeat(24), sessionId: 'sid1' }; m.M.msgs.push(sim()); m.db.prepare('INSERT INTO zj (fone, chat, tCli, st, t, v) VALUES (?, ?, ?, ?, ?, ?)').run(F1, F1, Date.now() - 30 * 3600000, '', Date.now(), '{}'); e0 = m.M.encerrou; await W.zelUm(m.env, { fone: F1, sid: 'sid1', v: '{}' });
+  T('ZEL_ZJ registro do cliente com 30 h → janela fechada, fecha', m.M.encerrou > e0, m.M.encerrou - e0);
+  /* 5) pedido parado com o agente há 40 min, janela fechada pela lista → não fecha */
+  const ped = (m, st, minAtras, f) => m.db.prepare('INSERT OR REPLACE INTO f2 (fone, st, t, v) VALUES (?, ?, ?, ?)').run(f || F1, st, Date.now(), JSON.stringify({ st, fone: f || F1, fEnvio: f || F1, sid: 'sid1', conv: 'c'.repeat(24), cpf: '52998224725', tParou: Date.now() - minAtras * 60000 }));
+  m = mundo({ env: { ZEL_ZJ: '0' } }); zdb(m); m.M.convExtra = { stageId: SIM, cardId: 'c'.repeat(24), sessionId: 'sid1' }; m.M.msgs.push(sim()); ped(m, 'gente', 40); e0 = m.M.encerrou; await W.zelUm(m.env, { fone: F1, sid: 'sid1', v: '{}' });
+  T('ZEL_PEDIDO pedido parado com o agente há 40 min → o zelador não fecha', m.M.encerrou === e0, m.M.encerrou - e0);
+  /* 6) pedido parado há 30 h → fecha */
+  m = mundo({ env: { ZEL_ZJ: '0' } }); zdb(m); m.M.convExtra = { stageId: SIM, cardId: 'c'.repeat(24), sessionId: 'sid1' }; m.M.msgs.push(sim()); ped(m, 'gente', 30 * 60); e0 = m.M.encerrou; await W.zelUm(m.env, { fone: F1, sid: 'sid1', v: '{}' });
+  T('ZEL_PEDIDO pedido parado há 30 h → fecha', m.M.encerrou > e0, m.M.encerrou - e0);
+  /* 7) pedido em 'sim' (a vez é do cliente) → fecha como antes */
+  m = mundo({ env: { ZEL_ZJ: '0' } }); zdb(m); m.M.convExtra = { stageId: SIM, cardId: 'c'.repeat(24), sessionId: 'sid1' }; m.M.msgs.push(sim()); ped(m, 'sim', 40); e0 = m.M.encerrou; await W.zelUm(m.env, { fone: F1, sid: 'sid1', v: '{}' });
+  T('ZEL_PEDIDO pedido em simulação enviada (a vez é do cliente) → fecha como antes', m.M.encerrou > e0, m.M.encerrou - e0);
+  /* 8) chave desligada → fecha */
+  m = mundo({ env: { ZEL_ZJ: '0', ZEL_PEDIDO: '0' } }); zdb(m); m.M.convExtra = { stageId: SIM, cardId: 'c'.repeat(24), sessionId: 'sid1' }; m.M.msgs.push(sim()); ped(m, 'gente', 40); e0 = m.M.encerrou; await W.zelUm(m.env, { fone: F1, sid: 'sid1', v: '{}' });
+  T('ZEL_PEDIDO = 0 → como antes (fecha)', m.M.encerrou > e0, m.M.encerrou - e0);
+  /* 9) conversa nova sem CPF na conversa, mas pedido com CPF (em sim, há 30 h) → fecha SEM a etiqueta de não informou CPF */
+  m = mundo({ env: { ZEL_ZJ: '0' } }); zdb(m); m.M.convExtra = { cardId: 'c'.repeat(24), sessionId: 'sid1' }; m.M.msgs.push(msg('atendente', 'Boa noite! Conferi pelo seu CPF, quer que eu prepare?', 50)); ped(m, 'gente', 30 * 60); const u0 = JSON.stringify(m.M).length; e0 = m.M.encerrou; await W.zelUm(m.env, { fone: F1, sid: 'sid1', v: '{}' });
+  T('ZEL_PEDIDO quem tem pedido com CPF não recebe a etiqueta de não informou CPF ao fechar', m.M.encerrou > e0 && !JSON.stringify(m.M).includes(C01), { enc: m.M.encerrou - e0, temC: JSON.stringify(m.M).includes(C01) });
+  m = mundo({ env: { ZEL_ZJ: '0' } }); zdb(m); m.M.convExtra = { cardId: 'c'.repeat(24), sessionId: 'sid1' }; m.M.msgs.push(msg('atendente', 'Boa noite! Me envie o seu CPF', 50)); e0 = m.M.encerrou; await W.zelUm(m.env, { fone: F1, sid: 'sid1', v: '{}' });
+  T('ZEL sem pedido e sem CPF → fecha COM a etiqueta de não informou CPF (como antes)', m.M.encerrou > e0 && JSON.stringify(m.M).includes(C01), { enc: m.M.encerrou - e0, temC: JSON.stringify(m.M).includes(C01) });
+}
+{ console.log('SEM MARGEM com proposta ativa no Daycoval (09/12 20:25)');
+  H(10); const SEM = '6b0b477be2fe0358135f1ea8', F1 = '5511988887777', I01 = '6a43bfc737dcd38f1bb54e56';
+  const zdb = m => { m.db.exec('CREATE TABLE IF NOT EXISTS zel (fone TEXT PRIMARY KEY, sid TEXT, t INTEGER, chk INTEGER, v TEXT)'); m.db.exec('CREATE TABLE IF NOT EXISTS f2 (fone TEXT PRIMARY KEY, st TEXT, t INTEGER, v TEXT)'); m.db.exec('CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT, exp INTEGER)'); };
+  const msg = (autor, txt, minAtras) => ({ autor, createdAt: new Date(Date.now() - minAtras * 60000).toISOString(), mensagem: { type: 'text', mensagem: txt } });
+  const PD = { st: 'gente', fone: F1, fEnvio: F1, sid: 'sid1', conv: 'c'.repeat(24), cpf: '52998224725', tParou: Date.now() - 40 * 3600000 };
+  const ped = m => m.db.prepare('INSERT OR REPLACE INTO f2 (fone, st, t, v) VALUES (?, ?, ?, ?)').run(F1, 'gente', Date.now(), JSON.stringify(PD));
+  const dcy = (m, s) => m.db.prepare("INSERT OR REPLACE INTO kv (k, v, exp) VALUES ('rob_dcy', ?, ?)").run(JSON.stringify({ t: Date.now(), L: [{ c: '52998224725', n: '900001', s: s || 'Formalização Concluída', l: 'AVERBA ONLINE', t: Date.now() - 3600000 }] }), Date.now() + 864e5);
+  const prep = env => { const m = mundo({ env: env || {} }); zdb(m); m.M.convExtra = { stageId: SEM, cardId: 'c'.repeat(24), sessionId: 'sid1' }; m.M.msgs.push(msg('usuario', 'e a minha proposta?', 150), msg('atendente', 'Infelizmente, no momento não há margem disponível.', 80)); ped(m); return m; };
+  let m = prep(); let e0 = m.M.encerrou; await W.zelUm(m.env, { fone: F1, sid: 'sid1', v: '{}' });
+  T('ZEL card em Sem margem, sem proposta ativa → fecha como antes', m.M.encerrou > e0, m.M.encerrou - e0);
+  m = prep(); dcy(m); e0 = m.M.encerrou; await W.zelUm(m.env, { fone: F1, sid: 'sid1', v: '{}' });
+  T('ZEL_SEMATIVA card em Sem margem, mas proposta assinada e ativa no Daycoval → não fecha', m.M.encerrou === e0, m.M.encerrou - e0);
+  m = prep(); dcy(m, 'Cancelada'); e0 = m.M.encerrou; await W.zelUm(m.env, { fone: F1, sid: 'sid1', v: '{}' });
+  T('ZEL_SEMATIVA proposta do Daycoval cancelada → fecha', m.M.encerrou > e0, m.M.encerrou - e0);
+  m = prep({ ZEL_SEMATIVA: '0' }); dcy(m); e0 = m.M.encerrou; await W.zelUm(m.env, { fone: F1, sid: 'sid1', v: '{}' });
+  T('ZEL_SEMATIVA = 0 → como antes (fecha)', m.M.encerrou > e0, m.M.encerrou - e0);
+  m = prep(); dcy(m); let r9 = await W.f2DesfSem(m.env, PD, 'teste');
+  T('F2_DESF_ATIVA desfecho de sem margem com proposta ativa no Daycoval → não etiqueta, não move o card, chama o agente', /não aplicado/.test(r9) && !JSON.stringify(m.M.cards || []).includes(SEM) && (m.fila().gente || []).some(x => /proposta ASSINADA e ativa/.test(x.motivo)), { r9, g: (m.fila().gente || []).map(x => String(x.motivo).slice(0, 60)) });
+  m = prep(); r9 = await W.f2DesfSem(m.env, PD, 'teste');
+  T('F2_DESF_ATIVA sem proposta ativa → desfecho normal (etiqueta e card)', /etiqueta\/fechamento/.test(r9), r9);
+  m = prep({ F2_DESF_ATIVA: '0' }); dcy(m); r9 = await W.f2DesfSem(m.env, PD, 'teste');
+  T('F2_DESF_ATIVA = 0 → como antes', /etiqueta\/fechamento/.test(r9), r9);
 }
 console.log('\nRESULTADO:', ok, 'certos ·', ruim, 'errados'); process.exit(ruim ? 1 : 0);
