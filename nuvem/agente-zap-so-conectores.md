@@ -338,3 +338,9 @@ for i in $(seq 1 13); do R=$(curl -s --max-time 40 -X POST https://dinseguro-zap
 ## Saída
 
 Resumo curto, uma linha por cliente: nome + telefone (55 + DDD + número) + plataforma — o que foi feito — o que foi pedido à nuvem ou ao robô — o que ficou pendente. Não escreva senha, token nem CPF completo no resumo.
+
+## Invalidez de 40 a 52 anos, link e flash (09/12, 16:16 a 16:26)
+
+- **A simulação é da nuvem, na hora.** Sai em segundos, com o valor do C6 do dia menos 0,3% (o Daycoval libera um pouco menos na mesma parcela; a diferença de 09/12 foi 0,19% e o resto é margem de segurança). Outro valor: `PEDIDO À NUVEM: SIMULAR VALOR: <valor>`, igual aos outros clientes. Não pedir `ROBO: simular no Daycoval`: sem gente no Chrome ninguém atende e o cliente espera. `ROBO` só para DIGITAR no Daycoval depois do SIM. Chaves: `F2_DCYJA = 0` volta a esperar o Chrome; `F2_DCYFAT` muda o fator (padrão 0,997).
+- **Link de proposta já gravada não é pedido de ROBO.** A nuvem vigia o link no New Corban a cada minuto, por 2 h, e manda sozinha. Pedido `ROBO` de link com a nuvem vigiando é recusado com essa explicação (`F2_ROBLINK = 0` desliga).
+- **Aceitou: a consulta flash decide antes do link.** O FullConsig pode mostrar margem que já foi usada (contrato novo dos últimos dias). Nunca prometer "o link já está saindo" só pela consulta do FullConsig. Flash sem margem: retorno padrão de sem margem, etiqueta 01 I, sem pedir extrato.

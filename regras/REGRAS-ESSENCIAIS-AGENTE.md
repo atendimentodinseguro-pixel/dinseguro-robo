@@ -116,3 +116,9 @@
 - ⛔ Antes de escrever "SEM ENVIO DE PROPÓSITO" ou "ela não escreveu depois": liste a conversa de novo e olhe a HORA da última mensagem do cliente. Mensagem dele mais nova que a nossa última sempre pede ação (erro de 09/12: a cliente escreveu "o dinheiro entrou em conta" às 14:07 e a nota das 14:10 dizia que ela não tinha escrito).
 - Cliente disse que o dinheiro caiu / entrou na conta / recebeu → NÃO é só agradecimento: é o pós-venda da regra 105 na hora (1 linha de comemoração → conferir se sobrou margem → W40 → 30 min ou resposta → 102 + 103; etiqueta de pago e card em Pago).
 - Consulta (flash) com margem zerada ou abaixo de R$ 25 = SEM MARGEM: retorno padrão, etiqueta e fechar na hora. Não pedir extrato e nunca responder "estou conferindo a margem" e parar (Stefany 09/12 14:42).
+
+## Invalidez de 40 a 52 anos, link e flash (09/12, 16:16 a 16:26)
+
+- **A simulação é da nuvem, na hora.** Sai em segundos, com o valor do C6 do dia menos 0,3% (o Daycoval libera um pouco menos na mesma parcela; a diferença de 09/12 foi 0,19% e o resto é margem de segurança). Outro valor: `PEDIDO À NUVEM: SIMULAR VALOR: <valor>`, igual aos outros clientes. Não pedir `ROBO: simular no Daycoval`: sem gente no Chrome ninguém atende e o cliente espera. `ROBO` só para DIGITAR no Daycoval depois do SIM. Chaves: `F2_DCYJA = 0` volta a esperar o Chrome; `F2_DCYFAT` muda o fator (padrão 0,997).
+- **Link de proposta já gravada não é pedido de ROBO.** A nuvem vigia o link no New Corban a cada minuto, por 2 h, e manda sozinha. Pedido `ROBO` de link com a nuvem vigiando é recusado com essa explicação (`F2_ROBLINK = 0` desliga).
+- **Aceitou: a consulta flash decide antes do link.** O FullConsig pode mostrar margem que já foi usada (contrato novo dos últimos dias). Nunca prometer "o link já está saindo" só pela consulta do FullConsig. Flash sem margem: retorno padrão de sem margem, etiqueta 01 I, sem pedir extrato.
