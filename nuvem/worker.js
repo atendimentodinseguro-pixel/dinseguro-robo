@@ -682,7 +682,17 @@ async function f2Remonta(env, fone, conv, Pv, cpfDica) { const bm = /^bm:/.test(
   const c6a = ab.L.find(x => /C6/.test(x.banco)); if (c6a && P.banco === 'C6') return { erro: 'tem proposta do C6 sem assinar (nº ' + c6a.num + ') e o C6 junta as propostas do mesmo CPF → PEDIDO À NUVEM: ROBO: cancelar no Autorizador a C6 nº ' + c6a.num + ' (não assinada) e depois pedir a simulação de novo' };
   P.ant = [].concat(P.ant || [], ab.L.map(x => ({ proposta: x.num, banco: x.banco, lib: brl2(x.lib), t: x.t }))).filter((a, i, arr) => a && a.proposta && arr.findIndex(z => z && z.proposta === a.proposta) === i).slice(-6);
   await f2Poe(env, P); return { P, abertas: ab.L.length }; }
-async function f2Gente(env, P, motivo) { const ag = Date.now(); P.st = 'gente'; P.tSt = ag; P.parou = String(motivo).slice(0, 200); try { await f2Poe(env, f2Limpa(P)); } catch (e) {}
+/* Stefany 09/12 14:15 (cliente de 76 anos, 3 reprovações no C6 e a FACTA respondendo 'cliente não possui margem disponível para esta operação' — ficou um dia esperando link): 'TEM QUE PEDIR O EXTRATO DE EMPRÉSTIMO'. Banco respondeu sem margem → a nuvem pede na hora o extrato de hoje ao cliente (1 vez em 12 h) e avisa o agente; ninguém digita nem promete link antes de ler o extrato. Extrato já lido → não pede de novo. Chave F2_SEMM_EXTR = 0 desliga. */
+const F2_SEMM_BCO = /n[ãa]o possui margem|sem margem dispon[íi]vel|margem (dispon[íi]vel )?insuficiente|n[ãa]o h[áa] margem|no_margin/i;
+async function f2Gente(env, P, motivo) { const ag = Date.now();
+  try { if (String(env.F2_SEMM_EXTR || '1') !== '0' && (F2_SEMM_BCO.test(String(motivo)) || (P.semMargBco && ag - (+P.semMargBco.t || 0) < 15 * 60000))) { const h9 = horaBR();
+      if (P.extr && !P.extr.outro) motivo = String(motivo) + ' · O BANCO respondeu SEM MARGEM e o extrato do cliente JÁ FOI LIDO → conferir a margem do extrato com a parcela pedida (menor: SIMULAR PARCELA <margem do extrato>; zerada: retorno de sem margem, etiqueta e fechar).';
+      else if (+P.extrPedT > ag - 12 * 3600000) motivo = String(motivo) + ' · O BANCO respondeu SEM MARGEM; o extrato de empréstimo JÁ FOI PEDIDO ao cliente às ' + hm2(+P.extrPedT) + ' → esperar o PDF; não digitar nem prometer link antes de ler.';
+      else if (h9 >= 8 && h9 < 21) { const tx9 = (P.nm ? P.nm + ', o' : 'O') + ' banco pediu para eu conferir a sua margem de hoje antes de liberar 🙏 Você consegue me mandar o *extrato de empréstimo*? É no aplicativo Meu INSS, em "Extrato de Empréstimo", e baixar o PDF.'; let r9 = null; try { r9 = await zrEnvia(env, P.sid, P.fEnvio || P.fone, tx9); } catch (e) {}
+        if (r9 && r9.ok) { P.extrPedT = ag; motivo = String(motivo) + ' · O BANCO respondeu SEM MARGEM → a nuvem JÁ PEDIU o extrato de empréstimo de hoje ao cliente (regra da Stefany 09/12 14:15). NÃO digitar, NÃO tentar outro banco e NÃO prometer link antes de ler o extrato; quando o PDF chegar, conferir a margem de EMPRÉSTIMOS.'; }
+        else motivo = String(motivo) + ' · O BANCO respondeu SEM MARGEM → PEDIR AGORA o extrato de empréstimo de hoje, em PDF (a mensagem da nuvem não saiu); não digitar nem prometer link antes de ler.'; }
+      else motivo = String(motivo) + ' · O BANCO respondeu SEM MARGEM → pedir o extrato de empréstimo de hoje, em PDF, às 8h (fora do horário agora).'; } } catch (e) {}
+  P.st = 'gente'; P.tSt = ag; P.parou = String(motivo).slice(0, 200); try { await f2Poe(env, f2Limpa(P)); } catch (e) {}
   try { await poeFila(env, 'gente', { t: ag, fone: P.fone, fEnvio: P.fEnvio, sid: P.sid, conv: P.conv, nome: P.nome || '', txt: '', motivo: 'NUVEM: ' + motivo }); } catch (e) {}
   try { await nvNota(env, P, 'PAROU — precisa de AGENTE. ' + motivo); } catch (e) {}
   try { await chamaClaude(env, ag, P.fone, P.nome || '', P.conv, 'NUVEM: ' + motivo, ''); } catch (e) {}
@@ -766,6 +776,7 @@ async function f2Digita(env, P, tipo) { P.tipo = tipo; delete P.tEnv; const para
   for (let bco = P.banco; bco && feitos.length < 4;) { feitos.push(bco); if (bco !== P.banco) { P.trocou = P.banco + ' não fez (' + falha.slice(0, 80) + ') → ' + bco + (f2Np(falha) || P.npFeito ? ' (Não Perturbe → Qualibank)' : ' (regra do robô: não fez → próximo banco)'); P.banco = bco; delete P.qTab; }
     try { const res = await f2NcSimula(env, P); of = f2Escolhe(res.simulations, P.banco, inval, P.car); if (of) break; falha = P.banco + (P.car ? ' sem tabela COM CARÊNCIA pela API: ' : ' sem oferta pela API: ') + String((res.simulations || []).map(s => s && s.rejection_reason).filter(Boolean)[0] || res.message || 'nenhuma tabela liberada que sirva').slice(0, 120); }
     catch (e) { falha = 'simulação no New Corban não deu: ' + String((e && e.message) || e).slice(0, 120); }
+    if (F2_SEMM_BCO.test(falha) && String(env.F2_SEMM_EXTR || '1') !== '0') { P.semMargBco = { b: P.banco, t: Date.now(), m: falha.slice(0, 120) }; break; }   /* banco respondeu SEM MARGEM → não tenta o banco seguinte: pede o extrato de empréstimo (f2Gente) */
     bco = !libera ? '' : f2Prox(feitos, inval, !!(f2Np(falha) || P.npFeito)); }
   P.tent = feitos.slice();
   if (!of && f2Np(falha) && f2NpSemBanco(P) && await f2NpCliente(env, P, true)) return true;
