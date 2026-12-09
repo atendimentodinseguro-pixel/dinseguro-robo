@@ -1454,4 +1454,17 @@ const numL = v => +String(v || '').replace(/\./g, '').replace(',', '.') || 0;
   m = prep({ F2_DESF_ATIVA: '0' }); dcy(m); r9 = await W.f2DesfSem(m.env, PD, 'teste');
   T('F2_DESF_ATIVA = 0 → como antes', /etiqueta\/fechamento/.test(r9), r9);
 }
+{ console.log('PROMESSA: boas-vindas repetida não é promessa (09/12 20:35)');
+  H(10); const SIM = '6b0b477be2fe0358135f1ea3', F1 = '5511988887777';
+  const zdb = m => { m.db.exec('CREATE TABLE IF NOT EXISTS zel (fone TEXT PRIMARY KEY, sid TEXT, t INTEGER, chk INTEGER, v TEXT)'); m.db.prepare('INSERT OR REPLACE INTO zel (fone, sid, t, chk, v) VALUES (?, ?, ?, ?, ?)').run(F1, 'sid1', Date.now(), 0, '{}'); };
+  const msg = (autor, txt, minAtras) => ({ autor, createdAt: new Date(Date.now() - minAtras * 60000).toISOString(), mensagem: { type: 'text', mensagem: txt } });
+  const AC = 'Boa noite! Tudo bem? 😊 Aqui é da *Dinseguro*.\n\nRecebi sua mensagem e já estou vendo aqui pra você, só um instante 🙏';
+  const S9 = m => JSON.parse((m.db.prepare('SELECT v FROM zel WHERE fone = ?').get(F1) || { v: '{}' }).v || '{}');
+  let m = mundo({ env: {} }); zdb(m); m.M.convExtra = { stageId: SIM, cardId: 'c'.repeat(24), sessionId: 'sid1' }; m.M.msgs.push(msg('usuario', 'Clique Aqui', 160), msg('atendente', 'Valor na conta: R$ 24.849,95 em 108x', 159), msg('atendente', 'me envie por favor o seu CPF', 158), msg('atendente', AC, 140)); await W.zelUm(m.env, { fone: F1, sid: 'sid1', v: '{}' });
+  T('PROMESSA boas-vindas repetida depois da simulação e do pedido de CPF, sem mensagem nova do cliente → não é promessa', !S9(m).promN, S9(m));
+  m = mundo({ env: {} }); zdb(m); m.M.convExtra = { stageId: SIM, cardId: 'c'.repeat(24), sessionId: 'sid1' }; m.M.msgs.push(msg('atendente', 'Valor na conta: R$ 24.849,95 em 108x', 200), msg('usuario', 'oi, quero ver o meu valor', 60), msg('atendente', AC, 59)); await W.zelUm(m.env, { fone: F1, sid: 'sid1', v: '{}' });
+  T('PROMESSA boas-vindas em resposta a mensagem do cliente e nada depois → continua sendo promessa (chama o agente)', S9(m).promN === 1, S9(m));
+  m = mundo({ env: { ZEL_PROM_ACOLHE: '0' } }); zdb(m); m.M.convExtra = { stageId: SIM, cardId: 'c'.repeat(24), sessionId: 'sid1' }; m.M.msgs.push(msg('usuario', 'Clique Aqui', 160), msg('atendente', 'Valor na conta: R$ 24.849,95 em 108x', 159), msg('atendente', 'me envie por favor o seu CPF', 158), msg('atendente', AC, 140)); await W.zelUm(m.env, { fone: F1, sid: 'sid1', v: '{}' });
+  T('ZEL_PROM_ACOLHE = 0 → como antes', S9(m).promN === 1, S9(m));
+}
 console.log('\nRESULTADO:', ok, 'certos ·', ruim, 'errados'); process.exit(ruim ? 1 : 0);
