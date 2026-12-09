@@ -102,3 +102,4 @@
 - Proposta em averbação e o cliente disse que desbloqueou (texto ou áudio) → pedir o extrato de empréstimo atualizado, de hoje, em PDF; a nuvem lê se está liberado ou bloqueado.
 - Botmaker: 10 min com a última mensagem do cliente sem resposta → a nuvem chama o agente ("CLIENTE SEM RESPOSTA HÁ N MIN NO BOTMAKER").
 - O CPF do cliente é gravado sozinho no campo "CPF" do contato do Zap; os campos informação1–4 nunca são apagados.
+- ⛔ CARTÃO (RMC/RCC) NÃO SE OFERECE (Stefany 09/12 12:50): o INSS suspendeu; a Dinseguro não oferece no momento e só volta quando o INSS liberar. Margem de cartão livre no extrato não é oportunidade: nunca citar, simular nem prometer.
