@@ -83,6 +83,8 @@
 
 ⭐⭐ **FRENTE E VERSO NO MESMO ARQUIVO VALE (Stefany 09/12/2026 09:36: "qualquer cliente que mandar arquivo frente e verso junto no documento é aceito sim" · "pode padronizar"):** RG/CNH com os dois lados num arquivo só (PDF, RG digital, foto com os dois lados, montagem) = documento COMPLETO. Aceitar na hora; NUNCA pedir o verso de novo nem dizer que falta um lado. Se a tela do banco pede cada lado separado (ex.: link do Daycoval com tela de FRENTE e tela de VERSO), orientar a mandar o MESMO arquivo nas duas telas. Para anexar na esteira (C6, Quali, Daycoval), anexar esse arquivo único como frente e verso.
 
+⭐⭐ **DAYCOVAL: DOCUMENTO COM CHECK VERDE JÁ ESTÁ LÁ (Stefany 09/12/2026 10:22: "quando está verificado ali é porque o documento já está lá, aí não precisa mandar de novo"):** na Formalização da proposta no portal do Daycoval, "Documento de Identificação" com o ✔ verde (RG Frente/Verso com 👍) = o documento já está na proposta. NÃO pedir o documento ao cliente nem anexar de novo. Só pedir/anexar quando a seção estiver com o ⚠ amarelo.
+
 [B209] - **Documento do cliente:** mandou frente e verso → linha + /n02; mandou só um lado → pedir o outro; foto ruim → pedir de novo com as características do /CLT1 (foto inteira, sem cortar as laterais, bem iluminada, em superfície plana, sem capa). Frente e verso na mesma foto vale (Prompt-Atendimento-Dinseguro, 05–06/11).
 
 
