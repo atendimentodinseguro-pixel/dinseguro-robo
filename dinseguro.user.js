@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Dinseguro - Digitação automática (Multicorban -> New Corban FACTA/C6/Qualibank, Quero Mais, Daycoval e BMG)
 // @namespace    dinseguro
-// @version      3.53
+// @version      3.54
 // @description  Carregador: busca sempre a versão mais nova do robô no GitHub (sem precisar atualizar o Tampermonkey).
 // @updateURL    https://raw.githubusercontent.com/atendimentodinseguro-pixel/dinseguro-robo/main/dinseguro.user.js
 // @downloadURL  https://raw.githubusercontent.com/atendimentodinseguro-pixel/dinseguro-robo/main/dinseguro.user.js
@@ -61,6 +61,7 @@
   // (web.whatsapp.com/send?phone=…) e confere os 8 últimos dígitos do cabeçalho antes de escrever.
   // Fila: GM 'wa_fila' (quem põe é a varredura do Botmaker). Depois de enviado, o Botmaker fecha a conversa vencida.
   if (location.host === 'web.whatsapp.com') {
+    // 3.54 (09/12 20:40): cópia embutida = WA 1.14 (contato salvo pelo nome; conferência do envio pelo último balão novo).
     // 3.46 (28/11 19:40): cópia embutida = WA 1.12 (o WhatsApp Web bloqueia o módulo baixado por CSP — vale SEMPRE a cópia embutida; avisos da Stefany + trava 'só avisos' no Chrome do atendimento).
     // 3.34 (17/11): cópia embutida = WA 1.5 (confere o próximo da fila durante a espera; pulado não gasta o tempo do envio).
     // 3.28 (Stefany 16/11 12:41): o envio mora no módulo dinseguro-wa.js do GitHub (abre a conversa pelo + "Nova conversa",
@@ -69,7 +70,9 @@
     try { localStorage.setItem('dins_loader', JSON.stringify({ v: '3.34', t: Date.now() })); } catch (e) {}
     const UW = typeof unsafeWindow !== 'undefined' ? unsafeWindow : window;
     const embutido = () => {
-      // Dinseguro — envio da varredura pelo WhatsApp Web (módulo baixado do GitHub pelo carregador 3.28+). Versão WA: 1.13
+      // Dinseguro — envio da varredura pelo WhatsApp Web (módulo baixado do GitHub pelo carregador 3.28+). Versão WA: 1.14
+      // 1.14 / carregador 3.54 (Stefany 09/12 20:10 'resolva tudo'): (a) contato salvo que aparece só pelo nome: resultado ÚNICO e estável (célula do contato) é aceito;
+      //      (b) a conferência do balão dava 'sem balão' em mensagem que TINHA saído (3 clientes e os avisos da Stefany em 09/12): agora também vale o último balão NOSSO novo, sem reloginho.
       // 1.12 (Stefany 28/11 19:15): no Chrome do ATENDIMENTO este WhatsApp manda SÓ avisos (nunca a varredura). Reconhece o Chrome do atendimento
       //      pela marca 'aviso1324_dono' (só as abas de atendimento do Botmaker gravam) ou por GM 'wa_so_avisos' = 1; 'wa_so_avisos' = 0 força o modo normal.
       // 1.11 (Stefany 28/11 18:38, robô 13.24): AVISOS para a Stefany (caso 'aviso') saem na frente da varredura, das 7h às 22h todos os dias,
@@ -153,12 +156,15 @@
         if (!campo) return 'sem campo de busca';
         await escrever(campo, dig(numero));
         // o resultado do número (contato salvo ou "não está nos seus contatos") — confere os 8 últimos dígitos
-        let item = null;
+        let item = null; let unico114 = null;
         for (let i = 0; i < 20 && !item; i++) {
           await esp(700);
           if (i > 8 && /nenhum resultado|no results/i.test(document.body.innerText.slice(0, 4000))) break;
           item = [...document.querySelectorAll('[role="button"], [role="listitem"], [role="option"]')].filter(vis)
             .find(e => !e.closest('#main') && !e.contains(campo) && String(e.innerText || '').length < 80 && dig(e.innerText).length >= 10 && dig(e.innerText).endsWith(k));
+          // 1.14: contato salvo → o resultado mostra só o nome. Vale quando é o ÚNICO resultado, igual em duas leituras seguidas (a partir da 3ª)
+          if (!item && i >= 2) { const so = [...document.querySelectorAll('[role="button"][data-testid="cell-frame-container"]')].filter(vis).filter(e => !e.closest('#main') && !e.contains(campo) && String(e.innerText || '').trim().length > 0 && String(e.innerText || '').length < 80);
+            if (so.length === 1) { if (unico114 === so[0]) item = so[0]; else unico114 = so[0]; } else unico114 = null; }
         }
         // 3.47 (Stefany 30/11 15:28 'o WhatsApp está abrindo e fechando toda hora'): número salvo como CONTATO (ex.: o da Stefany aparece como 'Rômulo', sem os dígitos)
         // não era reconhecido → o envio caía no send?phone=… e recarregava a página a cada aviso. Agora: buscando pelo número completo e vindo UM resultado só, é ele.
@@ -249,13 +255,16 @@
           const ic = document.querySelector('#main footer [data-icon="send"], #main footer [data-icon="wds-ic-send-filled"]');
           const bt = document.querySelector('#main footer button[aria-label="Enviar"]') || (ic && ic.closest('button, [role="button"]'));
           if (!bt) { marca(alvo, { estado: 'erro', motivo: 'botão de enviar não encontrado (rascunho na caixa)' }); (ehAviso || GM_setValue('wa_prox', Date.now() + 365 * 86400000)); return; }
+          const ehOut114 = x => !!(x && x.querySelector('[aria-label^="Você"], [aria-label^="You"], [data-icon*="tail-out"], .message-out')); const nAntes114 = [...document.querySelectorAll('#main [role="row"]')].filter(ehOut114).length;
           bt.click(); await esp(3000);
           if (cx.innerText.trim()) { marca(alvo, { estado: 'erro', motivo: 'a caixa continuou cheia depois de enviar' }); (ehAviso || GM_setValue('wa_prox', Date.now() + 365 * 86400000)); return; }
           // 1.8: só é ENVIADA com o ✓ do WhatsApp (reloginho = ainda não saiu)
           { const lp113 = s => String(s || '').replace(/[*_~\u0060]/g, '').replace(/[^\p{L}\p{N}\s.,!?:;()-]/gu, '').replace(/\s+/g, ' ').trim(); const tl113 = lp113(msg); const ini = tl113.slice(0, 22), fim113 = tl113.length <= 400 ? tl113.slice(-14) : ''; let st = '';   /* 1.13 (09/12): negrito e emoji no começo do texto não aparecem iguais no balão — a conferência dava 'sem balão' para mensagem que tinha saído */
             for (let i = 0; i < 25; i++) { await esp(1000);
               const rows = [...document.querySelectorAll('#main [role="row"]')].filter(x => { const tx113 = lp113(x.innerText); return tx113.includes(ini) && tx113.includes(fim113); });
-              const r0 = rows[rows.length - 1];
+              let r0 = rows[rows.length - 1];
+              if (!r0 && i >= 5) { const todas114 = [...document.querySelectorAll('#main [role="row"]')].filter(x => x.innerText.trim()); const ult114 = todas114[todas114.length - 1]; const meio114 = tl113.length >= 40 ? tl113.slice(Math.floor(tl113.length / 2) - 8, Math.floor(tl113.length / 2) + 8) : tl113.slice(0, 12);
+                if (ult114 && ehOut114(ult114) && (todas114.filter(ehOut114).length > nAntes114 || lp113(ult114.innerText).includes(meio114))) r0 = ult114; }   /* 1.14: o último balão é nosso e é novo → é a mensagem que acabou de sair */
               // 1.9 (14:58: o ✓ do WhatsApp novo não tem mais o nome "msg-check" → deu "sem ícone" numa mensagem que saiu): ok = qualquer ícone de check; reloginho = ícone de relógio/pendente
               const relo = r0 && r0.querySelector('[data-icon*="time"],[data-icon*="clock"],[data-icon*="pending"],[aria-label*="endente"],[aria-label*="ending"]');
               st = !r0 ? 'sem balão' : relo ? 'reloginho' : r0.querySelector('[data-icon*="check"],[aria-label*="Enviada"],[aria-label*="Entregue"],[aria-label*="Lida"],[aria-label*="Sent"],[aria-label*="Delivered"],[aria-label*="Read"]') ? 'ok' : 'sem ícone';
@@ -281,7 +290,7 @@
       try { codigo = await pegarWa(WAURL('main') + '?t=' + Date.now()); } catch (e) {}   /* 3.50: sem api.github.com */
       if (codigo && /Dinseguro — envio da varredura/.test(codigo)) { GM_setValue('wa_cache', codigo); } else codigo = GM_getValue('wa_cache', '');
       if (codigo) { try { new Function('GM_getValue', 'GM_setValue', 'unsafeWindow', codigo)(GM_getValue, GM_setValue, UW); console.log('[Dinseguro] WhatsApp: módulo do GitHub', (codigo.match(/Versão WA: ([\d.]+)/) || [])[1]); try { localStorage.setItem('dins_wa_modulo', 'github ' + ((codigo.match(/Versão WA: ([\d.]+)/) || [])[1] || '')); } catch (e) {} return; } catch (e) { console.warn('[Dinseguro] WhatsApp: não deu para rodar o módulo baixado — uso a cópia embutida', e); } }
-      try { localStorage.setItem('dins_wa_modulo', 'embutido 1.13'); } catch (e) {}
+      try { localStorage.setItem('dins_wa_modulo', 'embutido 1.14'); } catch (e) {}
       embutido();
     })();
     return;   // no WhatsApp Web o robô principal não roda (não precisa)
