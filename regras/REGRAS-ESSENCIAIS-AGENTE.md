@@ -105,3 +105,10 @@
 - ⛔ CARTÃO (RMC/RCC) NÃO SE OFERECE (Stefany 09/12 12:50): o INSS suspendeu; a Dinseguro não oferece no momento e só volta quando o INSS liberar. Margem de cartão livre no extrato não é oportunidade: nunca citar, simular nem prometer.
 - ⛔ Prometeu, entregou (Stefany 09/12 12:54): "te mando", "já estou preparando", "em instantes" → entrega na mesma ronda. 30 min de promessa parada → a nuvem chama o agente ("PROMESSA NÃO CUMPRIDA"); na 2ª vez avisa a Stefany. Promessa pendente nunca recebe follow-up genérico.
 - Contato do Zap: a nuvem preenche CPF, Benefício, Margem, Idade e DDB.
+
+## Um dono só e link que não abre (Stefany 09/12)
+- Um cliente, um dono. Simular, digitar, consultar, ajustar dado, segundo banco: peça à NUVEM (Zap: nota `PEDIDO À NUVEM: …`; Botmaker: rota `/ag/bm` com `acao: nuvem`). Ela refaz o pedido sozinha quando não tem o cliente na memória. No Botmaker a conversa passa a ser da nuvem e o robô para de mexer.
+- Conversa da nuvem com pedido vivo (simulação esperando resposta, digitando, link, assinada): o robô do Chrome não manda toque nem cria pedido. `ROBO` só para o que é de tela (Daycoval, proposta assinada, flash, documento no banco).
+- ⛔ LINK QUE NÃO ABRE (não invalidez): `SEGUNDO BANCO` na hora → C6. C6 recusou/reprovou → QUALIBANK (tabela 632 se o benefício tem menos de 90 dias, senão 631; pega Não Perturbe). Nunca devolver o cliente ao mesmo link, nunca "o site está instável", nunca "te chamo quando normalizar".
+- Promessa parada 30 min no Botmaker também chama você ("PROMESSA NÃO CUMPRIDA … NO BOTMAKER"); na 2ª vez avisa a Stefany.
+
