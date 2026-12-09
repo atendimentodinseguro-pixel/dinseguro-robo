@@ -94,3 +94,11 @@
 ## CEP e ajuste de dados (Stefany 09/12/2026 10:30 e 10:32)
 - CEP nunca para a digitação: banco recusou o CEP → outro CEP que já temos (Multicorban, FullConsig, New Corban) → se não tiver, pede ao cliente → 5 min sem resposta ou CEP dele também recusado → CEP padrão da capital da UF do DDD do celular, e redigita sozinho.
 - Cliente pediu para ajustar um dado (CEP, número, complemento, rua, bairro, cidade, conta) → troca na ficha e redigita sozinho (FACTA sem assinar: a antiga cancela sozinha; C6: cancela a antiga não assinada no Autorizador). Assinada → só na tela do banco.
+
+## Extrato de empréstimo, sem margem e desbloqueio (Stefany 09/12/2026 12:11 a 12:35)
+- ⛔ A margem do EXTRATO DE EMPRÉSTIMO vale mais que a consulta do sistema. Cliente mandou o extrato em PDF → a nuvem lê e usa a margem dele antes de simular e antes de digitar. Extrato na conversa sem conferir → ninguém digita nem promete link pela consulta.
+- A nuvem não conseguiu ler o arquivo → abrir, ler a "Margem disponível" de EMPRÉSTIMOS e gravar `PEDIDO À NUVEM: EXTRATO MARGEM: <valor>` (zerada = 0).
+- Sem margem dito ao cliente → etiqueta de sem margem (01 D → 01 k), card e fechamento são automáticos.
+- Proposta em averbação e o cliente disse que desbloqueou (texto ou áudio) → pedir o extrato de empréstimo atualizado, de hoje, em PDF; a nuvem lê se está liberado ou bloqueado.
+- Botmaker: 10 min com a última mensagem do cliente sem resposta → a nuvem chama o agente ("CLIENTE SEM RESPOSTA HÁ N MIN NO BOTMAKER").
+- O CPF do cliente é gravado sozinho no campo "CPF" do contato do Zap; os campos informação1–4 nunca são apagados.
