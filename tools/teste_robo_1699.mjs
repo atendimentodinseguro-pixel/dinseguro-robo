@@ -45,7 +45,7 @@ T('nova tentativa 3 min depois: ENVIA (a reserva da 1ª tentativa foi solta)', m
 // C) 3 erros seguidos → vermelho, nunca some calado
 m = mundo({ toques: [{ tipo: '10', quando: t0 - MIN }], envio: 'erro' }); for (let i = 0; i < 4; i++) { await m.roda(); m.passa(3); }
 T('3 erros seguidos: fica VERMELHO com o motivo, sem dizer que enviou', m.x().estado === 'erro' && /Botmaker respondeu 500/.test(m.x().motivo) && m.enviados.length === 0 && m.q('10').tent === 3, m.x());
-// D) caso real (Joraci): a 10.27 adia o toque para menos de 20 min depois — a reserva antiga matava o toque na volta
+// D) caso real de 09/12: a 10.27 adia o toque para menos de 20 min depois — a reserva antiga matava o toque na volta
 const m2 = mundo({ toques: [{ tipo: '10', quando: t0 - MIN }], envio: 'ok', nossaHa: 50 }); await m2.roda();
 T('10.27 (mensagem nossa há 50 min): o toque é adiado para 10 min depois, sem fechar', !m2.q('10').feito && m2.enviados.length === 0 && m2.q('10').quando === t0 + 10 * MIN, m2.q('10'));
 m2.passa(11); // a mensagem "nossa" agora tem 61 min → não segura mais
