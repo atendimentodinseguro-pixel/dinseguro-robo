@@ -18,6 +18,10 @@ Só então simular, e só nos bancos que passaram.
 - **Taxa máxima do refin** (regra Bacen desde 07/12, comunicado de 08/12 19:16):
   `(parcelas portadas × taxa do contrato portado + (108 − parcelas portadas) × 2,35) ÷ 108`, 2 casas sem arredondar.
   Vale o menor entre o cálculo e **1,83%**. Contrato portado acima de 1,80% → teto **1,84%**.
+- **Qual taxa entra na conta (comunicado da Quali, Stefany 10/12/2026 17:32; ela ainda não confirmou se é o padrão do mercado):** é a **taxa da PORTABILIDADE com as casas decimais** (ex.: 1,4581 · 1,81864 · 1,414838) — a que o banco novo calcula para o contrato portado, a partir do saldo, da parcela, do prazo e da data da 1ª parcela — e **não** a taxa do contrato antigo. "Parcelas portadas" = parcelas em aberto do contrato portado. Exemplos da Quali: 79 parcelas a 1,4581 → 1,69% · 43 a 1,81864 → 1,84% (portabilidade acima de 1,80%) · 38 a 1,414838 → 1,83%.
+  - Prova de 10/12: contrato com 72 parcelas; o C6 calculou a taxa da portabilidade em 1,5106% → a fórmula dá 1,79%, exatamente o máximo que a Quali respondeu. Com a taxa do contrato antigo (1,66%) a conta dava 1,83%.
+  - **O C6 não usa essa conta:** nos dois casos de 10/12 o teto dele saiu mais baixo (1,7231% e 1,7534%, onde a fórmula daria 1,83%). FACTA: critério não conhecido (só responde "taxa ponderada superior a 1,85%").
+  - A nuvem começa pela fórmula com a taxa do contrato (teto otimista) e desce pelo máximo que o banco responde. Não troquei o ponto de partida pela taxa da portabilidade estimada: se a estimativa sair baixa, a nuvem escolheria uma tabela de comissão menor sem nunca tentar a de cima; do jeito atual o custo é 1 ou 2 chamadas a mais e o resultado final é o teto real do banco.
 - Escolher a tabela de refin **mais alta que cabe no teto** (maior comissão). Tabela acima do teto o banco recusa (Quali: "taxa do refinanciamento acima da máxima permitida"; FACTA: "taxa ponderada superior a 1,85%").
 
 ## 2b. Escolha da tabela: o REFIN decide, a port acompanha (Stefany 08/12 20:01–20:04)
@@ -67,3 +71,12 @@ Caso de 10/12: a Quali trocou os códigos das tabelas de port + refin (675 a 699
   - Visto em 10/12 16:12, à mão pela API e já com as tabelas cadastradas: oferta do C6 com a portabilidade na 230048 (Normal) e o refin na 240250 (Esp), as duas "habilitadas". Não visto pela nuvem: oferta do C6 de ponta a ponta depois da correção da renda, o cadastro automático das duas pernas e a tabela Normal de refin com oferta.
 - **Chaves de desligar:** `PORT_SIM = 0` (tudo) · `PORT_C6 = 0` (só o C6) · `PORT_CAD = 0` (não cadastra tabela) · `COM_AV = 0` (não avisa diferença de coleta). Testes: bloco PORT/COM do `nuvem/teste_f2.mjs`. Depois de mexer no `port.js`: `node tools/copia-port.mjs`.
 - **O que isso não resolve:** regra que o banco muda sem avisar só aparece na 1ª recusa; a comissão vale até a última coleta; digitar continua só com ordem da Stefany.
+
+## 6. Orientações de digitação da portabilidade (comunicado da Credfranco, Stefany 10/12/2026 17:42)
+Conferir ANTES de digitar, para evitar crítica e pendência:
+1. **Cliente com margem negativa:** reduzir o valor da parcela na portabilidade E no refinanciamento, conforme o manual de digitação de cada banco.
+2. **Parcela na simulação:** a parcela simulada na portabilidade não pode ficar maior que a original (acontece quando a simulação considera só o saldo devedor).
+3. **Banco de origem:** aceito nas regras de bancos portáveis e com a quantidade mínima de parcelas pagas que o banco exige (seção 1).
+4. **Número do contrato:** exatamente como consta no extrato do INSS, com todos os caracteres: hífens, letras, caracteres especiais e zeros à esquerda.
+
+Na nuvem: o item 3 já é feito antes de simular (seção 5). Os itens 1, 2 e 4 estão programados no ramo `claude/port-credfranco` (aviso de margem negativa; parcela simulada maior que a original não vira oferta; aviso quando o número do contrato vem escrito diferente no FullConsig e no Multicorban) e entram no ar quando a Stefany der o OK. A nuvem manda ao banco o número do contrato como o FullConsig mostra, sem mexer. ⚠ O leitor do FullConsig da nuvem não lê contrato com letras no número (ex.: QI): esses contratos hoje não entram na simulação.
