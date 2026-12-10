@@ -14,7 +14,7 @@ Comparado com `PORTABILIDADE-ACORDOS-ENTRE-BANCOS-CONSIGO-12-11.md` e `PADRAO-PO
 
 | Banco | Antes (12.11) | Agora (01.12) |
 |---|---|---|
-| **Qualibank** | Port pura Sim · saldo R$ 2 mil (port+refin) / R$ 8 mil (pura) · Unifica Não · Agrega Não | **Port pura SUSPENSA** · **saldo mínimo a partir de R$ 6 mil (port + refin)** · parcela mín. R$ 50 · troco 2% do endividamento ou R$ 100 · **Unifica Sim · Agrega Sim** · margem negativa e zerada Sim · reduz parcela Sim. Lista de "não porta" e 360 dias (PAN, Daycoval, Facta, C6) iguais. |
+| **Qualibank** | Port pura Sim · saldo R$ 2 mil (port+refin) / R$ 8 mil (pura) · Unifica Não · Agrega Não | **Port pura SUSPENSA** · ~~saldo mínimo a partir de R$ 6 mil (port + refin)~~ → **vale R$ 2 mil** (Stefany 10/12/2026 16:07: as tabelas da Quali de 10/12 têm faixa de saldo de 2 mil a 5.999,99) · parcela mín. R$ 50 · troco 2% do endividamento ou R$ 100 · **Unifica Sim · Agrega Sim** · margem negativa e zerada Sim · reduz parcela Sim. Lista de "não porta" e 360 dias (PAN, Daycoval, Facta, C6) iguais. |
 | **Daycoval** | Não porta Alfa, Safra, C6, **Master**, Inbursa · FACTA 24, **NBC 24**, Agibank 15, PAN 12, QI só "QUA" 12, BRB 12 | Não porta **C6, Safra, Alfa e Inbursa** (Master saiu) · FACTA 24 · Agibank 15 · PAN 12 · **Itaú 12** · **Pine 6** · BRB 12 · **QI Tech 12** (sem a restrição "QUA") · NBC não aparece mais |
 | **Paraná Banco** | Porta todos da CIP · C6 acima de 25 | **Não porta QI** · Agibank e Inbursa acima de 13 · **demais: mínimo 1 paga** (a regra do C6 acima de 25 sumiu) |
 | **Happy** | Troco mín. R$ 100 | **Troco mín. 5% sobre a dívida agregada** (pág. de 31.08). ⚠ Os Limites Operacionais (03.12) dizem **2%** → conferir no banco. |
@@ -84,7 +84,7 @@ Sem mudança: C6, FACTA, Quero Mais, Nossa Fintech, iCred, Digio, Banrisul, Cons
 - **Contrato no Agibank:** C6 não → Happy (0), Qualibank (0 com 30 dias), Daycoval / FACTA / Quero Mais (15).
 - **Port pura (sem troco):** Daycoval, Quero Mais e agora **Qualibank (suspensa)** não fazem → C6, FACTA ou Happy.
 - **Juntar contratos:** Daycoval e Quero Mais (até 3, no refin); Qualibank agora também unifica.
-- **Saldo pequeno no Qualibank:** abaixo de R$ 6 mil (port + refin) não serve.
+- **Saldo pequeno no Qualibank:** o mínimo na port + refin é **R$ 2 mil** (Stefany 10/12/2026 16:07). O PDF da ConsiGo de 01.12 diz R$ 6 mil, mas as tabelas da Quali de 10/12 têm faixa de saldo de 2 mil a 5.999,99, e é isso que vale. A nuvem já simula com R$ 2 mil.
 
 ---
 
