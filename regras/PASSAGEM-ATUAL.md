@@ -167,3 +167,9 @@ Sem nome, telefone, CPF nem número de proposta de cliente: este repositório é
   Testes no ramo: 1279 certos · 11 errados (os 11 são os antigos: S18, S21, S45×3, S31, S30×3, S27, LKM). Não visto em produção: nada disso rodou na nuvem ainda.
   New Corban em 10/12: todas as tabelas de port + refin do C6 que o banco oferece ao nosso login estão liberadas (Normal, Esp e Flex1 a 5; portabilidade Normal, Esp, Flex1 e Invalidez). A portabilidade cadastrada no produto "Portabilidade" (3) também vale para a port com refin. Stefany 18:41: tabela nova com cadeado, o Claude cadastra sozinho.
   FACTA: recusou os 3 testes de port + refin com "taxa ponderada superior a 1,85%" (critério dela desconhecido; falta o comunicado/manual).
+- **10/12 19:14 — 1ª digitação de portabilidade + refin no C6 pela API do New Corban (ordem da Stefany 18:57), gravada com sucesso** (portabilidade Flex1 + refin Flex5; as duas propostas nascem juntas, a do refin vem em `metadata.refin_proposal_number`). Lições:
+  (1) cadastro do cliente sem endereço → a integração manda um endereço padrão e o C6 recusa "DDD Residencial inválido para a UF informada no endereço". **Regra da Stefany (19:12, a mesma do "CEP nunca para a digitação"): endereço padrão pelo DDD do celular** — CEP da capital da UF do DDD (`F2_CEP_CAP`), RUA PRINCIPAL, SN, CENTRO — e redigita. Vale também quando o endereço real é de outra UF que não a do DDD do WhatsApp;
+  (2) a digitação GRAVA no cadastro do cliente o endereço enviado; no cadastro os campos são `postal_code`, `street_number` e `address_complement` (não `zip_code`/`number`/`complement`);
+  (3) o `offer_token` é de uso único: digitação que falha pede simulação nova;
+  (4) o link de assinatura não sai na hora (5 min depois ainda "CADASTRO DE PROPOSTA"): consultar a proposta de novo;
+  (5) a nuvem ainda NÃO faz nada disso sozinha na portabilidade (só simula).
