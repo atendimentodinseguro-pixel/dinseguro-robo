@@ -56,7 +56,7 @@
 
 ## (origem) 10/12/2026 — a Dataprev confere a portabilidade na averbação
 
-[10/12 17:59] ⛔⛔ **A DATAPREV CONFERE: CONFIRA ANTES DE ENVIAR (comunicado Fintech do Corban / Cia do Crédito / Easy Cred de 10/12/2026, com os de 09/12; Stefany 10/12 17:59).** Na averbação, a Dataprev compara a operação com o que o cliente **autorizou no Meu INSS**. Taxa, saldo e prazo só podem variar até um limite, para mais ou para menos. **Um item fora do limite e a portabilidade não é paga.**
+[10/12 17:59] ⛔⛔ **A DATAPREV CONFERE: CONFIRA ANTES DE ENVIAR (comunicado Fintech do Corban / Cia do Crédito / Easy Cred de 10/12/2026, com os de 09/12; Stefany 10/12 17:59).** ⚠ **É comunicado de UM banco específico (Stefany 10/12 18:13):** a ideia geral vale para todos (a Dataprev compara a operação com o que o cliente autorizou; conferir saldo, prazo e taxa antes de enviar), mas **os limites em número (±15%, ±15%, ±3 parcelas) e os códigos CT podem ser só desse banco** — não tratar como regra de todos os bancos sem confirmar com o comercial de cada um. Na averbação, a Dataprev compara a operação com o que o cliente **autorizou no Meu INSS**. Taxa, saldo e prazo só podem variar até um limite, para mais ou para menos. **Um item fora do limite e a portabilidade não é paga.**
 - **Taxa mensal: ±15% da taxa autorizada** (autorizou 1,50% → aceita de 1,275% a 1,725%).
 - **Saldo portado: ±15% do valor autorizado** (autorizou R$ 10.000 → aceita de R$ 8.500 a R$ 11.500).
 - **Prazo: ±3 parcelas do prazo autorizado** (autorizou 60x → aceita de 57x a 63x).
