@@ -131,3 +131,11 @@ Sem nome, telefone, CPF nem número de proposta de cliente: este repositório é
   chamada do agente (finais 6179 e 5297 → agente agiu em 2 min), cliente sem resposta (0027), promessa com "tá?" (5707),
   01 D errada + toque pela proposta do New Corban (0825, 16:04). NÃO visto com cliente real: aviso "Sem tratativa" à Stefany,
   aviso "Cliente sem resposta", `ZJ_PEND`, link pronto não enviado.
+
+- **10/12 16:15 — regra B489 (`f2NcSimulaPac`, chave `F2_SIM_PAC`) e nuvem ATIVA = commit cf46ff9 (2980 linhas), 4 publicações
+  no dia depois das 15:50 (d241c97, b29dc9d, 63a92c8, cf46ff9).** Pendências abertas desta rodada (finais): 8099 (documento
+  recebido em 09/12 14:48 para proposta digitada à mão por atendente — banco não identificado; conversa fechada pela janela);
+  0329 (fechada pela janela em 10/12 15:42 sem toque da manhã — só WhatsApp Web); 5707 (duas C6 duplicadas de 02/12, o robô não
+  tratou); 5246 (troca de conta pendente no computador); 0027 (simulação prometida 15:56 — conferir se saiu depois da B489).
+  Botmaker: quadro com 3 vermelhos e 2 atrasados às 16:15, não tratados nesta rodada. Depois disto: voltar ao "robô trocar
+  documento no Quali" (pedido das 15:34).
