@@ -188,7 +188,7 @@ function fcLer(html) { const tx = fcTexto(html); const g = re => ((tx.match(re) 
     ddb: g(/DDB .{0,90}?(\d{2}\/\d{2}\/\d{4}) Valor Benef/) || g(/(\d{2}\/\d{2}\/\d{4}) Valor Benef[íi]cio/), valorBeneficio: fcNum(g(/Valor Benef[íi]cio R\$ ?([\d.,]+)/)), base: fcNum(g(/Valor Base de C[áa]lculo R\$ ?([\d.,]+)/)),
     margem: fcNum(g(/Margem Dispon[íi]vel R\$ ?(-?[\d.,]+)/)), margemComprometida: fcNum(g(/Margem Comprometida R\$ ?([\d.,]+)/)), contratos: [] };
   const re = /(\d{1,3}) - ([A-Z0-9 .&\/-]+?) ([\d-]{5,22}(?: \d)?) (\d{2}\/\d{2}\/\d{4}) (\d{2}\/\d{4}) (\d{2}\/\d{4}) R\$ ([\d.,]+) ([\d,]+)% R\$ ([\d.,]+) (\d+)\/(\d+) - (\d+) Restantes(?: R\$ ?([\d.,]*))?/g;   /* 08/12 14:20 (Alessandra): contrato novo vem SEM o valor de quitação → antes o contrato não era lido, a nuvem achava que ela nunca tinha feito empréstimo e usava a margem cheia (R$ 567,35) */ let m; const visto = {};
-  while ((m = re.exec(tx))) { if (visto[m[3]]) continue; visto[m[3]] = 1; o.contratos.push({ banco: m[1].padStart(3, '0'), bancoNome: m[2].trim(), contrato: m[3], inicio: m[5], fim: m[6], taxa: fcNum(m[8]), parcela: fcNum(m[9]), pagas: +m[10], total: +m[11], restantes: +m[12], quitacao: fcNum(m[13] || '0') }); }
+  while ((m = re.exec(tx))) { if (visto[m[3]]) continue; visto[m[3]] = 1; o.contratos.push({ banco: m[1].padStart(3, '0'), bancoNome: m[2].trim(), contrato: m[3], averb: m[4], inicio: m[5], fim: m[6], taxa: fcNum(m[8]), parcela: fcNum(m[9]), pagas: +m[10], total: +m[11], restantes: +m[12], quitacao: fcNum(m[13] || '0') }); }
   return o; }
 // campos do formulário de cadastro que vem junto na consulta (os nomes vêm com um sufixo: banco_origem_pagamento_ab12…)
 function fcCampos(html) { const o = {}; const h = String(html || ''); const attr = (tag, n) => { const m = tag.match(new RegExp('\\b' + n + '\\s*=\\s*(?:"([^"]*)"|\'([^\']*)\'|([^\\s>]+))', 'i')); return m ? fcEntidades(m[1] != null ? m[1] : m[2] != null ? m[2] : m[3]) : null; };
@@ -2517,6 +2517,189 @@ async function c6PortFila(env) { if (String(env.C6WEB || '1') === '0' || !env.DB
   r.quando = new Date(t0).toISOString(); r.seg = Math.round((Date.now() - t0) / 1000); await env.DB.prepare("INSERT OR REPLACE INTO kv (k, v, exp) VALUES ('c6port_res', ?1, 0)").bind(JSON.stringify(r).slice(0, 60000)).run();
   try { await log(env, 'f2', 'C6 WEB: simulação de portabilidade ' + (r.ok ? 'ok' : 'falhou: ' + String(r.erro || r.motivo || '').slice(0, 100))); } catch (e) {} return 1; }
 
+/* PORT-INICIO — cópia fiel de nuvem/port.js (não editar aqui: editar lá e copiar) */
+// Dinseguro — nuvem: PORTABILIDADE + REFIN SEM TABELA FIXA (Qualibank e FACTA pelo New Corban). SÓ SIMULA, nunca digita.
+// Stefany 10/12/2026 13:13 ("as tabelas atualizam com frequência, como vamos deixar o sistema antifrágil?") e 13:14 ("vai resolver").
+// Caso que motivou (10/12 13:04–13:12): o banco trocou os códigos das tabelas de port + refin; as antigas pararam de ter oferta, as novas não
+// estavam no New Corban, e o teto de taxa que o banco aceitou era menor que o da fórmula da regra. Nada disso pode parar a simulação.
+// Como fica: (1) as tabelas vêm do catálogo do New Corban + do arquivo de comissões (kv 'com_port'), nunca do código; (2) o teto de taxa
+// começa pela fórmula e é CORRIGIDO pelo que o banco responde; (3) escolhe a maior comissão em R$ entre as que o banco aceita;
+// (4) tabela que o banco oferece e não está no New Corban é cadastrada sozinha quando a comissão está no arquivo (regra 51);
+// (5) coleta nova de comissão é conferida contra a anterior antes de valer, e a diferença vira 1 aviso.
+// Chaves de desligar: PORT_SIM = 0 (tudo) · PORT_CAD = 0 (não cadastra tabela) · COM_AV = 0 (não avisa a diferença da coleta).
+// Este arquivo vai copiado, igual, dentro do worker.js (entre as marcas PORT-INICIO e PORT-FIM); o teste confere que as duas cópias batem.
+const PORT_N = 108;   // refin da port: 108x sempre (Stefany 08/12 19:08)
+const PORT_BANCOS = {
+  QUALIBANK: { slug: 'qualibank', id: 32910, prod: 10, conv: 7000, com: 'QUALI', umPorVez: 1 },
+  FACTA: { slug: 'facta', id: 935, prod: 10, conv: 7000, com: 'FACTA' } };
+// regras de compra por banco (regras/PORTABILIDADE-REGRAS-BANCOS.md, 08/12). Padrão do código; a tabela gravada em kv 'port_regras' vale no lugar quando é válida.
+const PORT_REGRAS_PADRAO = { v: 'padrão do código (08/12/2026)',
+  QUALIBANK: { proprio: ['QUALI'], naoPortaCod: ['012', '025', '047', '063', '082', '212', '243', '246', '254', '276', '320', '329', '330', '349', '359', '394', '429', '604', '611', '643', '654'], naoPorta: [], condicional: [],
+    pagas: { demais: 0 }, dias: { PAN: 360, DAYCOVAL: 360, FACTA: 360, C6: 360, demais: 30 }, saldoMin: 2000, parcMin: 50, trocoMin: 100, trocoPct: 2 },
+  FACTA: { proprio: ['FACTA'], proprioCod: ['935', '149'], naoPortaCod: [], naoPorta: ['INBURSA', 'PINE', 'SOCICRED', 'NBC'], condicional: ['PAULISTA', 'ZEMA', 'BRB'],
+    pagas: { AGIBANK: 15, BMG: 12, C6: 12, QI: 12, DAYCOVAL: 24, PAN: 30, PARANA: 15, SANTANDER: 12, OLE: 12, BRB: 0, demais: 0 }, dias: {}, saldoMin: 0, parcMin: 50, trocoMin: 100, trocoPct: 0 } };
+const portNorm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase();
+const portN2 = v => Math.round((+v || 0) * 100) / 100;
+const portNum = v => typeof v === 'number' ? v : (parseFloat(String(v == null ? '' : v).replace(/\./g, '').replace(',', '.')) || 0);
+const portTem = (nome, chave) => new RegExp('(^|[^A-Z0-9])' + String(chave).replace(/[^A-Z0-9]/g, '.') + '($|[^A-Z0-9])').test(portNorm(nome));
+function portRegrasValida(R) { return !!(R && typeof R === 'object' && Object.keys(PORT_BANCOS).every(b => R[b] && typeof R[b] === 'object' && R[b].pagas && typeof R[b].pagas === 'object' && Array.isArray(R[b].proprio))); }
+
+// o que o NOME da tabela diz: taxa, carência, prazo e faixa de SALDO PORTADO ("MIN 8 MIL" é saldo mínimo, não troco — corrigido em 10/12 13:20)
+function portTabLe(nome) { const t = portNorm(nome); const o = { taxa: null, car: /\bCAR\s*\d+\s*D|CARENCIA/.test(t), prazo: null, saldoDe: 0, saldoAte: Infinity, flex: /\bFLEX\b/.test(t) };
+  let m = t.match(/(\d)[.,](\d{2})\s*%/); if (m) o.taxa = +(m[1] + '.' + m[2]);
+  m = t.match(/(\d{2,3})\s*X\b/); if (m) o.prazo = +m[1];
+  m = t.match(/SALDO DE\s*(\d+)\s*MIL\s*A\s*([\d.]+,\d{2}|\d+)/); if (m) { o.saldoDe = +m[1] * 1000; o.saldoAte = portNum(m[2]); if (o.saldoAte < o.saldoDe) o.saldoAte *= 1000; }
+  else { m = t.match(/\bMIN\.?\s*(\d+)\s*MIL/); if (m) o.saldoDe = +m[1] * 1000; }
+  return o; }
+
+// teto da taxa do refin pela regra (Bacen, comunicado de 08/12): ponto de PARTIDA; o banco pode aceitar menos, e aí vale o banco
+function portTeto(c, n) { n = n || PORT_N; const ab = Math.min(Math.max(+c.restantes || 0, 0), n), t = +c.taxa || 0; const alto = t > 1.80 ? 1.84 : 1.83; if (!(ab > 0) || !(t > 0)) return alto;
+  const calc = Math.floor(((ab * t + (n - ab) * 2.35) / n) * 100 + 1e-9) / 100; return Math.min(calc, alto); }
+// o banco recusou dizendo o máximo ("taxa maxima permitida ... (0.0179)" · "taxa máxima 1.78%") → devolve o número em % (ou null)
+function portMaxBanco(msg) { const t = portNorm(msg); let v = null, m; const re = /MAXIMA([^0-9]{0,70})(\d+[.,]\d+)/g; while ((m = re.exec(t))) { if (/INFORMADA|SOLICITADA|PEDIDA/.test(m[1])) continue; v = parseFloat(m[2].replace(',', '.')); } if (!(v > 0)) return null; if (v < 0.2) v *= 100; return v > 0.5 && v < 5 ? portN2(v) : null; }
+const portEhTaxa = msg => /TAXA/.test(portNorm(msg)) && /(MAXIM|SUPERIOR|ACIMA|PONDERADA)/.test(portNorm(msg));
+
+// o banco compra esse contrato? (regra 1 do PORTABILIDADE-REGRAS-BANCOS)
+function portElegivel(rg, c, agora) { const av = []; const cod = String(c.banco || '').replace(/\D/g, '').padStart(3, '0'); const nome = c.bancoNome || '';
+  if ((rg.proprioCod || []).includes(cod) || (rg.proprio || []).some(k => portTem(nome, k))) return { ok: false, motivo: 'contrato do próprio banco (é refin, não portabilidade)' };
+  if ((rg.naoPortaCod || []).includes(cod) || (rg.naoPorta || []).some(k => portTem(nome, k))) return { ok: false, motivo: 'o banco não porta contrato desse banco de origem' };
+  for (const k of (rg.condicional || [])) if (portTem(nome, k)) av.push('origem ' + k + ': o banco só não porta se o contrato foi originado por ele — conferir');
+  const acha = T => { for (const k of Object.keys(T || {})) if (!/^demais/.test(k) && portTem(nome, k)) return +T[k]; return T && T.demais != null ? +T.demais : null; };
+  const pMin = acha(rg.pagas); if (pMin != null && (+c.pagas || 0) < pMin) return { ok: false, motivo: 'pagas ' + (+c.pagas || 0) + ', o banco pede ' + pMin };
+  const dMin = acha(rg.dias); if (dMin) { const m = String(c.averb || '').match(/(\d{2})\/(\d{2})\/(\d{4})/); if (m) { const dias = Math.floor(((agora || Date.now()) - Date.UTC(+m[3], +m[2] - 1, +m[1], 3)) / 864e5); if (dias < dMin) return { ok: false, motivo: 'contrato com ' + dias + ' dias, o banco pede ' + dMin }; } else av.push('sem a data do contrato para conferir os ' + dMin + ' dias'); }
+  if (rg.saldoMin && (+c.quitacao || 0) < rg.saldoMin) return { ok: false, motivo: 'saldo abaixo do mínimo do banco (R$ ' + rg.saldoMin + ')' };
+  if (rg.parcMin && (+c.parcela || 0) < rg.parcMin) return { ok: false, motivo: 'parcela abaixo do mínimo do banco (R$ ' + rg.parcMin + ')' };
+  if (!((+c.quitacao || 0) > 0) || !((+c.parcela || 0) > 0) || !((+c.restantes || 0) > 0)) return { ok: false, motivo: 'contrato sem saldo, parcela ou parcelas em aberto na consulta' };
+  return { ok: true, avisos: av }; }
+const portTrocoMin = (rg, saldo) => Math.max(+rg.trocoMin || 0, ((+rg.trocoPct || 0) / 100) * (+saldo || 0));
+
+// comissão do arquivo (kv 'com_port'): refinPort[BANCO][código] = { n: nome, f: [[prazoDe, prazoAte, %, 'B' bruto | 'L' líquido | 'M' misto]], vig }
+function portComDe(com, banco, cod, prazo) { try { const x = (((com || {}).refinPort || {})[banco] || {})[String(cod)]; if (!x || !Array.isArray(x.f)) return null; const p = +prazo || PORT_N; const f = x.f.find(y => p >= +y[0] && p <= +y[1]); return f ? { pct: +f[2] || 0, base: f[3] === 'L' ? 'L' : f[3] === 'M' ? 'M' : 'B', nome: x.n || '' } : null; } catch (e) { return null; } }
+function portComRS(cx, o) { if (!cx || cx.base === 'M') return null; const base = cx.base === 'L' ? (+o.troco || 0) : (+o.bruto || 0); return portN2(base * cx.pct / 100); }   // 'M' = líquido + bruto: a divisão não está no arquivo → não inventa
+
+// resposta do New Corban → formato único
+function portLeSim(d) { d = d || {}; const out = { terminou: /^(completed|failed)$/.test(String(d.status || '')), falhou: d.status === 'failed', motivo: '', sims: [] };
+  if (d.error) out.motivo = String(d.error.bank_message || d.error.message || '').slice(0, 300);
+  const r = d.result || {}; for (const s of (r.simulations || [])) { const ok = s.status === 'success' && +s.released_amount > 0; const det = s.details || {};
+    out.sims.push({ cod: String(s.table_id == null ? (s.table_code || '') : s.table_id), nome: String(s.table_name || ''), ok, troco: portN2(s.released_amount), taxa: +s.rate || null, parcela: portN2(s.installment), prazo: +s.term || null,
+      bruto: portN2(s.gross_amount || ((+s.outstanding_balance || +det.outstanding_balance || 0) + (+s.released_amount || 0))), eleg: String(s.eligibility || ''), unlock: String(s.unlock_kind || ''), motivo: ok ? '' : String(s.rejection_reason || s.eligibility_reason || '').slice(0, 300) }); }
+  if (!out.motivo && !out.sims.some(s => s.ok)) out.motivo = (out.sims.find(s => s.motivo) || {}).motivo || String(r.message || '').slice(0, 200);
+  return out; }
+async function portExec(D, slug, dados) { let id = ''; try { const r = await D.nc('POST', '/integrations/' + slug + '/simulate-portability-refin', dados); const d0 = (r && r.data) || r || {}; id = d0.execution_id || d0.id || ''; } catch (e) { return { terminou: true, falhou: true, motivo: String((e && e.message) || e).slice(0, 300), sims: [], http: (e && e.status) || 0 }; }
+  if (!id) return { terminou: true, falhou: true, motivo: 'simulação sem execution_id', sims: [] };
+  let d = {}; for (let i = 0; i < 12; i++) { await D.dorme(i ? 2000 : 2500); try { const j = await D.nc('GET', '/integrations/executions/' + id); d = (j && j.data) || j || {}; } catch (e) { d = {}; } if (/^(completed|failed)$/.test(String(d.status || ''))) break; }
+  const L = portLeSim(d); if (!L.terminou) { L.falhou = true; L.motivo = 'o banco não respondeu a tempo'; } return L; }
+
+// catálogo do New Corban (tabelas de port + refin do banco), 5 min de memória
+const PORT_CAT = {};
+async function portCatalogo(D, B) { const k = B.slug; const ag = D.agora(); if (PORT_CAT[k] && ag - PORT_CAT[k].t < 300000) return PORT_CAT[k].L; let L = [];
+  try { const r = await D.nc('GET', '/tables?bank_id=' + B.id + '&product_id=' + B.prod + '&covenant_id=' + B.conv + '&displayed=true&per_page=100'); L = ((r && r.data) || []).map(x => ({ cod: String(x.code), nome: String(x.name || '') })); } catch (e) { L = []; }
+  if (L.length) PORT_CAT[k] = { t: ag, L }; return L; }
+// candidatas = catálogo do New Corban + arquivo de comissões (tabela nova aparece na coleta antes de alguém cadastrar)
+function portCandidatas(cat, com, B, c, opts) { const M = {}; for (const x of (cat || [])) M[x.cod] = { cod: x.cod, nome: x.nome, noNc: true };
+  const CF = ((com || {}).refinPort || {})[B.com] || {}; for (const cod of Object.keys(CF)) { if (!/^\d+$/.test(cod)) continue; if (!M[cod]) M[cod] = { cod, nome: String(CF[cod].n || ''), noNc: false }; else if (!portTabLe(M[cod].nome).taxa && CF[cod].n) M[cod].nome2 = String(CF[cod].n); }
+  const saldo = +c.quitacao || 0; const L = [];
+  for (const x of Object.values(M)) { const t = portTabLe(x.nome); const t2 = x.nome2 ? portTabLe(x.nome2) : t; x.taxa = t.taxa != null ? t.taxa : t2.taxa; x.car = t.car || t2.car; x.prazo = t.prazo || t2.prazo; x.cx = portComDe(com, B.com, x.cod, PORT_N);
+    if (x.taxa == null) continue; if (x.prazo && x.prazo !== PORT_N) continue; if (!!x.car !== !!(opts && opts.car)) continue; if (saldo < t.saldoDe || saldo > t.saldoAte) continue; if (t.flex) continue;   // "nunca tabelas Flex" (B106)
+    L.push(x); }
+  return L.sort((a, b) => ((b.cx ? b.cx.pct : -1) - (a.cx ? a.cx.pct : -1)) || (b.taxa - a.taxa)); }
+
+function portOferta(B, c, s, cand, com, extra) { const cx = (cand && cand.cx) || portComDe(com, B.com, s.cod, s.prazo || PORT_N); const o = Object.assign({ banco: Object.keys(PORT_BANCOS).find(k => PORT_BANCOS[k] === B), contrato: String(c.contrato || ''), tab: s.cod, nomeTab: s.nome || (cand && cand.nome) || '', taxa: s.taxa || (cand && cand.taxa) || null, troco: s.troco, bruto: s.bruto, parcela: s.parcela || portN2(c.parcela), prazo: s.prazo || PORT_N, comPct: cx ? cx.pct : null, base: cx ? cx.base : '', cadastrada: s.eleg !== 'available_not_enabled', unlock: s.unlock }, extra || {}); o.comRS = portComRS(cx, o); return o; }
+
+// QUALIBANK: 1 tabela por chamada. Vai da maior comissão para a menor, corrigindo o teto pelo que o banco responde.
+async function portQuali(D, B, F, c, com, rg, opts) { const R = { ofertas: [], recusa: '', tent: 0, teto: null, tetoBanco: null }; const cat = await portCatalogo(D, B); let L = portCandidatas(cat, com, B, c, opts); if (!L.length) { R.recusa = 'nenhuma tabela de port + refin serve para esse saldo (catálogo do New Corban e arquivo de comissão)'; return R; }
+  let teto = portTeto(c); R.teto = teto; const trocoMin = portTrocoMin(rg, c.quitacao); const max = Math.max(1, +(opts && opts.max) || ((opts && opts.todas) ? 8 : 5)); const vistos = {}; let ult = '';
+  const cliente = { tax_id: F.cpf, name: String(F.nome || '').slice(0, 49), birth_date: F.nasc, enrollment: F.benef, phone: null };
+  const contrato = { bank_code: +String(c.banco).replace(/\D/g, ''), contract_number: String(c.contrato), installment_amount: portN2(c.parcela), outstanding_balance: portN2(c.quitacao), open_installments: +c.restantes, installments_total: +c.total || +c.restantes, rate: +c.taxa || 0 };
+  // taxa a usar em cada tabela: dentro do teto → a da própria tabela; até 0,011 acima → a tabela com a taxa pedida = teto (em 10/12 o banco criou faixas de taxa por tabela, com a mesma comissão)
+  const usar = x => x.taxa <= teto + 1e-9 ? x.taxa : (x.taxa <= teto + 0.011 ? teto : null);
+  while (R.tent < max) {
+    const cand = L.find(x => { const u = usar(x); return u != null && !vistos[x.cod + '@' + u.toFixed(2)]; }); if (!cand) break; const taxaUso = usar(cand); vistos[cand.cod + '@' + taxaUso.toFixed(2)] = 1; R.tent++;
+    const dados = { bank_username: D.login(B.slug), client: cliente, table_id: +cand.cod, term: PORT_N, contract: contrato, refinancing: { installment_amount: portN2(c.parcela) } };
+    if (taxaUso < cand.taxa - 1e-9) dados.requested_rate = taxaUso; if (F.pagto) dados.bank_options = { benefit_payment_method: F.pagto };
+    const S = await portExec(D, B.slug, dados); const s = S.sims.find(x => x.cod === cand.cod && x.ok) || S.sims.find(x => x.ok);
+    if (s) { const o = portOferta(B, c, s, cand, com, { tent: R.tent }); if (o.taxa == null) o.taxa = taxaUso;
+      if (o.troco + 1e-9 < trocoMin) { ult = 'troco de R$ ' + o.troco.toFixed(2) + ' abaixo do mínimo do banco (R$ ' + trocoMin.toFixed(2) + ') na tabela ' + cand.cod; L = L.filter(x => x.taxa < taxaUso - 1e-9); continue; }   // menos taxa = mais troco
+      R.ofertas.push(o); if (!(opts && opts.todas)) break; continue; }
+    ult = S.motivo || 'sem oferta'; const semAcesso = S.http === 401 || S.http === 403 || (!S.sims.length && /HABILITAD|CREDENCIAL|TOKEN/.test(portNorm(ult)));
+    if (semAcesso) { R.recusa = 'New Corban/banco recusou o acesso: ' + ult; R.tetoFinal = teto; return R; }
+    if (S.http === 429) { R.recusa = 'limite de chamadas do New Corban (429): tentar de novo em alguns minutos'; R.tetoFinal = teto; return R; }
+    const mx = portMaxBanco(ult); if (mx != null || portEhTaxa(ult)) { if (mx != null) R.tetoBanco = R.tetoBanco == null ? mx : Math.min(R.tetoBanco, mx); teto = portN2(Math.min(teto, mx != null && mx < taxaUso - 1e-9 ? mx : taxaUso - 0.01)); } }
+  if (!R.ofertas.length) R.recusa = ult || (R.tent ? 'nenhuma tabela teve oferta' : 'nenhuma tabela cabe no teto de taxa (' + teto.toFixed(2).replace('.', ',') + '%)'); R.tetoFinal = teto; return R; }
+
+// FACTA: 1 chamada simula todas as tabelas de refin compatíveis; escolhe a de maior comissão em R$
+async function portFacta(D, B, F, cs, com, rg, opts) { const R = { ofertas: [], recusa: '', tent: 1 }; const um = cs.length === 1; const ct = c => ({ bank_code: String(c.banco).replace(/\D/g, ''), contract_number: String(c.contrato), installment_amount: portN2(c.parcela), outstanding_balance: portN2(c.quitacao), open_installments: +c.restantes, installments_total: +c.total || null, rate: +c.taxa || null });
+  const dados = Object.assign({ bank_username: D.login(B.slug), covenant_group: 'inss', client: { tax_id: F.cpf, birth_date: F.nasc }, refinancing: { term: PORT_N } }, um ? { contract: ct(cs[0]) } : { contracts: cs.map(ct) });
+  const S = await portExec(D, B.slug, dados); const saldo = cs.reduce((a, c) => a + (+c.quitacao || 0), 0); const trocoMin = portTrocoMin(rg, saldo); const cJ = { contrato: cs.map(c => c.contrato).join(' + '), parcela: cs.reduce((a, c) => a + (+c.parcela || 0), 0) };
+  const boas = S.sims.filter(s => s.ok && s.troco + 1e-9 >= trocoMin && (!(opts && opts.car) === !portTabLe(s.nome).car)).map(s => portOferta(B, cJ, s, null, com, { tent: 1, juntos: cs.length }));
+  boas.sort((a, b) => ((b.comRS == null ? -1 : b.comRS) - (a.comRS == null ? -1 : a.comRS)) || (b.troco - a.troco)); R.ofertas = (opts && opts.todas) ? boas.slice(0, 8) : boas.slice(0, 1);
+  if (!R.ofertas.length) R.recusa = S.motivo || (S.sims.length ? 'troco abaixo do mínimo do banco em todas as tabelas' : 'sem oferta'); return R; }
+
+// tabela que o banco ofereceu e não está no New Corban → cadastra (regra 51: só com a comissão no arquivo); devolve 'cadastrada' | 'sem_comissao' | 'desligado' | 'falhou: …'
+async function portCadastra(D, B, o) { if (!D.cad) return 'desligado'; if (!(o.comPct > 0)) return 'sem_comissao'; if (o.unlock && o.unlock !== 'absent') return 'falhou: a tabela existe no New Corban e está travada (' + o.unlock + ')';
+  try { await D.nc('POST', '/tables', { code: +o.tab, bank_id: B.id, covenant_id: B.conv, product_id: B.prod, name: String(o.nomeTab || ('PORT + REFIN ' + o.tab)).slice(0, 120), online_coefficient: true }); delete PORT_CAT[B.slug]; return 'cadastrada'; } catch (e) { const m = String((e && e.message) || e); return /duplic|j[áa] existe|already/i.test(m) ? 'cadastrada' : 'falhou: ' + m.slice(0, 120); } }
+
+// pedido completo: CPF → contratos do FullConsig → quem compra → simula → melhor comissão. opts: { car, todas, bancos: ['QUALIBANK','FACTA'], max, contrato }
+async function portSimula(D, cpfIn, opts) { opts = opts || {}; const t0 = D.agora(); const cpf = String(cpfIn || '').replace(/\D/g, '').padStart(11, '0'); const R = { ok: false, cpfFim: cpf.slice(-4), contratos: [], ofertas: [], recusas: [], avisos: [], cadastros: [] };
+  if (!D.ligado) { R.motivo = 'desligado (PORT_SIM = 0)'; return R; } if (cpf.length !== 11 || /^0+$/.test(cpf)) { R.motivo = 'cpf inválido'; return R; }
+  let f = null; try { f = await D.ficha(cpf); } catch (e) { f = { erro: String((e && e.message) || e).slice(0, 100) }; } if (!f || f.erro) { R.motivo = 'FullConsig: ' + ((f && f.erro) || 'sem resposta'); return R; }
+  const nasc = (String(f.nascimento || '').match(/(\d{2})\/(\d{2})\/(\d{4})/) || []); const F = { cpf, nome: f.nome || '', nasc: nasc[3] ? nasc[3] + '-' + nasc[2] + '-' + nasc[1] : '', benef: String(f.beneficio || '').replace(/\D/g, '').replace(/^0+/, ''), pagto: f.conta && f.conta.completa ? (f.conta.corrente ? 2 : null) : null };
+  if (!F.nasc || !F.benef) { R.motivo = 'FullConsig sem data de nascimento ou benefício'; return R; } R.beneficioFim = F.benef.slice(-4); if (+f.beneficios > 1) R.avisos.push('cliente com ' + f.beneficios + ' benefícios: simulei só o de final ' + F.benef.slice(-4));
+  let cs = (f.contratos || []).slice(); if (opts.contrato) cs = cs.filter(c => String(c.contrato) === String(opts.contrato)); R.contratos = cs.map(c => ({ banco: c.banco, bancoNome: c.bancoNome, contrato: c.contrato, parcela: c.parcela, pagas: c.pagas, total: c.total, restantes: c.restantes, taxa: c.taxa, saldo: c.quitacao }));
+  if (!cs.length) { R.motivo = 'nenhum empréstimo na consulta do FullConsig'; return R; }
+  let com = null; try { com = JSON.parse((await D.kvLe('com_port')) || 'null'); } catch (e) { com = null; } if (!com || !com.refinPort) { R.avisos.push('sem arquivo de comissão na nuvem: escolhi pela maior taxa; comissão em R$ não calculada'); com = { refinPort: {} }; } else { R.comDe = com.v || ''; if (com.t && t0 - com.t > 36 * 3600000) R.avisos.push('comissão coletada há mais de 36 h (' + (com.v || '?') + '): pode ter mudado'); }
+  let RG = PORT_REGRAS_PADRAO; try { const g = JSON.parse((await D.kvLe('port_regras')) || 'null'); if (portRegrasValida(g)) RG = g; } catch (e) {}
+  const bancos = (Array.isArray(opts.bancos) && opts.bancos.length ? opts.bancos : Object.keys(PORT_BANCOS)).filter(b => PORT_BANCOS[b]);
+  const tarefas = []; for (const b of bancos) { const B = PORT_BANCOS[b], rg = RG[b] || PORT_REGRAS_PADRAO[b]; const bons = [];
+    for (const c of cs) { const e = portElegivel(rg, c, t0); if (!e.ok) { R.recusas.push({ banco: b, contrato: c.contrato, motivo: e.motivo, regra: 1 }); continue; } for (const a of (e.avisos || [])) R.avisos.push(b + ' · contrato ' + c.contrato + ': ' + a); bons.push(c); }
+    bons.sort((x, y) => (+y.quitacao || 0) - (+x.quitacao || 0)); const lim = bons.slice(0, Math.max(1, +opts.contratos || 3));
+    if (B.umPorVez) for (const c of lim) tarefas.push(portQuali(D, B, F, c, com, rg, opts).then(x => ({ b, B, c: c.contrato, x })));
+    else { for (const c of lim) tarefas.push(portFacta(D, B, F, [c], com, rg, opts).then(x => ({ b, B, c: c.contrato, x }))); if (lim.length > 1) tarefas.push(portFacta(D, B, F, lim.slice(0, 6), com, rg, opts).then(x => ({ b, B, c: lim.slice(0, 6).map(c => c.contrato).join(' + '), x }))); } }
+  const feitos = await Promise.all(tarefas.map(p => p.catch(e => ({ erro: String((e && e.message) || e).slice(0, 120) }))));
+  for (const y of feitos) { if (y.erro) { R.avisos.push('erro na simulação: ' + y.erro); continue; } for (const o of y.x.ofertas) R.ofertas.push(o); if (!y.x.ofertas.length) R.recusas.push({ banco: y.b, contrato: y.c, motivo: y.x.recusa || 'sem oferta' }); if (y.x.tetoBanco != null && y.x.teto != null && y.x.tetoBanco < y.x.teto - 1e-9) R.avisos.push(y.b + ': o banco aceitou no máximo ' + y.x.tetoBanco.toFixed(2).replace('.', ',') + '% (a fórmula da regra dava ' + y.x.teto.toFixed(2).replace('.', ',') + '%)'); }
+  for (const o of R.ofertas) { if (o.cadastrada) continue; const st = await portCadastra(D, PORT_BANCOS[o.banco], o); o.cadastro = st; if (st === 'cadastrada') { o.cadastrada = true; R.cadastros.push(o.banco + ' ' + o.tab); } else if (st === 'sem_comissao') R.avisos.push(o.banco + ': tabela ' + o.tab + ' tem oferta mas não está no New Corban nem no arquivo de comissão → decisão da Stefany'); else if (/^falhou/.test(st)) { R.avisos.push(o.banco + ': não consegui cadastrar a tabela ' + o.tab + ' (' + st.slice(8) + ')'); try { await D.log('PORT: não consegui cadastrar a tabela ' + o.banco + ' ' + o.tab + ' no New Corban (' + st.slice(8) + ')'); } catch (e) {} } }
+  R.ofertas.sort((a, b) => ((b.comRS == null ? -1 : b.comRS) - (a.comRS == null ? -1 : a.comRS)) || (b.troco - a.troco)); R.melhor = R.ofertas[0] || null; R.ok = !!R.melhor; if (!R.ok) R.motivo = 'nenhum banco deu oferta'; R.seg = Math.round((D.agora() - t0) / 1000);
+  try { await D.log('PORT …' + R.cpfFim + ': ' + cs.length + ' contrato(s) · ' + (R.melhor ? R.melhor.banco + ' tab ' + R.melhor.tab + ' troco ' + R.melhor.troco.toFixed(2) + (R.melhor.comRS != null ? ' com ' + R.melhor.comRS.toFixed(2) : '') : 'sem oferta (' + R.recusas.map(x => x.banco + ': ' + String(x.motivo).slice(0, 50)).join(' | ').slice(0, 200) + ')') + ' · ' + R.seg + ' s'); } catch (e) {}
+  if (R.cadastros.length) { try { await D.avisa('Tabela nova cadastrada', 'New Corban, port + refin: ' + R.cadastros.join(', ') + ' (o banco ofereceu, a comissão está no arquivo). Só cadastro; nada foi digitado.'); } catch (e) {} }
+  return R; }
+const portBrl = v => (+v || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+function portTexto(R) { if (!R) return ''; const L = []; for (const o of (R.ofertas || []).slice(0, 6)) L.push(o.banco + ' · tabela ' + o.tab + ' (' + (o.taxa != null ? o.taxa.toFixed(2).replace('.', ',') + '%' : '?') + ') · troco R$ ' + portBrl(o.troco) + ' · comissão ' + (o.comRS != null ? 'R$ ' + portBrl(o.comRS) + ' (' + String(o.comPct).replace('.', ',') + '%)' : 'não está no arquivo') + (o.cadastrada ? '' : ' · tabela NÃO cadastrada no New Corban'));
+  for (const x of (R.recusas || []).slice(0, 8)) L.push(x.banco + ' · contrato ' + x.contrato + ': ' + x.motivo); for (const a of (R.avisos || []).slice(0, 6)) L.push('⚠ ' + a); if (!L.length && R.motivo) L.push(R.motivo); return L.join('\n'); }
+
+// ---------- COMISSÕES: coleta nova entra, é conferida contra a anterior e a diferença vira 1 aviso ----------
+function comConta(C) { let n = 0; for (const b of Object.keys((C || {}).refinPort || {})) n += Object.keys(C.refinPort[b] || {}).length; return n; }
+function comValida(novo, velho) { if (!novo || typeof novo !== 'object' || !novo.refinPort || typeof novo.refinPort !== 'object') return 'formato inválido (falta refinPort)'; const n = comConta(novo); if (n < 20) return 'coleta com só ' + n + ' tabelas'; if (!(+novo.t > 0)) return 'coleta sem data (t)';
+  for (const b of Object.keys(novo.refinPort)) for (const c of Object.keys(novo.refinPort[b])) { const x = novo.refinPort[b][c]; if (!x || !Array.isArray(x.f) || x.f.some(y => !Array.isArray(y) || !(+y[1] >= +y[0]) || !(+y[2] >= 0) || +y[2] > 40)) return 'tabela ' + b + ' ' + c + ' com faixa inválida'; }
+  if (velho && velho.refinPort) { if (+velho.t > +novo.t) return 'coleta mais velha que a que já está na nuvem'; const nv = comConta(velho); if (nv >= 20 && n < nv * 0.5) return 'coleta com menos da metade das tabelas da anterior (' + n + ' de ' + nv + '): parece incompleta';
+    for (const b of Object.keys(PORT_BANCOS).map(k => PORT_BANCOS[k].com)) { const a = Object.keys(velho.refinPort[b] || {}).length, z = Object.keys(novo.refinPort[b] || {}).length; if (a >= 3 && z === 0) return 'o banco ' + b + ' sumiu inteiro da coleta: parece incompleta'; } }
+  return ''; }
+function comDif(velho, novo) { const D = { novas: [], sumiram: [], mudou: [] }; const A = (velho || {}).refinPort || {}, Z = (novo || {}).refinPort || {}; const p108 = x => { const f = ((x || {}).f || []).find(y => PORT_N >= +y[0] && PORT_N <= +y[1]) || ((x || {}).f || [])[0]; return f ? +f[2] : null; };
+  for (const b of Object.keys(Z)) for (const c of Object.keys(Z[b])) { const v = (A[b] || {})[c]; if (!v) D.novas.push({ b, c, p: p108(Z[b][c]) }); else if (p108(v) !== p108(Z[b][c])) D.mudou.push({ b, c, de: p108(v), para: p108(Z[b][c]) }); }
+  for (const b of Object.keys(A)) for (const c of Object.keys(A[b])) if (!(Z[b] || {})[c]) D.sumiram.push({ b, c, p: p108(A[b][c]) });
+  return D; }
+function comDifTexto(D, soBancos) { const pc = v => v == null ? '?' : String(v).replace('.', ',') + '%'; const por = {}; const poe = (b, k, x) => { (por[b] = por[b] || { novas: [], sumiram: [], mudou: [] })[k].push(x); }; for (const k of ['novas', 'sumiram', 'mudou']) for (const x of D[k]) poe(x.b, k, x);
+  const bs = Object.keys(por).filter(b => !soBancos || soBancos.includes(b)); const L = bs.map(b => { const x = por[b]; const p = []; if (x.novas.length) p.push(x.novas.length + ' nova(s): ' + x.novas.slice(0, 4).map(y => y.c + ' ' + pc(y.p)).join(', ') + (x.novas.length > 4 ? '…' : '')); if (x.mudou.length) p.push(x.mudou.slice(0, 4).map(y => y.c + ' de ' + pc(y.de) + ' para ' + pc(y.para)).join(', ') + (x.mudou.length > 4 ? ' e mais ' + (x.mudou.length - 4) : '')); if (x.sumiram.length) p.push(x.sumiram.length + ' saíram: ' + x.sumiram.slice(0, 4).map(y => y.c).join(', ') + (x.sumiram.length > 4 ? '…' : '')); return b + ' — ' + p.join(' · '); });
+  const fora = Object.keys(por).length - bs.length; return L.join(' | ') + (fora > 0 ? (L.length ? ' | ' : '') + 'outros ' + fora + ' bancos com mudança' : ''); }
+async function comGrava(D, novo) { let velho = null; try { velho = JSON.parse((await D.kvLe('com_port')) || 'null'); } catch (e) { velho = null; } const erro = comValida(novo, velho); if (erro) { try { await D.log('COMISSÃO: a coleta falhou na conferência — ' + erro + ' (continua valendo a anterior)'); } catch (e) {} return { ok: 0, motivo: erro }; }
+  const dif = comDif(velho, novo); const n = dif.novas.length + dif.sumiram.length + dif.mudou.length; if (velho) await D.kvPoe('com_port_ant', JSON.stringify(velho)); await D.kvPoe('com_port', JSON.stringify(novo)); await D.kvPoe('com_dif', JSON.stringify({ t: D.agora(), de: (velho || {}).v || '', para: novo.v || '', dif: { novas: dif.novas.slice(0, 300), sumiram: dif.sumiram.slice(0, 300), mudou: dif.mudou.slice(0, 300) } }));
+  const nossos = Object.keys(PORT_BANCOS).map(k => PORT_BANCOS[k].com); const tx = velho && n ? comDifTexto(dif, nossos) : ''; try { await D.log('COMISSÃO: coleta ' + (novo.v || '') + ' gravada · ' + comConta(novo) + ' tabelas de refin da port · ' + (velho ? n + ' diferença(s)' : '1ª carga')); } catch (e) {}
+  if (tx && D.comAv && (dif.novas.concat(dif.sumiram, dif.mudou)).some(x => nossos.includes(x.b))) { try { await D.avisa('Comissão mudou (refin da port)', tx.slice(0, 600) + ' · coleta ' + (novo.v || '')); } catch (e) {} }
+  return { ok: 1, tabelas: comConta(novo), novas: dif.novas.length, sumiram: dif.sumiram.length, mudou: dif.mudou.length, texto: tx }; }
+
+// ---------- ligação com a nuvem (env) ----------
+function portDeps(env) { const d1 = async () => { if (!env.DB) return false; try { await d1x1438(env); return true; } catch (e) { return false; } };
+  return { ligado: String(env.PORT_SIM || '1') !== '0', cad: String(env.PORT_CAD || '1') !== '0', comAv: String(env.COM_AV || '1') !== '0', agora: () => Date.now(), dorme: ms => dorme2(ms), login: slug => F2_LOGINS[slug], nc: (m, c, b) => ncReq2(env, m, c, b), ficha: cpf => fcFicha(cpf, c => fcPost(env, c)),
+    kvLe: async k => { if (!(await d1())) return null; const r = await env.DB.prepare('SELECT v FROM kv WHERE k = ?1').bind(k).first(); return r && r.v ? r.v : null; }, kvPoe: async (k, v) => { if (!(await d1())) return; await env.DB.prepare('INSERT OR REPLACE INTO kv (k, v, exp) VALUES (?1, ?2, 0)').bind(k, String(v)).run(); },
+    log: l => log(env, 'port', l), avisa: (t, x) => avisaNtfy(env, t, x) }; }
+/* pedido pelo console do D1 (igual ao c6port_pedido): INSERT OR REPLACE INTO kv (k, v, exp) VALUES ('port_pedido', '{"cpf":"…","todas":1}', 0) → no minuto seguinte o resultado sai em kv 'port_res'.
+   Coleta de comissão: INSERT OR REPLACE INTO kv (k, v, exp) VALUES ('com_port_novo', '<json da coleta>', 0) → a nuvem confere, grava em 'com_port' e deixa o retorno em 'com_res'. */
+async function portFila(env) { if (!env.DB) return 0; await d1x1438(env); let n = 0;
+  const rc = await env.DB.prepare("SELECT v FROM kv WHERE k = 'com_port_novo'").first(); if (rc && rc.v) { await env.DB.prepare("DELETE FROM kv WHERE k = 'com_port_novo'").run(); let r = null; try { r = await comGrava(portDeps(env), JSON.parse(rc.v)); } catch (e) { r = { ok: 0, motivo: 'erro ' + String((e && e.message) || e).slice(0, 120) }; } r.quando = new Date().toISOString(); await env.DB.prepare("INSERT OR REPLACE INTO kv (k, v, exp) VALUES ('com_res', ?1, 0)").bind(JSON.stringify(r).slice(0, 20000)).run(); n++; }
+  const row = await env.DB.prepare("SELECT v FROM kv WHERE k = 'port_pedido'").first(); if (row && row.v) { await env.DB.prepare("DELETE FROM kv WHERE k = 'port_pedido'").run(); let o = {}; try { o = JSON.parse(row.v); } catch (e) {} let r = null; try { r = await portSimula(portDeps(env), o.cpf, o); } catch (e) { r = { ok: false, motivo: 'erro ' + String((e && e.message) || e).slice(0, 160) }; } r.quando = new Date().toISOString(); r.texto = portTexto(r); await env.DB.prepare("INSERT OR REPLACE INTO kv (k, v, exp) VALUES ('port_res', ?1, ?2)").bind(JSON.stringify(r).slice(0, 60000), Date.now() + 86400000).run(); n++; }
+  return n; }
+async function agPort(env, b) { b = b || {}; if (b.comissao) return comGrava(portDeps(env), b.comissao); if (b.ver === 'comissao') { const D = portDeps(env); let c = null; try { c = JSON.parse((await D.kvLe('com_port')) || 'null'); } catch (e) {} let d = null; try { d = JSON.parse((await D.kvLe('com_dif')) || 'null'); } catch (e) {} return { v: (c || {}).v || '', t: (c || {}).t || 0, tabelas: comConta(c), ultimaDiferenca: d }; }
+  const r = await portSimula(portDeps(env), b.cpf, b); r.texto = portTexto(r); return r; }
+/* PORT-FIM */
 /* ===== CLIENTE SEM RESPOSTA (Stefany 07/12/2026 22:15 "sim", caso Paulo 5584992292891: mandou o extrato às 19:32 e ficou 2h40 sem resposta, porque o agente da nuvem deixou com o "agente do Chrome" e ninguém voltou).
    Toda chamada do agente com conversa do Zap fica anotada (tabela semresp). De 4 em 4 min a nuvem confere as anotadas há mais de 10 min: se a ÚLTIMA mensagem da conversa é do cliente → chama o agente de novo com "CLIENTE SEM RESPOSTA HÁ N MIN" (no máximo 1 vez a cada 30 min por conversa, até 3 por rodada); se já respondemos → tira da lista. Só responde quem escreveu: vale de dia e de noite. Chave SEMRESP = 0 desliga. */
 async function semRespMarca(env, conv, fone, nome) {
@@ -2551,7 +2734,7 @@ async function semRespVarre(env) {
 }
 
 export default {
-  async scheduled(ev, env, ctx) { try { await reguaLe(env); } catch (e) {} if (typeof c6PortFila === 'function') ctx.waitUntil(c6PortFila(env).catch(() => {})); if (typeof semRespVarre === 'function') ctx.waitUntil(semRespVarre(env).catch(() => {})); ctx.waitUntil(bmSemRespVarre(env).catch(() => {})); ctx.waitUntil(zjRelogio(env).catch(e => log(env, 'erro', 'zj relógio ' + String((e && e.message) || e).slice(0, 100)))); if((await kvGet1438(env, 'tpl1329_feito'))!=='5'){ await kvPut1438(env, 'tpl1329_feito','5'); ctx.waitUntil(avisaNtfy(env,'Teste','agora o aviso de robô parado sai por este modelo, mesmo com o computador desligado. Pode ignorar.')); } ctx.waitUntil(confereBatida(env)); ctx.waitUntil(avWebVarre(env).catch(() => 0)); ctx.waitUntil(docVarre(env).catch(() => 0)); ctx.waitUntil(agRelogio(env).catch(e => log(env, 'erro', 'agente→nuvem relógio ' + String((e && e.message) || e).slice(0, 100)))); ctx.waitUntil(f2Relogio(env).catch(e => log(env, 'erro', 'F2 relógio ' + String((e && e.message) || e).slice(0, 100)))); ctx.waitUntil(robConfere(env).catch(e => log(env, 'erro', 'robConfere ' + String((e && e.message) || e).slice(0, 100)))); ctx.waitUntil(bmPoll(env).catch(e => log(env, 'erro', 'bmPoll ' + String((e && e.message) || e).slice(0, 100)))); ctx.waitUntil(bmFaxina(env).catch(e => log(env, 'erro', 'bmFaxina ' + String((e && e.message) || e).slice(0, 100)))); ctx.waitUntil(engRelogio(env)); },
+  async scheduled(ev, env, ctx) { try { await reguaLe(env); } catch (e) {} if (typeof c6PortFila === 'function') ctx.waitUntil(c6PortFila(env).catch(() => {})); if (typeof portFila === 'function') ctx.waitUntil(portFila(env).catch(e => log(env, 'erro', 'portFila ' + String((e && e.message) || e).slice(0, 100))));   /* 10/12: portabilidade sem tabela fixa + coleta de comissão */ if (typeof semRespVarre === 'function') ctx.waitUntil(semRespVarre(env).catch(() => {})); ctx.waitUntil(bmSemRespVarre(env).catch(() => {})); ctx.waitUntil(zjRelogio(env).catch(e => log(env, 'erro', 'zj relógio ' + String((e && e.message) || e).slice(0, 100)))); if((await kvGet1438(env, 'tpl1329_feito'))!=='5'){ await kvPut1438(env, 'tpl1329_feito','5'); ctx.waitUntil(avisaNtfy(env,'Teste','agora o aviso de robô parado sai por este modelo, mesmo com o computador desligado. Pode ignorar.')); } ctx.waitUntil(confereBatida(env)); ctx.waitUntil(avWebVarre(env).catch(() => 0)); ctx.waitUntil(docVarre(env).catch(() => 0)); ctx.waitUntil(agRelogio(env).catch(e => log(env, 'erro', 'agente→nuvem relógio ' + String((e && e.message) || e).slice(0, 100)))); ctx.waitUntil(f2Relogio(env).catch(e => log(env, 'erro', 'F2 relógio ' + String((e && e.message) || e).slice(0, 100)))); ctx.waitUntil(robConfere(env).catch(e => log(env, 'erro', 'robConfere ' + String((e && e.message) || e).slice(0, 100)))); ctx.waitUntil(bmPoll(env).catch(e => log(env, 'erro', 'bmPoll ' + String((e && e.message) || e).slice(0, 100)))); ctx.waitUntil(bmFaxina(env).catch(e => log(env, 'erro', 'bmFaxina ' + String((e && e.message) || e).slice(0, 100)))); ctx.waitUntil(engRelogio(env)); },
   async queue(batch, env, ctx) { await filaConsome(batch, env); },   /* fila dinseguro-fila (Stefany 08/12 12:34 'resolva tudo') */
   async fetch(req, env, ctx) { try { await reguaLe(env); } catch (e) {}
   const url = new URL(req.url); const seg = env.SEGREDO_URL || '';
@@ -2563,6 +2746,7 @@ if (url.pathname === '/ag/enc') { const k = String(env.AG_CHAVE || ''); if (k.le
 if (url.pathname === '/ag/falhas') { const k = String(env.AG_CHAVE || ''); if (k.length < 16 || req.method !== 'POST' || String(req.headers.get('authorization') || '') !== 'Bearer ' + k) return new Response('não encontrado', { status: 404 }); let b = {}; try { b = await req.json(); } catch (e) {} try { return json(await agFalhas(env, b)); } catch (e) { return json({ erro: String((e && e.message) || e).slice(0, 80) }); } }   /* agente engenheiro */
 if (url.pathname === '/ag/falhas') { const k = String(env.AG_CHAVE || ''); if (k.length < 16 || req.method !== 'POST' || String(req.headers.get('authorization') || '') !== 'Bearer ' + k) return new Response('não encontrado', { status: 404 }); let b = {}; try { b = await req.json(); } catch (e) {} try { return json(await engFalhas(env, b)); } catch (e) { return json({ erro: 1 }); } }   /* engenheiro lê/marca as falhas sem Chrome (mesma chave de rede do modo espera) */
 if (url.pathname === '/ag/arquivo') { const k = String(env.AG_CHAVE || ''); if (k.length < 16 || req.method !== 'POST' || String(req.headers.get('authorization') || '') !== 'Bearer ' + k) return new Response('não encontrado', { status: 404 }); let b = {}; try { b = await req.json(); } catch (e) {} const u = String((b && b.url) || ''); if (!/^https:\/\/(s3\.zapresponder\.com\.br|[\w.-]*botmaker\.com|[\w.-]*\.amazonaws\.com|storage\.googleapis\.com|[\w.-]*\.fbcdn\.net)\//.test(u)) return json({ ok: 0, motivo: 'endereço não permitido' }); try { const r = await fetch(u); if (!r.ok) return json({ ok: 0, motivo: 'http ' + r.status }); const ab = await r.arrayBuffer(); if (ab.byteLength > 15 * 1048576) return json({ ok: 0, motivo: 'arquivo grande demais' }); return new Response(ab, { status: 200, headers: { 'content-type': r.headers.get('content-type') || 'application/octet-stream' } }); } catch (e) { return json({ ok: 0, motivo: String((e && e.message) || e).slice(0, 80) }); } }   /* 07/12 13:49 Stefany 'sim' (caso Gilson): o agente da nuvem não abria foto/PDF do cliente (endereço do Zap bloqueado no ambiente dele) → baixa pela nuvem e abre ele mesmo */ if (url.pathname === '/ag/espera') { const k = String(env.AG_CHAVE || ''); if (k.length < 16 || req.method !== 'POST' || String(req.headers.get('authorization') || '') !== 'Bearer ' + k) return new Response('não encontrado', { status: 404 }); let b = {}; try { b = await req.json(); } catch (e) {} try { return json(await agEspera(env, b)); } catch (e) { await log(env, 'erro', 'ag/espera ' + String((e && e.message) || e).slice(0, 100)); return json({ nada: 1 }); } }   /* agentes parados: a chave vem no cabeçalho, posta pelo segredo de rede do ambiente da tarefa (a sessão do agente não vê) */
+if (url.pathname === '/ag/port') { const k = String(env.AG_CHAVE || ''); if (k.length < 16 || req.method !== 'POST' || String(req.headers.get('authorization') || '') !== 'Bearer ' + k) return new Response('não encontrado', { status: 404 }); let b = {}; try { b = await req.json(); } catch (e) {} try { return json(await agPort(env, b)); } catch (e) { return json({ ok: false, motivo: 'erro ' + String((e && e.message) || e).slice(0, 100) }); } }   /* 10/12: portabilidade + refin SÓ SIMULAÇÃO ({cpf}) e coleta de comissão ({comissao}) — mesma chave de rede do agente */
 if (!seg || !url.pathname.endsWith('/' + seg)) return new Response('não encontrado', { status: 404 });
   const p = url.pathname.split('/')[1];
   if (req.method === 'POST' && p === 'zr') { let ev = null; try { ev = await req.json(); } catch (e) { return new Response('json inválido', { status: 400 }); }

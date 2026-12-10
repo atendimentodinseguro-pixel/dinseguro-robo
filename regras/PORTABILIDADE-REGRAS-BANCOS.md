@@ -42,3 +42,18 @@ Os outros bancos da tabela (Acredito, Banrisul, Consig360 BRB, Diga, Digio, Easy
 ## 4. Lições do caso de 08/12
 - Contrato do Agibank levado ao C6: **o C6 não porta Agibank** e reprovou logo depois de gravar. Conferir a lista "não porta" antes evita proposta reprovada.
 - O banco do contrato pode vir diferente no FullConsig e no Multicorban. Quando divergir, conferir no extrato de empréstimos antes de escolher o banco.
+
+## 5. Simulação pela nuvem, sem tabela fixa (Stefany 10/12/2026 13:13 "como vamos deixar o sistema antifrágil" · 13:14 "vai resolver")
+Caso de 10/12: a Quali trocou os códigos das tabelas de port + refin (675 a 699, com faixas de taxa por tabela). As antigas ficaram "sem oferta", as novas não estavam no New Corban e o teto de taxa que o banco aceitou foi MENOR que o da fórmula da seção 2. Para isso não parar mais a simulação:
+- **Quem faz:** a nuvem (`nuvem/port.js`, copiado dentro do `worker.js`). **Só simula; nunca digita.** Bancos: Qualibank e FACTA pelo New Corban. C6 continua pelo Autorizador (o login do New Corban não tem permissão de portabilidade).
+- **De onde vêm os contratos:** consulta do FullConsig (banco, contrato, parcela, pagas, restantes, taxa, saldo de quitação). O saldo é estimativa; o que vale é o que o banco de origem informa depois.
+- **Quem compra:** as regras da seção 1 são aplicadas antes de gastar simulação (próprio banco, "não porta", parcelas pagas, dias do contrato, saldo e parcela mínimos).
+- **Tabelas:** vêm do catálogo do New Corban + do arquivo de comissões que a coleta do TechApi manda para a nuvem. Nenhum código de tabela fica no código da nuvem.
+- **"MIN 6 MIL" / "MIN 8 MIL" / "SALDO DE 2MIL A 5.999,99" no nome da tabela = faixa de SALDO PORTADO**, não troco mínimo. Troco mínimo continua o da seção 3 (Quali: 2% do saldo ou R$ 100; FACTA: R$ 100).
+- **Teto de taxa:** começa pela fórmula da seção 2 e é corrigido pelo banco: quando ele recusa dizendo o máximo, a nuvem lê o número e desce. Tabela até 0,01 acima do teto é tentada com a taxa pedida igual ao teto (faixa de taxa da tabela, mesma comissão).
+- **Escolha:** entre as tabelas que o banco aceita, a de maior comissão em R$ (percentual do arquivo × base do arquivo). Tabela sem comissão no arquivo fica por último e a nuvem diz que a comissão não está no arquivo.
+- **Tabela que o banco oferece e não está no New Corban:** a nuvem cadastra sozinha quando a comissão está no arquivo (regra 51) e avisa em 1 linha. Sem comissão no arquivo → não cadastra; vira decisão da Stefany.
+- **Coleta de comissão:** cada coleta nova é conferida contra a anterior antes de valer (coleta pela metade, banco que some inteiro, comissão absurda ou coleta mais velha são recusadas e fica a anterior). Mudou tabela ou comissão da Quali/FACTA → 1 aviso com o que entrou, saiu e mudou. Comissão com mais de 36 h → o resultado avisa que pode estar velha.
+- **Como pedir:** agente ou sessão com a chave de rede: `POST /ag/port` com `{"cpf":"…"}` (opções: `todas: 1` devolve todas as tabelas com oferta; `car: 1` carência; `bancos: ["QUALIBANK"]`). Sem a chave: pelo console do D1, `INSERT OR REPLACE INTO kv (k, v, exp) VALUES ('port_pedido', '{"cpf":"…","todas":1}', 0)`; no minuto seguinte o resultado está em `kv` `port_res`. Coleta: `kv` `com_port_novo` (retorno em `com_res`).
+- **Chaves de desligar:** `PORT_SIM = 0` (tudo) · `PORT_CAD = 0` (não cadastra tabela) · `COM_AV = 0` (não avisa diferença de coleta). Testes: bloco PORT/COM do `nuvem/teste_f2.mjs`. Depois de mexer no `port.js`: `node tools/copia-port.mjs`.
+- **O que isso não resolve:** regra que o banco muda sem avisar só aparece na 1ª recusa; a comissão vale até a última coleta; digitar continua só com ordem da Stefany.
