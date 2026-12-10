@@ -144,3 +144,6 @@ Sem nome, telefone, CPF nem número de proposta de cliente: este repositório é
   Botmaker):** link de proposta digitada pelo robô que não saiu em 5 min → a nuvem manda. Caso: final 2135 (C6, R$ 51 mil,
   status "ANALISE DOCUMENTAL · AGUARDA SELFIE"). Pendente no ROBÔ: `dinseguro-core.js` linhas ~1453 e ~1700 exigem
   `/PENDENTE FORMALIZA/` no status para aceitar o link do New Corban.
+
+- **10/12 16:42 — ajuste da B486:** nota da nuvem "FOLLOW-UP da nuvem / LINK ENVIADO" conta como tratativa (cliente com duas
+  conversas abertas: o toque saiu numa e o zelador lia a outra → 2ª chamada à toa; caso final 2361). Teste no bloco SEMTRAT.

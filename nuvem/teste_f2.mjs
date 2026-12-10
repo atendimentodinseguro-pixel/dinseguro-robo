@@ -1956,6 +1956,8 @@ const numL = v => +String(v || '').replace(/\./g, '').replace(',', '.') || 0;
     T('SEMTRAT o agente deixou nota depois da chamada → não chama de novo', !ag(m).some(x => /2ª CHAMADA/.test(x)) && !S9(m).pc, { ag: ag(m), S: S9(m) });
     m = novo({}, { acomp: Date.now() - 30 * 60000 }, base().concat([msg('comentario', '☁️ NUVEM 08:01 — card movido', 10)])); await roda(m);
     T('SEMTRAT nota da própria nuvem não conta como tratativa → 2ª chamada (acompanhamento do dia)', ag(m).some(x => /2ª CHAMADA/.test(x) && /ACOMPANHAMENTO DO DIA/.test(x)), ag(m));
+    m = novo({}, { l2: Date.now() - 30 * 60000 }, base().concat([msg('comentario', '☁️ NUVEM 08:01 — FOLLOW-UP da nuvem (toque do link, manhã seguinte): "Bom dia! A sua proposta continua pronta…"', 30)])); await roda(m);
+    T('SEMTRAT o toque saiu na OUTRA conversa do cliente e nesta ficou a nota da nuvem "FOLLOW-UP da nuvem" → conta como tratativa, não chama de novo', !ag(m).some(x => /2ª CHAMADA/.test(x)) && !S9(m).pc, { ag: ag(m), S: S9(m) });
     m = novo({ ZEL_AGMUDO: '0' }, { l2: Date.now() - 30 * 60000 }, base()); await roda(m);
     T('ZEL_AGMUDO = 0 → como antes', !ag(m).some(x => /2ª CHAMADA/.test(x)) && !S9(m).pc, { ag: ag(m), S: S9(m) });
   }
