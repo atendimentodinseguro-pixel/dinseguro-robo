@@ -16,7 +16,7 @@ Leia este arquivo inteiro antes de agir. Depois, só o que o caso pedir.
 - Nunca digitar nem imprimir senha, token, chave ou o caminho secreto do worker. Login só clicando Entrar/Conectar com os dados salvos.
 - Nunca cancelar proposta. Modelo (template) do Zap proibido para cliente. Sem mensagem proativa das 21h às 8h.
 - Não navegar, recarregar nem fechar as abas fixas; trabalhar em aba própria e fechar no fim.
-- Proposta de verdade em teste só com o OK da Stefany na hora. CPF de cliente em teste só com OK. Mascarar CPF nas respostas.
+- Proposta de verdade em teste só com o OK da Stefany na hora. CPF de cliente em teste só com OK. No chat com a Stefany o CPF vai inteiro, sem máscara (corrigido por ela em 10/12 12:40); no repositório aberto continua proibido.
 - Regra nova nenhuma inventada: copiar do robô/regras; faltou → perguntar à Stefany em 1 linha.
 - **Não abrir aba nova do Botmaker**: o robô marca na hora como [ATENDIMENTO]/[FOLLOW-UP]/[ROBO] e pode atrapalhar. Para ler uma conversa do Botmaker, pedir à Stefany para abrir na aba [ATENDIMENTO].
 - Antes de responder cliente, ler as últimas mensagens e notas: o agente da nuvem também atende e pode já ter respondido.
