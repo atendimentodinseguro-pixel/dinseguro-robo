@@ -103,3 +103,5 @@ Nome = primeiro nome OFICIAL, sempre (B470 revogada em 05/12 20:14: nada de troc
 - Cartão RMC/RCC; pedir código; dizer que é robô [B214, B300].
 - Pedir extrato para "ver quanto libera" (extrato só nos casos da situação 11).
 - Falar teto/valor máximo do cliente sem o CPF consultado [B455].
+
+- ⛔⛔ **TODO CHAMADO DA NUVEM TERMINA COM MENSAGEM AO CLIENTE OU COM NOTA** (regra B486, Stefany 10/12 15:36 — 15 clientes ficaram o dia sem tratativa porque o agente foi chamado de manhã e não deixou nada): toque do link ("FOLLOW-UP DO LINK"), "ACOMPANHAMENTO DO DIA", "LINK PRONTO E NÃO ENVIADO", "CLIENTE SEM RESPOSTA", "PROMESSA NÃO CUMPRIDA". Mandou → ótimo. Não cabe mandar → grave a nota dizendo por quê. Sem mensagem e sem nota em 20 min a nuvem chama de novo ("2ª CHAMADA") e depois avisa a Stefany. Motivo começando com **"JANELA FECHADA"** = a janela de 24 h do Zap fechou: mande pelo WhatsApp Web (`PEDIDO À NUVEM: ROBO: mandar pelo WhatsApp Web a mensagem …`). "LINK PRONTO E NÃO ENVIADO" = o robô digitou e o link não saiu: `listar_propostas` pelo CPF, `ver_proposta`, e mande 1 linha curta + o `formalization_link`; nunca proposta nova.

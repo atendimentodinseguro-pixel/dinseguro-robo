@@ -76,7 +76,7 @@ function mundo(opt = {}) { const kv = new Map(); const db = new DatabaseSync(':m
       if (u.endsWith('/search/consult') && /methodOperation=dataBaseOnlineFlash/.test(String(init.body || ''))) { M.flashes = (M.flashes || 0) + 1; if (opt.flashFora) return J({ code: 500, hash: 'Erro ao consultar' }); const c = opt.flashConta || { b: '341 - ITAU', a: '4321', c: '0098765-4', t: 'CONTA CORRENTE' }; return J({ code: 200, hash: '<small>Margem disponível</small><strong>R$ ' + (opt.flashMargem || '567,35') + '</strong>' + ['CPF=1', 'Nome Completo=JOSE', 'Nome da Mãe=M', 'Número Benefício=1', 'Banco=' + c.b, 'UF=MG', 'Agencia=' + c.a, 'Conta=' + c.c, 'Tipo de Conta=' + c.t].map(x => '<div><small>' + x.split('=')[0] + '</small><input class="form-control" value="' + x.split('=')[1] + '"></div>').join('') + 'x'.repeat(600) }); }
       if (u.endsWith('/search/consult')) { M.mcConsultas = (M.mcConsultas || 0) + 1; M.mcUlt = String(init.body || ''); const c = opt.mcConta === undefined ? { b: '237 - BRADESCO', a: '1234', c: '0012345-6', t: 'Conta Corrente' } : opt.mcConta; return J({ code: 200, hash: '<div class="crm-summary-status"><small>Situação</small><strong class="text-success">ATIVO</strong></div><div class="crm-summary-item"><small>Margem disponível</small><strong class="text-success">R$ ' + (opt.mcMargem || '567,35') + '</strong></div><div class="crm-summary-item"><small>Parcelas atuais</small><strong>R$ ' + ((opt.mcF || {}).parcelas || '0,00') + '</strong></div><div class="crm-summary-item"><small>Contratos analisados</small><strong>' + ((opt.mcF || {}).contratos || '0') + '</strong></div><div class="crm-summary-item"><small>Data do extrato</small><strong>11/2026</strong></div>' + ((opt.mcF || {}).semRep ? '' : '<div class="card-info"> <p class="mb-1 ">Possui Representante</p> <small class="mb-0 text-success"">' + ((opt.mcF || {}).rep ? 'Possui representante legal' : 'Não possui representante legal') + '</small> </div>') + ['CPF=529.982.247-25', 'Nome Completo=' + ((opt.mcF || {}).nome === undefined ? 'JOSE TESTE DA SILVA' : opt.mcF.nome), 'RG=', 'Nome da Mãe=MARIA TESTE', 'Número Benefício=1234567890', 'Data de Nascimento=10/05/1960', 'Descrição da Espécie=' + ((opt.mcF || {}).esp || '41') + ' - APOSENTADORIA POR IDADE', 'Valor do Benefício=1.621,00', 'Idade=' + ((opt.mcF || {}).idade || '66') + ' anos', 'DDB=01/02/2015', 'Banco=' + c.b, 'UF=MG', 'Agencia=' + c.a, 'Conta=' + c.c, 'Tipo de Conta=' + c.t, 'UF=SP', 'Município=BELO HORIZONTE'].map(x => '<div class="card-info"><small class="mb-1">' + x.split('=')[0] + '</small><input type="text" class="form-control" value="' + x.split('=')[1] + '" readonly></div>').join('') + 'x'.repeat(600) }); }
       return H('<form><input name="csrf_token" value="csrf1"><input name="login"><input name="senha"></form>'); }
-    if (u.includes('/api/whatsapp/message/')) { if (opt.zapFora) return J({ e: 1 }, 500); if (body.type === 'image') { M.fotos.push({ url: body.url, leg: body.caption, para: body.number, antes: M.msgs.filter(x => x.autor !== 'usuario').length }); return J({ ok: 1 }); } M.msgs.push({ autor: 'atendente', createdAt: new Date().toISOString(), mensagem: { type: 'text', mensagem: body.message }, para: body.number }); return J({ ok: 1 }); }
+    if (u.includes('/api/whatsapp/message/')) { if (opt.zapFora) return J({ e: 1 }, 500); if (body.type === 'image') { M.fotos.push({ url: body.url, leg: body.caption, para: body.number, antes: M.msgs.filter(x => x.autor !== 'usuario').length }); return J({ ok: 1 }); } M.msgs.push({ autor: 'atendente', createdAt: new Date().toISOString(), mensagem: { type: 'text', mensagem: body.message }, para: body.number, vars: body.variables }); return J({ ok: 1 }); }
     if (M.semZap && /\/api\/v2\/conversations\/chatId\//.test(u)) return J({});
     if (/\/api\/v2\/conversations\/chatId\//.test(u)) return J({ conversation: Object.assign({ _id: M.convAt || 'a'.repeat(24) }, M.convExtra || {}) });
     if (M.pag && /\/api\/v2\/conversations\/[^/]+\/messages/.test(u)) { const L = [...M.msgs].sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt)); const cm = u.match(/cursor=([^&]+)/); const c = cm ? Date.parse(decodeURIComponent(cm[1])) : Infinity; const R = L.filter(x => Date.parse(x.createdAt) < c).slice(0, 10); return J({ messages: R, nextCursor: R.length === 10 ? R[9].createdAt : null }); }   /* API real do Zap: 10 por página, mais novas primeiro (09/12) */
@@ -1907,4 +1907,70 @@ const numL = v => +String(v || '').replace(/\./g, '').replace(',', '.') || 0;
     m = await anexa(); mexe(m, x => { x.tRb -= 16 * 60000; }); await W.docVarre(m.env); P = pend(m)[0]; await res(m, P.void, 'erro', 'a proposta não apareceu na lista do Quali'); T('DOCRB o robô não conseguiu conferir → segue pelo New Corban, sem aviso na hora', pend(m)[0].ver === 3 && avDoc(m) === 0, pend(m)[0]);
     m = await anexa(Object.assign({}, EBM, { DOC_VER: '0' })); mexe(m, x => { x.tRb -= 16 * 60000; }); await W.docVarre(m.env); T('DOCRB chave DOC_VER = 0 → não manda conferir', !pend(m)[0].ver && (await filaDoc(m)).length === 0, pend(m)[0]); }
   T('DOCRB leitura do tipo do arquivo', JSON.stringify([W.docArqs ? 1 : 0]) === '[1]'); }
+{ console.log('SEMTRAT: pessoas de ontem sem chamado da manhã e sem tratativa (Stefany 10/12 15:36)');
+  H(10); const LK = '6b0b477be2fe0358135f1ea4', SIM = '6b0b477be2fe0358135f1ea3', F1 = '5511988887777', NUM = '5531989446187';
+  const AGE = { AVISO_WEB: '0', ZAP_NUVEM: '1', AG_URL: 'https://api.anthropic.com/v1/claude_code/routines/trig_01TESTEabc/fire', AG_TOKEN: 'sk-ant-oat01-token-de-mentira-0123456789' };
+  const zdb = (m, S) => { m.db.exec('CREATE TABLE IF NOT EXISTS zel (fone TEXT PRIMARY KEY, sid TEXT, t INTEGER, chk INTEGER, v TEXT)'); m.db.exec('CREATE TABLE IF NOT EXISTS falhas (id INTEGER PRIMARY KEY AUTOINCREMENT, t INTEGER, cat TEXT, linha TEXT, visto INTEGER DEFAULT 0)'); m.db.prepare('INSERT OR REPLACE INTO zel (fone, sid, t, chk, v) VALUES (?, ?, ?, ?, ?)').run(F1, 'sid1', Date.now(), 0, JSON.stringify(S || {})); };
+  const msg = (autor, txt, minAtras) => ({ autor, createdAt: new Date(Date.now() - minAtras * 60000).toISOString(), mensagem: { type: 'text', mensagem: txt } });
+  const S9 = m => JSON.parse((m.db.prepare('SELECT v FROM zel WHERE fone = ?').get(F1) || { v: '{}' }).v || '{}'); const roda = m => W.zelUm(m.env, { fone: F1, sid: 'sid1', v: JSON.stringify(S9(m)) });
+  const ag = m => (m.M.ag || []).map(x => JSON.stringify(x.body)); const avisos = m => m.M.msgs.filter(x => x.para === NUM).length; const poeS = (m, f) => { const S = S9(m); f(S); m.db.prepare('UPDATE zel SET v = ? WHERE fone = ?').run(JSON.stringify(S), F1); };
+  const novo = (env, S, msgs, st) => { const m = mundo({ env: Object.assign({}, AGE, env || {}) }); zdb(m, S); m.M.convExtra = { stageId: st || LK, cardId: 'c'.repeat(24), sessionId: 'sid1', pushName: 'Maria Teste' }; m.M.msgs.push(...msgs); return m; };
+  const meiaNoite = zdia(Date.now() - 45 * 60000) !== zdia(Date.now());   /* nos 45 min depois da meia-noite a chamada 'de hoje' cairia em ontem */
+  function zdia(t) { return new Date(t - 3 * 3600000).toISOString().slice(0, 10); }
+  const base = () => [msg('usuario', 'pode mandar', 27 * 60), msg('atendente', 'Prontinho! É só confirmar pelo celular 👇 https://facta.ly/abc123', 26 * 60)];
+  if (!meiaNoite) {
+    /* AGMUDO: chamada de hoje do zelador (feita antes desta versão) sem nada depois */
+    let m = novo({}, { l2: Date.now() - 30 * 60000 }, base()); await roda(m);
+    T('SEMTRAT agente chamado há 30 min para o toque do link e nada na conversa → 2ª chamada', ag(m).length === 1 && /2ª CHAMADA/.test(ag(m)[0]) && /FOLLOW-UP DO LINK/.test(ag(m)[0]) && S9(m).pc && S9(m).pc.n === 2, { ag: ag(m).length, S: S9(m) });
+    T('SEMTRAT … a 2ª chamada diz que a janela está fechada (WhatsApp Web) e não avisa a Stefany ainda', /WhatsApp Web/.test(ag(m)[0] || '') && avisos(m) === 0, avisos(m));
+    await roda(m); T('SEMTRAT … menos de 20 min depois da 2ª chamada → espera', ag(m).length === 1 && avisos(m) === 0, { ag: ag(m).length, av: avisos(m) });
+    poeS(m, S => { S.pc.t -= 21 * 60000; }); await roda(m);
+    T('SEMTRAT … 20 min depois da 2ª chamada, ainda nada → aviso à Stefany com nome e telefone', avisos(m) === 1 && /Maria Teste/.test(JSON.stringify(m.M.msgs.filter(x => x.para === NUM))) && !!S9(m).pc.av, { av: avisos(m), S: S9(m) });
+    await roda(m); T('SEMTRAT … e avisa 1 vez só', avisos(m) === 1 && ag(m).length === 1, { av: avisos(m), ag: ag(m).length });
+    m = novo({}, { l2: Date.now() - 30 * 60000 }, base().concat([msg('atendente', 'Bom dia! A sua proposta continua pronta 👇 https://facta.ly/abc123', 10)])); await roda(m);
+    T('SEMTRAT a mensagem saiu depois da chamada → não chama de novo', ag(m).length === 0 && !S9(m).pc, { ag: ag(m).length, S: S9(m) });
+    m = novo({}, { acomp: Date.now() - 30 * 60000 }, base().concat([msg('comentario', '🧑‍💻 AGENTE NUVEM: conferi no banco, aguardando averbação, nada a dizer hoje', 10)])); await roda(m);
+    T('SEMTRAT o agente deixou nota depois da chamada → não chama de novo', !ag(m).some(x => /2ª CHAMADA/.test(x)) && !S9(m).pc, { ag: ag(m), S: S9(m) });
+    m = novo({}, { acomp: Date.now() - 30 * 60000 }, base().concat([msg('comentario', '☁️ NUVEM 08:01 — card movido', 10)])); await roda(m);
+    T('SEMTRAT nota da própria nuvem não conta como tratativa → 2ª chamada (acompanhamento do dia)', ag(m).some(x => /2ª CHAMADA/.test(x) && /ACOMPANHAMENTO DO DIA/.test(x)), ag(m));
+    m = novo({ ZEL_AGMUDO: '0' }, { l2: Date.now() - 30 * 60000 }, base()); await roda(m);
+    T('ZEL_AGMUDO = 0 → como antes', !ag(m).some(x => /2ª CHAMADA/.test(x)) && !S9(m).pc, { ag: ag(m), S: S9(m) });
+  }
+  /* LINK PRONTO, AINDA NÃO ENVIADO */
+  const NT = 'LINK PRONTO, AINDA NÃO ENVIADO — Maria Teste · C6 R$ 1.234,56 nº 900000001. A proposta existe, mas o link NÃO saiu nesta conversa. O que fazer: mandar o link ao cliente (de dia, na hora; à noite, amanhã 08:00).';
+  let m = novo({}, {}, [msg('atendente', 'Valor na conta: R$ 1.234,56 em 96x', 13 * 60), msg('usuario', 'pode fazer', 12 * 60 + 30), msg('comentario', NT, 12 * 60)], SIM); await roda(m);
+  T('SEMTRAT nota "link pronto, ainda não enviado" de ontem à noite e nenhuma mensagem nossa depois → agente chamado para mandar o link', ag(m).length === 1 && /LINK PRONTO E NÃO ENVIADO/.test(ag(m)[0]) && /900000001/.test(ag(m)[0]) && /formalization_link/.test(ag(m)[0]) && S9(m).pc && S9(m).pc.k === 'lpronto', { ag: ag(m), S: S9(m) });
+  await roda(m); T('SEMTRAT … 1 vez por nota', ag(m).length === 1, ag(m).length);
+  m = novo({}, {}, [msg('usuario', 'pode fazer', 12 * 60 + 30), msg('comentario', NT, 12 * 60), msg('atendente', 'Prontinho! É só confirmar 👇 https://web.c6consig.com.br/x', 11 * 60)], LK); await roda(m);
+  T('SEMTRAT link pronto e o link saiu depois da nota → não chama', !ag(m).some(x => /LINK PRONTO E NÃO ENVIADO/.test(x)), ag(m));
+  m = novo({ ZEL_LPRONTO: '0', ZEL_SEMRESP: '0' }, {}, [msg('usuario', 'pode fazer', 12 * 60 + 30), msg('comentario', NT, 12 * 60)], SIM); await roda(m);
+  T('ZEL_LPRONTO = 0 → como antes', !ag(m).some(x => /LINK PRONTO E NÃO ENVIADO/.test(x)), ag(m));
+  /* CLIENTE SEM RESPOSTA */
+  m = novo({}, {}, [msg('atendente', 'Me envie o seu CPF, por favor', 90), msg('usuario', 'segue o meu CPF', 40)], SIM); await roda(m);
+  T('SEMTRAT cliente escreveu há 40 min e ninguém respondeu nem deixou nota → agente chamado', ag(m).length === 1 && /CLIENTE SEM RESPOSTA HÁ 40 MIN/.test(ag(m)[0]) && S9(m).srN === 1, { ag: ag(m), S: S9(m) });
+  await roda(m); T('SEMTRAT … menos de 25 min depois → espera', S9(m).srN === 1 && avisos(m) === 0, S9(m));
+  poeS(m, S => { S.srT -= 26 * 60000; }); await roda(m); T('SEMTRAT … 25 min depois, ainda sem resposta → 2ª chamada', S9(m).srN === 2 && avisos(m) === 0, S9(m));
+  poeS(m, S => { S.srT -= 26 * 60000; }); await roda(m); T('SEMTRAT … mais 25 min → aviso à Stefany com nome, telefone e a última mensagem', avisos(m) === 1 && /Cliente sem resposta/.test(JSON.stringify(m.M.msgs.filter(x => x.para === NUM))) && !!S9(m).srAv, { av: avisos(m), S: S9(m) });
+  poeS(m, S => { S.srT -= 26 * 60000; }); await roda(m); T('SEMTRAT … 1 aviso só', avisos(m) === 1, avisos(m));
+  m = novo({}, {}, [msg('atendente', 'Me envie o seu CPF, por favor', 90), msg('usuario', 'segue o meu CPF', 20)], SIM); await roda(m);
+  T('SEMTRAT cliente escreveu há 20 min → ainda não chama', ag(m).length === 0 && !S9(m).srN, { ag: ag(m), S: S9(m) });
+  m = novo({}, {}, [msg('atendente', 'Qualquer coisa me chama 🙏', 90), msg('usuario', 'obrigado', 40)], SIM); await roda(m);
+  T('SEMTRAT cliente só agradeceu → não chama', ag(m).length === 0 && !S9(m).srN, { ag: ag(m), S: S9(m) });
+  m = novo({}, {}, [msg('atendente', 'Me envie o seu CPF, por favor', 90), msg('usuario', 'segue o meu CPF', 40), msg('comentario', '🧑‍💻 AGENTE NUVEM: CPF de terceiro, aguardando o titular', 35)], SIM); await roda(m);
+  T('SEMTRAT nota do agente depois da mensagem do cliente → não chama', !ag(m).some(x => /CLIENTE SEM RESPOSTA/.test(x)), ag(m));
+  m = novo({ ZEL_SEMRESP: '0' }, {}, [msg('atendente', 'Me envie o seu CPF, por favor', 90), msg('usuario', 'segue o meu CPF', 40)], SIM); await roda(m);
+  T('ZEL_SEMRESP = 0 → como antes', ag(m).length === 0 && !S9(m).srN, { ag: ag(m), S: S9(m) });
+  /* PROMESSA terminada em "tá?" e promessa com a janela fechada */
+  const PR = 'Vou conferir no banco em que pé ela está e já te chamo, tá?';
+  m = novo({}, {}, [msg('usuario', 'e a minha proposta?', 50), msg('atendente', PR, 40)], SIM); await roda(m);
+  T('SEMTRAT promessa terminada em "tá?" 40 min sem retorno → é promessa (agente chamado)', S9(m).promN === 1 && ag(m).some(x => /PROMESSA NÃO CUMPRIDA/.test(x)), { S: S9(m), ag: ag(m) });
+  m = novo({ ZEL_PROM_TA: '0' }, {}, [msg('usuario', 'e a minha proposta?', 50), msg('atendente', PR, 40)], SIM); await roda(m);
+  T('ZEL_PROM_TA = 0 → como antes', !S9(m).promN, S9(m));
+  m = novo({}, {}, [msg('usuario', 'e a minha proposta?', 50), msg('atendente', 'Vou conferir aqui. Você prefere receber na Caixa ou no Bradesco?', 40)], SIM); await roda(m);
+  T('SEMTRAT pergunta de verdade no fim → continua não sendo promessa', !S9(m).promN, S9(m));
+  m = novo({}, {}, [msg('usuario', 'e a minha proposta?', 26 * 60), msg('atendente', PR, 25 * 60)], SIM); let e0 = m.M.encerrou; await roda(m);
+  T('SEMTRAT promessa de ontem com a janela de 24 h FECHADA → agente chamado para entregar pelo WhatsApp Web, conversa não é fechada', S9(m).promN === 1 && ag(m).some(x => /PROMESSA NÃO CUMPRIDA/.test(x) && /WhatsApp Web/.test(x)) && m.M.encerrou === e0, { S: S9(m), ag: ag(m), enc: m.M.encerrou });
+  m = novo({ ZEL_PROM_J: '0' }, {}, [msg('usuario', 'e a minha proposta?', 26 * 60), msg('atendente', PR, 25 * 60)], SIM); await roda(m);
+  T('ZEL_PROM_J = 0 → como antes', !S9(m).promN, S9(m));
+}
 console.log('\nRESULTADO:', ok, 'certos ·', ruim, 'errados'); process.exit(ruim ? 1 : 0);

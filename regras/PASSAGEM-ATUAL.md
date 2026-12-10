@@ -109,3 +109,13 @@ Sem nome, telefone, CPF nem número de proposta de cliente: este repositório é
 8. Intenção `fechar_sem_margem` do Botmaker: falta permissão para editar.
 9. Limpar do histórico público o que entrou com dado de cliente (a Stefany disse que não precisa reescrever o histórico).
 - **10/12 15:00 — C6 NA SIMULAÇÃO DE PORTABILIDADE DA NUVEM (conta 2, Stefany 14:31 "sim").** O banco liberou a portabilidade no login do New Corban (14:25). Feito: (1) no New Corban, cadastradas as tabelas do C6 — portabilidade 230092 (Esp) e 230048 (Normal) no produto 10; refin da port 240250 (Esp) e 240178 (Normal) no produto 9. Flex não (B106). (2) `nuvem/port.js`: C6 como 3º banco (`portC6`), duas pernas e duas comissões, nunca Flex, chave `PORT_C6 = 0`. (3) `dinseguro-docs`: `gera_com_nuvem.py` passou a incluir o C6 (refin + seção `port`). **No ar desde 10/12 15:06** (publicado dentro do `main` `e3b82b0`; a Stefany deu o sim às 15:33) e o `com_port.json` com o C6 entrou na nuvem às 15:37 (99 tabelas). Teste pela nuvem às 15:38: o caminho até o C6 funciona; o banco recusou o cliente de teste (proposta aberta no C6). Digitação de teste no C6 NÃO foi feita (oferta vencida e o banco recusa simulação nova). Detalhes em `regras/PORTABILIDADE-REGRAS-BANCOS.md`, seção 5. Atenção: o cliente de teste tem port + refin de 08/12 abertas no C6 e por isso o banco recusa simulação nova dele. Ponto de atenção antigo, não mexido: o `worker.js` (repositório aberto) tem percentuais de comissão do C6 escritos no código (`C6W_COM_PORT` / `C6W_COM_REFIN`, de 07/12), usados pela simulação do Autorizador.
+
+- **10/12 16:20 — pessoas de ontem sem chamado da manhã e sem tratativa (regra B486, nuvem, zelador):** causas medidas:
+  sessões do agente das 08:03, 08:32 e 08:33 (5 clientes cada) nunca deram sinal e a rede de segurança não rechama chamado
+  proativo; pedido "repassado" ao robô sem dono no Zap; nota "link pronto, ainda não enviado" de noite sem envio de manhã;
+  promessa terminada em "tá?". Correção: `S.pc` no zelador (2ª chamada em 20 min, aviso à Stefany em mais 20), `ZEL_LPRONTO`,
+  `ZEL_SEMRESP` (cliente falou por último há 30 min, qualquer estado do pedido), `ZEL_PROM_TA`, `ZEL_PROM_J`. Chaves:
+  `ZEL_AGMUDO`, `ZEL_LPRONTO`, `ZEL_SEMRESP`, `ZEL_PROM_TA`, `ZEL_PROM_J` (= 0 desliga). Contadores `zel_agmudo`,
+  `zel_agmudo_av`, `zel_lpronto`, `zel_semresp`, `zel_semresp_av`. O chamado leva só 400 letras do motivo: o que importa vai
+  na frente. **Não visto com cliente real até a publicação.** Fora: Botmaker; toque do link pela proposta do New Corban sem
+  depender do agente; por que as sessões das 08:0x morreram (não apurado).
