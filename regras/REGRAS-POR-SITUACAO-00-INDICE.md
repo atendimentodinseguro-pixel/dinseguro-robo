@@ -133,6 +133,8 @@
 | B488 | ⭐⭐ JANELA DE 24 H NÃO FECHA CALADA COM PENDÊNCIA NOSSA: nota com PENDENTE ou "STEFANY:" depois da última mensagem do cliente → aviso à Stefany e conversa aberta até 48 h (10/12) | 09, 10 |
 | B489 | ⭐ BANCO AINDA SIMULANDO NÃO É RECUSA: ao refazer o pedido a nuvem espera mais uma vez antes de devolver ao agente (10/12) | 04, 10 |
 | B490 | ⭐⭐ LINK DE PROPOSTA DIGITADA PELO ROBÔ: não saiu em 5 min → a nuvem pega no New Corban e manda (C6 que nasce em "análise documental" com o link pronto) (10/12) | 05, 06, 10 |
+| B491 | ⭐⭐ TODA TRAVA OU REDE NOVA NASCE EM "SÓ ANOTA" POR 1 DIA antes de agir sobre cliente (chave com 3 posições: 0, anota, 1) (10/12) | 00-GERAIS, 10 |
+| B492 | ⭐⭐ PUBLICAÇÃO UMA VEZ POR DIA, ÀS 21H (nuvem e robô); de dia o trabalho fica em ramo próprio, nunca no main; exceção só para emergência com cliente parado (10/12) | 00-GERAIS, 10 |
 | B098 | - **Oferta de concorrente** ("parcela reduz depois", "cartão consignado aprovado") → alert… | 04 |
 | B099 | - **Cartão consignado pedido** → está suspenso pelo INSS; avisamos quando liberar. ⛔ Nunca… | 04 |
 | B100 | - **Quer valor acima da margem** → oferecer somar com familiar e empréstimo com veículo em… | 04 |
