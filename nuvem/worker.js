@@ -990,7 +990,7 @@ async function f2Confere(env, P, insiste) { const velha = Date.now() - (+P.tDig 
 /* envio do link de uma proposta já gravada (fim do f2Confere): manda, confere na conversa, etiqueta, card, nota e programa os toques. Usado também quando o link só aparece depois (f2LinkEspera) */
 async function f2LinkEnvia(env, P) { if ((await f2C6Hold(env, P)) !== 'solto') return;   /* C6 de quem trocou o valor: o link novo espera a antiga ser cancelada */
   const r = await zrEnvia(env, P.sid, P.fEnvio, f2TextoLink(P));
-  if (!r.ok) return f2Gente(env, P, 'proposta ' + (P.banco || 'FACTA') + ' nº ' + P.proposta + ' gravada (R$ ' + P.libReal + '), mas o link NÃO saiu no Zap (' + r.http + ') → mandar o link');
+  if (!r.ok) return f2Gente(env, P, 'proposta ' + (P.banco || 'FACTA') + ' nº ' + P.proposta + ' gravada (R$ ' + P.libReal + '), mas o link NÃO saiu no Zap (' + r.http + (r.txt ? ' · ' + String(r.txt).slice(0, 90) : '') + (r.naoMexer ? ' · contato marcado NÃO MEXER' : '') + (r.jaAssinou ? ' · link de proposta já assinada' : '') + ') → mandar o link: ' + P.link);   /* 10/12 (falha 146, final 7176 Botmaker): o motivo do envio recusado não ia para a falha → agora vai (janela 24 h, não mexer…) e o link junto, para o agente mandar sem procurar */
   await dorme2(2500); let naConv = false; try { const ms = await f2Conversa(env, P); naConv = !!(ms && ms.some(m => f2TxtMsg(m).includes(P.link))); } catch (e) {}
   let e1 = '?', e2 = '?', e4 = '?'; try { e1 = await zrApi(env, '/api/vincular_etiquetas', { chatId: String(P.fEnvio), labels_to_add: [F2_ET_A], labels_to_remove: [] }, P); } catch (e) {}
   try { e2 = await nvCard(env, P, F2_ST_LINK, P.nome || P.fone); } catch (e) { e2 = 'erro'; }
