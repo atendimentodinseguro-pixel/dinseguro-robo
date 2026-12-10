@@ -119,3 +119,9 @@ Sem nome, telefone, CPF nem número de proposta de cliente: este repositório é
   `zel_agmudo_av`, `zel_lpronto`, `zel_semresp`, `zel_semresp_av`. O chamado leva só 400 letras do motivo: o que importa vai
   na frente. **Não visto com cliente real até a publicação.** Fora: Botmaker; toque do link pela proposta do New Corban sem
   depender do agente; por que as sessões das 08:0x morreram (não apurado).
+
+- **10/12 16:25 — regra B487 (nuvem, zelador):** `ncLinkAberto` (proposta única aguardando assinatura no New Corban), `ZEL_PAG`
+  (lê páginas quando a 1ª só tem nota), `ZEL_D01CONF` (01 D conferida no banco, 1 vez por dia: tira a etiqueta e volta o card),
+  `ZEL_LINKNC` (toque do link pela proposta quando o pedido não tem link). Caso que mostrou: final 0825 (C6, R$ 24,9 mil,
+  01 D posta pelo robô sem assinatura + 10 notas repetidas). Pendente no ROBÔ: por que pôs a 01 D e por que repete as notas.
+  Pendente: final 8099 (Qualibank, documento prometido em 09/12 e conversa fechada pela janela em 10/12 15:41).

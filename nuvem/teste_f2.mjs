@@ -81,7 +81,7 @@ function mundo(opt = {}) { const kv = new Map(); const db = new DatabaseSync(':m
     if (/\/api\/v2\/conversations\/chatId\//.test(u)) return J({ conversation: Object.assign({ _id: M.convAt || 'a'.repeat(24) }, M.convExtra || {}) });
     if (M.pag && /\/api\/v2\/conversations\/[^/]+\/messages/.test(u)) { const L = [...M.msgs].sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt)); const cm = u.match(/cursor=([^&]+)/); const c = cm ? Date.parse(decodeURIComponent(cm[1])) : Infinity; const R = L.filter(x => Date.parse(x.createdAt) < c).slice(0, 10); return J({ messages: R, nextCursor: R.length === 10 ? R[9].createdAt : null }); }   /* API real do Zap: 10 por página, mais novas primeiro (09/12) */
     if (/\/api\/v2\/conversations\/[^/]+\/messages/.test(u)) { if (M.convAt && u.includes(M.convAt)) return J({ messages: M.msgs2 || [] }); return J({ messages: M.msgs }); }
-    if (u.includes('/api/vincular_etiquetas')) { M.etiquetas.push(...body.labels_to_add); return J({}); }
+    if (u.includes('/api/vincular_etiquetas')) { M.etiquetas.push(...body.labels_to_add); M.etqTira = (M.etqTira || []).concat(body.labels_to_remove || []); return J({}); }
     if (u.includes('/api/v2/crm/cards')) { M.cards.push(body.stageId || body.targetStageId); return J({}); }
     if (/\/conversation\/[^/]+\/comment/.test(u)) { M.notasApi++; return J({}, 401); }
     if (u.includes('/api/conversa/encerrar')) { M.encerrou++; return J({}); }
@@ -1972,5 +1972,41 @@ const numL = v => +String(v || '').replace(/\./g, '').replace(',', '.') || 0;
   T('SEMTRAT promessa de ontem com a janela de 24 h FECHADA → agente chamado para entregar pelo WhatsApp Web, conversa não é fechada', S9(m).promN === 1 && ag(m).some(x => /PROMESSA NÃO CUMPRIDA/.test(x) && /WhatsApp Web/.test(x)) && m.M.encerrou === e0, { S: S9(m), ag: ag(m), enc: m.M.encerrou });
   m = novo({ ZEL_PROM_J: '0' }, {}, [msg('usuario', 'e a minha proposta?', 26 * 60), msg('atendente', PR, 25 * 60)], SIM); await roda(m);
   T('ZEL_PROM_J = 0 → como antes', !S9(m).promN, S9(m));
+}
+{ console.log('SEMTRAT 2: conversa cheia de notas, 01 D errada e toque do link pela proposta do New Corban (regra B487, 10/12)');
+  H(10); const LK = '6b0b477be2fe0358135f1ea4', ASS = '6b0b477be2fe0358135f1ea5', D01 = '6b08ec6a6cadf2616f61e8eb', F1 = '5511988887777';
+  const AGE = { AVISO_WEB: '0', ZAP_NUVEM: '1', AG_URL: 'https://api.anthropic.com/v1/claude_code/routines/trig_01TESTEabc/fire', AG_TOKEN: 'sk-ant-oat01-token-de-mentira-0123456789' };
+  const msg = (autor, txt, minAtras) => ({ autor, createdAt: new Date(Date.now() - minAtras * 60000).toISOString(), mensagem: { type: 'text', mensagem: txt } });
+  const brt = new Date(Date.now() - 3 * 3600000); const desdeMeiaNoite = brt.getUTCHours() * 60 + brt.getUTCMinutes(); const mO = Math.max(desdeMeiaNoite + 60, 370);   /* o link saiu ONTEM (outro dia, há 6 h ou mais) e a janela de 24 h ainda está aberta */
+  const S9 = m => JSON.parse((m.db.prepare('SELECT v FROM zel WHERE fone = ?').get(F1) || { v: '{}' }).v || '{}'); const roda = m => W.zelUm(m.env, { fone: F1, sid: 'sid1', v: JSON.stringify(S9(m)) });
+  const LKP = 'https://web.c6consig.com.br/abcDEF123'; const prop = (stage, num, link) => ({ id: 77, stage, dates: { created_at: new Date(Date.now() - (mO + 5) * 60000 - 3 * 3600000).toISOString().slice(0, 19).replace('T', ' ') }, bank_reference: { proposal_number: num || '900000001', formalization_link: link === undefined ? LKP : link, bank_status: 'PENDENTE FORMALIZACAO' }, proposal: { released_amount: 1234.56, bank: { name: 'Banco C6' } } });
+  const novo = (env, o) => { const m = mundo({ env: Object.assign({}, AGE, env || {}) }); m.db.exec('CREATE TABLE IF NOT EXISTS zel (fone TEXT PRIMARY KEY, sid TEXT, t INTEGER, chk INTEGER, v TEXT)'); m.db.exec('CREATE TABLE IF NOT EXISTS f2 (fone TEXT PRIMARY KEY, st TEXT, t INTEGER, v TEXT)'); m.db.prepare('INSERT OR REPLACE INTO zel (fone, sid, t, chk, v) VALUES (?, ?, ?, ?, ?)').run(F1, 'sid1', Date.now(), 0, '{}'); m.db.prepare("INSERT OR REPLACE INTO kv (k, v, exp) VALUES ('zel_link', '1', ?)").run(Date.now() + 864e5); m.kv.set('zel_link', '1');
+    m.db.prepare('INSERT OR REPLACE INTO f2 (fone, st, t, v) VALUES (?, ?, ?, ?)').run(F1, 'repassado', Date.now(), JSON.stringify({ st: 'repassado', fone: F1, fEnvio: F1, sid: 'sid1', conv: 'c'.repeat(24), cpf: '52998224725', nm: 'Maria', banco: 'C6', lib: '1.200,00' }));
+    m.M.convExtra = { stageId: o.st, cardId: 'c'.repeat(24), sessionId: 'sid1', pushName: 'Maria Teste', etiquetas: o.et || [] }; m.M.msgs.push(msg('usuario', 'segue o meu CPF', mO + 40), msg('atendente', 'Valor na conta: R$ 1.234,56 em 96x', mO + 38), msg('atendente', 'Prontinho! É só confirmar pelo celular 👇 ' + LKP, mO)); if (o.notas) { m.M.pag = 1; for (let i = 0; i < 12; i++) m.M.msgs.push(msg('comentario', '🤖 ROBÔ — PAROU — precisa de AGENTE (' + i + ')', 300 - i)); } m.M.propostas = o.props || [prop('awaiting_formalization')]; return m; };
+  const tx = x => String(((x || {}).mensagem || {}).mensagem || ''); const toque = m => m.M.msgs.filter(x => x.para && /continua pronta/.test(tx(x)));
+  if (mO + 40 < 1400) {
+    let m = novo({}, { st: ASS, et: [D01], notas: 1 }); await roda(m);
+    T('SEMTRAT2 conversa com 12 notas por cima: o zelador lê as páginas anteriores e acha a cliente e o link', toque(m).length === 1, { S: S9(m), n: m.M.msgs.length });
+    T('SEMTRAT2 01 D errada (proposta só aguardando assinatura no New Corban) → etiqueta tirada e card volta para Link enviado', (m.M.etqTira || []).includes(D01) && m.M.cards.includes(LK) && !!S9(m).d01x, { tira: m.M.etqTira, cards: m.M.cards, S: S9(m) });
+    T('SEMTRAT2 … e o toque da manhã sai com o link e o valor DA PROPOSTA do New Corban', toque(m).length === 1 && tx(toque(m)[0]).includes(LKP) && /R\$ 1\.234,56/.test(tx(toque(m)[0])) && /Maria/.test(tx(toque(m)[0])) && S9(m).l2 > 0, toque(m).map(tx));
+    T('SEMTRAT2 … sem chamar o agente', !(m.M.ag || []).length, (m.M.ag || []).length);
+    await roda(m); T('SEMTRAT2 … 1 toque só', toque(m).length === 1, toque(m).length);
+    m = novo({}, { st: ASS, et: [D01], notas: 1, props: [prop('in_progress')] }); await roda(m);
+    T('SEMTRAT2 01 D certa (proposta assinada no New Corban) → etiqueta fica e ninguém cobra assinatura', !(m.M.etqTira || []).includes(D01) && toque(m).length === 0 && !S9(m).d01x, { tira: m.M.etqTira, tq: toque(m).length });
+    m = novo({ ZEL_D01CONF: '0' }, { st: ASS, et: [D01], notas: 1 }); await roda(m);
+    T('ZEL_D01CONF = 0 → como antes (01 D não é conferida, sem toque)', !(m.M.etqTira || []).includes(D01) && toque(m).length === 0, { tira: m.M.etqTira, tq: toque(m).length });
+    m = novo({ ZEL_PAG: '0', ZEL_D01CONF: '0' }, { st: LK, notas: 1 }); await roda(m);
+    T('ZEL_PAG = 0 → como antes (só as 10 últimas linhas: nada sai)', toque(m).length === 0, toque(m).length);
+    m = novo({}, { st: LK }); await roda(m);
+    T('SEMTRAT2 pedido repassado ao robô, sem link na nuvem → toque com o link da proposta do New Corban, sem agente', toque(m).length === 1 && tx(toque(m)[0]).includes(LKP) && !(m.M.ag || []).length, { tq: toque(m).map(tx), ag: (m.M.ag || []).length });
+    m = novo({ ZEL_LINKNC: '0' }, { st: LK }); await roda(m);
+    T('ZEL_LINKNC = 0 → como antes (chama o agente)', toque(m).length === 0 && (m.M.ag || []).some(x => /FOLLOW-UP DO LINK/.test(JSON.stringify(x.body))), { tq: toque(m).length, ag: (m.M.ag || []).length });
+    m = novo({}, { st: LK, props: [prop('awaiting_formalization', '900000001'), prop('awaiting_formalization', '900000002')] }); await roda(m);
+    T('SEMTRAT2 duas propostas abertas → não adivinha: agente', toque(m).length === 0 && (m.M.ag || []).some(x => /FOLLOW-UP DO LINK/.test(JSON.stringify(x.body))), { tq: toque(m).length });
+    m = novo({}, { st: LK, props: [prop('awaiting_formalization', '900000001', '')] }); await roda(m);
+    T('SEMTRAT2 proposta aberta sem link no New Corban → agente', toque(m).length === 0 && (m.M.ag || []).length === 1, { tq: toque(m).length });
+    m = novo({}, { st: LK, props: [prop('paid')] }); await roda(m);
+    T('SEMTRAT2 proposta paga → nem toque nem agente', toque(m).length === 0 && !(m.M.ag || []).length, { tq: toque(m).length, ag: (m.M.ag || []).length });
+  }
 }
 console.log('\nRESULTADO:', ok, 'certos ·', ruim, 'errados'); process.exit(ruim ? 1 : 0);

@@ -129,6 +129,7 @@
 | B484 | ⭐⭐ NO QUALI O ROBÔ ANEXA O DOCUMENTO SOZINHO (robô 17.03): último arquivo do cliente como frente e verso; aviso à Stefany só se não der certo; C6 e Daycoval seguem com o aviso (10/12) | 05, 06, 10 |
 | B485 | ⭐⭐ DOCUMENTO RECUSADO PELO BANCO: folha escaneada com o documento pequeno não serve; mesmo arquivo reenviado não se anexa de novo; o robô devolve o status do banco e a nuvem chama o agente (10/12) | 05, 06 |
 | B486 | ⭐⭐ NINGUÉM DE UM DIA PARA O OUTRO SEM TRATATIVA: chamada do zelador sem resultado → 2ª chamada e aviso; link pronto não enviado; cliente sem resposta em qualquer estado; promessa com "tá?" e com a janela fechada (10/12) | 06, 09, 10 |
+| B487 | ⭐⭐ TOQUE DO LINK PELA PROPOSTA DO NEW CORBAN (sem depender do agente), 01 D conferida no banco, zelador lê as páginas anteriores quando a conversa está cheia de notas (10/12) | 06, 09, 10 |
 | B098 | - **Oferta de concorrente** ("parcela reduz depois", "cartão consignado aprovado") → alert… | 04 |
 | B099 | - **Cartão consignado pedido** → está suspenso pelo INSS; avisamos quando liberar. ⛔ Nunca… | 04 |
 | B100 | - **Quer valor acima da margem** → oferecer somar com familiar e empréstimo com veículo em… | 04 |
