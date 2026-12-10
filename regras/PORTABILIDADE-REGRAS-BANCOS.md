@@ -1,6 +1,6 @@
 # PORTABILIDADE INSS — padrão da Dinseguro (Stefany 08/12/2026 19:47)
 
-Fonte: tabela "PORTABILIDADE INSS | REGRAS E ACORDOS" da ConsiGo Negócios (pág. 1 de 12.11.26, pág. 2 de 31.08.26, pág. 3 sem data). Os dados de cada banco, para o sistema ler, estão em `regras/portabilidade-bancos.json`. Este arquivo diz como usar.
+Fonte: tabela "PORTABILIDADE INSS | REGRAS E ACORDOS" da ConsiGo Negócios — versão nova aplicada em 10/12/2026 (pág. 1 de 01.12.26, pág. 2 de 31.08.26, pág. 3 sem data). O que mudou da versão de 12.11.26 está em `regras/REGRAS-OPERACIONAIS-INSS-BANCOS.md`, seção 0. Os dados de cada banco, para o sistema ler, estão em `regras/portabilidade-bancos.json`. Este arquivo diz como usar.
 
 ## 1. Antes de simular: o banco compra esse contrato?
 Para cada contrato que o cliente quer portar, nesta ordem:
@@ -30,14 +30,14 @@ Só então simular, e só nos bancos que passaram.
 | Banco | Não porta | Parcelas pagas mínimas | Outros mínimos |
 |---|---|---|---|
 | **FACTA** | Inbursa, Pine, Socicred, NBC; Paulista, Zema e BRB quando o contrato é originado pela Facta | Agibank 15 · BMG 12 · C6 12 · QI 12 · Daycoval 24 · PAN 30 · Paraná 15 · Santander/Olé 12 · BRB 0 · demais 0 | troco R$ 100 · parcela do refin R$ 50 · agrega margem no refin · margem negativa e zerada sim |
-| **C6** | Daycoval, **Agibank**, Inbursa, BRB, Safra | PAN 37 · Paraná 12 · originação por correspondente 12 pagas ou 360 dias · originação própria 0 | saldo R$ 2.000 · troco do refin R$ 50 · agrega margem no refin |
-| **Quali** | Inbursa, Alfa, Sergipe, Bradescard, Topázio, Original, Master, ABC, **Paraná**, Senff, CCB, QI, Bari, ALS, Zema, Bradesco Fin., Crediare, Industrial, Paulista, **Pine**, Digimais | PAN, Daycoval, Facta e C6: **360 dias** do contrato · demais 0 pagas com 30 dias | saldo port+refin R$ 2.000 (port pura R$ 8.000) · parcela R$ 50 · troco 2% ou R$ 100 |
-| **Daycoval** | Alfa, Safra, C6, Master, Inbursa | FACTA 24 · NBC 24 · Agibank 15 · PAN 12 · QI ("QUA") 12 · BRB 12 · demais: a tabela não diz | sem port pura · parcela R$ 20 · troco 2% ou R$ 100 · unifica até 3 contratos no refin |
+| **C6** | Daycoval, **Agibank**, Inbursa, BRB, Safra | PAN 37 · originação por correspondente 12 pagas ou 360 dias · originação própria 0 (Paraná saiu da regra própria em 01.12) | saldo R$ 2.000 · troco do refin R$ 50 · agrega margem no refin |
+| **Quali** | Inbursa, Alfa, Sergipe, Bradescard, Topázio, Original, Master, ABC, **Paraná**, Senff, CCB, QI, Bari, ALS, Zema, Bradesco Fin., Crediare, Industrial, Paulista, **Pine**, Digimais | PAN, Daycoval, Facta e C6: **360 dias** do contrato · demais 0 pagas com 30 dias | saldo port+refin R$ 2.000 (a tabela nova diz R$ 6 mil; a Stefany manteve R$ 2 mil em 10/12) · **port pura suspensa** · parcela R$ 50 · troco 2% ou R$ 100 · agora unifica e agrega |
+| **Daycoval** | Alfa, Safra, C6, Inbursa (Master saiu em 01.12) | FACTA 24 · Agibank 15 · PAN 12 · Itaú 12 · Pine 6 · BRB 12 · QI Tech 12 · demais: a tabela não diz (confirmar com o gerente: a lista ficou igual à do Quero Mais) | sem port pura · parcela R$ 20 · troco 2% ou R$ 100 · unifica até 3 contratos no refin |
 | **Quero Mais** | C6, Safra, Alfa, Master, Inbursa | iguais ao Daycoval + Itaú 12 · Pine 6 | iguais ao Daycoval |
-| **Happy** | QI Tech, Pine, Inbursa, Paraná, Paulista | C6, Facta, PAN acima de 12 · demais 0 | saldo port+refin R$ 3.000 · troco R$ 100 |
-| **Paraná Banco** | contratos do próprio Paraná (porta os demais da CIP) | Agibank e Inbursa acima de 13 · C6 acima de 25 · demais 0 | parcela R$ 120 · troco R$ 100 |
+| **Happy** | QI Tech, Pine, Inbursa, Paraná, Paulista | C6, Facta, PAN acima de 12 · demais 0 | saldo port+refin R$ 3.000 · troco 5% da dívida agregada (Limites dizem 2%: conferir) |
+| **Paraná Banco** | QI e contratos do próprio Paraná | Agibank e Inbursa acima de 13 · demais 1 paga | parcela R$ 120 · troco R$ 100 |
 
-Os outros bancos da tabela (Acredito, Banrisul, Consig360 BRB, Diga, Digio, Easy Cred, iCred, Nossa Fintech, RedConsig BRB, Red Bank) estão no JSON.
+Os outros bancos da tabela (Acredito, Banrisul, Consig360 BRB, Diga, Digio, Easy Cred, iCred, Nossa Fintech, PagBank, RedConsig BRB, Red Bank) estão no JSON.
 
 ## 4. Lições do caso de 08/12
 - Contrato do Agibank levado ao C6: **o C6 não porta Agibank** e reprovou logo depois de gravar. Conferir a lista "não porta" antes evita proposta reprovada.
