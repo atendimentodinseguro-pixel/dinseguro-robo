@@ -7,6 +7,10 @@ Cópia dos documentos `REGRAS-POR-SITUACAO-…` do projeto, feita em 03/12/2026 
 - O original continua no projeto. Regra nova é escrita lá E AQUI (ver abaixo).
 - Comece pelo `REGRAS-POR-SITUACAO-00-INDICE.md`.
 
+## Regras dos bancos (ConsiGo / Cia do Crédito)
+
+- `REGRAS-OPERACIONAIS-INSS-BANCOS.md` (Stefany 09/12/2026): limites de idade × prazo × valor, portabilidade (versão 01.12.26), refinanciamento, invalidez (espécie 32), SRCC e Não Me Perturbe, e analfabeto, de todos os bancos. A seção 0 lista o que mudou na portabilidade em relação à versão de 12.11. ⚠ O `portabilidade-bancos.json` ainda está na versão de 12.11.
+
 ## ⛔ REGRA DE SALVAR (Stefany 07/12/2026: "tem como resolver esses casos para sempre subir")
 
 As duas contas do Claude (Claude 1 e conta 2) NÃO dividem memória, conversas nem documentos de projeto. O que as duas veem é este repositório (GitHub), a nuvem (Cloudflare) e os sistemas (Zap, Botmaker, New Corban).
