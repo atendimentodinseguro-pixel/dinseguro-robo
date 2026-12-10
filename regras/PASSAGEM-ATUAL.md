@@ -159,3 +159,11 @@ Sem nome, telefone, CPF nem número de proposta de cliente: este repositório é
   `main`, conferir a versão nas abas e recomeçar a régua do cliente da Caixa (final 5332) com início 2026-12-09 (D3 em 11/12,
   D4 em 14/12, D5 em 15/12; o D2 de 10/12 não sai mais). (2) Ainda por fazer: relatório automático das 08:30 (quem devia
   receber follow-up, quem recebeu, quem não e por quê) — nasce em "só anota"; robô trocar documento no Quali (pedido das 15:34).
+- **10/12 19:10 — portabilidade no C6: ramo `claude/port-credfranco` pronto, AGUARDA O OK da Stefany para entrar na publicação das 21h (B492).** Não está no `main` nem na nuvem. O que tem nele:
+  (a) conferências do comunicado da Credfranco (parcela simulada maior que a original não vira oferta; avisos de margem negativa e de número de contrato escrito diferente);
+  (b) C6 com portabilidade e refin da MESMA tabela (Normal com Normal, Esp com Esp, Flex com Flex — na Flex o número não precisa ser igual, Stefany 18:48);
+  (c) se só couber a Flex, usa a Flex, com aviso de comissão menor (Stefany 18:48; `PORT_FLEX = 0` desliga);
+  (d) conta da taxa ponderada do C6 ANTES de ir ao banco (Stefany 18:23; `PORT_POND = 0` desliga): fórmula conferida em 3 simulações — (em aberto × taxa da portabilidade + (108 − em aberto) × 1,85) ÷ 108.
+  Testes no ramo: 1279 certos · 11 errados (os 11 são os antigos: S18, S21, S45×3, S31, S30×3, S27, LKM). Não visto em produção: nada disso rodou na nuvem ainda.
+  New Corban em 10/12: todas as tabelas de port + refin do C6 que o banco oferece ao nosso login estão liberadas (Normal, Esp e Flex1 a 5; portabilidade Normal, Esp, Flex1 e Invalidez). A portabilidade cadastrada no produto "Portabilidade" (3) também vale para a port com refin. Stefany 18:41: tabela nova com cadeado, o Claude cadastra sozinho.
+  FACTA: recusou os 3 testes de port + refin com "taxa ponderada superior a 1,85%" (critério dela desconhecido; falta o comunicado/manual).
