@@ -127,6 +127,7 @@
 | B481 | ⛔⛔ DOCUMENTO PARA ANEXAR NO BANCO (Quali, C6, Daycoval): agente sem tela não anexa nem promete; a nuvem avisa a Stefany e repete até o banco parar de pedir (10/12) | 01, 05, 06 |
 | B482 | ⭐⭐ TOQUE DA MANHÃ DO LINK SAI PELO PEDIDO (nuvem): vale com a conversa do Zap fechada e nas conversas do Botmaker que são da nuvem; janela fechada não recebe texto livre (10/12) | 06, 10 |
 | B484 | ⭐⭐ NO QUALI O ROBÔ ANEXA O DOCUMENTO SOZINHO (robô 17.03): último arquivo do cliente como frente e verso; aviso à Stefany só se não der certo; C6 e Daycoval seguem com o aviso (10/12) | 05, 06, 10 |
+| B485 | ⭐⭐ DOCUMENTO RECUSADO PELO BANCO: folha escaneada com o documento pequeno não serve; mesmo arquivo reenviado não se anexa de novo; o robô devolve o status do banco e a nuvem chama o agente (10/12) | 05, 06 |
 | B098 | - **Oferta de concorrente** ("parcela reduz depois", "cartão consignado aprovado") → alert… | 04 |
 | B099 | - **Cartão consignado pedido** → está suspenso pelo INSS; avisamos quando liberar. ⛔ Nunca… | 04 |
 | B100 | - **Quer valor acima da margem** → oferecer somar com familiar e empréstimo com veículo em… | 04 |
