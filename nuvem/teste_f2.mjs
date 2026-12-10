@@ -3,7 +3,7 @@ process.env.TZ = 'America/Sao_Paulo';
 import { DatabaseSync } from 'node:sqlite';
 import fs from 'node:fs';
 const SRC = process.argv[2] || new URL('./worker.js', import.meta.url).pathname, CORE = process.argv[3] || new URL('../dinseguro-core.js', import.meta.url).pathname;   // uso: node --no-warnings nuvem/teste_f2.mjs
-let src = fs.readFileSync(SRC, 'utf8').replace('export default {', 'const WORKER8 = {') + '\nexport { f2Calc, f2Le, f2Texto, f2TextoLink, f2Sim, f2Resposta, f2Relogio, f2Pega, f2Poe, f2Flash, f2ContaOk, f2Escolhe, trata, f1Tri, horaBR, f2Dia9, mcLer, mcConta, f2HoraDita, F2_DEPOIS, f2ContaSeq, mcParaFicha, f2UfCep, f2Solto, f2Valor, agRelogio, zjRelogio, zjDecide, zjCli, c6Linha, c6Vigia, f2VideoVigia, f2AssVigia, bmPendentes, bmPoll, bmFaxina, bmAssume, cliqueReg, rondaChave, rondaRepDecide, rondaRep, acRetData, acAprovado, ncWhHmac, ncWhAssinaOk, f2Banco, f2BancoVelho, reguaAcha, reguaLe, reguaValida, REGUA_PADRAO, f2Q5, robConfere, robDono, zapVivo, f2ContaSis, zelUm, F1_AG_RE, dcyAtiva, agNum, f2MargMcMenor, DESF_RE, desfSemPerg, feriadoNac, f2DesfSem, evoFase, rffRoda, anuWaVarre };\nexport const nuvemPadrao = { fetch: (...a) => WORKER8.fetch(...a) };\n';
+let src = fs.readFileSync(SRC, 'utf8').replace('export default {', 'const WORKER8 = {') + '\nexport { f2Conversa, f2Calc, f2Le, f2Texto, f2TextoLink, f2Sim, f2Resposta, f2Relogio, f2Pega, f2Poe, f2Flash, f2ContaOk, f2Escolhe, trata, f1Tri, horaBR, f2Dia9, mcLer, mcConta, f2HoraDita, F2_DEPOIS, f2ContaSeq, mcParaFicha, f2UfCep, f2Solto, f2Valor, agRelogio, zjRelogio, zjDecide, zjCli, c6Linha, c6Vigia, f2VideoVigia, f2AssVigia, bmPendentes, bmPoll, bmFaxina, bmAssume, cliqueReg, rondaChave, rondaRepDecide, rondaRep, acRetData, acAprovado, ncWhHmac, ncWhAssinaOk, f2Banco, f2BancoVelho, reguaAcha, reguaLe, reguaValida, REGUA_PADRAO, f2Q5, robConfere, robDono, zapVivo, f2ContaSis, zelUm, F1_AG_RE, dcyAtiva, agNum, f2MargMcMenor, DESF_RE, desfSemPerg, feriadoNac, f2DesfSem, evoFase, rffRoda, anuWaVarre };\nexport const nuvemPadrao = { fetch: (...a) => WORKER8.fetch(...a) };\n';
 { const h1 = 'const f2HoraDe = t => (new Date(t - 3 * 3600000)).getUTCHours();'; if (!src.includes(h1)) throw new Error('f2HoraDe mudou'); src = src.replace(h1, 'const f2HoraDe = t => globalThis.__hBR == null ? (new Date(t - 3 * 3600000)).getUTCHours() : (((Math.floor((globalThis.__hBR * 60 + new Date().getUTCMinutes() + (t - Date.now()) / 60000) / 60)) % 24) + 24) % 24;'); }
 { const h0 = 'const horaBR = () => (new Date().getUTCHours() + 21) % 24;'; if (!src.includes(h0)) throw new Error('horaBR mudou'); src = src.replace(h0, 'const horaBR = () => globalThis.__hBR ?? ((new Date().getUTCHours() + 21) % 24);'); }
 globalThis.__dBR = 3;   /* dia útil fixo (quarta) para os cenários; B468 testa o fim de semana à parte */
@@ -79,6 +79,7 @@ function mundo(opt = {}) { const kv = new Map(); const db = new DatabaseSync(':m
     if (u.includes('/api/whatsapp/message/')) { if (opt.zapFora) return J({ e: 1 }, 500); if (body.type === 'image') { M.fotos.push({ url: body.url, leg: body.caption, para: body.number, antes: M.msgs.filter(x => x.autor !== 'usuario').length }); return J({ ok: 1 }); } M.msgs.push({ autor: 'atendente', createdAt: new Date().toISOString(), mensagem: { type: 'text', mensagem: body.message }, para: body.number }); return J({ ok: 1 }); }
     if (M.semZap && /\/api\/v2\/conversations\/chatId\//.test(u)) return J({});
     if (/\/api\/v2\/conversations\/chatId\//.test(u)) return J({ conversation: Object.assign({ _id: M.convAt || 'a'.repeat(24) }, M.convExtra || {}) });
+    if (M.pag && /\/api\/v2\/conversations\/[^/]+\/messages/.test(u)) { const L = [...M.msgs].sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt)); const cm = u.match(/cursor=([^&]+)/); const c = cm ? Date.parse(decodeURIComponent(cm[1])) : Infinity; const R = L.filter(x => Date.parse(x.createdAt) < c).slice(0, 10); return J({ messages: R, nextCursor: R.length === 10 ? R[9].createdAt : null }); }   /* API real do Zap: 10 por página, mais novas primeiro (09/12) */
     if (/\/api\/v2\/conversations\/[^/]+\/messages/.test(u)) { if (M.convAt && u.includes(M.convAt)) return J({ messages: M.msgs2 || [] }); return J({ messages: M.msgs }); }
     if (u.includes('/api/vincular_etiquetas')) { M.etiquetas.push(...body.labels_to_add); return J({}); }
     if (u.includes('/api/v2/crm/cards')) { M.cards.push(body.stageId || body.targetStageId); return J({}); }
@@ -1504,5 +1505,26 @@ const numL = v => +String(v || '').replace(/\./g, '').replace(',', '.') || 0;
   T('ANU_WA_CONF observação mais nova que não diz nada sobre a fase → vale o pedido de anuência (manda)', fila(m).length === 1, fila(m).length);
   m = prep({ ANU_WA_CONF: '0' }); m.M.obs = [{ text: '77 - Cliente concedeu a anuência ao contrato', source: 'API', created_at: new Date(agora - 600000).toISOString() }]; await W.anuWaVarre(m.env);
   T('ANU_WA_CONF = 0 → como antes (manda)', fila(m).length === 1, fila(m).length);
+}
+{ console.log('F2_CONVTUDO: simulação fora da 1ª página do Zap e na outra conversa (09/12 21:40)');
+  H(10); const msg = (autor, txt, minAtras) => ({ autor, createdAt: new Date(Date.now() - minAtras * 60000).toISOString(), mensagem: { type: 'text', mensagem: txt } });
+  const SIM = '*Novo Crédito Disponível* R$ 24.952,28 em 108x'; const tx = x => String((x.mensagem && x.mensagem.mensagem) || '');
+  const enche = (m, comSim) => { m.M.pag = 1; m.M.msgs = comSim ? [msg('bot', SIM, 40)] : []; for (let i = 0; i < 14; i++) m.M.msgs.push(msg('comentario', 'nota ' + i, 30 - i)); };
+  let m = mundo(); enche(m, 1); let ms = await W.f2Conversa(m.env, { conv: 'b'.repeat(24), tSim: Date.now() - 41 * 60000 });
+  T('CONVTUDO simulação na 2ª página do Zap → é vista', !!ms && ms.some(x => tx(x).includes('24.952,28')), ms && ms.length);
+  T('CONVTUDO devolve em ordem de hora (mais antiga primeiro)', !!ms && Date.parse(ms[0].createdAt) <= Date.parse(ms[ms.length - 1].createdAt));
+  m = mundo({ env: { F2_CONVTUDO: '0' } }); enche(m, 1); ms = await W.f2Conversa(m.env, { conv: 'b'.repeat(24), tSim: Date.now() - 41 * 60000 });
+  T('CONVTUDO = 0 → como antes (só a 1ª página: não vê)', !!ms && !ms.some(x => tx(x).includes('24.952,28')), ms && ms.length);
+  m = mundo({ env: { BM_TOKEN: 'tk' } }); enche(m, 0); m.M.bm = { env: [], int: [], it: [{ from: 'bot', creationTime: new Date(Date.now() - 40 * 60000).toISOString(), content: { text: SIM } }] };
+  ms = await W.f2Conversa(m.env, { conv: 'b'.repeat(24), sid: 'bm:BMTESTE0000000000001', tSim: Date.now() - 41 * 60000 });
+  T('CONVTUDO pedido no Zap com a simulação mandada no Botmaker → é vista', !!ms && ms.some(x => tx(x).includes('24.952,28')), ms && ms.length);
+  ms = await W.f2Conversa(m.env, { conv: 'bm:BMTESTE0000000000001', sid: 'bm:BMTESTE0000000000001', tSim: Date.now() - 41 * 60000 });
+  T('CONVTUDO pedido só do Botmaker → continua lendo o Botmaker', !!ms && ms.some(x => tx(x).includes('24.952,28')), ms && ms.length);
+  m = mundo(); m.M.pag = 1; m.M.msgs = []; for (let i = 0; i < 80; i++) m.M.msgs.push(msg('comentario', 'nota ' + i, 600 - i)); let n0 = 0; const f0 = globalThis.fetch; globalThis.fetch = async (u, o) => { if (/\/messages/.test(String(u))) n0++; return f0(u, o); };
+  ms = await W.f2Conversa(m.env, { conv: 'b'.repeat(24), tSim: Date.now() - 5 * 60000 }); globalThis.fetch = f0;
+  T('CONVTUDO para de paginar quando passa da hora do pedido (não lê a conversa inteira)', n0 <= 2 && !!ms, { n0, n: ms && ms.length });
+  m = mundo({ env: { F3_DIGITA: 'teste' } }); await cli(m, FT, '52998224725'); const simTx = (m.M.msgs.find(x => /Novo Crédito/.test(tx(x))) || {}); m.M.pag = 1; for (let i = 0; i < 14; i++) m.M.msgs.push(msg('comentario', 'nota ' + i, 0)); m.M.msgs.forEach((x, i) => { if (x.autor === 'comentario') x.createdAt = new Date(Date.now() + (i + 1) * 1000).toISOString(); });
+  m.volta(FT, 31); await W.f2Relogio(m.env); const r = await m.linha(FT);
+  T('CONVTUDO S13 com a simulação fora da 1ª página → NÃO para em gente por "não aparece na conversa"', !!simTx.mensagem && !(r.st === 'gente' && m.fila().gente.some(g => /não aparece na conversa/.test(g.motivo))), { st: r.st, g: m.fila().gente.map(g => g.motivo.slice(0, 80)) });
 }
 console.log('\nRESULTADO:', ok, 'certos ·', ruim, 'errados'); process.exit(ruim ? 1 : 0);
