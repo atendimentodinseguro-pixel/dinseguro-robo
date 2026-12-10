@@ -131,6 +131,7 @@
 | B486 | ⭐⭐ NINGUÉM DE UM DIA PARA O OUTRO SEM TRATATIVA: chamada do zelador sem resultado → 2ª chamada e aviso; link pronto não enviado; cliente sem resposta em qualquer estado; promessa com "tá?" e com a janela fechada (10/12) | 06, 09, 10 |
 | B487 | ⭐⭐ TOQUE DO LINK PELA PROPOSTA DO NEW CORBAN (sem depender do agente), 01 D conferida no banco, zelador lê as páginas anteriores quando a conversa está cheia de notas (10/12) | 06, 09, 10 |
 | B488 | ⭐⭐ JANELA DE 24 H NÃO FECHA CALADA COM PENDÊNCIA NOSSA: nota com PENDENTE ou "STEFANY:" depois da última mensagem do cliente → aviso à Stefany e conversa aberta até 48 h (10/12) | 09, 10 |
+| B489 | ⭐ BANCO AINDA SIMULANDO NÃO É RECUSA: ao refazer o pedido a nuvem espera mais uma vez antes de devolver ao agente (10/12) | 04, 10 |
 | B098 | - **Oferta de concorrente** ("parcela reduz depois", "cartão consignado aprovado") → alert… | 04 |
 | B099 | - **Cartão consignado pedido** → está suspenso pelo INSS; avisamos quando liberar. ⛔ Nunca… | 04 |
 | B100 | - **Quer valor acima da margem** → oferecer somar com familiar e empréstimo com veículo em… | 04 |
