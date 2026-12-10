@@ -40,6 +40,7 @@
 - [B318] Proposta com conta aleatória e o cliente fez o desbloqueio → pedir para ele confirmar a conta onde quer receber, sem dizer que era aleatória ("me confirma a conta para o dinheiro cair certinho"); a troca na proposta assinada é com a Stefany (nome + telefone + plataforma + conta).
 - [B311] Trocar de banco = manter a ficha (não refazer consulta). Logo depois de uma proposta nossa a margem aparece R$ 0 porque está presa nela: nunca "sem margem" para quem teve proposta nossa nas últimas 24 h.
 - [B468] Sábado e domingo ninguém gasta consulta flash.
+- [B479] Analfabeto / não assina: só operamos sem benefício de invalidez (espécies 04, 05, 06, 32, 33, 34, 51, 83, 92 ficam fora) e até 73 anos. Fora disso → retorno de analfabeto (N32) na hora; conferir espécie e idade ANTES de pedir documento de rogado ou testemunha.
 - [B313] Link do C6: o C6 junta no mesmo link todas as propostas abertas do mesmo CPF. Antes de mandar/reenviar link do C6, ver no New Corban se há outra C6 aberta com outro valor; a limpeza (cancelar as NÃO assinadas que não valem mais) é de tela → `PEDIDO À NUVEM: ROBO:`. Já assinou uma → nunca cancelar a outra.
 
 ## Link, assinatura e fase final

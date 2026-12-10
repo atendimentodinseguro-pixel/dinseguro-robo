@@ -230,6 +230,8 @@ Só NMP: Consig360/BRB (tel). Só SRCC: Diga/Consig360, PagBank/Consig360.
 ---
 
 ## 6. ANALFABETO / impossibilitado de assinar (27.11.26)
+> ⛔ **Regra da Dinseguro (Stefany 10/12/2026, B479):** só operamos analfabeto **sem benefício de invalidez** e **até 73 anos**, dentro da regra de idade do banco. Fora disso não operamos, mesmo que o banco aceite.
+
 **Demais instituições não operam com o público.** Entre os nossos bancos: **C6, Happy e FACTA** operam; **Daycoval, Quero Mais e Qualibank não**.
 
 - **C6:** novo, refin e port · analfabeto, incapaz de assinar, deficiente físico ou visual · formalização Web Plus com captura biométrica do cliente + assinatura do rogado e das testemunhas + digital do cliente · rogado parente de 1º grau (pai, mãe, filhos, irmãos, netos ou cônjuge) + 2 testemunhas (não podem ser o rogado) · documento de todos; rogado cônjuge leva certidão de casamento ou união estável.
