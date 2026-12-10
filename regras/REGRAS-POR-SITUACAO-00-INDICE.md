@@ -132,6 +132,7 @@
 | B487 | ⭐⭐ TOQUE DO LINK PELA PROPOSTA DO NEW CORBAN (sem depender do agente), 01 D conferida no banco, zelador lê as páginas anteriores quando a conversa está cheia de notas (10/12) | 06, 09, 10 |
 | B488 | ⭐⭐ JANELA DE 24 H NÃO FECHA CALADA COM PENDÊNCIA NOSSA: nota com PENDENTE ou "STEFANY:" depois da última mensagem do cliente → aviso à Stefany e conversa aberta até 48 h (10/12) | 09, 10 |
 | B489 | ⭐ BANCO AINDA SIMULANDO NÃO É RECUSA: ao refazer o pedido a nuvem espera mais uma vez antes de devolver ao agente (10/12) | 04, 10 |
+| B490 | ⭐⭐ LINK DE PROPOSTA DIGITADA PELO ROBÔ: não saiu em 5 min → a nuvem pega no New Corban e manda (C6 que nasce em "análise documental" com o link pronto) (10/12) | 05, 06, 10 |
 | B098 | - **Oferta de concorrente** ("parcela reduz depois", "cartão consignado aprovado") → alert… | 04 |
 | B099 | - **Cartão consignado pedido** → está suspenso pelo INSS; avisamos quando liberar. ⛔ Nunca… | 04 |
 | B100 | - **Quer valor acima da margem** → oferecer somar com familiar e empréstimo com veículo em… | 04 |

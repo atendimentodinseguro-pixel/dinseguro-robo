@@ -139,3 +139,8 @@ Sem nome, telefone, CPF nem número de proposta de cliente: este repositório é
   tratou); 5246 (troca de conta pendente no computador); 0027 (simulação prometida 15:56 — conferir se saiu depois da B489).
   Botmaker: quadro com 3 vermelhos e 2 atrasados às 16:15, não tratados nesta rodada. Depois disto: voltar ao "robô trocar
   documento no Quali" (pedido das 15:34).
+
+- **10/12 16:45 — regra B490 (nuvem `repLink`, chaves `REP_LINK`, `REP_LINK_MIN`; kv `rlk_<8 do fone>` usado pelo porteiro do
+  Botmaker):** link de proposta digitada pelo robô que não saiu em 5 min → a nuvem manda. Caso: final 2135 (C6, R$ 51 mil,
+  status "ANALISE DOCUMENTAL · AGUARDA SELFIE"). Pendente no ROBÔ: `dinseguro-core.js` linhas ~1453 e ~1700 exigem
+  `/PENDENTE FORMALIZA/` no status para aceitar o link do New Corban.
