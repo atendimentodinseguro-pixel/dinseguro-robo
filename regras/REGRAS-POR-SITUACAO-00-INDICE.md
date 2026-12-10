@@ -124,6 +124,7 @@
 | B478 | - ⭐ **Cliente pede o endereço / onde fica a empresa** → mensagem padrão do endereço (avaliações Google + link g.co/kgs/xymmbjo)… | 04 |
 | B479 | ⛔⛔ ANALFABETO / NÃO ASSINA: só operamos sem benefício de invalidez e até 73 anos (10/12); fora disso → retorno de analfabeto (N32) na hora, sem pedir documento de rogado/testemunha | 01, 05, 06 |
 | B480 | ⭐⭐ LINK ENVIADO E NÃO ASSINOU: toque na manhã seguinte com o mesmo link também no Botmaker (10/12, robô 17.02); toque que não sai nunca é fechado calado | 06, 10 |
+| B481 | ⛔⛔ DOCUMENTO PARA ANEXAR NO BANCO (Quali, C6, Daycoval): agente sem tela não anexa nem promete; a nuvem avisa a Stefany e repete até o banco parar de pedir (10/12) | 01, 05, 06 |
 | B098 | - **Oferta de concorrente** ("parcela reduz depois", "cartão consignado aprovado") → alert… | 04 |
 | B099 | - **Cartão consignado pedido** → está suspenso pelo INSS; avisamos quando liberar. ⛔ Nunca… | 04 |
 | B100 | - **Quer valor acima da margem** → oferecer somar com familiar e empréstimo com veículo em… | 04 |
