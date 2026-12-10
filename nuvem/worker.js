@@ -286,7 +286,7 @@ async function mcFicha(env, cpf, modo, diag) { const op = modo || 'dataBase'; co
     let j = null; try { j = JSON.parse((x && x.tx) || ''); } catch (e) {}
     if (op !== 'dataBase' && x && /cr(é|\\u00e9|e)dito do seu usu/i.test(String(x.tx || ''))) { try { if (!(await kvGet1438(env, 'mc_semcred'))) { await kvPut1438(env, 'mc_semcred', String(Date.now()), { expirationTtl: 2 * 3600 }); await log(env, 'erro', 'MULTICORBAN SEM CRÉDITO: a consulta FLASH respondeu "Verifique o crédito do seu usuário" → nenhuma flash roda até recarregar o usuário da nuvem'); try { await avisaNtfy(env, 'Flash sem crédito', 'O Multicorban respondeu "Verifique o crédito do seu usuário" na consulta flash da nuvem. Sem recarga, nenhuma flash roda.'); } catch (e) {} } } catch (e) {} if (diag) diag.semCredito = 1; return null; }   /* 09/12 17:08: a flash sem crédito falhava calada */
     if (diag) Object.assign(diag, { http: x && x.http, caiu: !!(x && x.fora), code: j ? j.code : null, chaves: j && typeof j === 'object' ? Object.keys(j).slice(0, 8) : null, tamanho: x ? x.tx.length : 0, msg: j && typeof j.hash === 'string' && j.hash.length <= 500 ? mcLimpa(env, j.hash.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').slice(0, 200) : (j && (j.message || j.msg || j.error) ? mcLimpa(env, String(j.message || j.msg || j.error)).slice(0, 200) : '') });
-    if (j && typeof j.hash === 'string' && j.hash.length > 500) { const R = mcLer(j.hash); if (Object.keys(R).length > 5) return R; }
+    if (j && typeof j.hash === 'string' && j.hash.length > 500) { const R = mcLer(j.hash); if (diag && diag.querHash) diag.hash = j.hash;   /* a portabilidade lê a tabela de empréstimos da mesma ficha (portMcLe) */ if (Object.keys(R).length > 5) return R; }
     if (op !== 'dataBase' && x && !x.fora) return null;   /* consulta paga (flash): não repete sozinha */
     await kvPut1438(env, 'mc_ck', '0', { expirationTtl: 60 }); await kvPut1438(env, 'mc_tk', '', { expirationTtl: 60 }); } return null; }
 /* ===== fim Multicorban ===== */
@@ -2700,7 +2700,7 @@ async function c6PortFila(env) { if (String(env.C6WEB || '1') === '0' || !env.DB
 // (4) tabela que o banco oferece e não está no New Corban é cadastrada sozinha quando a comissão está no arquivo (regra 51);
 // (5) coleta nova de comissão é conferida contra a anterior antes de valer, e a diferença vira 1 aviso.
 // C6 (Stefany 10/12 14:31 'sim'): entrou depois que o banco liberou a portabilidade no login do New Corban. São DUAS pernas (portabilidade + refin da port), duas tabelas e duas comissões.
-// Chaves de desligar: PORT_SIM = 0 (tudo) · PORT_SALDO = 0 (volta a usar o saldo de quitação do FullConsig) · PORT_C6 = 0 (só o C6) · PORT_CAD = 0 (não cadastra tabela) · COM_AV = 0 (não avisa a diferença da coleta).
+// Chaves de desligar: PORT_SIM = 0 (tudo) · PORT_SALDO = 0 (volta a usar o saldo de quitação do FullConsig) · PORT_MC = 0 (não lê os empréstimos no Multicorban) · PORT_C6 = 0 (só o C6) · PORT_CAD = 0 (não cadastra tabela) · COM_AV = 0 (não avisa a diferença da coleta).
 // Este arquivo vai copiado, igual, dentro do worker.js (entre as marcas PORT-INICIO e PORT-FIM); o teste confere que as duas cópias batem.
 const PORT_N = 108;   // refin da port: 108x sempre (Stefany 08/12 19:08)
 const PORT_BANCOS = {
@@ -2743,10 +2743,21 @@ function portSaldo(c, mc, real) { const parc = +c.parcela || 0, tot = +c.total |
   if (!(parc > 0) || !(tot > 0)) { R.motivo = 'contrato sem parcela ou prazo total na consulta → saldo não calculado'; return R; }
   const prova = (valor, taxa) => +valor > 0 && +taxa > 0 && Math.abs(portVP(parc, +taxa / 100, tot) - +valor) / +valor <= 0.02;
   if (prova(c.valor, c.taxa)) { R.taxa = +c.taxa; R.fonte = 'FullConsig'; }
-  else if (mc && +mc.valor > 0) { const t = portTaxaDe(+mc.valor, +mc.parcela || parc, +mc.total || tot); if (t != null && (!(+mc.taxa > 0) || Math.abs(t - +mc.taxa) <= 0.1 + 1e-9)) { R.taxa = t; R.fonte = 'Multicorban'; } }
+  else if (mc && +mc.valor > 0) { const t = portTaxaDe(+mc.valor, +mc.parcela || parc, +mc.total || tot); if (t != null && t >= 0.5 && t <= 2.5 && (!(+mc.taxa > 0) || Math.abs(t - +mc.taxa) <= 0.1 + 1e-9)) { R.taxa = t; R.fonte = 'Multicorban'; } }   // fora de 0,5%–2,5% não é taxa de consignado: no Multicorban o valor emprestado de um refin é só o troco
   if (R.taxa == null) { R.motivo = 'a taxa do FullConsig não fecha com o valor do contrato' + (mc && +mc.valor > 0 ? ' e a do Multicorban também não' : ' e não tenho o contrato no Multicorban') + ' → saldo não calculado'; return R; }
   R.n = (mc && +mc.restantes > 0) ? +mc.restantes : Math.min((+c.restantes || 0) + 1, tot); if (!(R.n > 0)) { R.motivo = 'contrato sem parcelas em aberto'; return R; }
   R.saldo = portN2(portVP(parc, R.taxa / 100, R.n) * (1 + R.taxa / 100)); R.ok = R.saldo > 0; return R; }
+
+// EMPRÉSTIMOS NA FICHA DO MULTICORBAN (Stefany 10/12 17:17 "pode fazer"): a tabela "Contratos de Empréstimos" da consulta offline traz, por contrato,
+// "restantes / total", parcela, valor emprestado, taxa e saldo de quitação. É de lá que saem o prazo certo (B476) e a taxa do passo 2 do saldo padrão.
+// Colunas achadas pelo NOME do cabeçalho (se o Multicorban mudar a ordem, continua lendo); número do contrato comparado sem pontuação e sem zeros à esquerda.
+const portCtK = s => String(s || '').toUpperCase().replace(/[^0-9A-Z]/g, '').replace(/^0+/, '');
+function portMcLe(h) { h = String(h || ''); const i = h.search(/Saldo Quita/i); if (i < 0) return null; const a = h.lastIndexOf('<table', i), b = h.indexOf('</table>', i); if (a < 0 || b < a) return null; const t = h.slice(a, b);
+  const tx = x => String(x || '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim(); const ths = [...t.matchAll(/<th[^>]*>([\s\S]*?)<\/th>/gi)].map(m => portNorm(tx(m[1])));
+  const col = (re, pad) => { const k = ths.findIndex(x => re.test(x)); return k >= 0 ? k : pad; }; const I = { ct: col(/^EMPRESTIMO/, 0), bn: col(/CBC|BANCO/, 1), inc: col(/DATA INCLUS/, 4), pz: col(/^PARCELAS$/, 5), parc: col(/VALOR PARCELA/, 6), val: col(/VALOR EMPRESTADO/, 7), tx: col(/^TAXA/, 8), sal: col(/SALDO QUITA/, 9) }; const M = {};
+  for (const r of t.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/gi)) { const c = [...r[1].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/gi)].map(m => tx(m[1])); if (c.length < 8 || !c[I.ct]) continue; const pz = String(c[I.pz] || '').match(/(\d+)\s*\/\s*(\d+)/); if (!pz) continue; const bn = String(c[I.bn] || '').match(/^(\d{1,4})\s*-\s*(.*)$/);
+    const taxa = parseFloat(String(c[I.tx] || '').replace(',', '.')) || 0; M[portCtK(c[I.ct])] = { contrato: c[I.ct], banco: bn ? bn[1].padStart(3, '0') : '', bancoNome: bn ? bn[2] : String(c[I.bn] || ''), inclusao: c[I.inc] || '', restantes: +pz[1], total: +pz[2], parcela: portNum(c[I.parc]), valor: portNum(c[I.val]), taxa: taxa > 0 && taxa < 10 ? taxa : 0, saldoMc: portNum(c[I.sal]) }; }
+  return Object.keys(M).length ? M : null; }
 
 // teto da taxa do refin pela regra (Bacen, comunicado de 08/12): ponto de PARTIDA; o banco pode aceitar menos, e aí vale o banco
 function portTeto(c, n) { n = n || PORT_N; const ab = Math.min(Math.max(+c.restantes || 0, 0), n), t = +c.taxa || 0; const alto = t > 1.80 ? 1.84 : 1.83; if (!(ab > 0) || !(t > 0)) return alto;
@@ -2864,10 +2875,11 @@ async function portSimula(D, cpfIn, opts) { opts = opts || {}; const t0 = D.agor
   if (!F.nasc || !F.benef) { R.motivo = 'FullConsig sem data de nascimento ou benefício'; return R; } R.beneficioFim = F.benef.slice(-4); if (+f.beneficios > 1) R.avisos.push('cliente com ' + f.beneficios + ' benefícios: simulei só o de final ' + F.benef.slice(-4));
   let cs = (f.contratos || []).slice(); if (opts.contrato) cs = cs.filter(c => String(c.contrato) === String(opts.contrato)); R.contratos = cs.map(c => ({ banco: c.banco, bancoNome: c.bancoNome, contrato: c.contrato, parcela: c.parcela, pagas: c.pagas, total: c.total, restantes: c.restantes, taxa: c.taxa, saldo: c.quitacao }));
   if (!cs.length) { R.motivo = 'nenhum empréstimo na consulta do FullConsig'; return R; }
-  if (D.saldoPad) { let MC = (opts.mc && typeof opts.mc === 'object') ? opts.mc : null; if (!MC && D.mc) { try { MC = await D.mc(cpf); } catch (e) { MC = null; } } const RL = (opts.saldoReal && typeof opts.saldoReal === 'object') ? opts.saldoReal : {}; const bons = [];
-    for (const c0 of cs) { const c = Object.assign({}, c0); const S = portSaldo(c, MC ? MC[String(c.contrato)] : null, RL[String(c.contrato)]); const i = R.contratos.findIndex(x => String(x.contrato) === String(c.contrato));
+  if (D.saldoPad) { const chv = o => { const M = {}; for (const k of Object.keys(o || {})) M[portCtK(k)] = o[k]; return M; }; let MC = (opts.mc && typeof opts.mc === 'object') ? chv(opts.mc) : null; if (!MC && D.mc) { try { MC = await D.mc(cpf); } catch (e) { MC = null; } if (MC) R.mcLido = Object.keys(MC).length; else R.avisos.push('não consegui ler os empréstimos no Multicorban: prazo pelo FullConsig + 1 e taxa só com a prova do FullConsig'); } const RL = chv((opts.saldoReal && typeof opts.saldoReal === 'object') ? opts.saldoReal : {}); const bons = [];
+    for (const c0 of cs) { const c = Object.assign({}, c0); const m1 = MC ? (MC[portCtK(c.contrato)] || null) : null; const S = portSaldo(c, m1, RL[portCtK(c.contrato)]); const i = R.contratos.findIndex(x => String(x.contrato) === String(c.contrato));
       if (!S.ok) { R.avisos.push('contrato ' + c.contrato + ' (' + (c.bancoNome || c.banco) + '): ' + S.motivo); if (i >= 0) R.contratos[i].saldoPadrao = null; continue; }
-      c.quitacaoFc = c.quitacao; c.restantesFc = c.restantes; c.quitacao = S.saldo; c.restantes = S.n; if (S.taxa) c.taxa = S.taxa; if (i >= 0) Object.assign(R.contratos[i], { saldoFullConsig: c.quitacaoFc, saldo: S.saldo, restantes: S.n, taxa: c.taxa, saldoFonte: S.fonte }); bons.push(c); }
+      c.quitacaoFc = c.quitacao; c.restantesFc = c.restantes; c.quitacao = S.saldo; c.restantes = S.n; if (S.taxa) c.taxa = S.taxa; if (+c.total > 0) { c.pagasFc = c.pagas; c.pagas = Math.max(0, +c.total - S.n); }   // pagas = total − parcelas que faltam (o FullConsig pode estar uma à frente)
+      if (i >= 0) Object.assign(R.contratos[i], { saldoFullConsig: c.quitacaoFc, saldo: S.saldo, restantes: S.n, taxa: c.taxa, saldoFonte: S.fonte, pagas: c.pagas, prazoFonte: m1 && +m1.restantes > 0 ? 'Multicorban' : 'FullConsig + 1' }); bons.push(c); }
     cs = bons; if (!cs.length) { R.motivo = 'nenhum contrato com saldo calculado pelo padrão'; return R; } }
   let com = null; try { com = JSON.parse((await D.kvLe('com_port')) || 'null'); } catch (e) { com = null; } if (!com || !com.refinPort) { R.avisos.push('sem arquivo de comissão na nuvem: escolhi pela maior taxa; comissão em R$ não calculada'); com = { refinPort: {} }; } else { R.comDe = com.v || ''; if (com.t && t0 - com.t > 36 * 3600000) R.avisos.push('comissão coletada há mais de 36 h (' + (com.v || '?') + '): pode ter mudado'); }
   let RG = PORT_REGRAS_PADRAO; try { const g = JSON.parse((await D.kvLe('port_regras')) || 'null'); if (portRegrasValida(g)) RG = g; } catch (e) {}
@@ -2914,6 +2926,7 @@ async function comGrava(D, novo) { let velho = null; try { velho = JSON.parse((a
 function portDeps(env) { const d1 = async () => { if (!env.DB) return false; try { await d1x1438(env); return true; } catch (e) { return false; } };
   return { ligado: String(env.PORT_SIM || '1') !== '0', saldoPad: String(env.PORT_SALDO || '1') !== '0', c6: String(env.PORT_C6 || '1') !== '0', cad: String(env.PORT_CAD || '1') !== '0', comAv: String(env.COM_AV || '1') !== '0', agora: () => Date.now(), dorme: ms => dorme2(ms), login: slug => F2_LOGINS[slug], nc: (m, c, b) => ncReq2(env, m, c, b), ficha: cpf => fcFicha(cpf, c => fcPost(env, c)),
     kvLe: async k => { if (!(await d1())) return null; const r = await env.DB.prepare('SELECT v FROM kv WHERE k = ?1').bind(k).first(); return r && r.v ? r.v : null; }, kvPoe: async (k, v) => { if (!(await d1())) return; await env.DB.prepare('INSERT OR REPLACE INTO kv (k, v, exp) VALUES (?1, ?2, 0)').bind(k, String(v)).run(); },
+    mc: String(env.PORT_MC || '1') === '0' ? null : async cpf => { const dg = { querHash: 1 }; await mcFicha(env, cpf, 'dataBase', dg); return dg.hash ? portMcLe(dg.hash) : null; },   /* PORT_MC = 0 → não consulta o Multicorban */
     log: l => log(env, 'port', l), avisa: (t, x) => avisaNtfy(env, t, x) }; }
 /* pedido pelo console do D1 (igual ao c6port_pedido): INSERT OR REPLACE INTO kv (k, v, exp) VALUES ('port_pedido', '{"cpf":"…","todas":1}', 0) → no minuto seguinte o resultado sai em kv 'port_res'.
    Coleta de comissão: INSERT OR REPLACE INTO kv (k, v, exp) VALUES ('com_port_novo', '<json da coleta>', 0) → a nuvem confere, grava em 'com_port' e deixa o retorno em 'com_res'. */
