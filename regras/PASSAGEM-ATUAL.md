@@ -15,7 +15,7 @@ Sem nome, telefone, CPF nem número de proposta de cliente: este repositório é
 ## 2. Versões no ar na hora da passagem
 - Nuvem: commit `55114ad`, publicada 09/12 às 20:49. Batendo normal, sem falha nova.
 - Robô: `16.95` no GitHub; as abas estavam na `16.94` às 20:55 (pegam a nova sozinhas em cerca de 10 min; conferir `localStorage.dins_versao` em cada aba).
-- Carregador `3.55` com WhatsApp Web `1.15` publicado em 10/12 12:40 — **só vale depois que a Stefany clicar em Atualizar no Tampermonkey** (conferir `localStorage.dins_wa_modulo` = "embutido 1.15" na aba do WhatsApp; antes disso vale o 3.54/1.14 de 09/12).
+- Carregador `3.55` com WhatsApp Web `1.15` (atualizado no Tampermonkey pela Stefany em 10/12 ~12:38; `localStorage.dins_wa_modulo` = "embutido 1.15"). Visto com caso real 10/12 12:41: aviso de teste do robô para a Stefany saiu em 11 s com a aba do WhatsApp escondida (registro "direto: ok"), sem abrir conversa na tela. Ainda não visto: aviso vindo da nuvem (mesma fila) e aviso para cliente pelo envio direto.
 - Testes da nuvem: `cd nuvem && node --no-warnings teste_f2.mjs` → **920 certos · 18 errados**. Os 18 são antigos (S21, S27, S30, S31, S45, S48 e "simulação igual à do robô") e já falhavam antes de 07/12; mudança nova não pode aumentar esse número.
 
 ## 3. Como publicar
