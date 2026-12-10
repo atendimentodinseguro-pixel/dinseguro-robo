@@ -7,7 +7,7 @@
 // (4) tabela que o banco oferece e não está no New Corban é cadastrada sozinha quando a comissão está no arquivo (regra 51);
 // (5) coleta nova de comissão é conferida contra a anterior antes de valer, e a diferença vira 1 aviso.
 // C6 (Stefany 10/12 14:31 'sim'): entrou depois que o banco liberou a portabilidade no login do New Corban. São DUAS pernas (portabilidade + refin da port), duas tabelas e duas comissões.
-// Chaves de desligar: PORT_SIM = 0 (tudo) · PORT_C6 = 0 (só o C6) · PORT_CAD = 0 (não cadastra tabela) · COM_AV = 0 (não avisa a diferença da coleta).
+// Chaves de desligar: PORT_SIM = 0 (tudo) · PORT_SALDO = 0 (volta a usar o saldo de quitação do FullConsig) · PORT_C6 = 0 (só o C6) · PORT_CAD = 0 (não cadastra tabela) · COM_AV = 0 (não avisa a diferença da coleta).
 // Este arquivo vai copiado, igual, dentro do worker.js (entre as marcas PORT-INICIO e PORT-FIM); o teste confere que as duas cópias batem.
 const PORT_N = 108;   // refin da port: 108x sempre (Stefany 08/12 19:08)
 const PORT_BANCOS = {
@@ -37,6 +37,23 @@ function portTabLe(nome) { const t = portNorm(nome); const o = { taxa: null, car
   m = t.match(/SALDO DE\s*(\d+)\s*MIL\s*A\s*([\d.]+,\d{2}|\d+)/); if (m) { o.saldoDe = +m[1] * 1000; o.saldoAte = portNum(m[2]); if (o.saldoAte < o.saldoDe) o.saldoAte *= 1000; }
   else { m = t.match(/\bMIN\.?\s*(\d+)\s*MIL/); if (m) o.saldoDe = +m[1] * 1000; }
   return o; }
+
+// SALDO PADRÃO DA PORTABILIDADE (regras/PADRAO-SALDO-PORTABILIDADE-FORMULA.md; Stefany 10/12 16:22 "tem que ver qual saldo você está usando" · 16:34 a fórmula):
+// saldo = valor presente das parcelas que faltam, na taxa do contrato, com a 1ª parcela vencendo agora = VP × (1 + i). SEM margem de segurança (o × 1,025 antigo inflava; a Stefany mandou tirar).
+// O "saldo de quitação" que o FullConsig mostra NÃO é usado. Passos: (1) taxa do FullConsig, com prova: VP no prazo total tem de dar o valor do contrato (até 2%);
+// (2) não bateu → taxa tirada do Multicorban (valor + parcela + prazo); se ele informa a taxa, as duas dentro de 0,1 ponto; nenhuma bate → não calcula e avisa;
+// (3) prazo = o do Multicorban; sem ele, restantes do FullConsig + 1 (B476: o FullConsig erra por um); (4) saldo real da CIP, quando existe, vale no lugar.
+const portVP = (parc, i, n) => i > 0 ? parc * (1 - Math.pow(1 + i, -n)) / i : parc * n;
+function portTaxaDe(valor, parc, n) { valor = +valor; parc = +parc; n = +n; if (!(valor > 0) || !(parc > 0) || !(n > 0) || parc * n <= valor) return null; let a = 1e-7, b = 0.2; for (let k = 0; k < 70; k++) { const m = (a + b) / 2; if (portVP(parc, m, n) > valor) a = m; else b = m; } return Math.round(((a + b) / 2) * 10000) / 100; }   // taxa mensal em %, 2 casas
+function portSaldo(c, mc, real) { const parc = +c.parcela || 0, tot = +c.total || 0; const R = { ok: false, fonte: '', taxa: null, n: null, saldo: null, motivo: '' };
+  if (+real > 0) return { ok: true, fonte: 'CIP', taxa: +c.taxa || null, n: (mc && +mc.restantes > 0) ? +mc.restantes : Math.min((+c.restantes || 0) + 1, tot || 999), saldo: portN2(real), motivo: '' };
+  if (!(parc > 0) || !(tot > 0)) { R.motivo = 'contrato sem parcela ou prazo total na consulta → saldo não calculado'; return R; }
+  const prova = (valor, taxa) => +valor > 0 && +taxa > 0 && Math.abs(portVP(parc, +taxa / 100, tot) - +valor) / +valor <= 0.02;
+  if (prova(c.valor, c.taxa)) { R.taxa = +c.taxa; R.fonte = 'FullConsig'; }
+  else if (mc && +mc.valor > 0) { const t = portTaxaDe(+mc.valor, +mc.parcela || parc, +mc.total || tot); if (t != null && (!(+mc.taxa > 0) || Math.abs(t - +mc.taxa) <= 0.1 + 1e-9)) { R.taxa = t; R.fonte = 'Multicorban'; } }
+  if (R.taxa == null) { R.motivo = 'a taxa do FullConsig não fecha com o valor do contrato' + (mc && +mc.valor > 0 ? ' e a do Multicorban também não' : ' e não tenho o contrato no Multicorban') + ' → saldo não calculado'; return R; }
+  R.n = (mc && +mc.restantes > 0) ? +mc.restantes : Math.min((+c.restantes || 0) + 1, tot); if (!(R.n > 0)) { R.motivo = 'contrato sem parcelas em aberto'; return R; }
+  R.saldo = portN2(portVP(parc, R.taxa / 100, R.n) * (1 + R.taxa / 100)); R.ok = R.saldo > 0; return R; }
 
 // teto da taxa do refin pela regra (Bacen, comunicado de 08/12): ponto de PARTIDA; o banco pode aceitar menos, e aí vale o banco
 function portTeto(c, n) { n = n || PORT_N; const ab = Math.min(Math.max(+c.restantes || 0, 0), n), t = +c.taxa || 0; const alto = t > 1.80 ? 1.84 : 1.83; if (!(ab > 0) || !(t > 0)) return alto;
@@ -154,6 +171,11 @@ async function portSimula(D, cpfIn, opts) { opts = opts || {}; const t0 = D.agor
   if (!F.nasc || !F.benef) { R.motivo = 'FullConsig sem data de nascimento ou benefício'; return R; } R.beneficioFim = F.benef.slice(-4); if (+f.beneficios > 1) R.avisos.push('cliente com ' + f.beneficios + ' benefícios: simulei só o de final ' + F.benef.slice(-4));
   let cs = (f.contratos || []).slice(); if (opts.contrato) cs = cs.filter(c => String(c.contrato) === String(opts.contrato)); R.contratos = cs.map(c => ({ banco: c.banco, bancoNome: c.bancoNome, contrato: c.contrato, parcela: c.parcela, pagas: c.pagas, total: c.total, restantes: c.restantes, taxa: c.taxa, saldo: c.quitacao }));
   if (!cs.length) { R.motivo = 'nenhum empréstimo na consulta do FullConsig'; return R; }
+  if (D.saldoPad) { let MC = (opts.mc && typeof opts.mc === 'object') ? opts.mc : null; if (!MC && D.mc) { try { MC = await D.mc(cpf); } catch (e) { MC = null; } } const RL = (opts.saldoReal && typeof opts.saldoReal === 'object') ? opts.saldoReal : {}; const bons = [];
+    for (const c0 of cs) { const c = Object.assign({}, c0); const S = portSaldo(c, MC ? MC[String(c.contrato)] : null, RL[String(c.contrato)]); const i = R.contratos.findIndex(x => String(x.contrato) === String(c.contrato));
+      if (!S.ok) { R.avisos.push('contrato ' + c.contrato + ' (' + (c.bancoNome || c.banco) + '): ' + S.motivo); if (i >= 0) R.contratos[i].saldoPadrao = null; continue; }
+      c.quitacaoFc = c.quitacao; c.restantesFc = c.restantes; c.quitacao = S.saldo; c.restantes = S.n; if (S.taxa) c.taxa = S.taxa; if (i >= 0) Object.assign(R.contratos[i], { saldoFullConsig: c.quitacaoFc, saldo: S.saldo, restantes: S.n, taxa: c.taxa, saldoFonte: S.fonte }); bons.push(c); }
+    cs = bons; if (!cs.length) { R.motivo = 'nenhum contrato com saldo calculado pelo padrão'; return R; } }
   let com = null; try { com = JSON.parse((await D.kvLe('com_port')) || 'null'); } catch (e) { com = null; } if (!com || !com.refinPort) { R.avisos.push('sem arquivo de comissão na nuvem: escolhi pela maior taxa; comissão em R$ não calculada'); com = { refinPort: {} }; } else { R.comDe = com.v || ''; if (com.t && t0 - com.t > 36 * 3600000) R.avisos.push('comissão coletada há mais de 36 h (' + (com.v || '?') + '): pode ter mudado'); }
   let RG = PORT_REGRAS_PADRAO; try { const g = JSON.parse((await D.kvLe('port_regras')) || 'null'); if (portRegrasValida(g)) RG = g; } catch (e) {}
   const bancos = (Array.isArray(opts.bancos) && opts.bancos.length ? opts.bancos : Object.keys(PORT_BANCOS)).filter(b => PORT_BANCOS[b] && (b !== 'C6' || D.c6 !== false));
@@ -197,7 +219,7 @@ async function comGrava(D, novo) { let velho = null; try { velho = JSON.parse((a
 
 // ---------- ligação com a nuvem (env) ----------
 function portDeps(env) { const d1 = async () => { if (!env.DB) return false; try { await d1x1438(env); return true; } catch (e) { return false; } };
-  return { ligado: String(env.PORT_SIM || '1') !== '0', c6: String(env.PORT_C6 || '1') !== '0', cad: String(env.PORT_CAD || '1') !== '0', comAv: String(env.COM_AV || '1') !== '0', agora: () => Date.now(), dorme: ms => dorme2(ms), login: slug => F2_LOGINS[slug], nc: (m, c, b) => ncReq2(env, m, c, b), ficha: cpf => fcFicha(cpf, c => fcPost(env, c)),
+  return { ligado: String(env.PORT_SIM || '1') !== '0', saldoPad: String(env.PORT_SALDO || '1') !== '0', c6: String(env.PORT_C6 || '1') !== '0', cad: String(env.PORT_CAD || '1') !== '0', comAv: String(env.COM_AV || '1') !== '0', agora: () => Date.now(), dorme: ms => dorme2(ms), login: slug => F2_LOGINS[slug], nc: (m, c, b) => ncReq2(env, m, c, b), ficha: cpf => fcFicha(cpf, c => fcPost(env, c)),
     kvLe: async k => { if (!(await d1())) return null; const r = await env.DB.prepare('SELECT v FROM kv WHERE k = ?1').bind(k).first(); return r && r.v ? r.v : null; }, kvPoe: async (k, v) => { if (!(await d1())) return; await env.DB.prepare('INSERT OR REPLACE INTO kv (k, v, exp) VALUES (?1, ?2, 0)').bind(k, String(v)).run(); },
     log: l => log(env, 'port', l), avisa: (t, x) => avisaNtfy(env, t, x) }; }
 /* pedido pelo console do D1 (igual ao c6port_pedido): INSERT OR REPLACE INTO kv (k, v, exp) VALUES ('port_pedido', '{"cpf":"…","todas":1}', 0) → no minuto seguinte o resultado sai em kv 'port_res'.
@@ -208,4 +230,4 @@ async function portFila(env) { if (!env.DB) return 0; await d1x1438(env); let n 
   return n; }
 async function agPort(env, b) { b = b || {}; if (b.comissao) return comGrava(portDeps(env), b.comissao); if (b.ver === 'comissao') { const D = portDeps(env); let c = null; try { c = JSON.parse((await D.kvLe('com_port')) || 'null'); } catch (e) {} let d = null; try { d = JSON.parse((await D.kvLe('com_dif')) || 'null'); } catch (e) {} return { v: (c || {}).v || '', t: (c || {}).t || 0, tabelas: comConta(c), ultimaDiferenca: d }; }
   const r = await portSimula(portDeps(env), b.cpf, b); r.texto = portTexto(r); return r; }
-if (typeof module !== 'undefined') module.exports = { PORT_BANCOS, PORT_REGRAS_PADRAO, portTabLe, portTeto, portMaxBanco, portElegivel, portTrocoMin, portComDe, portComRS, portLeSim, portCandidatas, portQuali, portFacta, portC6, portComPort, portRegrasValida, portCadastra, portSimula, portTexto, comValida, comDif, comDifTexto, comGrava, comConta, PORT_CAT };
+if (typeof module !== 'undefined') module.exports = { PORT_BANCOS, PORT_REGRAS_PADRAO, portTabLe, portTeto, portMaxBanco, portElegivel, portTrocoMin, portComDe, portComRS, portLeSim, portCandidatas, portQuali, portFacta, portC6, portComPort, portRegrasValida, portVP, portTaxaDe, portSaldo, portCadastra, portSimula, portTexto, comValida, comDif, comDifTexto, comGrava, comConta, PORT_CAT };
