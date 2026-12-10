@@ -125,3 +125,9 @@ Sem nome, telefone, CPF nem número de proposta de cliente: este repositório é
   `ZEL_LINKNC` (toque do link pela proposta quando o pedido não tem link). Caso que mostrou: final 0825 (C6, R$ 24,9 mil,
   01 D posta pelo robô sem assinatura + 10 notas repetidas). Pendente no ROBÔ: por que pôs a 01 D e por que repete as notas.
   Pendente: final 8099 (Qualibank, documento prometido em 09/12 e conversa fechada pela janela em 10/12 15:41).
+
+- **10/12 16:35 — regra B488 (nuvem, `zjRelogio`, chave `ZJ_PEND`):** janela vencida com nota PENDENTE/"STEFANY:" depois da última
+  mensagem do cliente → não fecha, avisa a Stefany 1 vez, aberta até 48 h. Visto com cliente real em 10/12 (B486/B487): 2ª
+  chamada do agente (finais 6179 e 5297 → agente agiu em 2 min), cliente sem resposta (0027), promessa com "tá?" (5707),
+  01 D errada + toque pela proposta do New Corban (0825, 16:04). NÃO visto com cliente real: aviso "Sem tratativa" à Stefany,
+  aviso "Cliente sem resposta", `ZJ_PEND`, link pronto não enviado.

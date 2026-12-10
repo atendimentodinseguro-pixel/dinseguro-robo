@@ -2009,4 +2009,19 @@ const numL = v => +String(v || '').replace(/\./g, '').replace(',', '.') || 0;
     T('SEMTRAT2 proposta paga → nem toque nem agente', toque(m).length === 0 && !(m.M.ag || []).length, { tq: toque(m).length, ag: (m.M.ag || []).length });
   }
 }
+{ console.log('ZJ_PEND: janela de 24 h vencida com pendência nossa anotada → não fecha calada (regra B488, 10/12)'); H(10);
+  const F9 = '5511988887777', CV = 'c'.repeat(24), NUM = '5531989446187'; const linha = m => m.db.prepare('SELECT st, tCli, v FROM zj WHERE fone = ?').get(F9); const avisos = m => m.M.msgs.filter(x => x.para === NUM);
+  const NOTA = '🧑‍💻 AGENTE NUVEM 15:56 — respondi e pedi desculpa. PENDENTE, PRECISA DO COMPUTADOR há ~1h10: anexar a CNH na proposta.\nSTEFANY: anexar HOJE a CNH do cliente e dizer o nº da proposta — cliente reclamando da demora.';
+  const prep = async (h, env, notaH, nota) => { const m = mundo({ env: Object.assign({ ZJ_MIN: '0', AVISO_WEB: '0' }, env || {}) }); m.M.convAt = CV; m.M.msgs2 = [{ autor: 'usuario', createdAt: new Date(Date.now() - h * 3600000).toISOString(), mensagem: { type: 'text', mensagem: 'e aí?' } }]; if (notaH) m.M.msgs2.push({ autor: 'comentario', createdAt: new Date(Date.now() - notaH * 3600000).toISOString(), mensagem: { type: 'text', mensagem: nota || NOTA } }); m.M.convExtra = { etiquetas: [], stageId: '6b0b477be2fe0358135f1ea3', pushName: 'Maria Teste' }; await W.zjCli(m.env, F9, F9); m.db.prepare('UPDATE zj SET tCli = ? WHERE fone = ?').run(Date.now() - h * 3600000, F9); return m; };
+  let m = await prep(25, {}, 24.5); await W.zjRelogio(m.env);
+  T('ZJ_PEND nota "PENDENTE… STEFANY:" depois da última mensagem do cliente → a nuvem NÃO fecha nem põe etiqueta', linha(m).st === '' && m.M.encerrou === 0 && !m.M.etiquetas.length, { r: linha(m), e: m.M.etiquetas });
+  T('ZJ_PEND … e avisa a Stefany com nome, telefone e o que está pendente', avisos(m).length === 1 && /Maria Teste/.test(JSON.stringify(avisos(m))) && /anexar HOJE a CNH/.test(JSON.stringify(avisos(m))), JSON.stringify(avisos(m)).slice(0, 400));
+  await W.zjRelogio(m.env); await W.zjRelogio(m.env); T('ZJ_PEND … 1 aviso só, e continua aberta', avisos(m).length === 1 && linha(m).st === '', { av: avisos(m).length, r: linha(m) });
+  m = await prep(49, {}, 48.5); await W.zjRelogio(m.env); T('ZJ_PEND 48 h depois da última mensagem do cliente → fecha como sempre', linha(m).st === 'pdf' && avisos(m).length === 0, { r: linha(m), av: avisos(m).length });
+  m = await prep(25, {}, 26); await W.zjRelogio(m.env); T('ZJ_PEND nota de pendência ANTES da última mensagem do cliente → fecha como sempre', linha(m).st === 'pdf', linha(m));
+  m = await prep(25, {}, 24.5, '☁️ NUVEM 10:00 — PENDENTE de PDF'); await W.zjRelogio(m.env); T('ZJ_PEND nota da própria nuvem não segura', linha(m).st === 'pdf', linha(m));
+  m = await prep(25, {}, 24.5, '🧑‍💻 AGENTE NUVEM — respondido, nada pendente... digo: cliente só agradeceu'); await W.zjRelogio(m.env); T('ZJ_PEND nota sem PENDENTE (maiúsculo) nem STEFANY: → fecha como sempre', linha(m).st === 'pdf', linha(m));
+  m = await prep(25, {}, 24.5, '🧑‍💻 AGENTE NUVEM 16:00 — FACTA nº 900000001 segue PENDENTE FORMALIZAÇÃO (não assinou). Mandei 1 toque com o mesmo link.'); await W.zjRelogio(m.env); T('ZJ_PEND "PENDENTE FORMALIZAÇÃO" é status do banco, não pendência nossa → fecha como sempre', linha(m).st === 'pdf' && avisos(m).length === 0, linha(m));
+  m = await prep(25, { ZJ_PEND: '0' }, 24.5); await W.zjRelogio(m.env); T('ZJ_PEND = 0 → como antes', linha(m).st === 'pdf' && avisos(m).length === 0, linha(m));
+}
 console.log('\nRESULTADO:', ok, 'certos ·', ruim, 'errados'); process.exit(ruim ? 1 : 0);
