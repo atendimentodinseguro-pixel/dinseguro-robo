@@ -53,3 +53,16 @@
 [B477] ⭐⭐ **MENSAGENS PADRÃO DA PORTABILIDADE COM "GERAÇÃO DE VALOR" (Stefany 07–08/12/2026 23:58–00:02):** os meses sem desconto entre o último desconto do banco antigo e o **1º vencimento do contrato novo** (data lida na tela do banco — no C6 "+30d Car" empurra 1 mês; outros bancos podem ter outra carência) viram valor: **parcela × meses = "mais R$ … no seu bolso"**. Sem a data → não fala em carência. Robô 16.53: `dinsTextoSimPort(ordem)` e a mensagem do link.
 - **Simulação (antes do aceite):** "{Nome}, fiz a simulação da sua portabilidade 👇 / 💰 Troco na sua conta: *R$ {troco}* / 📄 A parcela continua *R$ {parcela}*, não aumenta nada / 🗓️ A 1ª parcela do contrato novo só vence em *{mês}*: {meses} sem desconto = *mais R$ {extra} no seu bolso* / ✅ No total, você fica com *R$ {troco+extra}* / Posso seguir com a sua proposta? Responde *SIM* 👇"
 - **Link:** "{Nome}, sua portabilidade no C6 está pronta ✅ (ou: seu link foi atualizado ✅) Troco de R$ {troco} na sua conta, e a 1ª parcela só vence em {mês}: {meses} você não paga, são mais R$ {extra} no seu bolso. Para assinar: {link}"
+
+## (origem) 10/12/2026 — a Dataprev confere a portabilidade na averbação
+
+[10/12 17:59] ⛔⛔ **A DATAPREV CONFERE: CONFIRA ANTES DE ENVIAR (comunicado Fintech do Corban / Cia do Crédito / Easy Cred de 10/12/2026, com os de 09/12; Stefany 10/12 17:59).** Na averbação, a Dataprev compara a operação com o que o cliente **autorizou no Meu INSS**. Taxa, saldo e prazo só podem variar até um limite, para mais ou para menos. **Um item fora do limite e a portabilidade não é paga.**
+- **Taxa mensal: ±15% da taxa autorizada** (autorizou 1,50% → aceita de 1,275% a 1,725%).
+- **Saldo portado: ±15% do valor autorizado** (autorizou R$ 10.000 → aceita de R$ 8.500 a R$ 11.500).
+- **Prazo: ±3 parcelas do prazo autorizado** (autorizou 60x → aceita de 57x a 63x).
+- **Ficou fora? O caminho depende do saldo:**
+  - **Enquadrar** (saldo dentro, taxa ou prazo fora): reenviar o aceite com a condição sugerida na resposta (**CT000205**). Paga na hora.
+  - **Nova anuência** (saldo fora dos 15%): o cliente recebe uma nova confirmação no Meu INSS (**CT000202** e **CT000204**). Paga depois que o cliente confirmar.
+- Dúvida → falar com o comercial antes de enviar a proposta.
+- **Como isso casa com o que já temos:** é por isso que saldo, prazo e taxa têm de sair certos antes de digitar — saldo pelo padrão (`regras/PADRAO-SALDO-PORTABILIDADE-FORMULA.md`; no caso que calibrou a fórmula o erro foi de 0,24%, e o "saldo de quitação" do FullConsig estava 4,3% acima do real), prazo do Multicorban (B476; o FullConsig erra por 1) e taxa do contrato com prova. Os códigos CT são os mesmos das respostas da Quali (ex.: CT000201 = taxa do refin acima da máxima). A nuvem só simula; quando a digitação voltar com CT000205, CT000202 ou CT000204, quem trata é o agente, pelo caminho acima.
+
