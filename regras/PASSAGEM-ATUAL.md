@@ -1,0 +1,99 @@
+# PASSAGEM DE ATENDIMENTO — CLAUDE 1 → CONTA 2 (09/12/2026, 21:10)
+
+Leia este arquivo inteiro antes de agir. Ele cobre tudo o que mudou de segunda 07/12 até quarta 09/12, enquanto o projeto esteve com o Claude 1.
+Sem nome, telefone, CPF nem número de proposta de cliente: este repositório é aberto. Os clientes em aberto vão no texto que a Stefany cola no chat.
+
+**Passagem semanal (Stefany 09/12 21:03):** toda semana as duas contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo (`regras/PASSAGEM-ATUAL.md`), faz commit + push e dá à Stefany o texto de abertura do chat novo. O histórico fica no git.
+
+## 1. Onde está tudo
+- Repositório `atendimentodinseguro-pixel/dinseguro-robo`, branch `main`. Detalhe de cada mudança: `git log --since=2026-12-07` (mais de 200 commits, um por mudança, com a hora e a frase da Stefany).
+- `regras/LEIA.md`: regra de salvar (toda regra nova vai para `regras/` na hora). `regras/RESPOSTA-RAPIDA-AGENTE.md` e `regras/REGRAS-ESSENCIAIS-AGENTE.md`: o que o agente lê primeiro. `regras/REGRAS-POR-SITUACAO-*.md`: regras completas. `regras/PORTABILIDADE-REGRAS-BANCOS.md`: portabilidade por banco.
+- `nuvem/worker.js`: a nuvem (Cloudflare, worker `dinseguro-zap`). `nuvem/agente-zap-so-conectores.md`: instrução do agente que a nuvem chama. `nuvem/agente-engenheiro.md`: agente que olha as falhas.
+- `dinseguro-core.js`: o robô do Chrome. `dinseguro.user.js`: o carregador do Tampermonkey (traz embutido o módulo do WhatsApp Web). `dinseguro-wa.js`: cópia do módulo do WhatsApp Web (o WhatsApp bloqueia código baixado; vale SEMPRE a cópia embutida no carregador).
+- Repositório fechado `atendimentodinseguro-pixel/dinseguro-docs`: comissões, relatórios e o que não é regra pública.
+
+## 2. Versões no ar na hora da passagem
+- Nuvem: commit `55114ad`, publicada 09/12 às 20:49. Batendo normal, sem falha nova.
+- Robô: `16.95` no GitHub; as abas estavam na `16.94` às 20:55 (pegam a nova sozinhas em cerca de 10 min; conferir `localStorage.dins_versao` em cada aba).
+- Carregador `3.54` com WhatsApp Web `1.14` (atualizado no Tampermonkey pela Stefany 09/12 20:34; `localStorage.dins_wa_modulo` = "embutido 1.14").
+- Testes da nuvem: `cd nuvem && node --no-warnings teste_f2.mjs` → **920 certos · 18 errados**. Os 18 são antigos (S21, S27, S30, S31, S45, S48 e "simulação igual à do robô") e já falhavam antes de 07/12; mudança nova não pode aumentar esse número.
+
+## 3. Como publicar
+**Nuvem** (não existe publicação automática):
+1. Commit + push. Guardar o hash e o SHA-256 do `nuvem/worker.js`.
+2. Na aba da Cloudflare, abrir o editor do worker `dinseguro-zap` (produção) e esperar carregar.
+3. Buscar o arquivo do commit no raw do GitHub por JavaScript na própria aba, conferir o SHA-256, copiar para a área de transferência, clicar dentro do editor, Ctrl+A, esperar 2 s, Ctrl+V, esperar 20 s, Ctrl+End.
+4. CONFERIR que a última linha é `(linhas do arquivo) + 1`. Colagem dobrada mostra o dobro e erros "Cannot redeclare": nunca implantar assim, colar de novo. Os cerca de 107 avisos de TypeScript são normais.
+5. Clicar em Implantar. Conferir em `/deployments` e `/content/v2`: diferença de tamanho de 251 caracteres é normal, o marcador novo tem que estar lá e `const TESTE = ` tem que aparecer 1 vez só.
+6. Depois de 70 s, conferir `batida_viva` e a tabela `falhas` no D1.
+
+**Robô:** commit + push; as abas carregam sozinhas. Mudança no CARREGADOR (inclui o WhatsApp Web) só entra quando o Tampermonkey atualiza: abrir numa aba o raw do `dinseguro.user.js` do commit, o Tampermonkey abre a aba "Atualização de Userscript" e a **Stefany clica em Atualizar** (o Claude não consegue clicar nessa tela). Depois recarregar a aba do WhatsApp Web.
+
+## 4. Regras de segurança e de trabalho (valem sempre)
+- Responder à Stefany sempre em português. Ela interrompe quando fica sem resposta: responder no chat primeiro e seguir trabalhando ("me fala aqui e segue"). "Resolva tudo" = resolver a causa no sistema, não o caso à mão.
+- Nunca digitar nem mostrar senha, token ou chave. Nunca mostrar nem escrever o caminho secreto do worker. Login só clicando em Entrar com os dados salvos (o Claude clica, não pede a ela).
+- Nunca cancelar proposta assinada. Mascarar CPF no chat. CPF de cliente nunca em comando de shell nem em arquivo do repositório (teste usa o CPF de teste que já está em `teste_f2.mjs`).
+- Repositório aberto: sem nome, telefone, conta, CPF de cliente nem % de comissão.
+- Abas fixas do Botmaker: não navegar, não fechar, não abrir aba nova do Botmaker. Daycoval: nunca navegar por URL nem dar F5 durante digitação; se cair no login, clicar em ENTRAR.
+- Mensagem proativa só das 8h às 21h; depois das 21h responde normalmente quem está conversando. Mensagem a cliente fora do padrão pede o OK dela.
+- Regra 33 nas mensagens ao cliente (2 frases curtas, 1 pergunta, sem palavras técnicas, sem nome de banco na simulação). Cartão (RMC/RCC) nunca é oferecido. Portabilidade: só simular; digitar só com ordem dela. Refin sempre 108x.
+- Flash do Multicorban é pago: não ampliar o uso.
+- Toda mudança tem chave de desligar (variável `= 0`) e teste novo em `teste_f2.mjs`. Testar antes de dar como feito e dizer o que NÃO foi visto com cliente real.
+
+## 5. Troca da conta do agente da nuvem (o agente gasta tokens da conta escolhida)
+- No cofre da Cloudflare: `AG_URL`/`AG_TOKEN` = tarefa do agente na **conta 2**; `AG_URL_1`/`AG_TOKEN_1` = tarefa na conta do **Claude 1**.
+- Variável **`AG_CONTA`**: `1` chama primeiro a conta 1, `2` chama primeiro a conta 2. A outra só entra se a escolhida der erro.
+- Na passagem estava em **1**. Para a conta 2 assumir: Cloudflare → worker `dinseguro-zap` → Configurações → Variáveis → `AG_CONTA = 2` → implantar. Conferir pela rota `ag_teste` (GET): tem que responder `conta: 2` e `primeira: 2`.
+- Conferir também que a tarefa "Agente da nuvem" da conta 2 está ligada e lê `nuvem/agente-zap-so-conectores.md` deste repositório.
+
+## 6. O que mudou de 07/12 a 09/12
+**Agente e economia (07/12)**
+- Fase final não chama o agente sem necessidade; rede de segurança não chama quando ninguém espera; agente não é chamado para "ok/obrigado" nem para o que já foi respondido. `AG_MAXN = 25`.
+- Agente abre foto e PDF do cliente pela rota `/ag/arquivo`. Status real = descrição do status + observações do banco, vale o retorno mais novo.
+- Evolução da proposta em todos os bancos a cada 5 min (`f2Evolucao`): anuência, desbloqueio, documento, aprovado, conta devolvida.
+- Depois das 21h o agente simula e digita FACTA pelo New Corban. "Outro agente atendendo" vale só 10 min.
+
+**Fase final, follow-up e zelador (07 a 09/12)**
+- Desbloqueio e anuência saem pela API (mensagem padrão + vídeo), com régua de cobrança (`rffRoda`): desbloqueio 30 min, 90 min e manhã seguinte; anuência 30, 90, 210 min e manhã seguinte.
+- Anuência com janela fechada no Zap e no Botmaker vai pelo WhatsApp Web, 1 por dia, até 3 dias. **Desde 09/12 a nuvem lê a proposta na hora antes de mandar** (`ANU_WA_CONF`).
+- Zelador (`zelUm`): follow-up e fechamento das conversas do Zap pela própria nuvem, em fila (Cloudflare Queues, plano Workers Paid). 01 D nunca é fechado nem cobrado de assinatura. Toque do link na manhã seguinte com o link. Aprovado aguardando os 90 dias fecha sozinho com 2 h sem atividade. Tarefa atrasada sai até as 17h (antifrágil).
+- 01 D automático na assinatura; link de proposta assinada nunca mais sai; 01 J / 01 k no pago.
+- Promessa não cumprida (30 min) chama o agente; na 2ª vez avisa a Stefany.
+
+**Margem, extrato e conta (08 e 09/12)**
+- Extrato de empréstimo em PDF vale mais que a consulta (a nuvem lê o PDF). Extrato com mais de 5 dias não vale. Banco respondeu sem margem → pede o extrato; reprovação sem citar margem segue a sequência de bancos.
+- Vale a MENOR margem entre FullConsig e Multicorban. Flash com margem abaixo de R$ 25 = sem margem.
+- Conta corrente completa do sistema vence a conta que o cliente mandou. Sem conta em fonte nenhuma → Caixa aleatória. Conta errada em proposta assinada não refaz: nota interna e a Stefany ajusta.
+- CEP nunca para a digitação (outro CEP → pede ao cliente → 5 min → padrão do DDD). Ajuste de dado pedido pelo cliente redigita sozinho.
+- Régua de bancos em tabela única no `kv` (rota `regua`), lida por nuvem, robô e agente.
+
+**Portabilidade (07 e 08/12)**
+- C6 bloqueia a Cloudflare; portabilidade + refin do C6 roda pelo robô no Autorizador (`dinsC6PortPedir`), com cadastro manual de cliente novo. Daycoval pelo robô (`dinsDcPortPedir`). Régua da portabilidade (Dia 0 a 5) na nuvem. Regras por banco em `regras/PORTABILIDADE-REGRAS-BANCOS.md`.
+
+**Um dono só e Botmaker (09/12)**
+- A nuvem fala com o cliente; o robô só faz tela. Pedido do agente é refeito pela nuvem. Simulação que não fecha não volta para o robô: tenta o banco substituto ou chama o agente com o valor pedido.
+- O Botmaker sai de uso em cerca de 25 dias: não investir nele além do necessário.
+
+**Quarta 09/12 à noite (última sessão)**
+- Cliente que volta com proposta assinada e ativa no Daycoval não recebe simulação nova; o agente avalia (`F2_DCYATIVA`). O robô manda à nuvem a lista de propostas assinadas do Daycoval e lê o portal em 3 ritmos: 5 dias a cada 10 min, 30 dias por hora, 90 dias 1 vez ao dia (em janelas de 30 dias, limite do portal).
+- Pedido nascido no Botmaker acompanha o cliente quando ele passa a falar no Zap (`F2_SEGUECONV`, `BM_ZAPVIVO`).
+- Pergunta do bot com "sem margem" não é desfecho; desfecho já dado chama o agente em vez de calar (`F1_DESF_AG`).
+- Aviso de aprovado com data também para proposta nascida na nuvem (`AC_NUVEM_AP`, `AC_APROV_TODOS`); texto do banco vai na chamada do agente (`NC_OBS_AG`). Data = DDB + 91 dias, pulando fim de semana e feriado nacional.
+- A nuvem lê todas as conversas com agente a cada volta, com freio só de tempo (`AG_LOTE`). Registro guarda 200 linhas. Pedido achado pelo telefone com 12 ou 13 dígitos (`F2_FONE9`).
+- Zelador não fecha quem tem janela aberta pelo aviso do Zap (`ZEL_ZJ`) nem quem tem pedido parado com agente, robô ou digitação (`ZEL_PEDIDO`); quem informou CPF não recebe "não informou CPF".
+- Sem margem não etiqueta nem fecha quem tem proposta ativa no Daycoval (`F2_DESF_ATIVA`, `ZEL_SEMATIVA`).
+- Boas-vindas repetida não conta como promessa (`ZEL_PROM_ACOLHE`). Robô 16.94: simulação e pedido de CPF da nuvem contam como resposta (antes o robô "assumia" 15 min depois e mandava outra boas-vindas a todo cliente calado do Zap).
+- Régua da fase final encerra sem alarme quando é benefício novo com aprovado enviado, quando o conteúdo foi pelo WhatsApp Web ou quando o cliente já foi acompanhado na outra conversa (`RFF_QUIETO`). "Benefício bloqueado durante o processo de concessão" = benefício novo, não pedido de desbloqueio.
+- Robô 16.95: pedido que a nuvem simulou em valor menor que o máximo é digitado nesse valor (antes ia no máximo da margem). A nuvem manda o prazo da simulação.
+- WhatsApp Web 1.14: contato salvo que aparece só pelo nome é aberto; a conferência do envio vale pelo último balão novo. Antes o robô mandava e registrava "não saiu".
+
+## 7. Em aberto (sistema)
+1. Nada do que foi publicado em 09/12 depois das 20h foi visto com cliente real: só passou nos testes. Acompanhar o primeiro cliente em cada trava e conferir o registro (`log:zel`, `log:f2`).
+2. Conferir que todas as abas pegaram o robô 16.95. Ele não tem teste automático.
+3. WhatsApp Web 1.14: conferir o primeiro envio (a tabela `lt` só registra o que o robô marcou como não enviado).
+4. Aviso para a Stefany chega dentro do modelo de "Parabéns" do Atendimento 4. Ela vai criar na Meta um modelo só de aviso; quando disser o nome, trocar `template_name` em `avisaNtfy` e publicar.
+5. A nota da nuvem pela API do Zap responde 401; as notas saem pela fila do robô do Chrome e chegam com atraso.
+6. Régua da fase final: dois casos antigos de "não saiu em 3 h" (07 e 08/12) não foram conferidos.
+7. Plano dos 1.000 atendimentos: painel de saúde feito como foto (fica na conta do Claude 1, a conta 2 não vê); ficha única do cliente e "tirar do Chrome o que já tem API" não começaram.
+8. Intenção `fechar_sem_margem` do Botmaker: falta permissão para editar.
+9. Limpar do histórico público o que entrou com dado de cliente (a Stefany disse que não precisa reescrever o histórico).

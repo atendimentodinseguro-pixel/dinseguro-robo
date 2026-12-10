@@ -17,3 +17,7 @@ Por isso, toda vez que a Stefany disser "salva isso", "anota", "regra nova", "nu
 3. Pode gravar também na memória e no projeto da conta, mas só isso não basta: a outra conta não vê.
 5. ⛔ ESTE REPOSITÓRIO É ABERTO PARA A INTERNET (Stefany 07/12: "para qualquer pessoa não quero aberto"). O que não é regra de atendimento sem dado de cliente (tabelas de comissão, relatórios, funil, decisões de negócio, estado da nuvem) vai para o repositório FECHADO `atendimentodinseguro-pixel/dinseguro-docs` (criado em 07/12/2026; as duas contas do Claude enxergam), nunca para cá.
 4. Sem permissão de gravar no GitHub nesta sessão → pedir o acesso ao repositório (add_repo com push) e, se não der, avisar a Stefany na hora que a regra ficou só nesta conta.
+
+## PASSAGEM SEMANAL ENTRE AS CONTAS (Stefany 09/12/2026 21:03)
+
+As duas contas do Claude se revezam no projeto toda semana, por causa do limite de tokens. Quem entrega reescreve `regras/PASSAGEM-ATUAL.md` (sem dado de cliente), faz commit + push e dá à Stefany o texto de abertura do chat novo, com os clientes em aberto. Quem recebe lê esse arquivo inteiro antes de agir e, se for assumir o agente da nuvem, troca a variável `AG_CONTA` na Cloudflare (1 = Claude 1, 2 = conta 2).
