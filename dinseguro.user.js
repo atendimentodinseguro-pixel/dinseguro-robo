@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Dinseguro - Digitação automática (Multicorban -> New Corban FACTA/C6/Qualibank, Quero Mais, Daycoval e BMG)
 // @namespace    dinseguro
-// @version      3.54
+// @version      3.55
 // @description  Carregador: busca sempre a versão mais nova do robô no GitHub (sem precisar atualizar o Tampermonkey).
 // @updateURL    https://raw.githubusercontent.com/atendimentodinseguro-pixel/dinseguro-robo/main/dinseguro.user.js
 // @downloadURL  https://raw.githubusercontent.com/atendimentodinseguro-pixel/dinseguro-robo/main/dinseguro.user.js
@@ -61,6 +61,7 @@
   // (web.whatsapp.com/send?phone=…) e confere os 8 últimos dígitos do cabeçalho antes de escrever.
   // Fila: GM 'wa_fila' (quem põe é a varredura do Botmaker). Depois de enviado, o Botmaker fecha a conversa vencida.
   if (location.host === 'web.whatsapp.com') {
+    // 3.55 (10/12 12:30): cópia embutida = WA 1.15 (aviso sai pelo ENVIO DIRETO, sem depender da tela — funciona com a aba do WhatsApp atrás das outras; a aba segura um Web Lock para o Chrome não pôr para dormir).
     // 3.54 (09/12 20:40): cópia embutida = WA 1.14 (contato salvo pelo nome; conferência do envio pelo último balão novo).
     // 3.46 (28/11 19:40): cópia embutida = WA 1.12 (o WhatsApp Web bloqueia o módulo baixado por CSP — vale SEMPRE a cópia embutida; avisos da Stefany + trava 'só avisos' no Chrome do atendimento).
     // 3.34 (17/11): cópia embutida = WA 1.5 (confere o próximo da fila durante a espera; pulado não gasta o tempo do envio).
@@ -70,7 +71,13 @@
     try { localStorage.setItem('dins_loader', JSON.stringify({ v: '3.34', t: Date.now() })); } catch (e) {}
     const UW = typeof unsafeWindow !== 'undefined' ? unsafeWindow : window;
     const embutido = () => {
-      // Dinseguro — envio da varredura pelo WhatsApp Web (módulo baixado do GitHub pelo carregador 3.28+). Versão WA: 1.14
+      // Dinseguro — envio da varredura pelo WhatsApp Web (módulo baixado do GitHub pelo carregador 3.28+). Versão WA: 1.15
+      // 1.15 / carregador 3.55 (Stefany 10/12 11:59 'aviso ainda vindo pelo template pago, deveria vir pelo WhatsApp web gratuito'): a aba do WhatsApp fica ATRÁS das outras e,
+      //      com a aba escondida, a tela do WhatsApp não desenha (o resultado da busca vem com o texto vazio, o clique não abre a conversa) e o Chrome freia as esperas (1 por minuto):
+      //      o aviso levava 9 min ou dava 'número não apareceu na busca' (era essa a causa dos 122 avisos de 06 a 09/12, não o contato salvo). Agora o AVISO sai pelo ENVIO DIRETO do próprio
+      //      WhatsApp Web (mesma função que a tela usa ao apertar Enviar), que não depende da tela: confere o número no WhatsApp, confere os 8 últimos dígitos e só dá como enviado com o OK do WhatsApp.
+      //      Se o envio direto não existir (WhatsApp mudou), segue pela tela como antes. Desliga: dinsWaDireto(0) no console da aba do WhatsApp. A varredura (não-aviso) continua pela tela.
+      //      Também: a aba segura um Web Lock (o Chrome não congela nem descarta aba com lock) e o aviso que já foi dado como vencido/tratado não é enviado depois.
       // 1.14 / carregador 3.54 (Stefany 09/12 20:10 'resolva tudo'): (a) contato salvo que aparece só pelo nome: resultado ÚNICO e estável (célula do contato) é aceito;
       //      (b) a conferência do balão dava 'sem balão' em mensagem que TINHA saído (3 clientes e os avisos da Stefany em 09/12): agora também vale o último balão NOSSO novo, sem reloginho.
       // 1.12 (Stefany 28/11 19:15): no Chrome do ATENDIMENTO este WhatsApp manda SÓ avisos (nunca a varredura). Reconhece o Chrome do atendimento
@@ -101,6 +108,32 @@
       const esp = ms => ESP_W ? ESP_W(ms) : new Promise(r => setTimeout(r, ms));
       const dig = s => String(s || '').replace(/\D/g, '');
       const chave = v => { const n = dig(v); return n.length >= 8 ? n.slice(-8) : ''; };
+      // 1.15: aba com Web Lock não é congelada nem descartada pela Economia de memória do Chrome (mesmo recurso do robô do Botmaker, 9.54)
+      try { if (navigator.locks && !window.__dinsWaLock115) { window.__dinsWaLock115 = 1; navigator.locks.request('dins_wa_viva_' + Math.random().toString(36).slice(2), () => new Promise(() => {})); } } catch (e) {}
+      // 1.15: ENVIO DIRETO do aviso (sem a tela). Devolve { ok: true } · { ok: false, antes: true, motivo } = nada saiu (pode seguir pela tela) · { ok: false, antes: false, motivo } = incerto (NÃO repetir)
+      const PW115 = (typeof unsafeWindow !== 'undefined') ? unsafeWindow : window;
+      const req115 = n => { try { return typeof PW115.require === 'function' ? PW115.require(n) : null; } catch (e) { return null; } };
+      const prazo115 = (p, ms, nome) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error(nome + ' sem resposta')), ms))]);
+      async function enviarDireto(numero, msg) {
+        const k = chave(numero); let chat = null, S = null;
+        try {
+          const Q = req115('WAWebQueryExistsJob'), A = req115('WAWebApiContact'), F = req115('WAWebFindChatAction'); S = req115('WAWebSendTextMsgChatAction');
+          if (!k || !Q || !F || !S || typeof Q.queryPhoneExists !== 'function' || typeof F.findOrCreateLatestChat !== 'function' || typeof S.sendTextMsgToChat !== 'function') return { ok: false, antes: true, motivo: 'envio direto não existe nesta versão do WhatsApp' };
+          const q = await prazo115(Q.queryPhoneExists('+' + dig(numero)), 90000, 'consulta do número');
+          if (!q || !q.wid) return { ok: false, antes: true, fora: true, motivo: 'número não está no WhatsApp' };
+          let pn = q.wid; if (String(q.wid.server || '') === 'lid') pn = (A && typeof A.getPhoneNumber === 'function') ? A.getPhoneNumber(q.wid) : null;
+          if (!pn || chave(pn.user) !== k) return { ok: false, antes: true, motivo: 'o número que o WhatsApp devolveu não confere com o pedido' };
+          const fc = await prazo115(F.findOrCreateLatestChat(q.wid), 90000, 'abertura da conversa'); chat = fc && (fc.chat || fc);
+          if (!chat || !chat.id || !chat.msgs) return { ok: false, antes: true, motivo: 'o WhatsApp não devolveu a conversa' };
+        } catch (e) { return { ok: false, antes: true, motivo: 'envio direto: ' + String((e && e.message) || e).slice(0, 80) }; }
+        const saiu = () => { try { const u = chat.msgs.last && chat.msgs.last(); return !!(u && u.id && u.id.fromMe && u.body === msg && +u.ack >= 1); } catch (e) { return false; } };
+        try {
+          const r = await prazo115(S.sendTextMsgToChat(chat, msg, {}), 150000, 'envio');
+          if ((r && r.messageSendResult === 'OK') || saiu()) return { ok: true };
+          return { ok: false, antes: false, motivo: 'o WhatsApp não confirmou o envio direto (' + String(r && r.messageSendResult).slice(0, 30) + ')' };
+        } catch (e) { if (saiu()) return { ok: true }; return { ok: false, antes: false, motivo: 'envio direto sem confirmação: ' + String((e && e.message) || e).slice(0, 80) }; }
+      }
+      try { PW115.dinsWaDireto = v => { if (v !== undefined) GM_setValue('wa_direto', v ? 1 : 0); return GM_getValue('wa_direto', 1); }; PW115.dinsWaDiretoTeste = (numero, msg) => enviarDireto(numero, msg); } catch (e) {}
       const primeiroNome = n => { const p = String(n || '').replace(/[^\p{L}\s'-]/gu, ' ').trim().split(/\s+/)[0] || ''; return p.length >= 3 ? p[0].toUpperCase() + p.slice(1).toLowerCase() : ''; };
       const texto = (caso, nome) => {
         const pn = primeiroNome(nome);
@@ -215,6 +248,16 @@
         ocupado = true;
         try {
           // conversa aberta pelo endereço (jeito antigo, só como reserva) já está na tela?
+          // 1.15: aviso → envio direto (não depende da tela; funciona com a aba atrás das outras)
+          if (alvo.caso === 'aviso' && GM_getValue('wa_direto', 1) !== 0 && String(alvo.texto || '').trim()) {
+            const d115 = await enviarDireto(numero, String(alvo.texto));
+            log(alvo.nome || alvo.hash.slice(0, 5), '→ direto:', d115.ok ? 'ok' : d115.motivo);
+            const at115 = fila().find(x => x.hash === alvo.hash && x.criado === alvo.criado);
+            if (d115.ok) { marca(alvo, { estado: 'enviado', quando: Date.now(), via: 'direto 1.15', motivo: (at115 && at115.estado !== 'pendente' && at115.motivo) ? 'saiu pelo WhatsApp Web (antes: ' + String(at115.motivo).slice(0, 60) + ')' : '' }); GM_setValue('wa_status', { t: Date.now(), m: 'ok ' + (alvo.nome || alvo.hash.slice(0, 5)) });
+              try { localStorage.setItem('dins_wa_ultimo', JSON.stringify({ nome: alvo.nome, caso: alvo.caso, hora: new Date().toLocaleTimeString('pt-BR').slice(0, 5) })); } catch (e) {} return; }
+            if (d115.fora || !d115.antes) { marca(alvo, { estado: 'erro', motivo: d115.motivo }); return; }
+            if (!at115 || at115.estado !== 'pendente') return;   // já foi dado como vencido/tratado enquanto tentava: não manda depois
+          }
           const abrindo = (() => { try { return JSON.parse(sessionStorage.getItem('dins_wa_abrindo') || 'null'); } catch (e) { return null; } })();
           let r = (abrindo && abrindo.hash === alvo.hash && caixaMsg()) ? 'aberta pelo endereço' : await abrirPeloMais(numero);
           log(alvo.nome || alvo.hash.slice(0, 5), '→', r);
@@ -290,7 +333,7 @@
       try { codigo = await pegarWa(WAURL('main') + '?t=' + Date.now()); } catch (e) {}   /* 3.50: sem api.github.com */
       if (codigo && /Dinseguro — envio da varredura/.test(codigo)) { GM_setValue('wa_cache', codigo); } else codigo = GM_getValue('wa_cache', '');
       if (codigo) { try { new Function('GM_getValue', 'GM_setValue', 'unsafeWindow', codigo)(GM_getValue, GM_setValue, UW); console.log('[Dinseguro] WhatsApp: módulo do GitHub', (codigo.match(/Versão WA: ([\d.]+)/) || [])[1]); try { localStorage.setItem('dins_wa_modulo', 'github ' + ((codigo.match(/Versão WA: ([\d.]+)/) || [])[1] || '')); } catch (e) {} return; } catch (e) { console.warn('[Dinseguro] WhatsApp: não deu para rodar o módulo baixado — uso a cópia embutida', e); } }
-      try { localStorage.setItem('dins_wa_modulo', 'embutido 1.14'); } catch (e) {}
+      try { localStorage.setItem('dins_wa_modulo', 'embutido 1.15'); } catch (e) {}
       embutido();
     })();
     return;   // no WhatsApp Web o robô principal não roda (não precisa)

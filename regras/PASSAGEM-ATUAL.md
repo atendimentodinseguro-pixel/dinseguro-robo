@@ -15,7 +15,7 @@ Sem nome, telefone, CPF nem número de proposta de cliente: este repositório é
 ## 2. Versões no ar na hora da passagem
 - Nuvem: commit `55114ad`, publicada 09/12 às 20:49. Batendo normal, sem falha nova.
 - Robô: `16.95` no GitHub; as abas estavam na `16.94` às 20:55 (pegam a nova sozinhas em cerca de 10 min; conferir `localStorage.dins_versao` em cada aba).
-- Carregador `3.54` com WhatsApp Web `1.14` (atualizado no Tampermonkey pela Stefany 09/12 20:34; `localStorage.dins_wa_modulo` = "embutido 1.14").
+- Carregador `3.55` com WhatsApp Web `1.15` publicado em 10/12 12:40 — **só vale depois que a Stefany clicar em Atualizar no Tampermonkey** (conferir `localStorage.dins_wa_modulo` = "embutido 1.15" na aba do WhatsApp; antes disso vale o 3.54/1.14 de 09/12).
 - Testes da nuvem: `cd nuvem && node --no-warnings teste_f2.mjs` → **920 certos · 18 errados**. Os 18 são antigos (S21, S27, S30, S31, S45, S48 e "simulação igual à do robô") e já falhavam antes de 07/12; mudança nova não pode aumentar esse número.
 
 ## 3. Como publicar
@@ -86,6 +86,8 @@ Sem nome, telefone, CPF nem número de proposta de cliente: este repositório é
 - Régua da fase final encerra sem alarme quando é benefício novo com aprovado enviado, quando o conteúdo foi pelo WhatsApp Web ou quando o cliente já foi acompanhado na outra conversa (`RFF_QUIETO`). "Benefício bloqueado durante o processo de concessão" = benefício novo, não pedido de desbloqueio.
 - Robô 16.95: pedido que a nuvem simulou em valor menor que o máximo é digitado nesse valor (antes ia no máximo da margem). A nuvem manda o prazo da simulação.
 - WhatsApp Web 1.14: contato salvo que aparece só pelo nome é aberto; a conferência do envio vale pelo último balão novo. Antes o robô mandava e registrava "não saiu".
+- **WhatsApp Web 1.15 (10/12): o AVISO sai pelo envio direto do WhatsApp Web, sem a tela.** Causa achada: a aba do WhatsApp fica atrás das outras e, escondida, a tela não desenha (resultado da busca com texto vazio, clique não abre a conversa) e o Chrome freia as esperas (1 por minuto) → "número não apareceu na busca" ou aviso com 9 min de atraso; aí a nuvem mandava o modelo pago (e às vezes chegavam os dois). Testado com a aba escondida: saiu em menos de 1 s. Chave de desligar: `dinsWaDireto(0)` no console da aba do WhatsApp. Teste: `node tools/teste_wa_115.mjs`. A varredura (não-aviso) continua pela tela e **só funciona com a aba do WhatsApp na frente**.
+- Nuvem 10/12: o aviso "a aba ROBO do Botmaker está fechada" saía de hora em hora com tudo funcionando — a nuvem cobrava o papel `tudo`, que não existe no padrão (ATENDIMENTO + FOLLOW-UP + VIGIA). Agora só cobra ATENDIMENTO e FOLLOW-UP (a ROBO substitui as duas).
 
 ## 7. Em aberto (sistema)
 1. Nada do que foi publicado em 09/12 depois das 20h foi visto com cliente real: só passou nos testes. Acompanhar o primeiro cliente em cada trava e conferir o registro (`log:zel`, `log:f2`).

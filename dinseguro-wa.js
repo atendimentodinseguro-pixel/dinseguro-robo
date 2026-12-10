@@ -1,8 +1,12 @@
-// Dinseguro — envio da varredura pelo WhatsApp Web (módulo baixado do GitHub pelo carregador 3.28+). Versão WA: 1.14
-// 1.14 (Stefany 09/12 20:10 'resolva tudo'): (a) número de CONTATO SALVO aparece na busca só pelo NOME (sem dígitos) e o robô dizia 'número não apareceu na busca'
-//      — 122 avisos para a Stefany falharam assim de 06 a 09/12; agora, resultado ÚNICO e estável na busca pelo número completo é aceito.
-//      (b) a conferência do balão dava 'sem balão' em mensagem que TINHA saído (3 clientes em 09/12, texto com prévia de link): agora também vale
-//      o último balão NOSSO novo na conversa (contagem antes/depois ou trecho do meio do texto), sem reloginho.
+// Dinseguro — envio da varredura pelo WhatsApp Web (módulo baixado do GitHub pelo carregador 3.28+). Versão WA: 1.15
+// 1.15 / carregador 3.55 (Stefany 10/12 11:59 'aviso ainda vindo pelo template pago, deveria vir pelo WhatsApp web gratuito'): a aba do WhatsApp fica ATRÁS das outras e,
+//      com a aba escondida, a tela do WhatsApp não desenha (o resultado da busca vem com o texto vazio, o clique não abre a conversa) e o Chrome freia as esperas (1 por minuto):
+//      o aviso levava 9 min ou dava 'número não apareceu na busca' (era essa a causa dos 122 avisos de 06 a 09/12, não o contato salvo). Agora o AVISO sai pelo ENVIO DIRETO do próprio
+//      WhatsApp Web (mesma função que a tela usa ao apertar Enviar), que não depende da tela: confere o número no WhatsApp, confere os 8 últimos dígitos e só dá como enviado com o OK do WhatsApp.
+//      Se o envio direto não existir (WhatsApp mudou), segue pela tela como antes. Desliga: dinsWaDireto(0) no console da aba do WhatsApp. A varredura (não-aviso) continua pela tela.
+//      Também: a aba segura um Web Lock (o Chrome não congela nem descarta aba com lock) e o aviso que já foi dado como vencido/tratado não é enviado depois.
+// 1.14 / carregador 3.54 (Stefany 09/12 20:10 'resolva tudo'): (a) contato salvo que aparece só pelo nome: resultado ÚNICO e estável (célula do contato) é aceito;
+//      (b) a conferência do balão dava 'sem balão' em mensagem que TINHA saído (3 clientes e os avisos da Stefany em 09/12): agora também vale o último balão NOSSO novo, sem reloginho.
 // 1.12 (Stefany 28/11 19:15): no Chrome do ATENDIMENTO este WhatsApp manda SÓ avisos (nunca a varredura). Reconhece o Chrome do atendimento
 //      pela marca 'aviso1324_dono' (só as abas de atendimento do Botmaker gravam) ou por GM 'wa_so_avisos' = 1; 'wa_so_avisos' = 0 força o modo normal.
 // 1.11 (Stefany 28/11 18:38, robô 13.24): AVISOS para a Stefany (caso 'aviso') saem na frente da varredura, das 7h às 22h todos os dias,
@@ -31,6 +35,32 @@ try { const w = new Worker(URL.createObjectURL(new Blob(['onmessage=e=>setTimeou
 const esp = ms => ESP_W ? ESP_W(ms) : new Promise(r => setTimeout(r, ms));
 const dig = s => String(s || '').replace(/\D/g, '');
 const chave = v => { const n = dig(v); return n.length >= 8 ? n.slice(-8) : ''; };
+// 1.15: aba com Web Lock não é congelada nem descartada pela Economia de memória do Chrome (mesmo recurso do robô do Botmaker, 9.54)
+try { if (navigator.locks && !window.__dinsWaLock115) { window.__dinsWaLock115 = 1; navigator.locks.request('dins_wa_viva_' + Math.random().toString(36).slice(2), () => new Promise(() => {})); } } catch (e) {}
+// 1.15: ENVIO DIRETO do aviso (sem a tela). Devolve { ok: true } · { ok: false, antes: true, motivo } = nada saiu (pode seguir pela tela) · { ok: false, antes: false, motivo } = incerto (NÃO repetir)
+const PW115 = (typeof unsafeWindow !== 'undefined') ? unsafeWindow : window;
+const req115 = n => { try { return typeof PW115.require === 'function' ? PW115.require(n) : null; } catch (e) { return null; } };
+const prazo115 = (p, ms, nome) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error(nome + ' sem resposta')), ms))]);
+async function enviarDireto(numero, msg) {
+  const k = chave(numero); let chat = null, S = null;
+  try {
+    const Q = req115('WAWebQueryExistsJob'), A = req115('WAWebApiContact'), F = req115('WAWebFindChatAction'); S = req115('WAWebSendTextMsgChatAction');
+    if (!k || !Q || !F || !S || typeof Q.queryPhoneExists !== 'function' || typeof F.findOrCreateLatestChat !== 'function' || typeof S.sendTextMsgToChat !== 'function') return { ok: false, antes: true, motivo: 'envio direto não existe nesta versão do WhatsApp' };
+    const q = await prazo115(Q.queryPhoneExists('+' + dig(numero)), 90000, 'consulta do número');
+    if (!q || !q.wid) return { ok: false, antes: true, fora: true, motivo: 'número não está no WhatsApp' };
+    let pn = q.wid; if (String(q.wid.server || '') === 'lid') pn = (A && typeof A.getPhoneNumber === 'function') ? A.getPhoneNumber(q.wid) : null;
+    if (!pn || chave(pn.user) !== k) return { ok: false, antes: true, motivo: 'o número que o WhatsApp devolveu não confere com o pedido' };
+    const fc = await prazo115(F.findOrCreateLatestChat(q.wid), 90000, 'abertura da conversa'); chat = fc && (fc.chat || fc);
+    if (!chat || !chat.id || !chat.msgs) return { ok: false, antes: true, motivo: 'o WhatsApp não devolveu a conversa' };
+  } catch (e) { return { ok: false, antes: true, motivo: 'envio direto: ' + String((e && e.message) || e).slice(0, 80) }; }
+  const saiu = () => { try { const u = chat.msgs.last && chat.msgs.last(); return !!(u && u.id && u.id.fromMe && u.body === msg && +u.ack >= 1); } catch (e) { return false; } };
+  try {
+    const r = await prazo115(S.sendTextMsgToChat(chat, msg, {}), 150000, 'envio');
+    if ((r && r.messageSendResult === 'OK') || saiu()) return { ok: true };
+    return { ok: false, antes: false, motivo: 'o WhatsApp não confirmou o envio direto (' + String(r && r.messageSendResult).slice(0, 30) + ')' };
+  } catch (e) { if (saiu()) return { ok: true }; return { ok: false, antes: false, motivo: 'envio direto sem confirmação: ' + String((e && e.message) || e).slice(0, 80) }; }
+}
+try { PW115.dinsWaDireto = v => { if (v !== undefined) GM_setValue('wa_direto', v ? 1 : 0); return GM_getValue('wa_direto', 1); }; PW115.dinsWaDiretoTeste = (numero, msg) => enviarDireto(numero, msg); } catch (e) {}
 const primeiroNome = n => { const p = String(n || '').replace(/[^\p{L}\s'-]/gu, ' ').trim().split(/\s+/)[0] || ''; return p.length >= 3 ? p[0].toUpperCase() + p.slice(1).toLowerCase() : ''; };
 const texto = (caso, nome) => {
   const pn = primeiroNome(nome);
@@ -78,7 +108,9 @@ async function abrirPeloMais(numero) {
   for (let i = 0; i < 10 && !campo; i++) {
     // 1.1: o campo da "Nova conversa" é o input "Pesquisar nome, número ou @nomedeusuário" (o outro é a busca da lista de conversas)
     campo = [...document.querySelectorAll('input, div[contenteditable="true"][role="textbox"]')].filter(vis)
-      .find(e => !e.closest('#main') && /n[úu]mero|number/i.test((e.getAttribute('aria-label') || '') + ' ' + (e.getAttribute('placeholder') || '')));
+      .find(e => !e.closest('#main') && /n[úu]mero|number/i.test((e.getAttribute('aria-label') || '') + ' ' + (e.getAttribute('placeholder') || '')))
+      /* 3.51 (Stefany 01/12 07:43 'fica digitando meu número e não chega'): o WhatsApp tirou o rótulo do campo da Nova conversa → o campo é o input visível fora da conversa que NÃO é a busca da lista */
+      || [...document.querySelectorAll('input')].filter(vis).find(e => !e.closest('#main') && !e.closest('#pane-side') && !/pesquisar ou come[çc]ar|search or start/i.test((e.getAttribute('aria-label') || '') + ' ' + (e.getAttribute('placeholder') || '')));
     if (!campo) await esp(500);
   }
   if (!campo) return 'sem campo de busca';
@@ -94,8 +126,14 @@ async function abrirPeloMais(numero) {
     if (!item && i >= 2) { const so = [...document.querySelectorAll('[role="button"][data-testid="cell-frame-container"]')].filter(vis).filter(e => !e.closest('#main') && !e.contains(campo) && String(e.innerText || '').trim().length > 0 && String(e.innerText || '').length < 80);
       if (so.length === 1) { if (unico114 === so[0]) item = so[0]; else unico114 = so[0]; } else unico114 = null; }
   }
+  // 3.47 (Stefany 30/11 15:28 'o WhatsApp está abrindo e fechando toda hora'): número salvo como CONTATO (ex.: o da Stefany aparece como 'Rômulo', sem os dígitos)
+  // não era reconhecido → o envio caía no send?phone=… e recarregava a página a cada aviso. Agora: buscando pelo número completo e vindo UM resultado só, é ele.
+  if (!item) { const pane = campo.closest('[role="application"], section, aside, div[tabindex], #app') || document; const cand = [...pane.querySelectorAll('[role="listitem"], [role="button"], [role="option"]')].filter(vis)
+      .filter(e => !e.closest('#main') && !e.contains(campo) && !campo.contains(e) && e.querySelector('img, [data-icon="default-user"], [data-icon*="default"]') && String(e.innerText || '').trim().length > 0 && String(e.innerText || '').length < 80 && !/novo grupo|nova comunidade|novo contato|new group|new community|new contact|liga[çc][ãa]o|contatos no whatsapp|transmiss|alcance clientes|broadcast|reach customers/i.test(e.innerText));   /* 3.51: as dicas 'Envie sua primeira transmissão' / 'Alcance clientes…' contavam como resultado e o contato salvo ('Rômulo') não era escolhido */
+    const uniq = cand.filter(e => !cand.some(o => o !== e && o.contains(e))); if (uniq.length === 1) item = uniq[0]; }
   if (!item) return 'número não apareceu na busca';
-  clicar(item);
+  /* 3.52 (Stefany 01/12 07:49, foto: 'Rômulo' aparecia na busca e ninguém clicava): no WhatsApp novo só o clique na CÉLULA (role=gridcell) abre a conversa — no listitem/button não acontece nada */
+  { const cel = (item.matches && item.matches('[role="gridcell"]')) ? item : (item.querySelector('[role="gridcell"]') || (item.closest && item.closest('[role="gridcell"]'))); ['mousedown', 'mouseup', 'click'].forEach(t => (cel || item).dispatchEvent(new MouseEvent(t, { bubbles: true, cancelable: true }))); await esp(1500); if (!caixaMsg()) clicar(item); }
   for (let i = 0; i < 20; i++) { await esp(700); if (caixaMsg() && (numeroCab() === k || !numeroCab())) return 'ok'; }
   return 'a conversa não abriu depois do clique';
 }
@@ -137,6 +175,16 @@ const tick = async () => {
   ocupado = true;
   try {
     // conversa aberta pelo endereço (jeito antigo, só como reserva) já está na tela?
+    // 1.15: aviso → envio direto (não depende da tela; funciona com a aba atrás das outras)
+    if (alvo.caso === 'aviso' && GM_getValue('wa_direto', 1) !== 0 && String(alvo.texto || '').trim()) {
+      const d115 = await enviarDireto(numero, String(alvo.texto));
+      log(alvo.nome || alvo.hash.slice(0, 5), '→ direto:', d115.ok ? 'ok' : d115.motivo);
+      const at115 = fila().find(x => x.hash === alvo.hash && x.criado === alvo.criado);
+      if (d115.ok) { marca(alvo, { estado: 'enviado', quando: Date.now(), via: 'direto 1.15', motivo: (at115 && at115.estado !== 'pendente' && at115.motivo) ? 'saiu pelo WhatsApp Web (antes: ' + String(at115.motivo).slice(0, 60) + ')' : '' }); GM_setValue('wa_status', { t: Date.now(), m: 'ok ' + (alvo.nome || alvo.hash.slice(0, 5)) });
+        try { localStorage.setItem('dins_wa_ultimo', JSON.stringify({ nome: alvo.nome, caso: alvo.caso, hora: new Date().toLocaleTimeString('pt-BR').slice(0, 5) })); } catch (e) {} return; }
+      if (d115.fora || !d115.antes) { marca(alvo, { estado: 'erro', motivo: d115.motivo }); return; }
+      if (!at115 || at115.estado !== 'pendente') return;   // já foi dado como vencido/tratado enquanto tentava: não manda depois
+    }
     const abrindo = (() => { try { return JSON.parse(sessionStorage.getItem('dins_wa_abrindo') || 'null'); } catch (e) { return null; } })();
     let r = (abrindo && abrindo.hash === alvo.hash && caixaMsg()) ? 'aberta pelo endereço' : await abrirPeloMais(numero);
     log(alvo.nome || alvo.hash.slice(0, 5), '→', r);
@@ -145,7 +193,7 @@ const tick = async () => {
       const tent = (alvo.tentAbrir || 0) + 1;
       const semNove = /^55\d{2}9\d{8}$/.test(dig(alvo.fone)) && tent === 1 && /não apareceu/.test(r);
       if (semNove) { marca(alvo, { tentAbrir: tent, foneAlt: dig(alvo.fone).replace(/^(55\d{2})9/, '$1') }); adia(20000); return; }
-      if (tent <= 2 && !(abrindo && abrindo.hash === alvo.hash)) {   // reserva: UMA vez pelo endereço
+      if (tent <= 2 && alvo.caso !== 'aviso' && !(abrindo && abrindo.hash === alvo.hash)) {   // reserva: UMA vez pelo endereço — 3.47: aviso NUNCA recarrega o WhatsApp
         marca(alvo, { tentAbrir: tent });
         sessionStorage.setItem('dins_wa_abrindo', JSON.stringify({ hash: alvo.hash, t: Date.now() }));
         location.href = 'https://web.whatsapp.com/send?phone=' + dig(alvo.fone); return;
