@@ -242,5 +242,5 @@ Só NMP: Consig360/BRB (tel). Só SRCC: Diga/Consig360, PagBank/Consig360.
 ---
 
 ## Falta / a decidir com a Stefany
-- Passar as mudanças da seção 0 para `regras/portabilidade-bancos.json` no GitHub (robô e agente leem de lá) — hoje o JSON está na versão 12.11.
+- ✅ Mudanças da seção 0 passadas para `regras/portabilidade-bancos.json` e `regras/PORTABILIDADE-REGRAS-BANCOS.md` em 10/12/2026.
 - Confirmar com o gerente a lista nova do Daycoval (igual à do Quero Mais) e o troco da Happy (5% ou 2%).

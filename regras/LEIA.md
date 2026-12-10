@@ -9,7 +9,7 @@ Cópia dos documentos `REGRAS-POR-SITUACAO-…` do projeto, feita em 03/12/2026 
 
 ## Regras dos bancos (ConsiGo / Cia do Crédito)
 
-- `REGRAS-OPERACIONAIS-INSS-BANCOS.md` (Stefany 09/12/2026): limites de idade × prazo × valor, portabilidade (versão 01.12.26), refinanciamento, invalidez (espécie 32), SRCC e Não Me Perturbe, e analfabeto, de todos os bancos. A seção 0 lista o que mudou na portabilidade em relação à versão de 12.11. ⚠ O `portabilidade-bancos.json` ainda está na versão de 12.11.
+- `REGRAS-OPERACIONAIS-INSS-BANCOS.md` (Stefany 09/12/2026): limites de idade × prazo × valor, portabilidade (versão 01.12.26), refinanciamento, invalidez (espécie 32), SRCC e Não Me Perturbe, e analfabeto, de todos os bancos. A seção 0 lista o que mudou na portabilidade em relação à versão de 12.11. O `portabilidade-bancos.json` foi atualizado para essa versão em 10/12/2026.
 
 ## ⛔ REGRA DE SALVAR (Stefany 07/12/2026: "tem como resolver esses casos para sempre subir")
 
