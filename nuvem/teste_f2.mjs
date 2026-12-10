@@ -1580,4 +1580,14 @@ const numL = v => +String(v || '').replace(/\./g, '').replace(',', '.') || 0;
   r = await chama(m, { fone: 'BMTESTE0000000000001', nome: 'Jose', motivo: 'pedido parado esperando o vigia: com_margem', plat: 'Botmaker (hash BMTESTE0000000000001)' }); T('ENC Botmaker: o cliente escreveu depois (API do Botmaker) → a marca acaba e chama', !r.enc && !marca(m, 'enc:BMTESTE0000000000001'), r);
   { m = mundo({ env: Object.assign({}, AGE, { F2_TODOS: '1', F3_DIGITA: '1', ZAP_NUVEM: '1' }) }); poe(m, FC, 'gente'); m.db.exec("UPDATE f2 SET t = t - 3600000"); await (await enc(m, { fone: FC, motivo: 'cliente recusou depois do contorno' })).json(); const a9 = ag(m); await W.f2Relogio(m.env); T('ENC pedido fechado sai do zelador: o relógio não retoma nem chama o agente', st(m, FC) === 'fim' && ag(m) === a9, { st: st(m, FC), d: ag(m) - a9 }); }
 }
+{ /* CEP no relógio (10/12/2026): a retomada 'cliente não mandou o CEP em 5 min → CEP padrão do DDD e redigita' (F2_CEPFIX, 09/12) nunca rodava — o contador do relógio era usado antes de nascer e o erro era engolido. */
+  const dig = m => m.M.nc.filter(x => x.t === 'digita'); H(10);
+  let m = mundo({ env: { F3_DIGITA: 'teste' } }); await cli(m, FT, '52998224725'); await cli(m, FT, '1'); const d0 = dig(m).length; let r = await m.linha(FT);
+  m.db.prepare("UPDATE f2 SET st = 'cep', t = ?2 WHERE fone = ?1").run(r.fone || FT, Date.now() - 6 * 60000); await W.f2Relogio(m.env); r = await m.linha(FT);
+  T('CEP pedido há 6 min e o cliente não mandou → o relógio usa o CEP padrão do DDD e redigita (antes ficava parado em cep)', d0 === 1 && r.st !== 'cep' && dig(m).length === d0 + 1 && String(((dig(m)[d0] || {}).body || {}).address && dig(m)[d0].body.address.zip_code || JSON.stringify((dig(m)[d0] || {}).body || {})).replace(/\D/g, '').includes('30110000'), { d0, st: r.st, n: dig(m).length, end: dig(m)[d0] && dig(m)[d0].body && dig(m)[d0].body.address });
+  m = mundo({ env: { F3_DIGITA: 'teste' } }); await cli(m, FT, '52998224725'); await cli(m, FT, '1'); r = await m.linha(FT); m.db.prepare("UPDATE f2 SET st = 'cep', t = ?2 WHERE fone = ?1").run(r.fone || FT, Date.now() - 2 * 60000); await W.f2Relogio(m.env); r = await m.linha(FT);
+  T('CEP pedido há 2 min → ainda espera o cliente', r.st === 'cep' && dig(m).length === 1, { st: r.st, n: dig(m).length });
+  m = mundo({ env: { F3_DIGITA: 'teste', F2_CEPFIX: '0' } }); await cli(m, FT, '52998224725'); await cli(m, FT, '1'); r = await m.linha(FT); m.db.prepare("UPDATE f2 SET st = 'cep', t = ?2 WHERE fone = ?1").run(r.fone || FT, Date.now() - 6 * 60000); await W.f2Relogio(m.env); r = await m.linha(FT);
+  T('CEP chave F2_CEPFIX = 0 → desligado', r.st === 'cep' && dig(m).length === 1, { st: r.st, n: dig(m).length });
+}
 console.log('\nRESULTADO:', ok, 'certos ·', ruim, 'errados'); process.exit(ruim ? 1 : 0);
