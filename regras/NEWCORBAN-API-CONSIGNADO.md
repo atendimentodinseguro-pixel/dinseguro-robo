@@ -67,6 +67,7 @@ Se a documentação e a prática divergirem, vale o que o banco respondeu na pr�
 - CPF diferente do simulado → 422 (`client.tax_id`).
 - **[prática] invalidez:** port na tabela INVAL e refin **nunca Esp** (o C6 pede "ajustar tabela"); Flex funciona; Normal a testar. Ver `C6-MANUAL-OPERACIONAL-INSS.md`.
 - **C6 não tem combo:** cada contrato é uma digitação (e um link).
+- **Refin do C6 pela API: só CLT (conferido 11/12).** O `simulate-refin` do C6 tem `covenant_group` com uma opção só, `clt` ("Neste banco, apenas contratos de Crédito do Trabalhador"). **Refin de contrato INSS do C6 não existe na API** → continua pelo robô no C6 Autorizador (`dinsC6Refin`). Refin INSS pela API existe no Quali e na FACTA (produto `refin`).
 
 ## 4. Happy Consig
 
