@@ -139,6 +139,7 @@
 | B494 | ⭐⭐ O LIMITE DAS 21H É SÓ PARA FOLLOW-UP: resposta, consulta de CPF, simulação, proposta e link de cliente que está esperando saem a qualquer hora (10/12) | 00-GERAIS, 01 |
 | B495 | ⭐⭐ CPF QUE O CLIENTE MANDOU NUNCA SE PERDE (Botmaker): CPF fora do padrão lido pelos dígitos; CPF trazido pelo robô ou pedido pelo agente é consultado; a nuvem procura o CPF já enviado antes de recomeçar a conversa (10/12) | 00-GERAIS, 02 |
 | B496 | ⭐⭐ BOTMAKER: não pedir CPF duas vezes (nem a quem já mandou) e a nuvem não recomeça a conversa quando o robô já mandou a simulação padrão ou pediu o CPF (10/12) | 00-GERAIS, 02 |
+| B497 | ⭐⭐ Robô parado: o aviso das 7h usa a batida do D1 e não falha mais (11/12) | 00-GERAIS, 10 |
 | B098 | - **Oferta de concorrente** ("parcela reduz depois", "cartão consignado aprovado") → alert… | 04 |
 | B099 | - **Cartão consignado pedido** → está suspenso pelo INSS; avisamos quando liberar. ⛔ Nunca… | 04 |
 | B100 | - **Quer valor acima da margem** → oferecer somar com familiar e empréstimo com veículo em… | 04 |
