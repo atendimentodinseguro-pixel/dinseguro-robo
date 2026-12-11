@@ -345,7 +345,7 @@ function portPacote(D, ofertas) { const peso = (D && D.pesoTroco != null) ? +D.p
 // ---------- item 8: PRÉVIA "a partir de" (sem ir ao banco) ----------
 // troco provável = valor presente da parcela na taxa do teto, descontado pelos meses até a 1ª parcela (Quali ~5 com a carência das tabelas; C6 ~2), × 0,985 (IOF e arredondamentos) − saldo.
 // Conferido com 3 casos reais de 10–11/12 (Quali 108x com saldo de 12 mil; C6 Flex com saldo de 42 mil; C6 Esp com saldo de 7 mil): a conta dá de 1% a 4% ABAIXO do banco — "o menor provável" (Stefany 11/12 11:08).
-const PORT_PREVIA_K = { QUALIBANK: 5, C6: 2 };
+const PORT_PREVIA_K = { QUALIBANK: 5, C6: 2, C6REFIN: 4 };   /* C6REFIN (Stefany 11/12 15:52): refin do C6 é gravado SEMPRE com carência de 90 dias (a que mais paga) → 1ª parcela ~4 meses depois. Conferido no caso real de 11/12: banco R$ 1.739, conta com 4 → R$ 1.719 (1% abaixo); com 2 dava R$ 1.811 e a oferta prometeu 1.800 */
 const PORT_QUALI_TABS = [[8000, [1.66, 1.68, 1.70, 1.72, 1.75, 1.78, 1.80, 1.83, 1.85]], [2000, [1.80, 1.83, 1.85]]];   // tabelas de port + refin do Quali por faixa de saldo (catálogo de 11/12); mudou o catálogo → atualizar aqui
 const portPreviaTroco = (c, taxa, banco) => { const i = (+taxa || 0) / 100; if (!(i > 0)) return null; return portN2(portVP(+c.parcelaAlvo || +c.parcela, i, PORT_N) / Math.pow(1 + i, PORT_PREVIA_K[banco] || 3) * 0.985 - (+c.quitacao || 0)); };
 function portPreviaContrato(D, c, com, RG, F, agora) { const out = { contrato: String(c.contrato), bancos: {}, recusas: {} };
@@ -372,7 +372,7 @@ async function portPrevia(D, cpfIn, opts) { opts = opts || {}; const t0 = D.agor
 // Troco abaixo de R$ 300 não se oferece (regra 84). A digitação do refin INSS do C6 continua pelo robô (a API do New Corban não tem — Stefany 11/12 12:18).
 const PORT_REFIN_PROPRIO = ['626', '336'];
 const PORT_REFIN_MIN = 300;
-function portRefinPrevia(c) { const n = Math.min(Math.max(+c.restantes || 0, 0), PORT_N), t = +c.taxa || 0; if (!(n > 0) || !(t > 0)) return null; const teto = Math.min(1.85, (n * t + (PORT_N - n) * 1.85) / PORT_N); const tr = portPreviaTroco(c, teto, 'C6'); if (tr == null || tr < PORT_REFIN_MIN) return null; return { contrato: String(c.contrato), troco: tr, taxa: Math.round(teto * 10000) / 10000, parcela: portN2(c.parcela), prazo: PORT_N }; }
+function portRefinPrevia(c) { const n = Math.min(Math.max(+c.restantes || 0, 0), PORT_N), t = +c.taxa || 0; if (!(n > 0) || !(t > 0)) return null; const teto = Math.min(1.85, (n * t + (PORT_N - n) * 1.85) / PORT_N); const tr = portPreviaTroco(c, teto, 'C6REFIN'); if (tr == null || tr < PORT_REFIN_MIN) return null; return { contrato: String(c.contrato), troco: tr, taxa: Math.round(teto * 10000) / 10000, parcela: portN2(c.parcela), prazo: PORT_N }; }
 // ---------- OFERTA COMPLETA: uma mensagem por opção + resumo (regra 13, Stefany 11/12 12:11–12:12) ----------
 const portCentena = v => Math.floor((+v || 0) / 100) * 100;
 const PORT_NUM = ['', '1️⃣', '2️⃣', '3️⃣', '4️⃣', '5️⃣', '6️⃣', '7️⃣', '8️⃣', '9️⃣'];

@@ -151,3 +151,9 @@ Na nuvem: o item 3 já é feito antes de simular (seção 5). Os itens 1, 2 e 4 
 
 **Chaves:** `PORT_DIGITA` = `anota` (padrão, regra B491: faz tudo menos mandar ao banco e avisa o que digitaria) · `1` digita de verdade · `0` desliga. `PORT_CORTE_LINK` (0,10). **Mensagem ao cliente não sai sozinha daqui:** o texto volta para quem pediu (agente) e fica no job — ligar o envio automático é o próximo passo, com o OK da Stefany.
 
+
+
+## 11/12/2026 15:52 — REFIN DO C6 SEMPRE COM CARÊNCIA DE 90 DIAS (Stefany)
+- O refin do C6 é gravado na tabela **com carência de 90 dias** (a que mais paga comissão).
+- A simulação da oferta (prévia) passa a contar a 1ª parcela ~4 meses depois (fator `C6REFIN: 4` em `PORT_PREVIA_K`). Conferido no caso real de 11/12: o banco liberou R$ 1.739; a conta antiga dava R$ 1.811 (a oferta prometeu "a partir de 1.800"); a nova dá R$ 1.719 ("a partir de 1.700", 1% abaixo).
+- A mensagem do link diz a data da 1ª parcela (com a carência) e quantos meses sem desconto.
