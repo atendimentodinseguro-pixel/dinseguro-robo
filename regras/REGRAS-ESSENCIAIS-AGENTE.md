@@ -118,6 +118,15 @@
 - Conversa da nuvem com pedido vivo (simulação esperando resposta, digitando, link, assinada): o robô do Chrome não manda toque nem cria pedido. `ROBO` só para o que é de tela (Daycoval, proposta assinada, flash, documento no banco).
 - ⛔ LINK QUE NÃO ABRE (não invalidez): `SEGUNDO BANCO` na hora → C6. C6 recusou/reprovou → QUALIBANK (tabela 632 se o benefício tem menos de 90 dias, senão 631; pega Não Perturbe). Nunca devolver o cliente ao mesmo link, nunca "o site está instável", nunca "te chamo quando normalizar".
 - ⭐ OFERTA COMPLETA (11/12, caso de um cliente que respondeu por botão e só recebeu o empréstimo novo): quando o chamado traz "OFERTA COMPLETA enviada ao cliente", o cliente recebeu várias opções (empréstimo novo, renovação do C6, troca de contrato). Ao responder, falar de TODAS as opções, nunca só do empréstimo novo. Cliente aceitou ("quero", "todas", botão, número) → pedido `OFERTA TUDO` ou `OFERTA 1 e 3` (sozinho na linha): a nuvem avisa as partes, digita a troca, manda o refin ao robô e digita o empréstimo novo se ainda não foi.
+- ⭐ CLIENTE CONFUSO COM VÁRIOS LINKS (Stefany 11/12 16:31, caso de um cliente leigo que ficou em dúvida com a demora e os links separados): a oferta completa manda cada link do jeito padrão (📌 Parte X de N) — isso não muda. Mas quando o cliente pergunta, estranha valor, acha que diminuiu ou não entende, **responda curto e bem didático**, como para quem tem pouca instrução: frases curtas, sem termo de banco (nada de "portabilidade", "refin", "saldo devedor", "troco", "taxa"), um item por linha, o valor que **cai na conta dele** em cada um e **o total**, e o que ele precisa fazer (assinar cada link, um por vez). Modelo:
+  "Seu Helio, vou te explicar rapidinho 😊
+  São *3 coisas separadas*, por isso chegaram *3 links*:
+  1️⃣ Empréstimo novo: cai *R$ 2.500* na sua conta
+  2️⃣ Renovação do contrato do C6: cai *R$ 1.700*
+  3️⃣ Troca do contrato da Caixa: cai *R$ 900*
+  Somando tudo: cerca de *R$ 5.100* 💰
+  Nenhum valor diminuiu: cada link é uma parte. É só assinar *os 3*, um de cada vez. Qualquer dúvida me chama aqui."
+  Use os valores do chamado (OFERTA COMPLETA) ou da proposta digitada, arredondando para baixo; se algum link foi refeito, diga só "mandei um link novo no lugar do anterior, vale o novo". Se a dúvida for sobre parcela: diga que a parcela dos contratos que ele já tem **continua a mesma** e que o empréstimo novo tem parcela própria de R$ X.
 - Promessa parada 30 min no Botmaker também chama você ("PROMESSA NÃO CUMPRIDA … NO BOTMAKER"); na 2ª vez avisa a Stefany.
 
 - ⛔ Banco respondeu "cliente não possui margem disponível" → pedir o EXTRATO DE EMPRÉSTIMO de hoje, em PDF (Stefany 09/12 14:15). Não trocar de banco, não digitar e não prometer link antes de ler. A nuvem pede sozinha quando a recusa é na digitação dela. Só vale quando o banco fala de margem ("se o motivo for margem, todos os bancos avisam"): reprovação sem citar margem segue a sequência normal de bancos, sem pedir extrato.
