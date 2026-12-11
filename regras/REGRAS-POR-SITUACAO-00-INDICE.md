@@ -133,6 +133,18 @@
 | B488 | ⭐⭐ JANELA DE 24 H NÃO FECHA CALADA COM PENDÊNCIA NOSSA: nota com PENDENTE ou "STEFANY:" depois da última mensagem do cliente → aviso à Stefany e conversa aberta até 48 h (10/12) | 09, 10 |
 | B489 | ⭐ BANCO AINDA SIMULANDO NÃO É RECUSA: ao refazer o pedido a nuvem espera mais uma vez antes de devolver ao agente (10/12) | 04, 10 |
 | B490 | ⭐⭐ LINK DE PROPOSTA DIGITADA PELO ROBÔ: não saiu em 5 min → a nuvem pega no New Corban e manda (C6 que nasce em "análise documental" com o link pronto) (10/12) | 05, 06, 10 |
+| B491 | ⭐⭐ TODA TRAVA OU REDE NOVA NASCE EM "SÓ ANOTA" POR 1 DIA antes de agir sobre cliente (chave com 3 posições: 0, anota, 1) (10/12) | 00-GERAIS, 10 |
+| B492 | ⭐⭐ PUBLICAÇÃO UMA VEZ POR DIA, ÀS 21H (nuvem e robô); de dia o trabalho fica em ramo próprio, nunca no main; exceção só para emergência com cliente parado (10/12) | 00-GERAIS, 10 |
+| B493 | ⭐ PAINÉIS E DOCUMENTOS: sem CPF completo, conta, link de proposta, senha ou chave; só leitura; ideia em 3–4 linhas e OK antes de painel novo; sem painel de funil nem do Daycoval (10/12) | 00-GERAIS, 10 |
+| B494 | ⭐⭐ O LIMITE DAS 21H É SÓ PARA FOLLOW-UP: resposta, consulta de CPF, simulação, proposta e link de cliente que está esperando saem a qualquer hora (10/12) | 00-GERAIS, 01 |
+| B495 | ⭐⭐ CPF QUE O CLIENTE MANDOU NUNCA SE PERDE (Botmaker): CPF fora do padrão lido pelos dígitos; CPF trazido pelo robô ou pedido pelo agente é consultado; a nuvem procura o CPF já enviado antes de recomeçar a conversa (10/12) | 00-GERAIS, 02 |
+| B496 | ⭐⭐ BOTMAKER: não pedir CPF duas vezes (nem a quem já mandou) e a nuvem não recomeça a conversa quando o robô já mandou a simulação padrão ou pediu o CPF (10/12) | 00-GERAIS, 02 |
+| B497 | ⭐⭐ Robô parado: o aviso das 7h usa a batida do D1 e não falha mais (11/12) | 00-GERAIS, 10 |
+| B498 | ⭐⭐ Toque do link de novo na manhã seguinte quando o cliente conversou depois do toque (11/12) | 00-GERAIS, 06, 09 |
+| B499 | ⭐⭐ "Te aviso" de ontem não segura o follow-up de hoje; retorno marcado sai na hora (11/12) | 00-GERAIS, 09, 12 |
+| B500 | ⭐⭐ Cliente pode mudar de ideia sobre o valor: proposta só esperando assinatura não impede digitar outra de valor diferente (11/12) | 00-GERAIS, 04, 05 |
+| B501 | ⭐⭐ Aviso de promessa não cumprida no Botmaker só quando faz sentido; 1 aviso por cliente (11/12) | 00-GERAIS, 10 |
+| B502 | ⭐⭐ Janela aberta no Botmaker: a mensagem vai pelo Botmaker, não pelo WhatsApp Web (11/12) | 00-GERAIS, 07, 10 |
 | B098 | - **Oferta de concorrente** ("parcela reduz depois", "cartão consignado aprovado") → alert… | 04 |
 | B099 | - **Cartão consignado pedido** → está suspenso pelo INSS; avisamos quando liberar. ⛔ Nunca… | 04 |
 | B100 | - **Quer valor acima da margem** → oferecer somar com familiar e empréstimo com veículo em… | 04 |

@@ -3,7 +3,7 @@ process.env.TZ = 'America/Sao_Paulo';
 import { DatabaseSync } from 'node:sqlite';
 import fs from 'node:fs';
 const SRC = process.argv[2] || new URL('./worker.js', import.meta.url).pathname, CORE = process.argv[3] || new URL('../dinseguro-core.js', import.meta.url).pathname;   // uso: node --no-warnings nuvem/teste_f2.mjs
-let src = fs.readFileSync(SRC, 'utf8').replace('export default {', 'const WORKER8 = {') + '\nexport { repLink, bmPortLink, f2NcSimulaPac, f2Conversa, f2Calc, f2Le, f2Texto, f2TextoLink, f2Sim, f2Resposta, f2Relogio, f2Pega, f2Poe, f2Flash, f2ContaOk, f2Escolhe, trata, f1Tri, horaBR, f2Dia9, mcLer, mcConta, f2HoraDita, F2_DEPOIS, f2ContaSeq, mcParaFicha, f2UfCep, f2Solto, f2Valor, agRelogio, agFaz, agEncerra, encVale, avisaNtfy, avWebVarre, pecasFalta, pecasConfere, docAviso, docVarre, docNum, docRes, docArqs, linkManha, lkmD0, zjRelogio, zjDecide, zjCli, c6Linha, c6Vigia, f2VideoVigia, f2AssVigia, bmPendentes, bmPoll, bmFaxina, bmAssume, cliqueReg, rondaChave, rondaRepDecide, rondaRep, acRetData, acAprovado, ncWhHmac, ncWhAssinaOk, f2Banco, f2BancoVelho, reguaAcha, reguaLe, reguaValida, REGUA_PADRAO, f2Q5, robConfere, robDono, zapVivo, f2ContaSis, zelUm, F1_AG_RE, dcyAtiva, agNum, f2MargMcMenor, DESF_RE, desfSemPerg, feriadoNac, f2DesfSem, evoFase, rffRoda, anuWaVarre, fcLer, PORT_BANCOS, portTabLe, portTeto, portMaxBanco, portElegivel, portCandidatas, portSimula, portTexto, portFila, portRegrasValida, portLeSim, portVP, portTaxaDe, portSaldo, portMcLe, portCtK, portFam, portPortDaFam, portFaixa, portTetoC6, portTaxaPort, portKDe, portPondC6, portGrp, portRg, portTrocoMin, portIdade, portFacta, comValida, comDif, comGrava, comConta, PORT_CAT, PORT_REGRAS_PADRAO, f2NcSimula, f2QNome, f2QEscolhe, f2QFamDe, F2_QPAD, f2QVer, f2QZera };\nexport const nuvemPadrao = { fetch: (...a) => WORKER8.fetch(...a) };\n';
+let src = fs.readFileSync(SRC, 'utf8').replace('export default {', 'const WORKER8 = {') + '\nexport { bmChatFone, bmSemRespVarre, confereBatida, repLink, bmPortLink, f2NcSimulaPac, f2Conversa, f2Calc, f2Le, f2Texto, f2TextoLink, f2Sim, f2Resposta, f2Relogio, f2Pega, f2Poe, f2Flash, f2ContaOk, f2Escolhe, trata, f1Tri, horaBR, f2Dia9, mcLer, mcConta, f2HoraDita, F2_DEPOIS, f2ContaSeq, mcParaFicha, f2UfCep, f2Solto, f2Valor, agRelogio, agFaz, agEncerra, encVale, avisaNtfy, avWebVarre, pecasFalta, pecasConfere, docAviso, docVarre, docNum, docRes, docArqs, linkManha, lkmD0, zjRelogio, zjDecide, zjCli, c6Linha, c6Vigia, f2VideoVigia, f2AssVigia, bmPendentes, bmPoll, bmFaxina, bmAssume, cpfSolto, cliqueReg, rondaChave, rondaRepDecide, rondaRep, acRetData, acAprovado, ncWhHmac, ncWhAssinaOk, f2Banco, f2BancoVelho, reguaAcha, reguaLe, reguaValida, REGUA_PADRAO, f2Q5, robConfere, robDono, zapVivo, f2ContaSis, zelUm, F1_AG_RE, dcyAtiva, agNum, f2MargMcMenor, DESF_RE, desfSemPerg, feriadoNac, f2DesfSem, evoFase, rffRoda, anuWaVarre, fcLer, PORT_BANCOS, portTabLe, portTeto, portMaxBanco, portElegivel, portCandidatas, portSimula, portTexto, portFila, portRegrasValida, portLeSim, portVP, portTaxaDe, portSaldo, portMcLe, portCtK, comValida, comDif, comGrava, comConta, PORT_CAT, PORT_REGRAS_PADRAO, f2NcSimula, f2QNome, f2QEscolhe, f2QFamDe, F2_QPAD, f2QVer, f2QZera, portFam, portPortDaFam, portFaixa, portTetoC6, portTaxaPort, portKDe, portPondC6, portGrp, portRg, portTrocoMin, portIdade, portFacta };\nexport const nuvemPadrao = { fetch: (...a) => WORKER8.fetch(...a) };\n';
 { const h1 = 'const f2HoraDe = t => (new Date(t - 3 * 3600000)).getUTCHours();'; if (!src.includes(h1)) throw new Error('f2HoraDe mudou'); src = src.replace(h1, 'const f2HoraDe = t => globalThis.__hBR == null ? (new Date(t - 3 * 3600000)).getUTCHours() : (((Math.floor((globalThis.__hBR * 60 + new Date().getUTCMinutes() + (t - Date.now()) / 60000) / 60)) % 24) + 24) % 24;'); }
 { const h0 = 'const horaBR = () => (new Date().getUTCHours() + 21) % 24;'; if (!src.includes(h0)) throw new Error('horaBR mudou'); src = src.replace(h0, 'const horaBR = () => globalThis.__hBR ?? ((new Date().getUTCHours() + 21) % 24);'); }
 globalThis.__dBR = 3;   /* dia útil fixo (quarta) para os cenários; B468 testa o fim de semana à parte */
@@ -1468,6 +1468,38 @@ const numL = v => +String(v || '').replace(/\./g, '').replace(',', '.') || 0;
   m = mundo({ env: { ZEL_PROM_ACOLHE: '0' } }); zdb(m); m.M.convExtra = { stageId: SIM, cardId: 'c'.repeat(24), sessionId: 'sid1' }; m.M.msgs.push(msg('usuario', 'Clique Aqui', 160), msg('atendente', 'Valor na conta: R$ 24.849,95 em 108x', 159), msg('atendente', 'me envie por favor o seu CPF', 158), msg('atendente', AC, 140)); await W.zelUm(m.env, { fone: F1, sid: 'sid1', v: '{}' });
   T('ZEL_PROM_ACOLHE = 0 → como antes', S9(m).promN === 1, S9(m));
 }
+{ console.log('B502 — a conversa do Botmaker é achada pelo pedido do cliente quando a API não acha pelo telefone (caso Salvador, 11/12)');
+  const F9 = '5562988887777', HB = 'ABCDEFGHIJ0123456789';
+  const prep = env => { const m = mundo({ env: Object.assign({ BM_NUVEM: '1', BM_TOKEN: 'tk' }, env) }); m.db.prepare('INSERT OR REPLACE INTO f2 (fone, st, t, v) VALUES (?, ?, ?, ?)').run(F9, 'ass', Date.now(), JSON.stringify({ st: 'ass', fone: F9, conv: 'bm:' + HB })); return m; };
+  T('B502 pedido com a conversa do Botmaker → acha a conversa sem a API', (await W.bmChatFone(prep({}).env, F9)) === HB);
+  T('B502 telefone sem o 9 também acha', (await W.bmChatFone(prep({}).env, '556288887777')) === HB);
+  T('B502 BM_FONE_D1 = 0 → como antes (só a API)', (await W.bmChatFone(prep({ BM_FONE_D1: '0' }).env, F9)) !== HB);
+}
+{ console.log('B501 — promessa no Botmaker: resposta final (sem margem, benefício) conta como entregue (avisos de 11/12)');
+  H(10); const HB = 'BMTESTE0000000000001', F1 = '5511988887777';
+  const it = (from, tx, min) => ({ from, creationTime: new Date(Date.now() - min * 60000).toISOString(), content: { text: tx } });
+  const PR = 'Recebi, Jose! 😊 Já estou vendo quanto o seu benefício libera. Em instantes te mando a simulação 🙏';
+  const NEG = 'Desculpe a mensagem anterior 🙏 Conferi pelo seu CPF e, por enquanto, o seu benefício não tem margem para um novo empréstimo. Assim que liberar te chamo aqui.';
+  const roda = async (env, itens) => { const m = mundo({ env: Object.assign({ BM_NUVEM: '1', BM_TOKEN: 'tk', AVISO_WEB: '0', AG_URL: 'https://api.anthropic.com/v1/claude_code/routines/trig_01TESTEabc/fire', AG_TOKEN: 'sk-ant-oat01-token-de-mentira-0123456789' }, env) }); m.db.exec('CREATE TABLE IF NOT EXISTS bmsr (h TEXT PRIMARY KEY, fone TEXT, nome TEXT, lu INTEGER, chamado INTEGER, n INTEGER)'); m.db.prepare('INSERT INTO bmsr (h, fone, nome, lu, chamado, n) VALUES (?, ?, ?, ?, 0, 0)').run(HB, F1, 'Jose', Date.now() - 95 * 60000); m.M.bm = { env: [], int: [], it: itens }; await W.bmSemRespVarre(m.env); return (m.M.ag || []).filter(x => /PROMESSA/.test(JSON.stringify(x.body || x))).length; };
+  T('B501 promessa e depois resposta de sem margem → não é promessa parada (agente não é chamado)', (await roda({}, [it('user', '52998224725', 95), it('bot', PR, 94), it('bot', NEG, 85)])) === 0);
+  T('B501 a própria resposta final ("conferi pelo seu CPF… assim que liberar te chamo") não vira promessa', (await roda({}, [it('user', '52998224725', 95), it('bot', NEG, 90)])) === 0);
+  T('B501 promessa sem nada depois (60 min) → continua chamando o agente', (await roda({}, [it('user', '52998224725', 95), it('bot', PR, 60)])) === 1);
+  T('B501 BM_PROM_FIM = 0 → como antes (sem margem depois da promessa ainda conta como promessa)', (await roda({ BM_PROM_FIM: '0' }, [it('user', '52998224725', 95), it('bot', PR, 94), it('bot', NEG, 85)])) === 1);
+}
+{ console.log('B499 — "te aviso" de ontem não segura o toque de hoje; retorno marcado para amanhã às X h sai às X h (caso de 11/12, final 9610)');
+  const SIM = '6b0b477be2fe0358135f1ea3', F1 = '5511988887777';
+  const msg = (autor, txt, minAtras) => ({ autor, createdAt: new Date(Date.now() - minAtras * 60000).toISOString(), mensagem: { type: 'text', mensagem: txt } });
+  const brt = new Date(Date.now() - 3 * 3600000); const mO = Math.max(brt.getUTCHours() * 60 + brt.getUTCMinutes() + 60, 370);
+  const ULT = 'Tranquilo, Nelson, olha com calma 🙏 Só te aviso com carinho que o valor de hoje eu não consigo garantir por muito tempo. Te chamo amanhã às 10h ou às 11h, qual fica melhor?';
+  const roda = async (env, hora, ult) => { H(hora); const m = mundo({ env }); m.db.exec('CREATE TABLE IF NOT EXISTS zel (fone TEXT PRIMARY KEY, sid TEXT, t INTEGER, chk INTEGER, v TEXT)'); m.db.prepare('INSERT OR REPLACE INTO zel (fone, sid, t, chk, v) VALUES (?, ?, ?, ?, ?)').run(F1, 'sid1', Date.now(), 0, '{}'); m.M.convExtra = { stageId: SIM, cardId: 'c'.repeat(24), sessionId: 'sid1' }; m.M.msgs.push(msg('atendente', 'Valor na conta: R$ 3.393,48 em 108x', mO + 60), msg('usuario', 'vou ver', mO + 1), msg('atendente', ult || ULT, mO)); await W.zelUm(m.env, { fone: F1, sid: 'sid1', v: '{}' }); return m.M.msgs.filter(x => x.para && /Passando para saber/.test(String((x.mensagem || {}).mensagem || ''))).length; };
+  if (mO < 1400) {
+    T('B499 retorno marcado para amanhã às 10h: às 9h ainda não manda', (await roda({}, 9)) === 0);
+    T('B499 … às 10h o toque sai', (await roda({}, 10)) === 1);
+    T('B499 "te aviso" de ontem sem hora marcada → o toque da manhã sai (não fica segurado)', (await roda({}, 9, 'Tranquilo, olha com calma 🙏 Qualquer coisa te aviso por aqui.')) === 1);
+    T('B499 ZEL_ONTEM_RE = 0 → como antes (sem toque)', (await roda({ ZEL_ONTEM_RE: '0' }, 10)) === 0);
+  }
+  H(10);
+}
 { console.log('RÉGUA DA FASE FINAL: fim sem alarme e benefício novo (09/12 20:55)');
   H(10); const F1 = '5511988887777', K = 'rff:' + F1;
   const fa = W.evoFase('Benefício bloqueado durante o processo de concessão'), fb = W.evoFase('266 - BENEFICIO BLOQUEADO PARA EMPRESTIMO'), fc = W.evoFase('AGUARDANDO ANUENCIA');
@@ -1962,7 +1994,7 @@ const numL = v => +String(v || '').replace(/\./g, '').replace(',', '.') || 0;
   H(10); m = await novo({ ped: { tLink: ag - 30 * 3600000 + 60000 }, msgs: conv(ag - 30 * 3600000, ag - 30 * 3600000 + 60000) }); if (ag - 30 * 3600000 + 60000 < d0) { n = await W.linkManha(m.env, 1); const P = pega(m); T('LKM janela de 24 h fechada → não manda texto livre; fica registrado', n === 0 && toques(m) === 0 && P.tqM === -4 && /janela/.test(P.tqMv), { n, P: { a: P.tqM, b: P.tqMv } }); }
   if (!cedo && !tarde) { H(19); const tC = d0 + 3600000; m = await novo({ ped: { tLink: tC + 60000 }, msgs: conv(tC, tC + 60000) }); n = await W.linkManha(m.env, 1); T('LKM véspera: link de hoje, janela fecha antes das 8h15 de amanhã, 18h–21h → o toque sai hoje', n === 1 && toques(m) === 1 && /Boa noite, Jose/.test(JSON.stringify(m.M.msgs)), { n, t: toques(m) });
     if (ag - d0 > 9 * 3600000) { const tC2 = d0 + 9 * 3600000 - 60000; m = await novo({ ped: { tLink: tC2 + 30000 }, msgs: conv(tC2, tC2 + 30000) }); n = await W.linkManha(m.env, 1); T('LKM véspera: a janela só fecha depois das 8h15 de amanhã → espera a manhã', n === 0 && toques(m) === 0, { n }); } }
-  H(10); T('LKM o zelador não repete quem já recebeu pelo pedido (trava no código)', /if \(PL && \+PL\.tqM > 0 && String\(env\.LINK_MANHA/.test(fs.readFileSync(SRC, 'utf8'))); }
+  H(10); T('LKM o zelador não repete quem já recebeu pelo pedido (trava no código)', /if \(PL && \+PL\.tqM > 0 && (!\(reL2 && \+PL\.tqM < tU\) && )?String\(env\.LINK_MANHA/.test(fs.readFileSync(SRC, 'utf8'))); }
 // ---------- QDIN. Qualibank no Novo INSS sem código fixo (10/12/2026, Stefany 13:57 'sim') ----------
 { // catálogo de verdade do New Corban em 10/12 (só nome, código e posição das tabelas de Margem Livre da Quali que estão ativas)
   const CAT = () => [[631, '000631 Novo 108x 1,85%', 60762000], [611, '000611 Novo 108x 1,85%', 60747000], [448, '000448 Novo 108x 1,75%', 60742000], [632, '000632 Entrante 108x 1,85%', 60766000], [612, '000612 Entrante 108x 1,85%', 60748000], [451, '000451 Entrante 108x 1,75%', 60730000],
@@ -2149,6 +2181,11 @@ const numL = v => +String(v || '').replace(/\./g, '').replace(',', '.') || 0;
     T('ZEL_PAG = 0 → como antes (só as 10 últimas linhas: nada sai)', toque(m).length === 0, toque(m).length);
     m = novo({}, { st: LK }); await roda(m);
     T('SEMTRAT2 pedido repassado ao robô, sem link na nuvem → toque com o link da proposta do New Corban, sem agente', toque(m).length === 1 && tx(toque(m)[0]).includes(LKP) && !(m.M.ag || []).length, { tq: toque(m).map(tx), ag: (m.M.ag || []).length });
+    { const re = async (env, cliDepois) => { const m = novo(env, { st: LK }); m.M.msgs.length = 0; m.M.msgs.push(msg('atendente', 'Prontinho! É só confirmar pelo celular 👇 ' + LKP, mO + 1500), msg('bot', 'Bom dia, Maria! 😊 A sua proposta de *R$ 1.234,56* continua pronta 👇 ' + LKP, mO + 130)); if (cliDepois) m.M.msgs.push(msg('usuario', 'como é o pagamento? é descontado?', mO + 60)); m.M.msgs.push(msg('atendente', 'Sim, a parcela sai direto do benefício 😊', mO)); m.db.prepare('UPDATE zel SET v = ? WHERE fone = ?').run(JSON.stringify({ l2: Date.now() - (mO + 130) * 60000 }), F1); const n0 = toque(m).length; await roda(m); return [m, toque(m).length - n0]; };
+      let [m1, d1] = await re({}, 1); T('B498 cliente respondeu DEPOIS do toque do link de ontem e hoje ninguém falou → o toque do link sai de novo hoje de manhã', d1 === 1 && S9(m1).l2 > Date.now() - 60000, { d1, S: S9(m1) });
+      await roda(m1); T('B498 … 1 toque só', toque(m1).length === 1, toque(m1).length);
+      [m1, d1] = await re({}, 0); T('B498 cliente NÃO escreveu depois do toque → não repete (a régua do link acaba como antes)', d1 === 0, { d1, S: S9(m1) });
+      [m1, d1] = await re({ ZEL_LINK_RE: '0' }, 1); T('B498 ZEL_LINK_RE = 0 → como antes (sem toque)', d1 === 0, { d1 }); }
     m = novo({ ZEL_LINKNC: '0' }, { st: LK }); await roda(m);
     T('ZEL_LINKNC = 0 → como antes (chama o agente)', toque(m).length === 0 && (m.M.ag || []).some(x => /FOLLOW-UP DO LINK/.test(JSON.stringify(x.body))), { tq: toque(m).length, ag: (m.M.ag || []).length });
     m = novo({}, { st: LK, props: [prop('awaiting_formalization', '900000001'), prop('awaiting_formalization', '900000002')] }); await roda(m);
@@ -2218,5 +2255,62 @@ const numL = v => +String(v || '').replace(/\./g, '').replace(',', '.') || 0;
   m = novo({}, [prop('awaiting_formalization', 15)]); { const v = JSON.stringify({ t: Date.now(), tl: Date.now(), p: { '900000001': { s: 'AND', a: 'PENDENTE DOCUMENTOS' } } }); m.kv.set('c6_esteira', v); m.db.prepare("INSERT OR REPLACE INTO kv (k, v, exp) VALUES ('c6_esteira', ?, ?)").run(v, Date.now() + 864e5); } await W.repLink(m.env); T('REPLINK C6 que o Autorizador mostra PENDENTE DOCUMENTOS (já assinou) → não manda o link', links(m).length === 0 && P9(m).rlk === -4, P9(m));
   m = novo({ REP_LINK: '0' }, [prop('awaiting_formalization', 15)]); await W.repLink(m.env); T('REP_LINK = 0 → como antes', links(m).length === 0 && P9(m).__st === 'repassado', P9(m));
   H(22); m = novo({}, [prop('awaiting_formalization', 15)]); await W.repLink(m.env); T('REPLINK depois das 21h → nada', links(m).length === 0, links(m).length); H(10);
+}
+{ console.log('B495 — CPF do Botmaker escrito fora do padrão · CPF entregue a conversa que já é da nuvem · CONSULTAR CPF do agente numa conversa do Botmaker (caso de 10/12 20:48)'); H(10);
+  const H1 = 'BMTESTE0000000000001'; const sim = B => B.env.some(b => /Novo Cr|Valor na conta/.test(JSON.stringify(b)));
+  const msg = (tx, min) => ({ from: 'user', creationTime: new Date(Date.now() - (min || 0) * 60000).toISOString(), content: { text: tx } });
+  const novo = (env, it) => { const m = mundo({ env: Object.assign({ BM_NUVEM: 'teste', BM_TOKEN: 'tk' }, env || {}), bmFone: FT }); m.M.bm = { env: [], int: [], it: it || [] }; return m; };
+  const dona = async m => { await W.bmPoll(m.env); m.db.prepare("INSERT OR REPLACE INTO kv (k, v, exp) VALUES ('bm_donos', ?, ?)").run(JSON.stringify({ [H1]: Date.now() }), Date.now() + 864e5); };
+  T('B495 cpfSolto lê traço baixo, barra e espaço e confere os dígitos', W.cpfSolto('meu cpf 529_982-247-25 ok') === '52998224725' && W.cpfSolto('529 982 247/25') === '52998224725' && W.cpfSolto('529_982-247-26') === '' && W.cpfSolto('telefone 16 99410-4664') === '' && W.cpfSolto('5299822472500') === '', [W.cpfSolto('529_982-247-25'), W.cpfSolto('529_982-247-26')]);
+  let m = novo({}, [msg('529_982-247-25')]); await W.bmPoll(m.env);
+  T('B495 CPF com traço baixo na volta de 1 min → a nuvem assume, cala o bot e simula', m.M.bm.int.some(x => x.intentIdOrName === 'silenciar_bot_robo') && sim(m.M.bm), m.M.bm.env.map(b => JSON.stringify(b).slice(0, 70)));
+  m = novo({ BM_CPFSOLTO: '0' }, [msg('529_982-247-25')]); await W.bmPoll(m.env);
+  T('B495 BM_CPFSOLTO = 0 → como antes (não lê)', !m.M.bm.env.length && !m.M.bm.int.length, m.M.bm.env.length);
+  m = novo({}, [msg('529_982-247-26')]); await W.bmPoll(m.env);
+  T('B495 número fora do padrão com dígito errado → não é CPF, a nuvem não assume', !m.M.bm.env.length && !m.M.bm.int.length, m.M.bm.env.length);
+  m = novo({}, [msg('button-click', 5)]); await dona(m);
+  let r = await W.bmAssume(m.env, { h: H1, cpf: '52998224725' });
+  T('B495 conversa já é da nuvem e ela não tem o CPF: o robô traz o CPF → a nuvem consulta e simula', r.ok === 1 && /CPF entregue/.test(String(r.motivo)) && sim(m.M.bm), { r, n: m.M.bm.env.map(b => JSON.stringify(b).slice(0, 70)) });
+  let n = m.M.bm.env.length; r = await W.bmAssume(m.env, { h: H1, cpf: '52998224725' });
+  T('B495 aviso repetido do mesmo CPF → não consulta de novo', r.ok === 1 && m.M.bm.env.length === n, { r, a: m.M.bm.env.length - n });
+  m = novo({ BM_CPFDONA: '0' }, [msg('button-click', 5)]); await dona(m); r = await W.bmAssume(m.env, { h: H1, cpf: '52998224725' });
+  T('B495 BM_CPFDONA = 0 → como antes ("já era da nuvem", sem consulta)', r.ok === 1 && r.motivo === 'já era da nuvem' && !sim(m.M.bm), r);
+  m = novo({}, [msg('button-click', 5)]); await dona(m); r = await W.bmAssume(m.env, { h: H1, cpf: '52998224726' });
+  T('B495 CPF com dígito errado trazido pelo robô → não consulta', r.ok === 1 && r.motivo === 'já era da nuvem' && !sim(m.M.bm), r);
+  m = novo({}, [msg('button-click', 5)]); await dona(m); r = await W.agFaz(m.env, FT, 'bm:' + H1, 'CONSULTAR CPF 529.982.247-25');
+  let L = await m.linha(FT); let P = L ? JSON.parse(L.v) : {};
+  T('B495 CONSULTAR CPF do agente numa conversa do Botmaker sem pedido → a nuvem consulta e simula na própria conversa', r === 1 && sim(m.M.bm) && /^bm:/.test(String(P.conv || '')) && /^bm:/.test(String(P.sid || '')), { r, conv: P.conv, sid: P.sid, n: m.M.bm.env.length });
+  m = novo({}, []); await dona(m); m.M.bm.it.push(msg('529_982-247-25', 40), msg('Obrigada')); await W.bmPoll(m.env);
+  T('B495 conversa da nuvem sem CPF: o cliente já tinha mandado o CPF há 40 min e escreve "Obrigada" → a nuvem consulta esse CPF e simula (não recomeça a conversa)', sim(m.M.bm) && !m.M.bm.env.some(b => /simula[çc][ãa]o gratuita/i.test(JSON.stringify(b))), m.M.bm.env.map(b => JSON.stringify(b).slice(0, 90)));
+  m = novo({ BM_CPFVOLTA: '0' }, []); await dona(m); m.M.bm.it.push(msg('529_982-247-25', 40), msg('Obrigada')); await W.bmPoll(m.env);
+  T('B495 BM_CPFVOLTA = 0 → como antes (não usa o CPF antigo)', !m.M.bm.env.some(b => /Novo Cr/.test(JSON.stringify(b))), m.M.bm.env.map(b => JSON.stringify(b).slice(0, 90)));
+  m = novo({}, []); await dona(m); m.M.bm.it.push(msg('bom dia', 40), msg('Obrigada')); await W.bmPoll(m.env);
+  T('B495 sem CPF nenhum na conversa → nada muda (não inventa consulta)', !m.M.bm.env.some(b => /Novo Cr/.test(JSON.stringify(b))), m.M.bm.env.map(b => JSON.stringify(b).slice(0, 90)));
+  m = novo({ AG_CPF_BM: '0' }, [msg('button-click', 5)]); await dona(m); r = await W.agFaz(m.env, FT, 'bm:' + H1, 'CONSULTAR CPF 529.982.247-25'); L = await m.linha(FT); P = L ? JSON.parse(L.v) : {};
+  T('B495 AG_CPF_BM = 0 → como antes (a consulta não nasce pela conversa do Botmaker)', !/^bm:/.test(String(P.sid || '')), { r, sid: P.sid });
+}
+{ console.log('B496 — conversa do Botmaker: o que o robô/agente já mandou vale para a nuvem (não recomeça com boas-vindas e simulação padrão; caso de 10/12 21:17)'); H(10);
+  const H1 = 'BMTESTE0000000000001'; const msg = (de, tx, min) => ({ from: de, creationTime: new Date(Date.now() - (min || 0) * 60000).toISOString(), content: { text: tx } });
+  const novo = (env) => { const m = mundo({ env: Object.assign({ BM_NUVEM: 'teste', BM_TOKEN: 'tk' }, env || {}), bmFone: FT }); m.M.bm = { env: [], int: [], it: [] }; return m; };
+  const dona = async m => { await W.bmPoll(m.env); m.db.prepare("INSERT OR REPLACE INTO kv (k, v, exp) VALUES ('bm_donos', ?, ?)").run(JSON.stringify({ [H1]: Date.now() }), Date.now() + 864e5); };
+  const SIMP = 'Oi, Jose! 😊 Aqui é da Dinseguro. Fiz uma *simulação gratuita* para você ver quanto dá para liberar no consignado do INSS. É tudo seguro.'; const PEDE = 'Boa noite! Tudo bem? 😊 Aqui é da Dinseguro. Para eu consultar a melhor condição para você, me manda por favor o número do seu CPF (só os números).';
+  const txs = m => m.M.bm.env.map(b => JSON.stringify(b));
+  let m = novo(); await dona(m); m.M.bm.it.push(msg('bot', SIMP, 45), msg('bot', PEDE, 43), msg('user', 'Obrigada')); await W.bmPoll(m.env);
+  T('B496 o robô já mandou a simulação padrão e pediu o CPF; a cliente só agradece → a nuvem não manda nada', m.M.bm.env.length === 0, txs(m).map(x => x.slice(0, 90)));
+  m = novo(); await dona(m); m.M.bm.it.push(msg('bot', SIMP, 45), msg('user', 'quero')); await W.bmPoll(m.env);
+  T('B496 só a simulação padrão já saiu; cliente responde curto → a nuvem pede o CPF, sem boas-vindas e sem repetir a simulação', txs(m).some(x => /CPF/.test(x)) && !txs(m).some(x => /simula[çc][ãa]o gratuita|Recebi sua mensagem/.test(x)), txs(m).map(x => x.slice(0, 90)));
+  m = novo(); await dona(m); m.M.bm.it.push(msg('user', 'Oi')); await W.bmPoll(m.env);
+  T('B496 conversa sem nada nosso antes → abertura como sempre (boas-vindas + simulação padrão)', txs(m).some(x => /simula[çc][ãa]o gratuita/.test(x)), txs(m).map(x => x.slice(0, 90)));
+  m = novo({ BM_JAFOI: '0' }); await dona(m); m.M.bm.it.push(msg('bot', SIMP, 45), msg('bot', PEDE, 43), msg('user', 'Obrigada')); await W.bmPoll(m.env);
+  T('B496 BM_JAFOI = 0 → como antes (recomeça)', txs(m).some(x => /simula[çc][ãa]o gratuita/.test(x)), txs(m).map(x => x.slice(0, 90)));
+}
+{ console.log('B497 — robô parado: o aviso das 7h usa a batida do D1 (caso de 11/12: Chrome fechou 00:13 e ninguém foi avisado)');
+  const prep = (env) => { const m = mundo({ env }); m.M.zr = []; return m; };
+  const roda = async (m, minB, hora, kvBat) => { m.db.prepare("INSERT OR REPLACE INTO kv (k, v, exp) VALUES ('batida_viva', ?, ?)").run(String(Date.now() - minB * 60000), Date.now() + 864e5); if (kvBat != null) m.env.KV.put('batida_t', String(kvBat)); const h0 = Date.prototype.getUTCHours; Date.prototype.getUTCHours = function () { return (hora + 3) % 24; }; try { await W.confereBatida(m.env); } finally { Date.prototype.getUTCHours = h0; } return m.db.prepare("SELECT v FROM kv WHERE k = 'parado_av@d1'").get(); };
+  let m = prep({}); let r = await roda(m, 400, 7); T('B497 sem batida_t no KV (venceu) e D1 parado há 400 min, 7h → avisa', !!r, r);
+  r = await roda(m, 400, 7); const av1 = r && r.v; m.db.prepare("UPDATE kv SET v = v WHERE k = 'parado_av@d1'").run(); r = await roda(m, 401, 8); T('B497 … e não avisa de novo pela mesma parada', r && r.v === av1, r);
+  m = prep({}); r = await roda(m, 3, 9); T('B497 batida de 3 min atrás → não avisa', !r, r);
+  m = prep({}); r = await roda(m, 400, 3); T('B497 madrugada (3h) → não avisa (só das 7h às 22h)', !r, r);
+  m = prep({ BATIDA_D1: '0' }); r = await roda(m, 400, 7); T('B497 BATIDA_D1 = 0 → jeito antigo (sem batida_t no KV não avisa)', !r, r);
 }
 console.log('\nRESULTADO:', ok, 'certos ·', ruim, 'errados'); process.exit(ruim ? 1 : 0);
