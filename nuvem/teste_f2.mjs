@@ -2417,6 +2417,9 @@ const numL = v => +String(v || '').replace(/\./g, '').replace(',', '.') || 0;
   T('TED NÃO CONFIRMADA → conta', (W.evoFase('TED NAO CONFIRMADA') || [])[0] === 'conta');
   T('NÃO CONFIRMADA A TED → conta', (W.evoFase('PAGAMENTO: NÃO CONFIRMADA A TED') || [])[0] === 'conta');
   T('TED DEVOLVIDA continua conta', (W.evoFase('TED DEVOLVIDA') || [])[0] === 'conta');
+  T('FACTA 73 PGTO NÃO CONFIRMADO → conta', (W.evoFase('73 - PGTO NÃO CONFIRMADO - AGUARDA REAPRESENTAÇÃO') || [])[0] === 'conta');
+  T('FACTA 75 operação já reapresentada → não pede conta de novo', (W.evoFase('75 - AGUARDANDO CONFIRMAÇÃO DE PGTO - REAPRESENTAÇÃO - Operação reapresentada') || [])[0] !== 'conta');
+  T('C6 AGUARDA DESBLOQ ENTR → aprovado (esperar o benefício novo)', (W.evoFase('AGUARDA DESBLOQ ENTR') || [])[0] === 'aprovado');
   T('anuência não vira conta', (W.evoFase('AGUARDANDO ANUÊNCIA') || [])[0] === 'anuencia');
   const t = W.TED_TX('Ana', 'C6', '1.000,00'); T('texto pede banco, agência, conta e no CPF', /Banco/.test(t) && /Agência/.test(t) && /CPF/.test(t) && /R\$ 1\.000,00/.test(t), t);
 }
