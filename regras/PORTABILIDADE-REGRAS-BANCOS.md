@@ -116,7 +116,7 @@ Na nuvem: o item 3 já é feito antes de simular (seção 5). Os itens 1, 2 e 4 
 
 **Ponderada e enquadramento:**
 - Fórmula do Quali confirmada: (em aberto × taxa da port + (108 − em aberto) × 2,35) ÷ 108, teto do refin 1,83/1,84. **O Quali não tem taxa de entrada** (aceitou contrato de 1,15%); quem decide é o teto do refin.
-- O refin do Quali **acompanha a ponderada**: nem sempre é 1,83 — se o teto der 1,75, pedir o refin na taxa = teto, em qualquer tabela acima dele. Nuvem: chave `PORT_TETO_SEMPRE` (começa **desligada** até um teste real no banco confirmar que ele aceita a taxa pedida; ligada, deixa de valer a folga de 0,011).
+- O refin do Quali **acompanha a ponderada**: nem sempre é 1,83 — se o teto der 1,75, pedir o refin na taxa = teto, em qualquer tabela acima dele. Nuvem: chave `PORT_TETO_SEMPRE` (começa **desligada** até um teste real no banco confirmar que ele aceita a taxa pedida; ligada, deixa de valer a folga de 0,011). **Testado em 11/12 11:48 (contrato da Caixa, teto 1,70, tabelas 1,80 e 1,85 pedindo 1,70): o Quali RECUSA — "O prazo (108) e a taxa (1,700) não correspondem a nenhuma opção da tabela". Cada tabela só aceita as taxas dela; a chave continua DESLIGADA e vale a tabela que cabe no teto (ou a folga de 0,011).**
 - Contrato de taxa muito alta em que nem a menor tabela cabe no teto → **reduzir a parcela do refin** até enquadrar, se o troco passar do mínimo e a comissão de R$ 30. (A fazer.)
 - **Margem negativa** → reduzir a parcela na port e no refin até caber, sozinho. (A fazer.)
 
