@@ -21,5 +21,7 @@ r = await roda([prop(1, { bank_code: 104, branch: '1234', account: '00012345', a
 T('poupança real da Caixa vale, com o tipo certo', r && r.banco === '104' && r.tipo_conta === 'POUPANCA' && r.agencia === '1234', r);
 const f2 = new Function('so', 'ncReq', FN + '\nreturn contaAnt1714;')(so, async () => { throw new Error('fora'); });
 T('New Corban fora → não inventa conta', (await f2('12345678909')) === null);
+r = await roda([prop(0, { bank_code: 237, branch: '0001', account: '000001', account_digit: '1', type: 'CONTA_CORRENTE' }, 'F')]);
+T('17.18: conta montada pela agência (000001) não conta', r === null, r);
 T('o pedido de refazer chama a função e respeita a chave v1714_off', /v1714_off/.test(s) && /ca14 = await contaAnt1714\(x31\.cpf\)/.test(s));
 console.log('RESULTADO 17.14:', ok, 'certos ·', ruim, 'errados'); process.exit(ruim ? 1 : 0);
