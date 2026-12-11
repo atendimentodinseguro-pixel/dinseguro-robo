@@ -131,3 +131,23 @@ Na nuvem: o item 3 já é feito antes de simular (seção 5). Os itens 1, 2 e 4 
 - **Perícia da invalidez no C6** (abaixo de 55 anos, perícia a partir de 2017): não barrar — o banco decide.
 - Invalidez no Quali: **não digitar** por enquanto (resumo do banco diz suspensa), mesmo a simulação passando.
 
+## 9. Digitação da portabilidade pela nuvem (Stefany 11/12/2026 11:52 "pode fazer" — itens 5 a 8; ramo `claude/port-digita`, publicar com o OK dela)
+
+**Fluxo (rota do agente `/ag/port`, campo `acao`):**
+1. `previa` {cpf, fone} → conta SEM ir ao banco: saldo padrão + ponderada de cada banco → **"a partir de R$ X"** com o **menor valor provável** (exceção à regra de só anunciar valor do banco). Conferido em 3 casos reais: a conta fica 1% a 4% abaixo do banco. Volta o texto (`texto`) para mandar ao cliente.
+2. Cliente respondeu SIM → `aceitou` {cpf, fone} → volta o texto que **pede o extrato de empréstimos** (Meu INSS) e começa a espera de **15 min**.
+3. Extrato chegou → `extrato` {cpf, saldoReal: {contrato: saldo}} (opcional) → digita no minuto seguinte. Sem extrato, digita sozinha aos 15 min com os dados do sistema. `digitar` {cpf, fone} pula a espera.
+4. Na hora de digitar a nuvem **simula de novo** (o token do banco é de uso único e vence), monta o **pacote** e digita:
+   - **Pacote:** cada contrato vai para 1 banco ou fica de fora; nota = comissão + 20% do troco, **−10% por link a mais**. Quali = combo (1 link para todos os contratos dele); C6 = 1 link por contrato. Contrato pequeno que não aumenta a nota fica de fora (com o motivo). R$ 30 de comissão por contrato continua valendo antes.
+   - **Quali com 2+ contratos → `send-combo` (um link só).** Quali com 1 → `send-portability-refin`. C6 → `send-portability-refin` por contrato (port + refin).
+   - Dados: ficha do FullConsig (nome, mãe, sexo, endereço), **conta corrente completa do sistema** (sem ela não digita: pedir a conta ao cliente), celular do pedido. Sem endereço — ou no C6 com UF diferente do DDD — usa o endereço padrão da capital do DDD.
+5. Depois de digitar, procura o link no New Corban a cada minuto (no C6 sai na proposta do refin, ~10–12 min). Com todos os links: **texto pronto no padrão da regra 13 (linha com o link)** no job e aviso à Stefany. 6 h sem link → aviso.
+- O job fica em kv `portjob:<cpf>` (3 dias); `ver` mostra.
+
+**Também entrou:**
+- **Margem negativa → reduz sozinho** a parcela do maior contrato (port e refin) no valor que falta (`PORT_MARGNEG = 0` só avisa).
+- **Enquadramento pela parcela (C6):** quando a taxa da portabilidade passa do limite da tabela Flex ("Valor da taxa X está fora dos limites"), simula de novo com a parcela que faz a taxa caber (`PORT_ENQ = 0` desliga). O troco cai.
+- **Quali recebe a data do contrato** (`contract_date`, da averbação) e o número do extrato — sem a data o banco recusava ("Data do contrato de origem inválida").
+
+**Chaves:** `PORT_DIGITA` = `anota` (padrão, regra B491: faz tudo menos mandar ao banco e avisa o que digitaria) · `1` digita de verdade · `0` desliga. `PORT_CORTE_LINK` (0,10). **Mensagem ao cliente não sai sozinha daqui:** o texto volta para quem pediu (agente) e fica no job — ligar o envio automático é o próximo passo, com o OK da Stefany.
+
