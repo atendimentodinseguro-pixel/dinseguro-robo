@@ -170,7 +170,7 @@ async function portFacta(D, B, F, cs, com, rg, opts) { const R = { ofertas: [], 
   const dados = Object.assign({ bank_username: D.login(B.slug), covenant_group: 'inss', client: { tax_id: F.cpf, birth_date: F.nasc }, refinancing: { term: PORT_N } }, um ? { contract: ct(cs[0]) } : { contracts: cs.map(ct) });
   const S = await portExec(D, B.slug, dados); const saldo = cs.reduce((a, c) => a + (+c.quitacao || 0), 0); const trocoMin = portTrocoMin(rg, saldo); const cJ = { contrato: cs.map(c => c.contrato).join(' + '), parcela: cs.reduce((a, c) => a + (+c.parcela || 0), 0) };
   const boas = S.sims.filter(s => s.ok && s.troco + 1e-9 >= trocoMin && (!(opts && opts.car) === !portTabLe(s.nome).car)).map(s => portOferta(B, cJ, s, null, com, { tent: 1, juntos: cs.length }));
-  boas.sort((a, b) => portCmp(D, a, b)); R.ofertas = (opts && opts.todas) ? boas.slice(0, 8) : boas.slice(0, 1);
+  boas.sort(portCmpTab); R.ofertas = (opts && opts.todas) ? boas.slice(0, 8) : boas.slice(0, 1);
   if (!R.ofertas.length) R.recusa = S.motivo || (S.sims.length ? 'troco abaixo do mínimo do banco em todas as tabelas' : 'sem oferta'); return R; }
 
 // FAMÍLIA da tabela do C6 (Normal, Esp, Flex N, Invalidez). Regra 2b (Stefany 08/12 20:01): o REFIN decide e a portabilidade tem de ser da MESMA família.
@@ -190,6 +190,8 @@ function portKDe(saldo, parc, n, taxa) { const i = (+taxa || 0) / 100; if (!(i >
 // ESCOLHA ENTRE OFERTAS (Stefany 11/12 11:14–11:18): nota = comissão em R$ + troco × peso (peso 20%: R$ 1 de comissão vale R$ 5 de troco do cliente). Ex.: cliente 8.000 / nós 1.800 (nota 3.400) ganha de cliente 6.000 / nós 2.000 (nota 3.200). Comissão mínima de R$ 30 continua valendo antes. PORT_PESO_TROCO = 0 volta à maior comissão.
 const portNota = (D, o) => Math.round(((o.comRS == null ? -1 : +o.comRS) + ((D && D.pesoTroco != null) ? +D.pesoTroco : 0.2) * (+o.troco || 0)) * 100) / 100;
 const portCmp = (D, a, b) => (portNota(D, b) - portNota(D, a)) || (b.troco - a.troco);
+// dentro do mesmo banco, a TABELA é pela maior comissão (Stefany 11/12 11:20: "tabela pela comissão, bancos pela nota")
+const portCmpTab = (a, b) => portCmp({ pesoTroco: 0 }, a, b);
 const portDiaBr = t => new Date(t - 3 * 3600000).toISOString().slice(0, 10);
 function portPondC6(c, com, banco, kCal, semFlex) { const temK = kCal != null && kCal >= 0; const tp = portTaxaPort(c.quitacao, c.parcela, c.restantes, temK ? kCal : 0); if (!(tp > 0)) return null; const tpMax = Math.round((tp + (temK ? 0.03 : 0.01)) * 1e4) / 1e4; const teto = portTetoC6(c.restantes, tpMax); const P = ((com || {}).port || {})[banco] || {}, Rf = ((com || {}).refinPort || {})[banco] || {}; const M = {}; let inc = false;
   const g = n => { const f = portFam(n); return /^INVAL/.test(f) ? null : (/^FLEX/.test(f) ? (semFlex ? null : 'FLEX') : f); };   // null = não entra na conta
@@ -211,9 +213,9 @@ async function portC6(D, B, F, c, com, rg, opts) { const R = { ofertas: [], recu
   const S = await portExec(D, B.slug, dados, B.voltas);
   if (D.pond) { let kN = null; const sp = S.sims.map(x => x.port).find(p => p && +p.taxa > 0 && +p.saldo > 0); if (sp) kN = portKDe(sp.saldo, +sp.parcela || c.parcela, +sp.prazo || c.restantes, sp.taxa); else { const mt = portNorm(S.motivo).match(/VALOR DA TAXA (\d+[.,]\d+) ESTA FORA/); if (mt) kN = portKDe(c.quitacao, c.parcela, c.restantes, +mt[1].replace(',', '.')); } if (kN != null) { try { await D.kvPoe('port_c6_k', JSON.stringify({ k: kN, t: D.agora() })); } catch (e) {} } }   // mede o atraso (k) na resposta do banco: serve para a conta dos próximos contratos do dia
   const trocoMin = portTrocoMin(rg, c.quitacao, c.restantes); const okS = S.sims.filter(s => s.ok);
-  const mkO = s => { const p = s.port || null; const sp = (p && p.saldo) || portN2(c.quitacao); return portOferta(B, c, s, null, com, { tent: 1, saldoPort: sp, port: p, elegMot: s.elegMot }); }; const ordO = L => L.sort((a, b) => portCmp(D, a, b)); const cabem = okS.filter(s => s.troco + 1e-9 >= trocoMin);
+  const mkO = s => { const p = s.port || null; const sp = (p && p.saldo) || portN2(c.quitacao); return portOferta(B, c, s, null, com, { tent: 1, saldoPort: sp, port: p, elegMot: s.elegMot }); }; const ordO = L => L.sort(portCmpTab); const cabem = okS.filter(s => s.troco + 1e-9 >= trocoMin);
   const boas = cabem.filter(s => !portTabLe(s.nome).flex && !(invC6 && portFam(s.nome) === 'ESP')).map(mkO); const flexs = (D.flex === false && !invC6) ? [] : ordO(cabem.filter(s => portTabLe(s.nome).flex).map(mkO));   // invalidez: só Flex no refin, mesmo com a Flex desligada
-  boas.sort((a, b) => portCmp(D, a, b)); R.ofertas = (opts && opts.todas) ? boas.slice(0, 8) : boas.slice(0, 1);
+  boas.sort(portCmpTab); R.ofertas = (opts && opts.todas) ? boas.slice(0, 8) : boas.slice(0, 1);
   // a portabilidade que o banco escolheu é de outra família que o refin escolhido → simula de novo pedindo a portabilidade da família do refin (e só aquela tabela de refin)
   for (const o of R.ofertas) { const fr = portFam(o.nomeTab), fp = o.port ? portFam(o.port.nome) : ''; o.famRefin = fr; o.famPort = fp; if (!fr || !fp || portGrp(fr) === portGrp(fp) || (invC6 && fp === 'INVAL')) continue; o.famDif = 1;
     if (o !== R.ofertas[0]) continue; const pc = portPortDaFam(com, B.com, fr, /PLUS/.test(portNorm(o.port.nome))); if (!pc || pc === o.port.cod) continue;
@@ -314,4 +316,4 @@ async function portFila(env) { if (!env.DB) return 0; await d1x1438(env); let n 
   return n; }
 async function agPort(env, b) { b = b || {}; if (b.comissao) return comGrava(portDeps(env), b.comissao); if (b.ver === 'comissao') { const D = portDeps(env); let c = null; try { c = JSON.parse((await D.kvLe('com_port')) || 'null'); } catch (e) {} let d = null; try { d = JSON.parse((await D.kvLe('com_dif')) || 'null'); } catch (e) {} return { v: (c || {}).v || '', t: (c || {}).t || 0, tabelas: comConta(c), ultimaDiferenca: d }; }
   const r = await portSimula(portDeps(env), b.cpf, b); r.texto = portTexto(r); return r; }
-if (typeof module !== 'undefined') module.exports = { portNota, portCmp, PORT_BANCOS, PORT_REGRAS_PADRAO, portTabLe, portTeto, portMaxBanco, portElegivel, portTrocoMin, portComDe, portComRS, portLeSim, portCandidatas, portQuali, portFacta, portC6, portComPort, portRegrasValida, portVP, portTaxaDe, portSaldo, portMcLe, portCtK, portIdade, portFimOk, portRg, portFaixa, portTetoC6, portTaxaPort, portKDe, portPondC6, portGrp, portFam, portPortDaFam, portCadastra, portSimula, portTexto, comValida, comDif, comDifTexto, comGrava, comConta, PORT_CAT };
+if (typeof module !== 'undefined') module.exports = { portNota, portCmp, portCmpTab, PORT_BANCOS, PORT_REGRAS_PADRAO, portTabLe, portTeto, portMaxBanco, portElegivel, portTrocoMin, portComDe, portComRS, portLeSim, portCandidatas, portQuali, portFacta, portC6, portComPort, portRegrasValida, portVP, portTaxaDe, portSaldo, portMcLe, portCtK, portIdade, portFimOk, portRg, portFaixa, portTetoC6, portTaxaPort, portKDe, portPondC6, portGrp, portFam, portPortDaFam, portCadastra, portSimula, portTexto, comValida, comDif, comDifTexto, comGrava, comConta, PORT_CAT };

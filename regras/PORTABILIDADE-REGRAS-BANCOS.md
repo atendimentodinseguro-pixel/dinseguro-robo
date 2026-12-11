@@ -111,7 +111,7 @@ Na nuvem: o item 3 já é feito antes de simular (seção 5). Os itens 1, 2 e 4 
 ## 8. Decisões da Stefany de 11/12/2026 (11:03–11:18, perguntas em lista)
 
 **Escolha da oferta — fórmula única (não perguntar comissão caso a caso):**
-- **Nota = comissão em R$ + 20% do troco do cliente** (R$ 1 de comissão vale R$ 5 de troco). Ex. dela: cliente 8.000 / nós 1.800 (nota 3.400) ganha de cliente 6.000 / nós 2.000 (nota 3.200). Vale entre tabelas, entre bancos (Quali × C6) e entre famílias. A comissão mínima de R$ 30 por contrato continua sendo filtro antes. Nuvem: `portNota`/`portCmp`, chave `PORT_PESO_TROCO` (0 = volta à maior comissão).
+- **Nota = comissão em R$ + 20% do troco do cliente** (R$ 1 de comissão vale R$ 5 de troco). Ex. dela: cliente 8.000 / nós 1.800 (nota 3.400) ganha de cliente 6.000 / nós 2.000 (nota 3.200). Vale **entre bancos** (Quali × C6); **dentro do mesmo banco a tabela é pela maior comissão** (Stefany 11:20: "tabela pela comissão, bancos pela nota"; nuvem `portCmpTab`). A comissão mínima de R$ 30 por contrato continua sendo filtro antes. Nuvem: `portNota`/`portCmp`, chave `PORT_PESO_TROCO` (0 = volta à maior comissão).
 - **Vários contratos do mesmo cliente:** comparar o PACOTE de cada banco — soma das comissões + 20% da soma dos trocos, **menos 10% por link a mais** que o cliente tem de assinar. Ex.: C6 com 3 contratos, nota 900 com 3 links → 729; Quali no combo, nota 850 com 1 link → o Quali ganha. (A fazer na nuvem junto com a digitação da portabilidade.)
 
 **Ponderada e enquadramento:**
@@ -125,7 +125,8 @@ Na nuvem: o item 3 já é feito antes de simular (seção 5). Os itens 1, 2 e 4 
 - Pedir o **extrato de empréstimos depois que o cliente aceitar**; esperar **15 min**; sem extrato, digitar com os dados do sistema.
 
 **Links, conta e invalidez:**
-- Banco sem combo (C6, FACTA, Happy, Presença) com 2+ contratos que cabem → mandar **todos**, avisando o cliente quantos links vão chegar. No Quali, combo e um link só.
+- Banco sem combo (C6, FACTA, Happy, Presença) com 2+ contratos que cabem → mandar todos, avisando o cliente quantos links vão chegar, **mas contrato pequeno que não aumenta a nota do pacote (por causa do corte de 10% do link a mais) fica de fora** (Stefany 11:20). No Quali, combo e um link só.
+- **Comissão mínima de R$ 30 vale por contrato, sempre** — inclusive dentro do combo do Quali (Stefany 11:20).
 - **Conta de pagamento que o banco não aceita** (ex.: Inter, PicPay, Mercado Pago, Stone no C6) → primeiro perguntar ao cliente se ele tem outra conta que sirva; não tendo, tentar em outro banco.
 - **Perícia da invalidez no C6** (abaixo de 55 anos, perícia a partir de 2017): não barrar — o banco decide.
 - Invalidez no Quali: **não digitar** por enquanto (resumo do banco diz suspensa), mesmo a simulação passando.
