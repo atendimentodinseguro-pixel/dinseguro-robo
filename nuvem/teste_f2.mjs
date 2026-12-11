@@ -2139,6 +2139,12 @@ const numL = v => +String(v || '').replace(/\./g, '').replace(',', '.') || 0;
   m = novo({}, [msg('button-click', 5)]); await dona(m); r = await W.agFaz(m.env, FT, 'bm:' + H1, 'CONSULTAR CPF 529.982.247-25');
   let L = await m.linha(FT); let P = L ? JSON.parse(L.v) : {};
   T('B495 CONSULTAR CPF do agente numa conversa do Botmaker sem pedido → a nuvem consulta e simula na própria conversa', r === 1 && sim(m.M.bm) && /^bm:/.test(String(P.conv || '')) && /^bm:/.test(String(P.sid || '')), { r, conv: P.conv, sid: P.sid, n: m.M.bm.env.length });
+  m = novo({}, []); await dona(m); m.M.bm.it.push(msg('529_982-247-25', 40), msg('Obrigada')); await W.bmPoll(m.env);
+  T('B495 conversa da nuvem sem CPF: o cliente já tinha mandado o CPF há 40 min e escreve "Obrigada" → a nuvem consulta esse CPF e simula (não recomeça a conversa)', sim(m.M.bm) && !m.M.bm.env.some(b => /simula[çc][ãa]o gratuita/i.test(JSON.stringify(b))), m.M.bm.env.map(b => JSON.stringify(b).slice(0, 90)));
+  m = novo({ BM_CPFVOLTA: '0' }, []); await dona(m); m.M.bm.it.push(msg('529_982-247-25', 40), msg('Obrigada')); await W.bmPoll(m.env);
+  T('B495 BM_CPFVOLTA = 0 → como antes (não usa o CPF antigo)', !m.M.bm.env.some(b => /Novo Cr/.test(JSON.stringify(b))), m.M.bm.env.map(b => JSON.stringify(b).slice(0, 90)));
+  m = novo({}, []); await dona(m); m.M.bm.it.push(msg('bom dia', 40), msg('Obrigada')); await W.bmPoll(m.env);
+  T('B495 sem CPF nenhum na conversa → nada muda (não inventa consulta)', !m.M.bm.env.some(b => /Novo Cr/.test(JSON.stringify(b))), m.M.bm.env.map(b => JSON.stringify(b).slice(0, 90)));
   m = novo({ AG_CPF_BM: '0' }, [msg('button-click', 5)]); await dona(m); r = await W.agFaz(m.env, FT, 'bm:' + H1, 'CONSULTAR CPF 529.982.247-25'); L = await m.linha(FT); P = L ? JSON.parse(L.v) : {};
   T('B495 AG_CPF_BM = 0 → como antes (a consulta não nasce pela conversa do Botmaker)', !/^bm:/.test(String(P.sid || '')), { r, sid: P.sid });
 }
