@@ -136,6 +136,7 @@
 | B491 | ⭐⭐ TODA TRAVA OU REDE NOVA NASCE EM "SÓ ANOTA" POR 1 DIA antes de agir sobre cliente (chave com 3 posições: 0, anota, 1) (10/12) | 00-GERAIS, 10 |
 | B492 | ⭐⭐ PUBLICAÇÃO UMA VEZ POR DIA, ÀS 21H (nuvem e robô); de dia o trabalho fica em ramo próprio, nunca no main; exceção só para emergência com cliente parado (10/12) | 00-GERAIS, 10 |
 | B493 | ⭐ PAINÉIS E DOCUMENTOS: sem CPF completo, conta, link de proposta, senha ou chave; só leitura; ideia em 3–4 linhas e OK antes de painel novo; sem painel de funil nem do Daycoval (10/12) | 00-GERAIS, 10 |
+| B494 | ⭐⭐ O LIMITE DAS 21H É SÓ PARA FOLLOW-UP: resposta, consulta de CPF, simulação, proposta e link de cliente que está esperando saem a qualquer hora (10/12) | 00-GERAIS, 01 |
 | B098 | - **Oferta de concorrente** ("parcela reduz depois", "cartão consignado aprovado") → alert… | 04 |
 | B099 | - **Cartão consignado pedido** → está suspenso pelo INSS; avisamos quando liberar. ⛔ Nunca… | 04 |
 | B100 | - **Quer valor acima da margem** → oferecer somar com familiar e empréstimo com veículo em… | 04 |
