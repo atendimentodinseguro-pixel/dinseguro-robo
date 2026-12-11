@@ -138,6 +138,7 @@
 | B493 | ⭐ PAINÉIS E DOCUMENTOS: sem CPF completo, conta, link de proposta, senha ou chave; só leitura; ideia em 3–4 linhas e OK antes de painel novo; sem painel de funil nem do Daycoval (10/12) | 00-GERAIS, 10 |
 | B494 | ⭐⭐ O LIMITE DAS 21H É SÓ PARA FOLLOW-UP: resposta, consulta de CPF, simulação, proposta e link de cliente que está esperando saem a qualquer hora (10/12) | 00-GERAIS, 01 |
 | B495 | ⭐⭐ CPF QUE O CLIENTE MANDOU NUNCA SE PERDE (Botmaker): CPF fora do padrão lido pelos dígitos; CPF trazido pelo robô ou pedido pelo agente é consultado; a nuvem procura o CPF já enviado antes de recomeçar a conversa (10/12) | 00-GERAIS, 02 |
+| B496 | ⭐⭐ BOTMAKER: não pedir CPF duas vezes (nem a quem já mandou) e a nuvem não recomeça a conversa quando o robô já mandou a simulação padrão ou pediu o CPF (10/12) | 00-GERAIS, 02 |
 | B098 | - **Oferta de concorrente** ("parcela reduz depois", "cartão consignado aprovado") → alert… | 04 |
 | B099 | - **Cartão consignado pedido** → está suspenso pelo INSS; avisamos quando liberar. ⛔ Nunca… | 04 |
 | B100 | - **Quer valor acima da margem** → oferecer somar com familiar e empréstimo com veículo em… | 04 |
