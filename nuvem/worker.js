@@ -2713,11 +2713,13 @@ const PORT_REGRAS_PADRAO = { v: 'padrão do código (08/12/2026)',
   QUALIBANK: { proprio: ['QUALI'], naoPortaCod: ['012', '025', '047', '063', '082', '212', '243', '246', '254', '276', '320', '329', '330', '349', '359', '394', '429', '604', '611', '643', '654'], naoPorta: [], condicional: [],
     pagas: { demais: 0 }, dias: { PAN: 360, DAYCOVAL: 360, FACTA: 360, C6: 360, demais: 30 }, saldoMin: 2000, parcMin: 50, trocoMin: 100, trocoPct: 2,
     // Resumo Operacional da Quali v. 30/11/2026 (Stefany mandou em 10/12 22:21): invalidez SUSPENSA na port + refin; saldo de R$ 2.000 a 5.999,99 pede 12 parcelas pagas; troco mínimo = o MAIOR entre R$ 100 e um % do saldo, que sobe quando faltam poucas parcelas
-    semEsp: [4, 5, 6, 32, 33, 34, 51, 83, 92], pagasSaldo: { ate: 5999.99, pagas: 12 }, trocoFaixas: [[72, 2], [57, 3], [0, 5]] },
+    semEsp: [4, 5, 6, 32, 33, 34, 51, 83, 92], idade: { min: 18, fimMax: [80, 9, 29] },   // idade no FIM do contrato (108x) até 80 anos, 9 meses e 29 dias
+    pagasSaldo: { ate: 5999.99, pagas: 12 }, trocoFaixas: [[72, 2], [57, 3], [0, 5]] },
   FACTA: { proprio: ['FACTA'], proprioCod: ['935', '149'], naoPortaCod: [], naoPorta: ['INBURSA', 'PINE', 'SOCICRED', 'NBC'], condicional: ['PAULISTA', 'ZEMA', 'BRB'],
     pagas: { AGIBANK: 15, BMG: 12, C6: 12, QI: 12, DAYCOVAL: 24, PAN: 30, PARANA: 15, SANTANDER: 12, OLE: 12, BRB: 0, demais: 0 }, dias: {}, saldoMin: 0, parcMin: 50, trocoMin: 100, trocoPct: 0 },
   // corresp: contrato feito por correspondente no banco de origem precisa de 12 pagas OU 360 dias (feito no próprio banco: 0). A consulta não diz quem fez → vira aviso, não recusa.
-  C6: { proprio: ['C6'], proprioCod: ['336', '626'], naoPortaCod: [], naoPorta: ['DAYCOVAL', 'AGIBANK', 'INBURSA', 'BRB', 'SAFRA'], condicional: [],
+  C6: { idade: { min: 21, max: 73 },   // Manual Operacional Único do C6, jul/2026: refin da port de 21 a 73 anos (74+ e 18–20 não opera)
+    proprio: ['C6'], proprioCod: ['336', '626'], naoPortaCod: [], naoPorta: ['DAYCOVAL', 'AGIBANK', 'INBURSA', 'BRB', 'SAFRA'], condicional: [],
     pagas: { PAN: 37, PARANA: 12, demais: 0 }, dias: {}, corresp: { pagas: 12, dias: 360, sempre: ['QI'] }, saldoMin: 2000, parcMin: 0, trocoMin: 50, trocoPct: 0 } };   // sempre: banco de origem que SÓ opera por correspondente (Stefany 10/12 19:52 'QI é só correspondente') → a regra de correspondente vira recusa, não aviso
 const portNorm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase();
 const portN2 = v => Math.round((+v || 0) * 100) / 100;
@@ -2771,7 +2773,14 @@ function portMaxBanco(msg) { const t = portNorm(msg); let v = null, m; const re 
 const portEhTaxa = msg => /TAXA/.test(portNorm(msg)) && /(MAXIM|SUPERIOR|ACIMA|PONDERADA)/.test(portNorm(msg));
 
 // o banco compra esse contrato? (regra 1 do PORTABILIDADE-REGRAS-BANCOS)
-function portElegivel(rg, c, agora, esp) { const av = []; if (+esp > 0 && (rg.semEsp || []).includes(+esp)) return { ok: false, motivo: 'benefício por invalidez (espécie ' + (+esp) + '): o banco está com a portabilidade com refin suspensa para invalidez' }; const cod = String(c.banco || '').replace(/\D/g, '').padStart(3, '0'); const nome = c.bancoNome || '';
+// idade do cliente (anos completos) numa data; nasc = 'AAAA-MM-DD'
+function portIdade(nasc, t) { const m = String(nasc || '').match(/^(\d{4})-(\d{2})-(\d{2})/); if (!m) return null; const d = new Date(t - 3 * 3600000); let a = d.getUTCFullYear() - +m[1]; if (d.getUTCMonth() + 1 < +m[2] || (d.getUTCMonth() + 1 === +m[2] && d.getUTCDate() < +m[3])) a--; return a; }
+// idade no fim do contrato cabe no limite [anos, meses, dias]? (o fim = hoje + n meses)
+function portFimOk(nasc, t, n, lim) { const m = String(nasc || '').match(/^(\d{4})-(\d{2})-(\d{2})/); if (!m) return null; const d = new Date(t - 3 * 3600000); const fim = Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + n, d.getUTCDate()); const teto = Date.UTC(+m[1] + lim[0], +m[2] - 1 + lim[1], +m[3] + lim[2]); return fim <= teto; }
+function portElegivel(rg, c, agora, esp, nasc) { const av = [];
+  if (rg.idade && nasc) { const t = agora || Date.now(); const id = portIdade(nasc, t); if (id != null) { if (rg.idade.min && id < +rg.idade.min) return { ok: false, motivo: 'cliente com ' + id + ' anos: o banco opera a partir de ' + rg.idade.min };
+      if (rg.idade.max && id > +rg.idade.max) return { ok: false, motivo: 'cliente com ' + id + ' anos: o banco opera o refin da portabilidade só até ' + rg.idade.max + ' anos' };
+      if (rg.idade.fimMax && portFimOk(nasc, t, PORT_N, rg.idade.fimMax) === false) return { ok: false, motivo: 'cliente com ' + id + ' anos: no fim do contrato de ' + PORT_N + 'x passaria de ' + rg.idade.fimMax[0] + ' anos, ' + rg.idade.fimMax[1] + ' meses e ' + rg.idade.fimMax[2] + ' dias' }; } } if (+esp > 0 && (rg.semEsp || []).includes(+esp)) return { ok: false, motivo: 'benefício por invalidez (espécie ' + (+esp) + '): o banco está com a portabilidade com refin suspensa para invalidez' }; const cod = String(c.banco || '').replace(/\D/g, '').padStart(3, '0'); const nome = c.bancoNome || '';
   if ((rg.proprioCod || []).includes(cod) || (rg.proprio || []).some(k => portTem(nome, k))) return { ok: false, motivo: 'contrato do próprio banco (é refin, não portabilidade)' };
   if ((rg.naoPortaCod || []).includes(cod) || (rg.naoPorta || []).some(k => portTem(nome, k))) return { ok: false, motivo: 'o banco não porta contrato desse banco de origem' };
   for (const k of (rg.condicional || [])) if (portTem(nome, k)) av.push('origem ' + k + ': o banco só não porta se o contrato foi originado por ele — conferir');
@@ -2933,7 +2942,7 @@ async function portSimula(D, cpfIn, opts) { opts = opts || {}; const t0 = D.agor
   let RG = PORT_REGRAS_PADRAO; try { const g = JSON.parse((await D.kvLe('port_regras')) || 'null'); if (portRegrasValida(g)) RG = g; } catch (e) {}
   const bancos = (Array.isArray(opts.bancos) && opts.bancos.length ? opts.bancos : Object.keys(PORT_BANCOS)).filter(b => PORT_BANCOS[b] && (b !== 'C6' || D.c6 !== false) && (b !== 'FACTA' || D.facta === true));   // FACTA fora da portabilidade até o banco resolver o sistema dele (Stefany 10/12 21:33: 'por hora Quali e C6'); PORT_FACTA = 1 religa
   const tarefas = []; for (const b of bancos) { const B = PORT_BANCOS[b], rg = portRg(RG, b); const bons = [];
-    for (const c of cs) { const e = portElegivel(rg, c, t0, +F.esp); if (!e.ok) { R.recusas.push({ banco: b, contrato: c.contrato, motivo: e.motivo, regra: 1 }); continue; } for (const a of (e.avisos || [])) R.avisos.push(b + ' · contrato ' + c.contrato + ': ' + a); bons.push(c); }
+    for (const c of cs) { const e = portElegivel(rg, c, t0, +F.esp, F.nasc); if (!e.ok) { R.recusas.push({ banco: b, contrato: c.contrato, motivo: e.motivo, regra: 1 }); continue; } for (const a of (e.avisos || [])) R.avisos.push(b + ' · contrato ' + c.contrato + ': ' + a); bons.push(c); }
     bons.sort((x, y) => (+y.quitacao || 0) - (+x.quitacao || 0)); const lim = bons.slice(0, Math.max(1, +opts.contratos || 3));
     if (B.umPorVez) for (const c of lim) tarefas.push(portQuali(D, B, F, c, com, rg, opts).then(x => ({ b, B, c: c.contrato, x })));
     else if (B.duasPernas) { if (lim.length) tarefas.push((async () => { const out = []; for (const c of lim) out.push({ b, B, c: c.contrato, x: await portC6(D, B, F, c, com, rg, opts) }); return out; })()); }   // um contrato de cada vez: o C6 não aceita o mesmo CPF em duas simulações ao mesmo tempo
