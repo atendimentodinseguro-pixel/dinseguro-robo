@@ -135,6 +135,7 @@
 | B490 | ⭐⭐ LINK DE PROPOSTA DIGITADA PELO ROBÔ: não saiu em 5 min → a nuvem pega no New Corban e manda (C6 que nasce em "análise documental" com o link pronto) (10/12) | 05, 06, 10 |
 | B491 | ⭐⭐ TODA TRAVA OU REDE NOVA NASCE EM "SÓ ANOTA" POR 1 DIA antes de agir sobre cliente (chave com 3 posições: 0, anota, 1) (10/12) | 00-GERAIS, 10 |
 | B492 | ⭐⭐ PUBLICAÇÃO UMA VEZ POR DIA, ÀS 21H (nuvem e robô); de dia o trabalho fica em ramo próprio, nunca no main; exceção só para emergência com cliente parado (10/12) | 00-GERAIS, 10 |
+| B493 | ⭐ PAINÉIS E DOCUMENTOS: sem CPF completo, conta, link de proposta, senha ou chave; só leitura; ideia em 3–4 linhas e OK antes de painel novo; sem painel de funil nem do Daycoval (10/12) | 00-GERAIS, 10 |
 | B098 | - **Oferta de concorrente** ("parcela reduz depois", "cartão consignado aprovado") → alert… | 04 |
 | B099 | - **Cartão consignado pedido** → está suspenso pelo INSS; avisamos quando liberar. ⛔ Nunca… | 04 |
 | B100 | - **Quer valor acima da margem** → oferecer somar com familiar e empréstimo com veículo em… | 04 |
