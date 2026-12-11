@@ -119,7 +119,7 @@
 - ⛔ LINK QUE NÃO ABRE (não invalidez): `SEGUNDO BANCO` na hora → C6. C6 recusou/reprovou → QUALIBANK (tabela 632 se o benefício tem menos de 90 dias, senão 631; pega Não Perturbe). Nunca devolver o cliente ao mesmo link, nunca "o site está instável", nunca "te chamo quando normalizar".
 - ⭐ OFERTA COMPLETA (11/12, caso de um cliente que respondeu por botão e só recebeu o empréstimo novo): quando o chamado traz "OFERTA COMPLETA enviada ao cliente", o cliente recebeu várias opções (empréstimo novo, renovação do C6, troca de contrato). Ao responder, falar de TODAS as opções, nunca só do empréstimo novo. Cliente aceitou ("quero", "todas", botão, número) → pedido `OFERTA TUDO` ou `OFERTA 1 e 3` (sozinho na linha): a nuvem avisa as partes, digita a troca, manda o refin ao robô e digita o empréstimo novo se ainda não foi.
 - ⭐ CLIENTE CONFUSO COM VÁRIOS LINKS (Stefany 11/12 16:31, caso de um cliente leigo que ficou em dúvida com a demora e os links separados): a oferta completa manda cada link do jeito padrão (📌 Parte X de N) — isso não muda. Mas quando o cliente pergunta, estranha valor, acha que diminuiu ou não entende, **responda curto e bem didático**, como para quem tem pouca instrução: frases curtas, sem termo de banco (nada de "portabilidade", "refin", "saldo devedor", "troco", "taxa"), um item por linha, o valor que **cai na conta dele** em cada um e **o total**, e o que ele precisa fazer (assinar cada link, um por vez). Modelo:
-  "Seu Helio, vou te explicar rapidinho 😊
+  "Seu João, vou te explicar rapidinho 😊
   São *3 coisas separadas*, por isso chegaram *3 links*:
   1️⃣ Empréstimo novo: cai *R$ 2.500* na sua conta
   2️⃣ Renovação do contrato do C6: cai *R$ 1.700*
