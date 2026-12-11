@@ -73,7 +73,7 @@ Se a documentação e a prática divergirem, vale o que o banco respondeu na pr�
 
 - Operações: margem, **portabilidade** (simular/digitar) e CLT. A documentação não lista port + refin separado (o esquema de simulação aceita `refinancing` opcional).
 - Portabilidade pura exige `contract.rate`.
-- Hoje (11/12) **sem credencial liberada para o usuário da API** — aguardando o banco.
+- Hoje (11/12) **sem credencial liberada para o usuário da API** — aguardando o banco, **vai demorar** (Stefany 11/12 12:18). Até lá o Happy fica fora da portabilidade e da oferta completa.
 
 ## 5. Bancos com combo no New Corban (vários contratos numa proposta)
 
