@@ -140,7 +140,7 @@ Na nuvem: o item 3 já é feito antes de simular (seção 5). Os itens 1, 2 e 4 
 4. Na hora de digitar a nuvem **simula de novo** (o token do banco é de uso único e vence), monta o **pacote** e digita:
    - **Pacote:** cada contrato vai para 1 banco ou fica de fora; nota = comissão + 20% do troco, **−10% por link a mais**. Quali = combo (1 link para todos os contratos dele); C6 = 1 link por contrato. Contrato pequeno que não aumenta a nota fica de fora (com o motivo). R$ 30 de comissão por contrato continua valendo antes.
    - **Quali com 2+ contratos → `send-combo` (um link só).** Quali com 1 → `send-portability-refin`. C6 → `send-portability-refin` por contrato (port + refin).
-   - Dados: ficha do FullConsig (nome, mãe, sexo, endereço), **conta corrente completa do sistema** (sem ela não digita: pedir a conta ao cliente), celular do pedido. Sem endereço — ou no C6 com UF diferente do DDD — usa o endereço padrão da capital do DDD.
+   - Dados: ficha do FullConsig (nome, mãe, sexo, endereço), **conta pela MESMA regra da margem** (FullConsig → outro benefício → cartão magnético → aleatória com o contador; Stefany 11/12 14:08 "a gente faz a digitação com os dados que estão lá no sistema" — não pedir conta ao cliente), celular do pedido. Sem endereço — ou no C6 com UF diferente do DDD — usa o endereço padrão da capital do DDD.
 5. Depois de digitar, procura o link no New Corban a cada minuto (no C6 sai na proposta do refin, ~10–12 min). Com todos os links: **texto pronto no padrão da regra 13 (linha com o link)** no job e aviso à Stefany. 6 h sem link → aviso.
 - O job fica em kv `portjob:<cpf>` (3 dias); `ver` mostra.
 
