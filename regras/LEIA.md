@@ -10,6 +10,7 @@ Cópia dos documentos `REGRAS-POR-SITUACAO-…` do projeto, feita em 03/12/2026 
 ## Regras dos bancos (ConsiGo / Cia do Crédito)
 
 - `REGRAS-OPERACIONAIS-INSS-BANCOS.md` (Stefany 09/12/2026): limites de idade × prazo × valor, portabilidade (versão 01.12.26), refinanciamento, invalidez (espécie 32), SRCC e Não Me Perturbe, e analfabeto, de todos os bancos. A seção 0 lista o que mudou na portabilidade em relação à versão de 12.11. O `portabilidade-bancos.json` foi atualizado para essa versão em 10/12/2026.
+- `QUALIBANK-RESUMO-OPERACIONAL.md` (Stefany 10/12/2026 22:22): documento do próprio Qualibank (v. 30/11/2026) — saldo de R$ 2 a 6 mil só com 12 pagas, troco mínimo por parcelas restantes, espécies atendidas (pensões só 45+), não opera analfabeto nem representante legal, contas não aceitas.
 
 ## ⛔ REGRA DE SALVAR (Stefany 07/12/2026: "tem como resolver esses casos para sempre subir")
 

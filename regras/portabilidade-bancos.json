@@ -80,11 +80,11 @@
       "obs": "Originação própria: 0 pagas. Originação por correspondente: 12 pagas ou 360 dias. PAN 37. Na versão 01.12.26 o Paraná não aparece mais com regra própria (cai na regra geral de 12 pagas ou 360 dias). Segue a Autorregulação."
     },
     "QUALI": {
-      "data": "sem data (tabela de 09/12)",
+      "data": "30.11.26 (Resumo Operacional do próprio Quali)",
       "port_pura": "suspensa",
       "saldo_min_port_refin": 2000,
       "parcela_min_port_refin": 50,
-      "troco_min": "a partir de 2% do endividamento ou R$ 100",
+      "troco_min": "o MAIOR entre R$ 100 e: 2% do endividamento com 72+ parcelas restantes; 3% com 57 a 71; 5% com 56 ou menos",
       "unifica_parcelas": true,
       "agrega_margem": true,
       "margem_negativa": "sim, pode abater na port e no refin da port",
@@ -124,7 +124,12 @@
         "C6": 360,
         "demais_min_dias_do_contrato": 30
       },
-      "obs": "PAN, Daycoval, Facta e C6: 360 dias da data do contrato. Demais: 0 pagas, com no mínimo 30 dias do contrato de origem. Port pura SUSPENSA. Saldo mínimo: a tabela nova diz 'a partir de R$ 6 mil (port + refin)', mas a Stefany decidiu manter R$ 2 mil (10/12/2026 16:35)."
+      "obs": "Resumo Operacional do Quali (30/11/2026): saldo de R$ 2.000 a R$ 5.999,99 só com 12 parcelas pagas ou mais; a partir de R$ 6.000, 0 pagas com 30 dias do contrato. PAN, Daycoval, Facta e C6: 360 dias do contrato. Invalidez suspenso. Não opera analfabeto nem representante legal. Detalhes em regras/QUALIBANK-RESUMO-OPERACIONAL.md. Port pura: suspensa pela tabela ConsiGo de 01/12.",
+      "pagas_por_saldo": {
+        "saldo de 2000 a 5999,99": 12,
+        "saldo a partir de 6000": 0
+      },
+      "nao_porta_atraso": "não porta contrato com mais de uma parcela em atraso"
     },
     "DAYCOVAL": {
       "data": "01.12.26",
