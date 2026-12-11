@@ -194,3 +194,4 @@ Sem nome, telefone, CPF nem número de proposta de cliente: este repositório é
 
 
 - 11/12 12:35 (Stefany 12:33 "sim"): nuvem implantada e8f5d171 (main 174d724) — oferta completa busca a ficha completa no FullConsig quando a da triagem é só o resumo do Multicorban; régua da portabilidade com "Dia X de 5" e o prazo do banco (chave F2_RPT_DIA). Robô 17.12 no main (chave GM v1712_off). Batida viva normal, nenhuma falha nova.
+- 11/12 12:50 (Stefany 12:48 "sim"): nuvem implantada c584e09e (main 8862244) — oferta completa também quando a simulação vai pelo relógio (f2Oferta). Batida viva ok, nenhuma falha nova.
