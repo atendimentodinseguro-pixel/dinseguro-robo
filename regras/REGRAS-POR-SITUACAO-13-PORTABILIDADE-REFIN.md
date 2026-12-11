@@ -101,3 +101,11 @@
   - Antes de montar: **C6 aceita no máximo 2 propostas abertas por CPF** (a 3ª é cancelada) — refin + portabilidade no C6 passam do limite (port + refin da port já são 2): mandar a portabilidade ou a margem para outro banco.
   - Resposta "TUDO" ou números ("1 e 3") = o aceite de cada opção. Sem mensagem de compromisso contra a retenção para o refin; para a portabilidade, a de sempre depois da assinatura.
 
+
+## (origem) 11/12/2026 13:00–13:55 — OFERTA COMPLETA LIGADA PARA TODOS E TUDO AUTOMÁTICO (Stefany 13:02 "sim para todos clientes", 13:08 "liga tudo", 13:48 "refin segue a comissão mínima de R$ 30")
+- **Refin primeiro:** contrato que cabe refin (C6) vai para o refin; não dando troco no refin, aí sim a portabilidade.
+- **Oferta completa** (margem + refin + troca) para todos os clientes com contrato; chave `PORT_OFERTA` (0 desliga).
+- **Partes:** cliente escolheu 2 ou mais → aviso "vão chegar N links separados, cada um mostra só o valor daquela parte" (Parte 1, 2, 3 com o valor e a soma); cada link sai com "📌 *Parte X de N* · {opção}" (margem pela nuvem ou pelo robô 17.16, troca e refin pela nuvem).
+- **Troca (portabilidade):** digitação de verdade para todos (`PORT_DIGITA` padrão 1); só os contratos que o cliente escolheu; sem conta corrente → 1 linha curta + a resposta rápida **bancos_aceitos** (regra 60), e digita sozinha quando o cliente manda a conta no chat (24 h sem conta → aviso à Stefany); link sai sozinho pelo Zap das 8h às 21h (`PORT_MANDA` = 0 volta a só avisar). No Botmaker o link não sai sozinho (aviso).
+- **Refin do C6 sem ordem da Stefany:** aceite → ordem ao robô (fila `refin`) → a aba do **C6 Autorizador** simula e GRAVA sozinha (robô 17.16; tabela de maior comissão; **nunca abaixo de R$ 30 de comissão** nem do troco mínimo) → link das Observações volta à nuvem (`/refin_ok`) → a nuvem manda ao cliente o padrão do refin (linha final A) com "Parte X de N". 2 h parado → aviso. Chaves: nuvem `REFIN_AUTO` = 0, robô GM `v1716_off` = 1.
+- **Link do aceite no Zap numa mensagem só** (robô 17.13).
