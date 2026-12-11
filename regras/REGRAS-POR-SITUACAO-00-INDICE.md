@@ -144,6 +144,7 @@
 | B499 | ⭐⭐ "Te aviso" de ontem não segura o follow-up de hoje; retorno marcado sai na hora (11/12) | 00-GERAIS, 09, 12 |
 | B500 | ⭐⭐ Cliente pode mudar de ideia sobre o valor: proposta só esperando assinatura não impede digitar outra de valor diferente (11/12) | 00-GERAIS, 04, 05 |
 | B501 | ⭐⭐ Aviso de promessa não cumprida no Botmaker só quando faz sentido; 1 aviso por cliente (11/12) | 00-GERAIS, 10 |
+| B502 | ⭐⭐ Janela aberta no Botmaker: a mensagem vai pelo Botmaker, não pelo WhatsApp Web (11/12) | 00-GERAIS, 07, 10 |
 | B098 | - **Oferta de concorrente** ("parcela reduz depois", "cartão consignado aprovado") → alert… | 04 |
 | B099 | - **Cartão consignado pedido** → está suspenso pelo INSS; avisamos quando liberar. ⛔ Nunca… | 04 |
 | B100 | - **Quer valor acima da margem** → oferecer somar com familiar e empréstimo com veículo em… | 04 |
