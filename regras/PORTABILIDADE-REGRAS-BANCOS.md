@@ -107,3 +107,26 @@ Na nuvem: o item 3 já é feito antes de simular (seção 5). Os itens 1, 2 e 4 
   - **Invalidez (espécies 4, 5, 6, 11, 30, 32, 33, 34, 51, 83, 92):** 60+ sem verificação; 55–59 com benefício há mais de 15 anos sem verificação, com menos de 15 a última perícia tem de ser de jan/2017 em diante; abaixo de 55, última perícia de jan/2017 em diante. Reprova típica: "benefício do tipo invalidez sem perícia identificada nos últimos 2 anos".
   - **Conta de pagamento não aceita:** Inter 077, Stone 197, Arbi 213, BS2 218, PagSeguro 290, Mercado Pago 323, Safra 422, Votorantim 655, PicPay 079 e 380, Santander conta que começa com 77, e agências digitais (Caixa Tem 3880; Next 3728, 3737, 3738, 3750, 3925, 3929, 6176, 7160, 7320, 7526, 7615, 7802; Iti 0500; Neon 0655). Ainda NÃO é conferido pela triagem.
   - Anuência no Meu INSS obrigatória (desde 19/05/26) no refin da port: até 5 dias corridos, senão a proposta expira. Formalização Plus obrigatória para 60+ de AP, PB, RR e TO.
+
+## 8. Decisões da Stefany de 11/12/2026 (11:03–11:18, perguntas em lista)
+
+**Escolha da oferta — fórmula única (não perguntar comissão caso a caso):**
+- **Nota = comissão em R$ + 20% do troco do cliente** (R$ 1 de comissão vale R$ 5 de troco). Ex. dela: cliente 8.000 / nós 1.800 (nota 3.400) ganha de cliente 6.000 / nós 2.000 (nota 3.200). Vale entre tabelas, entre bancos (Quali × C6) e entre famílias. A comissão mínima de R$ 30 por contrato continua sendo filtro antes. Nuvem: `portNota`/`portCmp`, chave `PORT_PESO_TROCO` (0 = volta à maior comissão).
+- **Vários contratos do mesmo cliente:** comparar o PACOTE de cada banco — soma das comissões + 20% da soma dos trocos, **menos 10% por link a mais** que o cliente tem de assinar. Ex.: C6 com 3 contratos, nota 900 com 3 links → 729; Quali no combo, nota 850 com 1 link → o Quali ganha. (A fazer na nuvem junto com a digitação da portabilidade.)
+
+**Ponderada e enquadramento:**
+- Fórmula do Quali confirmada: (em aberto × taxa da port + (108 − em aberto) × 2,35) ÷ 108, teto do refin 1,83/1,84. **O Quali não tem taxa de entrada** (aceitou contrato de 1,15%); quem decide é o teto do refin.
+- O refin do Quali **acompanha a ponderada**: nem sempre é 1,83 — se o teto der 1,75, pedir o refin na taxa = teto, em qualquer tabela acima dele. Nuvem: chave `PORT_TETO_SEMPRE` (começa **desligada** até um teste real no banco confirmar que ele aceita a taxa pedida; ligada, deixa de valer a folga de 0,011).
+- Contrato de taxa muito alta em que nem a menor tabela cabe no teto → **reduzir a parcela do refin** até enquadrar, se o troco passar do mínimo e a comissão de R$ 30. (A fazer.)
+- **Margem negativa** → reduzir a parcela na port e no refin até caber, sozinho. (A fazer.)
+
+**Pré-proposta e extrato:**
+- Pré-proposta pela conta, antes do banco: **exceção** à regra de só anunciar valor do banco — sempre como **"a partir de R$ X"**, com o **menor valor provável**; o valor fechado só depois do banco.
+- Pedir o **extrato de empréstimos depois que o cliente aceitar**; esperar **15 min**; sem extrato, digitar com os dados do sistema.
+
+**Links, conta e invalidez:**
+- Banco sem combo (C6, FACTA, Happy, Presença) com 2+ contratos que cabem → mandar **todos**, avisando o cliente quantos links vão chegar. No Quali, combo e um link só.
+- **Conta de pagamento que o banco não aceita** (ex.: Inter, PicPay, Mercado Pago, Stone no C6) → primeiro perguntar ao cliente se ele tem outra conta que sirva; não tendo, tentar em outro banco.
+- **Perícia da invalidez no C6** (abaixo de 55 anos, perícia a partir de 2017): não barrar — o banco decide.
+- Invalidez no Quali: **não digitar** por enquanto (resumo do banco diz suspensa), mesmo a simulação passando.
+
