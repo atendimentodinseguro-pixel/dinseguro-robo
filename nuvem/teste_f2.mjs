@@ -1847,7 +1847,9 @@ const numL = v => +String(v || '').replace(/\./g, '').replace(',', '.') || 0;
     // INVFLEX: invalidez no C6 = portabilidade INVAL + refin só Flex (Stefany 11/12 00:03: o C6 pediu "ajustar tabela" no refin Esp e liberou o link na Flex)
     { const FE4 = FICHA({ especie: '32', renda: 3500 });
       { limpa(); const G = banco({ c6: 'ok', com: CP(), ficha: FE4 }); const R = await W.portSimula(G.D, '11144477735', { bancos: ['C6'] }); const q = R.melhor || {}; const ex = Object.values(G.exec);
-        T('INVFLEX invalidez → pede a portabilidade INVAL só com refins Flex, 1 chamada, e a oferta é INVAL + Flex (nunca Esp/Normal)', R.ok && q.flex === 1 && q.port.cod === '230080' && /^FLEX/.test(q.famRefin) && q.tab !== '240250' && q.tab !== '240178' && ex.length === 1, { q, ex: ex.length, av: R.avisos }); }
+        T('INVFLEX invalidez → pede a portabilidade INVAL com refins Flex e Normal (sem Esp), 1 chamada; a Normal não cabe e a oferta é INVAL + Flex', R.ok && q.flex === 1 && q.port.cod === '230080' && /^FLEX/.test(q.famRefin) && q.tab !== '240250' && ex.length === 1, { q, ex: ex.length, av: R.avisos }); }
+      { limpa(); const G = banco({ c6: 'normal', com: CP(), ficha: FE4 }); const R = await W.portSimula(G.D, '11144477735', { bancos: ['C6'] }); const q = R.melhor || {};
+        T('INVFLEX invalidez e a Normal cabe → oferta INVAL + Normal (Normal antes da Flex), nunca Esp, sem pedir outra portabilidade', R.ok && q.tab === '240178' && q.port.cod === '230080' && !q.famDif && Object.values(G.exec).length === 1, { q, av: R.avisos }); }
       { limpa(); const G = banco({ c6: 'ok', com: CP(), ficha: FE4, flex: 0 }); const R = await W.portSimula(G.D, '11144477735', { bancos: ['C6'] }); const q = R.melhor || {};
         T('INVFLEX invalidez com PORT_FLEX = 0 → ainda usa a Flex (é a única que aceita invalidez)', R.ok && q.flex === 1 && q.port.cod === '230080', { q, rec: R.recusas }); }
       { limpa(); const G = banco({ c6: 'ok', com: CP(), ficha: FE4, invalFlex: 0 }); const R = await W.portSimula(G.D, '11144477735', { bancos: ['C6'] }); const q = R.melhor || {};
