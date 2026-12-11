@@ -2148,4 +2148,19 @@ const numL = v => +String(v || '').replace(/\./g, '').replace(',', '.') || 0;
   m = novo({ AG_CPF_BM: '0' }, [msg('button-click', 5)]); await dona(m); r = await W.agFaz(m.env, FT, 'bm:' + H1, 'CONSULTAR CPF 529.982.247-25'); L = await m.linha(FT); P = L ? JSON.parse(L.v) : {};
   T('B495 AG_CPF_BM = 0 → como antes (a consulta não nasce pela conversa do Botmaker)', !/^bm:/.test(String(P.sid || '')), { r, sid: P.sid });
 }
+{ console.log('B496 — conversa do Botmaker: o que o robô/agente já mandou vale para a nuvem (não recomeça com boas-vindas e simulação padrão; caso de 10/12 21:17)'); H(10);
+  const H1 = 'BMTESTE0000000000001'; const msg = (de, tx, min) => ({ from: de, creationTime: new Date(Date.now() - (min || 0) * 60000).toISOString(), content: { text: tx } });
+  const novo = (env) => { const m = mundo({ env: Object.assign({ BM_NUVEM: 'teste', BM_TOKEN: 'tk' }, env || {}), bmFone: FT }); m.M.bm = { env: [], int: [], it: [] }; return m; };
+  const dona = async m => { await W.bmPoll(m.env); m.db.prepare("INSERT OR REPLACE INTO kv (k, v, exp) VALUES ('bm_donos', ?, ?)").run(JSON.stringify({ [H1]: Date.now() }), Date.now() + 864e5); };
+  const SIMP = 'Oi, Jose! 😊 Aqui é da Dinseguro. Fiz uma *simulação gratuita* para você ver quanto dá para liberar no consignado do INSS. É tudo seguro.'; const PEDE = 'Boa noite! Tudo bem? 😊 Aqui é da Dinseguro. Para eu consultar a melhor condição para você, me manda por favor o número do seu CPF (só os números).';
+  const txs = m => m.M.bm.env.map(b => JSON.stringify(b));
+  let m = novo(); await dona(m); m.M.bm.it.push(msg('bot', SIMP, 45), msg('bot', PEDE, 43), msg('user', 'Obrigada')); await W.bmPoll(m.env);
+  T('B496 o robô já mandou a simulação padrão e pediu o CPF; a cliente só agradece → a nuvem não manda nada', m.M.bm.env.length === 0, txs(m).map(x => x.slice(0, 90)));
+  m = novo(); await dona(m); m.M.bm.it.push(msg('bot', SIMP, 45), msg('user', 'quero')); await W.bmPoll(m.env);
+  T('B496 só a simulação padrão já saiu; cliente responde curto → a nuvem pede o CPF, sem boas-vindas e sem repetir a simulação', txs(m).some(x => /CPF/.test(x)) && !txs(m).some(x => /simula[çc][ãa]o gratuita|Recebi sua mensagem/.test(x)), txs(m).map(x => x.slice(0, 90)));
+  m = novo(); await dona(m); m.M.bm.it.push(msg('user', 'Oi')); await W.bmPoll(m.env);
+  T('B496 conversa sem nada nosso antes → abertura como sempre (boas-vindas + simulação padrão)', txs(m).some(x => /simula[çc][ãa]o gratuita/.test(x)), txs(m).map(x => x.slice(0, 90)));
+  m = novo({ BM_JAFOI: '0' }); await dona(m); m.M.bm.it.push(msg('bot', SIMP, 45), msg('bot', PEDE, 43), msg('user', 'Obrigada')); await W.bmPoll(m.env);
+  T('B496 BM_JAFOI = 0 → como antes (recomeça)', txs(m).some(x => /simula[çc][ãa]o gratuita/.test(x)), txs(m).map(x => x.slice(0, 90)));
+}
 console.log('\nRESULTADO:', ok, 'certos ·', ruim, 'errados'); process.exit(ruim ? 1 : 0);
