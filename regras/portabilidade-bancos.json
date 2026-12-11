@@ -57,7 +57,7 @@
       "troco_min_refin": 50,
       "unifica_parcelas": false,
       "agrega_margem": "no refin",
-      "reduz_parcela": true,
+      "reduz_parcela": "sim na port; não permite aumentar a parcela na port",
       "margem_negativa": "sim, enquadra na port",
       "margem_zerada": true,
       "nao_porta": [
@@ -77,7 +77,9 @@
       "dias": {
         "originacao_corban": 360
       },
-      "obs": "Originação própria: 0 pagas. Originação por correspondente: 12 pagas ou 360 dias. PAN 37. Na versão 01.12.26 o Paraná não aparece mais com regra própria (cai na regra geral de 12 pagas ou 360 dias). Segue a Autorregulação."
+      "obs": "Originação própria: 0 pagas. Originação por correspondente: 12 pagas ou 360 dias. PAN 37. Na versão 01.12.26 o Paraná não aparece mais com regra própria (cai na regra geral de 12 pagas ou 360 dias). Segue a Autorregulação. Manual do C6 (jul/2026): refin da port tem de ser concluído em até 45 dias (depois vira refin de carteira); um contrato de port por vez no refin; refin da port não unifica; reprova de uma perna antes do pagamento do saldo derruba a outra; retorno do saldo com taxa abaixo da tabela → ajustar a tabela no mesmo dia até 16h; margem livre digitada com port em andamento no mesmo CPF é reprovada. Detalhes em regras/C6-MANUAL-OPERACIONAL-INSS.md.",
+      "refin_port_prazo_max_dias": 45,
+      "refin_port_um_contrato_por_vez": true
     },
     "QUALI": {
       "data": "30.11.26 (Resumo Operacional do próprio Quali)",
