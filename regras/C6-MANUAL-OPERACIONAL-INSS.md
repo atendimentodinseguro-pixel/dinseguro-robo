@@ -49,7 +49,7 @@ Quem já completou a idade máxima na data da contratação não entra.
 - Menos de 55 anos: última perícia pelo menos em JAN/2017.
 - 55 a 59: benefício com mais de 15 anos não verifica; com menos de 15, última perícia pelo menos em JAN/2017.
 - 60 ou mais: sem verificação.
-- **Invalidez com refin da port (Stefany 11/12/2026, testado na prática):** portabilidade na tabela **INVAL** e refin **só em tabela Flex** (Flex1 a Flex5). Com refin **Normal ou Esp** o C6 aceita a digitação e depois pede **"ajustar tabela"**; trocando o refin para Flex ele libera o link. A simulação com a port INVAL mostra também a Esp, mas ela **não serve** para invalidez. Na nuvem: chave PORT_INVAL_FLEX (ramo claude/port-credfranco, aguarda OK).
+- **Invalidez com refin da port (Stefany 11/12/2026, testado na prática):** portabilidade na tabela **INVAL**; refin **nunca na Esp** — com a Esp o C6 aceita a digitação e depois pede **"ajustar tabela"**; trocando para **Flex** ele libera o link (Flex1 a Flex5). A **Normal ainda não foi provada**: no caso de 11/12 ela só ficou de fora porque a taxa não coube no teto (mínimo 1,78) — testar no próximo caso em que ela couber. Na nuvem: refin Flex ou Normal, nunca Esp; chave PORT_INVAL_FLEX (ramo claude/port-credfranco, aguarda OK).
 
 ## 7. Conta de pagamento — bancos não aceitos
 - Inter (077) · Stone (197) · Arbi (213) · BS2 (218) · PagSeguro (290) · Mercado Pago (323) · Safra (422) · Votorantim (655) · PicPay (079 e 380) · Santander com conta que começa com 77.
