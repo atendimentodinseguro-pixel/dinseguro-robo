@@ -18,7 +18,9 @@ const PORT_BANCOS = {
 // regras de compra por banco (regras/PORTABILIDADE-REGRAS-BANCOS.md, 08/12). Padrão do código; a tabela gravada em kv 'port_regras' vale no lugar quando é válida.
 const PORT_REGRAS_PADRAO = { v: 'padrão do código (08/12/2026)',
   QUALIBANK: { proprio: ['QUALI'], naoPortaCod: ['012', '025', '047', '063', '082', '212', '243', '246', '254', '276', '320', '329', '330', '349', '359', '394', '429', '604', '611', '643', '654'], naoPorta: [], condicional: [],
-    pagas: { demais: 0 }, dias: { PAN: 360, DAYCOVAL: 360, FACTA: 360, C6: 360, demais: 30 }, saldoMin: 2000, parcMin: 50, trocoMin: 100, trocoPct: 2 },
+    pagas: { demais: 0 }, dias: { PAN: 360, DAYCOVAL: 360, FACTA: 360, C6: 360, demais: 30 }, saldoMin: 2000, parcMin: 50, trocoMin: 100, trocoPct: 2,
+    // Resumo Operacional da Quali v. 30/11/2026 (Stefany mandou em 10/12 22:21): invalidez SUSPENSA na port + refin; saldo de R$ 2.000 a 5.999,99 pede 12 parcelas pagas; troco mínimo = o MAIOR entre R$ 100 e um % do saldo, que sobe quando faltam poucas parcelas
+    semEsp: [4, 5, 6, 32, 33, 34, 51, 83, 92], pagasSaldo: { ate: 5999.99, pagas: 12 }, trocoFaixas: [[72, 2], [57, 3], [0, 5]] },
   FACTA: { proprio: ['FACTA'], proprioCod: ['935', '149'], naoPortaCod: [], naoPorta: ['INBURSA', 'PINE', 'SOCICRED', 'NBC'], condicional: ['PAULISTA', 'ZEMA', 'BRB'],
     pagas: { AGIBANK: 15, BMG: 12, C6: 12, QI: 12, DAYCOVAL: 24, PAN: 30, PARANA: 15, SANTANDER: 12, OLE: 12, BRB: 0, demais: 0 }, dias: {}, saldoMin: 0, parcMin: 50, trocoMin: 100, trocoPct: 0 },
   // corresp: contrato feito por correspondente no banco de origem precisa de 12 pagas OU 360 dias (feito no próprio banco: 0). A consulta não diz quem fez → vira aviso, não recusa.
@@ -28,6 +30,8 @@ const portNorm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').t
 const portN2 = v => Math.round((+v || 0) * 100) / 100;
 const portNum = v => typeof v === 'number' ? v : (parseFloat(String(v == null ? '' : v).replace(/\./g, '').replace(',', '.')) || 0);
 const portTem = (nome, chave) => new RegExp('(^|[^A-Z0-9])' + String(chave).replace(/[^A-Z0-9]/g, '.') + '($|[^A-Z0-9])').test(portNorm(nome));
+// regra do banco = padrão do código + o que a tabela gravada traz por cima (campo novo do código não se perde quando a tabela gravada é mais antiga)
+function portRg(RG, b) { const d = PORT_REGRAS_PADRAO[b] || {}, g = (RG && RG !== PORT_REGRAS_PADRAO && RG[b]) || null; if (!g) return d; const o = Object.assign({}, d, g); if (d.corresp || g.corresp) o.corresp = Object.assign({}, d.corresp || {}, g.corresp || {}); return o; }
 function portRegrasValida(R) { if (!R || typeof R !== 'object') return false; const bs = Object.keys(PORT_BANCOS).filter(b => R[b] != null); return bs.length > 0 && bs.every(b => typeof R[b] === 'object' && R[b].pagas && typeof R[b].pagas === 'object' && Array.isArray(R[b].proprio)); }   // banco que falta na tabela gravada usa o padrão do código
 
 // o que o NOME da tabela diz: taxa, carência, prazo e faixa de SALDO PORTADO ("MIN 8 MIL" é saldo mínimo, não troco — corrigido em 10/12 13:20)
@@ -74,7 +78,7 @@ function portMaxBanco(msg) { const t = portNorm(msg); let v = null, m; const re 
 const portEhTaxa = msg => /TAXA/.test(portNorm(msg)) && /(MAXIM|SUPERIOR|ACIMA|PONDERADA)/.test(portNorm(msg));
 
 // o banco compra esse contrato? (regra 1 do PORTABILIDADE-REGRAS-BANCOS)
-function portElegivel(rg, c, agora) { const av = []; const cod = String(c.banco || '').replace(/\D/g, '').padStart(3, '0'); const nome = c.bancoNome || '';
+function portElegivel(rg, c, agora, esp) { const av = []; if (+esp > 0 && (rg.semEsp || []).includes(+esp)) return { ok: false, motivo: 'benefício por invalidez (espécie ' + (+esp) + '): o banco está com a portabilidade com refin suspensa para invalidez' }; const cod = String(c.banco || '').replace(/\D/g, '').padStart(3, '0'); const nome = c.bancoNome || '';
   if ((rg.proprioCod || []).includes(cod) || (rg.proprio || []).some(k => portTem(nome, k))) return { ok: false, motivo: 'contrato do próprio banco (é refin, não portabilidade)' };
   if ((rg.naoPortaCod || []).includes(cod) || (rg.naoPorta || []).some(k => portTem(nome, k))) return { ok: false, motivo: 'o banco não porta contrato desse banco de origem' };
   for (const k of (rg.condicional || [])) if (portTem(nome, k)) av.push('origem ' + k + ': o banco só não porta se o contrato foi originado por ele — conferir');
@@ -82,11 +86,12 @@ function portElegivel(rg, c, agora) { const av = []; const cod = String(c.banco 
   const pMin = acha(rg.pagas); if (pMin != null && (+c.pagas || 0) < pMin) return { ok: false, motivo: 'pagas ' + (+c.pagas || 0) + ', o banco pede ' + pMin };
   const dMin = acha(rg.dias); if (dMin) { const m = String(c.averb || '').match(/(\d{2})\/(\d{2})\/(\d{4})/); if (m) { const dias = Math.floor(((agora || Date.now()) - Date.UTC(+m[3], +m[2] - 1, +m[1], 3)) / 864e5); if (dias < dMin) return { ok: false, motivo: 'contrato com ' + dias + ' dias, o banco pede ' + dMin }; } else av.push('sem a data do contrato para conferir os ' + dMin + ' dias'); }
   if (rg.corresp && (+c.pagas || 0) < +rg.corresp.pagas) { const m = String(c.averb || '').match(/(\d{2})\/(\d{2})\/(\d{4})/); const dias = m ? Math.floor(((agora || Date.now()) - Date.UTC(+m[3], +m[2] - 1, +m[1], 3)) / 864e5) : null; if ((dias == null || dias < +rg.corresp.dias) && (rg.corresp.sempre || []).some(k => portTem(nome, k))) return { ok: false, motivo: 'pagas ' + (+c.pagas || 0) + (dias != null ? ' e contrato com ' + dias + ' dias' : '') + ': esse banco de origem só opera por correspondente, e aí o banco pede ' + rg.corresp.pagas + ' pagas ou ' + rg.corresp.dias + ' dias' }; if (dias == null || dias < +rg.corresp.dias) av.push('menos de ' + rg.corresp.pagas + ' pagas e de ' + rg.corresp.dias + ' dias: o banco só porta se o contrato foi feito no próprio banco de origem (não por correspondente) — conferir'); }
+  if (rg.pagasSaldo && (+c.quitacao || 0) <= +rg.pagasSaldo.ate && (+c.pagas || 0) < +rg.pagasSaldo.pagas) return { ok: false, motivo: 'saldo até R$ ' + portBrl(rg.pagasSaldo.ate) + ' pede ' + rg.pagasSaldo.pagas + ' parcelas pagas; o contrato tem ' + (+c.pagas || 0) };
   if (rg.saldoMin && (+c.quitacao || 0) < rg.saldoMin) return { ok: false, motivo: 'saldo abaixo do mínimo do banco (R$ ' + rg.saldoMin + ')' };
   if (rg.parcMin && (+c.parcela || 0) < rg.parcMin) return { ok: false, motivo: 'parcela abaixo do mínimo do banco (R$ ' + rg.parcMin + ')' };
   if (!((+c.quitacao || 0) > 0) || !((+c.parcela || 0) > 0) || !((+c.restantes || 0) > 0)) return { ok: false, motivo: 'contrato sem saldo, parcela ou parcelas em aberto na consulta' };
   return { ok: true, avisos: av }; }
-const portTrocoMin = (rg, saldo) => Math.max(+rg.trocoMin || 0, ((+rg.trocoPct || 0) / 100) * (+saldo || 0));
+const portTrocoMin = (rg, saldo, restantes) => { let pc = +rg.trocoPct || 0; if (Array.isArray(rg.trocoFaixas) && +restantes > 0) { const f = rg.trocoFaixas.find(x => +restantes >= +x[0]); if (f) pc = +f[1]; } return Math.max(+rg.trocoMin || 0, (pc / 100) * (+saldo || 0)); };   // trocoFaixas: [[parcelas restantes a partir de, %], …] do maior para o menor
 
 // comissão do arquivo (kv 'com_port'): refinPort[BANCO][código] = { n: nome, f: [[prazoDe, prazoAte, %, 'B' bruto | 'L' líquido | 'M' misto, %bruto, %líquido]], vig }
 // (os 2 últimos só existem no misto quando a coleta traz a divisão) · port[BANCO][código] = comissão da perna de portabilidade (% sobre o saldo portado), para banco de duas pernas
@@ -131,7 +136,7 @@ function portOferta(B, c, s, cand, com, extra) { const cx = (cand && cand.cx) ||
 
 // QUALIBANK: 1 tabela por chamada. Vai da maior comissão para a menor, corrigindo o teto pelo que o banco responde.
 async function portQuali(D, B, F, c, com, rg, opts) { const R = { ofertas: [], recusa: '', tent: 0, teto: null, tetoBanco: null }; const cat = await portCatalogo(D, B); let L = portCandidatas(cat, com, B, c, opts); if (!L.length) { R.recusa = 'nenhuma tabela de port + refin serve para esse saldo (catálogo do New Corban e arquivo de comissão)'; return R; }
-  let teto = portTeto(c); R.teto = teto; const trocoMin = portTrocoMin(rg, c.quitacao); const max = Math.max(1, +(opts && opts.max) || ((opts && opts.todas) ? 8 : 5)); const vistos = {}; let ult = '';
+  let teto = portTeto(c); R.teto = teto; const trocoMin = portTrocoMin(rg, c.quitacao, c.restantes); const max = Math.max(1, +(opts && opts.max) || ((opts && opts.todas) ? 8 : 5)); const vistos = {}; let ult = '';
   const cliente = { tax_id: F.cpf, name: String(F.nome || '').slice(0, 49), birth_date: F.nasc, enrollment: F.benef, phone: null };
   const contrato = { bank_code: +String(c.banco).replace(/\D/g, ''), contract_number: String(c.contrato), installment_amount: portN2(c.parcela), outstanding_balance: portN2(c.quitacao), open_installments: +c.restantes, installments_total: +c.total || +c.restantes, rate: +c.taxa || 0 };
   // taxa a usar em cada tabela: dentro do teto → a da própria tabela; até 0,011 acima → a tabela com a taxa pedida = teto (em 10/12 o banco criou faixas de taxa por tabela, com a mesma comissão)
@@ -190,7 +195,7 @@ async function portC6(D, B, F, c, com, rg, opts) { const R = { ofertas: [], recu
     if (pd && !pd.cabe) { R.tent = 0; R.semBanco = 1; R.recusa = 'não cabe na taxa ponderada do C6 — conta feita antes, sem ir ao banco: a portabilidade sai a no máximo ' + p4(pd.taxaPortMax) + ' e o teto do refin a no máximo ' + p4(pd.tetoMax) + '; ' + pd.fams.map(x => x.fam + ' pede portabilidade a partir de ' + p2(x.portMin) + ' e refin a partir de ' + p2(x.refinMin)).join(' · ') + ' (portabilidade e refin da mesma tabela)'; return R; } }
   const S = await portExec(D, B.slug, dados, B.voltas);
   if (D.pond) { let kN = null; const sp = S.sims.map(x => x.port).find(p => p && +p.taxa > 0 && +p.saldo > 0); if (sp) kN = portKDe(sp.saldo, +sp.parcela || c.parcela, +sp.prazo || c.restantes, sp.taxa); else { const mt = portNorm(S.motivo).match(/VALOR DA TAXA (\d+[.,]\d+) ESTA FORA/); if (mt) kN = portKDe(c.quitacao, c.parcela, c.restantes, +mt[1].replace(',', '.')); } if (kN != null) { try { await D.kvPoe('port_c6_k', JSON.stringify({ k: kN, t: D.agora() })); } catch (e) {} } }   // mede o atraso (k) na resposta do banco: serve para a conta dos próximos contratos do dia
-  const trocoMin = portTrocoMin(rg, c.quitacao); const okS = S.sims.filter(s => s.ok);
+  const trocoMin = portTrocoMin(rg, c.quitacao, c.restantes); const okS = S.sims.filter(s => s.ok);
   const mkO = s => { const p = s.port || null; const sp = (p && p.saldo) || portN2(c.quitacao); return portOferta(B, c, s, null, com, { tent: 1, saldoPort: sp, port: p, elegMot: s.elegMot }); }; const ordO = L => L.sort((a, b) => ((b.comRS == null ? -1 : b.comRS) - (a.comRS == null ? -1 : a.comRS)) || (b.troco - a.troco)); const cabem = okS.filter(s => s.troco + 1e-9 >= trocoMin);
   const boas = cabem.filter(s => !portTabLe(s.nome).flex).map(mkO); const flexs = D.flex === false ? [] : ordO(cabem.filter(s => portTabLe(s.nome).flex).map(mkO));
   boas.sort((a, b) => ((b.comRS == null ? -1 : b.comRS) - (a.comRS == null ? -1 : a.comRS)) || (b.troco - a.troco)); R.ofertas = (opts && opts.todas) ? boas.slice(0, 8) : boas.slice(0, 1);
@@ -234,8 +239,8 @@ async function portSimula(D, cpfIn, opts) { opts = opts || {}; const t0 = D.agor
   let com = null; try { com = JSON.parse((await D.kvLe('com_port')) || 'null'); } catch (e) { com = null; } if (!com || !com.refinPort) { R.avisos.push('sem arquivo de comissão na nuvem: escolhi pela maior taxa; comissão em R$ não calculada'); com = { refinPort: {} }; } else { R.comDe = com.v || ''; if (com.t && t0 - com.t > 36 * 3600000) R.avisos.push('comissão coletada há mais de 36 h (' + (com.v || '?') + '): pode ter mudado'); }
   let RG = PORT_REGRAS_PADRAO; try { const g = JSON.parse((await D.kvLe('port_regras')) || 'null'); if (portRegrasValida(g)) RG = g; } catch (e) {}
   const bancos = (Array.isArray(opts.bancos) && opts.bancos.length ? opts.bancos : Object.keys(PORT_BANCOS)).filter(b => PORT_BANCOS[b] && (b !== 'C6' || D.c6 !== false) && (b !== 'FACTA' || D.facta === true));   // FACTA fora da portabilidade até o banco resolver o sistema dele (Stefany 10/12 21:33: 'por hora Quali e C6'); PORT_FACTA = 1 religa
-  const tarefas = []; for (const b of bancos) { const B = PORT_BANCOS[b], rg = RG[b] || PORT_REGRAS_PADRAO[b]; const bons = [];
-    for (const c of cs) { const e = portElegivel(rg, c, t0); if (!e.ok) { R.recusas.push({ banco: b, contrato: c.contrato, motivo: e.motivo, regra: 1 }); continue; } for (const a of (e.avisos || [])) R.avisos.push(b + ' · contrato ' + c.contrato + ': ' + a); bons.push(c); }
+  const tarefas = []; for (const b of bancos) { const B = PORT_BANCOS[b], rg = portRg(RG, b); const bons = [];
+    for (const c of cs) { const e = portElegivel(rg, c, t0, +F.esp); if (!e.ok) { R.recusas.push({ banco: b, contrato: c.contrato, motivo: e.motivo, regra: 1 }); continue; } for (const a of (e.avisos || [])) R.avisos.push(b + ' · contrato ' + c.contrato + ': ' + a); bons.push(c); }
     bons.sort((x, y) => (+y.quitacao || 0) - (+x.quitacao || 0)); const lim = bons.slice(0, Math.max(1, +opts.contratos || 3));
     if (B.umPorVez) for (const c of lim) tarefas.push(portQuali(D, B, F, c, com, rg, opts).then(x => ({ b, B, c: c.contrato, x })));
     else if (B.duasPernas) { if (lim.length) tarefas.push((async () => { const out = []; for (const c of lim) out.push({ b, B, c: c.contrato, x: await portC6(D, B, F, c, com, rg, opts) }); return out; })()); }   // um contrato de cada vez: o C6 não aceita o mesmo CPF em duas simulações ao mesmo tempo
@@ -293,4 +298,4 @@ async function portFila(env) { if (!env.DB) return 0; await d1x1438(env); let n 
   return n; }
 async function agPort(env, b) { b = b || {}; if (b.comissao) return comGrava(portDeps(env), b.comissao); if (b.ver === 'comissao') { const D = portDeps(env); let c = null; try { c = JSON.parse((await D.kvLe('com_port')) || 'null'); } catch (e) {} let d = null; try { d = JSON.parse((await D.kvLe('com_dif')) || 'null'); } catch (e) {} return { v: (c || {}).v || '', t: (c || {}).t || 0, tabelas: comConta(c), ultimaDiferenca: d }; }
   const r = await portSimula(portDeps(env), b.cpf, b); r.texto = portTexto(r); return r; }
-if (typeof module !== 'undefined') module.exports = { PORT_BANCOS, PORT_REGRAS_PADRAO, portTabLe, portTeto, portMaxBanco, portElegivel, portTrocoMin, portComDe, portComRS, portLeSim, portCandidatas, portQuali, portFacta, portC6, portComPort, portRegrasValida, portVP, portTaxaDe, portSaldo, portMcLe, portCtK, portFaixa, portTetoC6, portTaxaPort, portKDe, portPondC6, portGrp, portFam, portPortDaFam, portCadastra, portSimula, portTexto, comValida, comDif, comDifTexto, comGrava, comConta, PORT_CAT };
+if (typeof module !== 'undefined') module.exports = { PORT_BANCOS, PORT_REGRAS_PADRAO, portTabLe, portTeto, portMaxBanco, portElegivel, portTrocoMin, portComDe, portComRS, portLeSim, portCandidatas, portQuali, portFacta, portC6, portComPort, portRegrasValida, portVP, portTaxaDe, portSaldo, portMcLe, portCtK, portRg, portFaixa, portTetoC6, portTaxaPort, portKDe, portPondC6, portGrp, portFam, portPortDaFam, portCadastra, portSimula, portTexto, comValida, comDif, comDifTexto, comGrava, comConta, PORT_CAT };
