@@ -1468,6 +1468,20 @@ const numL = v => +String(v || '').replace(/\./g, '').replace(',', '.') || 0;
   m = mundo({ env: { ZEL_PROM_ACOLHE: '0' } }); zdb(m); m.M.convExtra = { stageId: SIM, cardId: 'c'.repeat(24), sessionId: 'sid1' }; m.M.msgs.push(msg('usuario', 'Clique Aqui', 160), msg('atendente', 'Valor na conta: R$ 24.849,95 em 108x', 159), msg('atendente', 'me envie por favor o seu CPF', 158), msg('atendente', AC, 140)); await W.zelUm(m.env, { fone: F1, sid: 'sid1', v: '{}' });
   T('ZEL_PROM_ACOLHE = 0 → como antes', S9(m).promN === 1, S9(m));
 }
+{ console.log('B499 — "te aviso" de ontem não segura o toque de hoje; retorno marcado para amanhã às X h sai às X h (caso de 11/12, final 9610)');
+  const SIM = '6b0b477be2fe0358135f1ea3', F1 = '5511988887777';
+  const msg = (autor, txt, minAtras) => ({ autor, createdAt: new Date(Date.now() - minAtras * 60000).toISOString(), mensagem: { type: 'text', mensagem: txt } });
+  const brt = new Date(Date.now() - 3 * 3600000); const mO = Math.max(brt.getUTCHours() * 60 + brt.getUTCMinutes() + 60, 370);
+  const ULT = 'Tranquilo, Nelson, olha com calma 🙏 Só te aviso com carinho que o valor de hoje eu não consigo garantir por muito tempo. Te chamo amanhã às 10h ou às 11h, qual fica melhor?';
+  const roda = async (env, hora, ult) => { H(hora); const m = mundo({ env }); m.db.exec('CREATE TABLE IF NOT EXISTS zel (fone TEXT PRIMARY KEY, sid TEXT, t INTEGER, chk INTEGER, v TEXT)'); m.db.prepare('INSERT OR REPLACE INTO zel (fone, sid, t, chk, v) VALUES (?, ?, ?, ?, ?)').run(F1, 'sid1', Date.now(), 0, '{}'); m.M.convExtra = { stageId: SIM, cardId: 'c'.repeat(24), sessionId: 'sid1' }; m.M.msgs.push(msg('atendente', 'Valor na conta: R$ 3.393,48 em 108x', mO + 60), msg('usuario', 'vou ver', mO + 1), msg('atendente', ult || ULT, mO)); await W.zelUm(m.env, { fone: F1, sid: 'sid1', v: '{}' }); return m.M.msgs.filter(x => x.para && /Passando para saber/.test(String((x.mensagem || {}).mensagem || ''))).length; };
+  if (mO < 1400) {
+    T('B499 retorno marcado para amanhã às 10h: às 9h ainda não manda', (await roda({}, 9)) === 0);
+    T('B499 … às 10h o toque sai', (await roda({}, 10)) === 1);
+    T('B499 "te aviso" de ontem sem hora marcada → o toque da manhã sai (não fica segurado)', (await roda({}, 9, 'Tranquilo, olha com calma 🙏 Qualquer coisa te aviso por aqui.')) === 1);
+    T('B499 ZEL_ONTEM_RE = 0 → como antes (sem toque)', (await roda({ ZEL_ONTEM_RE: '0' }, 10)) === 0);
+  }
+  H(10);
+}
 { console.log('RÉGUA DA FASE FINAL: fim sem alarme e benefício novo (09/12 20:55)');
   H(10); const F1 = '5511988887777', K = 'rff:' + F1;
   const fa = W.evoFase('Benefício bloqueado durante o processo de concessão'), fb = W.evoFase('266 - BENEFICIO BLOQUEADO PARA EMPRESTIMO'), fc = W.evoFase('AGUARDANDO ANUENCIA');
