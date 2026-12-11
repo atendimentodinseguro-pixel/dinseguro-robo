@@ -116,3 +116,7 @@
 - Se a troca não sair no Quali, se o Quali não der oferta do empréstimo novo ou se recusar o combo, o empréstimo novo segue sozinho, como antes, e a troca vai sozinha.
 - O banco exige nome da mãe no combo; sem ele vai "NAO INFORMADO" (o Quali aceita).
 - Chave para desligar: `PORT_COMBO_MARGEM = 0`.
+
+## Proposta antiga sem assinar (Stefany 11/12 18:13)
+- **Quali e FACTA:** proposta que o cliente não assinou cancela sozinha com o tempo e não atrapalha a nova. Não pedir cancelamento à Stefany; só usar o link novo.
+- **C6:** é o único que exige cuidado — no máximo 2 propostas abertas por CPF, então a antiga precisa ser cancelada no Autorizador antes de digitar outra.
