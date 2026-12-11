@@ -109,3 +109,10 @@
 - **Troca (portabilidade):** digitação de verdade para todos (`PORT_DIGITA` padrão 1); só os contratos que o cliente escolheu; conta pela **mesma regra da margem** (dados do sistema: FullConsig → outro benefício → cartão magnético → aleatória), **sem pedir conta ao cliente** (Stefany 11/12 14:08; o pedido de conta das 13:32 foi erro); se o cliente mandar uma conta no chat, ela vale; link sai sozinho pelo Zap das 8h às 21h (`PORT_MANDA` = 0 volta a só avisar). No Botmaker o link também sai sozinho (pela API do Botmaker, desde 11/12 16:10).
 - **Refin do C6 sem ordem da Stefany:** aceite → ordem ao robô (fila `refin`) → a aba do **C6 Autorizador** simula e GRAVA sozinha (robô 17.16; tabela de maior comissão; **nunca abaixo de R$ 30 de comissão** nem do troco mínimo) → link das Observações volta à nuvem (`/refin_ok`) → a nuvem manda ao cliente o padrão do refin (linha final A) com "Parte X de N". 2 h parado → aviso. Chaves: nuvem `REFIN_AUTO` = 0, robô GM `v1716_off` = 1.
 - **Link do aceite no Zap numa mensagem só** (robô 17.13).
+
+## Combo do Quali: empréstimo novo + troca num link só (Stefany 11/12 16:58)
+- Quando o cliente escolhe o **empréstimo novo no Quali** e a **troca**, os dois viram **uma parte só** ("Empréstimo novo + troca do seu contrato …") e vão numa proposta só do Quali (send-combo), com **um link só**. O refin do C6 continua com link separado.
+- O empréstimo novo não é digitado sozinho: o job da troca simula o empréstimo novo no Quali na hora e manda as duas ofertas juntas (a do empréstimo novo primeiro). O texto do link começa com "Neste link vão 2 coisas juntas" e o valor do empréstimo novo.
+- Se a troca não sair no Quali, se o Quali não der oferta do empréstimo novo ou se recusar o combo, o empréstimo novo segue sozinho, como antes, e a troca vai sozinha.
+- O banco exige nome da mãe no combo; sem ele vai "NAO INFORMADO" (o Quali aceita).
+- Chave para desligar: `PORT_COMBO_MARGEM = 0`.
