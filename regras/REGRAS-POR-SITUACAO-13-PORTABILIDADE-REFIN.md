@@ -79,3 +79,10 @@
 - Dúvida → falar com o comercial antes de enviar a proposta.
 - **Como isso casa com o que já temos:** é por isso que saldo, prazo e taxa têm de sair certos antes de digitar — saldo pelo padrão (`regras/PADRAO-SALDO-PORTABILIDADE-FORMULA.md`; no caso que calibrou a fórmula o erro foi de 0,24%, e o "saldo de quitação" do FullConsig estava 4,3% acima do real), prazo do Multicorban (B476; o FullConsig erra por 1) e taxa do contrato com prova. Os códigos CT são os mesmos das respostas da Quali (ex.: CT000201 = taxa do refin acima da máxima). A nuvem só simula; quando a digitação voltar com CT000205, CT000202 ou CT000204, quem trata é o agente, pelo caminho acima.
 
+## (origem) 11/12/2026 — vários contratos do mesmo cliente: UMA digitação, UM link (Stefany 10:33)
+
+- **Regra:** quando, dentro das nossas regras, o mesmo cliente tiver **2 ou mais contratos** para digitar **no mesmo banco**, digitar **todos de uma vez**, numa proposta só, para o cliente receber **um link só** com todos os contratos. Não mandar vários links.
+- **Quali:** simular cada contrato em sequência (mesma sessão, sem intervalo longo) e digitar pelo **combo** (`send-combo`), com a lista das ofertas. Ofertas de sessões diferentes o banco recusa (`bank.offer_scope_mismatch`) → simular todos de novo, juntos. Detalhes em `NEWCORBAN-API-CONSIGNADO.md`.
+- **Bancos sem combo (C6, FACTA, Happy, Presença):** não dá para juntar; cada contrato sai com o próprio link. Avisar a Stefany antes de mandar mais de um link ao cliente.
+- Contrato que não cabe (saldo abaixo do mínimo, comissão < R$ 30, banco não compra) fica fora do lote — dizer qual ficou fora e por quê.
+
