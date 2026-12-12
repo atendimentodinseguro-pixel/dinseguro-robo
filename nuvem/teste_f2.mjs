@@ -1520,6 +1520,12 @@ const numL = v => +String(v || '').replace(/\./g, '').replace(',', '.') || 0;
   m = prep({ RFF_QUIETO: '0' }); m.M.msgs.push(msg('usuario', 'oi', 400), msg('atendente', 'O seu benefício foi concedido pelo INSS em 12/11/2026, benefício novo', 200)); await W.rffRoda(m.env);
   T('RFF_QUIETO = 0 → como antes', /não saiu em 3 h/.test(String(R9(m).fim)), R9(m).fim);
 }
+{ console.log('SEM MARGEM, MAS COM TROCA (12/12 18:03)');
+  const W2 = fs.readFileSync(new URL('./worker.js', import.meta.url), 'utf8');
+  const t1 = W.portTextosOferta('JOAO TESTE', [{ n: 1, tipo: 'port', valor: 4300, parcela: 210.5, prazo: 108, origem: 'do Bradesco', contrato: 'X' }]);
+  T('SEM MARGEM com 1 troca: 1 mensagem só, sem "1 opções", termina pedindo SIM', t1.length === 1 && !/1 opç/.test(t1[0]) && /mesmo sem margem livre/.test(t1[0]) && /responder \*SIM\*/.test(t1[0]), JSON.stringify(t1).slice(0, 200));
+  T('SEM MARGEM com 1 opção: SIM / quero / 1 → escolheu; "não" e pergunta → nada', JSON.stringify(W.portOfertaLe('Sim', 1)) === '[1]' && JSON.stringify(W.portOfertaLe('quero sim', 1)) === '[1]' && JSON.stringify(W.portOfertaLe('1', 1)) === '[1]' && W.portOfertaLe('não', 1) === null && W.portOfertaLe('sim?', 1) === null);
+  T('SEM MARGEM: antes do "não há margem" a nuvem faz a prévia e manda a oferta; nunca digita empréstimo novo (aceite → agente, 30 min → não digita); F1_SEMM_OFERTA=0 desliga', /D\.n30 && tr\.d === 'sem_margem' && !k01 && String\(env\.F1_SEMM_OFERTA \|\| '1'\) !== '0'/.test(W2) && /if \(P\.semMargem\) return 0;/.test(W2) && /P\.semMargem && \/\^aceite\$/.test(W2) && /P\.oferta\.itens\.length > 1 \|\| \(P\.semMargem && P\.oferta\.itens\.length\)\) && !P\.oferta\.quer/.test(W2)); }
 { console.log('DESBLOQUEIO PELO WHATSAPP WEB + PEDIU TUDO DEPOIS DA ESCOLHA (12/12 17:28)');
   H(10); const agora = Date.now(); const iso = t => new Date(t - 3 * 3600000).toISOString().slice(0, 19).replace('T', ' ');
   const prep = (env, st, dois) => { const m = mundo({ env: env || {} }); m.db.exec('CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT, exp INTEGER)'); m.db.prepare('INSERT OR REPLACE INTO kv (k, v, exp) VALUES (?, ?, ?)').run('evo_88', 'desbloqueio|' + (agora - 3 * 3600000), agora + 864e5); if (dois) m.db.prepare('INSERT OR REPLACE INTO kv (k, v, exp) VALUES (?, ?, ?)').run('evo_89', 'desbloqueio|' + (agora - 3 * 3600000), agora + 864e5);
