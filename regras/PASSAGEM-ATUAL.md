@@ -251,3 +251,8 @@ Sem nome, telefone, CPF nem número de proposta de cliente: este repositório é
   - nuvem 700b2c5: f2Lim504 barra a simulação de empréstimo novo quando o extrato tem 13+ ativos (no f2Sim e na retomada pelo relógio) e passa ao agente para refin/portabilidade; banco que reprovou o CPF nos últimos 30 dias não recebe outra digitação (F2_REPROV_DIG, consulta sem cache).
   - robô 17.29: ncDigitaOrdem não digita no banco que reprovou o CPF nos últimos 30 dias (GM v1729_off).
 - Falta: corrigir a prévia da portabilidade, que descartou todos os contratos do 6482.
+
+## 12/12 18:12 — conta 2: cliente final 6482
+- 18:10: mensagem de limite de 13 contratos enviada ao cliente (texto aprovado pela Stefany às 18:06; ordem ao robô na tabela bm, id stef_b504_6482_1806). No mesmo minuto o robô também mandou uma imagem (não foi pedida nesta ordem; conferir).
+- 18:12: publicada ae0f21c. Proposta cancelada de cliente com 13+ empréstimos ativos não é refeita nem promete link; a nota manda oferecer só refin/portabilidade. Conferida no ar. A 112f4ea da outra sessão (F1_SEMM_OFERTA) está no main e NÃO foi publicada por mim.
+- Falta: a prévia da portabilidade descartou todos os contratos do 6482 ("taxa do FullConsig não fecha").
