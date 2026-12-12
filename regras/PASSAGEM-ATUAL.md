@@ -256,3 +256,9 @@ Sem nome, telefone, CPF nem número de proposta de cliente: este repositório é
 - 18:10: mensagem de limite de 13 contratos enviada ao cliente (texto aprovado pela Stefany às 18:06; ordem ao robô na tabela bm, id stef_b504_6482_1806). No mesmo minuto o robô também mandou uma imagem (não foi pedida nesta ordem; conferir).
 - 18:12: publicada ae0f21c. Proposta cancelada de cliente com 13+ empréstimos ativos não é refeita nem promete link; a nota manda oferecer só refin/portabilidade. Conferida no ar. A 112f4ea da outra sessão (F1_SEMM_OFERTA) está no main e NÃO foi publicada por mim.
 - Falta: a prévia da portabilidade descartou todos os contratos do 6482 ("taxa do FullConsig não fecha").
+
+## 12/12 19:15 — conta 2: desbloqueio pelo WhatsApp Web mandado errado
+- Stefany 18:14: "chegou vários WhatsApp errado pedindo desbloqueio". A nuvem mandou para 9 propostas (17:50 e 18:05). Conferido no New Corban: a 14813530 (Quali) é "bloqueado devido à transferência de benefício" e a 15254597 (FACTA) é ENTRANTE, com DDB de 104 dias. Nas duas o cliente NÃO desbloqueia. As outras 7 têm o retorno "bloqueado para empréstimo pelo beneficiário" e benefício antigo.
+- Correção (main 1032096, desbWaPode): só manda com DDB acima de 90 dias (FACTA acima de 110), sem ENTRANTE/CONCESSÃO/TRANSFERÊNCIA nos retornos (lê até 50 observações) e com retorno de bloqueio que o cliente resolve. DESB_WA_ESTRITO=0 desliga.
+- PUBLICADA 19:13 a partir do ramo deploy-desb (3f6b832 = ae0f21c + esta correção), SEM as mudanças 112f4ea e c6f82d1 da outra sessão, que seguem no main sem publicar. Quem publicar o main leva tudo junto.
+- Ainda não visto com cliente real: o envio só roda das 9h às 19h.
