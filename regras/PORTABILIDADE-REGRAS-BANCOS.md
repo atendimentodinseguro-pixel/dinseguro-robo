@@ -71,7 +71,7 @@ Caso de 10/12: a Quali trocou os códigos das tabelas de port + refin (675 a 699
   - Cadastro automático: cadastra a perna que faltar (portabilidade no produto 10, refin no 9) quando as duas comissões estão no arquivo.
   - Visto em 10/12 16:12, à mão pela API e já com as tabelas cadastradas: oferta do C6 com a portabilidade na 230048 (Normal) e o refin na 240250 (Esp), as duas "habilitadas". Não visto pela nuvem: oferta do C6 de ponta a ponta depois da correção da renda, o cadastro automático das duas pernas e a tabela Normal de refin com oferta.
 - **Chaves de desligar:** `PORT_SIM = 0` (tudo) · `PORT_C6 = 0` (só o C6) · `PORT_CAD = 0` (não cadastra tabela) · `COM_AV = 0` (não avisa diferença de coleta). Testes: bloco PORT/COM do `nuvem/teste_f2.mjs`. Depois de mexer no `port.js`: `node tools/copia-port.mjs`.
-- **O que isso não resolve:** regra que o banco muda sem avisar só aparece na 1ª recusa; a comissão vale até a última coleta; digitar continua só com ordem da Stefany.
+- **O que isso não resolve:** regra que o banco muda sem avisar só aparece na 1ª recusa; a comissão vale até a última coleta. ⚠ Digitar a portabilidade **não precisa mais de ordem da Stefany**: desde 11/12/2026 13:02 ("sim para todos clientes") a nuvem digita sozinha para todos depois do SIM e do extrato (`PORT_DIGITA` = 1; ver `REGRAS-POR-SITUACAO-13`, "OFERTA COMPLETA LIGADA PARA TODOS"). Agente: não deixe "PENDENTE Stefany" por isso; cliente escolheu a troca → a nuvem segue (12/12 10:42 um agente ainda leu a frase antiga daqui e parou o cliente).
 
 ## 6. Orientações de digitação da portabilidade (comunicado da Credfranco, Stefany 10/12/2026 17:42)
 Conferir ANTES de digitar, para evitar crítica e pendência:
