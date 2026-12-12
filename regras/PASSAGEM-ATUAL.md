@@ -242,3 +242,12 @@ Sem nome, telefone, CPF nem número de proposta de cliente: este repositório é
 - Publicação: aguardando OK da Stefany (pedido às 17:20). Ainda não visto com cliente real.
 
 - 12/12 17:40 — DESB_WA (desbloqueio pelo WhatsApp Web com janela fechada, 1 por cliente por dia, nunca para bloqueio na concessão) e OFERTA_UPGRADE (cliente responde TUDO depois da escolha → a nuvem inclui o resto; troca AMPLIA guardando os links antigos em opsAnt). Chaves: DESB_WA = 0, OFERTA_UPGRADE = 0.
+
+## 12/12 17:50 — conta 2
+- 17:21 publicada 25b8f40 (trava de proposta paga antiga). Cliente final 3836: o agente pediu DIGITAR às 17:45 e saiu o link FACTA nº 125220711 (R$ 3.001,54) às 17:46. Primeiro caso real da correção.
+- 17:30 publicada e60c26d (regra B504: 13+ empréstimos ativos não digita novo). A leitura de "ativos" foi conferida num extrato real (cliente final 6482: ativos 13).
+- Caso do cliente final 6482: recebeu simulação de empréstimo novo tendo 13 empréstimos ativos. O C6 foi digitado 4 vezes (17:02 pelo robô, reprovada; 17:09 pelo robô e pela nuvem ao mesmo tempo; 17:18 de novo) e o C6 reprovou todas. A portabilidade não foi oferecida: a prévia descartou os contratos ("taxa do FullConsig não fecha").
+- Correções gravadas, AINDA NÃO PUBLICADAS (aguardando OK da Stefany):
+  - nuvem 700b2c5: f2Lim504 barra a simulação de empréstimo novo quando o extrato tem 13+ ativos (no f2Sim e na retomada pelo relógio) e passa ao agente para refin/portabilidade; banco que reprovou o CPF nos últimos 30 dias não recebe outra digitação (F2_REPROV_DIG, consulta sem cache).
+  - robô 17.29, no ramo robo-1729 (fora do main): ncDigitaOrdem não digita no banco que reprovou o CPF nos últimos 30 dias (GM v1729_off).
+- Falta: corrigir a prévia da portabilidade, que descartou todos os contratos do 6482.
