@@ -2448,6 +2448,9 @@ const numL = v => +String(v || '').replace(/\./g, '').replace(',', '.') || 0;
 }
 { console.log('TED_AUTO — TED não confirmada vira a fase conta e o texto pede outra conta (Stefany 11/12)');
   T('TED NÃO CONFIRMADA → conta', (W.evoFase('TED NAO CONFIRMADA') || [])[0] === 'conta');
+  T('Quali "Documentos não encontrados" → documento (caso 12/12)', (W.evoFase('Documentos não encontrados') || [])[0] === 'documento');
+  T('"Proposta Assinada" sozinha → sem fase', !W.evoFase('Proposta Assinada'));
+  T('"DOCUMENTO PENDENTE" continua documento', (W.evoFase('DOCUMENTO PENDENTE') || [])[0] === 'documento');
   T('NÃO CONFIRMADA A TED → conta', (W.evoFase('PAGAMENTO: NÃO CONFIRMADA A TED') || [])[0] === 'conta');
   T('TED DEVOLVIDA continua conta', (W.evoFase('TED DEVOLVIDA') || [])[0] === 'conta');
   T('FACTA 73 PGTO NÃO CONFIRMADO → conta', (W.evoFase('73 - PGTO NÃO CONFIRMADO - AGUARDA REAPRESENTAÇÃO') || [])[0] === 'conta');
