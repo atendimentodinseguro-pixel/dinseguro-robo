@@ -267,3 +267,7 @@ Sem nome, telefone, CPF nem número de proposta de cliente: este repositório é
 - 19:24: RG do cliente final 3720 (Quali QUA0003262375) anexado pelo robô. Eu pus a ordem à mão em doc_pend com o arquivo da conversa anterior. A nuvem confere no banco em 30 min.
 - 19:33: publicado o main 3330aeb, que é o que estava no ar (deploy da outra sessão às 19:26) mais c65e82b. Agora o documento é procurado também nas 3 conversas anteriores do Zap (DOC_CONV_ANT) e o aviso errado "o robô NÃO anexa" saiu. Conferido no ar.
 - Cliente final 3117 (Botmaker): o CPF foi achado pelo TELEFONE no FullConsig (análise reversa 8.47); o cliente nunca mandou CPF. O 16.09 passou o pedido à nuvem como CPF novo, a nuvem disse "Recebi", mandou o sem margem e fechou. Robô 17.30 (ramo robo-1730, NÃO publicado): pedido com reverso não vai para a nuvem.
+
+## 12/12 19:58 — conta 2
+- Publicado: robô 17.31 (main bb11367; inclui a 17.30) e nuvem 94743df (regra B505: sem busca de CPF pelo telefone para simular). A nuvem foi conferida no ar às 19:57; o robô se atualiza sozinho em até 15 min. Ainda não visto com cliente real.
+- Cliente final 3720: o Quali aceitou o documento (sem recusa), mas o status agora é "Aguardando Averbação — Margem consignável excedida". Avisei a Stefany.
