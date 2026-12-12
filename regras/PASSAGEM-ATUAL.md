@@ -240,3 +240,5 @@ Sem nome, telefone, CPF nem número de proposta de cliente: este repositório é
 - Cliente aceitou R$ 3 mil FACTA opção 2 às 16:46 e ficou sem link: antes de digitar, a nuvem (ncTem1559) achou uma proposta do Quali PAGA em 07/10 e parou ("conferir, não digitei").
 - Correção (commit 25b8f40, testes 4 novos): proposta PAGA há mais de 20 dias não trava (F2_59_PAGO = dias). Pedido parado por essa conferência há menos de 6 h é conferido de novo pelo zelador e retoma a digitação sozinho (F2_59_RETOMA=0 desliga).
 - Publicação: aguardando OK da Stefany (pedido às 17:20). Ainda não visto com cliente real.
+
+- 12/12 17:40 — DESB_WA (desbloqueio pelo WhatsApp Web com janela fechada, 1 por cliente por dia, nunca para bloqueio na concessão) e OFERTA_UPGRADE (cliente responde TUDO depois da escolha → a nuvem inclui o resto; troca AMPLIA guardando os links antigos em opsAnt). Chaves: DESB_WA = 0, OFERTA_UPGRADE = 0.
