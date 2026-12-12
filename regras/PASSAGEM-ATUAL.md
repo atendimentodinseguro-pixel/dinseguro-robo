@@ -262,3 +262,8 @@ Sem nome, telefone, CPF nem número de proposta de cliente: este repositório é
 - Correção (main 1032096, desbWaPode): só manda com DDB acima de 90 dias (FACTA acima de 110), sem ENTRANTE/CONCESSÃO/TRANSFERÊNCIA nos retornos (lê até 50 observações) e com retorno de bloqueio que o cliente resolve. DESB_WA_ESTRITO=0 desliga.
 - PUBLICADA 19:13 a partir do ramo deploy-desb (3f6b832 = ae0f21c + esta correção), SEM as mudanças 112f4ea e c6f82d1 da outra sessão, que seguem no main sem publicar. Quem publicar o main leva tudo junto.
 - Ainda não visto com cliente real: o envio só roda das 9h às 19h.
+
+## 12/12 19:40 — conta 2
+- 19:24: RG do cliente final 3720 (Quali QUA0003262375) anexado pelo robô. Eu pus a ordem à mão em doc_pend com o arquivo da conversa anterior. A nuvem confere no banco em 30 min.
+- 19:33: publicado o main 3330aeb, que é o que estava no ar (deploy da outra sessão às 19:26) mais c65e82b. Agora o documento é procurado também nas 3 conversas anteriores do Zap (DOC_CONV_ANT) e o aviso errado "o robô NÃO anexa" saiu. Conferido no ar.
+- Cliente final 3117 (Botmaker): o CPF foi achado pelo TELEFONE no FullConsig (análise reversa 8.47); o cliente nunca mandou CPF. O 16.09 passou o pedido à nuvem como CPF novo, a nuvem disse "Recebi", mandou o sem margem e fechou. Robô 17.30 (ramo robo-1730, NÃO publicado): pedido com reverso não vai para a nuvem.
