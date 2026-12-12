@@ -120,3 +120,5 @@
 ## Proposta antiga sem assinar (Stefany 11/12 18:13)
 - **Quali e FACTA:** proposta que o cliente não assinou cancela sozinha com o tempo e não atrapalha a nova. Não pedir cancelamento à Stefany; só usar o link novo.
 - **C6:** é o único que exige cuidado — no máximo 2 propostas abertas por CPF, então a antiga precisa ser cancelada no Autorizador antes de digitar outra.
+
+[B504] ⛔⛔ **13 EMPRÉSTIMOS ATIVOS = LIMITE ATINGIDO → SÓ REFIN OU PORTABILIDADE (Stefany 12/12 17:21):** "quando o cliente mandar o extrato de empréstimo e lá aparecer que tem 13 empréstimos ativos… não conta o cartão, conta os empréstimos… é sinal que ele atingiu a quantidade máxima de empréstimos que pode ter ativos. Então, mesmo que ele tenha margem, ele só pode fazer refinanciamento ou portabilidade." Na prática: (1) contar no EXTRATO DE EMPRÉSTIMO do cliente só os contratos de EMPRÉSTIMO ATIVOS (cartão RMC/RCC não conta); (2) 13 ou mais → NÃO oferecer nem digitar empréstimo NOVO, mesmo com margem livre; oferecer só refinanciamento ou portabilidade dos contratos que ele já tem; (3) FullConsig, Multicorban e outros sistemas podem errar a contagem — vale o extrato que o cliente mandou.

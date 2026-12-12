@@ -146,6 +146,7 @@
 | B501 | ⭐⭐ Aviso de promessa não cumprida no Botmaker só quando faz sentido; 1 aviso por cliente (11/12) | 00-GERAIS, 10 |
 | B502 | ⭐⭐ Janela aberta no Botmaker: a mensagem vai pelo Botmaker, não pelo WhatsApp Web (11/12) | 00-GERAIS, 07, 10 |
 | B503 | ⭐⭐ Proposta com conta errada e não assinada: cancelar (só C6) e redigitar sem esperar a Stefany (11/12) | 00-GERAIS, 05, 14 |
+| B504 | ⛔⛔ 13 empréstimos ativos no extrato (sem contar cartão) = limite atingido → só refin ou portabilidade, mesmo com margem (12/12) | 11, 04, 13 |
 | B098 | - **Oferta de concorrente** ("parcela reduz depois", "cartão consignado aprovado") → alert… | 04 |
 | B099 | - **Cartão consignado pedido** → está suspenso pelo INSS; avisamos quando liberar. ⛔ Nunca… | 04 |
 | B100 | - **Quer valor acima da margem** → oferecer somar com familiar e empréstimo com veículo em… | 04 |
