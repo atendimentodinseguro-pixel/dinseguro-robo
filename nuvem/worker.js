@@ -10,6 +10,8 @@
 const ZR = 'https://api.zapresponder.com.br';
 const NC = 'https://developers.newcorban.com.br/v1';
 const MARCA = '⁣';
+/* 12/12 09:38 (Stefany: 'veio as letras mas não todo clicável e não abre'): a marca invisível colada no FIM da mensagem grudava no link quando a mensagem terminava com ele (…/4a6a00fa⁣) e o WhatsApp não reconhecia o link inteiro. Mensagem que termina em link leva um espaço antes da marca (o link acaba no espaço) */
+function zrMarca(t) { t = String(t || ''); return /https?:\/\/\S+\s*$/.test(t) ? t.replace(/\s+$/, '') + ' ' + MARCA : t + MARCA; }
 const TESTE = '5531989446187,5531971395811,5531997640836';
 const CORT = /^(ok+|okay|oki|show( de bola)?|certo|cert[íi]ssimo|blz|beleza|joia|j[óo]ia|(muito |muit[íi]ssimo )?obrigad[oa]( viu| mesmo| pela aten[çc][ãa]o)?|obg|brigad[oa]|valeu|vlw|t[áa] bom|t[áa] certo|t[áa] [óo]timo|tudo bem|tudo certo|entendi|entendido|combinado|perfeito|[óo]timo|am[ée]m|gra[çc]as a deus|deus (te |lhe |os )?aben[çc]oe|(ok,? )?(eu )?(fico no |no )?aguardo( ent[ãa]o)?|ok,? obrigad[oa]|de nada|igualmente|pra voc[êe] tamb[ée]m|para voc[êe] tamb[ée]m)[\s.,!🙏👍❤️😊🤝💙🙌]*$/iu;
 const cortesia = t => { const x = String(t || '').trim(); return !!x && (CORT.test(x) || /^[\s🙏👍❤️😊🤝💙🙌👏✅]+$/u.test(x)); };
@@ -101,7 +103,7 @@ async function zrEnvia(env, sid, fone, texto) { if (await naoMexe(env, fone)) re
 if (await zrRepetida(env, fone, texto)) { await log(env, 'erro', 'MENSAGEM REPETIDA no mesmo dia: não mandei de novo · ' + String(fone).slice(-4) + ' · "' + String(texto).replace(/\s+/g, ' ').slice(0, 60) + '"'); return { ok: true, dup: true, http: 0, txt: '' }; }
 if (/^bm:/.test(String(sid || ''))) { const rb = await bmEnvia(env, String(sid).slice(3), texto, 'nuvem'); if (!rb.ok) { try { if (await envDb(env)) { const [f8, dia, h] = envChave(fone, texto); await env.DB.prepare('DELETE FROM env WHERE fone = ?1 AND dia = ?2 AND h = ?3').bind(f8, dia, h).run(); } } catch (e) {} } return { ok: !!rb.ok, http: rb.ok ? 200 : 0, txt: rb.motivo || '', bm: 1 }; }   /* ETAPA 5 (Stefany 05/12 14:00): conversa do Botmaker → sai pela API do Botmaker */
 const r = await fetch(ZR + '/api/whatsapp/message/' + encodeURIComponent(sid), { method: 'POST', headers: { Authorization: 'Bearer ' + env.ZR_API_KEY, 'Content-Type': 'application/json', Accept: 'application/json' },
-body: JSON.stringify({ type: 'text', number: fone, message: texto + MARCA, showInChat: true }) });
+body: JSON.stringify({ type: 'text', number: fone, message: zrMarca(texto), showInChat: true }) });
 const ok9 = r.status >= 200 && r.status < 300; if (!ok9) { try { if (await envDb(env)) { const [f8, dia, h] = envChave(fone, texto); await env.DB.prepare('DELETE FROM env WHERE fone = ?1 AND dia = ?2 AND h = ?3').bind(f8, dia, h).run(); } } catch (e) {} }   /* não saiu → pode tentar de novo */
 return { ok: ok9, http: r.status, txt: r.ok ? '' : (await r.text()).slice(0, 200) };
 }
