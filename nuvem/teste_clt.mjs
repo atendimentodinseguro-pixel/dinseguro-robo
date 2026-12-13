@@ -192,7 +192,7 @@ const presOk = presPolitica;
   T('P2 oferta da nuvem: valor, parcelas, sem nome de banco, pede SIM', w.est().st === 'of' && /R\$ 5\.000,00/.test(of) && /48 parcelas de R\$ 200,00/.test(of) && /\*SIM\*/.test(of) && !/facta|presen|c6/i.test(of) && w.M.etq.includes(W.CLT_ET_A), { st: w.est().st, of });
   T('P2 guardou mãe e sexo que a Presença mandou', w.est().mae === 'MAE' && w.est().sexo === 'F', { mae: w.est().mae, sx: w.est().sexo });
   e = Object.assign(w.ev('Sim'), { chatId: '5531900000202' }); await W.cltTrata(w.env, e, o(w, e));
-  T('P2 SIM → pede a conta (texto da resposta rápida bancos_aceitos)', w.est().st === 'conta' && /^Em qual destes bancos você já tem conta\?/.test(w.M.msgs.slice(-1)[0]) && /corrente ou poupança/.test(w.M.msgs.slice(-1)[0]), w.M.msgs.slice(-1));
+  T('P2 SIM → pede a conta (texto da resposta rápida 08)', w.est().st === 'conta' && /^Para \*terminar seu pedido\*/.test(w.M.msgs.slice(-1)[0]) && /> Dígito:/.test(w.M.msgs.slice(-1)[0]) && /foto ou print/.test(w.M.msgs.slice(-1)[0]), w.M.msgs.slice(-1));
   e = Object.assign(w.ev('Bradesco agência 1234 conta 56789-0 corrente'), { chatId: '5531900000202' }); await W.cltTrata(w.env, e, o(w, e));
   const b = (w.M.sends[0] || {}).body || {};
   T('P2 digitou na FACTA: CLT produto 13, convênio 54451, conta do cliente, token da oferta, celular', w.M.sends.length === 1 && w.M.sends[0].banco === 'facta' && w.M.sends[0].prod === 'clt' && b.product_id === 13 && b.covenant_id === 54451 && b.payment.method === 'bank_account' && b.bank_account.bank_code === '237' && b.bank_account.agency_number === '1234' && b.bank_account.account_number === '56789' && b.bank_account.account_digit === '0' && b.bank_account.account_type === 'CC' && b.offer_token === 'tok5000' && b.phone.area_code === '31' && b.phone.number === '900000202' && b.bank_username === '94271_STEFANY' && b.client.mother_name === 'MAE' && b.client.gender === 'FEMININO', b);
@@ -250,6 +250,12 @@ const presOk = presPolitica;
   e = Object.assign(w.ev('sim'), { chatId: '5531900000210' }); await W.cltTrata(w.env, e, o(w, e)); e = Object.assign(w.ev('itaú agência 4321 conta 98765-4'), { chatId: '5531900000210' }); await W.cltTrata(w.env, e, o(w, e));
   const b = (w.M.sends[0] || {}).body || {};
   T('P10 digitou FGTS: produto 7, convênio 100000, conta Itaú', w.M.sends[0] && w.M.sends[0].prod === 'fgts' && b.product_id === 7 && b.covenant_id === 100000 && b.bank_account.bank_code === '341' && b.bank_account.account_digit === '4', b);
+}
+{ // P13: foto da conta pelo Zap → agente na hora
+  const w = mundo({ env: { CLT_DIG: '1' }, ex: { 'presencabank-clt': presOk, 'facta-clt': oferta(5000, 200, 48) } });
+  let e = Object.assign(w.ev('52998224725'), { chatId: '5531900000213' }); await W.cltTrata(w.env, e, o(w, e)); await w.volta(1); await W.cltRelogio(w.env);
+  e = Object.assign(w.ev('sim'), { chatId: '5531900000213' }); await W.cltTrata(w.env, e, o(w, e)); e = Object.assign(w.ev('', 'image'), { chatId: '5531900000213' }); await W.cltTrata(w.env, e, o(w, e));
+  T('P13 foto da conta (Zap) → agente na hora, sem digitar', w.est().st === 'agente' && w.M.sends.length === 0, w.est().st);
 }
 { // P11: conta em banco que a FACTA não aceita → agente
   const w = mundo({ env: { CLT_DIG: '1' }, ex: { 'presencabank-clt': presOk, 'facta-clt': oferta(5000, 200, 48) } });
