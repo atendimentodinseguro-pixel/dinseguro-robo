@@ -54,9 +54,9 @@ T('F05 passo a passo com os nomes dos bancos', /Facta Financeira/.test(W.CLT_TX.
 /* ---------- fluxo de ponta a ponta com mundo de mentira ---------- */
 function mundo(opt = {}) {
   const db = new DatabaseSync(':memory:'); db.exec('CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT, exp INTEGER)');
-  const M = { msgs: [], imgs: [], etq: [], cards: [], enc: 0, sims: [], notas: 0, ag: 0, labels: opt.labels || [W.CLT_ET], ex: opt.ex || {}, bmTags: opt.bmTags || ['clt_fila_atendimento'], bmMsgs: [], intents: [], bmGets: 0 };
+  const M = { msgs: [], imgs: [], etq: [], cards: [], enc: 0, sims: [], notas: 0, ag: 0, labels: opt.labels || [W.CLT_ET], ex: opt.ex || {}, bmTags: opt.bmTags || ['clt_fila_atendimento'], bmMsgs: [], intents: [], bmGets: 0, sends: [], op: null, sendResp: null };
   const kv = new Map();
-  const env = Object.assign({ ZR_API_KEY: 'x', NC_TOKEN: 'y', BM_TOKEN: 'b', CLT_ON: '1', __HORA: 10, TESTE_FONES: '5500000000000', AG_URL: '', KV: { async get(k) { return kv.has(k) ? kv.get(k) : null; }, async put(k, v) { kv.set(k, v); }, async delete(k) { kv.delete(k); } },
+  const env = Object.assign({ ZR_API_KEY: 'x', NC_TOKEN: 'y', BM_TOKEN: 'b', CLT_ON: '1', __HORA: 10, __RAPIDO: 1, TESTE_FONES: '5500000000000', AG_URL: '', KV: { async get(k) { return kv.has(k) ? kv.get(k) : null; }, async put(k, v) { kv.set(k, v); }, async delete(k) { kv.delete(k); } },
     DB: { prepare(sql) { let a = []; const o = { bind(...x) { a = x; return o; }, async first() { return db.prepare(sql).get(...a) ?? null; }, async run() { const r = db.prepare(sql).run(...a); return { meta: { changes: Number(r.changes) } }; }, async all() { return { results: db.prepare(sql).all(...a) }; } }; return o; } } }, opt.env || {});
   let nId = 0;
   globalThis.fetch = async (u, init = {}) => { u = String(u); const m = (init.method || 'GET').toUpperCase(); let body = null; try { body = init.body ? JSON.parse(init.body) : null; } catch (e) {}
@@ -70,11 +70,13 @@ function mundo(opt = {}) {
     if (/\/crm\/cards/.test(u)) { M.cards.push(body && (body.targetStageId || body.stageId)); return R({ ok: 1 }); }
     if (/\/comment$/.test(u)) { M.notas++; return R({ ok: 1 }); }
     const s = /\/integrations\/([a-z0-9]+)\/simulate-([a-z]+)/.exec(u); if (s && m === 'POST') { const id = s[1] + '-' + s[2] + '-' + (++nId); M.sims.push({ id, banco: s[1], prod: s[2], body }); return R({ data: { execution_id: id, status: 'pending' } }, 202); }
+    const sd = /\/integrations\/([a-z0-9]+)\/send-([a-z]+)/.exec(u); if (sd && m === 'POST') { M.sends.push({ banco: sd[1], prod: sd[2], body }); return R(M.sendResp || { data: { operation_id: 'op1', status: 'pending' } }, 202); }
+    const op = /\/integrations\/operations\/([^/?]+)/.exec(u); if (op) return R({ data: M.op || { status: 'completed', bank_external_id: '987654', result: { flag: 'success', bank_external_id: '987654', formalization_link: 'https://facta.link/abc' } } });
     const e = /\/integrations\/executions\/([^/?]+)/.exec(u); if (e) { const id = e[1]; const k = id.replace(/-\d+$/, ''); const v = typeof M.ex[k] === 'function' ? M.ex[k](id) : M.ex[k]; return R({ data: v || { status: 'running' } }); }
     return R({});
   };
   const ev = (txt, tipo = 'text') => ({ type: 'message_received', author: { type: 'usuario' }, chatId: '5531900000001', sessionId: 'sess', conversationId: 'c'.repeat(24), contactName: 'Joana Teste', message: { type: tipo, mensagem: txt } });
-  const volta = async min => { db.prepare("UPDATE clt SET t = t - ?1, v = json_set(v, '$.tCons', json_extract(v, '$.tCons') - ?1, '$.tC6', json_extract(v, '$.tC6') - ?1, '$.tFgtsOf', json_extract(v, '$.tFgtsOf') - ?1, '$.tFgtsAut', json_extract(v, '$.tFgtsAut') - ?1, '$.tCpf', json_extract(v, '$.tCpf') - ?1)").run(min * 60000); };
+  const volta = async min => { db.prepare("UPDATE clt SET t = t - ?1, v = json_set(v, '$.tCons', json_extract(v, '$.tCons') - ?1, '$.tC6', json_extract(v, '$.tC6') - ?1, '$.tFgtsOf', json_extract(v, '$.tFgtsOf') - ?1, '$.tFgtsAut', json_extract(v, '$.tFgtsAut') - ?1, '$.tCpf', json_extract(v, '$.tCpf') - ?1, '$.tOf', json_extract(v, '$.tOf') - ?1, '$.tPix', json_extract(v, '$.tPix') - ?1, '$.dig.tSim', json_extract(v, '$.dig.tSim') - ?1, '$.dig.tDig', json_extract(v, '$.dig.tDig') - ?1)").run(min * 60000); };
   const est = () => { const r = db.prepare('SELECT v FROM clt').get(); return r ? JSON.parse(r.v) : null; };
   return { M, env, db, ev, volta, est };
 }
@@ -175,6 +177,87 @@ const o = (w, e) => ({ fone: e.chatId, fEnvio: e.chatId, sid: e.sessionId, conv:
   T('B1 Botmaker: não autorizou → encerra pela intenção fechar_so', w.est().st === 'fim' && w.M.intents.includes('fechar_so'), { st: w.est().st, it: w.M.intents });
   const w2 = mundo({ bmTags: ['outra_tag'] }); const r2 = await W.cltTrataBm(w2.env, { chat: { chatId: 'ZZZZZZZZZZZZZZZZZZZZ', contactId: '5531900000778' } }, 'ZZZZZZZZZZZZZZZZZZZZ', '5531900000778', []);
   T('B2 Botmaker sem a tag → fluxo normal', r2 === false && w2.M.msgs.length === 0, r2);
+}
+/* ---------- FASE 2: a nuvem digita sozinha (FACTA) ---------- */
+const presOk = presPolitica;
+{ // P1: CLT_DIG vazio = só anota → agente como hoje
+  const w = mundo({ ex: { 'presencabank-clt': presOk, 'facta-clt': oferta(5000, 200, 48) } });
+  let e = Object.assign(w.ev('52998224725'), { chatId: '5531900000201' }); await W.cltTrata(w.env, e, o(w, e)); await w.volta(1); await W.cltRelogio(w.env);
+  T('P1 sem CLT_DIG: oferta FACTA vai para o agente (nada novo ao cliente)', w.est().st === 'agente' && !w.M.msgs.some(m => /Boa notícia/.test(m)) && w.M.sends.length === 0, { st: w.est().st, m: w.M.msgs });
+}
+{ // P2: CLT_DIG = 1 → oferta → SIM → PIX → digita → link
+  const w = mundo({ env: { CLT_DIG: '1' }, ex: { 'presencabank-clt': presNoMargin, 'facta-clt': oferta(5000, 200, 48) } });
+  let e = Object.assign(w.ev('52998224725'), { chatId: '5531900000202' }); await W.cltTrata(w.env, e, o(w, e)); await w.volta(1); await W.cltRelogio(w.env);
+  const of = w.M.msgs.slice(-1)[0] || '';
+  T('P2 oferta da nuvem: valor, parcelas, sem nome de banco, pede SIM', w.est().st === 'of' && /R\$ 5\.000,00/.test(of) && /48 parcelas de R\$ 200,00/.test(of) && /\*SIM\*/.test(of) && !/facta|presen|c6/i.test(of) && w.M.etq.includes(W.CLT_ET_A), { st: w.est().st, of });
+  T('P2 guardou mãe e sexo que a Presença mandou', w.est().mae === 'MAE' && w.est().sexo === 'F', { mae: w.est().mae, sx: w.est().sexo });
+  e = Object.assign(w.ev('Sim'), { chatId: '5531900000202' }); await W.cltTrata(w.env, e, o(w, e));
+  T('P2 SIM → pergunta se o CPF é chave PIX', w.est().st === 'pix' && /PIX do seu CPF/.test(w.M.msgs.slice(-1)[0]), w.M.msgs.slice(-1));
+  e = Object.assign(w.ev('sim é'), { chatId: '5531900000202' }); await W.cltTrata(w.env, e, o(w, e));
+  const b = (w.M.sends[0] || {}).body || {};
+  T('P2 digitou na FACTA: CLT produto 13, convênio 54451, PIX CPF, token da oferta, celular', w.M.sends.length === 1 && w.M.sends[0].banco === 'facta' && w.M.sends[0].prod === 'clt' && b.product_id === 13 && b.covenant_id === 54451 && b.payment.method === 'pix' && b.payment.pix_key.type === 'cpf' && b.payment.pix_key.key === '52998224725' && b.offer_token === 'tok5000' && b.phone.area_code === '31' && b.phone.number === '900000202' && b.bank_username === '94271_STEFANY' && b.client.mother_name === 'MAE' && b.client.gender === 'FEMININO', b);
+  T('P2 link enviado, etapa link, agente acompanha a assinatura', /facta\.link\/abc/.test(w.M.msgs.slice(-1)[0]) && w.M.cards.includes(W.CLT_ST.link) && w.est().st === 'agente' && w.est().dig.prop === '987654', { m: w.M.msgs.slice(-1), st: w.est().st });
+  T('P2 sem simulação extra (token novo usado)', w.M.sims.filter(s => s.banco === 'facta').length === 1, w.M.sims.length);
+}
+{ // P3: responde outra coisa à oferta → agente
+  const w = mundo({ env: { CLT_DIG: '1' }, ex: { 'presencabank-clt': presOk, 'facta-clt': oferta(5000, 200, 48) } });
+  let e = Object.assign(w.ev('52998224725'), { chatId: '5531900000203' }); await W.cltTrata(w.env, e, o(w, e)); await w.volta(1); await W.cltRelogio(w.env);
+  e = Object.assign(w.ev('queria só 2 mil, dá?'), { chatId: '5531900000203' }); await W.cltTrata(w.env, e, o(w, e));
+  T('P3 outra resposta à oferta → agente, sem digitar', w.est().st === 'agente' && w.M.sends.length === 0, w.est().st);
+}
+{ // P4: PIX respondido 11 min depois e valor caiu → não digita, agente
+  let n = 0; const w = mundo({ env: { CLT_DIG: '1' }, ex: { 'presencabank-clt': presOk, 'facta-clt': () => (++n <= 1 ? oferta(5000, 200, 48) : oferta(4500, 200, 48)) } });
+  let e = Object.assign(w.ev('52998224725'), { chatId: '5531900000204' }); await W.cltTrata(w.env, e, o(w, e)); await w.volta(1); await W.cltRelogio(w.env);
+  e = Object.assign(w.ev('quero'), { chatId: '5531900000204' }); await W.cltTrata(w.env, e, o(w, e)); await w.volta(11);
+  e = Object.assign(w.ev('sim'), { chatId: '5531900000204' }); await W.cltTrata(w.env, e, o(w, e));
+  T('P4 token velho → simula de novo; valor caiu mais de 2% → agente, sem digitar', w.M.sims.filter(s => s.banco === 'facta').length === 2 && w.M.sends.length === 0 && w.est().st === 'agente', { n: w.M.sims.length, st: w.est().st });
+}
+{ // P5: CPF não é PIX → agente
+  const w = mundo({ env: { CLT_DIG: '1' }, ex: { 'presencabank-clt': presOk, 'facta-clt': oferta(5000, 200, 48) } });
+  let e = Object.assign(w.ev('52998224725'), { chatId: '5531900000205' }); await W.cltTrata(w.env, e, o(w, e)); await w.volta(1); await W.cltRelogio(w.env);
+  e = Object.assign(w.ev('sim'), { chatId: '5531900000205' }); await W.cltTrata(w.env, e, o(w, e));
+  e = Object.assign(w.ev('não, meu pix é o telefone'), { chatId: '5531900000205' }); await W.cltTrata(w.env, e, o(w, e));
+  T('P5 CPF não é chave PIX → agente pede a conta', w.est().st === 'agente' && w.M.sends.length === 0, w.est().st);
+}
+{ // P6: banco recusou a digitação → agente
+  const w = mundo({ env: { CLT_DIG: '1' }, ex: { 'presencabank-clt': presOk, 'facta-clt': oferta(5000, 200, 48) } });
+  w.M.op = { status: 'failed', error: { code: 'bank.business_rejected', bank_message: 'Chave PIX não pertence ao CPF' } };
+  let e = Object.assign(w.ev('52998224725'), { chatId: '5531900000206' }); await W.cltTrata(w.env, e, o(w, e)); await w.volta(1); await W.cltRelogio(w.env);
+  e = Object.assign(w.ev('sim'), { chatId: '5531900000206' }); await W.cltTrata(w.env, e, o(w, e)); e = Object.assign(w.ev('sim'), { chatId: '5531900000206' }); await W.cltTrata(w.env, e, o(w, e));
+  T('P6 banco recusou → agente, sem mandar link', w.M.sends.length === 1 && w.est().st === 'agente' && !w.M.msgs.some(m => /facta\.link/.test(m)), { st: w.est().st });
+}
+{ // P7: C6 aprovou com CLT_DIG = 1 → agente (a nuvem só digita FACTA)
+  const w = mundo({ env: { CLT_DIG: '1' }, ex: { 'presencabank-clt': presPolitica, 'facta-clt': margem6m, 'c6-clt': oferta(8000, 350, 48) } });
+  let e = Object.assign(w.ev('52998224725'), { chatId: '5531900000207' }); await W.cltTrata(w.env, e, o(w, e)); await w.volta(1); await W.cltRelogio(w.env); await w.volta(1); await W.cltRelogio(w.env);
+  T('P7 oferta do C6 → agente (fora da fase 2)', w.est().st === 'agente' && w.est().oferta.banco === 'c6' && !w.M.msgs.some(m => /Boa notícia/.test(m)), w.est().st);
+}
+{ // P8: CLT_DIG = teste e número fora da lista → só anota
+  const w = mundo({ env: { CLT_DIG: 'teste' }, ex: { 'presencabank-clt': presOk, 'facta-clt': oferta(5000, 200, 48) } });
+  let e = Object.assign(w.ev('52998224725'), { chatId: '5531900000208' }); await W.cltTrata(w.env, e, o(w, e)); await w.volta(1); await W.cltRelogio(w.env);
+  T('P8 CLT_DIG=teste com cliente de verdade → agente', w.est().st === 'agente' && !w.M.msgs.some(m => /Boa notícia/.test(m)), w.est().st);
+}
+{ // P9: oferta sem resposta 30 min → agente
+  const w = mundo({ env: { CLT_DIG: '1' }, ex: { 'presencabank-clt': presOk, 'facta-clt': oferta(5000, 200, 48) } });
+  let e = Object.assign(w.ev('52998224725'), { chatId: '5531900000209' }); await W.cltTrata(w.env, e, o(w, e)); await w.volta(1); await W.cltRelogio(w.env);
+  await w.volta(31); await W.cltRelogio(w.env);
+  T('P9 oferta sem resposta em 30 min → agente', w.est().st === 'agente', w.est().st);
+}
+{ // P10: FGTS na FACTA com CLT_DIG = 1 → produto 7 / convênio 100000
+  const w = mundo({ env: { CLT_DIG: '1' }, ex: { 'presencabank-clt': presNoMargin, 'facta-clt': factaNoMargin, 'facta-fgts': oferta(1500, 0, 5), 'presencabank-fgts': fgtsPresPend } });
+  let e = Object.assign(w.ev('52998224725'), { chatId: '5531900000210' }); await W.cltTrata(w.env, e, o(w, e)); await w.volta(1); await W.cltRelogio(w.env);
+  e = Object.assign(w.ev('FGTS'), { chatId: '5531900000210' }); await W.cltTrata(w.env, e, o(w, e)); await w.volta(3); await W.cltRelogio(w.env);
+  T('P10 oferta do FGTS sem parcela no salário', w.est().st === 'of' && /antecipação do seu FGTS/.test(w.M.msgs.slice(-1)[0]) && /R\$ 1\.500,00/.test(w.M.msgs.slice(-1)[0]), w.M.msgs.slice(-1));
+  e = Object.assign(w.ev('sim'), { chatId: '5531900000210' }); await W.cltTrata(w.env, e, o(w, e)); e = Object.assign(w.ev('sim'), { chatId: '5531900000210' }); await W.cltTrata(w.env, e, o(w, e));
+  const b = (w.M.sends[0] || {}).body || {};
+  T('P10 digitou FGTS: produto 7, convênio 100000, PIX CPF', w.M.sends[0] && w.M.sends[0].prod === 'fgts' && b.product_id === 7 && b.covenant_id === 100000 && b.payment.pix_key.type === 'cpf', b);
+}
+{ // N1: consulta das 7h30 → resultado só às 8h
+  const w = mundo({ env: { __HORA: 23 }, ex: { 'presencabank-clt': presNoMargin, 'facta-clt': factaNoMargin } });
+  let e = Object.assign(w.ev('52998224725'), { chatId: '5531900000301' }); await W.cltTrata(w.env, e, o(w, e)); const n0 = w.M.msgs.length;
+  w.env.__HORA = 7; w.db.prepare('UPDATE clt SET t = 1').run(); await W.cltRelogio(w.env); w.db.prepare('UPDATE clt SET t = 1').run(); await W.cltRelogio(w.env);
+  T('N1 às 7h a consulta sai mas a mensagem espera', w.M.sims.length === 2 && w.M.msgs.length === n0 && w.est().st === 'cons', { m: w.M.msgs.slice(n0), st: w.est().st });
+  w.env.__HORA = 8; w.db.prepare('UPDATE clt SET t = 1').run(); await W.cltRelogio(w.env);
+  T('N1 às 8h sai o resultado', w.M.msgs.some(m => m.startsWith('Verificamos')) && w.est().st === 'fgts_of', w.est().st);
 }
 console.log(`CLT: ${ok} certos · ${er} errados`);
 process.exit(er ? 1 : 0);
