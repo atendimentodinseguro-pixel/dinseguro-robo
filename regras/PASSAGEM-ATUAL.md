@@ -5,6 +5,12 @@ Sem nome, telefone, CPF nem número de proposta de cliente: este repositório é
 
 **Passagem semanal (Stefany 09/12 21:03):** toda semana as duas contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo (`regras/PASSAGEM-ATUAL.md`), faz commit + push e dá à Stefany o texto de abertura do chat novo. O histórico fica no git.
 
+## 13/12 16:34 — conta 2: B513 no ar (cobrança de desbloqueio/anuência pelo WhatsApp Web)
+- Stefany 12:37: desbloqueio pelo WhatsApp Web saiu de novo para propostas antigas (desbloqueio pedido desde 23/11–07/12; 1º dia em 12/12, 2º em 13/12). Regra B513 (regras 07 e índice): os 3 dias contam do dia em que a proposta ENTROU NA FASE (retorno mais antigo da sequência atual); vale para desbloqueio e anuência. Chave WA_PRAZO_FASE = 0 desliga. Observações lidas: 50 (antes 10 na anuência).
+- Publicada às 16:34 aplicando `tools/deploy/hunks-b513.json` sobre o que estava no ar (deploy da outra sessão às 16:29). Conferido no ar: igual ao montado; batida da nuvem seguiu.
+- Testes: teste_f2 +5 certos (B513), sem falha nova; teste_clt 93·0; teste_aum 54/2 (as 2 falhas já estavam no main antes desta mudança).
+- Ainda não visto com cliente real: o envio só roda das 9h às 19h (amanhã os 7 clientes de hoje não devem receber o 3º dia).
+
 ## 13/12 11:30 — conta 2: main a53546e no ar às 11:29
 - = o que estava no ar às 11:24 (ebce7f9, C6 quase cabe, conferido igual) + 3 commits da conta 2: tag do aumento (045e42f), **parcela da Presença** (vem em `installment`; a oferta saiu "R$ 0,00" — 679b9dd) e **reenvio do modelo** quando o cliente cumprimenta ou escreve de outro canal depois da oferta (a53546e). SHA-256 b91c2b09…, 4347 linhas, conferido no ar. Ramo `deploy-clt-parcela` obsoleto.
 - ⚠ Presença CLT: as tabelas que deram oferta (11967/11970 36x, 11968/11969 24x "Privado CLT C/seg") estão **NÃO HABILITADAS** no New Corban; a habilitada (12726 48x Prime) não teve oferta. Sem liberar em Tabelas/Comissões, não dá para digitar. A nota da nuvem avisa.
