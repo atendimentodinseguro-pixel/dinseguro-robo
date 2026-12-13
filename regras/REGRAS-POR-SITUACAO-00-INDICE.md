@@ -149,6 +149,7 @@
 | B504 | ⛔⛔ 13 empréstimos ativos no extrato (sem contar cartão) = limite atingido → só refin ou portabilidade, mesmo com margem (12/12) | 11, 04, 13 |
 | B505 | ⛔⛔ Sem busca de CPF pelo telefone para simular; vale o CPF dos históricos das duas plataformas e o do contato do Zap vindo da base de disparo (12/12) | 02, 04 |
 | B506 | ⛔⛔ Extrato com margem abaixo de R$ 25 = nada de empréstimo novo, mesmo que a consulta mostre margem; agente manda EXTRATO MARGEM mesmo sem CPF; sem margem → aumento de salário (12/12) | 11, 04 |
+| B507 | ⭐⭐ Texto padrão da oferta do aumento de salário (versão "direta"); valor e parcela = os do banco (12/12) | 04 |
 | B098 | - **Oferta de concorrente** ("parcela reduz depois", "cartão consignado aprovado") → alert… | 04 |
 | B099 | - **Cartão consignado pedido** → está suspenso pelo INSS; avisamos quando liberar. ⛔ Nunca… | 04 |
 | B100 | - **Quer valor acima da margem** → oferecer somar com familiar e empréstimo com veículo em… | 04 |
