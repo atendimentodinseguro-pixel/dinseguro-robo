@@ -62,6 +62,7 @@ T('A07 texto B507', /conferi aqui: hoje a sua margem para empréstimo novo está
   const r1 = await W.aumTrata(w.env, FONE, 'Sim', {}); A = w.est();
   T('B06 SIM → digitou com a mesma oferta (sem simular de novo)', r1 === true && w.M.digs.length === 1 && w.M.sims.length === 1 && w.M.digs[0].body.offer_token === 'tokQ', { digs: w.M.digs.length, sims: w.M.sims.length });
   T('B07 link enviado e etiqueta 05 A', A.st === 'link' && w.M.msgs.some(m => m.includes('https://signer.exemplo/abc')) && w.M.etq.includes(W.AUM_ET_LINK), { st: A.st, msgs: w.M.msgs, etq: w.M.etq });
+  T('B09 aumento no Quali: o cliente manda o documento no link (formalization_type ligado — Stefany 13/12 10:33)', w.M.digs[0].body.bank_options && w.M.digs[0].body.bank_options.formalization_type === true, w.M.digs[0].body.bank_options);
   T('B08 digitação Quali com conta e benefício', w.M.digs[0].banco === 'qualibank' && w.M.digs[0].body.bank_account && w.M.digs[0].body.client.enrollment === '1234567890', w.M.digs[0].body);
   w.M.stage = 'in_progress'; w.volta(11); await W.aumRelogio(w.env); A = w.est();
   T('B09 assinou → aguarda + etiqueta 05 D + mensagem', A.st === 'aguarda' && w.M.etq.includes(W.AUM_ET_D) && w.M.msgs.some(m => /registrada/.test(m)), { st: A.st, etq: w.M.etq });
@@ -124,5 +125,6 @@ T('A07 texto B507', /conferi aqui: hoje a sua margem para empréstimo novo está
   T('I03 fila do aumento depois: cliente que escreveu nas últimas 3 h sai na hora, a qualquer hora; os outros só no horário', /const ativo = !!\(P && \+P\.cliT && Date\.now\(\) - \+P\.cliT < atvMin \* 60000\); if \(!noHor && !ativo\) continue;/.test(SRCX) && /AUM_DEPOIS_ATIVO \|\| 180/.test(SRCX));
   T('I04 troca falhou e não entra no aumento → agente chamado para avisar', /if \(!ok && troca && String\(env\.AUM_DEPOIS_AG \|\| '1'\) !== '0'/.test(SRCX)); }
 
+{ const w = mundo({ env: { AUM_QDOC: '0' } }); await W.aumOfereceSem(w.env, w.x, w.f); await W.aumTrata(w.env, FONE, 'sim', {}); T('B10 AUM_QDOC = 0 → documento anexado por nós (formalization_type desligado)', w.M.digs.length === 1 && w.M.digs[0].body.bank_options.formalization_type === false, w.M.digs[0] && w.M.digs[0].body.bank_options); }
 console.log('teste_aum: ' + ok + ' certos · ' + er + ' errados');
 process.exit(er ? 1 : 0);
