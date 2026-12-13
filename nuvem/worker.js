@@ -3767,11 +3767,16 @@ const CLT_TX = {
   fgtsCob: nm => (nm ? nm + ', c' : 'C') + 'onseguiu autorizar no app do FGTS? É só pesquisar *Facta Financeira* e *CDC Sociedade de Crédito* e confirmar 👍',
   fgtsAdesao: () => 'Pelo que o banco mostrou, falta ativar o *saque-aniversário* no app do FGTS (em *Sistemática de saque*). Depois de ativar, autorize *Facta Financeira* e *CDC Sociedade de Crédito* e me avisa aqui 👍',
   fgtsSem: () => 'Consultei aqui e, neste momento, o seu FGTS não tem valor disponível para antecipar. Seu contato fica guardado e, se aparecer novidade, eu te chamo 🙏',
-  noite: nm => 'Recebi seu CPF' + (nm ? ', ' + nm : '') + '! 🙏 O sistema do governo que libera a consulta do crédito do trabalhador fica fechado à noite. Logo cedo eu faço a consulta e te mando o resultado aqui, combinado?'
+  noite: nm => 'Recebi seu CPF' + (nm ? ', ' + nm : '') + '! 🙏 O sistema do governo que libera a consulta do crédito do trabalhador fica fechado à noite. Logo cedo eu faço a consulta e te mando o resultado aqui, combinado?',
+  /* FASE 2 (12/12 23:30, para a Stefany aprovar antes de ligar CLT_DIG): oferta curta, sem nome de banco nem termo técnico (regra 33) */
+  of: (nm, d, fgts) => 'Boa notícia' + (nm ? ', ' + nm : '') + '! 🎉 ' + (fgts ? 'A *antecipação do seu FGTS* foi aprovada:\n\n💰 *' + cltBrl(d.v) + '* na sua conta\n✅ Sem parcela no salário: o valor sai do seu saque-aniversário' : 'O seu *crédito do trabalhador* foi aprovado:\n\n💰 *' + cltBrl(d.v) + '* na sua conta\n📅 *' + d.n + ' parcelas de ' + cltBrl(d.p) + '*, descontadas direto no salário') + '\n\nQuer contratar? Responda *SIM* que eu já preparo o contrato para você assinar pelo celular 📲',
+  pix: () => 'Perfeito! 🙌 O valor cai no *PIX do seu CPF*.\n\nSeu CPF é chave PIX? Responda *SIM*.\nSe não for, me avise aqui que eu resolvo de outro jeito 👍',
+  link: link => 'Pronto! Seu contrato está prontinho para assinar 👇\n' + link + '\n\nÉ só abrir o link, conferir os dados e seguir os passos (leva uns 2 minutinhos). Qualquer dúvida, estou aqui 🙏'
 };
 /* Stefany 12/12 22:55: 'CLT tem que constar no Dataprev. O Dataprev só fornece informações até as 22 horas… acho que volta às 6 da manhã'. Das 22h às 6h a nuvem guarda o CPF e consulta às 7h30 (o resultado sai a partir das 8h). CLT_NOITE = 0 desliga. */
 const cltNoite = (env, h) => { if (env.__HORA !== undefined) h = +env.__HORA; return String(env.CLT_NOITE || '1') !== '0' && (h >= 22 || h < 6); };
-const cltProx730 = ag => { const d = new Date(ag - 3 * 3600000); const alvo = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), 7, 30) + 3 * 3600000; return alvo > ag ? alvo : alvo + 86400000; };
+const cltProxH = (ag, hh, mm) => { const d = new Date(ag - 3 * 3600000); const alvo = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), hh, mm) + 3 * 3600000; return alvo > ag ? alvo : alvo + 86400000; };
+const cltProx730 = ag => cltProxH(ag, 7, 30);
 let CLT_DBOK = 0; const CLT_NAO = new Map();   /* conversa sem a etiqueta CLT: não pergunta de novo por 45 s (o bot pode pôr a etiqueta logo depois da 1ª mensagem) */
 function cltLigado(env, fone) { const v = String(env.CLT_ON || ''); if (v === '0') return false; if (v === '1') return true; return String(env.TESTE_FONES || TESTE).split(',').map(f13).includes(f13(fone)); }
 async function cltDb(env) { if (!env.DB) return false; if (CLT_DBOK === env.DB) return true; try { await env.DB.prepare('CREATE TABLE IF NOT EXISTS clt (fone TEXT PRIMARY KEY, st TEXT, t INTEGER, v TEXT)').run(); CLT_DBOK = env.DB; return true; } catch (e) { return false; } }
@@ -3856,7 +3861,66 @@ async function cltConsulta(env, C) {
 async function cltFgtsSimula(env, C) { C.fx = { facta: await cltSimula(env, 'facta', 'fgts', { client: { tax_id: C.cpf, phone: f13(C.fone).slice(2) }, simulation_basis: 'by_full_available' }), presencabank: await cltSimula(env, 'presencabank', 'fgts', { client: { tax_id: C.cpf }, simulation_basis: 'by_full_available' }) }; C.tFx = Date.now(); }
 /* ---------- passos ---------- */
 async function cltAgente(env, C, motivo) { try { await chamaClaude(env, Date.now(), C.fone, C.nm || '', String(C.conv), 'CLIENTE CLT (consignado do trabalhador / FGTS — NÃO é INSS; não falar de benefício, desbloqueio nem oferecer INSS). ' + motivo + ' Regras: regras/CLT-FGTS-FLUXO-NUVEM.md e regras/CLT-ROTEIROS-BANCOS.md. CPF ' + C.cpf + '.', '', C.bm ? 'Botmaker' : 'Zap'); await cltLog(env, C, 'agente chamado: ' + String(motivo).slice(0, 100)); } catch (e) { await cltLog(env, C, 'agente NÃO chamado: ' + String((e && e.message) || e).slice(0, 80)); } }
+/* FASE 2 — A NUVEM DIGITA SOZINHA (Stefany 12/12 23:14 'faça tudo'). Só FACTA (CLT produto 13 / convênio 54451; FGTS produto 7 / convênio 100000): aceita PIX no CPF e não exige endereço nem conta. Passos: oferta (a maior) → cliente SIM → pergunta se o CPF é chave PIX → SIM → digita (token da simulação; com mais de 10 min simula de novo; valor caiu mais de 2% → agente) → manda o link e passa ao agente acompanhar a assinatura. Outro banco, outra resposta, erro, ou 30 min calado → agente, como antes. Chave CLT_DIG: vazio = só anota (o agente segue como hoje e a nuvem anota o que faria); 'teste' = só os números de teste; '1' = todos; '0' = nem anota. */
+function cltDigModo(env, C) { const v = String(env.CLT_DIG || '').trim().toLowerCase(); if (v === '0') return ''; if (v === '1') return 'liga'; if (v === 'teste') return String(env.TESTE_FONES || TESTE).split(',').map(f13).includes(f13(C.fone)) ? 'liga' : 'anota'; return 'anota'; }
+const cltEspera = (env, ms) => env.__RAPIDO ? Promise.resolve() : dorme2(ms);
 async function cltOferta(env, C, banco, sims, produto) {
+  const modo = cltDigModo(env, C), s0 = (sims || [])[0];
+  if (banco === 'facta' && s0 && s0.offer_token) {
+    if (modo === 'liga') return cltOfDig(env, C, banco, sims, produto);
+    if (modo === 'anota') { try { await cltLog(env, C, 'FASE 2 (só anota): com CLT_DIG ligado a nuvem mandaria a oferta de ' + cltBrl(s0.released_amount) + (produto === 'fgts' ? ' (FGTS)' : ' em ' + s0.term + 'x de ' + cltBrl(s0.installment_amount)) + ', perguntaria o PIX no CPF e digitaria sozinha na FACTA'); await cntMais(env, 'clt_dig_anota'); } catch (e) {} }
+  }
+  return cltOfertaAg(env, C, banco, sims, produto);
+}
+async function cltOfDig(env, C, banco, sims, produto) {
+  const s = sims[0]; C.dig = { banco, produto, v: +s.released_amount, p: +s.installment_amount, n: +s.term, tok: String(s.offer_token), tab: String(s.table_name || '').slice(0, 60), tSim: Date.now() };
+  C.oferta = { banco, produto, sims: (sims || []).slice(0, 4).map(x => ({ v: +x.released_amount, p: +x.installment_amount, n: +x.term, t: String(x.table_name || '').slice(0, 60) })) };
+  const ok = await cltManda(env, C, CLT_TX.of(C.nm, C.dig, produto === 'fgts'));
+  if (!ok) { await cltLog(env, C, 'FASE 2: a oferta não saiu → agente'); return cltOfertaAg(env, C, banco, sims, produto); }
+  C.st = 'of'; C.tOf = Date.now(); C.prox = Date.now() + 30 * CLT_MIN;
+  await cltEtq(env, C, [CLT_ET_A]); await cltCard(env, C, 'sim'); await cntMais(env, produto === 'fgts' ? 'clt_of_fgts' : 'clt_oferta'); await cntMais(env, 'clt_dig_of');
+  await cltNota(env, C, (produto === 'fgts' ? 'FGTS' : 'CLT') + ' com oferta na FACTA: ' + cltResumoOf(sims) + '. A NUVEM mandou a oferta de ' + cltBrl(C.dig.v) + ' e digita sozinha se o cliente aceitar (PIX no CPF).');
+  await cltLog(env, C, 'FASE 2: oferta ' + cltBrl(C.dig.v) + ' enviada (FACTA ' + produto + ')'); await cltPoe(env, C);
+}
+async function cltDigPara(env, C, m) {
+  const D = C.dig || {}; C.st = 'agente'; C.prox = 0; await cltLog(env, C, 'FASE 2: digitação NÃO feita: ' + m); await cltNota(env, C, 'cliente aceitou ' + cltBrl(D.v) + ' (FACTA ' + D.produto + ') e a nuvem NÃO digitou: ' + m);
+  await cltAgente(env, C, 'TAREFA DA NUVEM: o cliente ACEITOU ' + (D.produto === 'fgts' ? 'a antecipação do FGTS' : 'o crédito do trabalhador') + ' de ' + cltBrl(D.v) + (D.produto === 'fgts' ? '' : ' em ' + D.n + 'x de ' + cltBrl(D.p)) + ' na FACTA' + (D.pix ? ' e confirmou PIX no CPF' : '') + ', mas a nuvem não digitou: ' + m + '. Digite pelo conector do New Corban: simular de novo para pegar o offer_token (banco facta, produto ' + D.produto + ', login ' + CLT_LOGIN.facta + ') e digitar com product_id ' + (D.produto === 'fgts' ? '7 e covenant_id 100000' : '13 e covenant_id 54451 (se recusar o 13, tentar o 760)') + (D.pix ? ', pagamento PIX chave CPF' : ', conta do titular') + '. Mande o link de assinatura. Assinou → etiqueta "04 D - CLT fechou negócio".');
+  await cltPoe(env, C);
+}
+async function cltNovoTok(env, C) { const D = C.dig;
+  const id = D.produto === 'fgts' ? await cltSimula(env, 'facta', 'fgts', { client: { tax_id: C.cpf, phone: f13(C.fone).slice(2) }, simulation_basis: 'by_full_available' }) : await cltSimula(env, 'facta', 'clt', { simulation_basis: 'by_full_available', client: cltCli(C), bank_options: { authorization_channel: 'whatsapp', employment_source: 'authorization' } });
+  let I = null; for (let k = 0; k < 9; k++) { await cltEspera(env, k ? 5000 : 3000); const ex = await cltExec(env, id); I = D.produto === 'fgts' ? cltFgtsInfo(ex) : cltInfo(ex); if (I.term) break; }
+  if (!I || !I.ok) return { erro: 'a nova simulação na FACTA não trouxe oferta (' + ((I && (I.code + ' ' + I.motivo).trim()) || 'sem resposta').slice(0, 100) + ')' };
+  const s = I.sims.find(x => +x.term === D.n) || I.sims[0];
+  if (+s.released_amount < D.v * 0.98) return { erro: 'o valor caiu de ' + cltBrl(D.v) + ' para ' + cltBrl(s.released_amount) + ' na nova simulação (não digitei um valor menor que o oferecido)' };
+  return { s };
+}
+async function cltDigita(env, C) {
+  const D = C.dig; const tel = f13(C.fone).slice(2); if (!/^\d{2}9\d{8}$/.test(tel)) return cltDigPara(env, C, 'telefone do cliente não é celular com DDD');
+  if (!C.cpf) return cltDigPara(env, C, 'sem CPF');
+  C.st = 'dig'; C.prox = Date.now() + CLT_MIN; await cltPoe(env, C);
+  let tok = D.tok; if (!tok || D.usado || Date.now() - (+D.tSim || 0) > 10 * CLT_MIN) { const N = await cltNovoTok(env, C); if (N.erro) return cltDigPara(env, C, N.erro); tok = String(N.s.offer_token); D.v = +N.s.released_amount; D.p = +N.s.installment_amount; D.n = +N.s.term; D.tSim = Date.now(); }
+  D.usado = 1; D.tent = (+D.tent || 0) + 1;
+  const sx = /^F/i.test(String(C.sexo || '')) ? 'FEMININO' : /^M/i.test(String(C.sexo || '')) ? 'MASCULINO' : null;
+  const cli = { tax_id: C.cpf }; if (C.nomeOf) cli.name = String(C.nomeOf).slice(0, 49); if (C.nasc && C.nasc !== CLT_NASC_PAD) cli.birth_date = C.nasc; if (C.mae) cli.mother_name = String(C.mae); if (sx) cli.gender = sx;
+  const corpo = { bank_username: CLT_LOGIN.facta, idempotency_key: 'dins-clt-' + C.cpf + '-' + D.produto + '-' + Math.round(D.v * 100) + '-' + D.tent, offer_token: tok, product_id: D.produto === 'fgts' ? 7 : 13, covenant_id: D.produto === 'fgts' ? 100000 : 54451, client: cli, phone: { area_code: tel.slice(0, 2), number: tel.slice(2) }, payment: { method: 'pix', pix_key: { type: 'cpf', key: C.cpf } }, seller_id: F2_SELLER };
+  let opId = ''; try { const r = await ncReq2(env, 'POST', '/integrations/facta/send-' + (D.produto === 'fgts' ? 'fgts' : 'clt'), corpo); const d0 = (r && r.data) || r || {}; opId = String(d0.operation_id || ''); if (!opId) { const em = (r && (r.message || (r.error && (r.error.message || r.error.code)))) || ''; return cltDigPara(env, C, 'o New Corban não aceitou a digitação' + (em ? ' (' + String(em).slice(0, 120) + ')' : '') + ' — conferir na lista de propostas antes de refazer'); } } catch (e) { return cltDigPara(env, C, 'o envio da digitação falhou (' + String((e && e.message) || e).slice(0, 100) + ') — conferir na lista de propostas antes de refazer'); }
+  D.opId = opId; D.tDig = Date.now(); C.prox = Date.now() + CLT_MIN; await cntMais(env, 'clt_dig'); await cltLog(env, C, 'FASE 2: digitação enviada na FACTA ' + D.produto + ' ' + cltBrl(D.v) + ' · operação ' + opId); await cltPoe(env, C);
+  return cltConfereDig(env, C, true);
+}
+async function cltConfereDig(env, C, insiste) { const D = C.dig; let d = null;
+  for (let k = 0, n = insiste ? 9 : 1; k < n; k++) { try { const j = await ncReq2(env, 'GET', '/integrations/operations/' + D.opId); d = (j && j.data) || j || {}; } catch (e) { d = null; } if ((d && /^(completed|failed)$/.test(d.status || '')) || k === n - 1) break; await cltEspera(env, 5000); }
+  if (!d || !/^(completed|failed)$/.test(d.status || '')) { if (Date.now() - (+D.tDig || 0) > 10 * CLT_MIN) return cltDigPara(env, C, 'a digitação (operação ' + D.opId + ') não terminou em 10 min — conferir na lista de propostas antes de refazer'); C.prox = Date.now() + CLT_MIN; return cltPoe(env, C); }
+  if (d.status !== 'completed' || !d.result || /fail|erro/i.test(String(d.result.flag || ''))) { const msg = String((d.error && (d.error.bank_message || d.error.message || d.error.code)) || (d.result && d.result.message) || d.status).slice(0, 160); return cltDigPara(env, C, 'o banco não gravou a proposta: ' + msg); }
+  D.prop = String(d.bank_external_id || d.result.bank_external_id || ''); D.link = String(d.result.formalization_link || '');
+  if (!D.link) return cltDigPara(env, C, 'proposta FACTA nº ' + D.prop + ' gravada SEM link de formalização: pegue o link no New Corban e mande ao cliente (NÃO digite de novo)');
+  const ok = await cltManda(env, C, CLT_TX.link(D.link)); await cltCard(env, C, 'link'); await cntMais(env, 'clt_link');
+  await cltNota(env, C, 'proposta FACTA nº ' + D.prop + ' (' + D.produto + ', ' + cltBrl(D.v) + (D.produto === 'fgts' ? '' : ', ' + D.n + 'x de ' + cltBrl(D.p)) + ', PIX no CPF) digitada pela NUVEM. Link ' + (ok ? 'enviado' : 'NÃO enviado') + ' ao cliente.');
+  await cltLog(env, C, 'FASE 2: proposta FACTA nº ' + D.prop + ' · link ' + (ok ? 'enviado' : 'NÃO saiu'));
+  C.st = 'agente'; C.prox = 0; await cltPoe(env, C);
+  await cltAgente(env, C, 'TAREFA DA NUVEM: a nuvem digitou ' + (D.produto === 'fgts' ? 'o FGTS' : 'o crédito do trabalhador') + ' na FACTA (proposta nº ' + D.prop + ', ' + cltBrl(D.v) + ', PIX no CPF) e ' + (ok ? 'JÁ MANDOU o link de assinatura ao cliente (não mande de novo)' : 'o link NÃO saiu: mande este link ao cliente: ' + D.link) + '. Acompanhe a assinatura; assinou → etiqueta "04 D - CLT fechou negócio" e etapa "Assinado".');
+}
+async function cltOfertaAg(env, C, banco, sims, produto) {
   C.st = 'agente'; C.prox = 0; C.oferta = { banco, produto, sims: (sims || []).slice(0, 4).map(s => ({ v: +s.released_amount, p: +s.installment_amount, n: +s.term, t: String(s.table_name || '').slice(0, 60) })) };
   await cltEtq(env, C, [CLT_ET_A]); await cltCard(env, C, 'sim'); await cntMais(env, produto === 'fgts' ? 'clt_of_fgts' : 'clt_oferta');
   const res = cltResumoOf(sims);
@@ -3888,10 +3952,13 @@ async function cltFgtsPasso(env, C) {
 }
 /* volta de um cliente (relógio de 1 min ou mensagem dele) */
 async function cltVolta(env, C, ag) {
-  ag = ag || Date.now(); const h = horaBR(); const prox = m => { C.prox = ag + m * CLT_MIN; };
+  ag = ag || Date.now(); const h = env.__HORA !== undefined ? +env.__HORA : horaBR(); const prox = m => { C.prox = ag + m * CLT_MIN; };
   if (C.st === 'cons') {
+    /* consulta das 7h30 (CPF da noite): o resultado só vai ao cliente a partir das 8h (mensagem fora de hora). CLT_8H = 0 desliga */
+    if (h < 8 && String(env.CLT_8H || '1') !== '0') { if (!C.seg8) { C.seg8 = 1; await cltLog(env, C, 'consulta feita antes das 8h: o resultado sai às 8h'); } C.prox = cltProxH(ag, 8, 0); return cltPoe(env, C); }
+    if (C.seg8 === 1) { C.seg8 = 2; C.tCons = ag - 2 * CLT_MIN; }
     const I = { presencabank: cltInfo(await cltExec(env, C.ex.presencabank)), facta: cltInfo(await cltExec(env, C.ex.facta)) };
-    for (const b of ['presencabank', 'facta']) { if (I[b].nome && !C.nomeOf) C.nomeOf = I[b].nome; if (I[b].nasc && !C.nasc) C.nasc = I[b].nasc; if (I[b].ok) { C.ofs = C.ofs || {}; C.ofs[b] = cltResumoOf(I[b].sims); } }
+    for (const b of ['presencabank', 'facta']) { if (I[b].nome && !C.nomeOf) C.nomeOf = I[b].nome; if (I[b].nasc && !C.nasc) C.nasc = I[b].nasc; if (I[b].mae && !C.mae) C.mae = I[b].mae; if (I[b].sexo && !C.sexo) C.sexo = I[b].sexo; if (I[b].ok) { C.ofs = C.ofs || {}; C.ofs[b] = cltResumoOf(I[b].sims); } }
     const D = cltDecide(I, ag); const el = ag - (+C.tCons || ag);
     C.dec = { acao: D.acao, motivo: D.motivo, meses: D.meses, idade: D.idade, margem: D.margem, pres: (I.presencabank.code + ' ' + I.presencabank.motivo).slice(0, 120), facta: (I.facta.code + ' ' + I.facta.motivo).slice(0, 120) };
     if (D.acao !== 'oferta') {
@@ -3929,6 +3996,13 @@ async function cltVolta(env, C, ag) {
     if (fim) await cltFgtsSimula(env, C);   /* nova consulta a cada volta (3 min) até autorizar */
     prox(3); return cltPoe(env, C);
   }
+  if (C.st === 'of' || C.st === 'pix') {   /* fase 2: oferta/PIX sem resposta em 30 min → agente (das 8h às 21h) */
+    const t0 = C.st === 'of' ? +C.tOf : +C.tPix; if (ag - (t0 || ag) < 30 * CLT_MIN) { prox(Math.max(1, Math.ceil((30 * CLT_MIN - (ag - t0)) / CLT_MIN))); return cltPoe(env, C); }
+    if (h < 8 || h >= 21) { C.prox = cltProxH(ag, 8, 5); return cltPoe(env, C); }
+    const D = C.dig || {}; C.st = 'agente'; C.prox = 0; await cltLog(env, C, 'FASE 2: ' + (t0 === +C.tOf ? 'oferta' : 'pergunta do PIX') + ' sem resposta em 30 min → agente'); await cltPoe(env, C);
+    return cltAgente(env, C, 'TAREFA DA NUVEM: a nuvem mandou ' + (C.tPix ? 'a oferta e o cliente disse SIM, mas não respondeu se o CPF é chave PIX' : 'a oferta') + ' (' + (D.produto === 'fgts' ? 'FGTS' : 'CLT') + ' FACTA ' + cltBrl(D.v) + (D.produto === 'fgts' ? '' : ' em ' + D.n + 'x de ' + cltBrl(D.p)) + ') e ele ficou 30 min calado. Siga a régua de toques; aceitando, digite pelo conector (simular de novo na FACTA para pegar o offer_token).');
+  }
+  if (C.st === 'dig') { if (C.dig && C.dig.opId) return cltConfereDig(env, C, false); if (ag - (+C.tMod || ag) > 5 * CLT_MIN) return cltDigPara(env, C, 'a digitação parou no meio (sem operação) — conferir na lista de propostas antes de refazer'); prox(1); return cltPoe(env, C); }
   if (C.st === 'noite') { if (cltNoite(env, h)) { C.prox = cltProx730(ag); return cltPoe(env, C); } await cltConsulta(env, C); return cltPoe(env, C); }
   if (C.st === 'cpf') {
     if (ag - (+C.tCpf || ag) > 2 * 60 * CLT_MIN) { C.st = 'fim'; C.prox = 0; await cltLog(env, C, 'CPF não veio em 2 h: saí do fluxo (o zelador segue com a conversa)'); return cltPoe(env, C); }
@@ -3977,8 +4051,21 @@ async function cltTrata(env, ev, o) {
     if (cortesia(tx) || !tx) { await cltPoe(env, C); return true; }
     await cltAgente(env, C, 'Cliente quer o FGTS e está no passo de autorizar os bancos no app (Facta Financeira e CDC Sociedade de Crédito; imagem do passo a passo já enviada). Ele escreveu: "' + tx.slice(0, 200) + '" (' + tipo + '). Ajude com o app em linguagem simples. Lembrete da Caixa: quem aderiu ao saque-aniversário a partir de 01/11/2025 só autoriza banco 90 dias depois da adesão. A nuvem consulta de novo sozinha a cada 3 min.'); await cltPoe(env, C); return true;
   }
+  if (C.st === 'of') {
+    if (AUM_SIM.test(tx)) { await cltManda(env, C, CLT_TX.pix()); C.st = 'pix'; C.tPix = Date.now(); C.prox = Date.now() + 30 * CLT_MIN; await cltLog(env, C, 'FASE 2: cliente aceitou ("' + tx.slice(0, 30) + '") → pergunta do PIX'); await cltPoe(env, C); return true; }
+    if (cortesia(tx) || !tx) { await cltPoe(env, C); return true; }
+    const D = C.dig || {}; C.st = 'agente'; C.prox = 0; await cltPoe(env, C);
+    await cltAgente(env, C, 'A nuvem mandou a oferta ' + (D.produto === 'fgts' ? 'de FGTS' : 'CLT') + ' (FACTA ' + cltBrl(D.v) + (D.produto === 'fgts' ? '' : ' em ' + D.n + 'x de ' + cltBrl(D.p)) + ') e o cliente respondeu: "' + tx.slice(0, 200) + '" (' + tipo + '). Responda (objeção, dúvida, outro valor). Se ele aceitar, digite pelo conector: simular de novo na FACTA para pegar o offer_token, product_id ' + (D.produto === 'fgts' ? '7, covenant_id 100000' : '13, covenant_id 54451') + ', PIX chave CPF ou conta do titular.'); return true;
+  }
+  if (C.st === 'pix') {
+    if ((/^\s*(sim|s|é|eh|isso|correto|certo|tenho|tem|pode|ok|claro|positivo|uhum|aham|[ée] (sim|chave)|meu cpf [ée])\b/iu.test(tx) || AUM_SIM.test(tx)) && !/n[ãa]o|nunca|telefone|celular|e-?mail|aleat[óo]ri|outra chave|chave (do|de) (telefone|celular|email)/i.test(tx)) { C.dig.pix = 1; await cltLog(env, C, 'FASE 2: CPF é chave PIX → digita'); await cltDigita(env, C); return true; }
+    if (cortesia(tx) || !tx) { await cltPoe(env, C); return true; }
+    const D = C.dig || {}; C.st = 'agente'; C.prox = 0; await cltPoe(env, C);
+    await cltAgente(env, C, 'TAREFA DA NUVEM: o cliente ACEITOU ' + (D.produto === 'fgts' ? 'o FGTS' : 'o crédito do trabalhador') + ' (FACTA ' + cltBrl(D.v) + ') e, à pergunta "seu CPF é chave PIX?", respondeu: "' + tx.slice(0, 200) + '" (' + tipo + '). Se não tiver PIX no CPF, peça a conta do titular (banco, agência, conta com dígito) e digite pelo conector: simular de novo na FACTA para pegar o offer_token, product_id ' + (D.produto === 'fgts' ? '7, covenant_id 100000' : '13, covenant_id 54451') + '. Mande o link.'); return true;
+  }
+  if (C.st === 'dig') { if (tx && !cortesia(tx)) await cltAgente(env, C, 'A nuvem está digitando o contrato do cliente CLT agora (FACTA) e ele escreveu: "' + tx.slice(0, 200) + '". Responda curto que o contrato está sendo preparado; NÃO digite (a nuvem manda o link em instantes).'); await cltPoe(env, C); return true; }
   /* oferta com o agente, ou fluxo encerrado há menos de 12 h: a mensagem vai para o agente com o contexto CLT (o fluxo do INSS não roda para este cliente) */
-  if (C.st === 'agente' || C.st === 'fim') { if (tx && !cortesia(tx)) await cltAgente(env, C, (C.st === 'agente' ? 'Cliente com oferta ' + ((C.oferta || {}).produto === 'fgts' ? 'de FGTS' : 'CLT') + ' no ' + (CLT_NOME[(C.oferta || {}).banco] || '?') + ' (' + cltResumoOf((((C.oferta || {}).sims) || []).map(s => ({ released_amount: s.v, installment_amount: s.p, term: s.n, table_name: s.t }))) + ')' : 'Cliente CLT cujo fluxo a nuvem encerrou (' + ((C.hist || []).slice(-1)[0] || '') + ')') + ' escreveu: "' + tx.slice(0, 200) + '" (' + tipo + '). Siga o atendimento.'); await cltPoe(env, C); return true; }
+  if (C.st === 'agente' || C.st === 'fim') { if (tx && !cortesia(tx)) await cltAgente(env, C, (C.st === 'agente' ? 'Cliente com oferta ' + ((C.oferta || {}).produto === 'fgts' ? 'de FGTS' : 'CLT') + ' no ' + (CLT_NOME[(C.oferta || {}).banco] || '?') + ' (' + cltResumoOf((((C.oferta || {}).sims) || []).map(s => ({ released_amount: s.v, installment_amount: s.p, term: s.n, table_name: s.t }))) + ')' + (C.dig && C.dig.prop ? ' · proposta FACTA nº ' + C.dig.prop + ' DIGITADA PELA NUVEM, link de assinatura já enviado (não digite de novo)' : '') : 'Cliente CLT cujo fluxo a nuvem encerrou (' + ((C.hist || []).slice(-1)[0] || '') + ')') + ' escreveu: "' + tx.slice(0, 200) + '" (' + tipo + '). Siga o atendimento.'); await cltPoe(env, C); return true; }
   return false;
 }
 /* Botmaker: chamado pela volta de 1 min (bmTrataChat) para cada conversa com mensagem nova — e também sem mensagem nova, para quem acabou de receber a tag (o bot do Botmaker põe a tag depois da escolha do cliente). Devolve true quando o fluxo CLT cuidou. */
