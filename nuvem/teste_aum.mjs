@@ -1,0 +1,91 @@
+// Teste SEM ENVIO do bloco do AUMENTO DE SALÁRIO do worker.js (oferta B507, SIM, digitação, link, assinatura, "quando cai").
+// Zap, New Corban e D1 são de mentira. uso: node --no-warnings nuvem/teste_aum.mjs
+process.env.TZ = 'America/Sao_Paulo';
+import { DatabaseSync } from 'node:sqlite';
+import fs from 'node:fs';
+const SRC = new URL('./worker.js', import.meta.url).pathname;
+const src = fs.readFileSync(SRC, 'utf8').replace('export default {', 'const WORKER8 = {') + '\nexport { aumCalc, aumOfereceSem, aumTrata, aumRelogio, aumLe, aumAgenda, aumAtivo, cltAtivo, ncEhAum, AUM_TX, AUM_SIM, AUM_NAO, AUM_ET_LINK, AUM_ET_D };\n';
+const tmp = '/tmp/worker_aum_teste.mjs'; fs.writeFileSync(tmp, src);
+const W = await import(tmp);
+let ok = 0, er = 0; const T = (nome, cond, info) => { if (cond) { ok++; } else { er++; console.log('ERRO:', nome, info === undefined ? '' : JSON.stringify(info).slice(0, 500)); } };
+
+const FONE = '5531900000002';
+const ofertaQ = { status: 'completed', result: { simulations: [{ status: 'success', eligibility: 'enabled_eligible', offer_token: 'tokQ', released_amount: 1850.71, installment: 42, term: 108, table_id: 617, table_name: '000617 Novo Aumento 108x 1,85%', rate: 1.85 }] } };
+const semOferta = { status: 'completed', result: { simulations: [{ status: 'rejected', rejection_reason: 'Sem margem de aumento' }] } };
+function mundo(opt = {}) {
+  const db = new DatabaseSync(':memory:'); db.exec('CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT, exp INTEGER)');
+  const M = { msgs: [], etq: [], enc: 0, sims: [], digs: [], notas: 0, sim: opt.sim || ofertaQ, op: opt.op || { status: 'completed', bank_external_id: 'QUA0001', proposal_id: 77, result: { formalization_link: 'https://signer.exemplo/abc' } }, stage: opt.stage || 'awaiting_formalization' };
+  const kv = new Map();
+  const env = Object.assign({ ZR_API_KEY: 'x', NC_TOKEN: 'y', AG_URL: '', TESTE_FONES: '5500000000000', KV: { async get(k) { return kv.has(k) ? kv.get(k) : null; }, async put(k, v) { kv.set(k, v); }, async delete(k) { kv.delete(k); } },
+    DB: { prepare(sql) { let a = []; const o = { bind(...x) { a = x; return o; }, async first() { return db.prepare(sql).get(...a) ?? null; }, async run() { const r = db.prepare(sql).run(...a); return { meta: { changes: Number(r.changes) } }; }, async all() { return { results: db.prepare(sql).all(...a) }; } }; return o; } } }, opt.env || {});
+  let nId = 0;
+  globalThis.fetch = async (u, init = {}) => { u = String(u); const m = (init.method || 'GET').toUpperCase(); let body = null; try { body = init.body ? JSON.parse(init.body) : null; } catch (e) {}
+    const R = (o, st = 200) => new Response(JSON.stringify(o), { status: st, headers: { 'content-type': 'application/json' } });
+    if (/\/api\/v2\/conversations\/chatId\//.test(u)) return R({ conversation: { _id: 'c'.repeat(24), sessionId: 'sess', etiquetas: [], stageId: '' } });
+    if (/\/api\/v2\/conversations\/[0-9a-f]{24}\/messages/.test(u)) return R({ messages: [] });
+    if (/\/api\/whatsapp\/message\//.test(u)) { if (body) M.msgs.push(String(body.message || '').replace(/⁣/g, '').trim()); return R({ ok: 1 }); }
+    if (/\/api\/vincular_etiquetas/.test(u)) { M.etq.push(...(body.labels_to_add || [])); return R({ ok: 1 }); }
+    if (/\/api\/conversa\/encerrar/.test(u)) { M.enc++; return R({ ok: 1 }); }
+    if (/\/comment$/.test(u)) { M.notas++; return R({ ok: 1 }); }
+    const s = /\/integrations\/([a-z0-9]+)\/simulate-margin/.exec(u); if (s && m === 'POST') { const id = s[1] + '-' + (++nId); M.sims.push({ banco: s[1], body }); return R({ data: { execution_id: id, status: 'pending' } }, 202); }
+    if (/\/integrations\/executions\//.test(u)) return R({ data: M.sim });
+    const d = /\/integrations\/([a-z0-9]+)\/send-margin/.exec(u); if (d && m === 'POST') { M.digs.push({ banco: d[1], body }); return R({ data: { operation_id: 'op1' } }); }
+    if (/\/integrations\/operations\//.test(u)) return R({ data: M.op });
+    if (/\/proposals\?search=/.test(u)) return R({ data: [{ stage: M.stage, bank_reference: { proposal_number: 'QUA0001' }, proposal: { table_name: '000617 Novo Aumento 108x 1,85%' } }] });
+    return R({});
+  };
+  const x = { fone: FONE, fEnvio: FONE, sid: 'sess', conv: 'c'.repeat(24), nome: 'Maria Teste', cpf: '12345678909', teste: 0, L: async () => {}, E: {}, ag: Date.now() };
+  const f = Object.assign({ nome: 'MARIA DA SILVA', nascimento: '10/05/1958', beneficio: '1234567890', ddb: '01/02/2010', valorBeneficio: 1621, idade: 68, especie: '41', margem: 0, conta: { banco: '104', agencia: '1234', conta: '123456', tipo: 'CORRENTE', completa: 1, corrente: 1 }, cadastro: { cep: '30110000', endereco: 'RUA A', numero: '10', bairro: 'CENTRO', cidade: 'BELO HORIZONTE', uf: 'MG', genero: 'F' } }, opt.f || {});
+  const est = () => { try { const r = db.prepare('SELECT v FROM aum').get(); return r ? JSON.parse(r.v) : null; } catch (e) { return null; } };
+  const volta = min => { db.prepare("UPDATE aum SET t = t - ?1, v = json_set(v, '$.tLink', json_extract(v, '$.tLink') - ?1, '$.tOf', json_extract(v, '$.tOf') - ?1)").run(min * 60000); };
+  return { M, env, db, x, f, est, volta };
+}
+
+/* ---------- conta (B508) ---------- */
+T('A01 mínimo → Qualibank parcela 42', (r => r.ok && r.banco === 'QUALIBANK' && r.parc === 42)(W.aumCalc({ valorBeneficio: 1621, idade: 66, especie: '41' })), W.aumCalc({ valorBeneficio: 1621, idade: 66, especie: '41' }));
+T('A02 invalidez fora (B508)', !W.aumCalc({ valorBeneficio: 1621, idade: 66, especie: '32', ddb: '01/01/2000' }).ok);
+T('A03 pensão < 45 fora (B508)', !W.aumCalc({ valorBeneficio: 2000, idade: 40, especie: '21' }).ok);
+T('A04 LOAS fora', !W.aumCalc({ valorBeneficio: 1621, idade: 70, especie: '88' }).ok);
+T('A05 SIM / não', W.AUM_SIM.test('SIM') && W.AUM_SIM.test('sim quero') && W.AUM_SIM.test('1') && W.AUM_NAO.test('não') && W.AUM_NAO.test('2') && !W.AUM_SIM.test('sim mas quanto fica a parcela?'));
+T('A06 proposta de aumento reconhecida pela tabela', W.ncEhAum({ proposal: { table_name: '000617 Novo Aumento 108x 1,85%' } }) && !W.ncEhAum({ proposal: { table_name: '000631 Novo 108x 1,85%' } }));
+T('A07 texto B507', /conferi aqui: hoje a sua margem para empréstimo novo está toda usada/.test(W.AUM_TX.oferta('Maria', '1.850,71', '42,00', false)) && /cerca de R\$ 1\.850,71/.test(W.AUM_TX.oferta('Maria', '1.850,71', '42,00', false)) && /responder \*SIM\*/.test(W.AUM_TX.oferta('', '1', '2', false)));
+
+/* ---------- sem margem → oferta → SIM → link → assinou → quando cai ---------- */
+{ const w = mundo(); const okOf = await W.aumOfereceSem(w.env, w.x, w.f);
+  T('B01 oferta saiu', okOf === true && w.M.msgs.length === 1, w.M.msgs);
+  T('B02 oferta com o valor e a parcela do BANCO', /R\$ 1\.850,71/.test(w.M.msgs[0]) && /R\$ 42,00/.test(w.M.msgs[0]), w.M.msgs[0]);
+  T('B03 simulou na Quali com margem de aumento e tabela 617', w.M.sims.length === 1 && w.M.sims[0].banco === 'qualibank' && w.M.sims[0].body.margin_type === 'increase' && w.M.sims[0].body.table_id === 617 && w.M.sims[0].body.installment_amount === 42, w.M.sims);
+  let A = w.est(); T('B04 estado oferta', A && A.st === 'oferta' && A.libOf === '1.850,71', A);
+  T('B05 cliente em oferta conta como ativo (zelador não mexe)', await W.cltAtivo(w.env, FONE) === true);
+  const r1 = await W.aumTrata(w.env, FONE, 'Sim', {}); A = w.est();
+  T('B06 SIM → digitou com a mesma oferta (sem simular de novo)', r1 === true && w.M.digs.length === 1 && w.M.sims.length === 1 && w.M.digs[0].body.offer_token === 'tokQ', { digs: w.M.digs.length, sims: w.M.sims.length });
+  T('B07 link enviado e etiqueta 05 A', A.st === 'link' && w.M.msgs.some(m => m.includes('https://signer.exemplo/abc')) && w.M.etq.includes(W.AUM_ET_LINK), { st: A.st, msgs: w.M.msgs, etq: w.M.etq });
+  T('B08 digitação Quali com conta e benefício', w.M.digs[0].banco === 'qualibank' && w.M.digs[0].body.bank_account && w.M.digs[0].body.client.enrollment === '1234567890', w.M.digs[0].body);
+  w.M.stage = 'in_progress'; w.volta(11); await W.aumRelogio(w.env); A = w.est();
+  T('B09 assinou → aguarda + etiqueta 05 D + mensagem', A.st === 'aguarda' && w.M.etq.includes(W.AUM_ET_D) && w.M.msgs.some(m => /registrada/.test(m)), { st: A.st, etq: w.M.etq });
+  const n0 = w.M.msgs.length; const r2 = await W.aumTrata(w.env, FONE, 'quando cai o dinheiro?', {});
+  T('B10 "quando cai" respondido sozinho', r2 === true && w.M.msgs.length === n0 + 1 && /entre janeiro e fevereiro/.test(w.M.msgs[n0]), w.M.msgs.slice(n0));
+  const r3 = await W.aumTrata(w.env, FONE, '12345678909', {}); T('B11 CPF novo segue o fluxo normal', r3 === false);
+  T('B12 assinado não conta como ativo', await W.aumAtivo(w.env, FONE) === false);
+}
+/* ---------- sem oferta no banco → sem margem de sempre ---------- */
+{ const w = mundo({ sim: semOferta }); const okOf = await W.aumOfereceSem(w.env, w.x, w.f); T('C01 banco sem oferta → não oferece (sem margem de sempre)', okOf === false && w.M.msgs.length === 0 && !w.est(), w.M.msgs); }
+{ const w = mundo({ f: { especie: '32' } }); const okOf = await W.aumOfereceSem(w.env, w.x, w.f); T('C02 invalidez → não oferece', okOf === false && w.M.sims.length === 0); }
+{ const w = mundo({ env: { AUM_ON: '0' } }); const okOf = await W.aumOfereceSem(w.env, w.x, w.f); T('C03 AUM_ON = 0 desliga', okOf === false && w.M.sims.length === 0); }
+/* ---------- não / outra coisa / lembrete / 24 h ---------- */
+{ const w = mundo(); await W.aumOfereceSem(w.env, w.x, w.f); const r = await W.aumTrata(w.env, FONE, 'não', {}); T('D01 não → agradece, encerra', r === true && w.est().st === 'nao' && w.M.enc === 1 && w.M.digs.length === 0); }
+{ const w = mundo(); await W.aumOfereceSem(w.env, w.x, w.f); const r = await W.aumTrata(w.env, FONE, 'obrigada', {}); T('D02 cortesia → nada', r === true && w.M.msgs.length === 1 && w.est().st === 'oferta'); }
+{ const w = mundo(); await W.aumOfereceSem(w.env, w.x, w.f); const n = w.M.msgs.length; const r = await W.aumTrata(w.env, FONE, 'isso é golpe?', {}); T('D03 outra coisa → agente, sem mensagem da nuvem', r === true && w.M.msgs.length === n && w.est().st === 'oferta'); }
+{ const w = mundo(); await W.aumOfereceSem(w.env, w.x, w.f); w.volta(41); const h = new Date(Date.now() - 3 * 3600000).getUTCHours(); await W.aumRelogio(w.env); const A = w.est();
+  if (h >= 8 && h < 21) T('D04 lembrete em 40 min (8h–21h)', A.lemb && w.M.msgs.length === 2 && /responder \*SIM\*/.test(w.M.msgs[1]), w.M.msgs); else T('D04 sem lembrete de noite', !A.lemb && w.M.msgs.length === 1, w.M.msgs);
+  w.volta(24 * 60); await W.aumRelogio(w.env); T('D05 24 h sem resposta → fim e encerra', w.est().st === 'fim' && w.M.enc === 1, w.est()); }
+/* ---------- oferta de novo para quem já tem ---------- */
+{ const w = mundo(); await W.aumOfereceSem(w.env, w.x, w.f); const n = w.M.msgs.length; const de2 = await W.aumOfereceSem(w.env, w.x, w.f); T('E01 não oferece duas vezes', de2 === false && w.M.msgs.length === n); }
+/* ---------- com margem: pago → agenda ---------- */
+{ const w = mundo(); await W.aumAgenda(w.env, { fone: FONE, fEnvio: FONE, sid: 'sess', conv: 'c'.repeat(24), nm: 'Maria', cpf: '12345678909', esp: '41', idade: 68, ficha: { nome: 'MARIA', nascimento: '10/05/1958', beneficio: '1234567890', renda: 1621, ddb: '01/02/2010' }, conta: w.f.conta });
+  const A = w.est(); T('F01 pago → oferta agendada para 3 h depois, sem mensagem agora', A && A.st === 'agenda' && w.M.msgs.length === 0 && A.prox - Date.now() > 2.9 * 3600000, A); }
+/* ---------- Quali recusou a digitação → agente (B508: sem FACTA) ---------- */
+{ const w = mundo({ op: { status: 'failed', error: { message: 'Cliente sem margem' } } }); await W.aumOfereceSem(w.env, w.x, w.f); await W.aumTrata(w.env, FONE, 'sim', {}); const A = w.est(); T('G01 Quali recusou → agente, não tenta FACTA', A.st === 'agente' && w.M.sims.every(s => s.banco === 'qualibank'), { st: A.st, sims: w.M.sims.map(s => s.banco) }); }
+
+console.log('teste_aum: ' + ok + ' certos · ' + er + ' errados');
+process.exit(er ? 1 : 0);
