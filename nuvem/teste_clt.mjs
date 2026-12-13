@@ -291,6 +291,14 @@ const presOk = presPolitica;
   const of = w.M.msgs.find(m => /^Encontramos um valor/.test(m)) || '';
   T('M1 parcela da Presença (installment) aparece certa', /Valor parcela: R\$ 819,68/.test(of) && /Valor liberado: R\$ 11\.143,58/.test(of) && /Banco: Presença/.test(of), of);
 }
+{ // M2: 'Oi' depois da oferta → a nuvem reenvia o modelo (sem agente), no máximo 2 vezes
+  const w = mundo({ ex: { 'presencabank-clt': presOk, 'facta-clt': oferta(5000, 200, 48) } });
+  let e = Object.assign(w.ev('52998224725'), { chatId: '5531900000232' }); await W.cltTrata(w.env, e, o(w, e)); await w.volta(1); await W.cltRelogio(w.env);
+  const n0 = w.M.msgs.length; e = Object.assign(w.ev('Oi'), { chatId: '5531900000232' }); await W.cltTrata(w.env, e, o(w, e));
+  T('M2 "Oi" depois da oferta → reenviou oferta + dados, sem agente', w.est().st === 'of' && w.M.msgs.length === n0 + 2 && /^Encontramos um valor/.test(w.M.msgs[n0]) && /^Para prosseguir/.test(w.M.msgs[n0 + 1]), { st: w.est().st, n: w.M.msgs.length - n0 });
+  e = Object.assign(w.ev('oi'), { chatId: '5531900000232' }); await W.cltTrata(w.env, e, o(w, e)); e = Object.assign(w.ev('olá'), { chatId: '5531900000232' }); await W.cltTrata(w.env, e, o(w, e));
+  T('M2 depois de 2 reenvios, o próximo cumprimento vai ao agente', w.est().st === 'agente' && w.M.msgs.length === n0 + 4, { st: w.est().st, n: w.M.msgs.length - n0 });
+}
 { // P11: conta em banco que a FACTA não aceita → agente
   const w = mundo({ env: { CLT_DIG: '1' }, ex: { 'presencabank-clt': presOk, 'facta-clt': oferta(5000, 200, 48) } });
   let e = Object.assign(w.ev('52998224725'), { chatId: '5531900000211' }); await W.cltTrata(w.env, e, o(w, e)); await w.volta(1); await W.cltRelogio(w.env);
