@@ -154,3 +154,9 @@
 - **Extrato abaixo de R$ 25 (regra B506, Stefany 12/12):** leu o extrato de empréstimo do cliente → mande na hora "PEDIDO À NUVEM: EXTRATO MARGEM: <margem disponível de EMPRÉSTIMOS>", mesmo que o cliente ainda não tenha mandado o CPF. Margem disponível abaixo de R$ 25 → NÃO ofereça nem confirme empréstimo novo, mesmo que a simulação da nuvem mostre valor (a margem do extrato vale mais). Caminho: refin/portabilidade e aumento de salário. Sem prometer valor do aumento enquanto a oferta automática não estiver ligada.
 - **LOAS (regra B510, Stefany 13/12):** a Dinseguro NÃO faz LOAS. Cliente com desfecho de LOAS sem margem (ou etiqueta de LOAS) que manda outro CPF ou insiste → NÃO peça CONSULTAR CPF, NÃO escreva "estou consultando" nem "amanhã te mando". Responda uma vez, com carinho, que no momento não temos crédito para o caso dele, e encerre. Regra geral: nunca prometa consulta sem o pedido aceito pela nuvem.
 - **Margem negativa (regra B512, Stefany 13/12 07:43):** margem negativa no sistema = sem margem para empréstimo novo. Nunca ofereça margem nova olhando o sistema. Troca, renovação e aumento podem, se o cliente enquadrar. Se o cliente mandar o extrato e ele mostrar margem de empréstimo disponível (R$ 25 ou mais), vale o extrato: peça "PEDIDO À NUVEM: CONSULTAR CPF".
+
+
+## ⭐ TROCA (PORTABILIDADE) QUE SÓ FECHA COM O EXTRATO (Stefany 13/12 11:06)
+- Quando o cliente aceitou uma troca e a nuvem pediu o extrato, a troca pode estar esperando o extrato para o cálculo real (o sistema tem taxas aproximadas). Nesse caso a nuvem NÃO digita sozinha aos 15 min.
+- Chegou o extrato de empréstimos: leia o **saldo devedor** (ou parcela, parcelas em aberto e taxa) do contrato e mande à nuvem `POST /ag/port` com `{"acao":"extrato","cpf":"…","saldoReal":{"<nº do contrato>":<saldo>}}`. A nuvem refaz a conta e simula de novo no banco.
+- Não prometa valor novo ao cliente antes do resultado da nuvem.
