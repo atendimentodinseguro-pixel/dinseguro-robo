@@ -373,3 +373,8 @@ Sem nome, telefone, CPF nem número de proposta de cliente: este repositório é
 - B510: o desfecho de LOAS sem margem marca o telefone por 30 dias (chave loas_<fone> no KV). A nuvem não consulta mais nenhum CPF desse telefone. O pedido CONSULTAR CPF do agente é recusado com o recado "não prometa". Fora do LOAS, o CONSULTAR CPF do agente passa pela trava do "desfecho já dado". A chave LOAS_TRAVA=0 desliga.
 - O telefone do cliente final 6905 foi marcado à mão como LOAS, a pedido da Stefany. Na madrugada o agente tinha prometido a esse cliente uma resposta "amanhã cedo" sobre outro CPF. Não haverá essa resposta: se ele escrever, recebe só o "não temos crédito para o seu caso".
 - O ramo deploy-loas (3425054) não foi usado e pode ser apagado.
+
+## 13/12 01:35 — conta 2 (sessão do aumento): aumento também no sem margem pelo EXTRATO e pela FLASH
+- Stefany 01:27 "sim" (depois do caso Ezequiel, final 0584): sem margem que só aparece depois da consulta também recebe a oferta do aumento.
+- main 7a6165b: `aumOfereceP` — no `f2ExtratoPedido` (extrato do cliente com margem < R$ 25) e no `f2FlashNuvem` (flash antes de digitar com margem < R$ 25), a nuvem tenta a oferta do aumento (simula na Quali, texto B507) ANTES do sem margem de sempre; saiu → não manda o sem margem, não etiqueta 01 I, não encerra (pedido f2 fica 'fim' com P.parou "→ oferta do aumento"). Banco sem oferta → sem margem de sempre. A troca que não sai no banco segue pelo AUM_DEPOIS/AUM_JUNTO da outra sessão.
+- **Publicado às 01:34:19 aplicando só essa mudança em cima do que estava no ar** (de00bae2, 4232 → 4242 linhas; já tinha AUM_JUNTO e a correção da 01 I). Conferido: conteúdo no ar = o montado, batida 01:34:47, sem falha nova. teste_aum 47·0, teste_f2 igual ao main, CLT 74·0.
