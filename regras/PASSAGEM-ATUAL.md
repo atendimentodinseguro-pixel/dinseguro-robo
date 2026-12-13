@@ -392,3 +392,8 @@ Sem nome, telefone, CPF nem número de proposta de cliente: este repositório é
   - Quando a troca falha no banco, o cliente é avisado e recebe a oferta do aumento na hora, se escreveu nas últimas 3 horas (chave AUM_DEPOIS_ATIVO).
   - Quando o cliente não entra no aumento, o agente é chamado para avisá-lo.
 - ⚠️ PARA A OUTRA SESSÃO: os commits 21c16cf (BM_ENC_NAO) e cca4c4c (nova tentativa no QIT000500) estão no main, mas NÃO estão no ar. Eles mexem na mesma região do aumentoDepois, e o conflito foi resolvido no main. Publicar o main por cima de 504235a traz tudo junto.
+
+## 13/12 10:00 — Aumento: limite de idade (conta 2)
+- Stefany 09:55: cliente de 78 anos (fone final 2768) recebeu oferta de aumento e não podia. Registro dela na tabela `aum` posto em 'fim' (não digita mesmo se responder SIM).
+- Correção na nuvem (aumCalc): idade acima de 73 fica fora do aumento (74–76 só C6 faz; acima de 76 nenhum banco). Env `AUM_IDADE_MAX` troca o limite. Testes teste_aum 53/0; teste_f2 igual à base.
+- Commit 10723dd na main; implantado no ar 13/12 10:00 (por cima do código vivo, conferido igual ao patch; batida ok, 0 falhas).
