@@ -9,6 +9,7 @@ Cópia dos documentos `REGRAS-POR-SITUACAO-…` do projeto, feita em 03/12/2026 
 
 ## Regras dos bancos (ConsiGo / Cia do Crédito)
 
+- `CLT-FGTS-FLUXO-NUVEM.md` e `CLT-ROTEIROS-BANCOS.md` (Stefany 12/12/2026): **crédito do trabalhador (CLT) e FGTS** — fluxo da nuvem (etiqueta CLT, consulta Presença/FACTA/C6, oferta do FGTS, tempos de 30 min) e regras de cada banco (tempo de casa, idade, contas aceitas).
 - `NEWCORBAN-API-CONSIGNADO.md` (Stefany 11/12/2026): **consultar antes de simular/digitar por API** — campos obrigatórios e armadilhas da API do New Corban (Quali, C6, Happy), combo do Quali (vários contratos, um link), credenciais por usuário de API.
 - `REGRAS-OPERACIONAIS-INSS-BANCOS.md` (Stefany 09/12/2026): limites de idade × prazo × valor, portabilidade (versão 01.12.26), refinanciamento, invalidez (espécie 32), SRCC e Não Me Perturbe, e analfabeto, de todos os bancos. A seção 0 lista o que mudou na portabilidade em relação à versão de 12.11. O `portabilidade-bancos.json` foi atualizado para essa versão em 10/12/2026.
 - `C6-MANUAL-OPERACIONAL-INSS.md` (Stefany 10/12/2026 22:30): manual do próprio C6 (jul/2026) — idade × prazo × valor, espécies autorizadas e não autorizadas, invalidez, contas não aceitas, anuência em 5 dias, cancelamento em 10 dias sem atuação, port pura, refin da port em até 45 dias, ajuste de tabela até 16h, retornos do INSS e calendário da Dataprev.

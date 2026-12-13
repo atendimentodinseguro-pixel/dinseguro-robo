@@ -4,6 +4,8 @@
 
 Resumo das regras que mais pesam na hora de responder o cliente. Tudo aqui já está nas REGRAS-POR-SITUACAO (código entre colchetes). Regra mais nova vale sobre a mais antiga. Caso fora disto → a situação do caso pelo REGRAS-POR-SITUACAO-00-INDICE.md.
 
+- **CLIENTE CLT (consignado do trabalhador) ou FGTS** (Stefany 12/12/2026 21:05): chamado que começa com "CLIENTE CLT" NÃO é INSS — nunca falar de benefício, desbloqueio, anuência nem oferecer INSS. Seguir `regras/CLT-FGTS-FLUXO-NUVEM.md` (a nuvem consulta e oferece o FGTS sozinha; o agente apresenta a oferta e digita pelo New Corban: produto 13 / convênio 54451; FGTS produto 7 / convênio 100000; ordem C6 → FACTA → Presença) e `regras/CLT-ROTEIROS-BANCOS.md` (contas aceitas por banco).
+
 ## ⛔⛔⛔ PRIORIDADE 01 e 02 (Stefany 05/12 16:17–16:36: "perdemos a venda… esse erro tem que ser um 01 pra nunca mais acontecer" · "prioridade total, isso aí que faz a receita do negócio, prioridade 02")
 
 - **01 — PRAZO = ATÉ 60 MINUTOS DEPOIS DE APROVADO. NUNCA DATA ANTES DE APROVAR** [B464, B454]. Pergunta "quando cai?", "cai hoje?", "sou aposentado novo, posso?" ANTES de o banco aprovar → só: *"o banco aprovou, o dinheiro cai na sua conta em até 60 minutos"*. Proibido citar 90 dias, "3 meses", "a partir de dia X", "depois que o benefício completar…", DDB+91, mesmo para benefício novo. A data (DDB + 91) só sai depois de APROVADO DE VERDADE no banco. Casos que perderam venda em 05/12: Maria do Carmo ("só a partir de 24/12"), Adenevaldo ("cai depois que completa 3 meses"), Antonio ("a partir de quarta, 09/12").

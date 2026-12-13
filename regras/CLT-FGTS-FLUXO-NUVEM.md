@@ -1,0 +1,44 @@
+# CRÉDITO DO TRABALHADOR (CLT) + FGTS NA NUVEM (Stefany 12/12/2026 20:30–21:05)
+
+"Pode implantar para rodar para o cliente na nuvem" (Stefany 12/12 21:05). Código: bloco CLT do `nuvem/worker.js` (`cltTrata`, `cltVolta`, `cltRelogio`), teste `nuvem/teste_clt.mjs`. Regras de cada banco: `regras/CLT-ROTEIROS-BANCOS.md`. API: `regras/NEWCORBAN-API-CONSIGNADO.md`.
+Chave `CLT_ON`: sem valor = só números de teste · `1` = todos · `0` = desliga. Estado na tabela D1 `clt`. Contadores `clt_novo`, `clt_consulta`, `clt_sem`, `clt_c6`, `clt_oferta`, `clt_of_fgts`, `clt_fim`.
+
+## Quem entra
+- Conversa do **Zap Responder** com a etiqueta **"CLT"** (gatilho; o bot do Zap ou a atendente põe). Botmaker fica de fora.
+- Aposentado/pensionista do INSS não passa pela consulta CLT (segue o fluxo INSS).
+- Enquanto o cliente está nos passos automáticos do CLT, o fluxo do INSS, o zelador e a rede de segurança (sem resposta) não mexem nele.
+
+## Passo a passo da nuvem
+1. **CPF**: sem CPF na mensagem → pede o CPF (só os números). Cliente escreveu outra coisa → agente responde e pede o CPF. CPF não veio em 2 h → a nuvem sai do fluxo (zelador segue).
+2. **Consulta**: "Recebi! Já estou consultando…" e simula pela API do New Corban na **Presença** (aceite do termo automático) e na **FACTA com autorização** (pedido no WhatsApp do cliente). Nascimento/nome desconhecidos vão como 01/01/2000 e "NAO INFORMADO" (os bancos aceitam e devolvem os verdadeiros). A **FACTA offline nunca decide** (pode mostrar emprego antigo).
+3. **Decisão** (ordem de preferência **C6 → FACTA → Presença**, Stefany 12/12 20:52):
+   - algum banco **aprovou** → etiqueta `04 A`, etapa "Simulação enviada" e o **agente** apresenta e digita (produto 13 "Crédito do Trabalhador", convênio 54451; FGTS: produto 7, convênio 100000);
+   - **sem margem**, **sem carteira na Dataprev** ou **reprovado na triagem** (C6: 3+ meses de casa e 21 a 60 anos) → mensagem padrão da Stefany (abaixo), etiqueta `04 I`, etapa "Oferta FGTS enviada";
+   - **tem margem e passa no C6**, mas FACTA e Presença recusaram → **link de selfie do C6** (30 min). Aprovou → agente. Não aprovou / não fez a selfie → mensagem padrão do FGTS.
+   - FACTA pediu autorização e ninguém mostrou a margem ainda → espera até 10 min (pede de novo a cada 2 min) antes do C6.
+4. **FGTS**: respondeu FGTS (ou "sim/quero") → imagem do passo a passo (`midia/fgts-autorizacao.jpg`) + texto com os nomes para pesquisar no app: **Facta Financeira** e **CDC Sociedade de Crédito** (Presença). A nuvem consulta o FGTS na FACTA e na Presença a cada 3 min (e na hora quando ele diz que autorizou).
+   - Com saldo → `04 A` e agente digita. Sem saldo → mensagem curta, `04 F`, etapa "FGTS sem saldo", encerra. Falta a adesão ao saque-aniversário → avisa 1 vez.
+   - ⚠ Caixa: quem aderiu ao saque-aniversário a partir de 01/11/2025 só autoriza banco 90 dias depois da adesão.
+
+## Tempos (Stefany 12/12 20:52: "30 minutos")
+- Oferta do FGTS sem resposta em 30 min → `04 N`, etapa "FGTS não respondeu", encerra.
+- Quis o FGTS e não autorizou em 30 min → 1 cobrança (só das 8h às 21h); mais 30 min → `04 R`, etapa "FGTS não autorizou", encerra.
+- Link de selfie do C6: vence em 30 min.
+
+## Mensagem padrão (texto EXATO da Stefany, 12/12 20:52)
+> Verificamos a possibilidade de liberação, mas neste momento seu crédito não foi aprovado.
+>
+> Mas não se preocupe! Vamos manter seu contato em nosso sistema e, assim que houver alguma novidade ou liberação de valores, entraremos em contato com você.
+>
+> 💰 Oportunidade: Se estiver com saldo disponível, podemos simular o valor do seu FGTS.
+>
+> Se quiser simular, responda FGTS
+
+## Etiquetas e funil (criados no Zap em 12/12 20:57)
+Etiquetas: `CLT` (gatilho) · `04 A - CLT com margem` · `04 I - CLT sem margem` · `04 D - CLT fechou negócio` · `04 F - FGTS sem saldo` · `04 N - FGTS não respondeu` · `04 R - FGTS não autorizou`.
+Funil **"Vendas CLT e FGTS"**: Chegou CLT → Consultando CPF → Selfie C6 enviada → Simulação enviada → Link enviado → Assinou - em análise no banco → Oferta FGTS enviada → Aguardando autorização FGTS → Pago · encerramentos: CLT sem margem, FGTS sem saldo, FGTS não respondeu, FGTS não autorizou. Os ids estão no bloco CLT do worker (`CLT_ET*`, `CLT_ST`).
+
+## O agente com cliente CLT
+- O chamado começa com "CLIENTE CLT (consignado do trabalhador / FGTS — NÃO é INSS)". Não falar de benefício, desbloqueio, anuência nem oferecer INSS.
+- Oferta: apresentar (regra 33), pedir a conta do titular (conferir se o banco aceita: lista em CLT-ROTEIROS-BANCOS), simular de novo pelo conector para pegar o `offer_token` e digitar. Presença pede endereço completo, nome da mãe e sexo. Mandar o link. Assinou → etiqueta `04 D - CLT fechou negócio`.
+- Na FACTA o telefone fica preso ao primeiro CPF em que foi usado; a FACTA manda 1 pedido de autorização por vez por CPF.

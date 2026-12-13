@@ -2044,6 +2044,7 @@ async function zelUm(env, r) {   /* uma conversa (chamada pela fila dinseguro-fi
     const some = async () => { await env.DB.prepare('DELETE FROM zel WHERE fone = ?1').bind(r.fone).run(); };
     try {
       if (ZEL_PULA.some(p => p.slice(-8) === String(r.fone).slice(-8)) || await naoMexe(env, r.fone)) { await grava(ag + 864e5); return; }
+      if (typeof cltAtivo === 'function' && await cltAtivo(env, r.fone)) { await grava(ag + 3600000); return; }   /* cliente no fluxo CLT automático: a nuvem do CLT cuida (follow-up e encerramento próprios) */
       const c = await nvConv(env, r.fone); if (!c || !c._id || c.isFechado) { await some(); return; }   /* sem conversa aberta no Zap → sai da lista */
       if (ag - (Date.parse(c.createdAt || '') || ag) > 10 * 864e5 && S.feito) { await some(); return; }
       const sid = String(c.sessionId || c.departamento || c.departmentId || r.sid || '');
@@ -2521,6 +2522,7 @@ async function trata(env, ev) { f2MesLe(env);
   const teste = String(env.TESTE_FONES || TESTE).split(',').map(f13).includes(fone);
   const sid = ev.sessionId, conv = ev.conversationId, nome = ev.contactName || (ev.raw_message && ev.raw_message.pushName) || '';
   if (!sid || !conv) return;
+  if (!ev.agenteCpf && typeof cltTrata === 'function') { try { if (await cltTrata(env, ev, { fone, fEnvio: String(ev.chatId || fone), sid, conv, nome })) return; } catch (e) { await log(env, 'erro', 'CLT trata ' + String((e && e.message) || e).slice(0, 120)); } }   /* CRÉDITO DO TRABALHADOR (Stefany 12/12 21:05): conversa com a etiqueta CLT → fluxo CLT (bloco CLT, chave CLT_ON) */
   /* 09/12: PDF do cliente que é o extrato de empréstimo → a nuvem lê e deixa a leitura em nota (o agente não precisa abrir o arquivo); o resultado fica guardado para a simulação e a digitação */
   try { const tp9 = String((ev.message && ev.message.type) || '').toLowerCase(), tx9 = String((ev.message && ev.message.mensagem) || ''); if (String(env.F2_EXTRATO || '1') !== '0' && (tp9 === 'document' || tp9 === 'file' || /^\s*\[(application|document|file)/i.test(tx9) || /\.pdf\s*$/i.test(tx9))) { const EX9 = await f2ExtratoVe(env, { fone, conv, sid }); if (EX9 && EX9.ok && EX9.ult && !EX9.cache) { try { await nvNota(env, { fone, fEnvio: String(ev.chatId || fone), sid, conv, nome }, f2ExtratoResumo(EX9)); } catch (e) {} } } } catch (e) {}
   try { if (ev.message && ev.message.type && ev.message.type !== 'text' && String(env.QDOC || '1') !== '0') { const kq9 = 'qdocf_' + String(fone).slice(-8); const Q9 = JSON.parse((await kvGet1438(env, kq9)) || 'null'); if (Q9 && Q9.num) { await kvDel1438(env, kq9); await log(env, 'f2', String(fone).slice(-4) + ' QUALI ' + Q9.num + ': cliente mandou ' + ev.message.type + ' depois do pedido de documento → chamei o agente para anexar'); await chamaClaude(env, Date.now(), fone, String(nome || '').split(' ')[0], String(conv), 'QUALI — DOCUMENTO CHEGOU: a proposta Quali ' + Q9.num + ' (assinada, banco com "Documentos não encontrados") estava esperando o documento e o cliente acabou de mandar ' + ev.message.type + '. Conferir se é RG/CNH legível (frente e verso; os dois lados no MESMO arquivo — PDF/RG digital — valem: Stefany 09/12); se for, PEDIDO À NUVEM: ROBO: anexar no Quali (quali.joinbank.com.br) o documento na proposta ' + Q9.num + ' para seguir na esteira, e responder o cliente em 1 linha que recebeu o documento e que ele já foi encaminhado ao banco (NÃO dizer "vou anexar agora" nem "já anexei": quem anexa é a Stefany, que a nuvem avisa). Se não for documento ou estiver ilegível, pedir de novo com jeitinho.', '', 'Zap'); return; }
@@ -3481,6 +3483,7 @@ async function semRespVarre(env) {
   for (const r of ((rs && rs.results) || [])) {
     if (n >= 3) break;
     try {
+      if (typeof cltAtivo === 'function' && await cltAtivo(env, r.fone)) { await env.DB.prepare('DELETE FROM semresp WHERE conv = ?1').bind(r.conv).run(); continue; }   /* fluxo CLT chama o agente sozinho */
       const g = await zrGet(env, '/api/v2/conversations/' + r.conv + '/messages'); if (!g || g.http !== 200 || !g.j) continue;
       const ms = (g.j.messages || []).filter(m => m && !m.isRemoved && !['system', 'comentario'].includes(m.autor)).sort((a, b) => T(a) - T(b));
       const u = ms[ms.length - 1];
@@ -3496,8 +3499,247 @@ async function semRespVarre(env) {
   return n;
 }
 
+/* ===== CRÉDITO DO TRABALHADOR (CLT) + FGTS NA NUVEM (Stefany 12/12 20:30–21:05: "pode implantar para rodar para o cliente na nuvem") =====
+   Regras: regras/CLT-FGTS-FLUXO-NUVEM.md e regras/CLT-ROTEIROS-BANCOS.md. Só Zap Responder (Botmaker fica de fora: vai ser descontinuado).
+   Gatilho: etiqueta "CLT" na conversa. Passo a passo: pede o CPF → consulta Presença + FACTA (autorização) pela API do New Corban →
+   oferta em algum banco → agente apresenta e digita (ordem C6 → FACTA → Presença) · tem margem e passa nas regras do C6 (3+ meses de casa, 21 a 60 anos),
+   mas FACTA e Presença recusaram → link de selfie do C6 · sem margem / sem carteira / reprovado → mensagem padrão da Stefany com a oferta do FGTS →
+   respondeu FGTS → imagem do passo a passo + nomes dos bancos → consulta o FGTS a cada 3 min → com saldo: agente digita; sem saldo: encerra.
+   Tempos: 30 min sem responder a oferta do FGTS → encerra (04 N); quis o FGTS e não autorizou em 30 min → 1 cobrança; +30 min → encerra (04 R).
+   Chave CLT_ON: sem valor = só números de teste · 1 = todos · 0 = desliga. Contadores clt_*. Estado na tabela D1 clt (fone, st, t = próxima volta, v). */
+const CLT_ET = '6b1ddf67b537bdf6c3c5962c';
+const CLT_ET_A = '6b1ddf67c0a8d3a45dc7b9be', CLT_ET_I = '6b1ddf67c0a8d3a45dc7b9bf', CLT_ET_D = '6b1ddf6884c76677e198933d', CLT_ET_F = '6b1ddf68716bc8dc3e9ad0fb', CLT_ET_N = '6b1ddf692e6554c103d9fe39', CLT_ET_R = '6b1ddf692d532a3a488bc706';
+const CLT_ST = { chegou: '6b1ddf71d76f0952062d138e', cons: '6b1ddf71d76f0952062d138f', c6: '6b1ddf71d76f0952062d1390', sim: '6b1ddf71d76f0952062d1391', link: '6b1ddf71d76f0952062d1392', ass: '6b1ddf71d76f0952062d1393', fgtsOf: '6b1ddf71d76f0952062d1394', fgtsAut: '6b1ddf71d76f0952062d1395', pago: '6b1ddf71d76f0952062d1396', sem: '6b1ddf71d76f0952062d1397', fgtsSem: '6b1ddf71d76f0952062d1398', fgtsMudo: '6b1ddf71d76f0952062d1399', fgtsNaoAut: '6b1ddf71d76f0952062d139a' };
+const CLT_LOGIN = { facta: '94271_STEFANY', presencabank: '09926971660_Hajb', c6: '02267367688_005279' };
+const CLT_ORDEM = ['c6', 'facta', 'presencabank'];   /* Stefany 12/12 20:52: "C6 - FACTA - PRESENÇA NESSA ORDEM" */
+const CLT_NOME = { c6: 'C6', facta: 'FACTA', presencabank: 'Presença' };
+const CLT_FGTS_IMG = 'https://cdn.jsdelivr.net/gh/atendimentodinseguro-pixel/dinseguro-robo@60c8a5732fad4955c14f549f394d1525485200c8/midia/fgts-autorizacao.jpg';
+const CLT_NASC_PAD = '2000-01-01';   /* nascimento de preenchimento (testado 12/12: Presença e FACTA aceitam; as respostas trazem o verdadeiro) */
+const CLT_MIN = 60000;
+const CLT_TX = {
+  cpf: nm => 'Para eu consultar o seu crédito do trabalhador' + (nm ? ', ' + nm : '') + ', me envie por favor o seu *CPF* (só os números) 🙏',
+  cons: () => 'Recebi! Já estou consultando nos bancos, só um instante 🙏\n\nSe chegar uma mensagem do banco pedindo para *autorizar a consulta*, é só autorizar 👍',
+  c6: link => 'Para liberar a consulta no banco, toque no link abaixo e faça a *selfie* (leva 1 minutinho) 👇\n' + link,
+  /* texto EXATO da Stefany (12/12 20:52) */
+  sem: () => 'Verificamos a possibilidade de liberação, mas neste momento seu crédito não foi aprovado.\n\nMas não se preocupe! Vamos manter seu contato em nosso sistema e, assim que houver alguma novidade ou liberação de valores, entraremos em contato com você.\n\n💰 Oportunidade: Se estiver com saldo disponível, podemos simular o valor do seu FGTS.\n\nSe quiser simular, responda FGTS',
+  fgtsPasso: () => 'Para eu simular o seu FGTS, abra o app do *FGTS* e autorize os bancos, como na imagem:\n\n1️⃣ Toque em *Mais* → *Autorização de consulta às informações do FGTS*\n2️⃣ *Empréstimo Saque-Aniversário* → *Adicionar instituição*\n3️⃣ Pesquise *Facta Financeira* e depois *CDC Sociedade de Crédito* e toque em *Confirmar seleção*\n\nSe ainda não tiver o *saque-aniversário* ativo, ative em *Sistemática de saque*. Quando terminar, me avisa aqui 👍',
+  fgtsCob: nm => (nm ? nm + ', c' : 'C') + 'onseguiu autorizar no app do FGTS? É só pesquisar *Facta Financeira* e *CDC Sociedade de Crédito* e confirmar 👍',
+  fgtsAdesao: () => 'Pelo que o banco mostrou, falta ativar o *saque-aniversário* no app do FGTS (em *Sistemática de saque*). Depois de ativar, autorize *Facta Financeira* e *CDC Sociedade de Crédito* e me avisa aqui 👍',
+  fgtsSem: () => 'Consultei aqui e, neste momento, o seu FGTS não tem valor disponível para antecipar. Seu contato fica guardado e, se aparecer novidade, eu te chamo 🙏'
+};
+let CLT_DBOK = 0; const CLT_NAO = new Map();   /* conversa sem a etiqueta CLT: não pergunta de novo por 45 s (o bot pode pôr a etiqueta logo depois da 1ª mensagem) */
+function cltLigado(env, fone) { const v = String(env.CLT_ON || ''); if (v === '0') return false; if (v === '1') return true; return String(env.TESTE_FONES || TESTE).split(',').map(f13).includes(f13(fone)); }
+async function cltDb(env) { if (!env.DB) return false; if (CLT_DBOK === env.DB) return true; try { await env.DB.prepare('CREATE TABLE IF NOT EXISTS clt (fone TEXT PRIMARY KEY, st TEXT, t INTEGER, v TEXT)').run(); CLT_DBOK = env.DB; return true; } catch (e) { return false; } }
+async function cltLe(env, fone) { if (!(await cltDb(env))) return null; try { const r = await env.DB.prepare('SELECT v FROM clt WHERE fone = ?1').bind(f13(fone)).first(); return r && r.v ? JSON.parse(r.v) : null; } catch (e) { return null; } }
+async function cltPoe(env, C) { if (!(await cltDb(env))) return; C.tMod = Date.now(); await env.DB.prepare('INSERT OR REPLACE INTO clt (fone, st, t, v) VALUES (?1, ?2, ?3, ?4)').bind(f13(C.fone), String(C.st), +C.prox || 0, JSON.stringify(C)).run(); }
+/* cliente no fluxo CLT (para o zelador e a rede de segurança do INSS não mexerem) */
+async function cltAtivo(env, fone) { try { const C = await cltLe(env, fone); return !!(C && C.st && !['fim', 'agente'].includes(C.st)); } catch (e) { return false; } }   /* só os passos automáticos (o zelador e a rede de segurança do INSS ficam de fora); oferta com o agente segue normal */
+const cltQuem = C => ({ sid: C.sid, conv: C.conv, fone: C.fone, fEnvio: C.fEnvio || C.fone });
+async function cltEtq(env, C, add, tira) { try { return await zrApi(env, '/api/vincular_etiquetas', { chatId: String(C.fEnvio || C.fone), labels_to_add: add || [], labels_to_remove: tira || [] }, cltQuem(C)); } catch (e) { return 'erro'; } }
+async function cltCard(env, C, k) { try { return await nvCard(env, cltQuem(C), CLT_ST[k], (C.nome || C.fone) + ' · CLT'); } catch (e) { return 'erro'; } }
+async function cltManda(env, C, texto) { const r = await zrEnvia(env, C.sid, C.fEnvio || C.fone, texto); C.tNos = Date.now(); return !!(r && r.ok); }
+async function cltImg(env, C, url) { try { const r = await fetch(ZR + '/api/whatsapp/message/' + encodeURIComponent(C.sid), { method: 'POST', headers: { Authorization: 'Bearer ' + env.ZR_API_KEY, 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ type: 'image', number: String(C.fEnvio || C.fone), url }) }); return r.status >= 200 && r.status < 300; } catch (e) { return false; } }
+async function cltLog(env, C, linha) { try { await log(env, 'f2', String(C.fone).slice(-4) + ' CLT: ' + linha); } catch (e) {} try { C.hist = (C.hist || []).concat([hm2(Date.now()) + ' ' + String(linha).slice(0, 160)]).slice(-25); } catch (e) {} }
+async function cltNota(env, C, texto) { try { await nvNota(env, cltQuem(C), 'CLT — ' + texto); } catch (e) {} }
+async function cltFecha(env, C, etq, stage, motivo) { if (etq) await cltEtq(env, C, [etq]); if (stage) await cltCard(env, C, stage); let ok = 'não'; try { ok = await zrApi(env, '/api/conversa/encerrar', { chatId: String(C.fEnvio || C.fone) }, cltQuem(C)); } catch (e) {} await cltLog(env, C, 'encerrado (' + motivo + '): ' + ok); await cltNota(env, C, 'encerrado pela nuvem: ' + motivo); C.st = 'fim'; C.prox = 0; await cltPoe(env, C); await cntMais(env, 'clt_fim'); }
+/* ---------- leitura das respostas do New Corban (formato visto nos testes de 12/12) ---------- */
+function cltData(d) { const s = String(d || '').trim(); let m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s); if (m) return m[1] + '-' + m[2] + '-' + m[3]; m = /^(\d{2})\/(\d{2})\/(\d{4})/.exec(s); return m ? m[3] + '-' + m[2] + '-' + m[1] : ''; }
+function cltMeses(adm, hoje) { const a = cltData(adm); if (!a) return null; const h = new Date(hoje || Date.now()); const [y, mo, d] = a.split('-').map(Number); let n = (h.getUTCFullYear() - y) * 12 + (h.getUTCMonth() + 1 - mo); if (h.getUTCDate() < d) n--; return n; }
+function cltIdade(nasc, hoje) { const a = cltData(nasc); if (!a || a === CLT_NASC_PAD) return null; const h = new Date(hoje || Date.now()); const [y, mo, d] = a.split('-').map(Number); let n = h.getUTCFullYear() - y; if (h.getUTCMonth() + 1 < mo || (h.getUTCMonth() + 1 === mo && h.getUTCDate() < d)) n--; return n; }
+function cltInfo(ex) {
+  const o = { term: false, ok: false, sims: [], aut: false, link: '', code: '', motivo: '', emp: [], nasc: '', nome: '', sexo: '', mae: '', semDataprev: false, semMargem: false, fone: false };
+  if (!ex || typeof ex !== 'object') return o;
+  o.term = /^(completed|failed)$/.test(String(ex.status || ''));
+  const R = ex.result || {}, E = ex.error || {}, M = ex.metadata || {};
+  o.link = String(((M.authorization || {}).link) || (((R.metadata || {}).authorization || {}).client_action || {}).link || '');
+  o.sims = (R.simulations || []).filter(s => s && s.status === 'success' && s.offer_token && +s.released_amount > 0).sort((a, b) => +b.released_amount - +a.released_amount);
+  o.ok = o.term && o.sims.length > 0;
+  o.aut = R.flag === 'pending_authorization';
+  o.code = String(E.code || R.flag || ''); o.motivo = String(E.bank_message || E.message || (R.message || '') || '').slice(0, 300);
+  const add = (adm, margem, eleg, mot) => o.emp.push({ adm: cltData(adm), margem: (margem === null || margem === undefined || margem === '') ? null : +margem, eleg: eleg === true || eleg === 1 || eleg === '1', mot: String(mot || '') });
+  const ctx = E.context || R.metadata || {};
+  for (const e of (ctx.employments || [])) { const md = e.metadata || e; add(md.admission_date || e.admission_date, md.available_margin, md.eligible, md.ineligibility_reason); }
+  const br = E.bank_response || {};
+  for (const v of (br.vinculos || [])) { const mg = v.margem || {}; add(mg.dataAdmissao, mg.valorMargemDisponivel, v.elegivel, ''); if (mg.dataNascimento) o.nasc = cltData(mg.dataNascimento); if (mg.nome) o.nome = String(mg.nome); if (mg.sexo) o.sexo = String(mg.sexo); if (mg.nomeMae) o.mae = String(mg.nomeMae); }
+  for (const v of (br.dados || [])) { if (!o.emp.length) add(v.dataAdmissao, v.valorMargemDisponivel, v.elegivel, v.motivoInelegibilidade_descricao); if (v.dataNascimento) o.nasc = cltData(v.dataNascimento); if (v.nome) o.nome = String(v.nome); if (v.sexo_descricao) o.sexo = String(v.sexo_descricao); if (v.nomeMae) o.mae = String(v.nomeMae); }
+  o.semDataprev = o.code === 'bank.cpf_not_in_dataprev' || /n[ãa]o localizado na base da dataprev/i.test(o.motivo);
+  o.semMargem = o.code === 'bank.no_margin' || /remunera[çc][ãa]o zerada|n[ãa]o possui margem/i.test(o.motivo);
+  o.fone = o.code === 'bank.client_field_invalid' && /telefone/i.test(o.motivo);
+  return o;
+}
+/* decide o passo depois da 1ª consulta. I = { presencabank, facta, c6? } (saída de cltInfo). Devolve { acao: 'oferta' | 'c6' | 'sem', banco, motivo, meses, idade, margem }. Quem chama decide quanto esperar. */
+function cltDecide(I, hoje) {
+  for (const b of CLT_ORDEM) if (I[b] && I[b].ok) return { acao: 'oferta', banco: b, motivo: 'oferta no ' + CLT_NOME[b] };
+  const L = CLT_ORDEM.map(b => I[b]).filter(Boolean);
+  const emp = [].concat(...L.map(x => x.emp)).filter(e => e && (e.adm || e.margem !== null));
+  const nasc = (L.find(x => x.nasc) || {}).nasc || '';
+  const idade = cltIdade(nasc, hoje);
+  if (L.some(x => x.semDataprev)) return { acao: 'sem', motivo: 'CPF sem carteira assinada na Dataprev', idade };
+  const comM = emp.filter(e => e.margem !== null && !isNaN(e.margem));
+  const melhor = comM.filter(e => e.margem > 0).sort((a, b) => b.margem - a.margem)[0] || null;
+  if (!melhor) {
+    if (comM.length || L.some(x => x.semMargem)) return { acao: 'sem', motivo: 'sem margem', idade, margem: comM.length ? Math.max(...comM.map(e => e.margem)) : 0 };
+    return { acao: 'c6', motivo: 'nenhum banco mostrou a margem: o C6 decide', idade };
+  }
+  const meses = cltMeses(melhor.adm, hoje);
+  const motNao = [];
+  if (meses !== null && meses < 3) motNao.push(meses + ' mês(es) de casa (C6 pede 3)');
+  if (idade !== null && (idade < 21 || idade > 60)) motNao.push(idade + ' anos (C6 faz de 21 a 60)');
+  if (motNao.length) return { acao: 'sem', motivo: 'tem margem (R$ ' + melhor.margem.toFixed(2) + '), mas reprovado: ' + motNao.join(', '), meses, idade, margem: melhor.margem };
+  return { acao: 'c6', motivo: 'tem margem (R$ ' + melhor.margem.toFixed(2) + '), FACTA e Presença não aprovaram', meses, idade, margem: melhor.margem };
+}
+function cltFgtsInfo(ex) {
+  const o = cltInfo(ex);
+  o.naoAut = o.code === 'bank.fgts_institution_not_authorized' || o.aut || /n[ãa]o possui autoriza[çc][ãa]o|autorizou a institui[çc][ãa]o|enable_in_app/i.test(o.motivo + ' ' + JSON.stringify(((ex || {}).result || {}).metadata || {}).slice(0, 300));
+  o.adesao = /ades[ãa]o|aderi|sistem[áa]tica|modalidade|saque[- ]anivers[áa]rio n[ãa]o/i.test(o.motivo) && !o.naoAut;
+  o.semSaldo = o.term && !o.ok && !o.naoAut && !o.adesao && !/tabela|credencial|integration|timeout|indispon|tente novamente/i.test(o.motivo + ' ' + o.code);
+  return o;
+}
+const cltBrl = v => 'R$ ' + (+v || 0).toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+function cltResumoOf(sims) { return (sims || []).slice(0, 4).map(s => cltBrl(s.released_amount) + ' em ' + (s.term || '?') + 'x de ' + cltBrl(s.installment_amount) + (s.table_name ? ' (' + String(s.table_name).slice(0, 40) + ')' : '')).join(' · '); }
+/* ---------- chamadas ao New Corban ---------- */
+async function cltSimula(env, banco, produto, dados) { try { const r = await ncReq2(env, 'POST', '/integrations/' + banco + '/simulate-' + produto, Object.assign({ bank_username: CLT_LOGIN[banco] }, dados)); const d0 = (r && r.data) || r || {}; return String(d0.execution_id || d0.id || ''); } catch (e) { return 'erro:' + String((e && e.message) || e).slice(0, 120); } }
+async function cltExec(env, id) { if (!id || /^erro:/.test(id)) return { status: 'failed', error: { code: 'envio', message: String(id || 'sem id').replace(/^erro:/, '') } }; try { const j = await ncReq2(env, 'GET', '/integrations/executions/' + id); return (j && j.data) || j || null; } catch (e) { return null; } }
+const cltCli = C => ({ tax_id: C.cpf, name: C.nomeOf || 'NAO INFORMADO', birth_date: C.nasc || CLT_NASC_PAD, phone: f13(C.fone).slice(2) });
+async function cltConsulta(env, C) {
+  C.ex = C.ex || {};
+  C.ex.presencabank = await cltSimula(env, 'presencabank', 'clt', { covenant_group: 'clt', simulation_basis: 'by_full_available', client: cltCli(C) });
+  C.ex.facta = await cltSimula(env, 'facta', 'clt', { simulation_basis: 'by_full_available', client: cltCli(C), bank_options: { authorization_channel: 'whatsapp', employment_source: 'authorization' } });
+  C.st = 'cons'; C.tCons = Date.now(); C.prox = Date.now() + 25000; await cntMais(env, 'clt_consulta');
+  await cltLog(env, C, 'consulta enviada (Presença ' + String(C.ex.presencabank).slice(0, 12) + ' · FACTA ' + String(C.ex.facta).slice(0, 12) + ')');
+}
+async function cltFgtsSimula(env, C) { C.fx = { facta: await cltSimula(env, 'facta', 'fgts', { client: { tax_id: C.cpf, phone: f13(C.fone).slice(2) }, simulation_basis: 'by_full_available' }), presencabank: await cltSimula(env, 'presencabank', 'fgts', { client: { tax_id: C.cpf }, simulation_basis: 'by_full_available' }) }; C.tFx = Date.now(); }
+/* ---------- passos ---------- */
+async function cltAgente(env, C, motivo) { try { await chamaClaude(env, Date.now(), C.fone, C.nm || '', String(C.conv), 'CLIENTE CLT (consignado do trabalhador / FGTS — NÃO é INSS; não falar de benefício, desbloqueio nem oferecer INSS). ' + motivo + ' Regras: regras/CLT-FGTS-FLUXO-NUVEM.md e regras/CLT-ROTEIROS-BANCOS.md. CPF ' + C.cpf + '.', '', 'Zap'); await cltLog(env, C, 'agente chamado: ' + String(motivo).slice(0, 100)); } catch (e) { await cltLog(env, C, 'agente NÃO chamado: ' + String((e && e.message) || e).slice(0, 80)); } }
+async function cltOferta(env, C, banco, sims, produto) {
+  C.st = 'agente'; C.prox = 0; C.oferta = { banco, produto, sims: (sims || []).slice(0, 4).map(s => ({ v: +s.released_amount, p: +s.installment_amount, n: +s.term, t: String(s.table_name || '').slice(0, 60) })) };
+  await cltEtq(env, C, [CLT_ET_A]); await cltCard(env, C, 'sim'); await cntMais(env, produto === 'fgts' ? 'clt_of_fgts' : 'clt_oferta');
+  const res = cltResumoOf(sims);
+  await cltNota(env, C, (produto === 'fgts' ? 'FGTS' : 'CLT') + ' com oferta no ' + CLT_NOME[banco] + ': ' + res);
+  const outros = CLT_ORDEM.filter(b => b !== banco && C.ofs && C.ofs[b]).map(b => CLT_NOME[b] + ': ' + C.ofs[b]).join(' · ');
+  await cltAgente(env, C, (produto === 'fgts' ? 'FGTS (antecipação do saque-aniversário)' : 'CRÉDITO DO TRABALHADOR') + ' APROVADO no ' + CLT_NOME[banco] + ' (simulado pela nuvem agora): ' + res + (outros ? ' · Outros bancos com oferta: ' + outros : '') + '. Apresente a simulação ao cliente (regra 33: curto, sem nome de banco, sem termo técnico) e, aceitando, peça a conta bancária (conta do titular; conferir se o banco aceita: lista em CLT-ROTEIROS-BANCOS) e DIGITE pelo conector do New Corban: simular de novo para pegar o offer_token (banco ' + banco + ', produto ' + (produto === 'fgts' ? 'fgts' : 'clt') + ', login ' + CLT_LOGIN[banco] + ') e digitar com product_id ' + (produto === 'fgts' ? '7 e covenant_id 100000' : '13 e covenant_id 54451 (se recusar o 13, tentar o 760)') + '. Presença pede endereço completo, nome da mãe e sexo. Mande o link de assinatura ao cliente. Assinou → etiqueta "04 D - CLT fechou negócio".');
+  await cltPoe(env, C);
+}
+async function cltSemMargem(env, C, motivo) {
+  await cltLog(env, C, 'sem crédito CLT: ' + motivo);
+  await cltNota(env, C, 'sem crédito CLT (' + motivo + '). Mandei a mensagem padrão com a oferta do FGTS.');
+  const ok = await cltManda(env, C, CLT_TX.sem());
+  await cltEtq(env, C, [CLT_ET_I]); await cltCard(env, C, 'fgtsOf'); await cntMais(env, 'clt_sem');
+  C.st = 'fgts_of'; C.tFgtsOf = Date.now(); C.prox = Date.now() + 30 * CLT_MIN; if (!ok) C.prox = Date.now() + 2 * CLT_MIN;
+  await cltPoe(env, C);
+}
+async function cltC6(env, C, motivo) {
+  C.ex = C.ex || {}; C.ex.c6 = await cltSimula(env, 'c6', 'clt', { simulation_basis: 'by_full_available', client: cltCli(C) });
+  C.st = 'c6'; C.tC6 = Date.now(); C.prox = Date.now() + 15000; C.c6Link = '';
+  await cltLog(env, C, 'C6: ' + motivo + ' → simulação ' + String(C.ex.c6).slice(0, 14)); await cntMais(env, 'clt_c6');
+  await cltPoe(env, C);
+}
+async function cltFgtsPasso(env, C) {
+  await cltImg(env, C, CLT_FGTS_IMG); await dorme2(1500);
+  await cltManda(env, C, CLT_TX.fgtsPasso());
+  await cltCard(env, C, 'fgtsAut'); await cltLog(env, C, 'quer o FGTS: imagem + passo a passo enviados');
+  C.st = 'fgts_aut'; C.tFgtsAut = Date.now(); C.prox = Date.now() + 3 * CLT_MIN; C.cob = 0;
+  await cltFgtsSimula(env, C); await cltPoe(env, C);
+}
+/* volta de um cliente (relógio de 1 min ou mensagem dele) */
+async function cltVolta(env, C, ag) {
+  ag = ag || Date.now(); const h = horaBR(); const prox = m => { C.prox = ag + m * CLT_MIN; };
+  if (C.st === 'cons') {
+    const I = { presencabank: cltInfo(await cltExec(env, C.ex.presencabank)), facta: cltInfo(await cltExec(env, C.ex.facta)) };
+    for (const b of ['presencabank', 'facta']) { if (I[b].nome && !C.nomeOf) C.nomeOf = I[b].nome; if (I[b].nasc && !C.nasc) C.nasc = I[b].nasc; if (I[b].ok) { C.ofs = C.ofs || {}; C.ofs[b] = cltResumoOf(I[b].sims); } }
+    const D = cltDecide(I, ag); const el = ag - (+C.tCons || ag);
+    C.dec = { acao: D.acao, motivo: D.motivo, meses: D.meses, idade: D.idade, margem: D.margem, pres: (I.presencabank.code + ' ' + I.presencabank.motivo).slice(0, 120), facta: (I.facta.code + ' ' + I.facta.motivo).slice(0, 120) };
+    if (D.acao !== 'oferta') {
+      if ((!I.presencabank.term || !I.facta.term) && el < 4 * CLT_MIN) { prox(1); return cltPoe(env, C); }   /* banco ainda consultando */
+      /* FACTA mandou o pedido de autorização no WhatsApp do cliente: com margem (ou sem informação) e 9+ meses de casa, espera até 10 min a autorização antes de ir para o C6 (pede de novo a cada 2 min: a FACTA não manda outra mensagem enquanto o pedido está aberto) */
+      if (D.acao === 'c6' && I.facta.aut && el < 10 * CLT_MIN && (D.meses === null || D.meses === undefined || D.meses >= 9)) { if (ag - (+C.tFactaRe || +C.tCons || 0) > 2 * CLT_MIN) { C.ex.facta = await cltSimula(env, 'facta', 'clt', { simulation_basis: 'by_full_available', client: cltCli(C), bank_options: { authorization_channel: 'whatsapp', employment_source: 'authorization' } }); C.tFactaRe = ag; } prox(1); return cltPoe(env, C); }
+    }
+    await cltLog(env, C, 'decisão: ' + D.acao + ' — ' + D.motivo + ' · Presença: ' + C.dec.pres + ' · FACTA: ' + C.dec.facta);
+    if (D.acao === 'oferta') return cltOferta(env, C, D.banco, I[D.banco].sims, 'clt');
+    if (D.acao === 'c6') return cltC6(env, C, D.motivo);
+    return cltSemMargem(env, C, D.motivo);
+  }
+  if (C.st === 'c6') {
+    const ex = await cltExec(env, C.ex.c6); const I = cltInfo(ex);
+    if (I.link && !C.c6Link) { C.c6Link = I.link; const ok = await cltManda(env, C, CLT_TX.c6(I.link)); await cltCard(env, C, 'c6'); await cltLog(env, C, 'link de selfie do C6 ' + (ok ? 'enviado' : 'NÃO saiu')); }
+    if (I.ok) return cltOferta(env, C, 'c6', I.sims, 'clt');
+    if (I.term) return cltSemMargem(env, C, I.aut ? 'selfie do C6 não feita no prazo' : 'C6 não aprovou (' + (I.code + ' ' + I.motivo).trim().slice(0, 120) + ')');
+    if (ag - (+C.tC6 || ag) > 34 * CLT_MIN) return cltSemMargem(env, C, 'selfie do C6 não feita em 30 min');
+    prox(C.c6Link ? 2 : 0.5); return cltPoe(env, C);
+  }
+  if (C.st === 'fgts_of') {
+    if (ag - (+C.tFgtsOf || ag) >= 30 * CLT_MIN) return cltFecha(env, C, CLT_ET_N, 'fgtsMudo', 'não respondeu a oferta do FGTS em 30 min');
+    prox(Math.max(1, Math.ceil((30 * CLT_MIN - (ag - (+C.tFgtsOf || ag))) / CLT_MIN))); return cltPoe(env, C);
+  }
+  if (C.st === 'fgts_aut') {
+    const F = { facta: cltFgtsInfo(await cltExec(env, (C.fx || {}).facta)), presencabank: cltFgtsInfo(await cltExec(env, (C.fx || {}).presencabank)) };
+    for (const b of ['facta', 'presencabank']) if (F[b].ok) return cltOferta(env, C, b, F[b].sims, 'fgts');
+    const fim = F.facta.term && F.presencabank.term;
+    if (fim && (F.facta.semSaldo || F.presencabank.semSaldo) && !(F.facta.naoAut && F.presencabank.naoAut) && !F.facta.adesao && !F.presencabank.adesao) { await cltManda(env, C, CLT_TX.fgtsSem()); return cltFecha(env, C, CLT_ET_F, 'fgtsSem', 'FGTS sem saldo (' + (F.facta.motivo || F.presencabank.motivo).slice(0, 100) + ')'); }
+    if (fim && (F.facta.adesao || F.presencabank.adesao) && !C.avAdesao) { C.avAdesao = 1; await cltManda(env, C, CLT_TX.fgtsAdesao()); await cltLog(env, C, 'FGTS: falta a adesão ao saque-aniversário'); }
+    const desde = ag - (+C.tFgtsAut || ag);
+    if (desde >= 60 * CLT_MIN && C.cob) return cltFecha(env, C, CLT_ET_R, 'fgtsNaoAut', 'quis o FGTS e não autorizou os bancos');
+    if (desde >= 30 * CLT_MIN && !C.cob) { if (h >= 8 && h < 21) { C.cob = ag; await cltManda(env, C, CLT_TX.fgtsCob(C.nm)); await cltLog(env, C, 'cobrança da autorização do FGTS'); } else { C.cob = ag; } C.tFgtsAut = ag - 30 * CLT_MIN; }
+    if (fim) await cltFgtsSimula(env, C);   /* nova consulta a cada volta (3 min) até autorizar */
+    prox(3); return cltPoe(env, C);
+  }
+  if (C.st === 'cpf') {
+    if (ag - (+C.tCpf || ag) > 2 * 60 * CLT_MIN) { C.st = 'fim'; C.prox = 0; await cltLog(env, C, 'CPF não veio em 2 h: saí do fluxo (o zelador segue com a conversa)'); return cltPoe(env, C); }
+    prox(30); return cltPoe(env, C);
+  }
+  C.prox = 0; return cltPoe(env, C);
+}
+/* mensagem do cliente numa conversa do Zap. Devolve true quando o fluxo CLT cuidou (o resto do trata() não roda). */
+async function cltTrata(env, ev, o) {
+  const fone = o.fone; if (!cltLigado(env, fone)) return false; if (/^bm:/.test(String(o.sid || ''))) return false;
+  if (!(await cltDb(env))) return false;
+  let C = await cltLe(env, fone);
+  if (C && C.st === 'fim' && Date.now() - (+C.tMod || 0) > 12 * 3600000) C = null;   /* fluxo acabou há mais de 12 h: confere a etiqueta de novo */
+  if (!C) {
+    const k = f13(fone), m = CLT_NAO.get(k); if (m && Date.now() - m < 45000) return false;
+    let c = null; try { c = await nvConv(env, o.fEnvio || fone); } catch (e) {}
+    const et = ((c && (c.etiquetas || c.labels)) || []).map(e => String((e && e._id) || e));
+    if (!et.includes(CLT_ET)) { CLT_NAO.set(k, Date.now()); if (CLT_NAO.size > 3000) CLT_NAO.clear(); return false; }
+    C = { fone: f13(fone), fEnvio: String(o.fEnvio || fone), sid: o.sid, conv: String((c && c._id) || o.conv), nome: o.nome || '', nm: (typeof pn === 'function' ? pn(o.nome) : '') || '', st: 'novo', t0: Date.now() };
+    await cntMais(env, 'clt_novo'); await cltLog(env, C, 'conversa com a etiqueta CLT → fluxo CLT');
+  }
+  C.sid = o.sid || C.sid; C.conv = String(o.conv || C.conv); C.fEnvio = String(o.fEnvio || C.fEnvio);
+  const tx = String((ev.message && ev.message.mensagem) || (ev.raw_message && ev.raw_message.content) || '').trim();
+  const tipo = String((ev.message && ev.message.type) || 'text').toLowerCase();
+  C.tCli = Date.now();
+  if (C.st === 'novo' || C.st === 'cpf') {
+    const cpf = typeof cpfSolto === 'function' ? cpfSolto(tx) : (cpfOk(tx.replace(/\D/g, '')) ? tx.replace(/\D/g, '') : '');
+    if (cpf) { C.cpf = cpf; await cltCard(env, C, 'cons'); await cltManda(env, C, CLT_TX.cons()); await cltConsulta(env, C); await cltPoe(env, C); return true; }
+    if (C.st === 'novo') { await cltCard(env, C, 'chegou'); await cltManda(env, C, CLT_TX.cpf(C.nm)); C.st = 'cpf'; C.tCpf = Date.now(); C.prox = Date.now() + 30 * CLT_MIN; await cltPoe(env, C); return true; }
+    if (cortesia(tx)) { await cltPoe(env, C); return true; }
+    await cltAgente(env, C, 'A nuvem pediu o CPF para a consulta CLT e o cliente escreveu outra coisa: "' + tx.slice(0, 200) + '" (' + tipo + '). Responda e peça o CPF (só os números). Quando ele mandar, a nuvem consulta sozinha.'); await cltPoe(env, C); return true;
+  }
+  if (C.st === 'cons' || C.st === 'c6') { if (!cortesia(tx) && tx) await cltAgente(env, C, 'A nuvem está consultando os bancos (passo ' + C.st + (C.c6Link ? ', link de selfie do C6 já enviado' : '') + ') e o cliente escreveu: "' + tx.slice(0, 200) + '". Responda curto; NÃO simule nem digite agora (a nuvem termina a consulta e avisa).'); await cltPoe(env, C); return true; }
+  if (C.st === 'fgts_of') {
+    if (/\bfgts\b|^\s*(sim|quero|pode|claro|simula|simular|pode simular|quero simular)\b/i.test(tx)) { await cltFgtsPasso(env, C); return true; }
+    if (/^\s*(n[ãa]o|nao quero|não quero|sem interesse)\b/i.test(tx)) { await cltManda(env, C, 'Tudo bem! Seu contato fica guardado e, se aparecer novidade, eu te chamo 🙏'); await cltFecha(env, C, CLT_ET_N, 'fgtsMudo', 'não quis o FGTS'); return true; }
+    if (cortesia(tx)) { await cltPoe(env, C); return true; }
+    await cltAgente(env, C, 'Cliente sem crédito CLT recebeu a mensagem padrão com a oferta do FGTS e respondeu: "' + tx.slice(0, 200) + '" (' + tipo + '). Responda curto; se ele quiser o FGTS, diga para responder FGTS (a nuvem manda o passo a passo).'); await cltPoe(env, C); return true;
+  }
+  if (C.st === 'fgts_aut') {
+    if (/autoriz|pronto|fiz|feito|conclu|consegui|j[áa] (fiz|autorizei|coloquei)|confirmei/i.test(tx)) { await cltFgtsSimula(env, C); C.prox = Date.now() + 40000; await cltLog(env, C, 'cliente disse que autorizou → nova consulta do FGTS'); await cltPoe(env, C); return true; }
+    if (cortesia(tx) || !tx) { await cltPoe(env, C); return true; }
+    await cltAgente(env, C, 'Cliente quer o FGTS e está no passo de autorizar os bancos no app (Facta Financeira e CDC Sociedade de Crédito; imagem do passo a passo já enviada). Ele escreveu: "' + tx.slice(0, 200) + '" (' + tipo + '). Ajude com o app em linguagem simples. Lembrete da Caixa: quem aderiu ao saque-aniversário a partir de 01/11/2025 só autoriza banco 90 dias depois da adesão. A nuvem consulta de novo sozinha a cada 3 min.'); await cltPoe(env, C); return true;
+  }
+  /* oferta com o agente, ou fluxo encerrado há menos de 12 h: a mensagem vai para o agente com o contexto CLT (o fluxo do INSS não roda para este cliente) */
+  if (C.st === 'agente' || C.st === 'fim') { if (tx && !cortesia(tx)) await cltAgente(env, C, (C.st === 'agente' ? 'Cliente com oferta ' + ((C.oferta || {}).produto === 'fgts' ? 'de FGTS' : 'CLT') + ' no ' + (CLT_NOME[(C.oferta || {}).banco] || '?') + ' (' + cltResumoOf((((C.oferta || {}).sims) || []).map(s => ({ released_amount: s.v, installment_amount: s.p, term: s.n, table_name: s.t }))) + ')' : 'Cliente CLT cujo fluxo a nuvem encerrou (' + ((C.hist || []).slice(-1)[0] || '') + ')') + ' escreveu: "' + tx.slice(0, 200) + '" (' + tipo + '). Siga o atendimento.'); await cltPoe(env, C); return true; }
+  return false;
+}
+async function cltRelogio(env) {
+  if (String(env.CLT_ON || '') === '0' || !(await cltDb(env))) return 0;
+  const ag = Date.now(); let n = 0;
+  const rs = await env.DB.prepare("SELECT v FROM clt WHERE st NOT IN ('fim', 'agente', 'novo') AND t > 0 AND t <= ?1 ORDER BY t LIMIT 15").bind(ag).all();
+  for (const r of ((rs && rs.results) || [])) { let C = null; try { C = JSON.parse(r.v); } catch (e) { continue; } try { if (await naoMexe(env, C.fone)) { C.st = 'fim'; C.prox = 0; await cltPoe(env, C); continue; } await cltVolta(env, C, ag); n++; } catch (e) { await log(env, 'erro', 'CLT ' + String(C.fone).slice(-4) + ' ' + String((e && e.message) || e).slice(0, 100)); try { C.prox = ag + 5 * CLT_MIN; await cltPoe(env, C); } catch (e2) {} } }
+  return n;
+}
+
 export default {
-  async scheduled(ev, env, ctx) { try { await reguaLe(env); } catch (e) {} if (typeof c6PortFila === 'function') ctx.waitUntil(c6PortFila(env).catch(() => {})); if (typeof refinFila === 'function') ctx.waitUntil(refinFila(env).catch(() => {})); if (typeof ofertaToquesFila === 'function') ctx.waitUntil(ofertaToquesFila(env).catch(() => {})); if (typeof semmRever === 'function') ctx.waitUntil(semmRever(env).catch(() => {})); if (typeof ofertaResumoFila === 'function') ctx.waitUntil(ofertaResumoFila(env).catch(() => {})); if (typeof ajContaFila === 'function') ctx.waitUntil(ajContaFila(env).catch(e => log(env, 'erro', 'ajConta ' + String((e && e.message) || e).slice(0, 100)))); if (typeof portFila === 'function') ctx.waitUntil(portFila(env).catch(e => log(env, 'erro', 'portFila ' + String((e && e.message) || e).slice(0, 100))));   /* 10/12: portabilidade sem tabela fixa + coleta de comissão */ if (typeof semRespVarre === 'function') ctx.waitUntil(semRespVarre(env).catch(() => {})); ctx.waitUntil(bmSemRespVarre(env).catch(() => {})); ctx.waitUntil(zjRelogio(env).catch(e => log(env, 'erro', 'zj relógio ' + String((e && e.message) || e).slice(0, 100)))); if((await kvGet1438(env, 'tpl1329_feito'))!=='5'){ await kvPut1438(env, 'tpl1329_feito','5'); ctx.waitUntil(avisaNtfy(env,'Teste','agora o aviso de robô parado sai por este modelo, mesmo com o computador desligado. Pode ignorar.')); } ctx.waitUntil(confereBatida(env)); ctx.waitUntil(avWebVarre(env).catch(() => 0)); ctx.waitUntil(docVarre(env).catch(() => 0)); ctx.waitUntil(docQuerVarre(env).catch(() => 0)); ctx.waitUntil(linkManha(env).catch(() => 0)); ctx.waitUntil(repLink(env).catch(() => 0));   /* 10/12: link da proposta digitada pelo robô */   /* 10/12: toque da manhã pelo pedido */ ctx.waitUntil(agRelogio(env).catch(e => log(env, 'erro', 'agente→nuvem relógio ' + String((e && e.message) || e).slice(0, 100)))); ctx.waitUntil(f2Relogio(env).catch(e => log(env, 'erro', 'F2 relógio ' + String((e && e.message) || e).slice(0, 100)))); ctx.waitUntil(robConfere(env).catch(e => log(env, 'erro', 'robConfere ' + String((e && e.message) || e).slice(0, 100)))); ctx.waitUntil(bmPoll(env).catch(e => log(env, 'erro', 'bmPoll ' + String((e && e.message) || e).slice(0, 100)))); ctx.waitUntil(bmFaxina(env).catch(e => log(env, 'erro', 'bmFaxina ' + String((e && e.message) || e).slice(0, 100)))); ctx.waitUntil(engRelogio(env)); },
+  async scheduled(ev, env, ctx) { try { await reguaLe(env); } catch (e) {} if (typeof c6PortFila === 'function') ctx.waitUntil(c6PortFila(env).catch(() => {})); if (typeof refinFila === 'function') ctx.waitUntil(refinFila(env).catch(() => {})); if (typeof ofertaToquesFila === 'function') ctx.waitUntil(ofertaToquesFila(env).catch(() => {})); if (typeof semmRever === 'function') ctx.waitUntil(semmRever(env).catch(() => {})); if (typeof ofertaResumoFila === 'function') ctx.waitUntil(ofertaResumoFila(env).catch(() => {})); if (typeof ajContaFila === 'function') ctx.waitUntil(ajContaFila(env).catch(e => log(env, 'erro', 'ajConta ' + String((e && e.message) || e).slice(0, 100)))); if (typeof portFila === 'function') ctx.waitUntil(portFila(env).catch(e => log(env, 'erro', 'portFila ' + String((e && e.message) || e).slice(0, 100))));   /* 10/12: portabilidade sem tabela fixa + coleta de comissão */ if (typeof semRespVarre === 'function') ctx.waitUntil(semRespVarre(env).catch(() => {})); ctx.waitUntil(bmSemRespVarre(env).catch(() => {})); ctx.waitUntil(zjRelogio(env).catch(e => log(env, 'erro', 'zj relógio ' + String((e && e.message) || e).slice(0, 100)))); if((await kvGet1438(env, 'tpl1329_feito'))!=='5'){ await kvPut1438(env, 'tpl1329_feito','5'); ctx.waitUntil(avisaNtfy(env,'Teste','agora o aviso de robô parado sai por este modelo, mesmo com o computador desligado. Pode ignorar.')); } ctx.waitUntil(confereBatida(env)); ctx.waitUntil(avWebVarre(env).catch(() => 0)); ctx.waitUntil(docVarre(env).catch(() => 0)); ctx.waitUntil(docQuerVarre(env).catch(() => 0)); ctx.waitUntil(linkManha(env).catch(() => 0)); ctx.waitUntil(repLink(env).catch(() => 0));   /* 10/12: link da proposta digitada pelo robô */   /* 10/12: toque da manhã pelo pedido */ ctx.waitUntil(agRelogio(env).catch(e => log(env, 'erro', 'agente→nuvem relógio ' + String((e && e.message) || e).slice(0, 100)))); ctx.waitUntil(f2Relogio(env).catch(e => log(env, 'erro', 'F2 relógio ' + String((e && e.message) || e).slice(0, 100)))); ctx.waitUntil(robConfere(env).catch(e => log(env, 'erro', 'robConfere ' + String((e && e.message) || e).slice(0, 100)))); ctx.waitUntil(bmPoll(env).catch(e => log(env, 'erro', 'bmPoll ' + String((e && e.message) || e).slice(0, 100)))); ctx.waitUntil(bmFaxina(env).catch(e => log(env, 'erro', 'bmFaxina ' + String((e && e.message) || e).slice(0, 100)))); ctx.waitUntil(engRelogio(env)); if (typeof cltRelogio === 'function') ctx.waitUntil(cltRelogio(env).catch(e => log(env, 'erro', 'CLT relógio ' + String((e && e.message) || e).slice(0, 100)))); },
   async queue(batch, env, ctx) { await filaConsome(batch, env); },   /* fila dinseguro-fila (Stefany 08/12 12:34 'resolva tudo') */
   async fetch(req, env, ctx) { try { await reguaLe(env); } catch (e) {}
   const url = new URL(req.url); const seg = env.SEGREDO_URL || '';
