@@ -56,7 +56,7 @@ function mundo(opt = {}) {
   const db = new DatabaseSync(':memory:'); db.exec('CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT, exp INTEGER)');
   const M = { msgs: [], imgs: [], etq: [], cards: [], enc: 0, sims: [], notas: 0, ag: 0, labels: opt.labels || [W.CLT_ET], ex: opt.ex || {}, bmTags: opt.bmTags || ['clt_fila_atendimento'], bmMsgs: [], intents: [], bmGets: 0, sends: [], op: null, sendResp: null };
   const kv = new Map();
-  const env = Object.assign({ ZR_API_KEY: 'x', NC_TOKEN: 'y', BM_TOKEN: 'b', CLT_ON: '1', __HORA: 10, __RAPIDO: 1, TESTE_FONES: '5500000000000', AG_URL: '', KV: { async get(k) { return kv.has(k) ? kv.get(k) : null; }, async put(k, v) { kv.set(k, v); }, async delete(k) { kv.delete(k); } },
+  const env = Object.assign({ ZR_API_KEY: 'x', NC_TOKEN: 'y', BM_TOKEN: 'b', CLT_ON: '1', CLT_C6_SONDA: '0', __HORA: 10, __RAPIDO: 1, TESTE_FONES: '5500000000000', AG_URL: '', KV: { async get(k) { return kv.has(k) ? kv.get(k) : null; }, async put(k, v) { kv.set(k, v); }, async delete(k) { kv.delete(k); } },
     DB: { prepare(sql) { let a = []; const o = { bind(...x) { a = x; return o; }, async first() { return db.prepare(sql).get(...a) ?? null; }, async run() { const r = db.prepare(sql).run(...a); return { meta: { changes: Number(r.changes) } }; }, async all() { return { results: db.prepare(sql).all(...a) }; } }; return o; } } }, opt.env || {});
   let nId = 0;
   globalThis.fetch = async (u, init = {}) => { u = String(u); const m = (init.method || 'GET').toUpperCase(); let body = null; try { body = init.body ? JSON.parse(init.body) : null; } catch (e) {}
@@ -319,6 +319,35 @@ const presOk = presPolitica;
   T('N1 às 7h a consulta sai mas a mensagem espera', w.M.sims.length === 2 && w.M.msgs.length === n0 && w.est().st === 'cons', { m: w.M.msgs.slice(n0), st: w.est().st });
   w.env.__HORA = 8; w.db.prepare('UPDATE clt SET t = 1').run(); await W.cltRelogio(w.env);
   T('N1 às 8h sai o resultado', w.M.msgs.some(m => m.startsWith('Verificamos')) && w.est().st === 'fgts_of', w.est().st);
+}
+{ // S1: C6 sem selfie — já autorizado com oferta → entra na escolha (C6 primeiro), sem link de selfie
+  const w = mundo({ env: { CLT_C6_SONDA: '1' }, ex: { 'presencabank-clt': oferta(11143.58, 819.68, 36), 'facta-clt': factaAut1mes, 'c6-clt': oferta(12000, 500, 48) } });
+  let e = w.ev('Oi'); await W.cltTrata(w.env, e, o(w, e)); e = w.ev('019.174.926-50'); await W.cltTrata(w.env, e, o(w, e));
+  const c6 = w.M.sims.filter(s => s.banco === 'c6');
+  T('S1 a consulta pergunta ao C6 com skip_authorization (sem gerar selfie)', c6.length === 1 && c6[0].body.skip_authorization === true && w.M.sims.length === 3, w.M.sims.map(s => s.banco));
+  await w.volta(1); await W.cltRelogio(w.env);
+  T('S1 C6 autorizado com oferta → oferta do C6 no modelo', w.est().st === 'of' && /Banco: C6/.test(w.M.msgs.slice(-2)[0] || '') && /12\.000,00/.test(w.M.msgs.slice(-2)[0] || ''), { st: w.est().st, m: w.M.msgs.slice(-2) });
+  T('S1 nenhum link de selfie enviado', !w.M.msgs.some(m => /digi\.c6consig/.test(m)), w.M.msgs);
+}
+{ // S2: C6 sem autorização + Presença aprovou → oferta da Presença, sem selfie (igual a hoje)
+  const semAut = { status: 'completed', result: { flag: 'pending_authorization', simulations: [] } };
+  const w = mundo({ env: { CLT_C6_SONDA: '1' }, ex: { 'presencabank-clt': oferta(11143.58, 819.68, 36), 'facta-clt': factaAut1mes, 'c6-clt': semAut } });
+  let e = w.ev('Oi'); await W.cltTrata(w.env, e, o(w, e)); e = w.ev('019.174.926-50'); await W.cltTrata(w.env, e, o(w, e));
+  await w.volta(1); await W.cltRelogio(w.env);
+  T('S2 C6 sem autorização → oferta da Presença, sem selfie e sem nova simulação no C6', w.est().st === 'of' && /Banco: Presença/.test(w.M.msgs.slice(-2)[0] || '') && w.M.sims.filter(s => s.banco === 'c6').length === 1 && !w.M.msgs.some(m => /digi\.c6consig/.test(m)), { st: w.est().st, m: w.M.msgs.slice(-2), s: w.M.sims.map(s => s.banco) });
+}
+{ // S3: C6 sem selfie ainda rodando → espera até 90 s; passou disso, segue sem ele
+  const w = mundo({ env: { CLT_C6_SONDA: '1' }, ex: { 'presencabank-clt': oferta(11143.58, 819.68, 36), 'facta-clt': factaAut1mes, 'c6-clt': { status: 'running' } } });
+  let e = w.ev('Oi'); await W.cltTrata(w.env, e, o(w, e)); e = w.ev('019.174.926-50'); await W.cltTrata(w.env, e, o(w, e));
+  const n0 = w.M.msgs.length; w.db.prepare("UPDATE clt SET t = t - 30000, v = json_set(v, '$.prox', 0, '$.tCons', json_extract(v, '$.tCons') - 30000)").run(); await W.cltRelogio(w.env);
+  T('S3 C6 ainda respondendo (30 s) → espera', w.est().st === 'cons' && w.M.msgs.length === n0, w.est().st);
+  await w.volta(2); await W.cltRelogio(w.env);
+  T('S3 passou de 90 s → oferta da Presença, sem o C6', w.est().st === 'of' && /Banco: Presença/.test(w.M.msgs.slice(-2)[0] || ''), { st: w.est().st, m: w.M.msgs.slice(-2) });
+}
+{ // S4: CLT_C6_SONDA=0 → não pergunta ao C6 na consulta
+  const w = mundo({ env: { CLT_C6_SONDA: '0' }, ex: { 'presencabank-clt': oferta(11143.58, 819.68, 36), 'facta-clt': factaAut1mes } });
+  let e = w.ev('Oi'); await W.cltTrata(w.env, e, o(w, e)); e = w.ev('019.174.926-50'); await W.cltTrata(w.env, e, o(w, e));
+  T('S4 chave desligada: só Presença e FACTA', w.M.sims.length === 2 && !w.M.sims.some(s => s.banco === 'c6'), w.M.sims.map(s => s.banco));
 }
 console.log(`CLT: ${ok} certos · ${er} errados`);
 process.exit(er ? 1 : 0);

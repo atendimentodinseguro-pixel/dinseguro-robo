@@ -3993,6 +3993,7 @@ async function cltConsulta(env, C) {
   C.ex = C.ex || {};
   C.ex.presencabank = await cltSimula(env, 'presencabank', 'clt', { covenant_group: 'clt', simulation_basis: 'by_full_available', client: cltCli(C) });
   C.ex.facta = await cltSimula(env, 'facta', 'clt', { simulation_basis: 'by_full_available', client: cltCli(C), bank_options: { authorization_channel: 'whatsapp', employment_source: 'authorization' } });
+  if (String(env.CLT_C6_SONDA || '1') !== '0') C.ex.c6s = await cltSimula(env, 'c6', 'clt', { simulation_basis: 'by_full_available', client: cltCli(C), skip_authorization: true });   /* C6 só se já autorizado, sem selfie (Stefany 13/12 12:04); CLT_C6_SONDA=0 desliga */
   C.st = 'cons'; C.tCons = Date.now(); C.prox = Date.now() + 25000; await cntMais(env, 'clt_consulta');
   await cltLog(env, C, 'consulta enviada (Presença ' + String(C.ex.presencabank).slice(0, 12) + ' · FACTA ' + String(C.ex.facta).slice(0, 12) + ')');
 }
@@ -4124,15 +4125,21 @@ async function cltVolta(env, C, ag) {
     if (h < 8 && String(env.CLT_8H || '1') !== '0') { if (!C.seg8) { C.seg8 = 1; await cltLog(env, C, 'consulta feita antes das 8h: o resultado sai às 8h'); } C.prox = cltProxH(ag, 8, 0); return cltPoe(env, C); }
     if (C.seg8 === 1) { C.seg8 = 2; C.tCons = ag - 2 * CLT_MIN; }
     const I = { presencabank: cltInfo(await cltExec(env, C.ex.presencabank)), facta: cltInfo(await cltExec(env, C.ex.facta)) };
-    for (const b of ['presencabank', 'facta']) { if (I[b].nome && !C.nomeOf) C.nomeOf = I[b].nome; if (I[b].nasc && !C.nasc) C.nasc = I[b].nasc; if (I[b].mae && !C.mae) C.mae = I[b].mae; if (I[b].sexo && !C.sexo) C.sexo = I[b].sexo; if (I[b].ok) { C.ofs = C.ofs || {}; C.ofs[b] = cltResumoOf(I[b].sims); } }
+    /* C6 SEM SELFIE (Stefany 13/12 12:04): a consulta já pergunta ao C6 se o cliente tem autorização (skip_authorization: não gera link). Autorizado com oferta → entra na escolha (C6 → FACTA → Presença). Sem autorização → ignora e segue igual (o link de selfie só vai se FACTA e Presença não aprovarem). Espera a resposta do C6 até 90 s */
+    if (C.ex.c6s) { const S = cltInfo(await cltExec(env, C.ex.c6s));
+      if (S.link && !C.c6sAv) { C.c6sAv = 1; await cltLog(env, C, 'ATENÇÃO: a consulta do C6 sem selfie voltou com link de selfie — NÃO enviado ao cliente'); }
+      if (!S.term && ag - (+C.tCons || ag) < 90000) { C.prox = ag + 20000; return cltPoe(env, C); }
+      if (!C.c6sLog) { C.c6sLog = 1; await cltLog(env, C, 'C6 sem selfie: ' + (S.ok ? 'JÁ AUTORIZADO, oferta ' + cltResumoOf(S.sims) : 'sem oferta/sem autorização (' + ((S.code + ' ' + S.motivo).trim() || (S.term ? 'sem resposta' : 'não respondeu em 90 s')).slice(0, 100) + ')')); }
+      if (S.ok) I.c6 = S; }
+    for (const b of ['presencabank', 'facta', 'c6']) { if (!I[b]) continue; if (I[b].nome && !C.nomeOf) C.nomeOf = I[b].nome; if (I[b].nasc && !C.nasc) C.nasc = I[b].nasc; if (I[b].mae && !C.mae) C.mae = I[b].mae; if (I[b].sexo && !C.sexo) C.sexo = I[b].sexo; if (I[b].ok) { C.ofs = C.ofs || {}; C.ofs[b] = cltResumoOf(I[b].sims); } }
     const D = cltDecide(I, ag); const el = ag - (+C.tCons || ag);
-    C.dec = { acao: D.acao, motivo: D.motivo, meses: D.meses, idade: D.idade, margem: D.margem, pres: (I.presencabank.code + ' ' + I.presencabank.motivo).slice(0, 120), facta: (I.facta.code + ' ' + I.facta.motivo).slice(0, 120) };
+    C.dec = { acao: D.acao, motivo: D.motivo, meses: D.meses, idade: D.idade, margem: D.margem, pres: (I.presencabank.code + ' ' + I.presencabank.motivo).slice(0, 120), facta: (I.facta.code + ' ' + I.facta.motivo).slice(0, 120), c6: I.c6 ? 'oferta sem selfie' : '' };
     if (D.acao !== 'oferta') {
       if ((!I.presencabank.term || !I.facta.term) && el < 4 * CLT_MIN) { prox(1); return cltPoe(env, C); }   /* banco ainda consultando */
       /* FACTA mandou o pedido de autorização no WhatsApp do cliente: com margem (ou sem informação) e 9+ meses de casa, espera até 10 min a autorização antes de ir para o C6 (pede de novo a cada 2 min: a FACTA não manda outra mensagem enquanto o pedido está aberto) */
       if (D.acao === 'c6' && I.facta.aut && el < 10 * CLT_MIN && (D.meses === null || D.meses === undefined || D.meses >= 9)) { if (ag - (+C.tFactaRe || +C.tCons || 0) > 2 * CLT_MIN) { C.ex.facta = await cltSimula(env, 'facta', 'clt', { simulation_basis: 'by_full_available', client: cltCli(C), bank_options: { authorization_channel: 'whatsapp', employment_source: 'authorization' } }); C.tFactaRe = ag; } prox(1); return cltPoe(env, C); }
     }
-    await cltLog(env, C, 'decisão: ' + D.acao + ' — ' + D.motivo + ' · Presença: ' + C.dec.pres + ' · FACTA: ' + C.dec.facta);
+    await cltLog(env, C, 'decisão: ' + D.acao + ' — ' + D.motivo + ' · Presença: ' + C.dec.pres + ' · FACTA: ' + C.dec.facta + (C.dec.c6 ? ' · C6: ' + C.dec.c6 : ''));
     if (D.acao === 'oferta') return cltOferta(env, C, D.banco, I[D.banco].sims, 'clt');
     if (D.acao === 'c6') return cltC6(env, C, D.motivo);
     return cltSemMargem(env, C, D.motivo);
