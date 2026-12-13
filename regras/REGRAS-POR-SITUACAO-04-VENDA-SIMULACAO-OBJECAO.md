@@ -198,3 +198,5 @@ Mas tenho uma boa notícia: com o *aumento do salário do INSS* em 2027, abre um
 🔒 Não cobramos nada adiantado.
 Quer que eu garanta a sua? É só responder *SIM* 🤝"
 Sem prometer dia. Follow-up só das 8h às 21h.
+
+[B508] ⛔⛔ **AUMENTO DE SALÁRIO: POR ENQUANTO SÓ QUALIBANK (Stefany 12/12 22:36):** "no caso do Facta, a gente tem que esperar sair as tabelas. Por enquanto deixa só o Qualibank… invalidez a gente por enquanto não vai fazer. E pensão abaixo de 45 anos também. O Quali ainda não faz, a gente está operando só com ele por enquanto." Na prática: (1) aumento só na Qualibank; (2) **invalidez → não faz aumento por enquanto**; (3) **pensão abaixo de 45 anos → não faz aumento por enquanto**; (4) quando a FACTA soltar as tabelas de aumento, volta a régua com a FACTA (chave AUM_FACTA = 1 na nuvem). Na simulação de teste de 12/12 22:29 a FACTA devolveu só tabelas comuns ("INSS Novo"), nenhuma com "aumento" no nome — não cadastrar.

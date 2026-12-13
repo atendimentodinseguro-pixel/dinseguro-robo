@@ -28,10 +28,13 @@ let ok = 0, ruim = 0; const T = (nome, cond, det) => { if (cond) ok++; else { ru
   T('AUM R$ 8.000, 60 anos → 100,08', a({ valorBeneficio: 8000 }).parc === 100.08, a({ valorBeneficio: 8000 }));
   T('AUM teto → fora', !a({ valorBeneficio: 8893.39 }).ok);
   T('AUM LOAS → fora', !a({ especie: '87' }).ok && !a({ especie: '88' }).ok);
-  T('AUM invalidez 60 anos (cliente final 4281) → FACTA 42,00', (r => r.ok && r.banco === 'FACTA' && r.parc === 42)(a({ especie: '32', idade: 60, ddb: '01/03/2018' })));
+  T('AUM B508 invalidez 60 anos (cliente final 4281) → fora por enquanto (só Quali)', !a({ especie: '32', idade: 60, ddb: '01/03/2018' }).ok);
+  T('AUM com AUM_FACTA=1: invalidez 60 anos → FACTA 42,00', (r => r.ok && r.banco === 'FACTA' && r.parc === 42)(a({ especie: '32', idade: 60, ddb: '01/03/2018', env: { AUM_FACTA: '1' } })));
   T('AUM invalidez 50 anos e 8 anos de benefício → fora', !a({ especie: '32', idade: 50, ddb: '01/03/2018' }).ok);
-  T('AUM invalidez 50 anos e 20 anos de benefício → FACTA', a({ especie: '32', idade: 50, ddb: '01/03/2006' }).banco === 'FACTA');
-  T('AUM pensão 40 anos → FACTA', a({ especie: '21', idade: 40 }).banco === 'FACTA');
+  T('AUM com AUM_FACTA=1: invalidez 50 anos e 20 anos de benefício → FACTA', a({ especie: '32', idade: 50, ddb: '01/03/2006', env: { AUM_FACTA: '1' } }).banco === 'FACTA');
+  T('AUM B508 pensão 40 anos → fora por enquanto', !a({ especie: '21', idade: 40 }).ok);
+  T('AUM pensão 50 anos → Quali', a({ especie: '21', idade: 50 }).banco === 'QUALIBANK');
+  T('AUM com AUM_FACTA=1: pensão 40 anos → FACTA', a({ especie: '21', idade: 40, env: { AUM_FACTA: '1' } }).banco === 'FACTA');
   T('AUM sem valor do benefício → não calcula', !a({ valorBeneficio: 0 }).ok); }
 { const W2 = fs.readFileSync(new URL('./worker.js', import.meta.url), 'utf8');
   T('B506: consulta usa a margem que o agente leu antes do CPF quando a nuvem não lê o extrato', /let EX9 = await f2ExtratoVe\(env, \{ fone: x\.fone, conv: x\.conv, sid: x\.sid \}\); if \(!EX9 \|\| !EX9\.ok\) \{ const m9 = await extmLe\(env, x\.fone\)/.test(W2));
