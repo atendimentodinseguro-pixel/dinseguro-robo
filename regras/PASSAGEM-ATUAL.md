@@ -5,6 +5,14 @@ Sem nome, telefone, CPF nem número de proposta de cliente: este repositório é
 
 **Passagem semanal (Stefany 09/12 21:03):** toda semana as duas contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo (`regras/PASSAGEM-ATUAL.md`), faz commit + push e dá à Stefany o texto de abertura do chat novo. O histórico fica no git.
 
+## 12/12 23:30 — conta 2: CLT FASE 2 NO AR (só anota) + resultado das 7h30 às 8h
+- **Publicado às 23:29 o main 2252dfe** (worker SHA-256 6130caeb…, 4160 linhas) = o que estava no ar às 23:24 (ef100b2, conferido linha a linha) + só o CLT abaixo. Conferido no ar: idêntico ao commit.
+- **Quem publicar depois: parta do main (2252dfe ou mais novo).** O ramo `deploy-clt-fase2` no GitHub está OBSOLETO (base 57f8c28): não usar. Não consegui apagá-lo daqui.
+- **Fase 2 do CLT: a nuvem digita sozinha na FACTA** (CLT produto 13 / convênio 54451; FGTS produto 7 / convênio 100000; pagamento PIX chave CPF; endereço e conta não são exigidos pela FACTA). Passos: oferta (texto CLT_TX.of) → SIM → "seu CPF é chave PIX?" → SIM → digita (token da simulação; com mais de 10 min simula de novo; valor caiu mais de 2% → agente) → link (CLT_TX.link) → agente acompanha a assinatura (04 D). Outro banco (C6, Presença), outra resposta, erro ou 30 min calado → agente, como antes.
+- Chave **CLT_DIG**: vazio = só anota (PADRÃO no ar: o agente segue como hoje e o log f2 mostra "FASE 2 (só anota)"); `teste` = só os números de teste; `1` = todos; `0` = nem anota. **Ligar só com o OK da Stefany nos textos** (oferta, PIX e link).
+- **CLT_8H**: a consulta das 7h30 (CPF da noite) segura o resultado até as 8h (mensagem fora de hora). `CLT_8H = 0` desliga.
+- Testes: teste_clt 71·0 (18 novos: P1–P10, N1), teste_aum 30·0, teste_f2 1478/17 (igual ao main).
+
 ## 1. Onde está tudo
 - Repositório `atendimentodinseguro-pixel/dinseguro-robo`, branch `main`. Detalhe de cada mudança: `git log --since=2026-12-07` (mais de 200 commits, um por mudança, com a hora e a frase da Stefany).
 - `regras/LEIA.md`: regra de salvar (toda regra nova vai para `regras/` na hora). `regras/RESPOSTA-RAPIDA-AGENTE.md` e `regras/REGRAS-ESSENCIAIS-AGENTE.md`: o que o agente lê primeiro. `regras/REGRAS-POR-SITUACAO-*.md`: regras completas. `regras/PORTABILIDADE-REGRAS-BANCOS.md`: portabilidade por banco.
