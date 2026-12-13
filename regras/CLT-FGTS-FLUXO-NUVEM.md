@@ -21,6 +21,9 @@ Chave `CLT_ON`: sem valor = só números de teste · `1` = todos · `0` = deslig
    - Com saldo → `04 A` e agente digita. Sem saldo → mensagem curta, `04 F`, etapa "FGTS sem saldo", encerra. Falta a adesão ao saque-aniversário → avisa 1 vez.
    - ⚠ Caixa: quem aderiu ao saque-aniversário a partir de 01/11/2025 só autoriza banco 90 dias depois da adesão.
 
+## Dataprev fecha à noite (Stefany 12/12 22:55)
+- A consulta CLT depende do Dataprev, que só responde até as 22h e volta por volta das 6h. CPF recebido das 22h às 6h: a nuvem avisa que consulta cedo ("Recebi seu CPF! O sistema do governo… fica fechado à noite. Logo cedo eu faço a consulta…") e consulta às 7h30. Chave `CLT_NOITE = 0` desliga.
+
 ## Tempos (Stefany 12/12 20:52: "30 minutos")
 - Oferta do FGTS sem resposta em 30 min → `04 N`, etapa "FGTS não respondeu", encerra.
 - Quis o FGTS e não autorizou em 30 min → 1 cobrança (só das 8h às 21h); mais 30 min → `04 R`, etapa "FGTS não autorizou", encerra.

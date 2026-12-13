@@ -56,7 +56,7 @@ function mundo(opt = {}) {
   const db = new DatabaseSync(':memory:'); db.exec('CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT, exp INTEGER)');
   const M = { msgs: [], imgs: [], etq: [], cards: [], enc: 0, sims: [], notas: 0, ag: 0, labels: opt.labels || [W.CLT_ET], ex: opt.ex || {}, bmTags: opt.bmTags || ['clt_fila_atendimento'], bmMsgs: [], intents: [], bmGets: 0 };
   const kv = new Map();
-  const env = Object.assign({ ZR_API_KEY: 'x', NC_TOKEN: 'y', BM_TOKEN: 'b', CLT_ON: '1', TESTE_FONES: '5500000000000', AG_URL: '', KV: { async get(k) { return kv.has(k) ? kv.get(k) : null; }, async put(k, v) { kv.set(k, v); }, async delete(k) { kv.delete(k); } },
+  const env = Object.assign({ ZR_API_KEY: 'x', NC_TOKEN: 'y', BM_TOKEN: 'b', CLT_ON: '1', __HORA: 10, TESTE_FONES: '5500000000000', AG_URL: '', KV: { async get(k) { return kv.has(k) ? kv.get(k) : null; }, async put(k, v) { kv.set(k, v); }, async delete(k) { kv.delete(k); } },
     DB: { prepare(sql) { let a = []; const o = { bind(...x) { a = x; return o; }, async first() { return db.prepare(sql).get(...a) ?? null; }, async run() { const r = db.prepare(sql).run(...a); return { meta: { changes: Number(r.changes) } }; }, async all() { return { results: db.prepare(sql).all(...a) }; } }; return o; } } }, opt.env || {});
   let nId = 0;
   globalThis.fetch = async (u, init = {}) => { u = String(u); const m = (init.method || 'GET').toUpperCase(); let body = null; try { body = init.body ? JSON.parse(init.body) : null; } catch (e) {}
@@ -130,6 +130,15 @@ const o = (w, e) => ({ fone: e.chatId, fEnvio: e.chatId, sid: e.sessionId, conv:
   T('E8 C6 "formato inesperado" → tenta de novo (não manda a mensagem de reprovado)', w.est().st === 'c6' && w.est().c6Tent === 1 && !w.M.msgs.some(m => m.startsWith('Verificamos')), { st: w.est().st, t: w.est().c6Tent, h: w.est().hist });
   await w.volta(1); await W.cltRelogio(w.env);
   T('E8 2ª tentativa do C6 aprovou → agente', w.est().st === 'agente', w.est().st);
+}
+{ // E9: CPF à noite (Dataprev fechado das 22h às 6h) → guarda e consulta às 7h30
+  const w = mundo({ env: { __HORA: 23 }, ex: { 'presencabank-clt': presNoMargin, 'facta-clt': factaNoMargin } });
+  let e = Object.assign(w.ev('52998224725'), { chatId: '5531900000999' }); await W.cltTrata(w.env, e, o(w, e));
+  T('E9 CPF às 23h → não consulta, avisa que consulta cedo', w.M.sims.length === 0 && w.est().st === 'noite' && /fechado à noite/.test(w.M.msgs.slice(-1)[0] || ''), { st: w.est().st, m: w.M.msgs });
+  const p = w.est().prox; const d = new Date(p - 3 * 3600000);
+  T('E9 próxima volta às 7h30', d.getUTCHours() === 7 && d.getUTCMinutes() === 30, new Date(p).toISOString());
+  w.env.__HORA = 7; w.db.prepare('UPDATE clt SET t = 1').run(); await W.cltRelogio(w.env);
+  T('E9 7h30 → consulta Presença e FACTA', w.M.sims.length === 2 && w.est().st === 'cons', { n: w.M.sims.length, st: w.est().st });
 }
 { // E5: sem a etiqueta CLT → não mexe
   const w = mundo({ labels: ['outra'] }); const e = Object.assign(w.ev('Oi'), { chatId: '5531900000555' }); const r = await W.cltTrata(w.env, e, o(w, e));

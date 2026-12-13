@@ -3716,8 +3716,12 @@ const CLT_TX = {
   fgtsPasso: () => 'Para eu simular o seu FGTS, abra o app do *FGTS* e autorize os bancos, como na imagem:\n\n1️⃣ Toque em *Mais* → *Autorização de consulta às informações do FGTS*\n2️⃣ *Empréstimo Saque-Aniversário* → *Adicionar instituição*\n3️⃣ Pesquise *Facta Financeira* e depois *CDC Sociedade de Crédito* e toque em *Confirmar seleção*\n\nSe ainda não tiver o *saque-aniversário* ativo, ative em *Sistemática de saque*. Quando terminar, me avisa aqui 👍',
   fgtsCob: nm => (nm ? nm + ', c' : 'C') + 'onseguiu autorizar no app do FGTS? É só pesquisar *Facta Financeira* e *CDC Sociedade de Crédito* e confirmar 👍',
   fgtsAdesao: () => 'Pelo que o banco mostrou, falta ativar o *saque-aniversário* no app do FGTS (em *Sistemática de saque*). Depois de ativar, autorize *Facta Financeira* e *CDC Sociedade de Crédito* e me avisa aqui 👍',
-  fgtsSem: () => 'Consultei aqui e, neste momento, o seu FGTS não tem valor disponível para antecipar. Seu contato fica guardado e, se aparecer novidade, eu te chamo 🙏'
+  fgtsSem: () => 'Consultei aqui e, neste momento, o seu FGTS não tem valor disponível para antecipar. Seu contato fica guardado e, se aparecer novidade, eu te chamo 🙏',
+  noite: nm => 'Recebi seu CPF' + (nm ? ', ' + nm : '') + '! 🙏 O sistema do governo que libera a consulta do crédito do trabalhador fica fechado à noite. Logo cedo eu faço a consulta e te mando o resultado aqui, combinado?'
 };
+/* Stefany 12/12 22:55: 'CLT tem que constar no Dataprev. O Dataprev só fornece informações até as 22 horas… acho que volta às 6 da manhã'. Das 22h às 6h a nuvem guarda o CPF e consulta às 7h30 (o resultado sai a partir das 8h). CLT_NOITE = 0 desliga. */
+const cltNoite = (env, h) => { if (env.__HORA !== undefined) h = +env.__HORA; return String(env.CLT_NOITE || '1') !== '0' && (h >= 22 || h < 6); };
+const cltProx730 = ag => { const d = new Date(ag - 3 * 3600000); const alvo = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), 7, 30) + 3 * 3600000; return alvo > ag ? alvo : alvo + 86400000; };
 let CLT_DBOK = 0; const CLT_NAO = new Map();   /* conversa sem a etiqueta CLT: não pergunta de novo por 45 s (o bot pode pôr a etiqueta logo depois da 1ª mensagem) */
 function cltLigado(env, fone) { const v = String(env.CLT_ON || ''); if (v === '0') return false; if (v === '1') return true; return String(env.TESTE_FONES || TESTE).split(',').map(f13).includes(f13(fone)); }
 async function cltDb(env) { if (!env.DB) return false; if (CLT_DBOK === env.DB) return true; try { await env.DB.prepare('CREATE TABLE IF NOT EXISTS clt (fone TEXT PRIMARY KEY, st TEXT, t INTEGER, v TEXT)').run(); CLT_DBOK = env.DB; return true; } catch (e) { return false; } }
@@ -3875,6 +3879,7 @@ async function cltVolta(env, C, ag) {
     if (fim) await cltFgtsSimula(env, C);   /* nova consulta a cada volta (3 min) até autorizar */
     prox(3); return cltPoe(env, C);
   }
+  if (C.st === 'noite') { if (cltNoite(env, h)) { C.prox = cltProx730(ag); return cltPoe(env, C); } await cltConsulta(env, C); return cltPoe(env, C); }
   if (C.st === 'cpf') {
     if (ag - (+C.tCpf || ag) > 2 * 60 * CLT_MIN) { C.st = 'fim'; C.prox = 0; await cltLog(env, C, 'CPF não veio em 2 h: saí do fluxo (o zelador segue com a conversa)'); return cltPoe(env, C); }
     prox(30); return cltPoe(env, C);
@@ -3904,11 +3909,12 @@ async function cltTrata(env, ev, o) {
   C.tCli = Date.now();
   if (C.st === 'novo' || C.st === 'cpf') {
     const cpf = typeof cpfSolto === 'function' ? cpfSolto(tx) : (cpfOk(tx.replace(/\D/g, '')) ? tx.replace(/\D/g, '') : '');
-    if (cpf) { C.cpf = cpf; await cltCard(env, C, 'cons'); if (!C.bm) await cltManda(env, C, CLT_TX.cons()); await cltConsulta(env, C); await cltPoe(env, C); return true; }   /* Botmaker: o bot dele já responde 'Estou consultando seu crédito…' (teste da Stefany 12/12 22:38: saíram as duas) */
+    if (cpf) { C.cpf = cpf; await cltCard(env, C, 'cons'); if (cltNoite(env, horaBR())) { await cltManda(env, C, CLT_TX.noite(C.nm)); C.st = 'noite'; C.prox = cltProx730(Date.now()); await cltLog(env, C, 'CPF recebido à noite (Dataprev fechado das 22h às 6h) → consulta às 7h30'); await cntMais(env, 'clt_noite'); await cltPoe(env, C); return true; } if (!C.bm) await cltManda(env, C, CLT_TX.cons()); await cltConsulta(env, C); await cltPoe(env, C); return true; }   /* Botmaker: o bot dele já responde 'Estou consultando seu crédito…' (teste da Stefany 12/12 22:38: saíram as duas) */
     if (C.st === 'novo') { await cltCard(env, C, 'chegou'); if (!C.bm) await cltManda(env, C, CLT_TX.cpf(C.nm)); C.st = 'cpf'; C.tCpf = Date.now(); C.prox = Date.now() + 30 * CLT_MIN; await cltPoe(env, C); return true; }
     if (cortesia(tx)) { await cltPoe(env, C); return true; }
     await cltAgente(env, C, 'A nuvem pediu o CPF para a consulta CLT e o cliente escreveu outra coisa: "' + tx.slice(0, 200) + '" (' + tipo + '). Responda e peça o CPF (só os números). Quando ele mandar, a nuvem consulta sozinha.'); await cltPoe(env, C); return true;
   }
+  if (C.st === 'noite') { if (tx && !cortesia(tx)) await cltAgente(env, C, 'Cliente CLT mandou o CPF à noite; o Dataprev (consulta do crédito do trabalhador) fica fechado das 22h às 6h e a nuvem consulta sozinha às 7h30. Ele escreveu: "' + tx.slice(0, 200) + '". Responda curto; NÃO simule agora.'); await cltPoe(env, C); return true; }
   if (C.st === 'cons' || C.st === 'c6') { if (!cortesia(tx) && tx) await cltAgente(env, C, 'A nuvem está consultando os bancos (passo ' + C.st + (C.c6Link ? ', link de selfie do C6 já enviado' : '') + ') e o cliente escreveu: "' + tx.slice(0, 200) + '". Responda curto; NÃO simule nem digite agora (a nuvem termina a consulta e avisa).'); await cltPoe(env, C); return true; }
   if (C.st === 'fgts_of') {
     if (/\bfgts\b|^\s*(sim|quero|pode|claro|simula|simular|pode simular|quero simular)\b/i.test(tx)) { await cltFgtsPasso(env, C); return true; }
