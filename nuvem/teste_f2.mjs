@@ -43,6 +43,12 @@ let ok = 0, ruim = 0; const T = (nome, cond, det) => { if (cond) ok++; else { ru
   T('B506: f2ExtratoVe e docArqs usam zrArqUrl', (W2.match(/const url = zrArqUrl\(m, env\)/g) || []).length === 3);
   T('AUMENTO só anota (B491) nos dois sem margem', (W2.match(/await aumAnota\(env, /g) || []).length === 2 && /AUM_ANOTA \|\| '1'\) === '0'/.test(W2)); }
 
+{ const W2 = fs.readFileSync(new URL('./worker.js', import.meta.url), 'utf8');
+  T('B510 LOAS sem margem marca o telefone por 30 dias', /if \(tr\.d === 'loas_sem' && !x\.teste && String\(env\.LOAS_TRAVA \|\| '1'\) !== '0'\) \{ try \{ await kvPut1438\(env, 'loas_' \+ f13\(x\.fone\)/.test(W2));
+  T('B510 consulta de telefone LOAS não roda e o agente recebe o recado de não prometer', /async function f1Roda\(env, x\) \{ const t0 = Date\.now\(\); if \(await loasMarcado\(env, x\.fone\)\)/.test(W2) && /NÃO prometa consulta nem retorno/.test(W2));
+  T('B510 pedido CONSULTAR CPF de telefone LOAS é recusado na hora', /if \(await loasMarcado\(env, fone\)\) \{ await log\(env, 'f2', f4 \+ ' PEDIDO DO AGENTE: CONSULTAR CPF final '/.test(W2));
+  T('B510 fora do LOAS, o CONSULTAR CPF do agente passa pela trava do desfecho já dado', /const dj = x\.agenteCpf \? '' : await desfJa\(env, x\);/.test(W2) && /agenteCpf: ev\.agenteCpf \? 1 : 0/.test(W2)); }
+
 // ---------- A. contas e triagem ----------
 const base = (o = {}) => Object.assign({ nome: 'JOSE TESTE DA SILVA', mae: 'MARIA TESTE', nascimento: '10/05/1960', idade: 66, beneficio: '1234567890', especie: '41', situacao: 'ATIVO', representante: 'Não', ddb: '01/02/2015', valorBeneficio: 1621, margem: 567.35, contratos: [], beneficios: 1 }, o);
 { const c = W.f2Calc(base()); T('Marchezoni: FACTA', c.ok && c.banco === 'FACTA', c); T('parcela 567,34', c.parc === 567.34, c.parc); T('liberado pelo coeficiente', c.lib === Math.floor(567.34 / 0.02252 * 0.99 * 100) / 100, c.lib); console.log('  simulação do exemplo do plano: R$', c.lib, 'em 108x de R$', c.parc, '(real do banco: 25.258,89)'); }
