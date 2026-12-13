@@ -278,3 +278,8 @@ Sem nome, telefone, CPF nem número de proposta de cliente: este repositório é
 - Testes: `nuvem/teste_clt.mjs` 42·0; `teste_f2.mjs` 1482·18 (igual ao main de antes).
 - Fase 1: a nuvem consulta, decide, manda o link de selfie do C6, faz toda a parte do FGTS e encerra; a DIGITAÇÃO (CLT e FGTS) é do agente pelo conector do New Corban, com a oferta no chamado. Fase 2 (não feita): a nuvem digitar sozinha.
 - ⚠ Ainda NÃO visto com cliente real. Quem põe a etiqueta CLT (bot do Zap ou atendente) ainda não foi confirmado pela Stefany. Conferir o 1º cliente: tabela D1 `clt` e o log `f2` ("CLT:").
+
+## 12/12 22:12 — conta 2
+- Publicada a nuvem 4021dc0 (regra B506, OK da Stefany 22:07). Ela agora lê o extrato do Zap em qualquer campo do arquivo (chave ZR_ARQ_FUNDO), guarda a margem que o agente leu antes do CPF (EXTR_SEMCPF) e anota o aumento de salário nos casos sem margem (AUM_ANOTA, só anota). Conferida no ar às 22:12.
+- ATENÇÃO, outra sessão: os commits 7464908 e b3f1bad (portabilidade e C6) estão no main mas NÃO estão no ar. Eles já incluem a 4021dc0, então podem ser publicados por cima.
+- Ainda não visto com cliente real: a leitura do extrato no Zap, porque o formato real da mensagem não foi conferido. Se a nuvem não achar o arquivo, o registro f2 mostra "EXTRATO: o cliente mandou … campos: …".
