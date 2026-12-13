@@ -349,5 +349,17 @@ const presOk = presPolitica;
   let e = w.ev('Oi'); await W.cltTrata(w.env, e, o(w, e)); e = w.ev('019.174.926-50'); await W.cltTrata(w.env, e, o(w, e));
   T('S4 chave desligada: só Presença e FACTA', w.M.sims.length === 2 && !w.M.sims.some(s => s.banco === 'c6'), w.M.sims.map(s => s.banco));
 }
+{ // L1: mesmo CPF de novo no mesmo dia (atendimento zerado) → oferta E pedido dos dados saem de novo (trava de repetida não segura o CLT)
+  const w = mundo({ ex: { 'presencabank-clt': oferta(11143.58, 819.68, 36), 'facta-clt': factaAut1mes } });
+  w.db.prepare('CREATE TABLE IF NOT EXISTS env (fone TEXT, dia TEXT, h TEXT, t INTEGER, PRIMARY KEY (fone, dia, h))').run();
+  for (let k = 0; k < 2; k++) { if (k) w.db.prepare('DELETE FROM clt').run(); let e = w.ev('Oi'); await W.cltTrata(w.env, e, o(w, e)); e = w.ev('019.174.926-50'); await W.cltTrata(w.env, e, o(w, e)); await w.volta(1); await W.cltRelogio(w.env); }
+  T('L1 2ª consulta no mesmo dia: o modelo e o pedido dos dados saem 2 vezes', w.M.msgs.filter(m => /^Encontramos um valor/.test(m)).length === 2 && w.M.msgs.filter(m => /^Para prosseguir com a operação/.test(m)).length === 2, w.M.msgs.map(m => m.slice(0, 30)));
+}
+{ // L2: CLT_LIVRE=0 → volta a trava (o pedido dos dados repetido no mesmo dia não sai)
+  const w = mundo({ env: { CLT_LIVRE: '0' }, ex: { 'presencabank-clt': oferta(11143.58, 819.68, 36), 'facta-clt': factaAut1mes } });
+  w.db.prepare('CREATE TABLE IF NOT EXISTS env (fone TEXT, dia TEXT, h TEXT, t INTEGER, PRIMARY KEY (fone, dia, h))').run();
+  for (let k = 0; k < 2; k++) { if (k) w.db.prepare('DELETE FROM clt').run(); let e = w.ev('Oi'); await W.cltTrata(w.env, e, o(w, e)); e = w.ev('019.174.926-50'); await W.cltTrata(w.env, e, o(w, e)); await w.volta(1); await W.cltRelogio(w.env); }
+  T('L2 chave desligada: o pedido dos dados repetido fica travado', w.M.msgs.filter(m => /^Para prosseguir com a operação/.test(m)).length === 1, w.M.msgs.map(m => m.slice(0, 30)));
+}
 console.log(`CLT: ${ok} certos · ${er} errados`);
 process.exit(er ? 1 : 0);
