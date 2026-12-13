@@ -285,3 +285,9 @@ Sem nome, telefone, CPF nem número de proposta de cliente: este repositório é
 - Ainda não visto com cliente real: a leitura do extrato no Zap, porque o formato real da mensagem não foi conferido. Se a nuvem não achar o arquivo, o registro f2 mostra "EXTRATO: o cliente mandou … campos: …".
 
 - 12/12 22:20 — no ar (versão = main 4021dc0 + b3f1bad): tabela especial do C6 só para contrato da FACTA, Pine e QI (PORT_C6_ESP_BANCOS); Esp barrada pede a Normal. A prova pela quitação (7464908) está no main mas NÃO no ar (a Stefany quer a consulta do New Corban antes; a revisão dos sem margem fica para depois dela). Ramos deploy-* são só montagem de publicação.
+
+## 12/12 22:30 — conta 2: CLT também no BOTMAKER (tag clt_fila_atendimento)
+- Stefany 22:22: os clientes CLT entram primeiro pelo Botmaker, com a tag `clt_fila_atendimento`; o teste dela não foi reconhecido (a nuvem só olhava o Zap e a etiqueta "CLT"). Etiqueta do Zap renomeada para `clt_fila_atendimento` (mesmo id).
+- Publicado às 22:29 o ramo `deploy-clt-bm` (27eef45) = versão que estava no ar (`deploy-ncteste` 68fbc6e, com o teste da consulta do New Corban) + o CLT do Botmaker (d895e21, também no main). Conferido: diferença 251, `cltTrataBm` e `NC_WEB_TESTE` presentes, `const TESTE = ` 1 vez, meio e fim iguais, `CLT_ON = 1`. A quitação (7464908) continua FORA do ar.
+- No Botmaker: a nuvem pega a conversa com a tag na volta de 1 min (mesmo sem mensagem nova), manda texto e a imagem pela API do Botmaker, não põe etiqueta/card (não há intenção CLT) e encerra pela intenção `fechar_so`. Teste `teste_clt.mjs` 48·0.
+- ⚠ Ainda não visto com cliente real.
