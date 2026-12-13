@@ -3696,6 +3696,7 @@ async function cltVolta(env, C, ag) {
     const ex = await cltExec(env, C.ex.c6); const I = cltInfo(ex);
     if (I.link && !C.c6Link) { C.c6Link = I.link; const ok = await cltManda(env, C, CLT_TX.c6(I.link)); await cltCard(env, C, 'c6'); await cltLog(env, C, 'link de selfie do C6 ' + (ok ? 'enviado' : 'NÃO saiu')); }
     if (I.ok) return cltOferta(env, C, 'c6', I.sims, 'clt');
+    if (I.term && /^system\.|^envio$|timeout|indispon/i.test(I.code + ' ' + I.motivo) && (+C.c6Tent || 0) < 2) { C.c6Tent = (+C.c6Tent || 0) + 1; await cltLog(env, C, 'C6 deu erro técnico (' + (I.code + ' ' + I.motivo).slice(0, 80) + ') → tento de novo (' + C.c6Tent + 'ª)'); C.ex.c6 = await cltSimula(env, 'c6', 'clt', { simulation_basis: 'by_full_available', client: cltCli(C) }); C.tC6 = ag; prox(1); return cltPoe(env, C); }   /* teste da Stefany 12/12 22:44: 'Resposta do banco em formato inesperado' foi tratado como reprovação */
     if (I.term) return cltSemMargem(env, C, I.aut ? 'selfie do C6 não feita no prazo' : 'C6 não aprovou (' + (I.code + ' ' + I.motivo).trim().slice(0, 120) + ')');
     if (ag - (+C.tC6 || ag) > 34 * CLT_MIN) return cltSemMargem(env, C, 'selfie do C6 não feita em 30 min');
     prox(C.c6Link ? 2 : 0.5); return cltPoe(env, C);
@@ -3745,8 +3746,8 @@ async function cltTrata(env, ev, o) {
   C.tCli = Date.now();
   if (C.st === 'novo' || C.st === 'cpf') {
     const cpf = typeof cpfSolto === 'function' ? cpfSolto(tx) : (cpfOk(tx.replace(/\D/g, '')) ? tx.replace(/\D/g, '') : '');
-    if (cpf) { C.cpf = cpf; await cltCard(env, C, 'cons'); await cltManda(env, C, CLT_TX.cons()); await cltConsulta(env, C); await cltPoe(env, C); return true; }
-    if (C.st === 'novo') { await cltCard(env, C, 'chegou'); await cltManda(env, C, CLT_TX.cpf(C.nm)); C.st = 'cpf'; C.tCpf = Date.now(); C.prox = Date.now() + 30 * CLT_MIN; await cltPoe(env, C); return true; }
+    if (cpf) { C.cpf = cpf; await cltCard(env, C, 'cons'); if (!C.bm) await cltManda(env, C, CLT_TX.cons()); await cltConsulta(env, C); await cltPoe(env, C); return true; }   /* Botmaker: o bot dele já responde 'Estou consultando seu crédito…' (teste da Stefany 12/12 22:38: saíram as duas) */
+    if (C.st === 'novo') { await cltCard(env, C, 'chegou'); if (!C.bm) await cltManda(env, C, CLT_TX.cpf(C.nm)); C.st = 'cpf'; C.tCpf = Date.now(); C.prox = Date.now() + 30 * CLT_MIN; await cltPoe(env, C); return true; }
     if (cortesia(tx)) { await cltPoe(env, C); return true; }
     await cltAgente(env, C, 'A nuvem pediu o CPF para a consulta CLT e o cliente escreveu outra coisa: "' + tx.slice(0, 200) + '" (' + tipo + '). Responda e peça o CPF (só os números). Quando ele mandar, a nuvem consulta sozinha.'); await cltPoe(env, C); return true;
   }

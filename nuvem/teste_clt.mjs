@@ -123,6 +123,14 @@ const o = (w, e) => ({ fone: e.chatId, fEnvio: e.chatId, sid: e.sessionId, conv:
   await w.volta(31); await W.cltRelogio(w.env);
   T('E4 não respondeu a oferta do FGTS em 30 min → 04 N e encerra', w.est().st === 'fim' && w.M.enc === 1 && w.M.etq.includes(W.CLT_ET_N), { st: w.est().st, enc: w.M.enc });
 }
+{ // E8: C6 com erro técnico → tenta de novo antes de reprovar
+  let n = 0; const malf = { status: 'failed', error: { code: 'system.malformed_response', message: 'Resposta do banco em formato inesperado.' } };
+  const w = mundo({ ex: { 'presencabank-clt': presPolitica, 'facta-clt': factaFone, 'c6-clt': () => (++n <= 1 ? malf : oferta(6000, 300, 48)) } });
+  let e = Object.assign(w.ev('52998224725'), { chatId: '5531900000888' }); await W.cltTrata(w.env, e, o(w, e)); await w.volta(5); await W.cltRelogio(w.env); await w.volta(1); await W.cltRelogio(w.env);
+  T('E8 C6 "formato inesperado" → tenta de novo (não manda a mensagem de reprovado)', w.est().st === 'c6' && w.est().c6Tent === 1 && !w.M.msgs.some(m => m.startsWith('Verificamos')), { st: w.est().st, t: w.est().c6Tent, h: w.est().hist });
+  await w.volta(1); await W.cltRelogio(w.env);
+  T('E8 2ª tentativa do C6 aprovou → agente', w.est().st === 'agente', w.est().st);
+}
 { // E5: sem a etiqueta CLT → não mexe
   const w = mundo({ labels: ['outra'] }); const e = Object.assign(w.ev('Oi'), { chatId: '5531900000555' }); const r = await W.cltTrata(w.env, e, o(w, e));
   T('E5 conversa sem a etiqueta CLT → fluxo do INSS normal', r === false && w.M.msgs.length === 0, r);
@@ -147,9 +155,9 @@ const o = (w, e) => ({ fone: e.chatId, fEnvio: e.chatId, sid: e.sessionId, conv:
   const w = mundo({ ex: { 'presencabank-clt': presNoMargin, 'facta-clt': factaNoMargin, 'facta-fgts': fgtsFactaNaoAut, 'presencabank-fgts': fgtsPresPend } });
   const h = 'ABCDEFGHIJKLMNOP1234', fo = '5531900000777'; const c = { chat: { chatId: h, contactId: fo }, firstName: 'Joana' };
   let r = await W.cltTrataBm(w.env, c, h, fo, []);
-  T('B1 Botmaker: tag clt_fila_atendimento sem mensagem nova → pede o CPF', r === true && /CPF/.test(w.M.msgs[0] || '') && w.est().bm === 1, { r, m: w.M.msgs });
+  T('B1 Botmaker: tag sem mensagem nova → entra no fluxo sem mandar pedido de CPF (o bot do Botmaker já pede)', r === true && w.M.msgs.length === 0 && w.est().bm === 1 && w.est().st === 'cpf', { r, m: w.M.msgs });
   r = await W.cltTrataBm(w.env, c, h, fo, [{ from: 'user', creationTime: new Date().toISOString(), content: { text: '019.174.926-50' } }]);
-  T('B1 Botmaker: CPF → consulta', r === true && w.M.sims.length === 2 && w.est().st === 'cons', w.M.sims.length);
+  T('B1 Botmaker: CPF → consulta sem repetir o "consultando" do bot', r === true && w.M.sims.length === 2 && w.est().st === 'cons' && w.M.msgs.length === 0, { n: w.M.sims.length, m: w.M.msgs });
   await w.volta(1); await W.cltRelogio(w.env);
   T('B1 Botmaker: sem margem → mensagem padrão pela API do Botmaker', w.M.msgs.some(m => m.startsWith('Verificamos')) && w.est().st === 'fgts_of', w.M.msgs);
   await W.cltTrataBm(w.env, c, h, fo, [{ from: 'user', creationTime: new Date().toISOString(), content: { text: 'FGTS' } }]);
