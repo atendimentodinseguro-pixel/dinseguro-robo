@@ -114,5 +114,13 @@ T('A07 texto B507', /conferi aqui: hoje a sua margem para empréstimo novo está
 { const w = mundo(); const P = { fone: FONE, sid: 'sess', cpf: '12345678909', esp: '32', idade: 50, ficha: { renda: 1621, ddb: '01/01/2020' } };
   T('H05 invalidez → não oferece', await W.aumOfereceP(w.env, P, 0, 'extrato') === false && w.M.sims.length === 0); }
 
+/* ---------- aumento depois da troca que falhou (13/12 07:25) ---------- */
+{ const w = mundo(); const x2 = Object.assign({}, w.x, { depois: 1, trocaFalhou: 1 }); const okOf = await W.aumOfereceSem(w.env, x2, w.f);
+  T('I01 troca falhou → avisa primeiro e oferece o aumento em seguida', okOf === true && w.M.msgs.length === 2 && /banco não aprovou a troca do seu contrato agora 🙏 Mas tenho outra opção pra você/.test(w.M.msgs[0]) && /aumento do salário do INSS/.test(w.M.msgs[1]), w.M.msgs);
+  const w2 = mundo({ env: { AUM_AVISO_TROCA: '0' } }); await W.aumOfereceSem(w2.env, Object.assign({}, w2.x, { depois: 1, trocaFalhou: 1 }), w2.f); T('I02 AUM_AVISO_TROCA = 0 → só a oferta', w2.M.msgs.length === 1);
+  const SRCX = fs.readFileSync(SRC, 'utf8');
+  T('I03 fila do aumento depois: cliente que escreveu nas últimas 3 h sai na hora, a qualquer hora; os outros só no horário', /const ativo = !!\(P && \+P\.cliT && Date\.now\(\) - \+P\.cliT < atvMin \* 60000\); if \(!noHor && !ativo\) continue;/.test(SRCX) && /AUM_DEPOIS_ATIVO \|\| 180/.test(SRCX));
+  T('I04 troca falhou e não entra no aumento → agente chamado para avisar', /if \(!ok && troca && String\(env\.AUM_DEPOIS_AG \|\| '1'\) !== '0'/.test(SRCX)); }
+
 console.log('teste_aum: ' + ok + ' certos · ' + er + ' errados');
 process.exit(er ? 1 : 0);
