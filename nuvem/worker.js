@@ -3887,6 +3887,12 @@ const CLT_TX = {
   fgtsSem: () => 'Consultei aqui e, neste momento, o seu FGTS não tem valor disponível para antecipar. Seu contato fica guardado e, se aparecer novidade, eu te chamo 🙏',
   noite: nm => 'Recebi seu CPF' + (nm ? ', ' + nm : '') + '! 🙏 O sistema do governo que libera a consulta do crédito do trabalhador fica fechado à noite. Logo cedo eu faço a consulta e te mando o resultado aqui, combinado?',
   /* FASE 2 (12/12 23:30, para a Stefany aprovar antes de ligar CLT_DIG): oferta curta, sem nome de banco nem termo técnico (regra 33) */
+  /* MODELO DO CONCORRENTE (Stefany 13/12 10:54–10:55: 'No CLT vamos seguir o modelo do nosso concorrente' · 'São duas mensagens separadas'). 1ª parcela: 2 meses à frente (oferta em dezembro → fevereiro), como no modelo */
+  ofM: (d, bn, fg, mes) => 'Encontramos um valor disponível 😀\n\nOperação: ' + (fg ? 'Antecipação do FGTS' : 'Margem Livre') + '\nValor liberado: ' + cltBrl(d.v) + (fg ? '' : '\nValor parcela: ' + cltBrl(d.p) + '\nPrazo: ' + d.n + ' meses') + '\n\nBanco: ' + bn + (fg ? '\nSem parcela no salário: o valor sai do saque-aniversário do FGTS' : '\n1ª parcela: ' + mes + '\nParcelas descontadas direto do contracheque'),
+  dados: () => 'Para prosseguir com a operação, envie os seguintes dados:\n\n➡️ Endereço completo - CEP, RUA, nº, BAIRRO :\n\n➡️ Dados bancários - NOME DO BANCO, AGÊNCIA, CONTA e TIPO (corrente/poup): Essa conta precisa estar em seu nome.\n\n✅ O valor será creditado em sua conta em até 24 horas!',
+  /* toques iguais aos da simulação do INSS novo (Stefany 13/12 10:56: 'Se o cara não manda aí vem os follow-up, pode ser igual do novo INSS por enquanto') */
+  toq1: nm => (nm ? nm + ', c' : 'C') + 'onseguiu ver a simulação que te mandei? 😊 Se quiser, eu já deixo a sua proposta prontinha. Posso fazer?',
+  toq2: nm => 'Bom dia' + (nm ? ', ' + nm : '') + '! 😊 Ficou alguma dúvida sobre a simulação de ontem? Se quiser, já deixo a sua proposta prontinha 🙏',
   of: (nm, d, fgts) => 'Boa notícia' + (nm ? ', ' + nm : '') + '! 🎉 ' + (fgts ? 'A *antecipação do seu FGTS* foi aprovada:\n\n💰 *' + cltBrl(d.v) + '* na sua conta\n✅ Sem parcela no salário: o valor sai do seu saque-aniversário' : 'O seu *crédito do trabalhador* foi aprovado:\n\n💰 *' + cltBrl(d.v) + '* na sua conta\n📅 *' + d.n + ' parcelas de ' + cltBrl(d.p) + '*, descontadas direto no salário') + '\n\nQuer contratar? Responda *SIM* que eu já preparo o contrato para você assinar pelo celular 📲',
   /* Stefany 12/12 23:34: 'Pix não dá, tem que ser igual INSS, pedir dados bancários' → texto da resposta rápida bancos_aceitos */
   /* Stefany 13/12 00:03–00:11: 'era 08 para conta' — texto da resposta rápida 08 (Botmaker) */
@@ -3984,7 +3990,26 @@ async function cltAgente(env, C, motivo) { try { await chamaClaude(env, Date.now
 /* FASE 2 — A NUVEM DIGITA SOZINHA (Stefany 12/12 23:14 'faça tudo'; textos aprovados 23:35; 23:34 'Pix não dá, tem que ser igual INSS, pedir dados bancários'). Só FACTA (CLT produto 13 / convênio 54451; FGTS produto 7 / convênio 100000): não exige endereço. Passos: oferta (a maior) → cliente SIM → pede a conta (texto da resposta rápida bancos_aceitos; lida como no INSS, contaDoTexto1227, último dígito = dígito da conta) → banco aceito pela FACTA → digita (token da simulação; com mais de 10 min simula de novo; valor caiu mais de 2% → agente) → manda o link e passa ao agente acompanhar a assinatura. Outro banco, outra resposta, erro, ou 30 min calado → agente, como antes. Chave CLT_DIG: vazio = só anota (o agente segue como hoje e a nuvem anota o que faria); 'teste' = só os números de teste; '1' = todos; '0' = nem anota. */
 function cltDigModo(env, C) { const v = String(env.CLT_DIG || '').trim().toLowerCase(); if (v === '0') return ''; if (v === '1') return 'liga'; if (v === 'teste') return String(env.TESTE_FONES || TESTE).split(',').map(f13).includes(f13(C.fone)) ? 'liga' : 'anota'; return 'anota'; }
 const cltEspera = (env, ms) => env.__RAPIDO ? Promise.resolve() : dorme2(ms);
+const CLT_MESES = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
+const cltMes1 = ag => CLT_MESES[(new Date(ag - 3 * 3600000).getUTCMonth() + 2) % 12];
+const cltAmanha = (ag, hh, mm) => { const d = new Date(ag - 3 * 3600000); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + 1, hh, mm) + 3 * 3600000; };
+/* OFERTA NO MODELO CLT (13/12): a NUVEM manda as 2 mensagens (oferta + pedido de endereço e conta) para qualquer banco. Dados chegando: FACTA com CLT_DIG ligado → a nuvem digita; senão → agente digita com os dados. Sem resposta → toques do INSS novo. CLT_MODELO = 0 volta ao antigo (agente apresenta) */
+async function cltOfModelo(env, C, banco, sims, produto) {
+  const fg = produto === 'fgts', s = (sims || []).slice().sort((a, b) => (+b.released_amount || 0) - (+a.released_amount || 0))[0];
+  C.dig = { banco, produto, v: +s.released_amount, p: +s.installment_amount, n: +s.term, tok: String(s.offer_token || ''), tab: String(s.table_name || '').slice(0, 60), tSim: Date.now() };
+  C.oferta = { banco, produto, sims: (sims || []).slice(0, 4).map(x => ({ v: +x.released_amount, p: +x.installment_amount, n: +x.term, t: String(x.table_name || '').slice(0, 60) })) };
+  const ok = await cltManda(env, C, CLT_TX.ofM(C.dig, CLT_NOME[banco] || banco, fg, cltMes1(Date.now())));
+  if (!ok) { await cltLog(env, C, 'a oferta (modelo CLT) não saiu → agente'); return cltOfertaAg(env, C, banco, sims, produto); }
+  await cltManda(env, C, CLT_TX.dados());
+  C.st = 'of'; C.tOf = Date.now(); C.tq = {}; C.prox = C.tOf + 60 * CLT_MIN;
+  await cltEtq(env, C, [CLT_ET_A]); await cltCard(env, C, 'sim'); await cntMais(env, fg ? 'clt_of_fgts' : 'clt_oferta');
+  const modo = cltDigModo(env, C), dig = banco === 'facta' && !!C.dig.tok && modo === 'liga';
+  if (banco === 'facta' && C.dig.tok && modo === 'anota') { try { await cltLog(env, C, 'FASE 2 (só anota): com CLT_DIG ligado a nuvem digitaria sozinha na FACTA quando o cliente mandar a conta'); await cntMais(env, 'clt_dig_anota'); } catch (e) {} }
+  await cltNota(env, C, (fg ? 'FGTS' : 'CLT') + ' com oferta no ' + (CLT_NOME[banco] || banco) + ': ' + cltResumoOf(sims) + '. A NUVEM mandou a oferta de ' + cltBrl(C.dig.v) + ' (modelo CLT) e o pedido de endereço + conta. ' + (dig ? 'Chegando a conta, a nuvem digita sozinha.' : 'Chegando os dados, o agente digita.'));
+  await cltLog(env, C, 'oferta (modelo CLT) enviada: ' + (CLT_NOME[banco] || banco) + ' ' + cltBrl(C.dig.v) + (fg ? '' : ' em ' + C.dig.n + 'x de ' + cltBrl(C.dig.p)) + ' + pedido dos dados'); await cltPoe(env, C);
+}
 async function cltOferta(env, C, banco, sims, produto) {
+  if (String(env.CLT_MODELO || '1') !== '0' && (sims || []).length) return cltOfModelo(env, C, banco, sims, produto);
   const modo = cltDigModo(env, C), s0 = (sims || [])[0];
   if (banco === 'facta' && s0 && s0.offer_token) {
     if (modo === 'liga') return cltOfDig(env, C, banco, sims, produto);
@@ -4124,7 +4149,20 @@ async function cltVolta(env, C, ag) {
     if (fim) await cltFgtsSimula(env, C);   /* nova consulta a cada volta (3 min) até autorizar */
     prox(3); return cltPoe(env, C);
   }
-  if (C.st === 'of' || C.st === 'conta') {   /* fase 2: oferta/pedido da conta sem resposta em 30 min → agente (das 8h às 21h) */
+  if (C.st === 'of') {   /* oferta (modelo CLT) sem resposta: toques iguais aos da simulação do INSS novo — 1 h · manhã seguinte 8h10 · +2 h encerra */
+    const Q = C.tq = C.tq || {}, t0 = +C.tOf || ag; let passo = '';
+    if (!Q.s1) { if (ag - t0 > 6 * 3600000) Q.s1 = -1; else if (ag - t0 >= 3600000) passo = 's1'; else { C.prox = t0 + 3600000; return cltPoe(env, C); } }
+    const t8 = cltAmanha(t0, 8, 10);
+    if (!passo && !Q.d8) { if (ag >= t8) passo = 'd8'; else { C.prox = t8; return cltPoe(env, C); } }
+    if (!passo && !Q.enc) { const tE = (Q.d8 > 0 ? Q.d8 : t8) + 2 * 3600000; if (ag >= tE) passo = 'enc'; else { C.prox = tE; return cltPoe(env, C); } }
+    if (!passo) { C.st = 'fim'; C.prox = 0; return cltPoe(env, C); }
+    if (ag - (+C.tCli || t0) > 23 * 3600000) return cltFecha(env, C, null, null, 'oferta sem resposta e janela de 24 h vencida');
+    if (h < 8 || h >= 21) { C.prox = cltProxH(ag, 8, 5); return cltPoe(env, C); }
+    if (passo === 'enc') { const ok = await cltManda(env, C, F2_TENC(C.nm || '', h)); Q.enc = ok ? ag : -1; return cltFecha(env, C, null, null, 'oferta sem resposta (toques do INSS novo)' + (ok ? '' : ' — o aviso de encerramento NÃO saiu')); }
+    const ok = await cltManda(env, C, passo === 's1' ? CLT_TX.toq1(C.nm || '') : CLT_TX.toq2(C.nm || '')); Q[passo] = ok ? ag : -1;
+    await cltLog(env, C, (passo === 's1' ? 'toque de 1 h' : 'toque da manhã seguinte') + ' da oferta ' + (ok ? 'enviado' : 'NÃO saiu')); C.prox = ag + 60000; return cltPoe(env, C);
+  }
+  if (C.st === 'conta') {   /* fase 2 antiga: pedido da conta sem resposta em 30 min → agente (das 8h às 21h) */
     const t0 = C.st === 'of' ? +C.tOf : +C.tConta; if (ag - (t0 || ag) < 30 * CLT_MIN) { prox(Math.max(1, Math.ceil((30 * CLT_MIN - (ag - t0)) / CLT_MIN))); return cltPoe(env, C); }
     if (h < 8 || h >= 21) { C.prox = cltProxH(ag, 8, 5); return cltPoe(env, C); }
     const D = C.dig || {}; C.st = 'agente'; C.prox = 0; await cltLog(env, C, 'FASE 2: ' + (t0 === +C.tOf ? 'oferta' : 'pedido da conta') + ' sem resposta em 30 min → agente'); await cltPoe(env, C);
@@ -4181,12 +4219,16 @@ async function cltTrata(env, ev, o) {
     if (cortesia(tx) || !tx) { await cltPoe(env, C); return true; }
     await cltAgente(env, C, 'Cliente quer o FGTS e está no passo de autorizar os bancos no app (Facta Financeira e CDC Sociedade de Crédito; imagem do passo a passo já enviada). Ele escreveu: "' + tx.slice(0, 200) + '" (' + tipo + '). Ajude com o app em linguagem simples. Lembrete da Caixa: quem aderiu ao saque-aniversário a partir de 01/11/2025 só autoriza banco 90 dias depois da adesão. A nuvem consulta de novo sozinha a cada 3 min.'); await cltPoe(env, C); return true;
   }
-  if (C.st === 'of') {
-    const K0 = cltContaTx(tx);
-    if (AUM_SIM.test(tx) || (K0 && AUM_SIM.test(f2Comeco(tx) + ' '))) { if (K0) { C.st = 'conta'; C.tConta = Date.now(); await cltLog(env, C, 'FASE 2: cliente aceitou e já mandou a conta'); return cltContaRecebe(env, C, K0, tx); } await cltManda(env, C, CLT_TX.conta()); C.st = 'conta'; C.tConta = Date.now(); C.prox = Date.now() + 30 * CLT_MIN; await cltLog(env, C, 'FASE 2: cliente aceitou ("' + tx.slice(0, 30) + '") → pedi a conta'); await cltPoe(env, C); return true; }
-    if (cortesia(tx) || !tx) { await cltPoe(env, C); return true; }
-    const D = C.dig || {}; C.st = 'agente'; C.prox = 0; await cltPoe(env, C);
-    await cltAgente(env, C, 'A nuvem mandou a oferta ' + (D.produto === 'fgts' ? 'de FGTS' : 'CLT') + ' (FACTA ' + cltBrl(D.v) + (D.produto === 'fgts' ? '' : ' em ' + D.n + 'x de ' + cltBrl(D.p)) + ') e o cliente respondeu: "' + tx.slice(0, 200) + '" (' + tipo + '). Responda (objeção, dúvida, outro valor). Se ele aceitar, digite pelo conector: simular de novo na FACTA para pegar o offer_token, product_id ' + (D.produto === 'fgts' ? '7, covenant_id 100000' : '13, covenant_id 54451') + ', PIX chave CPF ou conta do titular.'); return true;
+  if (C.st === 'of') {   /* oferta no modelo CLT: o cliente responde com os dados (endereço + conta), SIM, outra coisa ou foto */
+    const D = C.dig || {}, K = cltContaTx(tx), midia = (!tx && tipo !== 'text') || /^\[(image|document|application|video)/i.test(tx);
+    const prodTx = D.produto === 'fgts' ? 'product_id 7, covenant_id 100000' : 'product_id 13, covenant_id 54451', ofTx = (D.produto === 'fgts' ? 'FGTS' : 'CLT') + ' no ' + (CLT_NOME[D.banco] || D.banco) + ' de ' + cltBrl(D.v) + (D.produto === 'fgts' ? '' : ' em ' + D.n + 'x de ' + cltBrl(D.p));
+    if (K && D.banco === 'facta' && D.tok && cltDigModo(env, C) === 'liga') { C.st = 'conta'; C.tConta = Date.now(); C.endTx = tx.slice(0, 300); await cltLog(env, C, 'cliente mandou os dados → a nuvem digita (FACTA)'); return cltContaRecebe(env, C, K, tx); }
+    if (K || midia || /\b\d{5}-?\d{3}\b/.test(tx)) { C.st = 'agente'; C.prox = 0; C.tAgF = Date.now(); await cltLog(env, C, 'cliente mandou os dados' + (midia ? ' (foto/print)' : '') + ' → agente digita'); await cltPoe(env, C);
+      await cltAgente(env, C, 'TAREFA DA NUVEM: o cliente MANDOU OS DADOS para a oferta ' + ofTx + ' (a nuvem já mandou a oferta no modelo CLT e o pedido de endereço + conta): "' + tx.slice(0, 400) + '" (' + tipo + ').' + (midia ? ' É FOTO/PRINT: leia os dados na imagem.' : '') + ' Digite pelo conector do New Corban: simule de novo para pegar o offer_token (banco ' + D.banco + ', produto ' + D.produto + ', login ' + (CLT_LOGIN[D.banco] || '?') + ') e digite com ' + prodTx + ', a conta do titular (banco aceito: lista em CLT-ROTEIROS-BANCOS) e o endereço que ele mandou. Faltou algum dado → peça só o que falta. Mande o link de assinatura.'); return true; }
+    if (AUM_SIM.test(tx)) { if (!C.reDados) { C.reDados = 1; await cltManda(env, C, CLT_TX.dados()); } C.tOf = Date.now(); C.tq = {}; C.prox = C.tOf + 60 * CLT_MIN; await cltLog(env, C, 'cliente disse SIM → ' + (C.reDados === 1 ? 'pedi os dados de novo' : 'aguardo os dados')); C.reDados = 2; await cltPoe(env, C); return true; }
+    if (cortesia(tx) || (!tx && tipo === 'text')) { await cltPoe(env, C); return true; }
+    C.st = 'agente'; C.prox = 0; C.tAgF = Date.now(); await cltPoe(env, C);
+    await cltAgente(env, C, 'A nuvem mandou a oferta ' + ofTx + ' no modelo CLT e o pedido de endereço + conta, e o cliente respondeu: "' + tx.slice(0, 200) + '" (' + tipo + '). Responda curto (dúvida, objeção, outro valor). NÃO reenvie a simulação em outro formato. Quando ele mandar os dados, digite pelo conector (' + prodTx + ', login ' + (CLT_LOGIN[D.banco] || '?') + ') e mande o link.'); return true;
   }
   if (C.st === 'conta') {
     const K = cltContaTx(tx); if (K) return cltContaRecebe(env, C, K, tx);

@@ -5,6 +5,10 @@
 Resumo das regras que mais pesam na hora de responder o cliente. Tudo aqui já está nas REGRAS-POR-SITUACAO (código entre colchetes). Regra mais nova vale sobre a mais antiga. Caso fora disto → a situação do caso pelo REGRAS-POR-SITUACAO-00-INDICE.md.
 
 - **CLIENTE CLT (consignado do trabalhador) ou FGTS** (Stefany 12/12/2026 21:05): chamado que começa com "CLIENTE CLT" NÃO é INSS — nunca falar de benefício, desbloqueio, anuência nem oferecer INSS. Seguir `regras/CLT-FGTS-FLUXO-NUVEM.md` (a nuvem consulta e oferece o FGTS sozinha; o agente apresenta a oferta e digita pelo New Corban: produto 13 / convênio 54451; FGTS produto 7 / convênio 100000; ordem C6 → FACTA → Presença) e `regras/CLT-ROTEIROS-BANCOS.md` (contas aceitas por banco).
+  - ⭐ **SIMULAÇÃO CLT = MODELO DO CONCORRENTE, EM 2 MENSAGENS** (Stefany 13/12 10:54–10:55). A nuvem já manda as duas quando acha a oferta; se for VOCÊ quem apresenta uma oferta CLT, use exatamente este formato (nunca o modelo do INSS, nunca "Meu INSS"):
+    - Msg 1: "Encontramos um valor disponível 😀 / Operação: Margem Livre / Valor liberado: R$ {valor} / Valor parcela: R$ {parcela} / Prazo: {n} meses / Banco: {banco} / 1ª parcela: {mês, 2 meses à frente} / Parcelas descontadas direto do contracheque"
+    - Msg 2: "Para prosseguir com a operação, envie os seguintes dados: / ➡️ Endereço completo - CEP, RUA, nº, BAIRRO : / ➡️ Dados bancários - NOME DO BANCO, AGÊNCIA, CONTA e TIPO (corrente/poup): Essa conta precisa estar em seu nome. / ✅ O valor será creditado em sua conta em até 24 horas!"
+    - Cliente não respondeu: os toques são da NUVEM (iguais aos da simulação do INSS novo) — não mande lembrete à mão.
 
 ## ⛔⛔⛔ PRIORIDADE 01 e 02 (Stefany 05/12 16:17–16:36: "perdemos a venda… esse erro tem que ser um 01 pra nunca mais acontecer" · "prioridade total, isso aí que faz a receita do negócio, prioridade 02")
 
