@@ -378,3 +378,10 @@ Sem nome, telefone, CPF nem número de proposta de cliente: este repositório é
 - Stefany 01:27 "sim" (depois do caso Ezequiel, final 0584): sem margem que só aparece depois da consulta também recebe a oferta do aumento.
 - main 7a6165b: `aumOfereceP` — no `f2ExtratoPedido` (extrato do cliente com margem < R$ 25) e no `f2FlashNuvem` (flash antes de digitar com margem < R$ 25), a nuvem tenta a oferta do aumento (simula na Quali, texto B507) ANTES do sem margem de sempre; saiu → não manda o sem margem, não etiqueta 01 I, não encerra (pedido f2 fica 'fim' com P.parou "→ oferta do aumento"). Banco sem oferta → sem margem de sempre. A troca que não sai no banco segue pelo AUM_DEPOIS/AUM_JUNTO da outra sessão.
 - **Publicado às 01:34:19 aplicando só essa mudança em cima do que estava no ar** (de00bae2, 4232 → 4242 linhas; já tinha AUM_JUNTO e a correção da 01 I). Conferido: conteúdo no ar = o montado, batida 01:34:47, sem falha nova. teste_aum 47·0, teste_f2 igual ao main, CLT 74·0.
+
+## 13/12 07:36 — conta 2
+- Publicada a nuvem 504235a, do ramo deploy-b511, com OK da Stefany às 07:30. É a versão que estava no ar (549f615) mais a regra B511, já conferida no ar.
+- A B511 faz duas coisas:
+  - Quando a troca falha no banco, o cliente é avisado e recebe a oferta do aumento na hora, se escreveu nas últimas 3 horas (chave AUM_DEPOIS_ATIVO).
+  - Quando o cliente não entra no aumento, o agente é chamado para avisá-lo.
+- ⚠️ PARA A OUTRA SESSÃO: os commits 21c16cf (BM_ENC_NAO) e cca4c4c (nova tentativa no QIT000500) estão no main, mas NÃO estão no ar. Eles mexem na mesma região do aumentoDepois, e o conflito foi resolvido no main. Publicar o main por cima de 504235a traz tudo junto.
