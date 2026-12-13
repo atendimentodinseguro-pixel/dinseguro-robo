@@ -65,6 +65,7 @@ T('A07 texto B507', /conferi aqui: hoje a sua margem para empréstimo novo está
   T('B09 aumento no Quali: o cliente manda o documento no link (formalization_type ligado — Stefany 13/12 10:33)', w.M.digs[0].body.bank_options && w.M.digs[0].body.bank_options.formalization_type === true, w.M.digs[0].body.bank_options);
   T('B08 digitação Quali com conta e benefício', w.M.digs[0].banco === 'qualibank' && w.M.digs[0].body.bank_account && w.M.digs[0].body.client.enrollment === '1234567890', w.M.digs[0].body);
   w.M.stage = 'in_progress'; w.volta(11); await W.aumRelogio(w.env); A = w.est();
+  T('B09b assinou → etiqueta Aumento_sal_aguarda_desbloq (tag do aumento em andamento)', w.M.etq.includes('6b1ea7722d532a3a48919cf8'), w.M.etq);
   T('B09 assinou → aguarda + etiqueta 05 D + mensagem', A.st === 'aguarda' && w.M.etq.includes(W.AUM_ET_D) && w.M.msgs.some(m => /registrada/.test(m)), { st: A.st, etq: w.M.etq });
   const n0 = w.M.msgs.length; const r2 = await W.aumTrata(w.env, FONE, 'quando cai o dinheiro?', {});
   T('B10 "quando cai" respondido sozinho', r2 === true && w.M.msgs.length === n0 + 1 && /entre janeiro e fevereiro/.test(w.M.msgs[n0]), w.M.msgs.slice(n0));
