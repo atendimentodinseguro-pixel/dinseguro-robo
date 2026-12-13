@@ -46,6 +46,8 @@ T('A01 mínimo → Qualibank parcela 42', (r => r.ok && r.banco === 'QUALIBANK' 
 T('A02 invalidez fora (B508)', !W.aumCalc({ valorBeneficio: 1621, idade: 66, especie: '32', ddb: '01/01/2000' }).ok);
 T('A03 pensão < 45 fora (B508)', !W.aumCalc({ valorBeneficio: 2000, idade: 40, especie: '21' }).ok);
 T('A04 LOAS fora', !W.aumCalc({ valorBeneficio: 1621, idade: 70, especie: '88' }).ok);
+T('A08 78 anos fora do aumento', !W.aumCalc({ valorBeneficio: 1621, idade: 78, especie: '41' }).ok && /idade 78/.test(W.aumCalc({ valorBeneficio: 1621, idade: 78, especie: '41' }).m));
+T('A09 74 anos fora, 73 entra', !W.aumCalc({ valorBeneficio: 1621, idade: 74, especie: '41' }).ok && W.aumCalc({ valorBeneficio: 1621, idade: 73, especie: '41' }).ok);
 T('A05 SIM / não', W.AUM_SIM.test('SIM') && W.AUM_SIM.test('sim quero') && W.AUM_SIM.test('1') && W.AUM_NAO.test('não') && W.AUM_NAO.test('2') && !W.AUM_SIM.test('sim mas quanto fica a parcela?'));
 T('A06 proposta de aumento reconhecida pela tabela', W.ncEhAum({ proposal: { table_name: '000617 Novo Aumento 108x 1,85%' } }) && !W.ncEhAum({ proposal: { table_name: '000631 Novo 108x 1,85%' } }));
 T('A07 texto B507', /conferi aqui: hoje a sua margem para empréstimo novo está toda usada/.test(W.AUM_TX.oferta('Maria', '1.850,71', '42,00', false)) && /cerca de R\$ 1\.850,71/.test(W.AUM_TX.oferta('Maria', '1.850,71', '42,00', false)) && /responder \*SIM\*/.test(W.AUM_TX.oferta('', '1', '2', false)));
