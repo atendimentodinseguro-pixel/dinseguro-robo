@@ -5,6 +5,11 @@ Sem nome, telefone, CPF nem número de proposta de cliente: este repositório é
 
 **Passagem semanal (Stefany 09/12 21:03):** toda semana as duas contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo (`regras/PASSAGEM-ATUAL.md`), faz commit + push e dá à Stefany o texto de abertura do chat novo. O histórico fica no git.
 
+## 12/12 23:45 — conta 2: CLT fase 2 pede a CONTA (não PIX) + CLT_DIG = teste
+- Stefany 23:34: "Pix não dá, tem que ser igual INSS, pedir dados bancários". 23:35: textos aprovados ("Aprovado").
+- **Publicado às 23:44 o main e8f0be3** (worker SHA-256 2f46e1f7…, 4173 linhas) = o que estava no ar às 23:37 (dc9b3db, conferido bloco a bloco) + só isto. Às 23:45 variável **CLT_DIG = teste** (fase 2 só nos números de teste; o código não mudou).
+- Depois do SIM a nuvem manda o texto da resposta rápida **bancos_aceitos** e lê a conta como no INSS (contaDoTexto1227; o último dígito vira o dígito da conta; Caixa sem "corrente" = poupança). Banco que a FACTA não aceita → agente. Não leu a conta → agente. SIM e conta na mesma mensagem → digita direto.
+- Quem publicar depois: parta do main (e8f0be3 ou mais novo). Testes: teste_clt 73·0, teste_aum 42·0, teste_f2 1479/17 (igual).
 ## 12/12 23:30 — conta 2: CLT FASE 2 NO AR (só anota) + resultado das 7h30 às 8h
 - **Publicado às 23:29 o main 2252dfe** (worker SHA-256 6130caeb…, 4160 linhas) = o que estava no ar às 23:24 (ef100b2, conferido linha a linha) + só o CLT abaixo. Conferido no ar: idêntico ao commit.
 - **Quem publicar depois: parta do main (2252dfe ou mais novo).** O ramo `deploy-clt-fase2` no GitHub está OBSOLETO (base 57f8c28): não usar. Não consegui apagá-lo daqui.

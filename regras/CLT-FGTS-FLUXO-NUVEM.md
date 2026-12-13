@@ -42,11 +42,11 @@ Chave `CLT_ON`: sem valor = só números de teste · `1` = todos · `0` = deslig
 Etiquetas: `CLT` (gatilho) · `04 A - CLT com margem` · `04 I - CLT sem margem` · `04 D - CLT fechou negócio` · `04 F - FGTS sem saldo` · `04 N - FGTS não respondeu` · `04 R - FGTS não autorizou`.
 Funil **"Vendas CLT e FGTS"**: Chegou CLT → Consultando CPF → Selfie C6 enviada → Simulação enviada → Link enviado → Assinou - em análise no banco → Oferta FGTS enviada → Aguardando autorização FGTS → Pago · encerramentos: CLT sem margem, FGTS sem saldo, FGTS não respondeu, FGTS não autorizou. Os ids estão no bloco CLT do worker (`CLT_ET*`, `CLT_ST`).
 
-## Fase 2: a nuvem digita sozinha na FACTA (no ar 12/12 23:29 em "só anota")
-- Só quando a oferta é da **FACTA** (CLT ou FGTS). A FACTA aceita **PIX no CPF** e não exige endereço nem conta; nome, nascimento, mãe e sexo vão quando a consulta trouxe.
-- Passos: oferta curta (sem nome de banco) → cliente responde **SIM** → "Seu CPF é chave PIX? Responda SIM" → **SIM** → a nuvem digita (CLT: produto 13, convênio 54451; FGTS: produto 7, convênio 100000) → manda o link → o agente acompanha a assinatura (assinou → 04 D).
-- Vai para o agente: oferta de outro banco (C6, Presença); cliente responde outra coisa (objeção, outro valor); CPF não é chave PIX (pedir a conta do titular); valor caiu mais de 2% numa nova simulação; o banco recusou; 30 min sem resposta (só das 8h às 21h).
-- Chave `CLT_DIG`: vazio = **só anota** (padrão); `teste` = números de teste; `1` = todos; `0` = nem anota. Ligar depois do OK da Stefany nos textos.
+## Fase 2: a nuvem digita sozinha na FACTA (no ar; CLT_DIG = teste desde 12/12 23:45)
+- Só quando a oferta é da **FACTA** (CLT ou FGTS). Textos aprovados pela Stefany (12/12 23:35).
+- Passos: oferta curta (sem nome de banco) → cliente responde **SIM** → a nuvem pede a conta com o texto da resposta rápida **bancos_aceitos** (Stefany 23:34: "Pix não dá, tem que ser igual INSS") → lê banco, agência e conta como no INSS (último dígito = dígito da conta; Caixa sem "corrente" = poupança) → digita (CLT: produto 13, convênio 54451; FGTS: produto 7, convênio 100000) → manda o link → o agente acompanha a assinatura (assinou → 04 D).
+- Vai para o agente: oferta de outro banco (C6, Presença); outra resposta à oferta; conta que a nuvem não conseguiu ler; banco que a FACTA não aceita (PagBank, Mercado Pago, iti, XP, Pefisa, Superdigital, Sofisa, Neon, Stone, Votorantim, Next, Digimais, Caixa ag. 3880); valor caiu mais de 2% numa nova simulação; o banco recusou; 30 min sem resposta (só das 8h às 21h).
+- Chave `CLT_DIG`: vazio = só anota; `teste` = números de teste (**atual**); `1` = todos; `0` = nem anota.
 - Consulta das 7h30 (CPF da noite): o resultado só vai ao cliente a partir das 8h (`CLT_8H = 0` desliga).
 
 ## O agente com cliente CLT
