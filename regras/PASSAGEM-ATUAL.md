@@ -5,6 +5,13 @@ Sem nome, telefone, CPF nem número de proposta de cliente: este repositório é
 
 **Passagem semanal (Stefany 09/12 21:03):** toda semana as duas contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo (`regras/PASSAGEM-ATUAL.md`), faz commit + push e dá à Stefany o texto de abertura do chat novo. O histórico fica no git.
 
+## 13/12 07:50 — conta 2: B512 no ar (margem negativa = sem margem)
+- Stefany 07:43: margem negativa no sistema = sem margem para empréstimo novo; nunca oferecer margem nova pelo sistema; troca, renovação e aumento podem; extrato com margem (R$ 25 ou mais) vale mais que o sistema. Regra B512 em regras 11, 04, índice e REGRAS-ESSENCIAIS-AGENTE.
+- Nuvem: a simulação pela parcela padrão com margem negativa (o antigo MARG_NEG_SIM, da regra das 00:30) virou opcional e DESLIGADA: chave **MARG_NEG_NOVO** (vazio/0 = sem margem; 1 = volta a simular). A trava da digitação sem extrato continua.
+- **Publicado às 07:50 o ramo `deploy-b512` (d7d59e1) = o que estava no ar (504235a, deploy-b511, conferido) + só a B512.** Conferido no ar: arquivo inteiro igual ao d7d59e1. O main tem a B512 também, junto com commits da outra sessão que NÃO estão no ar (21c16cf, cca4c4c e o que vier).
+- Testes: teste_f2 1542/12 (só as falhas antigas), teste_aum 51·0.
+- Ainda não visto com cliente real: cliente com margem negativa indo para o sem margem.
+
 ## 13/12 00:25 — conta 2: CLT pede a conta com o texto da 08 + main 1ceffe1 no ar
 - Stefany 00:03–00:11: o texto certo para pedir a conta é o da resposta rápida **08** (Botmaker), não o bancos_aceitos. Foto ou print da conta pelo Zap vai na hora para o agente (pelo Botmaker já ia, como "[image]").
 - ⚠ **Às 00:19:02 outra sessão publicou** (provavelmente o 73d29f6, usuário próprio da nuvem no New Corban) e às 00:19:17 eu publiquei o ramo `deploy-clt-08` (512cf80 + só o texto 08), passando por cima. **Corrigido às 00:24: publicado o main 1ceffe1** (SHA-256 3fa9e8d1…, 4193 linhas) = 73d29f6 + texto 08. Conferido no ar: nc_web_tk_nv presente, texto 08 presente, CLT_DIG = teste, 42 variáveis. **Outra sessão: confira se o que você publicou às 00:19 é o 73d29f6; se for outra coisa, publique de novo em cima do main.**
