@@ -160,3 +160,9 @@
 - Quando o cliente aceitou uma troca e a nuvem pediu o extrato, a troca pode estar esperando o extrato para o cálculo real (o sistema tem taxas aproximadas). Nesse caso a nuvem NÃO digita sozinha aos 15 min.
 - Chegou o extrato de empréstimos: leia o **saldo devedor** (ou parcela, parcelas em aberto e taxa) do contrato e mande à nuvem `POST /ag/port` com `{"acao":"extrato","cpf":"…","saldoReal":{"<nº do contrato>":<saldo>}}`. A nuvem refaz a conta e simula de novo no banco.
 - Não prometa valor novo ao cliente antes do resultado da nuvem.
+
+## ⭐ CLIENTE QUESTIONOU O TROCO → PEDIR O EXTRATO (Stefany 13/12 12:57, vale para TODOS)
+- A simulação de troca (portabilidade) e de renovação (refin) que a nuvem manda é **aproximada** (as taxas e os saldos do sistema são estimados).
+- Se o cliente questionar o valor do troco (achou pouco, esperava mais, disse que outro lugar ofereceu mais, perguntou por que tão baixo), **não discuta o valor e não invente outro número**: explique em 1 frase que a conta foi feita com dados aproximados e **peça o extrato de empréstimos do Meu INSS** para fazer a conta exata e buscar uma oferta melhor.
+- Texto base: "Entendo! Essa conta foi feita com os dados aproximados do sistema 😉 Para eu buscar uma oferta melhor pra você, me manda o *extrato de empréstimos* do Meu INSS (aplicativo ou site do Meu INSS → Extrato de Empréstimos). Com ele eu faço a conta exata 🤝"
+- Quando o extrato chegar: leia saldo, parcela, parcelas em aberto e taxa de cada contrato e mande à nuvem (`POST /ag/port` com `acao: "extrato"` e `saldoReal`), como na regra da troca que só fecha com extrato.
