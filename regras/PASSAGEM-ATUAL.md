@@ -5,6 +5,10 @@ Sem nome, telefone, CPF nem número de proposta de cliente: este repositório é
 
 **Passagem semanal (Stefany 09/12 21:03):** toda semana as duas contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo (`regras/PASSAGEM-ATUAL.md`), faz commit + push e dá à Stefany o texto de abertura do chat novo. O histórico fica no git.
 
+## 13/12 00:25 — conta 2: CLT pede a conta com o texto da 08 + main 1ceffe1 no ar
+- Stefany 00:03–00:11: o texto certo para pedir a conta é o da resposta rápida **08** (Botmaker), não o bancos_aceitos. Foto ou print da conta pelo Zap vai na hora para o agente (pelo Botmaker já ia, como "[image]").
+- ⚠ **Às 00:19:02 outra sessão publicou** (provavelmente o 73d29f6, usuário próprio da nuvem no New Corban) e às 00:19:17 eu publiquei o ramo `deploy-clt-08` (512cf80 + só o texto 08), passando por cima. **Corrigido às 00:24: publicado o main 1ceffe1** (SHA-256 3fa9e8d1…, 4193 linhas) = 73d29f6 + texto 08. Conferido no ar: nc_web_tk_nv presente, texto 08 presente, CLT_DIG = teste, 42 variáveis. **Outra sessão: confira se o que você publicou às 00:19 é o 73d29f6; se for outra coisa, publique de novo em cima do main.**
+- Ramos `deploy-clt-08` e `deploy-clt-fase2` no GitHub estão obsoletos. Testes: teste_clt 74·0, teste_aum 42·0, teste_f2 1520/12 (igual).
 ## 12/12 23:45 — conta 2: CLT fase 2 pede a CONTA (não PIX) + CLT_DIG = teste
 - Stefany 23:34: "Pix não dá, tem que ser igual INSS, pedir dados bancários". 23:35: textos aprovados ("Aprovado").
 - **Publicado às 23:44 o main e8f0be3** (worker SHA-256 2f46e1f7…, 4173 linhas) = o que estava no ar às 23:37 (dc9b3db, conferido bloco a bloco) + só isto. Às 23:45 variável **CLT_DIG = teste** (fase 2 só nos números de teste; o código não mudou).
