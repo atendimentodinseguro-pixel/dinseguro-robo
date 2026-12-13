@@ -1804,7 +1804,7 @@ const BM_PROM_DATA = /amanh[ãa]|\b\d{1,2}\s?h\b|\b\d{1,2}:\d{2}\b|segunda|ter[�
 async function bmSemRespVarre(env) { if (String(env.BM_SEMRESP || '1') === '0' || String(env.BM_NUVEM || '0') === '0' || !env.DB || !(await bmTok(env))) return 0; const ag = Date.now(); const ult = +(await kvGet1438(env, 'bmsr_t')) || 0; if (ag - ult < 3 * 60000) return 0; await kvPut1438(env, 'bmsr_t', String(ag), { expirationTtl: 86400 });
   let rs = []; try { await env.DB.prepare('DELETE FROM bmsr WHERE lu < ?1').bind(ag - 12 * 3600000).run(); rs = ((await env.DB.prepare('SELECT h, fone, nome, lu, chamado, n FROM bmsr WHERE lu < ?1 AND n < 3 AND (chamado = 0 OR chamado < ?2) ORDER BY lu LIMIT 12').bind(ag - 10 * 60000, ag - 30 * 60000).all()).results) || []; } catch (e) { return 0; }
   const T9 = String(env.TESTE_FONES || TESTE).split(',').map(f13); let n = 0; const bmPr9 = String(env.BM_PROM_FIM || '1') !== '0';
-  for (const r of rs) { if (n >= 3) break; try { if (String(env.BM_NUVEM) === 'teste' && !T9.includes(String(r.fone))) continue; if (r.fone && await naoMexe(env, r.fone)) { await env.DB.prepare('DELETE FROM bmsr WHERE h = ?1').bind(r.h).run(); continue; }
+  for (const r of rs) { if (n >= 3) break; try { if (String(env.BM_NUVEM) === 'teste' && !T9.includes(String(r.fone))) continue; if (r.fone && await naoMexe(env, r.fone)) { await env.DB.prepare('DELETE FROM bmsr WHERE h = ?1').bind(r.h).run(); continue; } if (r.fone && typeof cltAtivo === 'function' && await cltAtivo(env, r.fone)) { await env.DB.prepare('DELETE FROM bmsr WHERE h = ?1').bind(r.h).run(); continue; }
       const m = await bmMsgs(env, r.h, 10); if (!m || m.erro) continue; const it = (m.it || []).filter(x => bmTxt(x)); const u = it[it.length - 1]; const some = async () => { await env.DB.prepare('DELETE FROM bmsr WHERE h = ?1').bind(r.h).run(); };
       if (!u) { await some(); continue; }
       if (u.from !== 'user') {   /* já respondemos (ou o bot respondeu) → só fica na rede se a nossa resposta foi uma PROMESSA e nada foi entregue depois dela (09/12, caso de 08–09/12: 'o site está instável, te chamo assim que normalizar' às 09:08 e ninguém voltou — 4 h parado). BM_PROM = 0 desliga. */
@@ -1836,7 +1836,9 @@ async function bmPoll(env) { const modo = String(env.BM_NUVEM || '0'); if (modo 
 async function bmTrataChat(env, c, h, o) { o = o || {}; const ag = Date.now(); const modo = o.modo || String(env.BM_NUVEM || '0'); const T = o.T || String(env.TESTE_FONES || TESTE).split(',').map(f13); const donos = o.donos || await bmDonos(env);
     const fone = f13(String((c.chat && c.chat.contactId) || c.contactId || '')); if (!/^55\d{10,11}$/.test(fone)) return { ok: 0, motivo: 'sem telefone' }; if (modo === 'teste' && !T.includes(fone)) return { ok: 0, motivo: 'modo teste' };
     const kS = 'bmseen_' + h; const seen = +(await kvGet1438(env, kS)) || 0; const m = await bmMsgs(env, h, 3); if (m.erro) return { ok: 0, motivo: m.erro };
-    const novos = m.it.filter(x => x.from === 'user' && (Date.parse(x.creationTime) || 0) > Math.max(seen, ag - 30 * 60000)); const cpfR = String(o.cpfRobo || '').replace(/\D/g, ''); if (!novos.length && !(cpfR.length === 11 && (!donos.includes(h) || o.dona1))) return { ok: 0, motivo: 'nada novo' };
+    const novos = m.it.filter(x => x.from === 'user' && (Date.parse(x.creationTime) || 0) > Math.max(seen, ag - 30 * 60000)); const cpfR = String(o.cpfRobo || '').replace(/\D/g, '');
+    if (typeof cltTrataBm === 'function') { try { if (await cltTrataBm(env, c, h, fone, novos)) { if (novos.length) await kvPut1438(env, kS, String(Math.max(...novos.map(x => Date.parse(x.creationTime) || 0))), { expirationTtl: 3 * 86400 }); return { ok: 1, motivo: 'CLT' }; } } catch (eC) { await log(env, 'erro', 'CLT Botmaker ' + String((eC && eC.message) || eC).slice(0, 100)); } }   /* CRÉDITO DO TRABALHADOR (Stefany 12/12 22:22): conversa do Botmaker com a tag clt_fila_atendimento → fluxo CLT */
+    if (!novos.length && !(cpfR.length === 11 && (!donos.includes(h) || o.dona1))) return { ok: 0, motivo: 'nada novo' };
     if (novos.length) await kvPut1438(env, kS, String(Math.max(...novos.map(x => Date.parse(x.creationTime) || 0))), { expirationTtl: 3 * 86400 });
     if (novos.length) { try { const rp = JSON.parse((await kvGet1438(env, 'retpend_' + h)) || 'null'); if (rp && rp.tx) { try { const cz = await nvConv(env, fone); if (cz && cz._id) { const gz = await zrGet(env, '/api/v2/conversations/' + cz._id + '/messages'); const reZ = new RegExp(AC_RET_RE, 'i'); if (((gz && gz.j && gz.j.messages) || []).some(m => m && !m.isRemoved && !['usuario', 'system', 'comentario'].includes(m.autor) && (Date.parse(m.createdAt) || 0) > +rp.t - 3600000 && reZ.test(f2TxtMsg(m)))) { await kvDel1438(env, 'retpend_' + h); rp.tx = ''; await log(env, 'f2', fone.slice(-4) + ' retorno guardado do Botmaker descartado: já foi dado no Zap'); } } } catch (e) {} } if (rp && rp.tx) { const ok7 = await bmEnvia(env, h, rp.tx, 'retorno guardado'); if (ok7 && ok7.ok) { await kvDel1438(env, 'retpend_' + h); await log(env, 'f2', fone.slice(-4) + ' RETORNO GUARDADO (proposta ' + (rp.num || '?') + ') enviado agora que o cliente escreveu (janela reaberta)'); } } } catch (e) {} }   /* Stefany 05/12 19:21 (José Carlos Bonfim: aprovado com a janela de 24 h vencida): o retorno que não saiu pela janela fica guardado e sai sozinho na hora em que o cliente escrever */
     const dono = donos.includes(h); const reC = /(^|\D)\d{3}\.?\d{3}\.?\d{3}-?\d{2}(\D|$)/; const solto9 = String(env.BM_CPFSOLTO || '1') !== '0'; const comCpf = novos.filter(x => reC.test(bmTxt(x)) || (solto9 && !!cpfSolto(bmTxt(x))));   /* B495: CPF com traço baixo, barra ou espaço também conta (BM_CPFSOLTO = 0 desliga) */
@@ -3533,7 +3535,8 @@ async function semRespVarre(env) {
    respondeu FGTS → imagem do passo a passo + nomes dos bancos → consulta o FGTS a cada 3 min → com saldo: agente digita; sem saldo: encerra.
    Tempos: 30 min sem responder a oferta do FGTS → encerra (04 N); quis o FGTS e não autorizou em 30 min → 1 cobrança; +30 min → encerra (04 R).
    Chave CLT_ON: sem valor = só números de teste · 1 = todos · 0 = desliga. Contadores clt_*. Estado na tabela D1 clt (fone, st, t = próxima volta, v). */
-const CLT_ET = '6b1ddf67b537bdf6c3c5962c';
+const CLT_ET = '6b1ddf67b537bdf6c3c5962c';   /* etiqueta do Zap (renomeada para clt_fila_atendimento em 12/12 22:22) */
+const CLT_TAG_BM = 'clt_fila_atendimento';   /* Stefany 12/12 22:22: 'a etiqueta vai se chamar esse nome'; tag que o Botmaker põe no cliente CLT (é por lá que os clientes entram primeiro) */
 const CLT_ET_A = '6b1ddf67c0a8d3a45dc7b9be', CLT_ET_I = '6b1ddf67c0a8d3a45dc7b9bf', CLT_ET_D = '6b1ddf6884c76677e198933d', CLT_ET_F = '6b1ddf68716bc8dc3e9ad0fb', CLT_ET_N = '6b1ddf692e6554c103d9fe39', CLT_ET_R = '6b1ddf692d532a3a488bc706';
 const CLT_ST = { chegou: '6b1ddf71d76f0952062d138e', cons: '6b1ddf71d76f0952062d138f', c6: '6b1ddf71d76f0952062d1390', sim: '6b1ddf71d76f0952062d1391', link: '6b1ddf71d76f0952062d1392', ass: '6b1ddf71d76f0952062d1393', fgtsOf: '6b1ddf71d76f0952062d1394', fgtsAut: '6b1ddf71d76f0952062d1395', pago: '6b1ddf71d76f0952062d1396', sem: '6b1ddf71d76f0952062d1397', fgtsSem: '6b1ddf71d76f0952062d1398', fgtsMudo: '6b1ddf71d76f0952062d1399', fgtsNaoAut: '6b1ddf71d76f0952062d139a' };
 const CLT_LOGIN = { facta: '94271_STEFANY', presencabank: '09926971660_Hajb', c6: '02267367688_005279' };
@@ -3561,10 +3564,10 @@ async function cltPoe(env, C) { if (!(await cltDb(env))) return; C.tMod = Date.n
 /* cliente no fluxo CLT (para o zelador e a rede de segurança do INSS não mexerem) */
 async function cltAtivo(env, fone) { try { const C = await cltLe(env, fone); return !!(C && C.st && !['fim', 'agente'].includes(C.st)); } catch (e) { return false; } }   /* só os passos automáticos (o zelador e a rede de segurança do INSS ficam de fora); oferta com o agente segue normal */
 const cltQuem = C => ({ sid: C.sid, conv: C.conv, fone: C.fone, fEnvio: C.fEnvio || C.fone });
-async function cltEtq(env, C, add, tira) { try { return await zrApi(env, '/api/vincular_etiquetas', { chatId: String(C.fEnvio || C.fone), labels_to_add: add || [], labels_to_remove: tira || [] }, cltQuem(C)); } catch (e) { return 'erro'; } }
-async function cltCard(env, C, k) { try { return await nvCard(env, cltQuem(C), CLT_ST[k], (C.nome || C.fone) + ' · CLT'); } catch (e) { return 'erro'; } }
+async function cltEtq(env, C, add, tira) { if (C.bm) return 'bm: sem etiqueta CLT no Botmaker'; try { return await zrApi(env, '/api/vincular_etiquetas', { chatId: String(C.fEnvio || C.fone), labels_to_add: add || [], labels_to_remove: tira || [] }, cltQuem(C)); } catch (e) { return 'erro'; } }
+async function cltCard(env, C, k) { if (C.bm) return 'bm: sem card'; try { return await nvCard(env, cltQuem(C), CLT_ST[k], (C.nome || C.fone) + ' · CLT'); } catch (e) { return 'erro'; } }
 async function cltManda(env, C, texto) { const r = await zrEnvia(env, C.sid, C.fEnvio || C.fone, texto); C.tNos = Date.now(); return !!(r && r.ok); }
-async function cltImg(env, C, url) { try { const r = await fetch(ZR + '/api/whatsapp/message/' + encodeURIComponent(C.sid), { method: 'POST', headers: { Authorization: 'Bearer ' + env.ZR_API_KEY, 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ type: 'image', number: String(C.fEnvio || C.fone), url }) }); return r.status >= 200 && r.status < 300; } catch (e) { return false; } }
+async function cltImg(env, C, url) { if (C.bm) { try { const r = await bmApi(env, 'POST', '/chats-actions/send-messages', { chat: { chatId: C.h }, messages: [{ media: { url, mimeType: 'image/jpeg', filename: 'fgts-autorizacao.jpg' } }] }); return !!(r && !r.erro && r.http >= 200 && r.http < 300); } catch (e) { return false; } } try { const r = await fetch(ZR + '/api/whatsapp/message/' + encodeURIComponent(C.sid), { method: 'POST', headers: { Authorization: 'Bearer ' + env.ZR_API_KEY, 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ type: 'image', number: String(C.fEnvio || C.fone), url }) }); return r.status >= 200 && r.status < 300; } catch (e) { return false; } }
 async function cltLog(env, C, linha) { try { await log(env, 'f2', String(C.fone).slice(-4) + ' CLT: ' + linha); } catch (e) {} try { C.hist = (C.hist || []).concat([hm2(Date.now()) + ' ' + String(linha).slice(0, 160)]).slice(-25); } catch (e) {} }
 async function cltNota(env, C, texto) { try { await nvNota(env, cltQuem(C), 'CLT — ' + texto); } catch (e) {} }
 async function cltFecha(env, C, etq, stage, motivo) { if (etq) await cltEtq(env, C, [etq]); if (stage) await cltCard(env, C, stage); let ok = 'não'; try { ok = await zrApi(env, '/api/conversa/encerrar', { chatId: String(C.fEnvio || C.fone) }, cltQuem(C)); } catch (e) {} await cltLog(env, C, 'encerrado (' + motivo + '): ' + ok); await cltNota(env, C, 'encerrado pela nuvem: ' + motivo); C.st = 'fim'; C.prox = 0; await cltPoe(env, C); await cntMais(env, 'clt_fim'); }
@@ -3636,7 +3639,7 @@ async function cltConsulta(env, C) {
 }
 async function cltFgtsSimula(env, C) { C.fx = { facta: await cltSimula(env, 'facta', 'fgts', { client: { tax_id: C.cpf, phone: f13(C.fone).slice(2) }, simulation_basis: 'by_full_available' }), presencabank: await cltSimula(env, 'presencabank', 'fgts', { client: { tax_id: C.cpf }, simulation_basis: 'by_full_available' }) }; C.tFx = Date.now(); }
 /* ---------- passos ---------- */
-async function cltAgente(env, C, motivo) { try { await chamaClaude(env, Date.now(), C.fone, C.nm || '', String(C.conv), 'CLIENTE CLT (consignado do trabalhador / FGTS — NÃO é INSS; não falar de benefício, desbloqueio nem oferecer INSS). ' + motivo + ' Regras: regras/CLT-FGTS-FLUXO-NUVEM.md e regras/CLT-ROTEIROS-BANCOS.md. CPF ' + C.cpf + '.', '', 'Zap'); await cltLog(env, C, 'agente chamado: ' + String(motivo).slice(0, 100)); } catch (e) { await cltLog(env, C, 'agente NÃO chamado: ' + String((e && e.message) || e).slice(0, 80)); } }
+async function cltAgente(env, C, motivo) { try { await chamaClaude(env, Date.now(), C.fone, C.nm || '', String(C.conv), 'CLIENTE CLT (consignado do trabalhador / FGTS — NÃO é INSS; não falar de benefício, desbloqueio nem oferecer INSS). ' + motivo + ' Regras: regras/CLT-FGTS-FLUXO-NUVEM.md e regras/CLT-ROTEIROS-BANCOS.md. CPF ' + C.cpf + '.', '', C.bm ? 'Botmaker' : 'Zap'); await cltLog(env, C, 'agente chamado: ' + String(motivo).slice(0, 100)); } catch (e) { await cltLog(env, C, 'agente NÃO chamado: ' + String((e && e.message) || e).slice(0, 80)); } }
 async function cltOferta(env, C, banco, sims, produto) {
   C.st = 'agente'; C.prox = 0; C.oferta = { banco, produto, sims: (sims || []).slice(0, 4).map(s => ({ v: +s.released_amount, p: +s.installment_amount, n: +s.term, t: String(s.table_name || '').slice(0, 60) })) };
   await cltEtq(env, C, [CLT_ET_A]); await cltCard(env, C, 'sim'); await cntMais(env, produto === 'fgts' ? 'clt_of_fgts' : 'clt_oferta');
@@ -3717,19 +3720,22 @@ async function cltVolta(env, C, ag) {
 }
 /* mensagem do cliente numa conversa do Zap. Devolve true quando o fluxo CLT cuidou (o resto do trata() não roda). */
 async function cltTrata(env, ev, o) {
-  const fone = o.fone; if (!cltLigado(env, fone)) return false; if (/^bm:/.test(String(o.sid || ''))) return false;
+  const fone = o.fone; if (!cltLigado(env, fone)) return false; if (/^bm:/.test(String(o.sid || '')) && !o.bm) return false;
   if (!(await cltDb(env))) return false;
   let C = await cltLe(env, fone);
   if (C && C.st === 'fim' && Date.now() - (+C.tMod || 0) > 12 * 3600000) C = null;   /* fluxo acabou há mais de 12 h: confere a etiqueta de novo */
   if (!C) {
     const k = f13(fone), m = CLT_NAO.get(k); if (m && Date.now() - m < 45000) return false;
-    let c = null; try { c = await nvConv(env, o.fEnvio || fone); } catch (e) {}
-    const et = ((c && (c.etiquetas || c.labels)) || []).map(e => String((e && e._id) || e));
-    if (!et.includes(CLT_ET)) { CLT_NAO.set(k, Date.now()); if (CLT_NAO.size > 3000) CLT_NAO.clear(); return false; }
+    let c = null;
+    if (o.bm) { if (!(o.tags || []).some(t => String(t).toLowerCase() === CLT_TAG_BM)) { CLT_NAO.set(k, Date.now()); if (CLT_NAO.size > 3000) CLT_NAO.clear(); return false; } }
+    else { try { c = await nvConv(env, o.fEnvio || fone); } catch (e) {}
+      const et = ((c && (c.etiquetas || c.labels)) || []).map(e => String((e && e._id) || e));
+      if (!et.includes(CLT_ET)) { CLT_NAO.set(k, Date.now()); if (CLT_NAO.size > 3000) CLT_NAO.clear(); return false; } }
     C = { fone: f13(fone), fEnvio: String(o.fEnvio || fone), sid: o.sid, conv: String((c && c._id) || o.conv), nome: o.nome || '', nm: (typeof pn === 'function' ? pn(o.nome) : '') || '', st: 'novo', t0: Date.now() };
+    if (o.bm) { C.bm = 1; C.h = o.h; }
     await cntMais(env, 'clt_novo'); await cltLog(env, C, 'conversa com a etiqueta CLT → fluxo CLT');
   }
-  C.sid = o.sid || C.sid; C.conv = String(o.conv || C.conv); C.fEnvio = String(o.fEnvio || C.fEnvio);
+  C.sid = o.sid || C.sid; C.conv = String(o.conv || C.conv); C.fEnvio = String(o.fEnvio || C.fEnvio); if (o.bm) { C.bm = 1; C.h = o.h; }
   const tx = String((ev.message && ev.message.mensagem) || (ev.raw_message && ev.raw_message.content) || '').trim();
   const tipo = String((ev.message && ev.message.type) || 'text').toLowerCase();
   C.tCli = Date.now();
@@ -3755,6 +3761,21 @@ async function cltTrata(env, ev, o) {
   /* oferta com o agente, ou fluxo encerrado há menos de 12 h: a mensagem vai para o agente com o contexto CLT (o fluxo do INSS não roda para este cliente) */
   if (C.st === 'agente' || C.st === 'fim') { if (tx && !cortesia(tx)) await cltAgente(env, C, (C.st === 'agente' ? 'Cliente com oferta ' + ((C.oferta || {}).produto === 'fgts' ? 'de FGTS' : 'CLT') + ' no ' + (CLT_NOME[(C.oferta || {}).banco] || '?') + ' (' + cltResumoOf((((C.oferta || {}).sims) || []).map(s => ({ released_amount: s.v, installment_amount: s.p, term: s.n, table_name: s.t }))) + ')' : 'Cliente CLT cujo fluxo a nuvem encerrou (' + ((C.hist || []).slice(-1)[0] || '') + ')') + ' escreveu: "' + tx.slice(0, 200) + '" (' + tipo + '). Siga o atendimento.'); await cltPoe(env, C); return true; }
   return false;
+}
+/* Botmaker: chamado pela volta de 1 min (bmTrataChat) para cada conversa com mensagem nova — e também sem mensagem nova, para quem acabou de receber a tag (o bot do Botmaker põe a tag depois da escolha do cliente). Devolve true quando o fluxo CLT cuidou. */
+const CLT_BMTAG = new Map();
+async function cltTrataBm(env, c, h, fone, novos) {
+  if (!cltLigado(env, fone) || !(await cltDb(env))) return false;
+  let C = await cltLe(env, fone); if (C && C.st === 'fim' && Date.now() - (+C.tMod || 0) > 12 * 3600000) C = null;
+  if (C && !C.bm) return false;   /* fluxo CLT da conversa do Zap */
+  let tags = Array.isArray(c && c.tags) ? c.tags : null;
+  if (!C) { const mm = CLT_BMTAG.get(h); if (!tags && mm && Date.now() - mm.t < 45000) tags = mm.tags; if (!tags) { const g = await bmApi(env, 'GET', '/chats/' + h); tags = ((g && g.j && g.j.tags) || []); CLT_BMTAG.set(h, { t: Date.now(), tags }); if (CLT_BMTAG.size > 3000) CLT_BMTAG.clear(); } if (!tags.some(t => String(t).toLowerCase() === CLT_TAG_BM)) return false; }
+  const nome = String((c && c.firstName) || '').trim();
+  const o = { fone, fEnvio: fone, sid: 'bm:' + h, conv: 'bm:' + h, nome, bm: 1, h, tags: tags || [CLT_TAG_BM] };
+  const L = (novos || []).filter(x => bmTxt(x));
+  if (!L.length) { if (C) return true; return await cltTrata(env, { message: { type: 'text', mensagem: '' } }, o); }   /* tag nova sem mensagem nova: começa o fluxo (pede o CPF) */
+  const tx = L.map(x => bmTxt(x)).join('\n').slice(0, 1000);
+  return await cltTrata(env, { message: { type: 'text', mensagem: tx } }, o);
 }
 async function cltRelogio(env) {
   if (String(env.CLT_ON || '') === '0' || !(await cltDb(env))) return 0;

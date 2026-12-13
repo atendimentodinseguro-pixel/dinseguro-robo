@@ -4,7 +4,8 @@
 Chave `CLT_ON`: sem valor = só números de teste · `1` = todos · `0` = desliga. Estado na tabela D1 `clt`. Contadores `clt_novo`, `clt_consulta`, `clt_sem`, `clt_c6`, `clt_oferta`, `clt_of_fgts`, `clt_fim`.
 
 ## Quem entra
-- Conversa do **Zap Responder** com a etiqueta **"CLT"** (gatilho; o bot do Zap ou a atendente põe). Botmaker fica de fora.
+- **Botmaker** (é por onde os clientes CLT entram primeiro — Stefany 12/12 22:22): conversa com a tag **`clt_fila_atendimento`** (o bot do Botmaker põe). A nuvem pega na volta de 1 min, mesmo sem mensagem nova. No Botmaker não há etiqueta/card CLT: os encerramentos saem pela intenção `fechar_so`.
+- **Zap Responder**: conversa com a etiqueta **`clt_fila_atendimento`** (a antiga "CLT", renomeada em 12/12 22:22; mesmo id).
 - Aposentado/pensionista do INSS não passa pela consulta CLT (segue o fluxo INSS).
 - Enquanto o cliente está nos passos automáticos do CLT, o fluxo do INSS, o zelador e a rede de segurança (sem resposta) não mexem nele.
 
