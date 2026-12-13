@@ -367,3 +367,9 @@ Sem nome, telefone, CPF nem número de proposta de cliente: este repositório é
 - **No main, falta publicar (35f1080):** prévia da port no C6 para invalidez usa a taxa da ponderada em vez de 1,85 fixo (a prévia despachava caso que o C6 de verdade oferta).
 - Refin C6 gravado pelo robô às 00:14 com a nuvem marcando "não gravou" (tempo) → link lido à mão nas Observações e posto no refinjob como 'link' (sai às 8h).
 - Ponto em aberto: regra das 12 parcelas pagas para portar contrato da FACTA — a Stefany confirma na segunda.
+
+## 13/12 01:18 — conta 2
+- Publicada a nuvem 508807a (OK da Stefany às 01:09). É a e3c1a92, que a outra sessão publicou às 01:10, mais a regra B510. Conferida no ar às 01:17.
+- B510: o desfecho de LOAS sem margem marca o telefone por 30 dias (chave loas_<fone> no KV). A nuvem não consulta mais nenhum CPF desse telefone. O pedido CONSULTAR CPF do agente é recusado com o recado "não prometa". Fora do LOAS, o CONSULTAR CPF do agente passa pela trava do "desfecho já dado". A chave LOAS_TRAVA=0 desliga.
+- O telefone do cliente final 6905 foi marcado à mão como LOAS, a pedido da Stefany. Na madrugada o agente tinha prometido a esse cliente uma resposta "amanhã cedo" sobre outro CPF. Não haverá essa resposta: se ele escrever, recebe só o "não temos crédito para o seu caso".
+- O ramo deploy-loas (3425054) não foi usado e pode ser apagado.
