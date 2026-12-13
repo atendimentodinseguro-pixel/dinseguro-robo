@@ -4,7 +4,7 @@ process.env.TZ = 'America/Sao_Paulo';
 import { DatabaseSync } from 'node:sqlite';
 import fs from 'node:fs';
 const SRC = new URL('./worker.js', import.meta.url).pathname;
-const src = fs.readFileSync(SRC, 'utf8').replace('export default {', 'const WORKER8 = {') + '\nexport { aumCalc, aumOfereceSem, aumTrata, aumRelogio, aumLe, aumAgenda, aumAtivo, cltAtivo, ncEhAum, AUM_TX, AUM_SIM, AUM_NAO, AUM_ET_LINK, AUM_ET_D };\n';
+const src = fs.readFileSync(SRC, 'utf8').replace('export default {', 'const WORKER8 = {') + '\nexport { aumBonus, AUM_BONUS_TX, AUM_TX_AMBOS, aumCalc, aumOfereceSem, aumTrata, aumRelogio, aumLe, aumAgenda, aumAtivo, cltAtivo, ncEhAum, AUM_TX, AUM_SIM, AUM_NAO, AUM_ET_LINK, AUM_ET_D };\n';
 const tmp = '/tmp/worker_aum_teste.mjs'; fs.writeFileSync(tmp, src);
 const W = await import(tmp);
 let ok = 0, er = 0; const T = (nome, cond, info) => { if (cond) { ok++; } else { er++; console.log('ERRO:', nome, info === undefined ? '' : JSON.stringify(info).slice(0, 500)); } };
@@ -86,6 +86,22 @@ T('A07 texto B507', /conferi aqui: hoje a sua margem para empréstimo novo está
   const A = w.est(); T('F01 pago → oferta agendada para 3 h depois, sem mensagem agora', A && A.st === 'agenda' && w.M.msgs.length === 0 && A.prox - Date.now() > 2.9 * 3600000, A); }
 /* ---------- Quali recusou a digitação → agente (B508: sem FACTA) ---------- */
 { const w = mundo({ op: { status: 'failed', error: { message: 'Cliente sem margem' } } }); await W.aumOfereceSem(w.env, w.x, w.f); await W.aumTrata(w.env, FONE, 'sim', {}); const A = w.est(); T('G01 Quali recusou → agente, não tenta FACTA', A.st === 'agente' && w.M.sims.every(s => s.banco === 'qualibank'), { st: A.st, sims: w.M.sims.map(s => s.banco) }); }
+
+/* ---------- BÔNUS do aumento para quem tem margem (B509) ---------- */
+{ const Pde = (w, o) => Object.assign({ fone: FONE, fEnvio: FONE, sid: 'sess', conv: 'c'.repeat(24), nome: 'Maria Teste', nm: 'Maria', cpf: '12345678909', banco: 'FACTA', lib: '20.000,00', libMax: '20.000,00', parc: '500,00', esp: '41', idade: 68, ficha: { nome: 'MARIA DA SILVA', nascimento: '10/05/1958', beneficio: '1234567890', ddb: '01/02/2010', renda: 1621 }, conta: w.f.conta }, o || {});
+  let w = mundo(); let ok1 = await W.aumBonus(w.env, Pde(w), 1, null); let A = w.est();
+  T('H01 bônus 1 (aceitou a simulação, FACTA) → sai o texto do bônus com o valor do banco', ok1 === true && w.M.msgs.length === 1 && /^🎁 \*E tem um bônus pra você, Maria:\*/.test(w.M.msgs[0]) && /cerca de R\$ 1\.850,71/.test(w.M.msgs[0]) && /Responde \*SIM\*/.test(w.M.msgs[0]), w.M.msgs);
+  T('H02 bônus 1: estado oferta, SIM = só o aumento', A && A.st === 'oferta' && A.origem === 'bonus1' && A.ambos === 0 && A.bonus === 1, A);
+  T('H03 simulou o aumento na Quali tabela 617', w.M.sims.length === 1 && w.M.sims[0].body.margin_type === 'increase' && w.M.sims[0].body.table_id === 617);
+  await W.aumTrata(w.env, FONE, 'sim', {}); A = w.est(); T('H04 SIM ao bônus 1 → digita o aumento e manda o link', w.M.digs.length === 1 && A.st === 'link' && w.M.msgs.some(m => /preparando a sua pré-proposta do aumento/.test(m)), { st: A.st, msgs: w.M.msgs.map(m => m.slice(0, 50)) });
+  T('H05 outro bônus no mesmo telefone em 7 dias → não sai', (await W.aumBonus(w.env, Pde(w), 3, null)) === false);
+  w = mundo(); T('H06 proposta normal na Qualibank → sem bônus', (await W.aumBonus(w.env, Pde(w, { banco: 'QUALIBANK' }), 1, null)) === false && !w.M.msgs.length && !w.M.sims.length);
+  w = mundo(); T('H07 invalidez → sem bônus (B508)', (await W.aumBonus(w.env, Pde(w, { esp: '32' }), 1, null)) === false && !w.M.msgs.length);
+  w = mundo(); T('H08 AUM_BONUS = 0 desliga', (await W.aumBonus(Object.assign({}, w.env, { AUM_BONUS: '0' }), Pde(w), 1, null)) === false && !w.M.msgs.length);
+  w = mundo(); await W.aumBonus(w.env, Pde(w), 2, null); A = w.est(); T('H09 bônus 2 (recebeu e não fechou) → texto com a simulação normal e "os dois"', /^Maria, sua simulação de \*R\$ 20\.000,00\* continua disponível/.test(w.M.msgs[0] || '') && /garanta os dois/.test(w.M.msgs[0] || '') && A.ambos === 1, w.M.msgs);
+  await W.aumTrata(w.env, FONE, 'Sim', {}); T('H10 SIM aos dois → mensagem das duas propostas e o aumento digitado', w.M.msgs.some(m => /suas \*duas\* propostas/.test(m)) && w.M.digs.length === 1, w.M.msgs.map(m => m.slice(0, 60)));
+  w = mundo(); await W.aumBonus(w.env, Pde(w, { lib: '20.000,00', libMax: '20.000,00', vPed: 30000 }), 3, null); T('H11 bônus 3 (pediu acima do máximo) → máximo e total com o bônus', /^Hoje o máximo é \*R\$ 20\.000,00\*, mas somando o \*bônus do aumento de salário\* dá para chegar a \*cerca de R\$ 21\.850,71\*/.test(w.M.msgs[0] || ''), w.M.msgs);
+  w = mundo(); await W.aumBonus(w.env, Pde(w), 1, null); await W.aumTrata(w.env, FONE, 'qual a taxa?', {}); T('H12 bônus: outra pergunta segue o fluxo normal (não chama o agente do aumento)', w.est().st === 'oferta'); }
 
 console.log('teste_aum: ' + ok + ' certos · ' + er + ' errados');
 process.exit(er ? 1 : 0);
