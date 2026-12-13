@@ -147,7 +147,7 @@
 | B502 | ⭐⭐ Janela aberta no Botmaker: a mensagem vai pelo Botmaker, não pelo WhatsApp Web (11/12) | 00-GERAIS, 07, 10 |
 | B503 | ⭐⭐ Proposta com conta errada e não assinada: cancelar (só C6) e redigitar sem esperar a Stefany (11/12) | 00-GERAIS, 05, 14 |
 | B504 | ⛔⛔ 13 empréstimos ativos no extrato (sem contar cartão) = limite atingido → só refin ou portabilidade, mesmo com margem (12/12) | 11, 04, 13 |
-| B505 | ⛔⛔ Sem busca de CPF pelo telefone para simular; vale o CPF dos históricos das duas plataformas (12/12) | 02, 04 |
+| B505 | ⛔⛔ Sem busca de CPF pelo telefone para simular; vale o CPF dos históricos das duas plataformas e o do contato do Zap vindo da base de disparo (12/12) | 02, 04 |
 | B098 | - **Oferta de concorrente** ("parcela reduz depois", "cartão consignado aprovado") → alert… | 04 |
 | B099 | - **Cartão consignado pedido** → está suspenso pelo INSS; avisamos quando liberar. ⛔ Nunca… | 04 |
 | B100 | - **Quer valor acima da margem** → oferecer somar com familiar e empréstimo com veículo em… | 04 |
