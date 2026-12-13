@@ -344,3 +344,10 @@ Sem nome, telefone, CPF nem número de proposta de cliente: este repositório é
 - Bônus B509: (1) junto do aceite da simulação; (2) quem recebeu a simulação há 2 h a 3 dias e não fechou, só das 8h às 21h, até 3 por volta do relógio; (3) quem pediu valor acima do máximo. Nos casos 2 e 3, o SIM do cliente vale para as duas propostas. Só sai quando a proposta normal não é na Qualibank, e no máximo 1 bônus por telefone a cada 7 dias. Chaves: AUM_BONUS=0 desliga tudo, AUM_BONUS2=0 desliga só o caso 2. Testes no teste_aum.mjs (H01 a H12).
 - No aumTrata, as origens bonus1, bonus2 e bonus3 se comportam como a origem 'com': fora o SIM e o NÃO, a conversa segue o fluxo normal.
 - Ainda não visto com cliente real. O caso 2 começa às 8h de 13/12.
+
+## 12/12 23:35 — conta 2 (sessão do aumento): oferta do aumento sem 01 I e sem encerrar
+- Stefany 23:23 (foto, cliente final 9526, Botmaker): a oferta do aumento saiu, mas a nuvem pôs a 01 I — no Botmaker a 01 I é a intenção `fechar_sem_margem`, que fecha a conversa. "Agora não vai fazer isso mais."
+- Correção (main d63b224): com a oferta do aumento NÃO vai etiqueta de sem margem nem encerramento (Zap: card em Simulação; Botmaker: nada). O texto da oferta ("aumento do salário do INSS") não conta mais como sem margem nas varreduras (DESF_RE, SEMM_RE1687 da faxina do Botmaker, pedido parado), que antes fechariam a conversa.
+- **Publicada às 23:34:44 aplicando só essa correção em cima do que estava no ar** (versão 85ead40b da outra sessão, publicada 23:29, 4160 linhas → 4161). Conferido: conteúdo no ar = o montado, batida 23:34:59, sem falha nova.
+- ⚠ O editor do painel guardou um rascunho antigo meu e reclamou "content of the file is newer": quem publicar pelo editor, confira as linhas antes de Implantar. ⚠ A área de transferência do computador é compartilhada: numa tentativa a colagem trouxe um texto de outra sessão no lugar do código — conferir o nº de linhas antes de Implantar.
+- Cliente 9526: a oferta continua valendo (tabela aum, passo oferta). A tag 01 I dele no Botmaker ficou (a API não tira tag); se ele responder SIM, a nuvem segue.
