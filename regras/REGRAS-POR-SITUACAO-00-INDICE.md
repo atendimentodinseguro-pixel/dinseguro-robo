@@ -151,6 +151,7 @@
 | B506 | ⛔⛔ Extrato com margem abaixo de R$ 25 = nada de empréstimo novo, mesmo que a consulta mostre margem; agente manda EXTRATO MARGEM mesmo sem CPF; sem margem → aumento de salário (12/12) | 11, 04 |
 | B507 | ⭐⭐ Texto padrão da oferta do aumento de salário (versão "direta"); valor e parcela = os do banco (12/12) | 04 |
 | B508 | ⛔⛔ Aumento de salário por enquanto só na Qualibank: invalidez e pensão abaixo de 45 anos ficam fora até a FACTA soltar as tabelas de aumento (12/12) | 04 |
+| B509 | ⭐⭐ Bônus do aumento para quem tem margem: no aceite da simulação, para quem recebeu e não fechou, e para quem pediu acima do máximo (12/12) | 04 |
 | B098 | - **Oferta de concorrente** ("parcela reduz depois", "cartão consignado aprovado") → alert… | 04 |
 | B099 | - **Cartão consignado pedido** → está suspenso pelo INSS; avisamos quando liberar. ⛔ Nunca… | 04 |
 | B100 | - **Quer valor acima da margem** → oferecer somar com familiar e empréstimo com veículo em… | 04 |
