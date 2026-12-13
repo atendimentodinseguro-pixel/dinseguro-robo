@@ -4,7 +4,7 @@ process.env.TZ = 'America/Sao_Paulo';
 import { DatabaseSync } from 'node:sqlite';
 import fs from 'node:fs';
 const SRC = new URL('./worker.js', import.meta.url).pathname;
-const src = fs.readFileSync(SRC, 'utf8').replace('export default {', 'const WORKER8 = {') + '\nexport { cltInfo, cltDecide, cltFgtsInfo, cltMeses, cltIdade, cltTrata, cltRelogio, cltLe, cltAtivo, CLT_TX, CLT_ET, CLT_ET_I, CLT_ET_N, CLT_ET_R, CLT_ET_A, CLT_ST };\n';
+const src = fs.readFileSync(SRC, 'utf8').replace('export default {', 'const WORKER8 = {') + '\nexport { cltTrataBm, cltInfo, cltDecide, cltFgtsInfo, cltMeses, cltIdade, cltTrata, cltRelogio, cltLe, cltAtivo, CLT_TX, CLT_ET, CLT_ET_I, CLT_ET_N, CLT_ET_R, CLT_ET_A, CLT_ST };\n';
 const tmp = '/tmp/worker_clt_teste.mjs'; fs.writeFileSync(tmp, src);
 const W = await import(tmp);
 let ok = 0, er = 0; const T = (nome, cond, info) => { if (cond) { ok++; } else { er++; console.log('ERRO:', nome, info === undefined ? '' : JSON.stringify(info).slice(0, 400)); } };
@@ -54,13 +54,14 @@ T('F05 passo a passo com os nomes dos bancos', /Facta Financeira/.test(W.CLT_TX.
 /* ---------- fluxo de ponta a ponta com mundo de mentira ---------- */
 function mundo(opt = {}) {
   const db = new DatabaseSync(':memory:'); db.exec('CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT, exp INTEGER)');
-  const M = { msgs: [], imgs: [], etq: [], cards: [], enc: 0, sims: [], notas: 0, ag: 0, labels: opt.labels || [W.CLT_ET], ex: opt.ex || {} };
+  const M = { msgs: [], imgs: [], etq: [], cards: [], enc: 0, sims: [], notas: 0, ag: 0, labels: opt.labels || [W.CLT_ET], ex: opt.ex || {}, bmTags: opt.bmTags || ['clt_fila_atendimento'], bmMsgs: [], intents: [], bmGets: 0 };
   const kv = new Map();
-  const env = Object.assign({ ZR_API_KEY: 'x', NC_TOKEN: 'y', CLT_ON: '1', TESTE_FONES: '5500000000000', AG_URL: '', KV: { async get(k) { return kv.has(k) ? kv.get(k) : null; }, async put(k, v) { kv.set(k, v); }, async delete(k) { kv.delete(k); } },
+  const env = Object.assign({ ZR_API_KEY: 'x', NC_TOKEN: 'y', BM_TOKEN: 'b', CLT_ON: '1', TESTE_FONES: '5500000000000', AG_URL: '', KV: { async get(k) { return kv.has(k) ? kv.get(k) : null; }, async put(k, v) { kv.set(k, v); }, async delete(k) { kv.delete(k); } },
     DB: { prepare(sql) { let a = []; const o = { bind(...x) { a = x; return o; }, async first() { return db.prepare(sql).get(...a) ?? null; }, async run() { const r = db.prepare(sql).run(...a); return { meta: { changes: Number(r.changes) } }; }, async all() { return { results: db.prepare(sql).all(...a) }; } }; return o; } } }, opt.env || {});
   let nId = 0;
   globalThis.fetch = async (u, init = {}) => { u = String(u); const m = (init.method || 'GET').toUpperCase(); let body = null; try { body = init.body ? JSON.parse(init.body) : null; } catch (e) {}
     const R = (o, st = 200) => new Response(JSON.stringify(o), { status: st, headers: { 'content-type': 'application/json' } });
+    if (/api\.botmaker\.com/.test(u)) { if (/\/chats-actions\/send-messages/.test(u)) { for (const x of body.messages || []) { if (x.media) M.imgs.push(x.media.url); else M.msgs.push(String(x.text || '').replace(/\u2063/g, '').trim()); } return R({ ok: 1 }); } if (/trigger-intent/.test(u)) { M.intents.push(body.intentIdOrName); return R({ ok: 1 }); } if (/\/messages\?/.test(u)) return R({ items: M.bmMsgs }); if (/\/chats\//.test(u)) { M.bmGets++; return R({ chatId: 'H', tags: M.bmTags, firstName: 'Joana', lastUserMessageDatetime: new Date().toISOString() }); } return R({}); }
     if (/\/api\/v2\/conversations\/chatId\//.test(u)) return R({ conversation: { _id: 'c'.repeat(24), sessionId: 'sess', etiquetas: M.labels, stageId: '' } });
     if (/\/api\/v2\/conversations\/[0-9a-f]{24}\/messages/.test(u)) return R({ messages: [] });
     if (/\/api\/whatsapp\/message\//.test(u)) { if (body && body.type === 'image') M.imgs.push(body.url); else if (body) M.msgs.push(String(body.message || '').replace(/⁣/g, '').trim()); return R({ ok: 1 }); }
@@ -141,6 +142,22 @@ const o = (w, e) => ({ fone: e.chatId, fEnvio: e.chatId, sid: e.sessionId, conv:
   await w.volta(8); await W.cltRelogio(w.env);
   T('E7 10 min sem autorizar → vai para o C6', w.est().st === 'c6', w.est().st);
   T('E7 cliente no fluxo automático conta como ativo (zelador fica fora)', await W.cltAtivo(w.env, '5531900000001'));
+}
+{ // B1: Botmaker com a tag clt_fila_atendimento
+  const w = mundo({ ex: { 'presencabank-clt': presNoMargin, 'facta-clt': factaNoMargin, 'facta-fgts': fgtsFactaNaoAut, 'presencabank-fgts': fgtsPresPend } });
+  const h = 'ABCDEFGHIJKLMNOP1234', fo = '5531900000777'; const c = { chat: { chatId: h, contactId: fo }, firstName: 'Joana' };
+  let r = await W.cltTrataBm(w.env, c, h, fo, []);
+  T('B1 Botmaker: tag clt_fila_atendimento sem mensagem nova → pede o CPF', r === true && /CPF/.test(w.M.msgs[0] || '') && w.est().bm === 1, { r, m: w.M.msgs });
+  r = await W.cltTrataBm(w.env, c, h, fo, [{ from: 'user', creationTime: new Date().toISOString(), content: { text: '019.174.926-50' } }]);
+  T('B1 Botmaker: CPF → consulta', r === true && w.M.sims.length === 2 && w.est().st === 'cons', w.M.sims.length);
+  await w.volta(1); await W.cltRelogio(w.env);
+  T('B1 Botmaker: sem margem → mensagem padrão pela API do Botmaker', w.M.msgs.some(m => m.startsWith('Verificamos')) && w.est().st === 'fgts_of', w.M.msgs);
+  await W.cltTrataBm(w.env, c, h, fo, [{ from: 'user', creationTime: new Date().toISOString(), content: { text: 'FGTS' } }]);
+  T('B1 Botmaker: FGTS → imagem pela API do Botmaker + passo a passo', w.M.imgs.length === 1 && /fgts-autorizacao/.test(w.M.imgs[0]) && w.est().st === 'fgts_aut', { imgs: w.M.imgs, st: w.est().st });
+  await w.volta(31); await W.cltRelogio(w.env); await w.volta(31); await W.cltRelogio(w.env);
+  T('B1 Botmaker: não autorizou → encerra pela intenção fechar_so', w.est().st === 'fim' && w.M.intents.includes('fechar_so'), { st: w.est().st, it: w.M.intents });
+  const w2 = mundo({ bmTags: ['outra_tag'] }); const r2 = await W.cltTrataBm(w2.env, { chat: { chatId: 'ZZZZZZZZZZZZZZZZZZZZ', contactId: '5531900000778' } }, 'ZZZZZZZZZZZZZZZZZZZZ', '5531900000778', []);
+  T('B2 Botmaker sem a tag → fluxo normal', r2 === false && w2.M.msgs.length === 0, r2);
 }
 console.log(`CLT: ${ok} certos · ${er} errados`);
 process.exit(er ? 1 : 0);
