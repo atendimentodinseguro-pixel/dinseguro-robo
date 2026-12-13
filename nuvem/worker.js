@@ -3899,7 +3899,7 @@ let CLT_DBOK = 0; const CLT_NAO = new Map();   /* conversa sem a etiqueta CLT: n
 function cltLigado(env, fone) { const v = String(env.CLT_ON || ''); if (v === '0') return false; if (v === '1') return true; return String(env.TESTE_FONES || TESTE).split(',').map(f13).includes(f13(fone)); }
 async function cltDb(env) { if (!env.DB) return false; if (CLT_DBOK === env.DB) return true; try { await env.DB.prepare('CREATE TABLE IF NOT EXISTS clt (fone TEXT PRIMARY KEY, st TEXT, t INTEGER, v TEXT)').run(); CLT_DBOK = env.DB; return true; } catch (e) { return false; } }
 async function cltLe(env, fone) { if (!(await cltDb(env))) return null; try { const r = await env.DB.prepare('SELECT v FROM clt WHERE fone = ?1').bind(f13(fone)).first(); return r && r.v ? JSON.parse(r.v) : null; } catch (e) { return null; } }
-async function cltPoe(env, C) { if (!(await cltDb(env))) return; C.tMod = Date.now(); await env.DB.prepare('INSERT OR REPLACE INTO clt (fone, st, t, v) VALUES (?1, ?2, ?3, ?4)').bind(f13(C.fone), String(C.st), +C.prox || 0, JSON.stringify(C)).run(); }
+async function cltPoe(env, C) { if (!(await cltDb(env))) return; C.tMod = Date.now(); if (C.st === 'fim') { if (!C.tFim) C.tFim = C.tMod; } else delete C.tFim;   /* as 12 h contam do encerramento, não da última mensagem (13/12 10:47) */ await env.DB.prepare('INSERT OR REPLACE INTO clt (fone, st, t, v) VALUES (?1, ?2, ?3, ?4)').bind(f13(C.fone), String(C.st), +C.prox || 0, JSON.stringify(C)).run(); }
 /* cliente no fluxo CLT (para o zelador e a rede de segurança do INSS não mexerem) */
 async function cltAtivo(env, fone) { try { const C = await cltLe(env, fone); if (C && C.st && !['fim', 'agente'].includes(C.st)) return true; } catch (e) {} try { if (typeof aumAtivo === 'function' && await aumAtivo(env, fone)) return true; } catch (e) {} return false; }   /* + cliente no fluxo automático do AUMENTO (oferta, digitação, link): o zelador e a rede de segurança também não mexem */   /* só os passos automáticos (o zelador e a rede de segurança do INSS ficam de fora); oferta com o agente segue normal */
 const cltQuem = C => ({ sid: C.sid, conv: C.conv, fone: C.fone, fEnvio: C.fEnvio || C.fone });
@@ -4141,7 +4141,7 @@ async function cltTrata(env, ev, o) {
   const fone = o.fone; if (!cltLigado(env, fone)) return false; if (/^bm:/.test(String(o.sid || '')) && !o.bm) return false;
   if (!(await cltDb(env))) return false;
   let C = await cltLe(env, fone);
-  if (C && C.st === 'fim' && Date.now() - (+C.tMod || 0) > 12 * 3600000) C = null;   /* fluxo acabou há mais de 12 h: confere a etiqueta de novo */
+  if (C && C.st === 'fim' && Date.now() - (+C.tFim || +C.tMod || 0) > 12 * 3600000) C = null;   /* fluxo acabou há mais de 12 h: confere a etiqueta de novo */
   if (!C) {
     const k = f13(fone), m = CLT_NAO.get(k); if (m && Date.now() - m < 45000) return false;
     let c = null;
@@ -4157,6 +4157,8 @@ async function cltTrata(env, ev, o) {
   const tx = String((ev.message && ev.message.mensagem) || (ev.raw_message && ev.raw_message.content) || '').trim();
   const tipo = String((ev.message && ev.message.type) || 'text').toLowerCase();
   C.tCli = Date.now();
+  /* CPF novo depois do fluxo encerrado = pedido de nova consulta (teste da Stefany 13/12 10:47: o fluxo da véspera estava 'fim' e o CPF foi só para o agente, 4 vezes) */
+  if (C.st === 'fim') { const cpfN = typeof cpfSolto === 'function' ? cpfSolto(tx) : ''; if (cpfN) { const V = C; C = { fone: V.fone, fEnvio: V.fEnvio, sid: V.sid, conv: V.conv, nome: V.nome, nm: V.nm, st: 'cpf', t0: Date.now(), tCpf: Date.now() }; if (V.bm) { C.bm = 1; C.h = V.h; } await cntMais(env, 'clt_novo'); await cltLog(env, C, 'CPF novo depois do fluxo encerrado → nova consulta'); } }
   if (C.st === 'novo' || C.st === 'cpf') {
     const cpf = typeof cpfSolto === 'function' ? cpfSolto(tx) : (cpfOk(tx.replace(/\D/g, '')) ? tx.replace(/\D/g, '') : '');
     if (cpf) { C.cpf = cpf; await cltCard(env, C, 'cons'); if (cltNoite(env, horaBR())) { await cltManda(env, C, CLT_TX.noite(C.nm)); C.st = 'noite'; C.prox = cltProx730(Date.now()); await cltLog(env, C, 'CPF recebido à noite (Dataprev fechado das 22h às 6h) → consulta às 7h30'); await cntMais(env, 'clt_noite'); await cltPoe(env, C); return true; } if (!C.bm) await cltManda(env, C, CLT_TX.cons()); await cltConsulta(env, C); await cltPoe(env, C); return true; }   /* Botmaker: o bot dele já responde 'Estou consultando seu crédito…' (teste da Stefany 12/12 22:38: saíram as duas) */
@@ -4192,14 +4194,14 @@ async function cltTrata(env, ev, o) {
   }
   if (C.st === 'dig') { if (tx && !cortesia(tx)) await cltAgente(env, C, 'A nuvem está digitando o contrato do cliente CLT agora (FACTA) e ele escreveu: "' + tx.slice(0, 200) + '". Responda curto que o contrato está sendo preparado; NÃO digite (a nuvem manda o link em instantes).'); await cltPoe(env, C); return true; }
   /* oferta com o agente, ou fluxo encerrado há menos de 12 h: a mensagem vai para o agente com o contexto CLT (o fluxo do INSS não roda para este cliente) */
-  if (C.st === 'agente' || C.st === 'fim') { if (tx && !cortesia(tx)) await cltAgente(env, C, (C.st === 'agente' ? 'Cliente com oferta ' + ((C.oferta || {}).produto === 'fgts' ? 'de FGTS' : 'CLT') + ' no ' + (CLT_NOME[(C.oferta || {}).banco] || '?') + ' (' + cltResumoOf((((C.oferta || {}).sims) || []).map(s => ({ released_amount: s.v, installment_amount: s.p, term: s.n, table_name: s.t }))) + ')' + (C.dig && C.dig.prop ? ' · proposta FACTA nº ' + C.dig.prop + ' DIGITADA PELA NUVEM, link de assinatura já enviado (não digite de novo)' : '') : 'Cliente CLT cujo fluxo a nuvem encerrou (' + ((C.hist || []).slice(-1)[0] || '') + ')') + ' escreveu: "' + tx.slice(0, 200) + '" (' + tipo + '). Siga o atendimento.'); await cltPoe(env, C); return true; }
+  if (C.st === 'agente' || C.st === 'fim') { if (tx && !cortesia(tx)) await cltAgente(env, C, (C.st === 'agente' ? 'Cliente com oferta ' + ((C.oferta || {}).produto === 'fgts' ? 'de FGTS' : 'CLT') + ' no ' + (CLT_NOME[(C.oferta || {}).banco] || '?') + ' (' + cltResumoOf((((C.oferta || {}).sims) || []).map(s => ({ released_amount: s.v, installment_amount: s.p, term: s.n, table_name: s.t }))) + ')' + (C.dig && C.dig.prop ? ' · proposta FACTA nº ' + C.dig.prop + ' DIGITADA PELA NUVEM, link de assinatura já enviado (não digite de novo)' : '') : 'Cliente CLT cujo fluxo a nuvem encerrou (' + ((C.hist || []).filter(x => !/^\d\d:\d\d agente chamado/.test(String(x))).slice(-1)[0] || '') + ')') + ' escreveu: "' + tx.slice(0, 200) + '" (' + tipo + '). Siga o atendimento.'); await cltPoe(env, C); return true; }
   return false;
 }
 /* Botmaker: chamado pela volta de 1 min (bmTrataChat) para cada conversa com mensagem nova — e também sem mensagem nova, para quem acabou de receber a tag (o bot do Botmaker põe a tag depois da escolha do cliente). Devolve true quando o fluxo CLT cuidou. */
 const CLT_BMTAG = new Map();
 async function cltTrataBm(env, c, h, fone, novos) {
   if (!cltLigado(env, fone) || !(await cltDb(env))) return false;
-  let C = await cltLe(env, fone); if (C && C.st === 'fim' && Date.now() - (+C.tMod || 0) > 12 * 3600000) C = null;
+  let C = await cltLe(env, fone); if (C && C.st === 'fim' && Date.now() - (+C.tFim || +C.tMod || 0) > 12 * 3600000) C = null;
   if (C && !C.bm) return false;   /* fluxo CLT da conversa do Zap */
   let tags = Array.isArray(c && c.tags) ? c.tags : null;
   if (!C) { const mm = CLT_BMTAG.get(h); if (!tags && mm && Date.now() - mm.t < 45000) tags = mm.tags; if (!tags) { const g = await bmApi(env, 'GET', '/chats/' + h); tags = ((g && g.j && g.j.tags) || []); CLT_BMTAG.set(h, { t: Date.now(), tags }); if (CLT_BMTAG.size > 3000) CLT_BMTAG.clear(); } if (!tags.some(t => String(t).toLowerCase() === CLT_TAG_BM)) return false; }
