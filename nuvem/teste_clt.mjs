@@ -76,7 +76,7 @@ function mundo(opt = {}) {
     return R({});
   };
   const ev = (txt, tipo = 'text') => ({ type: 'message_received', author: { type: 'usuario' }, chatId: '5531900000001', sessionId: 'sess', conversationId: 'c'.repeat(24), contactName: 'Joana Teste', message: { type: tipo, mensagem: txt } });
-  const volta = async min => { db.prepare("UPDATE clt SET t = t - ?1, v = json_set(v, '$.tCons', json_extract(v, '$.tCons') - ?1, '$.tC6', json_extract(v, '$.tC6') - ?1, '$.tFgtsOf', json_extract(v, '$.tFgtsOf') - ?1, '$.tFgtsAut', json_extract(v, '$.tFgtsAut') - ?1, '$.tCpf', json_extract(v, '$.tCpf') - ?1, '$.tOf', json_extract(v, '$.tOf') - ?1, '$.tPix', json_extract(v, '$.tPix') - ?1, '$.dig.tSim', json_extract(v, '$.dig.tSim') - ?1, '$.dig.tDig', json_extract(v, '$.dig.tDig') - ?1)").run(min * 60000); };
+  const volta = async min => { db.prepare("UPDATE clt SET t = t - ?1, v = json_set(v, '$.tCons', json_extract(v, '$.tCons') - ?1, '$.tC6', json_extract(v, '$.tC6') - ?1, '$.tFgtsOf', json_extract(v, '$.tFgtsOf') - ?1, '$.tFgtsAut', json_extract(v, '$.tFgtsAut') - ?1, '$.tCpf', json_extract(v, '$.tCpf') - ?1, '$.tOf', json_extract(v, '$.tOf') - ?1, '$.tAgF', json_extract(v, '$.tAgF') - ?1, '$.tPix', json_extract(v, '$.tPix') - ?1, '$.dig.tSim', json_extract(v, '$.dig.tSim') - ?1, '$.dig.tDig', json_extract(v, '$.dig.tDig') - ?1)").run(min * 60000); };
   const est = () => { const r = db.prepare('SELECT v FROM clt').get(); return r ? JSON.parse(r.v) : null; };
   return { M, env, db, ev, volta, est };
 }
@@ -265,6 +265,15 @@ const presOk = presPolitica;
   T('R1 depois de encerrado, mensagem comum vai ao agente', w.est().st === 'fim' && w.M.sims.length === s0, w.est().st);
   e = Object.assign(w.ev('019.174.926-50'), { chatId: '5531900000221' }); await W.cltTrata(w.env, e, o(w, e));
   T('R1 CPF novo depois de encerrado → consulta de novo', w.est().st === 'cons' && w.M.sims.length > s0 && w.est().cpf === '01917492650', { st: w.est().st, n: w.M.sims.length - s0 });
+}
+{ // R2: várias mensagens depois de encerrado → 1 chamada do agente em 2 min
+  const w = mundo({ ex: { 'presencabank-clt': presNoMargin, 'facta-clt': factaNoMargin } });
+  let e = Object.assign(w.ev('52998224725'), { chatId: '5531900000222' }); await W.cltTrata(w.env, e, o(w, e)); await w.volta(1); await W.cltRelogio(w.env);
+  w.db.prepare("UPDATE clt SET st = 'fim', v = json_set(v, '$.st', 'fim', '$.prox', 0)").run(); const nAg = () => (w.est().hist || []).filter(x => /agente chamado/.test(x)).length; const a0 = nAg();
+  for (const t of ['oi', 'quero saber do empréstimo', 'alô?']) { e = Object.assign(w.ev(t), { chatId: '5531900000222' }); await W.cltTrata(w.env, e, o(w, e)); }
+  T('R2 3 mensagens seguidas depois de encerrado → agente chamado 1 vez', nAg() - a0 === 1, nAg() - a0);
+  await w.volta(3); e = Object.assign(w.ev('e aí?'), { chatId: '5531900000222' }); await W.cltTrata(w.env, e, o(w, e));
+  T('R2 depois de 2 min chama de novo', nAg() - a0 === 2, nAg() - a0);
 }
 { // P11: conta em banco que a FACTA não aceita → agente
   const w = mundo({ env: { CLT_DIG: '1' }, ex: { 'presencabank-clt': presOk, 'facta-clt': oferta(5000, 200, 48) } });
