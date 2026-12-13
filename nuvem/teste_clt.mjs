@@ -361,5 +361,17 @@ const presOk = presPolitica;
   for (let k = 0; k < 2; k++) { if (k) w.db.prepare('DELETE FROM clt').run(); let e = w.ev('Oi'); await W.cltTrata(w.env, e, o(w, e)); e = w.ev('019.174.926-50'); await W.cltTrata(w.env, e, o(w, e)); await w.volta(1); await W.cltRelogio(w.env); }
   T('L2 chave desligada: o pedido dos dados repetido fica travado', w.M.msgs.filter(m => /^Para prosseguir com a operação/.test(m)).length === 1, w.M.msgs.map(m => m.slice(0, 30)));
 }
+{ // R3–R6: CPF de novo depois da oferta (teste 13/12 13:47: o bot recomeçou e o CPF foi ao agente)
+  const ini = async (env) => { const w = mundo({ env: env || {}, ex: { 'presencabank-clt': oferta(11143.58, 819.68, 36), 'facta-clt': factaAut1mes } }); let e = w.ev('Oi'); await W.cltTrata(w.env, e, o(w, e)); e = w.ev('019.174.926-50'); await W.cltTrata(w.env, e, o(w, e)); await w.volta(1); await W.cltRelogio(w.env); return w; };
+  const nOf = w => w.M.msgs.filter(m => /^Encontramos um valor/.test(m)).length, nDad = w => w.M.msgs.filter(m => /^Para prosseguir com a operação/.test(m)).length, nAg = w => (w.est().hist || []).filter(x => /agente chamado/.test(x)).length;
+  let w = await ini(); let e = w.ev('Sim\n01917492650'); await W.cltTrata(w.env, e, o(w, e));
+  T('R3 mesmo CPF em "of" → reenvia oferta + dados, sem agente', nOf(w) === 2 && nDad(w) === 2 && w.est().st === 'of' && nAg(w) === 0, { st: w.est().st, h: w.est().hist });
+  w = await ini(); e = w.ev('quanto fica com juros?'); await W.cltTrata(w.env, e, o(w, e)); e = w.ev('01917492650'); await W.cltTrata(w.env, e, o(w, e));
+  T('R4 depois de ir ao agente (sem ter mandado os dados), mesmo CPF → reenvia o modelo e volta a "of"', nOf(w) === 2 && nDad(w) === 2 && w.est().st === 'of', { st: w.est().st });
+  w = await ini(); const s0 = w.M.sims.length; e = w.ev('529.982.247-25'); await W.cltTrata(w.env, e, o(w, e));
+  T('R5 CPF diferente depois da oferta → consulta nova', w.M.sims.length === s0 + 2 && w.est().st === 'cons' && w.est().cpf === '52998224725', { st: w.est().st, s: w.M.sims.length - s0 });
+  w = await ini({ CLT_CPFRE: '0' }); e = w.ev('01917492650'); await W.cltTrata(w.env, e, o(w, e));
+  T('R6 chave CLT_CPFRE=0 → como antes (agente)', nOf(w) === 1 && w.est().st === 'agente', { st: w.est().st });
+}
 console.log(`CLT: ${ok} certos · ${er} errados`);
 process.exit(er ? 1 : 0);
