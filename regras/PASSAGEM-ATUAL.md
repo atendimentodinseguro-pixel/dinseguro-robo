@@ -397,3 +397,8 @@ Sem nome, telefone, CPF nem número de proposta de cliente: este repositório é
 - Stefany 09:55: cliente de 78 anos (fone final 2768) recebeu oferta de aumento e não podia. Registro dela na tabela `aum` posto em 'fim' (não digita mesmo se responder SIM).
 - Correção na nuvem (aumCalc): idade acima de 73 fica fora do aumento (74–76 só C6 faz; acima de 76 nenhum banco). Env `AUM_IDADE_MAX` troca o limite. Testes teste_aum 53/0; teste_f2 igual à base.
 - Commit 10723dd na main; implantado no ar 13/12 10:00 (por cima do código vivo, conferido igual ao patch; batida ok, 0 falhas).
+
+## 13/12 10:16 — conta 2: SEMM_TOQUES + SEMM_TRAVA no ar
+- **SEMM_TOQUES:** oferta do sem margem (troca, renovação, aumento junto ou sozinho) sem resposta → 1 h lembrete curto · 3 h aviso de encerramento com a porta aberta (F2_TENC) + conversa fechada. Só 8h–21h; respondeu/escolheu → para. Antes não havia toque nenhum nessa oferta. SEMM_TOQUES = 0 desliga. Os lembretes dos LINKS depois do aceite (40 min, 9h, 15h) não mudaram.
+- **SEMM_TRAVA:** 1 oferta do sem margem por telefone a cada 30 min (kv semmlk:<fone>, INSERT atômico) — caso real 10:02: a consulta rodou 2 vezes e o cliente recebeu a oferta completa com o aumento e, logo depois, outra só da troca.
+- Deploy montado em cima do que estava no ar (a outra sessão tinha publicado algo diferente do main) + só estas 2 mudanças.
