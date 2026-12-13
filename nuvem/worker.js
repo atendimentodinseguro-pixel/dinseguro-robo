@@ -3792,7 +3792,8 @@ const CLT_TX = {
   /* FASE 2 (12/12 23:30, para a Stefany aprovar antes de ligar CLT_DIG): oferta curta, sem nome de banco nem termo técnico (regra 33) */
   of: (nm, d, fgts) => 'Boa notícia' + (nm ? ', ' + nm : '') + '! 🎉 ' + (fgts ? 'A *antecipação do seu FGTS* foi aprovada:\n\n💰 *' + cltBrl(d.v) + '* na sua conta\n✅ Sem parcela no salário: o valor sai do seu saque-aniversário' : 'O seu *crédito do trabalhador* foi aprovado:\n\n💰 *' + cltBrl(d.v) + '* na sua conta\n📅 *' + d.n + ' parcelas de ' + cltBrl(d.p) + '*, descontadas direto no salário') + '\n\nQuer contratar? Responda *SIM* que eu já preparo o contrato para você assinar pelo celular 📲',
   /* Stefany 12/12 23:34: 'Pix não dá, tem que ser igual INSS, pedir dados bancários' → texto da resposta rápida bancos_aceitos */
-  conta: () => 'Em qual destes bancos você já tem conta? 👇\n\n🏦 *Bancos físicos:* Caixa, Bradesco, Santander, Itaú, Banco do Brasil ou outro banco físico\n\n📱 *Bancos digitais:* Nubank, Banco PAN ou Banco C6\n\nMe manda o nome do banco, a agência e o número da conta, e se é corrente ou poupança 🙏',
+  /* Stefany 13/12 00:03–00:11: 'era 08 para conta' — texto da resposta rápida 08 (Botmaker) */
+  conta: () => 'Para *terminar seu pedido*, preciso só saber *qual é a conta onde o dinheiro vai cair*.\n\n 🔒 Não pedimos senha\n 🔒 Não cobramos nada antes\n 🔒 O dinheiro entra só na sua conta\n\n\n> Pode me mandar, por favor:\n> Banco:\n> Agência:\n> Conta:\n> Dígito:\n> Conta corrente ou poupança:\n\nPode ser enviado texto, foto ou print com as informações.',
   link: link => 'Pronto! Seu contrato está prontinho para assinar 👇\n' + link + '\n\nÉ só abrir o link, conferir os dados e seguir os passos (leva uns 2 minutinhos). Qualquer dúvida, estou aqui 🙏'
 };
 /* Stefany 12/12 22:55: 'CLT tem que constar no Dataprev. O Dataprev só fornece informações até as 22 horas… acho que volta às 6 da manhã'. Das 22h às 6h a nuvem guarda o CPF e consulta às 7h30 (o resultado sai a partir das 8h). CLT_NOITE = 0 desliga. */
@@ -4090,9 +4091,9 @@ async function cltTrata(env, ev, o) {
   }
   if (C.st === 'conta') {
     const K = cltContaTx(tx); if (K) return cltContaRecebe(env, C, K, tx);
-    if (cortesia(tx) || !tx) { await cltPoe(env, C); return true; }
+    if (cortesia(tx) || (!tx && tipo === 'text')) { await cltPoe(env, C); return true; }   /* foto/print da conta (o texto da 08 aceita) → agente lê e digita */
     const D = C.dig || {}; C.st = 'agente'; C.prox = 0; await cltPoe(env, C);
-    await cltAgente(env, C, 'TAREFA DA NUVEM: o cliente ACEITOU ' + (D.produto === 'fgts' ? 'o FGTS' : 'o crédito do trabalhador') + ' (FACTA ' + cltBrl(D.v) + (D.produto === 'fgts' ? '' : ' em ' + D.n + 'x de ' + cltBrl(D.p)) + '), a nuvem pediu a conta (bancos_aceitos) e ele respondeu: "' + tx.slice(0, 200) + '" (' + tipo + ') — a nuvem não conseguiu ler banco, agência e conta. Consiga a conta completa do titular (banco aceito pela FACTA: lista em CLT-ROTEIROS-BANCOS) e digite pelo conector: simular de novo na FACTA para pegar o offer_token, product_id ' + (D.produto === 'fgts' ? '7, covenant_id 100000' : '13, covenant_id 54451') + '. Mande o link.'); return true;
+    await cltAgente(env, C, 'TAREFA DA NUVEM: o cliente ACEITOU ' + (D.produto === 'fgts' ? 'o FGTS' : 'o crédito do trabalhador') + ' (FACTA ' + cltBrl(D.v) + (D.produto === 'fgts' ? '' : ' em ' + D.n + 'x de ' + cltBrl(D.p)) + '), a nuvem pediu a conta (bancos_aceitos) e ele respondeu: "' + tx.slice(0, 200) + '" (' + tipo + ') — a nuvem não conseguiu ler banco, agência e conta. Se for FOTO ou PRINT, leia a conta na imagem. Consiga a conta completa do titular (banco aceito pela FACTA: lista em CLT-ROTEIROS-BANCOS) e digite pelo conector: simular de novo na FACTA para pegar o offer_token, product_id ' + (D.produto === 'fgts' ? '7, covenant_id 100000' : '13, covenant_id 54451') + '. Mande o link.'); return true;
   }
   if (C.st === 'dig') { if (tx && !cortesia(tx)) await cltAgente(env, C, 'A nuvem está digitando o contrato do cliente CLT agora (FACTA) e ele escreveu: "' + tx.slice(0, 200) + '". Responda curto que o contrato está sendo preparado; NÃO digite (a nuvem manda o link em instantes).'); await cltPoe(env, C); return true; }
   /* oferta com o agente, ou fluxo encerrado há menos de 12 h: a mensagem vai para o agente com o contexto CLT (o fluxo do INSS não roda para este cliente) */
