@@ -271,3 +271,10 @@ Sem nome, telefone, CPF nem número de proposta de cliente: este repositório é
 ## 12/12 19:58 — conta 2
 - Publicado: robô 17.31 (main bb11367; inclui a 17.30) e nuvem 94743df (regra B505: sem busca de CPF pelo telefone para simular). A nuvem foi conferida no ar às 19:57; o robô se atualiza sozinho em até 15 min. Ainda não visto com cliente real.
 - Cliente final 3720: o Quali aceitou o documento (sem recusa), mas o status agora é "Aguardando Averbação — Margem consignável excedida". Avisei a Stefany.
+
+## 12/12 21:28 — conta 2: CRÉDITO DO TRABALHADOR (CLT) + FGTS NA NUVEM, NO AR PARA TODOS
+- Stefany 21:05: "pode implantar para rodar para o cliente na nuvem". Publicado às 21:23 o `main` 6c35664 (worker 3805 linhas; conferido: diferença 251, `cltTrata` presente, `const TESTE = ` 1 vez, meio e fim iguais ao arquivo) e às 21:27 a variável `CLT_ON = 1` (todos). `CLT_ON = 0` desliga.
+- Fluxo: `regras/CLT-FGTS-FLUXO-NUVEM.md`; bancos: `regras/CLT-ROTEIROS-BANCOS.md`. Gatilho = etiqueta "CLT" no Zap (etiquetas 04 A/I/D/F/N/R e funil "Vendas CLT e FGTS" criados às 20:57). Imagem do FGTS: `midia/fgts-autorizacao.jpg` (jsDelivr @60c8a57, conferida).
+- Testes: `nuvem/teste_clt.mjs` 42·0; `teste_f2.mjs` 1482·18 (igual ao main de antes).
+- Fase 1: a nuvem consulta, decide, manda o link de selfie do C6, faz toda a parte do FGTS e encerra; a DIGITAÇÃO (CLT e FGTS) é do agente pelo conector do New Corban, com a oferta no chamado. Fase 2 (não feita): a nuvem digitar sozinha.
+- ⚠ Ainda NÃO visto com cliente real. Quem põe a etiqueta CLT (bot do Zap ou atendente) ainda não foi confirmado pela Stefany. Conferir o 1º cliente: tabela D1 `clt` e o log `f2` ("CLT:").
