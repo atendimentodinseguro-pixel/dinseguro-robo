@@ -4,7 +4,7 @@ process.env.TZ = 'America/Sao_Paulo';
 import { DatabaseSync } from 'node:sqlite';
 import fs from 'node:fs';
 const SRC = new URL('./worker.js', import.meta.url).pathname;
-const src = fs.readFileSync(SRC, 'utf8').replace('export default {', 'const WORKER8 = {') + '\nexport { cltTrataBm, cltInfo, cltDecide, cltFgtsInfo, cltMeses, cltIdade, cltTrata, cltRelogio, cltLe, cltAtivo, CLT_TX, CLT_ET, CLT_ET_I, CLT_ET_N, CLT_ET_R, CLT_ET_A, CLT_ST };\n';
+const src = fs.readFileSync(SRC, 'utf8').replace('export default {', 'const WORKER8 = {') + '\nexport { cltTrataBm, cltInfo, cltDecide, cltFgtsInfo, cltMeses, cltIdade, cltTrata, cltRelogio, cltLe, cltAtivo, CLT_TX, CLT_ET, CLT_ET_I, CLT_ET_N, CLT_ET_R, CLT_ET_A, CLT_ST, agTxt };\n';
 const tmp = '/tmp/worker_clt_teste.mjs'; fs.writeFileSync(tmp, src);
 const W = await import(tmp);
 let ok = 0, er = 0; const T = (nome, cond, info) => { if (cond) { ok++; } else { er++; console.log('ERRO:', nome, info === undefined ? '' : JSON.stringify(info).slice(0, 400)); } };
@@ -385,6 +385,12 @@ const presOk = presPolitica;
   T('Q3 CLT_TOQAG=0 → como antes: vai para "agente" e não tem toque', w.est().st === 'agente' && nToq(w) === 0, { st: w.est().st, n: nToq(w) });
   w = await ini({ CLT_TOQAG: '0' }); e = w.ev('qual a taxa de juros?'); await W.cltTrata(w.env, e, o(w, e)); w.env.CLT_TOQAG = '1'; await w.volta(5); e = w.ev('e o prazo?'); await W.cltTrata(w.env, e, o(w, e));
   T('Q4 quem já estava em "agente" com a oferta aberta volta para "of" na próxima mensagem', w.est().st === 'of' && w.est().prox > Date.now(), { st: w.est().st });
+}
+{ // PC: padrão de cadastro vai uma vez no fim do texto ao agente (antes da linha "Sessão:"), em todos os produtos (Stefany 13/12 18:19)
+  const t = W.agTxt({}, 'Cliente precisa de gente: X · motivo: digitar\nSessão: ag123');
+  T('PC1 texto ao agente leva o padrão (mãe NAO INFORMADO, número 00, bairro do CEP) e "Sessão:" continua por último', /NUNCA peça ao cliente nome da mãe/.test(t) && /Número da casa que não tem → 00/.test(t) && /\nSessão: ag123$/.test(t), t.slice(-120));
+  T('PC2 AG_CADPAD=0 desliga', !/PADRÃO DE CADASTRO/.test(W.agTxt({ AG_CADPAD: '0' }, 'Cliente precisa de gente: X')));
+  T('PC3 aviso que não é de cliente (falhas) não leva o padrão', !/PADRÃO DE CADASTRO/.test(W.agTxt({}, 'FALHAS NOVAS NA NUVEM: 2')));
 }
 console.log(`CLT: ${ok} certos · ${er} errados`);
 process.exit(er ? 1 : 0);

@@ -112,3 +112,11 @@ Nome = primeiro nome OFICIAL, sempre (B470 revogada em 05/12 20:14: nada de troc
 - Falar teto/valor máximo do cliente sem o CPF consultado [B455].
 
 - ⛔⛔ **TODO CHAMADO DA NUVEM TERMINA COM MENSAGEM AO CLIENTE OU COM NOTA** (regra B486, Stefany 10/12 15:36 — 15 clientes ficaram o dia sem tratativa porque o agente foi chamado de manhã e não deixou nada): toque do link ("FOLLOW-UP DO LINK"), "ACOMPANHAMENTO DO DIA", "LINK PRONTO E NÃO ENVIADO", "CLIENTE SEM RESPOSTA", "PROMESSA NÃO CUMPRIDA". Mandou → ótimo. Não cabe mandar → grave a nota dizendo por quê. Sem mensagem e sem nota em 20 min a nuvem chama de novo ("2ª CHAMADA") e depois avisa a Stefany. Motivo começando com **"JANELA FECHADA"** = a janela de 24 h do Zap fechou: mande pelo WhatsApp Web (`PEDIDO À NUVEM: ROBO: mandar pelo WhatsApp Web a mensagem …`). "LINK PRONTO E NÃO ENVIADO" = o robô digitou e o link não saiu: `listar_propostas` pelo CPF, `ver_proposta`, e mande 1 linha curta + o `formalization_link`; nunca proposta nova.
+
+## PADRÃO DE CADASTRO — TODOS OS PRODUTOS (Stefany 02/12 20:14 e 13/12 18:19)
+- NUNCA pedir ao cliente: nome da mãe, número da casa, bairro, cidade ou UF.
+- Nome da mãe que não tem → **NAO INFORMADO**.
+- Número da casa que não tem → **00**.
+- Bairro, cidade e UF saem do CEP; o que o CEP não trouxer → **NAO INFORMADO**.
+- Do endereço, só o CEP é pedido. Com CEP e conta na mão, DIGITAR — não segurar a proposta por esses campos.
+- Vale para INSS, CLT, FGTS, aumento, portabilidade e refin. A nuvem manda este padrão no fim de toda tarefa do agente (AG_CADPAD=0 desliga) e a própria nuvem digita com 00 / NAO INFORMADO.
