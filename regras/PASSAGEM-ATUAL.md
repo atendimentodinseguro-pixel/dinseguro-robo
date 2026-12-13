@@ -330,3 +330,9 @@ Sem nome, telefone, CPF nem número de proposta de cliente: este repositório é
 - **No ar (deploy-nc-saldo 44cdff0 = no ar 623b2b5 + só isto):** saldo da portabilidade = FullConsig (prova pelo valor) → **New Corban** (consulta da tela, nunca IN100; só quando o FullConsig não fecha; guarda 6 h por CPF em kv ncc:<cpf>) → Multicorban → **prova pela quitação** do FullConsig. Taxa PADRÃO do New Corban (rate_fallback) é ignorada; PORT_SALDO_NC_PAD = 1 passa a usar (aguarda decisão da Stefany). PORT_SALDO_NC = 0 desliga a consulta; PORT_SALDO_QUIT = 0 desliga a quitação.
 - **SEMM_PREPARA**: kv semm_rever com `apos` (hora de mandar) → antes da hora só confere e anota (R.prev), guarda a lista (R.lista); na hora refaz a oferta e manda só a quem enquadrar. Ligado para 13/12 às 8h com os sem margem do Botmaker de 12/12 17:55–23:59: 4 enquadraram no preparo.
 - O teste da consulta pela nuvem (ncWebTeste) mostrou: chave da API → 401; acesso de tela → 200 com o cliente e os contratos.
+
+## 12/12 23:25 — conta 2
+- Publicada a nuvem ef100b2 (OK da Stefany 23:19). Ela tem tudo o que estava no ar (deploy-nc-saldo, inclusive o SEMM_PREPARA), mais o BÔNUS DO AUMENTO (regra B509) e o ajuste da nota "só anotado" (aumAnota). Conferida no ar às 23:24.
+- Bônus B509: (1) junto do aceite da simulação; (2) quem recebeu a simulação há 2 h a 3 dias e não fechou, só das 8h às 21h, até 3 por volta do relógio; (3) quem pediu valor acima do máximo. Nos casos 2 e 3, o SIM do cliente vale para as duas propostas. Só sai quando a proposta normal não é na Qualibank, e no máximo 1 bônus por telefone a cada 7 dias. Chaves: AUM_BONUS=0 desliga tudo, AUM_BONUS2=0 desliga só o caso 2. Testes no teste_aum.mjs (H01 a H12).
+- No aumTrata, as origens bonus1, bonus2 e bonus3 se comportam como a origem 'com': fora o SIM e o NÃO, a conversa segue o fluxo normal.
+- Ainda não visto com cliente real. O caso 2 começa às 8h de 13/12.
