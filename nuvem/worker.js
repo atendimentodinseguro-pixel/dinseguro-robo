@@ -3931,7 +3931,8 @@ function cltInfo(ex) {
   o.term = /^(completed|failed)$/.test(String(ex.status || ''));
   const R = ex.result || {}, E = ex.error || {}, M = ex.metadata || {};
   o.link = String(((M.authorization || {}).link) || (((R.metadata || {}).authorization || {}).client_action || {}).link || '');
-  o.sims = (R.simulations || []).filter(s => s && s.status === 'success' && s.offer_token && +s.released_amount > 0).sort((a, b) => +b.released_amount - +a.released_amount);
+  /* a Presença manda a parcela em 'installment' (FACTA e C6: 'installment_amount') — teste da Stefany 13/12 11:19 saiu 'Valor parcela: R$ 0,00'. Tabela não habilitada no New Corban ('available_not_enabled') fica por último e é avisada na nota */
+  o.sims = (R.simulations || []).filter(s => s && s.status === 'success' && s.offer_token && +s.released_amount > 0).map(s => Object.assign({}, s, { installment_amount: +(s.installment_amount != null ? s.installment_amount : (s.installment != null ? s.installment : 0)) || 0, naoHab: s.eligibility === 'available_not_enabled' ? 1 : 0 })).sort((a, b) => (a.naoHab - b.naoHab) || (+b.released_amount - +a.released_amount));
   o.ok = o.term && o.sims.length > 0;
   o.aut = R.flag === 'pending_authorization';
   o.code = String(E.code || R.flag || ''); o.motivo = String(E.bank_message || E.message || (R.message || '') || '').slice(0, 300);
@@ -3998,8 +3999,9 @@ const cltMes1 = ag => CLT_MESES[(new Date(ag - 3 * 3600000).getUTCMonth() + 2) %
 const cltAmanha = (ag, hh, mm) => { const d = new Date(ag - 3 * 3600000); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + 1, hh, mm) + 3 * 3600000; };
 /* OFERTA NO MODELO CLT (13/12): a NUVEM manda as 2 mensagens (oferta + pedido de endereço e conta) para qualquer banco. Dados chegando: FACTA com CLT_DIG ligado → a nuvem digita; senão → agente digita com os dados. Sem resposta → toques do INSS novo. CLT_MODELO = 0 volta ao antigo (agente apresenta) */
 async function cltOfModelo(env, C, banco, sims, produto) {
-  const fg = produto === 'fgts', s = (sims || []).slice().sort((a, b) => (+b.released_amount || 0) - (+a.released_amount || 0))[0];
-  C.dig = { banco, produto, v: +s.released_amount, p: +s.installment_amount, n: +s.term, tok: String(s.offer_token || ''), tab: String(s.table_name || '').slice(0, 60), tSim: Date.now() };
+  const fg = produto === 'fgts', s = (sims || []).slice().sort((a, b) => ((a.naoHab || 0) - (b.naoHab || 0)) || ((+b.released_amount || 0) - (+a.released_amount || 0)))[0];
+  if (!fg && !(+(s.installment_amount != null ? s.installment_amount : s.installment) > 0)) { await cltLog(env, C, 'oferta sem valor de parcela → agente apresenta'); return cltOfertaAg(env, C, banco, sims, produto); }
+  C.dig = { banco, produto, v: +s.released_amount, p: +(s.installment_amount != null ? s.installment_amount : s.installment) || 0, n: +s.term, tok: String(s.offer_token || ''), tab: String(s.table_name || '').slice(0, 60), naoHab: s.naoHab ? 1 : 0, tSim: Date.now() };
   C.oferta = { banco, produto, sims: (sims || []).slice(0, 4).map(x => ({ v: +x.released_amount, p: +x.installment_amount, n: +x.term, t: String(x.table_name || '').slice(0, 60) })) };
   const ok = await cltManda(env, C, CLT_TX.ofM(C.dig, CLT_NOME[banco] || banco, fg, cltMes1(Date.now())));
   if (!ok) { await cltLog(env, C, 'a oferta (modelo CLT) não saiu → agente'); return cltOfertaAg(env, C, banco, sims, produto); }
@@ -4008,7 +4010,7 @@ async function cltOfModelo(env, C, banco, sims, produto) {
   await cltEtq(env, C, [CLT_ET_A]); await cltCard(env, C, 'sim'); await cntMais(env, fg ? 'clt_of_fgts' : 'clt_oferta');
   const modo = cltDigModo(env, C), dig = banco === 'facta' && !!C.dig.tok && modo === 'liga';
   if (banco === 'facta' && C.dig.tok && modo === 'anota') { try { await cltLog(env, C, 'FASE 2 (só anota): com CLT_DIG ligado a nuvem digitaria sozinha na FACTA quando o cliente mandar a conta'); await cntMais(env, 'clt_dig_anota'); } catch (e) {} }
-  await cltNota(env, C, (fg ? 'FGTS' : 'CLT') + ' com oferta no ' + (CLT_NOME[banco] || banco) + ': ' + cltResumoOf(sims) + '. A NUVEM mandou a oferta de ' + cltBrl(C.dig.v) + ' (modelo CLT) e o pedido de endereço + conta. ' + (dig ? 'Chegando a conta, a nuvem digita sozinha.' : 'Chegando os dados, o agente digita.'));
+  await cltNota(env, C, (fg ? 'FGTS' : 'CLT') + ' com oferta no ' + (CLT_NOME[banco] || banco) + ': ' + cltResumoOf(sims) + '. A NUVEM mandou a oferta de ' + cltBrl(C.dig.v) + ' (modelo CLT) e o pedido de endereço + conta. ' + (s.naoHab ? '⚠ TABELA NÃO HABILITADA no New Corban (' + String(s.table_name || '').slice(0, 50) + '): liberar em Tabelas / Comissões antes de digitar. ' : '') + (dig ? 'Chegando a conta, a nuvem digita sozinha.' : 'Chegando os dados, o agente digita.'));
   await cltLog(env, C, 'oferta (modelo CLT) enviada: ' + (CLT_NOME[banco] || banco) + ' ' + cltBrl(C.dig.v) + (fg ? '' : ' em ' + C.dig.n + 'x de ' + cltBrl(C.dig.p)) + ' + pedido dos dados'); await cltPoe(env, C);
 }
 async function cltOferta(env, C, banco, sims, produto) {

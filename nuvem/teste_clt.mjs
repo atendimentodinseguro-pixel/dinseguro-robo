@@ -284,6 +284,13 @@ const presOk = presPolitica;
   await w.volta(3); e = Object.assign(w.ev('e aí?'), { chatId: '5531900000222' }); await W.cltTrata(w.env, e, o(w, e));
   T('R2 depois de 2 min chama de novo', nAg() - a0 === 2, nAg() - a0);
 }
+{ // M1: Presença manda a parcela em 'installment' e a tabela pode vir não habilitada (teste 13/12 11:19)
+  const presOf = { status: 'completed', result: { flag: 'success', simulations: [{ status: 'success', offer_token: 'tkP', released_amount: 11143.58, installment: 819.68, term: 36, table_name: '11967 Privado CLT 36x', eligibility: 'available_not_enabled' }, { status: 'success', offer_token: 'tkP2', released_amount: 9572.91, installment: 819.68, term: 24, table_name: '11968 Privado CLT 24x', eligibility: 'available_not_enabled' }] } };
+  const w = mundo({ ex: { 'presencabank-clt': presOf, 'facta-clt': factaNoMargin } });
+  let e = Object.assign(w.ev('52998224725'), { chatId: '5531900000231' }); await W.cltTrata(w.env, e, o(w, e)); await w.volta(1); await W.cltRelogio(w.env);
+  const of = w.M.msgs.find(m => /^Encontramos um valor/.test(m)) || '';
+  T('M1 parcela da Presença (installment) aparece certa', /Valor parcela: R\$ 819,68/.test(of) && /Valor liberado: R\$ 11\.143,58/.test(of) && /Banco: Presença/.test(of), of);
+}
 { // P11: conta em banco que a FACTA não aceita → agente
   const w = mundo({ env: { CLT_DIG: '1' }, ex: { 'presencabank-clt': presOk, 'facta-clt': oferta(5000, 200, 48) } });
   let e = Object.assign(w.ev('52998224725'), { chatId: '5531900000211' }); await W.cltTrata(w.env, e, o(w, e)); await w.volta(1); await W.cltRelogio(w.env);
