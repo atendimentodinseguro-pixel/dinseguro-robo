@@ -4,7 +4,7 @@ process.env.TZ = 'America/Sao_Paulo';
 import { DatabaseSync } from 'node:sqlite';
 import fs from 'node:fs';
 const SRC = new URL('./worker.js', import.meta.url).pathname;
-const src = fs.readFileSync(SRC, 'utf8').replace('export default {', 'const WORKER8 = {') + '\nexport { aumBonus, AUM_BONUS_TX, AUM_TX_AMBOS, aumCalc, aumOfereceSem, aumTrata, aumRelogio, aumLe, aumAgenda, aumAtivo, cltAtivo, ncEhAum, AUM_TX, AUM_SIM, AUM_NAO, AUM_ET_LINK, AUM_ET_D };\n';
+const src = fs.readFileSync(SRC, 'utf8').replace('export default {', 'const WORKER8 = {') + '\nexport { aumOfereceP, aumBonus, AUM_BONUS_TX, AUM_TX_AMBOS, aumCalc, aumOfereceSem, aumTrata, aumRelogio, aumLe, aumAgenda, aumAtivo, cltAtivo, ncEhAum, AUM_TX, AUM_SIM, AUM_NAO, AUM_ET_LINK, AUM_ET_D };\n';
 const tmp = '/tmp/worker_aum_teste.mjs'; fs.writeFileSync(tmp, src);
 const W = await import(tmp);
 let ok = 0, er = 0; const T = (nome, cond, info) => { if (cond) { ok++; } else { er++; console.log('ERRO:', nome, info === undefined ? '' : JSON.stringify(info).slice(0, 500)); } };
@@ -102,6 +102,17 @@ T('A07 texto B507', /conferi aqui: hoje a sua margem para empréstimo novo está
   await W.aumTrata(w.env, FONE, 'Sim', {}); T('H10 SIM aos dois → mensagem das duas propostas e o aumento digitado', w.M.msgs.some(m => /suas \*duas\* propostas/.test(m)) && w.M.digs.length === 1, w.M.msgs.map(m => m.slice(0, 60)));
   w = mundo(); await W.aumBonus(w.env, Pde(w, { lib: '20.000,00', libMax: '20.000,00', vPed: 30000 }), 3, null); T('H11 bônus 3 (pediu acima do máximo) → máximo e total com o bônus', /^Hoje o máximo é \*R\$ 20\.000,00\*, mas somando o \*bônus do aumento de salário\* dá para chegar a \*cerca de R\$ 21\.850,71\*/.test(w.M.msgs[0] || ''), w.M.msgs);
   w = mundo(); await W.aumBonus(w.env, Pde(w), 1, null); await W.aumTrata(w.env, FONE, 'qual a taxa?', {}); T('H12 bônus: outra pergunta segue o fluxo normal (não chama o agente do aumento)', w.est().st === 'oferta'); }
+
+/* ---------- sem margem depois da consulta (extrato / flash) → oferta (Stefany 13/12 01:27) ---------- */
+{ const w = mundo(); const P = { fone: FONE, fEnvio: FONE, sid: 'sess', conv: 'c'.repeat(24), nm: 'Ezequiel', cpf: '12345678909', esp: '41', idade: 66, ficha: { nome: 'EZEQUIEL', nascimento: '13/09/1960', beneficio: '1234567890', renda: 1621, ddb: '17/09/2025' }, conta: w.f.conta };
+  const r = await W.aumOfereceP(w.env, P, 0, 'sem margem pelo extrato'); const A = w.est();
+  T('H01 extrato sem margem → oferta B507 com valor do banco', r === true && A && A.st === 'oferta' && A.origem === 'sem' && w.M.msgs.length === 1 && /R\$ 1\.850,71/.test(w.M.msgs[0]) && w.M.enc === 0 && w.M.etq.length === 0, { r, st: A && A.st, msgs: w.M.msgs, etq: w.M.etq });
+  const r2 = await W.aumOfereceP(w.env, P, 0, 'sem margem pela consulta flash'); T('H02 não oferece duas vezes', r2 === false && w.M.msgs.length === 1);
+  const r3 = await W.aumTrata(w.env, FONE, 'sim', {}); T('H03 SIM depois da oferta do extrato → digita', r3 === true && w.M.digs.length === 1, w.M.digs.length); }
+{ const w = mundo({ sim: semOferta }); const P = { fone: FONE, fEnvio: FONE, sid: 'sess', conv: 'c'.repeat(24), nm: 'Ana', cpf: '12345678909', esp: '41', idade: 66, ficha: { nome: 'ANA', nascimento: '13/09/1960', beneficio: '1234567890', renda: 1621 } };
+  T('H04 banco sem oferta → devolve false (sem margem de sempre)', await W.aumOfereceP(w.env, P, 0, 'extrato') === false && w.M.msgs.length === 0); }
+{ const w = mundo(); const P = { fone: FONE, sid: 'sess', cpf: '12345678909', esp: '32', idade: 50, ficha: { renda: 1621, ddb: '01/01/2020' } };
+  T('H05 invalidez → não oferece', await W.aumOfereceP(w.env, P, 0, 'extrato') === false && w.M.sims.length === 0); }
 
 console.log('teste_aum: ' + ok + ' certos · ' + er + ' errados');
 process.exit(er ? 1 : 0);
