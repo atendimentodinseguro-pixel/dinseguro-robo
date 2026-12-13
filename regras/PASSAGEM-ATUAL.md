@@ -301,3 +301,8 @@ Sem nome, telefone, CPF nem número de proposta de cliente: este repositório é
 - O texto padrão da oferta do aumento está na regra B507.
 - Simulação de teste do aumento na FACTA (cliente final 1851): R$ 1.850,71 em 108x de R$ 42 a 1,85%. Só vieram tabelas comuns, nenhuma de aumento, e nenhuma foi cadastrada.
 - Cliente final 4281: a FACTA 125217643 vai ser recusada pelo próprio banco (FACTA vence sozinha). Não entra no aumento (invalidez). No retorno de 13/12 de manhã, olhar só refin e portabilidade.
+
+## 12/12 22:50 — conta 2: CLT no Botmaker, correção do 1º teste da Stefany
+- Teste dela 22:38 (Botmaker, número de teste final 6187, CPF de teste): o bot pediu o CPF, a nuvem pegou e consultou; a Presença não respondeu em 4 min, a FACTA recusou o telefone (já usado em outro CPF), o C6 voltou "Resposta do banco em formato inesperado" e a nuvem tratou como reprovado → mandou a mensagem padrão do FGTS às 22:44. Também saiu "consultando" duas vezes (o do bot do Botmaker e o da nuvem).
+- Correção (10b0748 no main): no Botmaker a nuvem não manda o pedido de CPF nem o "consultando" (o bot dele já manda); C6 com erro técnico tenta de novo até 2x. teste_clt 50·0.
+- PUBLICADA 22:49 por cima da versão que estava no ar às 22:34 (de outra sessão, com a rota /nc_tok): peguei o código do ar pela própria Cloudflare e apliquei só as 3 trocas desta correção (cada uma achada 1 vez). Conferido: diferença 251, `c6Tent` e `nc_tok` presentes, `const TESTE = ` 1 vez. ⚠ A versão no ar NÃO é igual a nenhum commit do GitHub (a de 22:34 já não batia com deploy-nctok nem deploy-nctok-patch); quem publicar de novo deve partir do main e conferir.
