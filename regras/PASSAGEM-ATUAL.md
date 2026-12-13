@@ -291,3 +291,13 @@ Sem nome, telefone, CPF nem número de proposta de cliente: este repositório é
 - Publicado às 22:29 o ramo `deploy-clt-bm` (27eef45) = versão que estava no ar (`deploy-ncteste` 68fbc6e, com o teste da consulta do New Corban) + o CLT do Botmaker (d895e21, também no main). Conferido: diferença 251, `cltTrataBm` e `NC_WEB_TESTE` presentes, `const TESTE = ` 1 vez, meio e fim iguais, `CLT_ON = 1`. A quitação (7464908) continua FORA do ar.
 - No Botmaker: a nuvem pega a conversa com a tag na volta de 1 min (mesmo sem mensagem nova), manda texto e a imagem pela API do Botmaker, não põe etiqueta/card (não há intenção CLT) e encerra pela intenção `fechar_so`. Teste `teste_clt.mjs` 48·0.
 - ⚠ Ainda não visto com cliente real.
+
+## 12/12 22:40 — conta 2
+- Regra B508 (Stefany 22:36): por enquanto o aumento de salário é só na Qualibank. Invalidez e pensão abaixo de 45 anos ficam fora até a FACTA soltar as tabelas de aumento. A nuvem já está ajustada no main (commit 30ec86f, chave AUM_FACTA=1 volta a FACTA). A mudança só troca o texto da anotação e entra no ar com a próxima publicação do main.
+- O texto padrão da oferta do aumento está na regra B507.
+- Simulação de teste do aumento na FACTA (cliente final 1851): R$ 1.850,71 em 108x de R$ 42 a 1,85
+## 12/12 22:40 — conta 2
+- Regra B508 (Stefany 22:36): por enquanto o aumento de salário é só na Qualibank. Invalidez e pensão abaixo de 45 anos ficam fora até a FACTA soltar as tabelas de aumento. A nuvem já está ajustada no main (commit 30ec86f, chave AUM_FACTA=1 volta a FACTA). A mudança só troca o texto da anotação e entra no ar com a próxima publicação do main.
+- O texto padrão da oferta do aumento está na regra B507.
+- Simulação de teste do aumento na FACTA (cliente final 1851): R$ 1.850,71 em 108x de R$ 42 a 1,85%. Só vieram tabelas comuns, nenhuma de aumento, e nenhuma foi cadastrada.
+- Cliente final 4281: a FACTA 125217643 vai ser recusada pelo próprio banco (FACTA vence sozinha). Não entra no aumento (invalidez). No retorno de 13/12 de manhã, olhar só refin e portabilidade.
