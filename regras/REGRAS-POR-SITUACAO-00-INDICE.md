@@ -155,6 +155,7 @@
 | B510 | ⛔⛔ LOAS não fazemos: desfecho de LOAS sem margem trava o telefone 30 dias; agente não pede CONSULTAR CPF nem promete retorno (13/12) | 03, 02 |
 | B511 | ⛔⛔ Troca que falhou no banco → avisa o cliente e oferece o aumento na hora se ele está esperando (escreveu nas últimas 3 h); sem aumento → agente avisa (13/12) | 13 |
 | B512 | ⛔⛔ Margem negativa no sistema = sem margem para empréstimo novo (troca, renovação e aumento podem); extrato com margem vale mais (13/12) | 11, 04 |
+| B513 | ⛔⛔ Cobrança de desbloqueio/anuência pelo WhatsApp Web: 3 dias a partir do dia em que a proposta entrou na fase; proposta antiga não recebe (13/12) | 07 |
 | B098 | - **Oferta de concorrente** ("parcela reduz depois", "cartão consignado aprovado") → alert… | 04 |
 | B099 | - **Cartão consignado pedido** → está suspenso pelo INSS; avisamos quando liberar. ⛔ Nunca… | 04 |
 | B100 | - **Quer valor acima da margem** → oferecer somar com familiar e empréstimo com veículo em… | 04 |
