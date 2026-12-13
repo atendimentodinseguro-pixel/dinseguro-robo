@@ -1552,6 +1552,7 @@ const numL = v => +String(v || '').replace(/\./g, '').replace(',', '.') || 0;
   const S = W.portSaldo(cQ, null); T('SALDO prova pela QUITAÇÃO: contrato de refin (valor = troco antigo) com a taxa do FullConsig batendo a quitação → calcula na taxa dele', S.ok && S.fonte === 'FullConsig (prova pela quitação)' && S.taxa === 1.81 && S.n === 89 && Math.abs(S.saldo - 52274.51) / 52274.51 < 0.01, JSON.stringify(S));
   const S2 = W.portSaldo(Object.assign({}, cQ, { quitacao: 60000 }), null); T('SALDO quitação a mais de 2% → continua sem calcular', !S2.ok, JSON.stringify(S2));
   const S3 = W.portSaldo(cQ, null, null, { quit: false }); T('PORT_SALDO_QUIT = 0 → sem a prova pela quitação', !S3.ok); }
+{ const P2 = fs.readFileSync(new URL('./port.js', import.meta.url), 'utf8'); T('C6 TABELA ESPECIAL só para contrato da FACTA (935), Pine (643) e QI (329): fora da conta antes do banco, fora das ofertas, e pede a Normal quando o C6 devolve só a Esp; PORT_C6_ESP_BANCOS muda', /f === 'ESP' && semEspC6 \? null/.test(P2) && /semEspC6 && \(portFam\(s\.nome\) === 'ESP'/.test(P2) && /Esp barrada → pede a Normal ao C6/.test(P2) && /PORT_C6_ESP_BANCOS \|\| '935,643,329'/.test(P2)); }
 { console.log('SEM MARGEM, MAS COM TROCA (12/12 18:03)');
   const W2 = fs.readFileSync(new URL('./worker.js', import.meta.url), 'utf8');
   const t1 = W.portTextosOferta('JOAO TESTE', [{ n: 1, tipo: 'port', valor: 4300, parcela: 210.5, prazo: 108, origem: 'do Bradesco', contrato: 'X' }]);
