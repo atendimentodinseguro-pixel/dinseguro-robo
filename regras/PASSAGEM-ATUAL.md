@@ -320,3 +320,7 @@ Sem nome, telefone, CPF nem número de proposta de cliente: este repositório é
 - Propostas de aumento ficam fora das conferências da proposta normal (vigia de assinatura, "já tem proposta", adotar proposta aberta, link aberto): `ncEhAum` (nome da tabela com "aumento").
 - Chaves: `AUM_ON` = 0 desliga tudo ('teste' = só números de teste); `AUM_COM` = 0 tira o com margem; `AUM_FACTA` = 1 volta a FACTA; `AUM_QTAB` troca a tabela da Quali. Testes: `nuvem/teste_aum.mjs` 30·0; teste_f2 igual ao main (AUM_ON=0 no teste antigo).
 - ⚠ Ainda NÃO visto com cliente real (de noite a oferta só sai para quem escrever). Conferir o 1º caso: log `f2` com "AUMENTO:" e tabela D1 `aum`.
+
+## 12/12 23:00 — conta 2: CLT, Dataprev à noite + reaplicada a correção do Botmaker
+- Stefany 22:55: a consulta CLT depende do Dataprev, que só responde até as 22h e volta por volta das 6h. Agora, CPF recebido das 22h às 6h: a nuvem avisa o cliente que consulta logo cedo e consulta às 7h30 (CLT_NOITE = 0 desliga). c1982ff no main.
+- ⚠ A publicação de outra sessão às 22:50 (deploy-aumento 0ec20c4) foi montada sobre a versão das 22:34 e APAGOU a minha correção das 22:49 (Botmaker sem duplicar e C6 com erro técnico). PUBLICADO às 22:59 o ramo `deploy-clt-noite` (623b2b5) = 0ec20c4 (conferido igual ao que estava no ar) + correção do Botmaker + Dataprev à noite. Conferido: diferença 251, `cltNoite` e `c6Tent` presentes, `const TESTE = ` 1 vez. Quem for publicar: partir de `deploy-clt-noite` (ou conferir que o main tem o CLT inteiro).
