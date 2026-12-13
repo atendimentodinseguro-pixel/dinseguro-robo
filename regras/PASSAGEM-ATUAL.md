@@ -283,3 +283,5 @@ Sem nome, telefone, CPF nem número de proposta de cliente: este repositório é
 - Publicada a nuvem 4021dc0 (regra B506, OK da Stefany 22:07). Ela agora lê o extrato do Zap em qualquer campo do arquivo (chave ZR_ARQ_FUNDO), guarda a margem que o agente leu antes do CPF (EXTR_SEMCPF) e anota o aumento de salário nos casos sem margem (AUM_ANOTA, só anota). Conferida no ar às 22:12.
 - ATENÇÃO, outra sessão: os commits 7464908 e b3f1bad (portabilidade e C6) estão no main mas NÃO estão no ar. Eles já incluem a 4021dc0, então podem ser publicados por cima.
 - Ainda não visto com cliente real: a leitura do extrato no Zap, porque o formato real da mensagem não foi conferido. Se a nuvem não achar o arquivo, o registro f2 mostra "EXTRATO: o cliente mandou … campos: …".
+
+- 12/12 22:20 — no ar (versão = main 4021dc0 + b3f1bad): tabela especial do C6 só para contrato da FACTA, Pine e QI (PORT_C6_ESP_BANCOS); Esp barrada pede a Normal. A prova pela quitação (7464908) está no main mas NÃO no ar (a Stefany quer a consulta do New Corban antes; a revisão dos sem margem fica para depois dela). Ramos deploy-* são só montagem de publicação.
