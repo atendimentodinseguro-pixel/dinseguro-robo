@@ -1148,7 +1148,7 @@ async function semmRever(env) { if (String(env.SEMM_REVER || '1') === '0' || !en
         if (!/^55\d{10,11}$/.test(fone)) m = 'sem telefone na conversa';
         else if (await f2Pega(env, fone)) m = 'já tem pedido na nuvem (não mexi)';
         else if (await naoMexe(env, fone)) m = 'não mexer';
-        else { const M = await bmMsgs(env, h, 8); const us = ((M && M.it) || []).filter(x => x && x.from === 'user'); const lu = Math.max(0, ...us.map(x => Date.parse(x.creationTime) || 0)); let cpf = ''; for (const x of us.slice().reverse()) { const t = bmTxt(x); const c1 = (String(t).match(/(^|\D)(\d{3}\.?\d{3}\.?\d{3}-?\d{2})(\D|$)/) || [])[2] || cpfSolto(t) || ''; if (c1 && cpfOk(c1)) { cpf = String(c1).replace(/\D/g, ''); break; } }
+        else { const M = await bmMsgs(env, h, 30); const us = ((M && M.it) || []).filter(x => x && x.from === 'user'); const lu = Math.max(0, ...us.map(x => Date.parse(x.creationTime) || 0)); let cpf = ''; for (const x of us.slice().reverse()) { const t = bmTxt(x); const c1 = (String(t).match(/(^|\D)(\d{3}\.?\d{3}\.?\d{3}-?\d{2})(\D|$)/) || [])[2] || cpfSolto(t) || ''; if (c1 && cpfOk(c1)) { cpf = String(c1).replace(/\D/g, ''); break; } }
           if (!cpf) m = 'CPF não achado na conversa';
           else if (!lu || ag - lu > 23 * 3600000) m = 'janela de 24 h fechada';
           else { const P9 = { st: 'sim', fone, fEnvio: fone, sid: 'bm:' + h, conv: 'bm:' + h, nome: nmC, teste: 0, cpf: cpf.padStart(11, '0'), nm: nmC, banco: '', parc: '0,00', lib: '0,00', marg: 0, esp: '', idade: '', temEmp: 1, semMargem: 1, revisto: 1, ficha: f2FichaDe(env, {}), conta: null, nuvemDigita: 0, prazo: '108', cliT: lu };
