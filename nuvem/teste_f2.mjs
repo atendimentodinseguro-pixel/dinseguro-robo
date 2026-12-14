@@ -2792,4 +2792,9 @@ const numL = v => +String(v || '').replace(/\./g, '').replace(',', '.') || 0;
   m = mundo({ env: Object.assign({ F2_AGCAR: '0' }, AG) }); await cli(m, FT, '529.982.247-25'); await cli(m, FT, 'quando começa a pagar?'); nota(m, 'PEDIDO À NUVEM: COM CARÊNCIA'); await W.agRelogio(m.env);
   T('B523 chave F2_AGCAR = 0 → não digita', dig(m).length === 0, dig(m).length);
 }
+{ console.log('B524 — 2 BENEFÍCIOS + OFERTA COMPLETA: o "1" da oferta não vira "os 2 benefícios" (Stefany 14/12 13:04)');
+  const roda = async (env, txt) => { const m = mundo({ env: env || {} }); const FO = '5511977776600'; const P = { st: 'sim', fone: FO, fEnvio: FO, sid: 's1', conv: 'c'.repeat(24), nm: 'Jose', cpf: '52998224725', banco: 'FACTA', lib: '6.000,00', parc: '137,33', prazo: 108, ben2: { nb: '9876543210', esp: '21', margem: 113.47 }, oferta: { itens: [{ tipo: 'margem', valor: 6000, parcela: 137.33, prazo: 108, banco: 'FACTA', n: 1 }, { tipo: 'port', valor: 3200, parcela: 130.02, prazo: 108, contrato: 'A', n: 2 }, { tipo: 'port', valor: 3900, parcela: 156.4, prazo: 108, contrato: 'B', n: 3 }] } }; await W.f2Poe(m.env, P); const io = { manda: async () => true, L: async () => {}, aviso: async () => {}, folga: 0 }; try { await W.f2Resposta(m.env, P, txt, io); } catch (e) {} const r = await m.linha(FO); return { P: r ? JSON.parse(r.v) : P, mem: P }; };
+  let o = await roda({}, '1'); T('B524 respondeu "1" à oferta (empréstimo novo) com 2 benefícios → NÃO marca "os 2 benefícios"', o.mem.b2Quer !== 'os 2' && JSON.stringify((o.mem.oferta || {}).quer) === '[1]', { b2: o.mem.b2Quer, q: (o.mem.oferta || {}).quer });
+  o = await roda({ F2_B2OFERTA: '0' }, '1'); T('B524 chave F2_B2OFERTA = 0 → volta ao de antes (marca os 2)', o.mem.b2Quer === 'os 2', o.mem.b2Quer);
+}
 console.log('\nRESULTADO:', ok, 'certos ·', ruim, 'errados'); process.exit(ruim ? 1 : 0);
