@@ -33,6 +33,8 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 ## 14/12 09:10 — PASSAGEM DESTE CHAT (conta 2, chat "refin C6 pela API / documento") → próxima conta
 Este chat ficou sem token e sem o Chrome. Tudo abaixo JÁ ESTÁ NO AR (conferido live = versão aplicada em cada publicação). Sem dado de cliente aqui; os clientes em aberto vão no texto que a Stefany cola.
 
+**PRIMEIRA COISA NA CONTA QUE ASSUME (Stefany 14/12 09:12: "sempre que mudamos deve ser alterado"):** trocar o agente da nuvem para a conta que está assumindo — Cloudflare → worker `dinseguro-zap` → Configurações → Variáveis → `AG_CONTA` = `2` (conta 2) ou `1` (Claude 1) → implantar. Conferir pela rota `ag_teste` (GET): `conta` e `primeira` têm que mostrar a conta nova. Conferir também que a tarefa "Agente da nuvem" dessa conta está ligada (seção 5 abaixo).
+
 **Como este chat publicava (siga igual):** commit + push no `main` → gerar `tools/deploy/hunks-*.json` SÓ com o meu diff (outras sessões publicam também) → aba própria em dash.cloudflare.com → dinseguro-zap → editar → aplicar os hunks no conteúdo AO VIVO (`/content/v2`) → colar no editor (Ctrl+A, Ctrl+V; o colar demora ~60 s) → conferir nº de linhas → Implantar → conferir "linhas novas que faltam no ao vivo = 0". Implantar e mensagem a cliente só com o OK da Stefany na hora (o auto mode bloqueia sem ele). Testes: `node nuvem/teste_f2.mjs` (~1557 certos; os ~18 errados são os de horário de sempre: S18 S21 S27 S30 S31 S45 S58 LKM DOCRB "simulação igual").
 
 ### Publicado neste chat (13/12)
