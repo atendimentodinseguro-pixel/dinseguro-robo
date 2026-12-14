@@ -162,6 +162,7 @@
 | B517 | ⛔⛔ Abas do Chrome do atendimento: só o chat do ATENDIMENTO/NUVEM abre as abas fixas (Botmaker com robô, Zap, WhatsApp Web, Tarefas, C6, Daycoval, Multicorban, FullConsig, Quali, New Corban); os projetos API Presença, Facta CLT e NOVO INSS só abrem a própria aba e fecham no fim (14/12) | 10 |
 | B518 | ⛔⛔ Margem negativa ou extrapolada (extrato ou sistema): cada troca tem de baixar a parcela no valor do negativo; não dá → não oferece nem digita (INSS não libera); renovação com a mesma parcela fica fora (14/12) | 13 |
 | B519 | ⛔⛔ Na portabilidade a parcela da PORT não muda (todos os bancos); só o refin da port se ajusta (margem negativa, enquadramento). Taxa da portabilidade fora do limite = sem troca (14/12) | 13 |
+| B523 | ⛔⛔ Cliente fala em 90 dias / carência / 1ª parcela mais para frente → oferecer na hora a opção COM CARÊNCIA do mesmo banco (mesma parcela, valor menor, 1ª parcela no mês da carência); aceitou → digitar com carência e mandar link novo; antiga fica (14/12, caso Zap 14/12) | 04 |
 | B098 | - **Oferta de concorrente** ("parcela reduz depois", "cartão consignado aprovado") → alert… | 04 |
 | B099 | - **Cartão consignado pedido** → está suspenso pelo INSS; avisamos quando liberar. ⛔ Nunca… | 04 |
 | B100 | - **Quer valor acima da margem** → oferecer somar com familiar e empréstimo com veículo em… | 04 |

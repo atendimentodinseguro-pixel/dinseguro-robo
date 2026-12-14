@@ -214,3 +214,10 @@ Valor do bônus = o da Qualibank na simulação; régua do aumento de sempre (B5
 - **Sem margem nunca para quem está em andamento:** antes de mandar o sem margem (nuvem e robô), conferir se o cliente escolheu oferta (3 dias), tem aumento com link/assinado, troca em andamento ou proposta ativa no New Corban (30 dias). Tendo, NÃO manda o sem margem; a nuvem chama o agente. Chaves: nuvem `F1_SEMM_VIVO = 0`, robô GM `v1738_off = 1`.
 - **Agente sabe o que falta:** todo chamado do agente traz a situação de cada proposta do cliente no New Corban (assinada, esperando assinatura, paga, cancelada). O agente usa isso para dizer qual link falta; não pede print ao cliente para descobrir. Chave `AG_PROPS = 0`.
 
+## ⛔⛔ B523 — CLIENTE FALA EM 90 DIAS → OFERECER A CARÊNCIA (Stefany 14/12 11:51)
+"O cliente citou 90 dias e o agente não ofereceu ele para fazer a primeira para 90 dias." Caso Zap 14/12 11:42: o cliente (FACTA sem carência aberta, não assinada) escreveu "a primeira só é descontada depois de 90 dias, março ou abril"; o agente respondeu só "a 1ª parcela vem em fevereiro/2027".
+- Gatilho: 90 dias, carência, pagar só depois, 1ª parcela mais tarde, março/abril/maio para a 1ª parcela.
+- Resposta: a opção com carência do MESMO banco (FACTA "… 90 DIAS", C6 "(+90d Car)", Quali "CARENCIA"; Daycoval não tem), mesma parcela, valor da simulação com carência, 1ª parcela no mês da carência que a nuvem informa (hoje maio/2027). Nunca só repetir o mês sem carência.
+- Aceitou → digitar com carência e mandar o link novo; a proposta sem carência fica (nunca cancelar).
+- Não confundir com data de liberação: antes de aprovar, continua sem data (Prioridade 01).
+- Correção do caso: simulado na FACTA 73164 "Novo Smart 3 90 DIAS SB" (mesma parcela, R$ 1.390,89 a menos que a sem carência) e oferecido ao cliente às 11:56.
