@@ -6,6 +6,13 @@ Sem nome, telefone, CPF nem número de proposta de cliente: este repositório é
 **Passagem semanal (Stefany 09/12 21:03):** toda semana as duas contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo (`regras/PASSAGEM-ATUAL.md`), faz commit + push e dá à Stefany o texto de abertura do chat novo. O histórico fica no git.
 
 
+
+## 13/12 22:07 — B515 publicada (conta 2): documento por nós + correção do combo da cliente final 3953
+- B515 no ar 22:07 (hunks `tools/deploy/hunks-b515.json`, commit 66a0ad6, sobre o deploy da outra sessão; conferido live = aplicado; batida_viva andou). Cliente que não consegue anexar o DOCUMENTO no link do aumento Quali → a nuvem redigita só ele com o documento anexado por nós (só selfie). Agente: "PEDIDO À NUVEM: DOCUMENTO POR NÓS". Chave `AUM_DOCNOS = 0`. Texto ao cliente aprovado pela Stefany 22:04.
+- ERRO MEU às 21:50, já desfeito: redigitei o combo aumento + troca BMG para a 3953, mas ela JÁ tinha assinado a troca do Quali (QUA0003516397) e a do C6 às ~19h; só o aumento travou (foto do documento). Combo QUA0003517347 NÃO foi enviado (portjob voltou ao estado de antes; aum voltou à QUA0003516389). Vence sozinho. Regra nova em 06: antes de redigitar, conferir o que já foi assinado.
+- 14/12 08:00 (tarefa agendada): digitar só o aumento da 3953 com documento por nós, mandar o texto aprovado + link, anexar as fotos que ela mandou 13/12 19:18.
+- Achados para corrigir: (1) 14:06 os 2 links da troca da 3953 saíram como "Parte 1 de 4 · Troca do seu contrato da Facta" (eram BMG/Quali e C6); (2) 14:10 saíram 2 mensagens de "sem margem" com ofertas abertas; (3) o agente às 19:12 pediu print em vez de ver qual proposta estava pendente.
+
 ## 13/12 21:44 — B514 publicada (conta 2): Quali junto, um link só
 - Causa (cliente final 3953): aumento + troca escolhidos juntos → o aumento foi digitado sozinho às 13:38 e a troca às 13:57 → 2 links. O combo só conhecia empréstimo novo + troca.
 - Agora: aumento e/ou empréstimo novo do Quali + troca no Quali vão no MESMO send-combo (1 link). Texto "Neste link vão N coisas juntas". Combo recusado → cada um sozinho. Ação `digitar` aceita `aumento` + `refaz` para redigitar junto. Chave `AUM_COMBO = 0`.
