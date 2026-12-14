@@ -62,6 +62,12 @@ Este chat ficou sem token e sem o Chrome. Tudo abaixo JÁ ESTÁ NO AR (conferido
 - MARG_NEG_SIM × B512; FACTA <12 pagas na port: Stefany confirma segunda.
 
 ## Registro do que foi feito (mais novo em cima)
+## 14/12 13:25 — 401 do Botmaker (chat da passagem, conta 1)
+- Causa dos clientes do Botmaker sem resposta hoje (Octavio e outros 32): o Botmaker devolveu `HTTP 401` em rajadas (08h–09h e 12h–13h) e o agente desistia na 1ª e mandava "PENDENTE STEFANY: atender pela tela". NÃO é a troca de conta: a chave do Botmaker é da nuvem (gravada 09:21, vale até 2031) e os 401 começaram às 8h, antes do `AG_CONTA = 1`.
+- 13:16 instrução do agente (commit a2b156a): 401 → espera 60 s e repete até 3 vezes antes de passar para a tela.
+- 13:17 os 27 clientes com telefone voltaram para a fila do agente (motivo "RECHAMADA PEDIDA PELA STEFANY"); 6 sem telefone na nuvem ficaram para a tela (N95WWI…, RZAU79…, RFF04B…, DF00HF…, C4LQP8… Raquel, 2NBS1G… Carlos).
+- 13:25:44 nuvem com `BM_REPETE_N` (hunks `tools/deploy/hunks-bmrepete.json`, commit ab7ea8f): no 401 a nuvem tenta até 3 vezes (1,5 s, 4 s, 8 s). Conferido no ar = montado (1.386.920). `BM_REPETE_N = 1` volta ao antigo. Stefany 13:17 "SIM".
+
 ## 14/12 11:51 — D91 v2 no ar (chat da passagem, conta 1)
 - Publicado 11:51:39 por pedaços (`tools/deploy/hunks-d91v2.json`, commit 80257b5) em cima da B519 da outra sessão (11:40); conferido no ar = montado (4570 linhas). Stefany 11:49 "sim".
 - Dia da liberação (B521) para TODA proposta aprovada esperando (aguarda averbação / 90 dias / entrante / AVERBE JÁ): varredura do New Corban de hora em hora pelo DDB + 91 (dia útil); confere a fase antes de cada envio (status + observações + leitura do C6); 1 por dia, no máximo 3 dias, só na mesma fase; saiu da fase → para. Botmaker/Zap com janela → direto (Zap agora automático, sem agente); sem janela → WhatsApp Web 9h–19h. Chaves DIA91, D91_VARRE, D91_WA.
