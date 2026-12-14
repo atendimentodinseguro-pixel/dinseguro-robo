@@ -7,7 +7,9 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 ## 14/12 19:55 — conta 1: anuência do Jorge (C6 980564310) não saiu → EVO_AGFORM
 - C6 em AGUARDA ANUENCIA desde 19:15, mas o New Corban deixou a proposta em 'aguardando formalização'; a conferência de 5 em 5 min (f2Evolucao) só olhava 'em andamento' → nunca viu.
 - 19:4x: pus o Jorge na fila do agente (agq, conv bm:GIMNIDU94SXC476TM8AI) para mandar a anuência padrão. A fila foi consumida na hora; não confirmei o envio (Chrome caiu).
-- Correção EVO_AGFORM (commit ef4137f): entra também 'aguardando formalização' com bank_status ANDAMENTO. Testes +2. **Nuvem NÃO publicada**: aguardando o sim da Stefany. O main também tem o ANU_SKIP (536be56) da outra sessão, ainda não publicado.
+- Correção EVO_AGFORM (commit ef4137f): entra também 'aguardando formalização' com bank_status ANDAMENTO. Testes +2.
+- **19:55 nuvem publicada = main ef4137f** (Stefany "sim" 19:49): EVO_AGFORM + ANU_SKIP (536be56). Antes, o código no ar era igual ao aa18a38; depois, conferido igual ao ef4137f (1.420.739 caracteres).
+- Jorge: a anuência padrão saiu às 19:44 (texto + imagem + vídeo + texto), uma vez só (conferido pela leitura da conversa às 19:5x).
 
 ## 14/12 16:55 — conta 1: B537 (dia da liberação: "bloqueado pelo beneficiário" pede o extrato; 1º dia às 6h)
 - Código no GitHub (commit aa18a38, pedaços `tools/deploy/hunks-d91extr.json`, 6 pedaços). Testes: +9 certos; as 17 falhas da bateria são as mesmas de antes (horário do teste e trabalho de outra sessão).
