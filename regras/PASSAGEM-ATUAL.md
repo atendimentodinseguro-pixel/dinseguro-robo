@@ -5,6 +5,14 @@ Sem nome, telefone, CPF nem número de proposta de cliente: este repositório é
 
 **Passagem semanal (Stefany 09/12 21:03):** toda semana as duas contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo (`regras/PASSAGEM-ATUAL.md`), faz commit + push e dá à Stefany o texto de abertura do chat novo. O histórico fica no git.
 
+
+## 13/12 21:44 — B514 publicada (conta 2): Quali junto, um link só
+- Causa (cliente final 3953): aumento + troca escolhidos juntos → o aumento foi digitado sozinho às 13:38 e a troca às 13:57 → 2 links. O combo só conhecia empréstimo novo + troca.
+- Agora: aumento e/ou empréstimo novo do Quali + troca no Quali vão no MESMO send-combo (1 link). Texto "Neste link vão N coisas juntas". Combo recusado → cada um sozinho. Ação `digitar` aceita `aumento` + `refaz` para redigitar junto. Chave `AUM_COMBO = 0`.
+- Publicada por hunks (`tools/deploy/hunks-b514.json`, commit e209875) em cima do deploy da outra sessão das 21:39. Conferido: live = versão aplicada; batida_viva andou.
+- Cliente final 3953 redigitada às 21:50: proposta Quali nova com AUMENTO + BMG 441215793 juntos, 1 link; aum e portjob apontam para ela. A troca do C6 dela não foi mexida. Link sai sozinho às 8h (regra das 21h). Propostas antigas separadas ficam (não cancelar).
+- Visto com cliente real: o Quali ACEITOU o combo aumento + troca (1ª vez). Ainda não visto: o caminho automático completo (cliente escolhe na oferta → combo), e a assinatura do cliente.
+
 ## 13/12 16:34 — conta 2: B513 no ar (cobrança de desbloqueio/anuência pelo WhatsApp Web)
 - Stefany 12:37: desbloqueio pelo WhatsApp Web saiu de novo para propostas antigas (desbloqueio pedido desde 23/11–07/12; 1º dia em 12/12, 2º em 13/12). Regra B513 (regras 07 e índice): os 3 dias contam do dia em que a proposta ENTROU NA FASE (retorno mais antigo da sequência atual); vale para desbloqueio e anuência. Chave WA_PRAZO_FASE = 0 desliga. Observações lidas: 50 (antes 10 na anuência).
 - Publicada às 16:34 aplicando `tools/deploy/hunks-b513.json` sobre o que estava no ar (deploy da outra sessão às 16:29). Conferido no ar: igual ao montado; batida da nuvem seguiu.
