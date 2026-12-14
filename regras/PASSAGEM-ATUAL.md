@@ -1,12 +1,34 @@
-# PASSAGEM DE ATENDIMENTO — CLAUDE 1 → CONTA 2 (09/12/2026, 21:10)
+# PASSAGEM DE ATENDIMENTO — CONTA 2 → PRÓXIMA CONTA (14/12/2026, 09:15)
 
-Leia este arquivo inteiro antes de agir. Ele cobre tudo o que mudou de segunda 07/12 até quarta 09/12, enquanto o projeto esteve com o Claude 1.
-Sem nome, telefone, CPF nem número de proposta de cliente: este repositório é aberto. Os clientes em aberto vão no texto que a Stefany cola no chat.
+Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de conta de cliente: este repositório é aberto. Os clientes em aberto, com nome e CPF, vão no texto que a Stefany cola no chat novo.
 
-**Passagem semanal (Stefany 09/12 21:03):** toda semana as duas contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo (`regras/PASSAGEM-ATUAL.md`), faz commit + push e dá à Stefany o texto de abertura do chat novo. O histórico fica no git.
+**Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 0. COMEÇAR AQUI (situação em 14/12, 09:15)
+- **O computador do atendimento está DESCONECTADO desde ~08:00 de 14/12** (Claude in Chrome não responde: computador dormindo, Chrome fechado ou extensão deslogada). Sem ele não há Botmaker pelo Chrome, D1/Cloudflare pelo painel, C6 Autorizador nem Daycoval. A nuvem (Cloudflare) e as tarefas agendadas da conta continuam rodando sozinhas. Primeira coisa: pedir à Stefany para ligar o computador, abrir o Chrome e entrar na extensão do Claude com a conta nova; depois `tabs_context_mcp` e conferir as abas fixas (regra 89/B349: [ATENDIMENTO], [FOLLOW-UP], [VIGIA] do Botmaker, Multicorban, FullConsig, Daycoval, C6, painel D1 da Cloudflare).
+- **Agente da nuvem:** se a conta que assume é a do Claude 1, trocar `AG_CONTA` (seção 5). Conferir pela rota `ag_teste`.
+- **Versões no ar** (seção 2): nuvem com B516 (publicada 13/12 22:25) — a outra sessão fez depois o commit `b5c4040` (texto da oferta do aumento sem "em 2027"); conferir se está no ar comparando `/content/v2` com o main. Robô 17.38.
+- **Testes de referência (13/12 22:20):** `teste_f2.mjs` 1546 certos · 19 errados (18 antigos + DOCRB, que depende do relógio e às vezes passa) · `teste_aum.mjs` 69·1 (D05 antigo) · `teste_clt.mjs` 106·0 · `teste_aumdep.mjs` 7·0 · `teste_f2_hora.mjs` 1558·12 · `tools/teste_robo_1738.mjs` 5·0. Mudança nova não pode aumentar o número de errados.
 
+### Pendências de cliente (detalhe com nome/CPF no texto de abertura)
+1. **Cliente final 3953 (Botmaker)** — escolheu na oferta completa 3 trocas + aumento. Em 13/12 19:12 disse que "os outros dois deram certo" (troca Quali do BMG e troca C6) e que o aumento travou na foto do documento; mandou as fotos do documento às 19:18. Às 21:50 a conta 2 redigitou por engano um combo aumento + troca BMG: o link NÃO foi enviado e o portjob/aum voltaram ao estado anterior; esse combo vence sozinho. **ATENÇÃO 14/12 08:00:** no New Corban SUMIRAM as propostas antigas do Quali dela (aumento e troca do BMG dão 404); aparecem só as 3 do combo (marcadas "duplicada") e as 2 do C6. Antes de qualquer coisa: conferir no portal do Quali/New Corban se a troca do BMG assinada continua valendo. Depois: digitar SÓ o aumento com documento anexado por nós (`aumDocNos`/B515, ou New Corban tabela 617 com `bank_options.formalization_type=false`), mandar o texto aprovado da B515 + o link, atualizar o registro `aum` (proposta, link, `docNos=1`) e anexar as fotos de 13/12 19:18 quando o Quali pedir. Não redigitar a troca. Esta conta não mandou nada a ela em 14/12; MAS o outro chat (seção "14/12 09:10" abaixo) avisa que às 8h a fila `refinjob` dela pode ter mandado "faltam 2 assinaturas no Quali" com o link da troca (já assinada) e o do aumento antigo — ler a conversa antes e corrigir se saiu. Números das propostas no texto de abertura.
+2. **Conferência da B513** (tarefa agendada desta conta para 14/12 09:20): as chaves `anuwa_<id>_2026-12-14` das 7 propostas da lista da B513 (ids no texto de abertura e na tarefa agendada) têm que estar como "situação mudou" (prazo de 3 dias passou), não com hora de envio.
+3. **Aumento com aceite de R$ 25.000 sem margem (13/12 08:01)**: a nuvem não digitou (trava da margem negativa B512) e chamou o agente — o agente deve dizer que o valor depende do extrato.
+4. Relatório "quem assinou" 07–13/12 entregue em 13/12; carência de 90 dias NÃO confirmada no C6 para 3 propostas (ver texto de abertura).
 
+### Feito em 13/12 pela conta 2 (tudo no ar, detalhe nas entradas datadas abaixo)
+- B512 margem negativa = sem margem · B513 cobrança do WhatsApp Web conta 3 dias da entrada na fase · B514 Quali aumento/empréstimo novo + troca num combo só (um link; `AUM_COMBO`) · B515 cliente que não consegue anexar o documento no link do aumento → redigita só ele com documento por nós (`AUM_DOCNOS`; pedido do agente "PEDIDO À NUVEM: DOCUMENTO POR NÓS") · B516 cada link com a sua parte, sem margem nunca para cliente em andamento (nuvem `F1_SEMM_VIVO` + robô 17.38 `v1738_off`), chamado do agente com a situação de cada proposta (`AG_PROPS`).
+- **Regra nova importante:** antes de redigitar qualquer coisa, conferir o que o cliente já assinou; só entra o que está pendente (regras 06).
+
+### Como a conta 2 publicou a nuvem em 13/12 (a outra sessão publica junto, quase toda hora)
+- O que está no ar muitas vezes NÃO é um commit do main (outras sessões publicam pedaços). Por isso a conta 2 publica por **pedaços** (`tools/deploy/hunks-*.json`, pares [antigo, novo], cada antigo aparece 1 vez só): (1) na aba do painel D1 da Cloudflare, `GET /api/v4/accounts/<conta>/workers/scripts/dinseguro-zap/content/v2` (o corpo é o texto entre o primeiro `\r\n\r\n` e o último `\r\n--`); (2) aplicar os pedaços e conferir a sintaxe com `new Function(texto.replace('export default {','const __W = {'))`; (3) guardar o texto em `localStorage` (mesma origem dash.cloudflare.com); (4) aba nova no editor do worker (produção), pôr um `copy` listener que entrega o texto, clicar no topo, Ctrl+C, clicar no editor, Ctrl+A, Ctrl+V (o Ctrl+V pode dar timeout e mesmo assim colar), esperar 60–90 s, Ctrl+End e conferir o número de linhas; (5) conferir de novo que o que está no ar não mudou (se mudou, refazer em cima da versão nova); (6) Implantar; (7) conferir `/content/v2` igual ao texto e a data em `/deployments`; (8) fechar a aba, apagar o `localStorage`, escrever a entrada aqui.
+- Sempre perguntar "Posso publicar?" e só publicar depois do "Sim" da Stefany.
+
+### Relatório "quem assinou" (padrão pedido pela Stefany em 13/12)
+- Um arquivo .xlsx por dia: "Quem assinou - DD.MM.2026.xlsx", aba "Assinou DD-MM", tabela do Excel, Arial, cabeçalho congelado, linha de Total (soma de Valor, Valor bruto e Comissão a receber), comentários onde faltou dado.
+- 13 colunas, nesta ordem: Proposta CPF Nome · DDB · CPF · Referral ID · Referral URL · Banco · Valor · % comissão · Telefone · Status · Status detalhado · Valor bruto · Comissão a receber.
+- Fontes: New Corban (data de formalização), C6 Autorizador, tabela `lt` do D1, portal do Daycoval, referral do Botmaker (`/chats?channel-id=…&contact-id=…`). % de comissão das tabelas do repositório fechado `dinseguro-docs/comissoes/`.
+- No chat: CPF e telefone inteiros. Mais um resumo por dia e no total: tirar propostas duplicadas do mesmo cliente e canceladas; separar novo / aumento / portabilidade+refin / refin; quem tem carência de 90 dias e quem não.
 
 ## 14/12 09:10 — PASSAGEM DESTE CHAT (conta 2, chat "refin C6 pela API / documento") → próxima conta
 Este chat ficou sem token e sem o Chrome. Tudo abaixo JÁ ESTÁ NO AR (conferido live = versão aplicada em cada publicação). Sem dado de cliente aqui; os clientes em aberto vão no texto que a Stefany cola.
@@ -37,6 +59,7 @@ Este chat ficou sem token e sem o Chrome. Tudo abaixo JÁ ESTÁ NO AR (conferido
 - Robô não abre a aba do Autorizador sozinho (precisaria GM_openInTab).
 - MARG_NEG_SIM × B512; FACTA <12 pagas na port: Stefany confirma segunda.
 
+## Registro do que foi feito (mais novo em cima)
 ## 13/12 22:25 — B516 publicada + robô 17.38 (conta 2): vários contratos
 - Nuvem no ar 22:25 (hunks `tools/deploy/hunks-b516.json`, commit 149eb51; conferido live = aplicado). Robô 17.38 no main (a aba do VIGIA já está na 17.38; batida voltou 22:27).
 - (1) Cada link da troca sai com a SUA parte (antes todos com a 1ª — caso 3953: "Parte 1 de 4 · Facta" nos links do BMG e do C6). (2) Sem margem não sai para cliente com oferta escolhida, aumento ou troca em andamento ou proposta ativa no New Corban — nuvem (`F1_SEMM_VIVO`) e robô 8.18 (`v1738_off`); o "sem margem" das 14:10 da 3953 foi do robô. (3) Todo chamado do agente traz "SITUAÇÃO DAS PROPOSTAS DELE AGORA" (`AG_PROPS`).
@@ -100,6 +123,7 @@ Este chat ficou sem token e sem o Chrome. Tudo abaixo JÁ ESTÁ NO AR (conferido
 - Repositório fechado `atendimentodinseguro-pixel/dinseguro-docs`: comissões, relatórios e o que não é regra pública.
 
 ## 2. Versões no ar na hora da passagem
+- **14/12 09:15 (esta passagem):** nuvem com B516 (13/12 22:25) — conferir se o commit `b5c4040` da outra sessão também foi publicado; robô **17.38** (abas confirmadas na 17.38 às 22:27 de 13/12). Valores abaixo são da passagem de 09/12 (histórico).
 - Nuvem: commit `55114ad`, publicada 09/12 às 20:49. Batendo normal, sem falha nova.
 - Robô: `16.95` no GitHub; as abas estavam na `16.94` às 20:55 (pegam a nova sozinhas em cerca de 10 min; conferir `localStorage.dins_versao` em cada aba).
 - Carregador `3.55` com WhatsApp Web `1.15` (atualizado no Tampermonkey pela Stefany em 10/12 ~12:38; `localStorage.dins_wa_modulo` = "embutido 1.15"). Visto com caso real 10/12 12:41: aviso de teste do robô para a Stefany saiu em 11 s com a aba do WhatsApp escondida (registro "direto: ok"), sem abrir conversa na tela. Ainda não visto: aviso vindo da nuvem (mesma fila) e aviso para cliente pelo envio direto.
@@ -185,7 +209,7 @@ Este chat ficou sem token e sem o Chrome. Tudo abaixo JÁ ESTÁ NO AR (conferido
 - **ANEXAR DOCUMENTO NO BANCO NÃO TEM DONO (achado 10/12 13:20, caso Quali QUA0003489635):** o agente da nuvem não tem tela; ele pede "ROBO: anexar no Quali/C6/Daycoval", o robô não sabe anexar e devolve como "chamado da Ronda" para o mesmo agente sem tela (e pula o 2º pedido como "já pedido nas últimas 24 h"). Combinado com a Stefany: (1) a nuvem avisa a Stefany no WhatsApp quando houver pedido de anexar e repete até o banco sair de documento pendente, e o agente não promete "vou colocar agora"; (2) ensinar o robô a anexar sozinho (Quali, depois C6 e Daycoval). **Etapa 1 feita em 10/12 (regra B481, chave `DOC_AVISO`, kv D1 `doc_pend`, testes "DOC" no `teste_f2.mjs`); etapa 2 (robô anexar sozinho) NÃO começada.**
 - Nuvem 10/12: o aviso "a aba ROBO do Botmaker está fechada" saía de hora em hora com tudo funcionando — a nuvem cobrava o papel `tudo`, que não existe no padrão (ATENDIMENTO + FOLLOW-UP + VIGIA). Agora só cobra ATENDIMENTO e FOLLOW-UP (a ROBO substitui as duas).
 
-## 7. Em aberto (sistema)
+## 7. Em aberto (sistema) — lista de 09/12; conferir o que já foi resolvido pelo git log antes de agir
 1. Nada do que foi publicado em 09/12 depois das 20h foi visto com cliente real: só passou nos testes. Acompanhar o primeiro cliente em cada trava e conferir o registro (`log:zel`, `log:f2`).
 2. Conferir que todas as abas pegaram o robô 16.95. Ele não tem teste automático.
 3. WhatsApp Web 1.14: conferir o primeiro envio (a tabela `lt` só registra o que o robô marcou como não enviado).
