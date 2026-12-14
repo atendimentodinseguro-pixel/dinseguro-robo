@@ -4,6 +4,11 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 14/12 19:55 — conta 1: anuência do Jorge (C6 980564310) não saiu → EVO_AGFORM
+- C6 em AGUARDA ANUENCIA desde 19:15, mas o New Corban deixou a proposta em 'aguardando formalização'; a conferência de 5 em 5 min (f2Evolucao) só olhava 'em andamento' → nunca viu.
+- 19:4x: pus o Jorge na fila do agente (agq, conv bm:GIMNIDU94SXC476TM8AI) para mandar a anuência padrão. A fila foi consumida na hora; não confirmei o envio (Chrome caiu).
+- Correção EVO_AGFORM (commit ef4137f): entra também 'aguardando formalização' com bank_status ANDAMENTO. Testes +2. **Nuvem NÃO publicada**: aguardando o sim da Stefany. O main também tem o ANU_SKIP (536be56) da outra sessão, ainda não publicado.
+
 ## 14/12 16:55 — conta 1: B537 (dia da liberação: "bloqueado pelo beneficiário" pede o extrato; 1º dia às 6h)
 - Código no GitHub (commit aa18a38, pedaços `tools/deploy/hunks-d91extr.json`, 6 pedaços). Testes: +9 certos; as 17 falhas da bateria são as mesmas de antes (horário do teste e trabalho de outra sessão).
 - **Nuvem publicada às ~16:52** (Stefany "sim pode fazer" 16:43); conteúdo no ar conferido igual ao novo (1.414.066 caracteres).
