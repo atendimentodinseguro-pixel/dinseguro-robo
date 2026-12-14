@@ -634,3 +634,8 @@ Este chat ficou sem token e sem o Chrome. Tudo abaixo JÁ ESTÁ NO AR (conferido
 - Correção (commit 78cea3a, hunks-b535-doc-releia.json, no ar 16:38): docAutoTenta marca it.lerr quando a leitura falha; docAutoEvo põe o item com releia=1 e devolve 'releitura'; docQuerVarre relê a conversa inteira (48 h) enquanto releia, e só passa a olhar arquivo novo depois que conseguiu ler. DOC_AUTO_AG('releitura') manda o agente NÃO pedir de novo se o cliente já mandou. DOC_RELEIA=0 desliga.
 - O caso foi destravado marcando releia no item do doc_quer: a vigia leu, achou as 2 fotos e o robô anexou Frente e Verso no Quali às 16:41.
 - AG_LINK (link da proposta digitada pelo agente) renomeado de B533 para B536 no worker e no teste, porque o 192b7de já usa B533 (PORT_CBC).
+
+## 14/12 16:54 — nuvem publicada = main (worker.js do aa18a38, 1.419.786 caracteres)
+- Antes de implantar: o código no ar (com D91 da outra sessão, publicado 16:51) era um subconjunto do aa18a38 — as únicas linhas só no ar eram versões antigas de linhas já alteradas no repositório.
+- Agora estão no ar também: AG_QUEM (264f12e), B530 prazo FACTA aumento (aumPzOf/aumSimula1), PORT_CBC (192b7de), BM_ENC_PROM, B535 e B536. Testes f2_hora/aglink/aum iguais à base.
+- Regra: antes de publicar por trechos, compare o código no ar com o main — se o main for superconjunto, publique o main inteiro para não deixar commit de fora.
