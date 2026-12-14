@@ -8,6 +8,35 @@ Sem nome, telefone, CPF nem número de proposta de cliente: este repositório é
 
 
 
+## 14/12 09:10 — PASSAGEM DESTE CHAT (conta 2, chat "refin C6 pela API / documento") → próxima conta
+Este chat ficou sem token e sem o Chrome. Tudo abaixo JÁ ESTÁ NO AR (conferido live = versão aplicada em cada publicação). Sem dado de cliente aqui; os clientes em aberto vão no texto que a Stefany cola.
+
+**Como este chat publicava (siga igual):** commit + push no `main` → gerar `tools/deploy/hunks-*.json` SÓ com o meu diff (outras sessões publicam também) → aba própria em dash.cloudflare.com → dinseguro-zap → editar → aplicar os hunks no conteúdo AO VIVO (`/content/v2`) → colar no editor (Ctrl+A, Ctrl+V; o colar demora ~60 s) → conferir nº de linhas → Implantar → conferir "linhas novas que faltam no ao vivo = 0". Implantar e mensagem a cliente só com o OK da Stefany na hora (o auto mode bloqueia sem ele). Testes: `node nuvem/teste_f2.mjs` (~1557 certos; os ~18 errados são os de horário de sempre: S18 S21 S27 S30 S31 S45 S58 LKM DOCRB "simulação igual").
+
+### Publicado neste chat (13/12)
+1. **QI pelo nome** do banco (código 329) na portabilidade.
+2. **C6 "quase cabe"** (`PORT_C6_QUASE`, 0,1): ponderada perto do mínimo → manda a simulação e, se aceitar, pede o EXTRATO (taxa real). Piso de convênio 1,60 DESLIGADO (`PORT_C6_CONV_MIN` = 0): entrada da port C6 é 1,35 (Flex1).
+3. **Refin C6 pela idade** (`PORT_REFIN_IDADE`): ≤73 108x; 74 96x/35 mil; 75 84x/20 mil; 76 48x/15 mil; 77 36x/10 mil; 78 24x/8 mil; 79 12x/5 mil; 80+ e 18–20 não opera.
+4. **Refin na própria FACTA primeiro** (+ Pine) (`PORT_FACTA_REFIN`): só contrato com saldo > 0; contrato cedido = sem refin. Aceite do refin FACTA → ntfy à Stefany para digitar (a API só aceita 1 contrato por vez: "contratos_refin… 15 caracteres").
+5. **Comissão mínima R$ 20** por contrato (era 30).
+6. **Refin C6 PELA API do New Corban** (`PORT_C6_REFIN_API` na prévia, `REFIN_API` na digitação): simula de verdade no banco pelo nº do contrato, cadastra sozinho as tabelas que faltarem (`REFIN_API_CAD`), digita, busca o link na proposta, trata REPROVADA. Por API o refin C6 SÓ sai pela nuvem (a ferramenta New Corban do chat força autorização → 422).
+7. **Invalidez no refin puro do C6**: espécie de invalidez (4, 6, 32, 33, 34, 51, 83, 92) só em tabela com "INVAL" no nome; os demais nunca nela.
+8. **Refin não aprovado = avisar e ENCERRAR** (`REFIN_DESPACHA`): "não aprovou" + fecha a conversa, menos se o cliente tem portabilidade/outra opção em andamento. `REFIN_ANDAMENTO` DESLIGADO (Stefany: "se não aprovou tem que avisar e encerrar, já falei"). Aviso neutro "sistema do banco instável" (`REFIN_AVISA_TUDO`) só para erro que não é do banco.
+9. **Sem margem das 8h** (`SEMM_BMSCAN` + janela de 30 h): acha o chat do Botmaker pelo telefone.
+10. **Cliente questionou o troco** → pedir o extrato de empréstimo (regra do agente, vale para todos).
+11. **DOC_FORTE (21:38)** — documento que chegou NUNCA fica sem anexar: robô falhou → nova ordem a cada 10 min (até 4, `DOC_ROBO_REP`), na 2ª falha chama o AGENTE (`DOC_AGENTE`), avisos à Stefany de hora em hora até o banco parar de pedir (até 5 dias, `DOC_VIDA_H`). `DOC_FORTE = 0` volta ao antigo (3 avisos e morria).
+12. **ASS_OUTROS**: a tarefa "assinou e ninguém deu retorno" leva os OUTROS links do mesmo CPF sem assinar, para cobrar no mesmo retorno.
+13. **Robô 17.35/17.37**: a aba do C6 Autorizador clica Entrar sozinha quando há refin, portabilidade OU documento do C6 na fila (`v1735_off`, `v1737_off`). (Outra sessão já subiu a 17.38.)
+14. `f2Fecha` reconhece o "ok" (o log dizia "não fechou" mesmo fechando).
+
+### Aberto / conferir
+- **Cliente final 8319 (é a mesma "3953" da B515)**: documento do C6 ainda pendente às 09h (ordem ao robô refeita 13/12 21:05; DOC_FORTE retoma das 8h). ⚠️ Saíram (ou sairiam) às 8h DUAS coisas: a minha mensagem programada (fila `refinjob` da cliente, estado link) dizendo "faltam 2 assinaturas no Quali" com o link da troca e o do aumento ANTIGO — mas a troca do Quali ela JÁ assinou — e a tarefa das 8h da outra sessão (aumento com documento por nós). Conferir na conversa o que saiu e, se preciso, corrigir: só falta o AUMENTO.
+- Cliente do refin C6 com proposta "AJUSTAR TAXA" (invalidez em tabela comum): ficou "não aprovado" e encerrada (13/12 17:37). Proposta não foi cancelada.
+- Cliente de 75 anos: re-oferta do refin em 84x (sem resposta da Stefany).
+- Refin FACTA com vários contratos: digitação automática não existe (limite do New Corban); hoje só avisa a Stefany.
+- Robô não abre a aba do Autorizador sozinho (precisaria GM_openInTab).
+- MARG_NEG_SIM × B512; FACTA <12 pagas na port: Stefany confirma segunda.
+
 ## 13/12 22:25 — B516 publicada + robô 17.38 (conta 2): vários contratos
 - Nuvem no ar 22:25 (hunks `tools/deploy/hunks-b516.json`, commit 149eb51; conferido live = aplicado). Robô 17.38 no main (a aba do VIGIA já está na 17.38; batida voltou 22:27).
 - (1) Cada link da troca sai com a SUA parte (antes todos com a 1ª — caso 3953: "Parte 1 de 4 · Facta" nos links do BMG e do C6). (2) Sem margem não sai para cliente com oferta escolhida, aumento ou troca em andamento ou proposta ativa no New Corban — nuvem (`F1_SEMM_VIVO`) e robô 8.18 (`v1738_off`); o "sem margem" das 14:10 da 3953 foi do robô. (3) Todo chamado do agente traz "SITUAÇÃO DAS PROPOSTAS DELE AGORA" (`AG_PROPS`).
