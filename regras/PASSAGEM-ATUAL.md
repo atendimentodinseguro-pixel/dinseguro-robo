@@ -6,8 +6,8 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 ## 14/12 16:55 — conta 1: B537 (dia da liberação: "bloqueado pelo beneficiário" pede o extrato; 1º dia às 6h)
 - Código no GitHub (commit aa18a38, pedaços `tools/deploy/hunks-d91extr.json`, 6 pedaços). Testes: +9 certos; as 17 falhas da bateria são as mesmas de antes (horário do teste e trabalho de outra sessão).
-- **Nuvem ainda NÃO publicada** com esta mudança: aguardando o "sim" da Stefany.
-- WhatsApp Web: o módulo só manda aviso a partir das 7h; quem estiver com a janela fechada recebe às 7h, não às 6h.
+- **Nuvem publicada às ~16:52** (Stefany "sim pode fazer" 16:43); conteúdo no ar conferido igual ao novo (1.414.066 caracteres).
+- WhatsApp Web 1.16 / carregador 3.56 no GitHub: o desbloqueio do dia da liberação (DESBWA_/D91X_) sai a partir das 6h; outros avisos seguem às 7h. **Só vale depois que a Stefany clicar em Atualizar no Tampermonkey** (aba do raw do `dinseguro.user.js`) e o WhatsApp Web recarregar. Até lá, quem estiver com a janela fechada recebe às 7h.
 
 ## 0. COMEÇAR AQUI (situação em 14/12, 09:15)
 - **O computador do atendimento está DESCONECTADO desde ~08:00 de 14/12** (Claude in Chrome não responde: computador dormindo, Chrome fechado ou extensão deslogada). Sem ele não há Botmaker pelo Chrome, D1/Cloudflare pelo painel, C6 Autorizador nem Daycoval. A nuvem (Cloudflare) e as tarefas agendadas da conta continuam rodando sozinhas. Primeira coisa: pedir à Stefany para ligar o computador, abrir o Chrome e entrar na extensão do Claude com a conta nova. ⛔ **Quem recebe a passagem NÃO abre nem reabre as abas fixas (regra B517, Stefany 14/12 09:35):** Botmaker, WhatsApp Web, Zap Responder, Tarefas agendadas, C6, Daycoval, Multicorban, FullConsig, Quali e New Corban Propostas são do chat do atendimento. Só a própria aba de trabalho (ex.: painel D1 da Cloudflare), no próprio grupo, fechada no fim; dado de cliente pelo New Corban (conector). Robô parado → avisar a Stefany.

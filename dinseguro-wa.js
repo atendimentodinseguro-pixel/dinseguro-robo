@@ -1,4 +1,4 @@
-// Dinseguro — envio da varredura pelo WhatsApp Web (módulo baixado do GitHub pelo carregador 3.28+). Versão WA: 1.15
+// Dinseguro — envio da varredura pelo WhatsApp Web (módulo baixado do GitHub pelo carregador 3.28+). Versão WA: 1.16
 // 1.15 / carregador 3.55 (Stefany 10/12 11:59 'aviso ainda vindo pelo template pago, deveria vir pelo WhatsApp web gratuito'): a aba do WhatsApp fica ATRÁS das outras e,
 //      com a aba escondida, a tela do WhatsApp não desenha (o resultado da busca vem com o texto vazio, o clique não abre a conversa) e o Chrome freia as esperas (1 por minuto):
 //      o aviso levava 9 min ou dava 'número não apareceu na busca' (era essa a causa dos 122 avisos de 06 a 09/12, não o contato salvo). Agora o AVISO sai pelo ENVIO DIRETO do próprio
@@ -155,7 +155,7 @@ const semConexao = () => { try { if (document.querySelector('[data-icon="alert-c
 setInterval(() => { try { const rq = +GM_getValue('wa_recarregar', 0) || 0; if (rq > CARREGOU && Date.now() - rq < 10 * 60000 && !ocupado) { GM_setValue('wa_recarregar', 0); location.reload(); } } catch (e) {} }, 15000);
 let ocupado = false;
 const tick = async () => {
-  const avisos = fila().filter(x => x.estado === 'pendente' && x.fone && x.caso === 'aviso' && Date.now() - (+x.criado || 0) < 6 * 3600000); const hA = new Date().getHours(); const ehAviso = avisos.length > 0 && hA >= 7 && hA < 22;   // 1.11
+  const hA = new Date().getHours(); const avisos = fila().filter(x => x.estado === 'pendente' && x.fone && x.caso === 'aviso' && Date.now() - (+x.criado || 0) < 6 * 3600000 && (hA >= 7 || /^(DESBWA|D91X)_/.test(String(x.hash || '')))); const ehAviso = avisos.length > 0 && hA >= 6 && hA < 22;   // 1.11 · 1.16 (Stefany 14/12 16:38 'no dia que ele completar, às 6 da manhã'): o desbloqueio do dia da liberação (DESBWA_/D91X_) sai a partir das 6h; os outros avisos continuam a partir das 7h
   const soAvisos = GM_getValue('wa_so_avisos', 0) === 1;   // 1.12: só com a marca explícita (ligada no Chrome do atendimento por __R.dinsWaSoAvisos(1)) — o Chrome da varredura nunca é afetado
   if (soAvisos && !ehAviso) return;   // 1.12: Chrome do atendimento → nunca varredura
   if (ocupado || (!horario() && !ehAviso) || !appPronto()) return;   // WhatsApp ainda carregando: só espera (nunca recarrega)

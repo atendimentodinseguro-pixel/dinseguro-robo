@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Dinseguro - Digitação automática (Multicorban -> New Corban FACTA/C6/Qualibank, Quero Mais, Daycoval e BMG)
 // @namespace    dinseguro
-// @version      3.55
+// @version      3.56
 // @description  Carregador: busca sempre a versão mais nova do robô no GitHub (sem precisar atualizar o Tampermonkey).
 // @updateURL    https://raw.githubusercontent.com/atendimentodinseguro-pixel/dinseguro-robo/main/dinseguro.user.js
 // @downloadURL  https://raw.githubusercontent.com/atendimentodinseguro-pixel/dinseguro-robo/main/dinseguro.user.js
@@ -228,7 +228,7 @@
       setInterval(() => { try { const rq = +GM_getValue('wa_recarregar', 0) || 0; if (rq > CARREGOU && Date.now() - rq < 10 * 60000 && !ocupado) { GM_setValue('wa_recarregar', 0); location.reload(); } } catch (e) {} }, 15000);
       let ocupado = false;
       const tick = async () => {
-        const avisos = fila().filter(x => x.estado === 'pendente' && x.fone && x.caso === 'aviso' && Date.now() - (+x.criado || 0) < 6 * 3600000); const hA = new Date().getHours(); const ehAviso = avisos.length > 0 && hA >= 7 && hA < 22;   // 1.11
+        const hA = new Date().getHours(); const avisos = fila().filter(x => x.estado === 'pendente' && x.fone && x.caso === 'aviso' && Date.now() - (+x.criado || 0) < 6 * 3600000 && (hA >= 7 || /^(DESBWA|D91X)_/.test(String(x.hash || '')))); const ehAviso = avisos.length > 0 && hA >= 6 && hA < 22;   // 1.11 · 1.16 (Stefany 14/12 16:38 'no dia que ele completar, às 6 da manhã'): o desbloqueio do dia da liberação (DESBWA_/D91X_) sai a partir das 6h; os outros avisos continuam a partir das 7h
         const soAvisos = GM_getValue('wa_so_avisos', 0) === 1;   // 1.12: só com a marca explícita (ligada no Chrome do atendimento por __R.dinsWaSoAvisos(1)) — o Chrome da varredura nunca é afetado
         if (soAvisos && !ehAviso) return;   // 1.12: Chrome do atendimento → nunca varredura
         if (ocupado || (!horario() && !ehAviso) || !appPronto()) return;   // WhatsApp ainda carregando: só espera (nunca recarrega)
@@ -333,7 +333,7 @@
       try { codigo = await pegarWa(WAURL('main') + '?t=' + Date.now()); } catch (e) {}   /* 3.50: sem api.github.com */
       if (codigo && /Dinseguro — envio da varredura/.test(codigo)) { GM_setValue('wa_cache', codigo); } else codigo = GM_getValue('wa_cache', '');
       if (codigo) { try { new Function('GM_getValue', 'GM_setValue', 'unsafeWindow', codigo)(GM_getValue, GM_setValue, UW); console.log('[Dinseguro] WhatsApp: módulo do GitHub', (codigo.match(/Versão WA: ([\d.]+)/) || [])[1]); try { localStorage.setItem('dins_wa_modulo', 'github ' + ((codigo.match(/Versão WA: ([\d.]+)/) || [])[1] || '')); } catch (e) {} return; } catch (e) { console.warn('[Dinseguro] WhatsApp: não deu para rodar o módulo baixado — uso a cópia embutida', e); } }
-      try { localStorage.setItem('dins_wa_modulo', 'embutido 1.15'); } catch (e) {}
+      try { localStorage.setItem('dins_wa_modulo', 'embutido 1.16'); } catch (e) {}
       embutido();
     })();
     return;   // no WhatsApp Web o robô principal não roda (não precisa)
