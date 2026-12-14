@@ -134,14 +134,15 @@
 
 [B518] ⛔⛔ **MARGEM NEGATIVA OU EXTRAPOLADA NA TROCA (PORTABILIDADE) — Stefany 14/12 09:33** (caso real, cliente CPF final 5434, Botmaker: a oferta mandou 3 trocas do Itaú dizendo "sua parcela continua a mesma" a um cliente com margem negativa): *"clientes que estão com margem negativa ou extrapolada mesmo no extrato de empréstimo, se na portabilidade não der para reduzir a parcela ajustando o negativo para caber na margem, o INSS não libera."*
 - Vale a margem do **extrato de empréstimo** quando o cliente mandou (extrato com margem vale mais que o sistema — B512); sem extrato, vale a margem do sistema.
-- Margem negativa de R$ X → **cada troca oferecida tem de baixar a parcela em R$ X** (parcela nova = parcela atual − X), na portabilidade e no refin da portabilidade. O cliente pode escolher qualquer troca, então cada uma absorve o negativo sozinha.
+- Margem negativa de R$ X → **cada troca oferecida tem de baixar a parcela em R$ X** (parcela nova = parcela atual − X) no **refin da port**; a parcela da portabilidade fica a do contrato (B519). O cliente pode escolher qualquer troca, então cada uma absorve o negativo sozinha.
 - **Não dá para reduzir** (sobra parcela menor que R$ 20, o troco com a parcela menor fica abaixo do mínimo ou o banco não baixa a parcela) → essa troca **não é oferecida nem digitada**: o INSS não libera.
 - **Renovação (refin) com a mesma parcela** também não é liberada com margem negativa → não entra na oferta.
 - Texto ao cliente: a troca sai dizendo que a parcela **diminui** ("de R$ A para R$ B"), nunca "continua a mesma".
 - Nuvem: `portNeg` / `portPrevia` / `portSimula` (B518). Chave `PORT_NEG_TRAVA = 0` volta ao antigo (só o maior contrato reduz e o resto só avisa).
 - Agente: antes de oferecer ou confirmar troca/renovação a cliente com margem negativa, confira se a parcela nova baixou o negativo. Não baixou → não ofereça; siga para aumento ou desfecho de sempre.
 
-[B519] ⛔ **C6 RECUSOU POR TAXA ACIMA DO LIMITE → BAIXAR UM POUCO A PARCELA E TENTAR DE NOVO (Stefany 14/12 10:46)** (caso real CPF final 6844, invalidez: na troca do contrato da FACTA o C6 respondeu "Valor da taxa 2,0455 está fora dos limites do parâmetro" e a nuvem desistiu): *"com taxa muito alta, manda a nuvem tentar reduzir um pouquinho da parcela para tentar enquadrar"*.
-- Taxa da portabilidade **acima** do máximo da tabela de portabilidade (ex.: 1,85%) → a nuvem calcula a parcela que faz a taxa caber, baixa a parcela na portabilidade e no refin e simula de novo no C6. Deu oferta → segue com a parcela menor (o texto ao cliente diz que a parcela diminui). Não deu → recusa com o motivo ("baixei a parcela de R$ A para R$ B e o banco respondeu…").
-- Taxa **abaixo** do mínimo (ex.: refin do próprio C6 com a ponderada abaixo de 1,80%) → não tem jeito, segue a recusa.
-- Antes só existia na volta da Flex; agora vale na 1ª resposta do C6, inclusive invalidez. Chave `PORT_ENQ1 = 0` desliga.
+[B519] ⛔⛔ **NA PORTABILIDADE A PARCELA DA PORT NÃO MUDA — SÓ O REFIN DA PORT (Stefany 14/12 10:51)** (caso real CPF final 6844): *"no C6, na verdade todos os bancos, na portabilidade você não pode reduzir a parcela; a parcela tem que ser a mesma que já veio. Você só pode fazer mudanças no refin da port, para enquadramento."*
+- A perna da portabilidade vai sempre com a parcela do contrato de origem. No C6 isso exige mandar `requested_installment_amount` = parcela original (sem ele, o C6 usa a parcela do refin também na portabilidade).
+- Ajuste (margem negativa B518, enquadramento) só na parcela do **refin da port**.
+- C6 respondeu "Portabilidade: Valor da taxa X está fora dos limites" → a taxa da portabilidade não tem como ser enquadrada (a parcela dela não muda) → sem troca nesse banco; a recusa explica. Taxa abaixo do mínimo (refin pela ponderada) também não tem jeito.
+- O enquadramento antigo da Flex que baixava a parcela da portabilidade ficou desligado. Chave `PORT_PARC_FIXA = 0` volta ao antigo.

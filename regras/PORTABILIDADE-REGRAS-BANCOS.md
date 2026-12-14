@@ -85,8 +85,8 @@ Na nuvem: o item 3 já é feito antes de simular (seção 5). Os itens 1, 2 e 4 
 ### 6b. Margem negativa ou extrapolada (B518, Stefany 14/12 09:33)
 - Vale o extrato de empréstimo (sem extrato, o sistema). Cada troca baixa a parcela no valor do negativo; se não der (parcela < R$ 20, troco abaixo do mínimo ou o banco não reduz), a troca não é oferecida nem digitada — o INSS não libera. Renovação com a mesma parcela fica fora. Chave `PORT_NEG_TRAVA`.
 
-### 6c. C6 recusou por taxa acima do limite (B519, Stefany 14/12 10:46)
-- "Valor da taxa X está fora dos limites" com X acima do máximo da tabela de portabilidade → a nuvem baixa a parcela até a taxa caber e simula de novo. Taxa abaixo do mínimo não tem jeito. Chave `PORT_ENQ1`.
+### 6c. A parcela da portabilidade não muda (B519, Stefany 14/12 10:51)
+- Em todos os bancos a perna da portabilidade vai com a parcela do contrato; só o refin da port se ajusta (margem negativa, enquadramento). C6: mandar `requested_installment_amount` = parcela original. Taxa da portabilidade fora do limite = sem troca. Chave `PORT_PARC_FIXA`.
 
 ## 7. Como cada banco paga a comissão e as tabelas de portabilidade do C6 (Stefany 10/12/2026 17:57)
 - **"Tem que ficar esperto":** cada banco paga de um jeito, e isso tem de ser conferido a cada banco novo que entrar. **Quali:** sempre no bruto do refin (a portabilidade pura está em 0%). **C6:** uma comissão para a portabilidade (sobre o saldo portado) + uma para o refin (sobre o troco, ou mista). **FACTA:** pode ter as duas formas; na coleta de 10/12 todas as tabelas de refin da port estavam "sobre o bruto" e as de portabilidade em 0%. A nuvem lê a base de cada tabela no arquivo de comissão (bruto, líquido ou misto) e soma a comissão da portabilidade quando a resposta do banco traz essa perna.
