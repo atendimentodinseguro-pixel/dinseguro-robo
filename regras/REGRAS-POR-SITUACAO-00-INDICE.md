@@ -159,6 +159,7 @@
 | B514 | ⭐ Quali: aumento e/ou empréstimo novo + troca/refin sempre digitados JUNTOS (send-combo), um link só; redigitar junto quando saiu separado (13/12) | 13 |
 | B515 | ⭐ Cliente não consegue anexar o documento no link (aumento Quali) → redigita SÓ ele com o documento anexado por nós (só selfie); nunca redigitar o que já foi assinado (13/12) | 06 |
 | B516 | ⭐ Vários contratos: cada link com a sua parte; sem margem nunca para cliente com oferta/proposta em andamento (nuvem e robô 17.38); chamado do agente com a situação de cada proposta (13/12) | 04 |
+| B517 | ⛔⛔ Abas do Chrome do atendimento: só o chat do ATENDIMENTO/NUVEM abre as abas fixas (Botmaker com robô, Zap, WhatsApp Web, Tarefas, C6, Daycoval, Multicorban, FullConsig, Quali, New Corban); os projetos API Presença, Facta CLT e NOVO INSS só abrem a própria aba e fecham no fim (14/12) | 10 |
 | B098 | - **Oferta de concorrente** ("parcela reduz depois", "cartão consignado aprovado") → alert… | 04 |
 | B099 | - **Cartão consignado pedido** → está suspenso pelo INSS; avisamos quando liberar. ⛔ Nunca… | 04 |
 | B100 | - **Quer valor acima da margem** → oferecer somar com familiar e empréstimo com veículo em… | 04 |
