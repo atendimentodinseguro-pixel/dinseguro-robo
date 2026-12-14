@@ -221,3 +221,4 @@ Valor do bônus = o da Qualibank na simulação; régua do aumento de sempre (B5
 - Aceitou → digitar com carência e mandar o link novo; a proposta sem carência fica (nunca cancelar).
 - Não confundir com data de liberação: antes de aprovar, continua sem data (Prioridade 01).
 - Correção do caso: simulado na FACTA 73164 "Novo Smart 3 90 DIAS SB" (mesma parcela, R$ 1.390,89 a menos que a sem carência) e oferecido ao cliente às 11:56.
+- Nuvem (14/12 12:17, versão 36e1ffba): pedido `PEDIDO À NUVEM: COM CARÊNCIA` → digita no mesmo banco a mesma parcela na tabela com carência e manda o link novo (FACTA: antiga fica; C6: Chrome cancela a antiga; assinada/Daycoval/digitando → devolve ao agente). Chave `F2_AGCAR = 0` desliga.

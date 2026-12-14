@@ -77,6 +77,11 @@ Este chat ficou sem token e sem o Chrome. Tudo abaixo JÁ ESTÁ NO AR (conferido
 - **C6DOC_BM (B522):** C6 pede documento e o cliente está no Botmaker → a nuvem manda o pedido pela API (linha + CLT1), sem ordem ao robô. Visto 10:43 com a cliente final 9528: "já pedido nas últimas 24 h → não repete" (alguém pediu antes).
 - **DIA91 (B521):** no dia da liberação (DDB + 91, dia útil) a nuvem manda linha + /dsg25a + /dsg25 pelo Botmaker; Zap chama o agente. Recuperou 20 avisos antigos (13 datas). Visto 10:42: cliente final 3552 "passo a passo já saiu" (não repetiu); cliente final 5276 (C6 980487532, também vence hoje) com a janela do Botmaker fechada desde 11/12 → AINDA NÃO SAI (falta caminho pelo WhatsApp Web).
 
+## 14/12 12:17 — conta 1: B523 publicada (carência pelo agente)
+- Regra B523 (Stefany 11:51): cliente fala em 90 dias / carência / 1ª parcela mais para frente → agente oferece na hora a opção com carência do mesmo banco (RESPOSTA-RAPIDA, ESSENCIAIS, 04, índice). Caso do dia corrigido no Zap às 11:56 (FACTA 90 DIAS oferecida; a sem carência fica).
+- Nuvem 12:17 (versão 36e1ffba; hunks `tools/deploy/hunks-b523.json`, commit 435a660) sobre o deploy da outra sessão das 11:51 (1.378.424 caracteres, conferido sem mudança antes); no ar = texto aplicado (1.381.927, 4587 linhas), AG_CONTA = 1. Pedido novo `PEDIDO À NUVEM: COM CARÊNCIA` (chave `F2_AGCAR = 0`). Testes: 5 novos ok, nenhuma falha nova no teste_f2.
+- Ainda não visto com cliente real. Deploy: o editor da 1ª aba ficou cinza > 3 min depois de colar; a aba nova abriu já com o texto colado salvo (4587 linhas conferidas) e foi dela o Deploy.
+
 ## 14/12 11:40 — conta 1: B519 publicada (C6 recusando por taxa na troca)
 - 11:40 nuvem com B519 (hunks `tools/deploy/hunks-b519.json`, commit c27560b) aplicada em cima do deploy da outra sessão das 11:14 (1.371.377 caracteres, conferido sem mudança antes de implantar); no ar = texto aplicado (1.372.560, 4541 linhas, versão 33503fe1), AG_CONTA continua 1.
 - B519: na troca, a parcela da PORTABILIDADE fica sempre a do contrato (C6 recebe `requested_installment_amount` = parcela do contrato); só o refin da port pode mudar para enquadrar. C6 recusando "PORTABILIDADE VALOR DA TAXA X ESTA FORA" → motivo claro "não tem como enquadrar" (não baixa a parcela da port). `PORT_PARC_FIXA = 0` volta ao jeito antigo.
