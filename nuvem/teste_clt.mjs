@@ -85,7 +85,7 @@ const o = (w, e) => ({ fone: e.chatId, fEnvio: e.chatId, sid: e.sessionId, conv:
   const w = mundo({ ex: { 'presencabank-clt': presNoMargin, 'facta-clt': factaNoMargin, 'facta-fgts': fgtsFactaNaoAut, 'presencabank-fgts': fgtsPresPend } });
   let e = w.ev('Oi, quero simular'); let r = await W.cltTrata(w.env, e, o(w, e));
   T('E1 etiqueta CLT → pede o CPF e segura o fluxo do INSS', r === true && /CPF/.test(w.M.msgs[0] || '') && w.est().st === 'cpf', { r, m: w.M.msgs, st: (w.est() || {}).st });
-  e = w.ev('019.174.926-50'); r = await W.cltTrata(w.env, e, o(w, e));
+  e = w.ev('111.444.777-35'); r = await W.cltTrata(w.env, e, o(w, e));
   T('E1 CPF → consulta Presença e FACTA', r === true && w.M.sims.length === 2 && w.M.sims.every(s => s.prod === 'clt') && w.est().st === 'cons', w.M.sims.map(s => s.banco));
   T('E1 Presença vai com covenant_group clt e o celular do cliente', w.M.sims[0].body.covenant_group === 'clt' && w.M.sims[0].body.client.phone === '31900000001' && w.M.sims[0].body.bank_username === '09926971660_Hajb', w.M.sims[0].body);
   await w.volta(1); await W.cltRelogio(w.env);
@@ -167,7 +167,7 @@ const o = (w, e) => ({ fone: e.chatId, fEnvio: e.chatId, sid: e.sessionId, conv:
   const h = 'ABCDEFGHIJKLMNOP1234', fo = '5531900000777'; const c = { chat: { chatId: h, contactId: fo }, firstName: 'Joana' };
   let r = await W.cltTrataBm(w.env, c, h, fo, []);
   T('B1 Botmaker: tag sem mensagem nova → entra no fluxo sem mandar pedido de CPF (o bot do Botmaker já pede)', r === true && w.M.msgs.length === 0 && w.est().bm === 1 && w.est().st === 'cpf', { r, m: w.M.msgs });
-  r = await W.cltTrataBm(w.env, c, h, fo, [{ from: 'user', creationTime: new Date().toISOString(), content: { text: '019.174.926-50' } }]);
+  r = await W.cltTrataBm(w.env, c, h, fo, [{ from: 'user', creationTime: new Date().toISOString(), content: { text: '111.444.777-35' } }]);
   T('B1 Botmaker: CPF → consulta sem repetir o "consultando" do bot', r === true && w.M.sims.length === 2 && w.est().st === 'cons' && w.M.msgs.length === 0, { n: w.M.sims.length, m: w.M.msgs });
   await w.volta(1); await W.cltRelogio(w.env);
   T('B1 Botmaker: sem margem → mensagem padrão pela API do Botmaker', w.M.msgs.some(m => m.startsWith('Verificamos')) && w.est().st === 'fgts_of', w.M.msgs);
@@ -272,8 +272,8 @@ const presOk = presPolitica;
   w.db.prepare("UPDATE clt SET st = 'fim', v = json_set(v, '$.st', 'fim', '$.prox', 0)").run(); const s0 = w.M.sims.length;
   e = Object.assign(w.ev('oi'), { chatId: '5531900000221' }); await W.cltTrata(w.env, e, o(w, e));
   T('R1 depois de encerrado, mensagem comum vai ao agente', w.est().st === 'fim' && w.M.sims.length === s0, w.est().st);
-  e = Object.assign(w.ev('019.174.926-50'), { chatId: '5531900000221' }); await W.cltTrata(w.env, e, o(w, e));
-  T('R1 CPF novo depois de encerrado → consulta de novo', w.est().st === 'cons' && w.M.sims.length > s0 && w.est().cpf === '01917492650', { st: w.est().st, n: w.M.sims.length - s0 });
+  e = Object.assign(w.ev('111.444.777-35'), { chatId: '5531900000221' }); await W.cltTrata(w.env, e, o(w, e));
+  T('R1 CPF novo depois de encerrado → consulta de novo', w.est().st === 'cons' && w.M.sims.length > s0 && w.est().cpf === '11144477735', { st: w.est().st, n: w.M.sims.length - s0 });
 }
 { // R2: várias mensagens depois de encerrado → 1 chamada do agente em 2 min
   const w = mundo({ ex: { 'presencabank-clt': presNoMargin, 'facta-clt': factaNoMargin } });
@@ -322,7 +322,7 @@ const presOk = presPolitica;
 }
 { // S1: C6 sem selfie — já autorizado com oferta → entra na escolha (C6 primeiro), sem link de selfie
   const w = mundo({ env: { CLT_C6_SONDA: '1' }, ex: { 'presencabank-clt': oferta(11143.58, 819.68, 36), 'facta-clt': factaAut1mes, 'c6-clt': oferta(12000, 500, 48) } });
-  let e = w.ev('Oi'); await W.cltTrata(w.env, e, o(w, e)); e = w.ev('019.174.926-50'); await W.cltTrata(w.env, e, o(w, e));
+  let e = w.ev('Oi'); await W.cltTrata(w.env, e, o(w, e)); e = w.ev('111.444.777-35'); await W.cltTrata(w.env, e, o(w, e));
   const c6 = w.M.sims.filter(s => s.banco === 'c6');
   T('S1 a consulta pergunta ao C6 com skip_authorization (sem gerar selfie)', c6.length === 1 && c6[0].body.skip_authorization === true && w.M.sims.length === 3, w.M.sims.map(s => s.banco));
   await w.volta(1); await W.cltRelogio(w.env);
@@ -332,13 +332,13 @@ const presOk = presPolitica;
 { // S2: C6 sem autorização + Presença aprovou → oferta da Presença, sem selfie (igual a hoje)
   const semAut = { status: 'completed', result: { flag: 'pending_authorization', simulations: [] } };
   const w = mundo({ env: { CLT_C6_SONDA: '1' }, ex: { 'presencabank-clt': oferta(11143.58, 819.68, 36), 'facta-clt': factaAut1mes, 'c6-clt': semAut } });
-  let e = w.ev('Oi'); await W.cltTrata(w.env, e, o(w, e)); e = w.ev('019.174.926-50'); await W.cltTrata(w.env, e, o(w, e));
+  let e = w.ev('Oi'); await W.cltTrata(w.env, e, o(w, e)); e = w.ev('111.444.777-35'); await W.cltTrata(w.env, e, o(w, e));
   await w.volta(1); await W.cltRelogio(w.env);
   T('S2 C6 sem autorização → oferta da Presença, sem selfie e sem nova simulação no C6', w.est().st === 'of' && /Banco: Presença/.test(w.M.msgs.slice(-2)[0] || '') && w.M.sims.filter(s => s.banco === 'c6').length === 1 && !w.M.msgs.some(m => /digi\.c6consig/.test(m)), { st: w.est().st, m: w.M.msgs.slice(-2), s: w.M.sims.map(s => s.banco) });
 }
 { // S3: C6 sem selfie ainda rodando → espera até 90 s; passou disso, segue sem ele
   const w = mundo({ env: { CLT_C6_SONDA: '1' }, ex: { 'presencabank-clt': oferta(11143.58, 819.68, 36), 'facta-clt': factaAut1mes, 'c6-clt': { status: 'running' } } });
-  let e = w.ev('Oi'); await W.cltTrata(w.env, e, o(w, e)); e = w.ev('019.174.926-50'); await W.cltTrata(w.env, e, o(w, e));
+  let e = w.ev('Oi'); await W.cltTrata(w.env, e, o(w, e)); e = w.ev('111.444.777-35'); await W.cltTrata(w.env, e, o(w, e));
   const n0 = w.M.msgs.length; w.db.prepare("UPDATE clt SET t = t - 30000, v = json_set(v, '$.prox', 0, '$.tCons', json_extract(v, '$.tCons') - 30000)").run(); await W.cltRelogio(w.env);
   T('S3 C6 ainda respondendo (30 s) → espera', w.est().st === 'cons' && w.M.msgs.length === n0, w.est().st);
   await w.volta(2); await W.cltRelogio(w.env);
@@ -346,35 +346,35 @@ const presOk = presPolitica;
 }
 { // S4: CLT_C6_SONDA=0 → não pergunta ao C6 na consulta
   const w = mundo({ env: { CLT_C6_SONDA: '0' }, ex: { 'presencabank-clt': oferta(11143.58, 819.68, 36), 'facta-clt': factaAut1mes } });
-  let e = w.ev('Oi'); await W.cltTrata(w.env, e, o(w, e)); e = w.ev('019.174.926-50'); await W.cltTrata(w.env, e, o(w, e));
+  let e = w.ev('Oi'); await W.cltTrata(w.env, e, o(w, e)); e = w.ev('111.444.777-35'); await W.cltTrata(w.env, e, o(w, e));
   T('S4 chave desligada: só Presença e FACTA', w.M.sims.length === 2 && !w.M.sims.some(s => s.banco === 'c6'), w.M.sims.map(s => s.banco));
 }
 { // L1: mesmo CPF de novo no mesmo dia (atendimento zerado) → oferta E pedido dos dados saem de novo (trava de repetida não segura o CLT)
   const w = mundo({ ex: { 'presencabank-clt': oferta(11143.58, 819.68, 36), 'facta-clt': factaAut1mes } });
   w.db.prepare('CREATE TABLE IF NOT EXISTS env (fone TEXT, dia TEXT, h TEXT, t INTEGER, PRIMARY KEY (fone, dia, h))').run();
-  for (let k = 0; k < 2; k++) { if (k) w.db.prepare('DELETE FROM clt').run(); let e = w.ev('Oi'); await W.cltTrata(w.env, e, o(w, e)); e = w.ev('019.174.926-50'); await W.cltTrata(w.env, e, o(w, e)); await w.volta(1); await W.cltRelogio(w.env); }
+  for (let k = 0; k < 2; k++) { if (k) w.db.prepare('DELETE FROM clt').run(); let e = w.ev('Oi'); await W.cltTrata(w.env, e, o(w, e)); e = w.ev('111.444.777-35'); await W.cltTrata(w.env, e, o(w, e)); await w.volta(1); await W.cltRelogio(w.env); }
   T('L1 2ª consulta no mesmo dia: o modelo e o pedido dos dados saem 2 vezes', w.M.msgs.filter(m => /^Encontramos um valor/.test(m)).length === 2 && w.M.msgs.filter(m => /^Para prosseguir com a operação/.test(m)).length === 2, w.M.msgs.map(m => m.slice(0, 30)));
 }
 { // L2: CLT_LIVRE=0 → volta a trava (o pedido dos dados repetido no mesmo dia não sai)
   const w = mundo({ env: { CLT_LIVRE: '0' }, ex: { 'presencabank-clt': oferta(11143.58, 819.68, 36), 'facta-clt': factaAut1mes } });
   w.db.prepare('CREATE TABLE IF NOT EXISTS env (fone TEXT, dia TEXT, h TEXT, t INTEGER, PRIMARY KEY (fone, dia, h))').run();
-  for (let k = 0; k < 2; k++) { if (k) w.db.prepare('DELETE FROM clt').run(); let e = w.ev('Oi'); await W.cltTrata(w.env, e, o(w, e)); e = w.ev('019.174.926-50'); await W.cltTrata(w.env, e, o(w, e)); await w.volta(1); await W.cltRelogio(w.env); }
+  for (let k = 0; k < 2; k++) { if (k) w.db.prepare('DELETE FROM clt').run(); let e = w.ev('Oi'); await W.cltTrata(w.env, e, o(w, e)); e = w.ev('111.444.777-35'); await W.cltTrata(w.env, e, o(w, e)); await w.volta(1); await W.cltRelogio(w.env); }
   T('L2 chave desligada: o pedido dos dados repetido fica travado', w.M.msgs.filter(m => /^Para prosseguir com a operação/.test(m)).length === 1, w.M.msgs.map(m => m.slice(0, 30)));
 }
 { // R3–R6: CPF de novo depois da oferta (teste 13/12 13:47: o bot recomeçou e o CPF foi ao agente)
-  const ini = async (env) => { const w = mundo({ env: env || {}, ex: { 'presencabank-clt': oferta(11143.58, 819.68, 36), 'facta-clt': factaAut1mes } }); let e = w.ev('Oi'); await W.cltTrata(w.env, e, o(w, e)); e = w.ev('019.174.926-50'); await W.cltTrata(w.env, e, o(w, e)); await w.volta(1); await W.cltRelogio(w.env); return w; };
+  const ini = async (env) => { const w = mundo({ env: env || {}, ex: { 'presencabank-clt': oferta(11143.58, 819.68, 36), 'facta-clt': factaAut1mes } }); let e = w.ev('Oi'); await W.cltTrata(w.env, e, o(w, e)); e = w.ev('111.444.777-35'); await W.cltTrata(w.env, e, o(w, e)); await w.volta(1); await W.cltRelogio(w.env); return w; };
   const nOf = w => w.M.msgs.filter(m => /^Encontramos um valor/.test(m)).length, nDad = w => w.M.msgs.filter(m => /^Para prosseguir com a operação/.test(m)).length, nAg = w => (w.est().hist || []).filter(x => /agente chamado/.test(x)).length;
-  let w = await ini(); let e = w.ev('Sim\n01917492650'); await W.cltTrata(w.env, e, o(w, e));
+  let w = await ini(); let e = w.ev('Sim\n11144477735'); await W.cltTrata(w.env, e, o(w, e));
   T('R3 mesmo CPF em "of" → reenvia oferta + dados, sem agente', nOf(w) === 2 && nDad(w) === 2 && w.est().st === 'of' && nAg(w) === 0, { st: w.est().st, h: w.est().hist });
-  w = await ini(); e = w.ev('quanto fica com juros?'); await W.cltTrata(w.env, e, o(w, e)); e = w.ev('01917492650'); await W.cltTrata(w.env, e, o(w, e));
+  w = await ini(); e = w.ev('quanto fica com juros?'); await W.cltTrata(w.env, e, o(w, e)); e = w.ev('11144477735'); await W.cltTrata(w.env, e, o(w, e));
   T('R4 depois de ir ao agente (sem ter mandado os dados), mesmo CPF → reenvia o modelo e volta a "of"', nOf(w) === 2 && nDad(w) === 2 && w.est().st === 'of', { st: w.est().st });
   w = await ini(); const s0 = w.M.sims.length; e = w.ev('529.982.247-25'); await W.cltTrata(w.env, e, o(w, e));
   T('R5 CPF diferente depois da oferta → consulta nova', w.M.sims.length === s0 + 2 && w.est().st === 'cons' && w.est().cpf === '52998224725', { st: w.est().st, s: w.M.sims.length - s0 });
-  w = await ini({ CLT_CPFRE: '0' }); e = w.ev('01917492650'); await W.cltTrata(w.env, e, o(w, e));
+  w = await ini({ CLT_CPFRE: '0' }); e = w.ev('11144477735'); await W.cltTrata(w.env, e, o(w, e));
   T('R6 chave CLT_CPFRE=0 → como antes (agente)', nOf(w) === 1 && (w.est().hist || []).some(x => /agente chamado/.test(x)), { st: w.est().st });
 }
 { // Q1–Q4: toques continuam depois que a dúvida do cliente foi ao agente (Stefany 13/12 17:22 'não está fazendo follow-up de CLT')
-  const ini = async (env) => { const w = mundo({ env: env || {}, ex: { 'presencabank-clt': oferta(11143.58, 819.68, 36), 'facta-clt': factaAut1mes } }); let e = w.ev('Oi'); await W.cltTrata(w.env, e, o(w, e)); e = w.ev('019.174.926-50'); await W.cltTrata(w.env, e, o(w, e)); await w.volta(1); await W.cltRelogio(w.env); return w; };
+  const ini = async (env) => { const w = mundo({ env: env || {}, ex: { 'presencabank-clt': oferta(11143.58, 819.68, 36), 'facta-clt': factaAut1mes } }); let e = w.ev('Oi'); await W.cltTrata(w.env, e, o(w, e)); e = w.ev('111.444.777-35'); await W.cltTrata(w.env, e, o(w, e)); await w.volta(1); await W.cltRelogio(w.env); return w; };
   const nToq = w => w.M.msgs.filter(m => /conseguiu ver a simulação/.test(m)).length;
   let w = await ini(); let e = w.ev('qual a taxa de juros?'); await W.cltTrata(w.env, e, o(w, e));
   T('Q1 dúvida vai ao agente e o cliente continua em "of" (toques ligados)', w.est().st === 'of' && (w.est().hist || []).some(x => /agente chamado/.test(x)) && w.est().prox > Date.now() + 50 * 60000, { st: w.est().st });
