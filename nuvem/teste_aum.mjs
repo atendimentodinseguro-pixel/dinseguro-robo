@@ -11,6 +11,8 @@ let ok = 0, er = 0; const T = (nome, cond, info) => { if (cond) { ok++; } else {
 
 const FONE = '5531900000002';
 const ofertaQ = { status: 'completed', result: { simulations: [{ status: 'success', eligibility: 'enabled_eligible', offer_token: 'tokQ', released_amount: 1850.71, installment: 42, term: 108, table_id: 617, table_name: '000617 Novo Aumento 108x 1,85%', rate: 1.85 }] } };
+const ofertaF = { status: 'completed', result: { simulations: [{ status: 'success', eligibility: 'enabled_eligible', offer_token: 'tokFI', released_amount: 1900, installment: 42, term: 108, table_id: 71714, table_name: 'INSS NOVO ILETRADO SB', rate: 1.85 }, { status: 'success', eligibility: 'enabled_eligible', offer_token: 'tokF1', released_amount: 1853, installment: 42, term: 108, table_id: 72397, table_name: 'Inss Novo Smart 1 - (De 1.500,00 a 5.000,00) SB', rate: 1.85 }, { status: 'success', eligibility: 'enabled_eligible', offer_token: 'tokF90', released_amount: 1747.74, installment: 42, term: 108, table_id: 72419, table_name: 'Inss Novo Smart 1 - (De 1.500,00 a 5.000,00) 90 DIAS SB', rate: 1.85 }] } };
+const ofertaFsoIletrado = { status: 'completed', result: { simulations: [{ status: 'success', eligibility: 'enabled_eligible', offer_token: 'tokFI', released_amount: 1900, installment: 42, term: 108, table_id: 71714, table_name: 'INSS NOVO ILETRADO SB', rate: 1.85 }] } };
 const semOferta = { status: 'completed', result: { simulations: [{ status: 'rejected', rejection_reason: 'Sem margem de aumento' }] } };
 function mundo(opt = {}) {
   const db = new DatabaseSync(':memory:'); db.exec('CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT, exp INTEGER)');
@@ -43,13 +45,16 @@ function mundo(opt = {}) {
 
 /* ---------- conta (B508) ---------- */
 T('A01 mínimo → Qualibank parcela 42', (r => r.ok && r.banco === 'QUALIBANK' && r.parc === 42)(W.aumCalc({ valorBeneficio: 1621, idade: 66, especie: '41' })), W.aumCalc({ valorBeneficio: 1621, idade: 66, especie: '41' }));
-T('A02 invalidez fora (B508)', !W.aumCalc({ valorBeneficio: 1621, idade: 66, especie: '32', ddb: '01/01/2000' }).ok);
-T('A03 pensão < 45 fora (B508)', !W.aumCalc({ valorBeneficio: 2000, idade: 40, especie: '21' }).ok);
+T('A02 invalidez 66 anos → FACTA (B520)', (r => r.ok && r.banco === 'FACTA')(W.aumCalc({ valorBeneficio: 1621, idade: 66, especie: '32', ddb: '01/01/2000' })));
+T('A02b invalidez 60 anos → FACTA; 59 anos fora (B520)', W.aumCalc({ valorBeneficio: 1621, idade: 60, especie: '32' }).banco === 'FACTA' && !W.aumCalc({ valorBeneficio: 1621, idade: 59, especie: '32', ddb: '01/01/2000' }).ok);
+T('A03 pensão < 45 → FACTA (B520); pensão 45+ → Qualibank', W.aumCalc({ valorBeneficio: 2000, idade: 40, especie: '21' }).banco === 'FACTA' && W.aumCalc({ valorBeneficio: 2000, idade: 50, especie: '21' }).banco === 'QUALIBANK');
+T('A03b AUM_FINV = 0 volta ao B508 (invalidez e pensão < 45 fora)', !W.aumCalc({ env: { AUM_FINV: '0' }, valorBeneficio: 1621, idade: 66, especie: '32', ddb: '01/01/2000' }).ok && !W.aumCalc({ env: { AUM_FINV: '0' }, valorBeneficio: 2000, idade: 40, especie: '21' }).ok);
 T('A04 LOAS fora', !W.aumCalc({ valorBeneficio: 1621, idade: 70, especie: '88' }).ok);
 T('A08 78 anos fora do aumento', !W.aumCalc({ valorBeneficio: 1621, idade: 78, especie: '41' }).ok && /idade 78/.test(W.aumCalc({ valorBeneficio: 1621, idade: 78, especie: '41' }).m));
 T('A09 74 anos fora, 73 entra', !W.aumCalc({ valorBeneficio: 1621, idade: 74, especie: '41' }).ok && W.aumCalc({ valorBeneficio: 1621, idade: 73, especie: '41' }).ok);
 T('A05 SIM / não', W.AUM_SIM.test('SIM') && W.AUM_SIM.test('sim quero') && W.AUM_SIM.test('1') && W.AUM_NAO.test('não') && W.AUM_NAO.test('2') && !W.AUM_SIM.test('sim mas quanto fica a parcela?'));
 T('A06 proposta de aumento reconhecida pela tabela', W.ncEhAum({ proposal: { table_name: '000617 Novo Aumento 108x 1,85%' } }) && !W.ncEhAum({ proposal: { table_name: '000631 Novo 108x 1,85%' } }));
+T('A06b aumento da FACTA (tabela Smart) reconhecido pelo produto', W.ncEhAum({ proposal: { table_name: 'Inss Novo Smart 1 - (De 1.500,00 a 5.000,00) SB', product: { id: 12, name: 'Aumento Salarial' } } }) && !W.ncEhAum({ proposal: { table_name: 'Inss Novo Smart 1 - (De 1.500,00 a 5.000,00) SB', product: { id: 1, name: 'Margem Livre' } } }));
 T('A07 texto B507', /conferi aqui: hoje a sua margem para empréstimo novo está toda usada/.test(W.AUM_TX.oferta('Maria', '1.850,71', '42,00', false)) && /cerca de R\$ 1\.850,71/.test(W.AUM_TX.oferta('Maria', '1.850,71', '42,00', false)) && /responder \*SIM\*/.test(W.AUM_TX.oferta('', '1', '2', false)));
 
 /* ---------- sem margem → oferta → SIM → link → assinou → quando cai ---------- */
@@ -74,7 +79,14 @@ T('A07 texto B507', /conferi aqui: hoje a sua margem para empréstimo novo está
 }
 /* ---------- sem oferta no banco → sem margem de sempre ---------- */
 { const w = mundo({ sim: semOferta }); const okOf = await W.aumOfereceSem(w.env, w.x, w.f); T('C01 banco sem oferta → não oferece (sem margem de sempre)', okOf === false && w.M.msgs.length === 0 && !w.est(), w.M.msgs); }
-{ const w = mundo({ f: { especie: '32' } }); const okOf = await W.aumOfereceSem(w.env, w.x, w.f); T('C02 invalidez → não oferece', okOf === false && w.M.sims.length === 0); }
+{ const w = mundo({ f: { especie: '32', idade: 55 } }); const okOf = await W.aumOfereceSem(w.env, w.x, w.f); T('C02 invalidez abaixo de 60 → não oferece', okOf === false && w.M.sims.length === 0); }
+{ const w = mundo({ f: { especie: '32', idade: 66 }, sim: ofertaF }); const okOf = await W.aumOfereceSem(w.env, w.x, w.f);
+  T('C04 invalidez 66 → oferta pela FACTA Smart (nunca Quali)', okOf === true && w.M.sims.length === 1 && w.M.sims[0].banco === 'facta' && w.M.sims[0].body.margin_type === 'increase' && /R\$ 1\.853,00/.test(w.M.msgs[0] || ''), { sims: w.M.sims.map(s => s.banco), m: w.M.msgs });
+  await W.aumTrata(w.env, FONE, 'sim', {}); const A = w.est();
+  T('C05 SIM → digita na FACTA no produto 12 (Aumento Salarial) com a oferta Smart', w.M.digs.length === 1 && w.M.digs[0].banco === 'facta' && w.M.digs[0].body.product_id === 12 && w.M.digs[0].body.offer_token === 'tokF1' && A.st === 'link', { digs: w.M.digs.map(d => [d.banco, d.body.product_id, d.body.offer_token]), st: A.st }); }
+{ const w = mundo({ f: { especie: '32', idade: 66 }, sim: ofertaFsoIletrado }); const okOf = await W.aumOfereceSem(w.env, w.x, w.f); T('C06 FACTA sem Smart (só iletrado) → não oferece', okOf === false && w.M.msgs.length === 0); }
+{ const w = mundo({ f: { especie: '21', idade: 40 }, sim: ofertaF }); const okOf = await W.aumOfereceSem(w.env, w.x, w.f); T('C07 pensão 40 anos → FACTA Smart, nunca Quali', okOf === true && w.M.sims.every(s => s.banco === 'facta'), w.M.sims.map(s => s.banco)); }
+{ const w = mundo({ sim: ofertaF }); const okOf = await W.aumOfereceSem(w.env, w.x, w.f); T('C08 aposentado comum → só Quali (nunca FACTA)', w.M.sims.length >= 1 && w.M.sims.every(s => s.banco === 'qualibank'), w.M.sims.map(s => s.banco)); }
 { const w = mundo({ env: { AUM_ON: '0' } }); const okOf = await W.aumOfereceSem(w.env, w.x, w.f); T('C03 AUM_ON = 0 desliga', okOf === false && w.M.sims.length === 0); }
 /* ---------- não / outra coisa / lembrete / 24 h ---------- */
 { const w = mundo(); await W.aumOfereceSem(w.env, w.x, w.f); const r = await W.aumTrata(w.env, FONE, 'não', {}); T('D01 não → agradece, encerra', r === true && w.est().st === 'nao' && w.M.enc === 1 && w.M.digs.length === 0); }
@@ -100,7 +112,7 @@ T('A07 texto B507', /conferi aqui: hoje a sua margem para empréstimo novo está
   await W.aumTrata(w.env, FONE, 'sim', {}); A = w.est(); T('H04 SIM ao bônus 1 → digita o aumento e manda o link', w.M.digs.length === 1 && A.st === 'link' && w.M.msgs.some(m => /preparando a sua pré-proposta do aumento/.test(m)), { st: A.st, msgs: w.M.msgs.map(m => m.slice(0, 50)) });
   T('H05 outro bônus no mesmo telefone em 7 dias → não sai', (await W.aumBonus(w.env, Pde(w), 3, null)) === false);
   w = mundo(); T('H06 proposta normal na Qualibank → sem bônus', (await W.aumBonus(w.env, Pde(w, { banco: 'QUALIBANK' }), 1, null)) === false && !w.M.msgs.length && !w.M.sims.length);
-  w = mundo(); T('H07 invalidez → sem bônus (B508)', (await W.aumBonus(w.env, Pde(w, { esp: '32' }), 1, null)) === false && !w.M.msgs.length);
+  w = mundo(); T('H07 invalidez abaixo de 60 → sem bônus', (await W.aumBonus(w.env, Pde(w, { esp: '32', idade: 55 }), 1, null)) === false && !w.M.msgs.length);
   w = mundo(); T('H08 AUM_BONUS = 0 desliga', (await W.aumBonus(Object.assign({}, w.env, { AUM_BONUS: '0' }), Pde(w), 1, null)) === false && !w.M.msgs.length);
   w = mundo(); await W.aumBonus(w.env, Pde(w), 2, null); A = w.est(); T('H09 bônus 2 (recebeu e não fechou) → texto com a simulação normal e "os dois"', /^Maria, sua simulação de \*R\$ 20\.000,00\* continua disponível/.test(w.M.msgs[0] || '') && /garanta os dois/.test(w.M.msgs[0] || '') && A.ambos === 1, w.M.msgs);
   await W.aumTrata(w.env, FONE, 'Sim', {}); T('H10 SIM aos dois → mensagem das duas propostas e o aumento digitado', w.M.msgs.some(m => /suas \*duas\* propostas/.test(m)) && w.M.digs.length === 1, w.M.msgs.map(m => m.slice(0, 60)));
