@@ -62,6 +62,12 @@ Este chat ficou sem token e sem o Chrome. Tudo abaixo JÁ ESTÁ NO AR (conferido
 - MARG_NEG_SIM × B512; FACTA <12 pagas na port: Stefany confirma segunda.
 
 ## Registro do que foi feito (mais novo em cima)
+## 14/12 11:04 — D91_WA no ar (chat da passagem, conta 1)
+- Publicado 11:04:39 por pedaços (`tools/deploy/hunks-d91wa.json`, commit bffc4d7) em cima da publicação das 10:41; conferido no ar (1.369.532 caracteres, 4535 linhas). Stefany 11:03 "SIM".
+- Dia da liberação com a janela fechada no Botmaker e sem Zap aberto → passo a passo do desbloqueio (DESB_WA_TX + vídeo) na fila do WhatsApp Web (`wa_ord`), 9h–19h. Chave `D91_WA = 0`.
+- Visto 11:14 com a cliente final 5276 (C6 980487532): entrou na fila do WhatsApp Web (DESBWA_15366351). Não conferido se o robô do WhatsApp Web já mandou.
+- Regras renumeradas: B521 (dia da liberação) e B522 (C6 documento no Botmaker) — a B519 é da outra sessão (troca C6 por taxa).
+
 ## 14/12 10:41 — C6DOC_BM + DIA91 no ar (chat da passagem, conta 1)
 - Publicado 10:41:40 por pedaços (`tools/deploy/hunks-c6doc-dia91.json`, commits e9a1fde + 0caf08d) em cima do que estava no ar (B518 das 09:50); conferido no ar: conteúdo = montado, 4534 linhas. Stefany 10:37 "SIM" (textos aprovados).
 - **C6DOC_BM (B522):** C6 pede documento e o cliente está no Botmaker → a nuvem manda o pedido pela API (linha + CLT1), sem ordem ao robô. Visto 10:43 com a cliente final 9528: "já pedido nas últimas 24 h → não repete" (alguém pediu antes).
