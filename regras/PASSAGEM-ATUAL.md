@@ -83,6 +83,13 @@ Este chat ficou sem token e sem o Chrome. Tudo abaixo JÁ ESTÁ NO AR (conferido
 - **C6DOC_BM (B522):** C6 pede documento e o cliente está no Botmaker → a nuvem manda o pedido pela API (linha + CLT1), sem ordem ao robô. Visto 10:43 com a cliente final 9528: "já pedido nas últimas 24 h → não repete" (alguém pediu antes).
 - **DIA91 (B521):** no dia da liberação (DDB + 91, dia útil) a nuvem manda linha + /dsg25a + /dsg25 pelo Botmaker; Zap chama o agente. Recuperou 20 avisos antigos (13 datas). Visto 10:42: cliente final 3552 "passo a passo já saiu" (não repetiu); cliente final 5276 (C6 980487532, também vence hoje) com a janela do Botmaker fechada desde 11/12 → AINDA NÃO SAI (falta caminho pelo WhatsApp Web).
 
+## 14/12 14:25 — conta 1: B529 publicada (limite da troca: 6 → 26 contratos)
+- Stefany 14:07: "no máximo seriam 26 contratos: o limite é 13 por benefício e geralmente o máximo são 2 por pessoa". Os 6 eram escolha técnica (C6 simula um por vez + limite de tempo do worker), não regra dela.
+- B529 (chave `PORT_MAX_CONTRATOS`, padrão 26; `= 6` volta ao de antes): portDigitaJob0 chama portSimula com `Math.max(1, Math.min(26, +D.portMax || 26))`; portDeps ganhou `portMax`.
+- Nuvem 14:25:10 (hunks `tools/deploy/hunks-b529.json`, commit e2fb227, port.js e worker.js iguais); no ar = aplicado (1.390.757 caracteres), versão 267f3d59; AG_CONTA = 1. Testes: 17 falhas de relógio, nenhuma nova.
+- ⚠ Ainda não visto com cliente real. Vigiar: cliente com muitos contratos (C6 simula um por vez) pode estourar o tempo do worker — se acontecer, baixar `PORT_MAX_CONTRATOS`.
+- Saldo da troca: o "saldoNc" vem do New Corban (valor presente das parcelas que faltam, na taxa do contrato). Vale o extrato (Stefany 14:25): se parcela/taxa/pagas divergirem, recalcular pelo extrato; o saldo final é o que o banco de origem informa.
+
 ## 14/12 13:59 — conta 1: B528 publicada (troca escolhida sempre simulada)
 - Caso do dia: cliente escolheu 5 trocas; o job simulou só os 6 contratos de MAIOR saldo do extrato (limite de contratos) e 2 dos escolhidos nunca foram simulados; as recusas eram cortadas em 12 e as dos escolhidos se perdiam.
 - B528 (chave `PORT_SO_SIM = 0`): com a escolha do cliente, o limite de contratos usa só os ESCOLHIDOS; recusas dos escolhidos primeiro (até 30); cada troca escolhida sem oferta fica em `job.foraSo` com o motivo e no log. Vale o que está no extrato (Stefany 13:51).
