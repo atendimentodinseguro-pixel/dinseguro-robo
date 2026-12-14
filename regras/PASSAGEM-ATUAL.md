@@ -62,6 +62,9 @@ Este chat ficou sem token e sem o Chrome. Tudo abaixo JÁ ESTÁ NO AR (conferido
 - MARG_NEG_SIM × B512; FACTA <12 pagas na port: Stefany confirma segunda.
 
 ## Registro do que foi feito (mais novo em cima)
+## 14/12 15:27 — robô 17.40 (chat da passagem, conta 1)
+- Publicado 15:27 no GitHub (commit 5c19c69, Stefany 15:26 "sim"): conversa com a 01 D conta como já assinou em `dinsJaAssinou` → não sai texto de urgência (10.74), "desisti" (7.37) nem lembrete de link (15.75). Teste: tools/teste_robo_1740.mjs. Regra B525. Também valem: B524 (dicas para concluir o desbloqueio no Meu INSS).
+
 ## 14/12 13:25 — 401 do Botmaker (chat da passagem, conta 1)
 - Causa dos clientes do Botmaker sem resposta hoje (Octavio e outros 32): o Botmaker devolveu `HTTP 401` em rajadas (08h–09h e 12h–13h) e o agente desistia na 1ª e mandava "PENDENTE STEFANY: atender pela tela". NÃO é a troca de conta: a chave do Botmaker é da nuvem (gravada 09:21, vale até 2031) e os 401 começaram às 8h, antes do `AG_CONTA = 1`.
 - 13:16 instrução do agente (commit a2b156a): 401 → espera 60 s e repete até 3 vezes antes de passar para a tela.
