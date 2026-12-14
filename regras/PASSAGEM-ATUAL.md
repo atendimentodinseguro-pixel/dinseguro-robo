@@ -73,6 +73,11 @@ Este chat ficou sem token e sem o Chrome. Tudo abaixo JÁ ESTÁ NO AR (conferido
 - **C6DOC_BM (B522):** C6 pede documento e o cliente está no Botmaker → a nuvem manda o pedido pela API (linha + CLT1), sem ordem ao robô. Visto 10:43 com a cliente final 9528: "já pedido nas últimas 24 h → não repete" (alguém pediu antes).
 - **DIA91 (B521):** no dia da liberação (DDB + 91, dia útil) a nuvem manda linha + /dsg25a + /dsg25 pelo Botmaker; Zap chama o agente. Recuperou 20 avisos antigos (13 datas). Visto 10:42: cliente final 3552 "passo a passo já saiu" (não repetiu); cliente final 5276 (C6 980487532, também vence hoje) com a janela do Botmaker fechada desde 11/12 → AINDA NÃO SAI (falta caminho pelo WhatsApp Web).
 
+## 14/12 11:40 — conta 1: B519 publicada (C6 recusando por taxa na troca)
+- 11:40 nuvem com B519 (hunks `tools/deploy/hunks-b519.json`, commit c27560b) aplicada em cima do deploy da outra sessão das 11:14 (1.371.377 caracteres, conferido sem mudança antes de implantar); no ar = texto aplicado (1.372.560, 4541 linhas, versão 33503fe1), AG_CONTA continua 1.
+- B519: na troca, a parcela da PORTABILIDADE fica sempre a do contrato (C6 recebe `requested_installment_amount` = parcela do contrato); só o refin da port pode mudar para enquadrar. C6 recusando "PORTABILIDADE VALOR DA TAXA X ESTA FORA" → motivo claro "não tem como enquadrar" (não baixa a parcela da port). `PORT_PARC_FIXA = 0` volta ao jeito antigo.
+- Ainda não visto com cliente real. Cuidado no deploy: colar 1,37 MB trava o editor ~30 s (fica cinza); esperar e conferir o número de linhas antes de Implantar; a área de copiar é do computador inteiro (outro robô já trocou o conteúdo uma vez).
+
 ## 14/12 09:50 — conta 1: B518 publicada (margem negativa na troca) + AG_CONTA = 1
 - 09:28 `AG_CONTA` = 1 implantado (variável), conferido nas configurações.
 - 09:50 nuvem com B518 (hunks `tools/deploy/hunks-b518.json`, commit 9e93f67) aplicada em cima do que estava no ar (1.353.755 caracteres, conferido sem mudança antes de implantar); no ar = texto aplicado (1.358.513), AG_CONTA continua 1.
