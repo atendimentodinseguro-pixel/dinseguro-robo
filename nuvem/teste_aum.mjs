@@ -4,7 +4,7 @@ process.env.TZ = 'America/Sao_Paulo';
 import { DatabaseSync } from 'node:sqlite';
 import fs from 'node:fs';
 const SRC = new URL('./worker.js', import.meta.url).pathname;
-const src = fs.readFileSync(SRC, 'utf8').replace('export default {', 'const WORKER8 = {') + '\nexport { aumOfereceP, aumBonus, AUM_BONUS_TX, AUM_TX_AMBOS, aumCalc, aumOfereceSem, aumTrata, aumRelogio, aumLe, aumAgenda, aumAtivo, cltAtivo, ncEhAum, AUM_TX, AUM_SIM, AUM_NAO, AUM_ET_LINK, AUM_ET_D };\n';
+const src = fs.readFileSync(SRC, 'utf8').replace('export default {', 'const WORKER8 = {') + '\nexport { semmVivo, aumOfereceP, aumBonus, AUM_BONUS_TX, AUM_TX_AMBOS, aumCalc, aumOfereceSem, aumTrata, aumRelogio, aumLe, aumAgenda, aumAtivo, cltAtivo, ncEhAum, AUM_TX, AUM_SIM, AUM_NAO, AUM_ET_LINK, AUM_ET_D };\n';
 const tmp = '/tmp/worker_aum_teste.mjs'; fs.writeFileSync(tmp, src);
 const W = await import(tmp);
 let ok = 0, er = 0; const T = (nome, cond, info) => { if (cond) { ok++; } else { er++; console.log('ERRO:', nome, info === undefined ? '' : JSON.stringify(info).slice(0, 500)); } };
@@ -144,5 +144,13 @@ T('A07 texto B507', /conferi aqui: hoje a sua margem para empréstimo novo está
 { const w = mundo({ env: { AUM_DOCNOS: '0' } }); await W.aumOfereceSem(w.env, w.x, w.f); await W.aumTrata(w.env, FONE, 'sim', {}); await W.aumTrata(w.env, FONE, 'não consigo anexar o documento', {});
   T('DN07 AUM_DOCNOS = 0 desliga', w.M.digs.length === 1); }
 { const SRCX = fs.readFileSync(SRC, 'utf8'); T('DN08 pedido do agente "DOCUMENTO POR NÓS" existe', /\^DOCUMENTO\\s\+\(\?:POR\\s\+N\[ÓO\]S\|NOSSO/.test(SRCX) && /aumDocNos\(env, A9, 'pedido do agente'\)/.test(SRCX)); }
+
+/* ---------- B516: sem margem não sai para cliente com negócio em andamento ---------- */
+{ const w = mundo(); const v0 = await W.semmVivo(w.env, FONE, '12345678909'); await W.aumOfereceSem(w.env, w.x, w.f); await W.aumTrata(w.env, FONE, 'sim', {}); const v1 = await W.semmVivo(w.env, FONE, '12345678909'); const v2 = await W.semmVivo(Object.assign({}, w.env, { F1_SEMM_VIVO: '0' }), FONE, '12345678909');
+  T('SV01 sem nada em andamento → pode mandar o sem margem', v0 === '', v0);
+  T('SV02 aumento com link aberto → NÃO manda o sem margem', /aumento em andamento \(link/.test(v1), v1);
+  T('SV03 F1_SEMM_VIVO = 0 desliga', v2 === '', v2);
+  const SRCX = fs.readFileSync(SRC, 'utf8'); T('SV04 a f1Roda confere antes do sem margem e chama o agente', /const viv9 = await semmVivo\(env, x\.fone, x\.cpf\); if \(viv9\)/.test(SRCX) && /SEM MARGEM NÃO ENVIADO \(B516\)/.test(SRCX)); }
+{ const SRCX = fs.readFileSync(SRC, 'utf8'); T('SV05 chamado do agente leva a situação de cada proposta (assinada / esperando assinatura)', /SITUAÇÃO DAS PROPOSTAS DELE AGORA \(New Corban\)/.test(SRCX) && /awaiting_formalization' \? 'ESPERANDO ASSINATURA'/.test(SRCX) && /AG_PROPS/.test(SRCX)); }
 console.log('teste_aum: ' + ok + ' certos · ' + er + ' errados');
 process.exit(er ? 1 : 0);
