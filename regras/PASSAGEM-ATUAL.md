@@ -62,6 +62,13 @@ Este chat ficou sem token e sem o Chrome. Tudo abaixo JÁ ESTÁ NO AR (conferido
 - MARG_NEG_SIM × B512; FACTA <12 pagas na port: Stefany confirma segunda.
 
 ## Registro do que foi feito (mais novo em cima)
+## 14/12 09:50 — conta 1: B518 publicada (margem negativa na troca) + AG_CONTA = 1
+- 09:28 `AG_CONTA` = 1 implantado (variável), conferido nas configurações.
+- 09:50 nuvem com B518 (hunks `tools/deploy/hunks-b518.json`, commit 9e93f67) aplicada em cima do que estava no ar (1.353.755 caracteres, conferido sem mudança antes de implantar); no ar = texto aplicado (1.358.513), AG_CONTA continua 1.
+- B518: margem negativa/extrapolada (extrato manda; sem extrato, sistema) → cada troca baixa a parcela no valor do negativo; não dá (parcela < R$ 20, troco abaixo do mínimo, banco não baixa) → não oferece nem digita; renovação com a mesma parcela fica fora; texto "sua parcela diminui". `PORT_NEG_TRAVA = 0` desliga. Testes: teste_f2 1578·19 (+11 novos, falhas antigas iguais), teste_clt 106·0, teste_aumdep 7·0, teste_aum 68·2 (igual ao main).
+- Ainda não visto com cliente real: o C6 e o Quali devolverem a parcela menor pedida.
+- B517 (abas): só o chat do atendimento abre as abas fixas; projetos API Presença, Facta CLT e NOVO INSS só a própria aba.
+
 ## 13/12 22:25 — B516 publicada + robô 17.38 (conta 2): vários contratos
 - Nuvem no ar 22:25 (hunks `tools/deploy/hunks-b516.json`, commit 149eb51; conferido live = aplicado). Robô 17.38 no main (a aba do VIGIA já está na 17.38; batida voltou 22:27).
 - (1) Cada link da troca sai com a SUA parte (antes todos com a 1ª — caso 3953: "Parte 1 de 4 · Facta" nos links do BMG e do C6). (2) Sem margem não sai para cliente com oferta escolhida, aumento ou troca em andamento ou proposta ativa no New Corban — nuvem (`F1_SEMM_VIVO`) e robô 8.18 (`v1738_off`); o "sem margem" das 14:10 da 3953 foi do robô. (3) Todo chamado do agente traz "SITUAÇÃO DAS PROPOSTAS DELE AGORA" (`AG_PROPS`).
