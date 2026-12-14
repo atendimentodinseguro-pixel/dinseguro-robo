@@ -20,7 +20,7 @@ function mundo(opt = {}) {
   const L = opt.props || [prop('980566657', null), prop('980566659', LINK)];
   globalThis.fetch = async (u, init = {}) => { u = String(u); let body = null; try { body = init.body ? JSON.parse(init.body) : null; } catch (e) {}
     const R = (o, st = 200) => new Response(JSON.stringify(o), { status: st, headers: { 'content-type': 'application/json' } });
-    if (/\/proposals\?per_page=100&updated_since=/.test(u)) { M.nc++; return R({ data: L }); }
+    if (/\/proposals\?per_page=100&updated_since=/.test(u)) { M.nc++; M.desde = decodeURIComponent(u.split('updated_since=')[1] || ''); return R({ data: L, meta: { next_cursor: null } }); }
     if (/\/proposals\/\d+/.test(u)) return R({ data: L[L.length - 1] });
     if (/\/api\/v2\/conversations\/chatId\//.test(u)) return R({ conversation: { _id: 'c'.repeat(24), sessionId: 'sess', etiquetas: [], stageId: '' } });
     if (/\/api\/v2\/conversations\/[0-9a-f]{24}\/messages/.test(u)) return R({ messages: (opt.conversa || []).map((t, i) => ({ _id: String(i), createdAt: new Date().toISOString(), mensagem: { mensagem: t }, origem: 'atendente' })) });
@@ -40,5 +40,6 @@ if (W.horaBR() < 8 || W.horaBR() >= 21) { console.log('teste_aglink: fora do hor
 { const w = mundo({ job: 1 }); const n = await W.agLink(w.env); T('L05 troca da própria nuvem em andamento → o link é com ela', n === 0 && !w.M.msgs.length); }
 { const w = mundo({ P: { proposta: '980566659', link: LINK } }); const n = await W.agLink(w.env); T('L06 pedido da nuvem já com esse link → nada', n === 0 && !w.M.msgs.length); }
 { const w = mundo({ semPedido: true }); const n = await W.agLink(w.env); T('L07 sem pedido da nuvem para o CPF → não manda', n === 0 && !w.M.msgs.length); }
-{ const w = mundo({ env: { AG_LINK: '0' } }); const n = await W.agLink(w.env); T('L08 AG_LINK = 0 desliga', n === 0 && !w.M.msgs.length && w.M.nc === 0); }
+{ const w = mundo({ env: { AG_LINK: '0' } }); const n = await W.agLink(w.env); { const w = mundo(); await W.agLink(w.env); T('L09 filtro de data no horário de Brasília (-03:00), sem Z', /-03:00$/.test(w.M.desde || '') && !/Z$/.test(w.M.desde || ''), w.M.desde); }
+T('L08 AG_LINK = 0 desliga', n === 0 && !w.M.msgs.length && w.M.nc === 0); }
 console.log('teste_aglink: ' + ok + ' certos · ' + er + ' errados');
