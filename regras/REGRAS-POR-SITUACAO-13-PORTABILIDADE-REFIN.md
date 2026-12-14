@@ -140,3 +140,8 @@
 - Texto ao cliente: a troca sai dizendo que a parcela **diminui** ("de R$ A para R$ B"), nunca "continua a mesma".
 - Nuvem: `portNeg` / `portPrevia` / `portSimula` (B518). Chave `PORT_NEG_TRAVA = 0` volta ao antigo (só o maior contrato reduz e o resto só avisa).
 - Agente: antes de oferecer ou confirmar troca/renovação a cliente com margem negativa, confira se a parcela nova baixou o negativo. Não baixou → não ofereça; siga para aumento ou desfecho de sempre.
+
+[B519] ⛔ **C6 RECUSOU POR TAXA ACIMA DO LIMITE → BAIXAR UM POUCO A PARCELA E TENTAR DE NOVO (Stefany 14/12 10:46)** (caso real CPF final 6844, invalidez: na troca do contrato da FACTA o C6 respondeu "Valor da taxa 2,0455 está fora dos limites do parâmetro" e a nuvem desistiu): *"com taxa muito alta, manda a nuvem tentar reduzir um pouquinho da parcela para tentar enquadrar"*.
+- Taxa da portabilidade **acima** do máximo da tabela de portabilidade (ex.: 1,85%) → a nuvem calcula a parcela que faz a taxa caber, baixa a parcela na portabilidade e no refin e simula de novo no C6. Deu oferta → segue com a parcela menor (o texto ao cliente diz que a parcela diminui). Não deu → recusa com o motivo ("baixei a parcela de R$ A para R$ B e o banco respondeu…").
+- Taxa **abaixo** do mínimo (ex.: refin do próprio C6 com a ponderada abaixo de 1,80%) → não tem jeito, segue a recusa.
+- Antes só existia na volta da Flex; agora vale na 1ª resposta do C6, inclusive invalidez. Chave `PORT_ENQ1 = 0` desliga.
