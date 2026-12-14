@@ -1716,15 +1716,15 @@ const numL = v => +String(v || '').replace(/\./g, '').replace(',', '.') || 0;
     const J2 = JSON.parse(m2.db.prepare("SELECT v FROM kv WHERE k = 'portjob:52998224725'").get().v);
     T('PEDIU TUDO (José): as trocas 3 e 4 entram sozinhas fora do C6 · o empréstimo novo no C6 (limite) vai para o agente · cliente recebe 1 linha', ok && J2.estado === 'extrato' && JSON.stringify(J2.so) === '["B","C"]' && J2.semC6 === 1 && J2.opsAnt.length === 1 && enviadas.length === 1 && /incluindo a troca dos outros 2 contratos/.test(enviadas[0]) && JSON.stringify(P.oferta.quer) === '[1,2,3,4]' && P.oferta.partes.length === 1, JSON.stringify({ e: enviadas, q: P.oferta.quer, pt: P.oferta.partes, j: J2.estado }).slice(0, 300)); }
 }
-{ console.log('B534: não pedir de novo o extrato que o cliente já mandou (Stefany 14/12 20:36)');
+{ console.log('B538: não pedir de novo o extrato que o cliente já mandou (Stefany 14/12 20:36)');
   const prep = (env9) => { const m = mundo({ env: env9 || {} }); m.db.exec('CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT, exp INTEGER)'); m.db.prepare('INSERT OR REPLACE INTO kv (k, v, exp) VALUES (?, ?, ?)').run('portjob:11144477735', JSON.stringify({ cpf: '11144477735', fone: '5531999990000', estado: 'extrato', soExtrato: 0, tExtrato: Date.now() }), Date.now() + 864e5); return m; };
   const P = { cpf: '11144477735', fone: '5531999990000', nm: 'JOSE TESTE', conv: 'zr:x' }; const job = m => JSON.parse(m.db.prepare("SELECT v FROM kv WHERE k = 'portjob:11144477735'").get().v);
   let m = prep(), out = []; const io = { manda: async (t) => { out.push(t); return { ok: true }; } };
   await W.f2PedeExtratoSeFalta(m.env, P, io, 'PEDE O EXTRATO', 'rot', async () => ({ ok: true, emit: '14/12/2026 19:40' }));
-  T('B534 extrato já recebido → não pede: manda 1 linha curta (sem "contrato", até 220 letras) e marca o extrato na troca', out.length === 1 && /já chegou/.test(out[0]) && /^Jose,/.test(out[0]) && !/contrato/i.test(out[0]) && out[0].length <= 220 && job(m).extratoOk === 1, { out, j: job(m) });
-  m = prep(); out = []; await W.f2PedeExtratoSeFalta(m.env, P, io, 'PEDE O EXTRATO', 'rot', async () => ({ ok: false })); T('B534 sem extrato válido → pede como antes', /MELHOR oferta/.test(out[0]) && !job(m).extratoOk, out);
-  m = prep(); out = []; await W.f2PedeExtratoSeFalta(m.env, P, io, 'PEDE O EXTRATO', 'rot', async () => ({ ok: true, outro: 1 })); T('B534 extrato de OUTRO benefício → pede como antes', /MELHOR oferta/.test(out[0]), out);
-  m = prep({ F2_EXT_JA: '0' }); out = []; await W.f2PedeExtratoSeFalta(m.env, P, io, 'PEDE O EXTRATO', 'rot', async () => ({ ok: true })); T('B534 chave F2_EXT_JA = 0 → pede sempre (como antes)', /MELHOR oferta/.test(out[0]), out);
+  T('B538 extrato já recebido → não pede: manda 1 linha curta (sem "contrato", até 220 letras) e marca o extrato na troca', out.length === 1 && /já chegou/.test(out[0]) && /^Jose,/.test(out[0]) && !/contrato/i.test(out[0]) && out[0].length <= 220 && job(m).extratoOk === 1, { out, j: job(m) });
+  m = prep(); out = []; await W.f2PedeExtratoSeFalta(m.env, P, io, 'PEDE O EXTRATO', 'rot', async () => ({ ok: false })); T('B538 sem extrato válido → pede como antes', /MELHOR oferta/.test(out[0]) && !job(m).extratoOk, out);
+  m = prep(); out = []; await W.f2PedeExtratoSeFalta(m.env, P, io, 'PEDE O EXTRATO', 'rot', async () => ({ ok: true, outro: 1 })); T('B538 extrato de OUTRO benefício → pede como antes', /MELHOR oferta/.test(out[0]), out);
+  m = prep({ F2_EXT_JA: '0' }); out = []; await W.f2PedeExtratoSeFalta(m.env, P, io, 'PEDE O EXTRATO', 'rot', async () => ({ ok: true })); T('B538 chave F2_EXT_JA = 0 → pede sempre (como antes)', /MELHOR oferta/.test(out[0]), out);
 }
 { console.log('EVO_AGFORM: proposta em "aguardando formalização" com o banco em ANDAMENTO entra na conferência (Stefany 14/12 19:42, Jorge C6)');
   const AG = { F3_DIGITA: 'teste', AG_URL: 'https://api.anthropic.com/v1/claude_code/routines/trig_01TESTEabc/fire', AG_TOKEN: 'sk-ant-oat01-token-de-mentira-0123456789' };
