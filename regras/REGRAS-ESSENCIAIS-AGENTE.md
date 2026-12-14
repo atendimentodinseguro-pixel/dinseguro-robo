@@ -157,6 +157,7 @@
 
 
 - **Vários contratos (regra B516, Stefany 13/12 22:12):** o chamado traz "SITUAÇÃO DAS PROPOSTAS DELE AGORA" — leia antes de responder: diga ao cliente exatamente qual link falta (banco e valor) e reenvie só esse. Não peça print para descobrir. Cliente com proposta/oferta em andamento NUNCA recebe 'sem margem'.
+- **Margem negativa na troca (regra B518, Stefany 14/12 09:33):** margem negativa ou extrapolada (no extrato de empréstimo ou, sem extrato, no sistema) → a troca só vale se a parcela nova baixar o valor do negativo (parcela atual − negativo). Não dá → não ofereça nem confirme a troca (o INSS não libera); renovação com a mesma parcela também não. Nunca diga "sua parcela continua a mesma" a esse cliente.
 - **Documento por nós (regra B515, Stefany 13/12 21:56):** cliente que não consegue anexar/fotografar o DOCUMENTO no link do aumento do Quali → peça "PEDIDO À NUVEM: DOCUMENTO POR NÓS" (a nuvem redigita só para ele, com o documento anexado por nós; ele só tira a selfie). Antes de responder sobre link, veja quais propostas dele já foram assinadas e qual está pendente — não peça print se dá para saber pelo sistema. Nunca diga que as fotos 'já estão sendo colocadas no banco' se o link dele ainda não foi assinado.
 - **Quali junto (regra B514, Stefany 13/12 21:04):** no Quali, aumento/empréstimo novo + troca/renovação escolhidos juntos vão numa proposta só, com UM link. Nunca diga ao cliente que vão links separados para essas operações do Quali; se já saíram separados, peça à nuvem redigitar junto e mande só o link novo.
 
