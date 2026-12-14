@@ -62,6 +62,10 @@ Este chat ficou sem token e sem o Chrome. Tudo abaixo JÁ ESTÁ NO AR (conferido
 - MARG_NEG_SIM × B512; FACTA <12 pagas na port: Stefany confirma segunda.
 
 ## Registro do que foi feito (mais novo em cima)
+## 14/12 11:51 — D91 v2 no ar (chat da passagem, conta 1)
+- Publicado 11:51:39 por pedaços (`tools/deploy/hunks-d91v2.json`, commit 80257b5) em cima da B519 da outra sessão (11:40); conferido no ar = montado (4570 linhas). Stefany 11:49 "sim".
+- Dia da liberação (B521) para TODA proposta aprovada esperando (aguarda averbação / 90 dias / entrante / AVERBE JÁ): varredura do New Corban de hora em hora pelo DDB + 91 (dia útil); confere a fase antes de cada envio (status + observações + leitura do C6); 1 por dia, no máximo 3 dias, só na mesma fase; saiu da fase → para. Botmaker/Zap com janela → direto (Zap agora automático, sem agente); sem janela → WhatsApp Web 9h–19h. Chaves DIA91, D91_VARRE, D91_WA.
+
 ## 14/12 11:04 — D91_WA no ar (chat da passagem, conta 1)
 - Publicado 11:04:39 por pedaços (`tools/deploy/hunks-d91wa.json`, commit bffc4d7) em cima da publicação das 10:41; conferido no ar (1.369.532 caracteres, 4535 linhas). Stefany 11:03 "SIM".
 - Dia da liberação com a janela fechada no Botmaker e sem Zap aberto → passo a passo do desbloqueio (DESB_WA_TX + vídeo) na fila do WhatsApp Web (`wa_ord`), 9h–19h. Chave `D91_WA = 0`.
