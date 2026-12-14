@@ -1801,7 +1801,16 @@ const numL = v => +String(v || '').replace(/\./g, '').replace(',', '.') || 0;
   m.M.propostas = [{ id: 7, stage: 'in_progress', bank_reference: { proposal_number: 'QUA0001234567', bank_status: 'APROVADA' } }]; passa(m, 21); await W.docVarre(m.env);
   T('DOC o banco saiu de pendente → para de avisar e a pendência some', avDoc(m) === 2 && pend(m).length === 0, { a: avDoc(m), p: pend(m) });
   m = mundo({ env: EBM, bmFone: FC }); bate(m, 30000); await BMK(m, { acao: 'robo', h: 'BMTESTE0000000000001', tx: 'anexar no Daycoval o documento na proposta 833980268' }); for (let i9 = 0; i9 < 5; i9++) { passa(m, 21); await W.docVarre(m.env); }
-  T('DOC sem como conferir no banco → 3 avisos (20 em 20 min) e para', avDoc(m) === 3 && pend(m).length === 0, { a: avDoc(m), p: pend(m) });
+  T('DOC sem como conferir no banco → 3 avisos (20 em 20 min) e o pedido FICA (DOC_FORTE)', avDoc(m) === 3 && pend(m).length === 1, { a: avDoc(m), p: pend(m) });
+  passa(m, 61); await W.docVarre(m.env); T('DOC_FORTE: depois do 3º aviso, novo aviso de hora em hora enquanto o banco pedir', avDoc(m) === 4 && pend(m).length === 1, { a: avDoc(m) });
+  m = mundo({ env: Object.assign({}, EBM, { DOC_FORTE: '0' }), bmFone: FC }); bate(m, 30000); await BMK(m, { acao: 'robo', h: 'BMTESTE0000000000001', tx: 'anexar no Daycoval o documento na proposta 833980268' }); for (let i9 = 0; i9 < 5; i9++) { passa(m, 21); await W.docVarre(m.env); }
+  T('DOC_FORTE = 0 → como antes: 3 avisos e para', avDoc(m) === 3 && pend(m).length === 0, { a: avDoc(m), p: pend(m) });
+  { m = mundo({ env: EBM, bmFone: FC }); const ag9 = Date.now(); m.M.propostas = [{ id: 7, stage: 'in_progress', bank_reference: { proposal_number: 'QUA0007654321', bank_status: 'PENDENTE', bank_status_description: 'Documentos não encontrados' } }];
+    const it9 = { id: 'QUA0007654321', t: ag9 - 30 * 60000, t0: ag9 - 30 * 60000, n: 1, tAv: ag9 - 25 * 60000, canal: 'Botmaker', ref: 'BMTESTE0000000000001', conv: '', nome: 'Jose', banco: 'Quali', num: 'QUA0007654321', tx: 'anexar', arqs: [{ u: 'https://storage.googleapis.com/x/a.jpg', mime: 'image/jpeg', c: 'bm' }], rb: 3, rbD: 'o robô não fez em 8 min (aba do Quali fechada ou parada)', tF: ag9 - 11 * 60000 };
+    m.db.prepare("INSERT OR REPLACE INTO kv (k, v, exp) VALUES ('doc_pend', ?, ?)").run(JSON.stringify([it9]), ag9 + 864e5); await W.docVarre(m.env); let q9 = pend(m)[0] || {};
+    T('DOC_FORTE: o robô falhou e o banco ainda pede → NOVA ordem ao robô 10 min depois (com os mesmos arquivos)', q9.rb === 1 && q9.rbR === 1 && q9.oid && q9.arqs && q9.arqs.length === 1, q9);
+    q9.rb = 3; q9.rbD = 'não achei a proposta'; q9.tF = Date.now() - 11 * 60000; q9.tAv = Date.now() - 25 * 60000; m.db.prepare("INSERT OR REPLACE INTO kv (k, v, exp) VALUES ('doc_pend', ?, ?)").run(JSON.stringify([q9]), ag9 + 864e5); await W.docVarre(m.env); q9 = pend(m)[0] || {};
+    T('DOC_FORTE: 2ª falha do robô → o AGENTE é chamado (uma vez) e o robô tenta de novo', !!q9.agF && q9.rbR === 2 && q9.rb === 1, q9); }
   m = mundo({ env: EBM, bmFone: FC }); bate(m, 30000); xd = await BMK(m, { acao: 'robo', h: 'BMTESTE0000000000001', tx: 'conferir no C6 Autorizador a situação da proposta 980000001' });
   T('DOC pedido ao robô que NÃO é de anexar → continua virando ordem para o robô, sem aviso', xd.ok === 1 && !xd.doc && bmOrd(m) === 1 && pend(m).length === 0 && avDoc(m) === 0, { xd, o: bmOrd(m) });
   m = mundo({ env: Object.assign({}, EBM, { DOC_AVISO: '0' }), bmFone: FC }); bate(m, 30000); xd = await BMK(m, { acao: 'robo', h: 'BMTESTE0000000000001', tx: TXQ });
