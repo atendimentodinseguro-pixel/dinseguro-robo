@@ -7,6 +7,12 @@ Sem nome, telefone, CPF nem número de proposta de cliente: este repositório é
 
 
 
+
+## 13/12 22:25 — B516 publicada + robô 17.38 (conta 2): vários contratos
+- Nuvem no ar 22:25 (hunks `tools/deploy/hunks-b516.json`, commit 149eb51; conferido live = aplicado). Robô 17.38 no main (a aba do VIGIA já está na 17.38; batida voltou 22:27).
+- (1) Cada link da troca sai com a SUA parte (antes todos com a 1ª — caso 3953: "Parte 1 de 4 · Facta" nos links do BMG e do C6). (2) Sem margem não sai para cliente com oferta escolhida, aumento ou troca em andamento ou proposta ativa no New Corban — nuvem (`F1_SEMM_VIVO`) e robô 8.18 (`v1738_off`); o "sem margem" das 14:10 da 3953 foi do robô. (3) Todo chamado do agente traz "SITUAÇÃO DAS PROPOSTAS DELE AGORA" (`AG_PROPS`).
+- Ainda não visto com cliente real: as 3.
+
 ## 13/12 22:07 — B515 publicada (conta 2): documento por nós + correção do combo da cliente final 3953
 - B515 no ar 22:07 (hunks `tools/deploy/hunks-b515.json`, commit 66a0ad6, sobre o deploy da outra sessão; conferido live = aplicado; batida_viva andou). Cliente que não consegue anexar o DOCUMENTO no link do aumento Quali → a nuvem redigita só ele com o documento anexado por nós (só selfie). Agente: "PEDIDO À NUVEM: DOCUMENTO POR NÓS". Chave `AUM_DOCNOS = 0`. Texto ao cliente aprovado pela Stefany 22:04.
 - ERRO MEU às 21:50, já desfeito: redigitei o combo aumento + troca BMG para a 3953, mas ela JÁ tinha assinado a troca do Quali (QUA0003516397) e a do C6 às ~19h; só o aumento travou (foto do documento). Combo QUA0003517347 NÃO foi enviado (portjob voltou ao estado de antes; aum voltou à QUA0003516389). Vence sozinho. Regra nova em 06: antes de redigitar, conferir o que já foi assinado.
