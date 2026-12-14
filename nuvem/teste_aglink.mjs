@@ -1,4 +1,4 @@
-// Teste SEM ENVIO do AG_LINK (B531): link da proposta digitada pelo agente direto no New Corban. uso: node --no-warnings nuvem/teste_aglink.mjs
+// Teste SEM ENVIO do AG_LINK (B533): link da proposta digitada pelo agente direto no New Corban. uso: node --no-warnings nuvem/teste_aglink.mjs
 process.env.TZ = 'America/Sao_Paulo';
 import { DatabaseSync } from 'node:sqlite';
 import fs from 'node:fs';
