@@ -83,6 +83,12 @@ Este chat ficou sem token e sem o Chrome. Tudo abaixo JÁ ESTÁ NO AR (conferido
 - **C6DOC_BM (B522):** C6 pede documento e o cliente está no Botmaker → a nuvem manda o pedido pela API (linha + CLT1), sem ordem ao robô. Visto 10:43 com a cliente final 9528: "já pedido nas últimas 24 h → não repete" (alguém pediu antes).
 - **DIA91 (B521):** no dia da liberação (DDB + 91, dia útil) a nuvem manda linha + /dsg25a + /dsg25 pelo Botmaker; Zap chama o agente. Recuperou 20 avisos antigos (13 datas). Visto 10:42: cliente final 3552 "passo a passo já saiu" (não repetiu); cliente final 5276 (C6 980487532, também vence hoje) com a janela do Botmaker fechada desde 11/12 → AINDA NÃO SAI (falta caminho pelo WhatsApp Web).
 
+## 14/12 13:59 — conta 1: B528 publicada (troca escolhida sempre simulada)
+- Caso do dia: cliente escolheu 5 trocas; o job simulou só os 6 contratos de MAIOR saldo do extrato (limite de contratos) e 2 dos escolhidos nunca foram simulados; as recusas eram cortadas em 12 e as dos escolhidos se perdiam.
+- B528 (chave `PORT_SO_SIM = 0`): com a escolha do cliente, o limite de contratos usa só os ESCOLHIDOS; recusas dos escolhidos primeiro (até 30); cada troca escolhida sem oferta fica em `job.foraSo` com o motivo e no log. Vale o que está no extrato (Stefany 13:51).
+- Nuvem 13:59 (hunks `tools/deploy/hunks-b528.json`, port.js e worker.js iguais); no ar = aplicado (4601 linhas); AG_CONTA = 1. Teste novo ok, nenhuma falha nova. Ainda não visto com cliente real.
+- Deploy: o editor congelou de novo depois de colar; a aba nova abriu com o rascunho salvo e o botão Implantar ligado; conferido live = texto depois.
+
 ## 14/12 13:47 — conta 1: B526 + B527 publicadas (no código aparecem como "B524"/"B525" — a outra sessão já usava B524) + robô 17.39
 - 13:08 robô 17.39: o C6 anexa o documento também com a atividade "AGUARDA FORM DIG WEB" (caso do dia: o robô disse "não é documento pendente" e não anexou por 1h40; anexado à mão 13:08). ⚠ Abrir outra aba do C6 derruba a ativa (o aviso precisa ser clicado).
 - B526 (código "B524", chave `F2_B2OFERTA = 0`): cliente com 2 benefícios que responde à OFERTA COMPLETA — o número vale para a oferta (antes "1" virava "os 2 benefícios" e digitava 2 propostas). Falta: a oferta completa ainda não mostra o 2º benefício.
