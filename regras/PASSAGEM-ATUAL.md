@@ -186,6 +186,7 @@ Este chat ficou sem token e sem o Chrome. Tudo abaixo JÁ ESTÁ NO AR (conferido
 - Toda mudança tem chave de desligar (variável `= 0`) e teste novo em `teste_f2.mjs`. Testar antes de dar como feito e dizer o que NÃO foi visto com cliente real.
 
 ## 5. Troca da conta do agente da nuvem (o agente gasta tokens da conta escolhida)
+- ⛔ **A TROCA DE CONTA É DECISÃO DA STEFANY (14/12 13:13: "não, eu troco quando eu decidir").** Nada de troca automática por semana nem por limite. Só mexer no `AG_CONTA` quando ela mandar. A conta de fora continua como reserva só se a escolhida der erro (como já é).
 - No cofre da Cloudflare: `AG_URL`/`AG_TOKEN` = tarefa do agente na **conta 2**; `AG_URL_1`/`AG_TOKEN_1` = tarefa na conta do **Claude 1**.
 - Variável **`AG_CONTA`**: `1` chama primeiro a conta 1, `2` chama primeiro a conta 2. A outra só entra se a escolhida der erro.
 - Na passagem estava em **1**. Para a conta 2 assumir: Cloudflare → worker `dinseguro-zap` → Configurações → Variáveis → `AG_CONTA = 2` → implantar. Conferir pela rota `ag_teste` (GET): tem que responder `conta: 2` e `primeira: 2`.

@@ -294,6 +294,8 @@ curl -s --max-time 40 -X POST https://dinseguro-zap.dinseguro.workers.dev/ag/bm 
 ```
 Volta: nome, fone, janelaAberta, tags, fila, cpfNaConversa (só o final) e as mensagens (de: cliente / nós/bot / atendente, hora, texto, arquivo).
 
+⛔⛔ **ERRO 401 DO BOTMAKER = TENTE DE NOVO, NÃO PASSE PARA A TELA (Stefany 14/12 13:13 "sim"; caso de 14/12: 33 conversas do Botmaker, entre elas o Octavio, ficaram sem resposta porque o agente recebeu `HTTP 401` ao ler e mandou "PENDENTE STEFANY: atender pela tela").** O Botmaker devolve 401 de vez em quando com a chave certa e volta sozinho em seguida. Se `ler` ou `enviar` voltar com `401` (ou `conversa não encontrada (HTTP 401)` / `Botmaker respondeu HTTP 401`): espere 60 s (`sleep 60`) e repita a MESMA chamada, até 3 vezes. Só se as 3 falharem → aí sim o pedido `robo` com "PENDENTE STEFANY", dizendo que foram 3 tentativas. Nunca desista na primeira 401.
+
 2. Responder (uma mensagem por chamada; mesmas regras de escrita do Zap: curta, 1 pergunta, sem palavras difíceis):
 ```bash
 curl -s --max-time 40 -X POST https://dinseguro-zap.dinseguro.workers.dev/ag/bm -H 'content-type: application/json' -d '{"acao":"enviar","h":"HASH","tx":"TEXTO"}'
