@@ -172,7 +172,7 @@ T('A07 texto B507', /conferi aqui: hoje a sua margem para empréstimo novo está
   T('SV03 F1_SEMM_VIVO = 0 desliga', v2 === '', v2);
   const SRCX = fs.readFileSync(SRC, 'utf8'); T('SV04 a f1Roda confere antes do sem margem e chama o agente', /const viv9 = await semmVivo\(env, x\.fone, x\.cpf\); if \(viv9\)/.test(SRCX) && /SEM MARGEM NÃO ENVIADO \(B516\)/.test(SRCX)); }
 { const SRCX = fs.readFileSync(SRC, 'utf8'); T('SV05 chamado do agente leva a situação de cada proposta (assinada / esperando assinatura)', /SITUAÇÃO DAS PROPOSTAS DELE AGORA \(New Corban\)/.test(SRCX) && /awaiting_formalization' \? 'ESPERANDO ASSINATURA'/.test(SRCX) && /AG_PROPS/.test(SRCX)); }
-/* ---------- B529: banco recusa 108x e diz os prazos ofertados → simula no maior ---------- */
+/* ---------- B530: banco recusa 108x e diz os prazos ofertados → simula no maior ---------- */
 T('PZ01 lê os prazos ofertados', W.aumPzOf('FACTA: Prazo de 108 meses não disponível para esta tabela. Prazos ofertados: 72, 84, 96.') === 96 && W.aumPzOf('sem margem') === 0);
 { const rec = { status: 'failed', error: { bank_message: 'Prazo de 108 meses não disponível para esta tabela. Prazos ofertados: 72, 84, 96.' } }; const of96 = JSON.parse(JSON.stringify(ofertaF)); of96.result.simulations.forEach(x => { x.term = 96; });
   const w = mundo({ f: { especie: '32', idade: 66 }, sim: of96, seq: [rec] }); const okOf = await W.aumOfereceSem(w.env, w.x, w.f);
