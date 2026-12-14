@@ -117,6 +117,13 @@
 - O banco exige nome da mãe no combo; sem ele vai "NAO INFORMADO" (o Quali aceita).
 - Chave para desligar: `PORT_COMBO_MARGEM = 0`.
 
+## ⭐ Quali sempre junto: aumento e/ou empréstimo novo + troca/refin num link só (regra B514, Stefany 13/12 21:04)
+- **Toda vez** que o cliente escolher no Quali mais de uma operação (aumento de salário, empréstimo novo, troca, renovação), elas vão **digitadas juntas** numa proposta só do Quali (send-combo), com **um link só** para o cliente assinar tudo. O Quali aceita multicontratos.
+- O **aumento** escolhido junto com a troca **não é digitado sozinho**: fica esperando o job da troca, que simula o aumento na hora e manda as ofertas juntas (aumento/empréstimo novo primeiro, depois os contratos da troca). A parte vira "Pré-proposta do aumento + troca do seu contrato …" e o texto do link começa com "Neste link vão N coisas juntas", com o valor de cada uma.
+- Se o combo não sair (o Quali recusa, sem oferta do aumento), o aumento segue sozinho e a troca sozinha, como antes — melhor dois links do que nenhum.
+- **Redigitar junto** quando já saiu separado: a ação `digitar` da nuvem aceita o aumento (com `refaz`), simula de novo e manda um combo só. As propostas antigas separadas ficam (Quali cancela sozinho a que não for assinada); não cancelar.
+- Chave para desligar: `AUM_COMBO = 0` (o aumento volta a ir sozinho). O combo do empréstimo novo continua na `PORT_COMBO_MARGEM`.
+
 ## Proposta antiga sem assinar (Stefany 11/12 18:13)
 - **Quali e FACTA:** proposta que o cliente não assinou cancela sozinha com o tempo e não atrapalha a nova. Não pedir cancelamento à Stefany; só usar o link novo.
 - **C6:** é o único que exige cuidado — no máximo 2 propostas abertas por CPF, então a antiga precisa ser cancelada no Autorizador antes de digitar outra.
