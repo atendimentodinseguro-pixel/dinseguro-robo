@@ -4,7 +4,7 @@ process.env.TZ = 'America/Sao_Paulo';
 import { DatabaseSync } from 'node:sqlite';
 import fs from 'node:fs';
 const SRC = new URL('./worker.js', import.meta.url).pathname;
-const src = fs.readFileSync(SRC, 'utf8').replace('export default {', 'const WORKER8 = {') + '\nexport { semmVivo, aumOfereceP, aumBonus, AUM_BONUS_TX, AUM_TX_AMBOS, aumCalc, aumOfereceSem, aumTrata, aumRelogio, aumLe, aumAgenda, aumAtivo, cltAtivo, ncEhAum, AUM_TX, AUM_SIM, AUM_NAO, AUM_ET_LINK, AUM_ET_D };\n';
+const src = fs.readFileSync(SRC, 'utf8').replace('export default {', 'const WORKER8 = {') + '\nexport { semmVivo, aumOfereceP, aumBonus, AUM_BONUS_TX, AUM_TX_AMBOS, aumCalc, aumOfereceSem, aumTrata, aumRelogio, aumLe, aumAgenda, aumPzOf, aumAtivo, cltAtivo, ncEhAum, AUM_TX, AUM_SIM, AUM_NAO, AUM_ET_LINK, AUM_ET_D };\n';
 const tmp = '/tmp/worker_aum_teste.mjs'; fs.writeFileSync(tmp, src);
 const W = await import(tmp);
 let ok = 0, er = 0; const T = (nome, cond, info) => { if (cond) { ok++; } else { er++; console.log('ERRO:', nome, info === undefined ? '' : JSON.stringify(info).slice(0, 500)); } };
@@ -30,7 +30,7 @@ function mundo(opt = {}) {
     if (/\/api\/conversa\/encerrar/.test(u)) { M.enc++; return R({ ok: 1 }); }
     if (/\/comment$/.test(u)) { M.notas++; return R({ ok: 1 }); }
     const s = /\/integrations\/([a-z0-9]+)\/simulate-margin/.exec(u); if (s && m === 'POST') { const id = s[1] + '-' + (++nId); M.sims.push({ banco: s[1], body }); return R({ data: { execution_id: id, status: 'pending' } }, 202); }
-    if (/\/integrations\/executions\//.test(u)) return R({ data: M.sim });
+    if (/\/integrations\/executions\//.test(u)) return R({ data: (opt.seq && opt.seq.length) ? opt.seq.shift() : M.sim });
     const d = /\/integrations\/([a-z0-9]+)\/send-margin/.exec(u); if (d && m === 'POST') { M.digs.push({ banco: d[1], body }); return R({ data: { operation_id: 'op1' } }); }
     if (/\/integrations\/operations\//.test(u)) return R({ data: M.op });
     if (/\/proposals\?search=/.test(u)) return R({ data: [{ stage: M.stage, bank_reference: { proposal_number: 'QUA0001' }, proposal: { table_name: '000617 Novo Aumento 108x 1,85%' } }] });
@@ -172,5 +172,13 @@ T('A07 texto B507', /conferi aqui: hoje a sua margem para empréstimo novo está
   T('SV03 F1_SEMM_VIVO = 0 desliga', v2 === '', v2);
   const SRCX = fs.readFileSync(SRC, 'utf8'); T('SV04 a f1Roda confere antes do sem margem e chama o agente', /const viv9 = await semmVivo\(env, x\.fone, x\.cpf\); if \(viv9\)/.test(SRCX) && /SEM MARGEM NÃO ENVIADO \(B516\)/.test(SRCX)); }
 { const SRCX = fs.readFileSync(SRC, 'utf8'); T('SV05 chamado do agente leva a situação de cada proposta (assinada / esperando assinatura)', /SITUAÇÃO DAS PROPOSTAS DELE AGORA \(New Corban\)/.test(SRCX) && /awaiting_formalization' \? 'ESPERANDO ASSINATURA'/.test(SRCX) && /AG_PROPS/.test(SRCX)); }
+/* ---------- B529: banco recusa 108x e diz os prazos ofertados → simula no maior ---------- */
+T('PZ01 lê os prazos ofertados', W.aumPzOf('FACTA: Prazo de 108 meses não disponível para esta tabela. Prazos ofertados: 72, 84, 96.') === 96 && W.aumPzOf('sem margem') === 0);
+{ const rec = { status: 'failed', error: { bank_message: 'Prazo de 108 meses não disponível para esta tabela. Prazos ofertados: 72, 84, 96.' } }; const of96 = JSON.parse(JSON.stringify(ofertaF)); of96.result.simulations.forEach(x => { x.term = 96; });
+  const w = mundo({ f: { especie: '32', idade: 66 }, sim: of96, seq: [rec] }); const okOf = await W.aumOfereceSem(w.env, w.x, w.f);
+  T('PZ02 FACTA recusou 108x → simula de novo em 96x e oferece', okOf === true && w.M.sims.length === 2 && w.M.sims[0].body.term === 108 && w.M.sims[1].body.term === 96 && w.est().of.term === 96, { sims: w.M.sims.map(s => s.body.term), okOf }); }
+{ const rec = { status: 'completed', result: { simulations: [{ status: 'rejected', rejection_reason: 'Prazo de 108 meses não disponível para esta tabela. Prazos ofertados: 72, 84, 96.' }] } };
+  const w = mundo({ f: { especie: '32', idade: 66 }, sim: ofertaF, seq: [rec], env: { AUM_PZ: '0' } }); await W.aumOfereceSem(w.env, w.x, w.f);
+  T('PZ03 AUM_PZ = 0 desliga (não refaz)', w.M.sims.length === 1, w.M.sims.length); }
 console.log('teste_aum: ' + ok + ' certos · ' + er + ' errados');
 process.exit(er ? 1 : 0);
