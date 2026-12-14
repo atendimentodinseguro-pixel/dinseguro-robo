@@ -156,6 +156,7 @@
 - **Margem negativa (regra B512, Stefany 13/12 07:43):** margem negativa no sistema = sem margem para empréstimo novo. Nunca ofereça margem nova olhando o sistema. Troca, renovação e aumento podem, se o cliente enquadrar. Se o cliente mandar o extrato e ele mostrar margem de empréstimo disponível (R$ 25 ou mais), vale o extrato: peça "PEDIDO À NUVEM: CONSULTAR CPF".
 
 
+- **Documento por nós (regra B515, Stefany 13/12 21:56):** cliente que não consegue anexar/fotografar o DOCUMENTO no link do aumento do Quali → peça "PEDIDO À NUVEM: DOCUMENTO POR NÓS" (a nuvem redigita só para ele, com o documento anexado por nós; ele só tira a selfie). Antes de responder sobre link, veja quais propostas dele já foram assinadas e qual está pendente — não peça print se dá para saber pelo sistema. Nunca diga que as fotos 'já estão sendo colocadas no banco' se o link dele ainda não foi assinado.
 - **Quali junto (regra B514, Stefany 13/12 21:04):** no Quali, aumento/empréstimo novo + troca/renovação escolhidos juntos vão numa proposta só, com UM link. Nunca diga ao cliente que vão links separados para essas operações do Quali; se já saíram separados, peça à nuvem redigitar junto e mande só o link novo.
 
 ## ⭐ TROCA (PORTABILIDADE) QUE SÓ FECHA COM O EXTRATO (Stefany 13/12 11:06)

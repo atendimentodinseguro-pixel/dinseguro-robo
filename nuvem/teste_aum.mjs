@@ -127,5 +127,22 @@ T('A07 texto B507', /conferi aqui: hoje a sua margem para empréstimo novo está
   T('I04 troca falhou e não entra no aumento → agente chamado para avisar', /if \(!ok && troca && String\(env\.AUM_DEPOIS_AG \|\| '1'\) !== '0'/.test(SRCX)); }
 
 { const w = mundo({ env: { AUM_QDOC: '0' } }); await W.aumOfereceSem(w.env, w.x, w.f); await W.aumTrata(w.env, FONE, 'sim', {}); T('B10 AUM_QDOC = 0 → documento anexado por nós (formalization_type desligado)', w.M.digs.length === 1 && w.M.digs[0].body.bank_options.formalization_type === false, w.M.digs[0] && w.M.digs[0].body.bank_options); }
+
+/* ---------- B515 DOC_NOS: cliente não consegue anexar o documento no link do aumento do Quali ---------- */
+{ const w = mundo({ stage: 'awaiting_formalization' }); await W.aumOfereceSem(w.env, w.x, w.f); await W.aumTrata(w.env, FONE, 'sim', {}); let A = w.est(); const n0 = w.M.msgs.length, d0 = w.M.digs.length;
+  T('DN00 o link do aumento saiu pedindo o documento ao cliente', A.st === 'link' && d0 === 1 && w.M.digs[0].body.bank_options.formalization_type === true);
+  const r = await W.aumTrata(w.env, FONE, 'Eu não sei fazer parou na hora de tirar o documento a foto', {}); A = w.est();
+  T('DN01 (caso real 3953) "parou na hora de tirar o documento" → redigita com o documento anexado por NÓS', r === true && w.M.digs.length === 2 && w.M.digs[1].body.bank_options.formalization_type === false, { r, digs: w.M.digs.length, bo: w.M.digs[1] && w.M.digs[1].body.bank_options });
+  T('DN02 proposta nova (chave diferente da antiga) e a antiga guardada', w.M.digs[1].body.idempotency_key !== w.M.digs[0].body.idempotency_key && /-dn1$/.test(w.M.digs[1].body.idempotency_key) && (A.propAnt || []).includes('QUA0001') && A.docNos === 1, { k: w.M.digs.map(d => d.body.idempotency_key), propAnt: A.propAnt });
+  T('DN03 avisa o cliente (só a selfie) e manda o link novo', /não precisa fotografar o documento/.test(w.M.msgs[n0] || '') && /selfie/.test(w.M.msgs[n0] || '') && w.M.msgs.slice(n0 + 1).some(m => m.includes('https://signer.exemplo/abc')) && A.st === 'link', w.M.msgs.slice(n0));
+  const r2 = await W.aumTrata(w.env, FONE, 'não consigo mandar o documento', {});
+  T('DN04 já é o link com documento por nós → não redigita de novo', w.M.digs.length === 2, w.M.digs.length); }
+{ const w = mundo(); await W.aumOfereceSem(w.env, w.x, w.f); await W.aumTrata(w.env, FONE, 'sim', {}); await W.aumTrata(w.env, FONE, 'não consigo tirar a selfie', {});
+  T('DN05 problema na SELFIE (sem falar do documento) → não redigita', w.M.digs.length === 1, w.M.digs.length); }
+{ const w = mundo({ stage: 'paid' }); await W.aumOfereceSem(w.env, w.x, w.f); await W.aumTrata(w.env, FONE, 'sim', {}); const A0 = w.est(); A0.st = 'link'; w.db.prepare('UPDATE aum SET v = ?1').run(JSON.stringify(A0)); await W.aumTrata(w.env, FONE, 'o documento não foi', {});
+  T('DN06 proposta já assinada → não redigita', w.M.digs.length === 1, w.M.digs.length); }
+{ const w = mundo({ env: { AUM_DOCNOS: '0' } }); await W.aumOfereceSem(w.env, w.x, w.f); await W.aumTrata(w.env, FONE, 'sim', {}); await W.aumTrata(w.env, FONE, 'não consigo anexar o documento', {});
+  T('DN07 AUM_DOCNOS = 0 desliga', w.M.digs.length === 1); }
+{ const SRCX = fs.readFileSync(SRC, 'utf8'); T('DN08 pedido do agente "DOCUMENTO POR NÓS" existe', /\^DOCUMENTO\\s\+\(\?:POR\\s\+N\[ÓO\]S\|NOSSO/.test(SRCX) && /aumDocNos\(env, A9, 'pedido do agente'\)/.test(SRCX)); }
 console.log('teste_aum: ' + ok + ' certos · ' + er + ' errados');
 process.exit(er ? 1 : 0);
