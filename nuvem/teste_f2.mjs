@@ -2765,4 +2765,23 @@ const numL = v => +String(v || '').replace(/\./g, '').replace(',', '.') || 0;
     const d2 = { ...d, customer: { benefits: [{ id: 7, benefit_dispatch_date: '2016-02-17T00:00:00-02:00' }] } }; const r2 = W.desbWaPode(d2, [{ tx: '266 - INCONSISTENCIA DATAPREV - BENEFÍCIO BLOQUEADO - Retorno Dataprev: IE - Benefício bloqueado para empréstimo pelo beneficiário | AUTORIZADO' }], ag); T('DESBWA: FACTA benefício de 2016, status resumo INCONSISTENCIA DATAPREV - AUTORIZADO + 266 bloqueado → manda', r2 === '', r2); }
   const t = W.TED_TX('Ana', 'C6', '1.000,00'); T('texto pede banco, agência, conta e no CPF', /Banco/.test(t) && /Agência/.test(t) && /CPF/.test(t) && /R\$ 1\.000,00/.test(t), t);
 }
+{ console.log('B523 — PEDIDO À NUVEM: COM CARÊNCIA (Stefany 14/12 12:01)');
+  const AG = { F3_DIGITA: 'teste', AG_URL: 'https://api.anthropic.com/v1/claude_code/routines/trig_01TESTEabc/fire', AG_TOKEN: 'sk-ant-oat01-token-de-mentira-0123456789' }; H(10);
+  const nota = (m, txt) => m.M.msgs.push({ autor: 'comentario', createdAt: new Date(Date.now() + 2000 + m.M.msgs.length).toISOString(), mensagem: { type: 'text', mensagem: txt } });
+  const PP = async m => JSON.parse((await m.linha(FT)).v); const dig = m => m.M.nc.filter(x => x.t === 'digita'); const g = m => (m.fila().gente || []).map(x => x.motivo);
+  const CV = 'a'.repeat(24); const ouve = (m, f) => m.db.prepare('INSERT OR REPLACE INTO ag (fone, t, conv, visto) VALUES (?, ?, ?, ?)').run(f, Date.now() - 100000, CV, Date.now() - 1000);
+  const velha = { stage: 'awaiting_formalization', customer: { cpf: '52998224725' }, dates: { created_at: new Date().toISOString().slice(0, 19).replace('T', ' ') }, bank_reference: { proposal_number: '124987086' } };
+  let m = mundo({ env: AG }); await cli(m, FT, '52998224725'); await cli(m, FT, 'sim'); for (let i = 0; i < 4 && !/^(feito|vig)$/.test((await m.linha(FT)).st); i++) await W.f2Relogio(m.env); m.M.propostas.push(velha); let r = await m.linha(FT);
+  T('B523 preparo: link FACTA sem carência enviado', /^(feito|vig)$/.test(r.st) && dig(m).length === 1 && dig(m)[0].body.offer_token === 'tk-normal', { st: r.st, n: dig(m).length });
+  ouve(m, FT); nota(m, '🧑‍💻 AGENTE NUVEM — cliente quer a 1ª parcela depois de 90 dias e aceitou a carência.\nPEDIDO À NUVEM: COM CARÊNCIA'); await W.agRelogio(m.env); for (let i = 0; i < 4 && !/^(feito|vig)$/.test((await m.linha(FT)).st); i++) await W.f2Relogio(m.env); r = await m.linha(FT); let P = JSON.parse(r.v);
+  T('B523 COM CARÊNCIA com link FACTA sem assinar → digita de novo na tabela com carência, mesma parcela', dig(m).length === 2 && dig(m)[1].body.offer_token === 'tk-car' && P.car === 1, { n: dig(m).length, tk: dig(m)[1] && dig(m)[1].body.offer_token, car: P.car, st: r.st });
+  T('B523 … a FACTA antiga fica guardada (não cancela)', (P.ant || []).some(a => a.banco === 'FACTA' && a.subst) && !m.M.nc.some(x => /cancel/i.test(String(x.t))), P.ant);
+  T('B523 … e o link novo sai para o cliente', /^(feito|vig)$/.test(r.st) && nossas(m).filter(t => /facta\.ly/.test(t)).length === 2, { st: r.st });
+  nota(m, 'PEDIDO À NUVEM: COM CARÊNCIA'); (m.kv.set('ag_ult_' + FT, String(Date.now() - 95000)), m.db.prepare('UPDATE ag SET t = ? WHERE fone = ?').run(Date.now() - 95000, FT)); await W.agRelogio(m.env);
+  T('B523 pedir de novo quando já é com carência → não digita outra e devolve ao agente', dig(m).length === 2 && g(m).some(x => /já é COM carência/.test(x)), g(m).slice(-1));
+  m = mundo({ env: AG }); await cli(m, FT, '529.982.247-25'); await cli(m, FT, 'quando começa a pagar?'); nota(m, 'PEDIDO À NUVEM: COM CARÊNCIA'); await W.agRelogio(m.env); await W.f2Relogio(m.env); P = await PP(m);
+  T('B523 sem proposta ainda (só a simulação) → digita direto com carência', dig(m).length === 1 && dig(m)[0].body.offer_token === 'tk-car' && P.car === 1, { n: dig(m).length, car: P.car });
+  m = mundo({ env: Object.assign({ F2_AGCAR: '0' }, AG) }); await cli(m, FT, '529.982.247-25'); await cli(m, FT, 'quando começa a pagar?'); nota(m, 'PEDIDO À NUVEM: COM CARÊNCIA'); await W.agRelogio(m.env);
+  T('B523 chave F2_AGCAR = 0 → não digita', dig(m).length === 0, dig(m).length);
+}
 console.log('\nRESULTADO:', ok, 'certos ·', ruim, 'errados'); process.exit(ruim ? 1 : 0);
