@@ -670,3 +670,10 @@ Este chat ficou sem token e sem o Chrome. Tudo abaixo JÁ ESTÁ NO AR (conferido
 - B542: aumOfereceSem não bloqueia quando o aumento antigo está em 'junto' (AUM_JUNTO_LIBERA=0 volta). B542b (e3618c7): aumdep com semRefin ignora a proposta de refin na conferência aumPropDesde.
 - O caso foi entregue à nuvem às 21:37: refinjob FACTA (fila) + aumdep (semRefin) — rodam às 8h de 15/12 (refin digita e manda o link; aumento: nova simulação, oferta, SIM → digita).
 - Pendente (não feito): o agente não deveria prometer "link hoje" quando depende de digitação à mão.
+
+## 14/12 22:03 — B543 a B546 no ar (ordem AGORA, digitação 24 h, FACTA 1 contrato por proposta, link de noite no Botmaker)
+- B543 (812462e): refinjob.agora e aumdep.agora/aceito → digita na hora; aumdep.aceito chama aumAceita (digita o aumento direto). AUM_ORDEM=0 desliga.
+- B544 (fc90224) DIGITAÇÃO 24 H (Stefany 21:44 'todas as propostas serão digitadas 24 horas, não tem pausa'): refin (fila, link, aviso de recusa), troca (horaOk: link, pedido de conta/extrato) e redigitação de cancelada sem limite de horário; 8h–21h só para follow-up/toque que a nuvem manda sem o cliente pedir. DIG_24H=0 volta. port.js igualado (horaOk).
+- B545 (e447c27): 1ª digitação real do refin FACTA falhou com 'contratos_refin com mais de 15 caracteres' → a FACTA aceita UM contrato por proposta: com 2+ contratos a nuvem lista na 1ª etapa, simula e digita cada contrato pela parcela dele e manda os links juntos (refinFactaConfere → refinOk com links[]). Contrato que sozinho fica com troco abaixo do mínimo da FACTA fica de fora (aviso à Stefany). FACTA_REFIN_1CT=0 volta.
+- B546 (6a066fe): bmEnvia barrava das 21h às 8h quem escreveu há mais de 1 h → com DIG_24H, mensagem com link de proposta sai a qualquer hora (dentro da janela de 24 h).
+- Caso de 14/12 (cliente final 6525): aumento Quali digitado 21:47 e refin FACTA (1 dos 3 contratos; os outros 2 sozinhos ficaram abaixo do troco mínimo) digitado 21:57; os 2 links saíram às 22:03.
