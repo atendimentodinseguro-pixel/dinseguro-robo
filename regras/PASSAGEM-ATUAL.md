@@ -684,3 +684,7 @@ Este chat ficou sem token e sem o Chrome. Tudo abaixo JÁ ESTÁ NO AR (conferido
 - **B549** (B533b): extrato lido antes do CBC é lido de novo. Chave EXT_CBC_RELE=0.
 - Testes: teste_refinfacta 23/23, CLT 106/0, aumdep 7/0, aum 88/1 e f2 17 (iguais à base). Nada visto ainda com cliente real.
 - Tabelas FACTA "INSS REFIN NBC SB" (66362) e "INSS REFIN NBC - 90 Dias SB" (66257) cadastradas no New Corban (ordem da Stefany).
+
+## 14/12 23:30 — B547 (oferta sem "cai em jan/fev") + B548 (etiqueta do aumento assinado) no ar
+- B547 (Stefany 23:22: 'não é para falar que cai em jan/fev na simulação, isso desestimula a compra… sempre lembre disso'): item da oferta completa = 'Aumento do INSS' (worker e port.js); texto do link do aumento sem a linha do prazo; instruções ao agente com ⛔ não falar prazo na oferta/link (só se o cliente perguntar). O prazo continua só no AUM_TX.assinou (depois de assinar) e no AUM_TX.quando (cliente perguntou).
+- B548: aumRelogio só lia 'link' com t > 0; pedidos em 'link' com t = 0 nunca eram conferidos → assinatura não detectada e sem etiqueta. Agora 'link' com t = 0 entra; resultado da intenção so_tag_aumento fica em A.tagBm e há repescagem (a cada 15 min, até 12x, aviso à Stefany se não der). Verificado às 23:31: 1 assinado que estava parado foi detectado e etiquetado; os 3 'aguarda' antigos re-etiquetados (todos ok).
