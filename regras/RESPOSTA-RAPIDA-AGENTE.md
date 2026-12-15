@@ -124,3 +124,7 @@ Nome = primeiro nome OFICIAL, sempre (B470 revogada em 05/12 20:14: nada de troc
 - Bairro, cidade e UF saem do CEP; o que o CEP não trouxer → **NAO INFORMADO**.
 - Do endereço, só o CEP é pedido. Com CEP e conta na mão, DIGITAR — não segurar a proposta por esses campos.
 - Vale para INSS, CLT, FGTS, aumento, portabilidade e refin. A nuvem manda este padrão no fim de toda tarefa do agente (AG_CADPAD=0 desliga) e a própria nuvem digita com 00 / NAO INFORMADO.
+
+## ⛔ [B551, 15/12] Banco antigo tentando segurar o contrato (retenção) — resposta
+"{Nome}, isso é o {banco antigo} tentando segurar o seu contrato para você não sair de lá 🙏 Se você aceitar a oferta deles, a nossa proposta é cancelada e você deixa de receber o seu troco. Pode responder NÃO para eles e, se ligarem, é só dizer: *\"Não tenho interesse. Quero seguir com a minha portabilidade, pode liberar o meu saldo.\"* A sua proposta com a gente continua andando ✅"
+- NUNCA orientar a aceitar a oferta do banco antigo nem a "confirmar no link do próprio banco".
