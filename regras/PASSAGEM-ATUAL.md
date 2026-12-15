@@ -4,6 +4,11 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 14/12 21:55 — conta 1: B539 TED_AJUSTE no ar
+- C6 "AJUSTAR DADOS PGTO" DEPOIS da anuência/averbação/envio de pagamento = TED devolvida → a nuvem pede outra conta sozinha (TED_AUTO: Zap, WhatsApp Web se a janela fechou, ou ordem no Botmaker `evo_<id>_tedauto`) e chama o agente. ANTES da averbação = conta diferente da do INSS → NÃO pede nada ao cliente (só log). EVO_AGFORM passou a aceitar também status PENDENTE. Chave TED_AJUSTE=0 desliga a guarda.
+- Publicado por pedaços (tools/deploy/hunks-ted-ajuste.json, commit b4e35a0) sobre o que estava no ar (1.436.202, já com B541–B543 da outra sessão). Conferido: no ar = base + pedaços (1.437.686 caracteres).
+- Caso que originou (C6 980564310): pedido de outra conta saiu às 21:35 no Botmaker. Aguardando o cliente mandar a conta → redigitar/reapresentar.
+
 ## 14/12 21:20 — conta 1: B538 CORBAN_AVISO no ar
 - Análise Corban (C6) e atuação/aprovação do master (FACTA) → aviso no WhatsApp da Stefany (avisaNtfy), 1 vez por proposta e fase, só retorno das últimas 24 h (ganchos em ltNc e ltC6). Chave CORBAN_AVISO=0 desliga.
 - Publicado por pedaços (tools/deploy/hunks-corban-aviso.json, commit b9a85a9) sobre o que estava no ar (1.422.187 caracteres; outra sessão tinha publicado depois do ef4137f). Conferido: no ar = base + pedaços (1.424.522 caracteres).
