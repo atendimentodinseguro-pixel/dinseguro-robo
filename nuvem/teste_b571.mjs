@@ -8,5 +8,5 @@ t(bloqueia({}, 'desbloqueio', W, f, ag), 'desbloqueio segura outro desbloqueio')
 t(bloqueia({}, 'anuencia', [{ h: 'ANUWA_2_x', fone: f, t: ag }], f, ag), 'anuência segura anuência (2 propostas = 1 mensagem)');
 t(bloqueia({ ANU_FILA_FASE: '0' }, 'anuencia', W, f, ag), 'chave 0 volta ao antigo');
 t(!bloqueia({}, 'anuencia', [{ h: 'ANUWA_2_x', fone: f, t: ag - 13 * 3600e3 }], f, ag), 'mais de 12 h não segura');
-t(s.includes("(fase === 'desbloqueio' ? /^DESBWA_/ : /^ANUWA_/)") && s.includes('B569'), 'código no worker');
+t(s.includes("(fase === 'desbloqueio' ? /^DESBWA_/ : /^ANUWA_/)") && s.includes('B571'), 'código no worker');
 console.log(ok + '/' + n);
