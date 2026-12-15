@@ -4,6 +4,11 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 15/12 14:05 — conta 1: B561 VIGIA DO AGENTE no ar
+- agVigia (chamado no f2Relogio depois do bmSemRobo): chamado do agente de 10–60 min numa conversa do Botmaker com a última mensagem do CLIENTE há 10 min ou mais → chama o agente de novo + aviso à Stefany (8h–21h). 1x por chamado (kv agvig_<fone>_<t>), máx. 2 por cliente/6 h (agvign_<fone>). AG_VIGIA=0 desliga; AG_VIGIA_MIN muda os 10 min. Só Botmaker.
+- Publicado por pedaços (hunks-vigia-agente.json, 470b05b) sobre 1.483.194 → no ar 1.486.601, conferido.
+- Casos do dia: Antonio (OBRBXF, "Prá quando" 13:23, respondido 13:41 pelo agente) e Marilene (PGDI9A: FACTA 125306051 de R$ 10.000,01 digitada à mão pelo conector + link mandado 13:18; a de R$ 15.831,95 nº 125304868 continua ativa).
+
 ## 15/12 12:25 — conta 1: B551 SEM ROBÔ no ar · B550b pronto (não publicado)
 - B551 (bmSemRobo): ordem `agente` parada 5 min na fila do robô do Botmaker → tarefa da nuvem vai direto ao agente; PENDENTE STEFANY vira aviso no WhatsApp (até 3 h). Publicado por pedaços (hunks-sem-robo.json, 44c307f) sobre 1.465.113 → no ar 1.468.003 (= main 453342d). ⚠ Numeração: a outra sessão também usou B551 (retenção) e B552/B553 (régua da port).
 - B550b (7419492, hunks-extrato-uma-vez.json) PUBLICADO 12:4x — no ar 1.468.797 = 1.468.003 + pedaços, conferido: extrato da margem baixa pedido uma vez só. Caso 9JZHRT… (margem R$ 85): 5 pedidos de extrato (09:02, 11:12, 11:42, 11:57, 12:16) + agente dizendo "não precisa"/"desconsidere"; cliente disse 11:11 que não tem o extrato. Pedido posto em `gente` com mbxOk=1 (não pede mais) e decisão com a Stefany.
