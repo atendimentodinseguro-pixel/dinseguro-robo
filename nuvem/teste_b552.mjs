@@ -12,7 +12,8 @@ T('B552 ter 22/12 → 5 dias úteis = 30/12 (pula o Natal 25/12)', dia(W.rptUtil
 T('B552 Carnaval 2027 (08 e 09/02): sex 05/02 + 1 dia útil = 10/02', dia(W.rptUtil(brt('2027-02-05'), 1)) === '2027-02-10', dia(W.rptUtil(brt('2027-02-05'), 1)));
 T('B552 Corpus Christi 2027 (27/05): qua 26/05 + 1 dia útil = 28/05', dia(W.rptUtil(brt('2027-05-26'), 1)) === '2027-05-28', dia(W.rptUtil(brt('2027-05-26'), 1)));
 T('B552 Sexta-feira Santa 2027 (26/03): qui 25/03 + 1 = 29/03', dia(W.rptUtil(brt('2027-03-25'), 1)) === '2027-03-29', dia(W.rptUtil(brt('2027-03-25'), 1)));
-T('B552 PRT_ON desligado: só o produto 3 entra (como antes)', W.prtProd({}, 3) && !W.prtProd({}, 10));
+T('B552 PRT_ON = 0: só o produto 3 entra (como antes)', W.prtProd({ PRT_ON: '0' }, 3) && !W.prtProd({ PRT_ON: '0' }, 10));
+T('B553 padrão LIGADO: o produto 10 (Port com Refin) entra', W.prtProd({}, 10) && W.prtProd({}, 3));
 T('B552 PRT_ON = 1: Port com Refin (10) entra', W.prtProd({ PRT_ON: '1' }, 10) && W.prtProd({ PRT_ON: '1' }, 3) && !W.prtProd({ PRT_ON: '1' }, 9));
 { const c = W.rptCab(2, 'Caixa', Date.parse('2026-12-21T13:00:00Z')); T('B552 cabeçalho mostra a data do banco (21/12)', /Dia 2 de 5/.test(c) && /21\/12/.test(c), c); }
 console.log('teste_b552: ' + ok + ' certos · ' + er + ' errados');
