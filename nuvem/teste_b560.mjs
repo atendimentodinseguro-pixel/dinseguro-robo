@@ -1,0 +1,25 @@
+import fs from 'fs';
+const s = fs.readFileSync(new URL('./worker.js', import.meta.url), 'utf8');
+const i = s.indexOf('async function ncPendVelha'); const f = s.slice(i, s.indexOf('\n', i));
+const NC = 'https://x';
+let lista = [];
+globalThis.fetch = async () => ({ ok: true, json: async () => ({ data: lista }) });
+const ncPendVelha = new Function('NC', 'return (' + f.replace('async function ncPendVelha', 'async function') + ')')(NC);
+const env = { NC_TOKEN: 't' };
+const d = h => { const t = new Date(Date.now() - h * 3600000 - 3 * 3600000); return t.toISOString().slice(0, 19).replace('T', ' '); };
+let ok = 0, n = 0; const t = (c, m) => { n++; if (c) ok++; else console.log('FALHOU', m); };
+lista = [{ stage: 'awaiting_formalization', bank_reference: { proposal_number: 'QUA1' }, dates: { created_at: d(190) } }];
+t(await ncPendVelha(env, '1', 'proposta QUA1 awaiting_formalization') === true, 'link de 8 dias = velho');
+lista = [{ stage: 'awaiting_formalization', bank_reference: { proposal_number: 'QUA1' }, dates: { created_at: d(5) } }];
+t(await ncPendVelha(env, '1', 'proposta QUA1 awaiting_formalization') === false, 'link de 5 h = novo, trava');
+t(await ncPendVelha({ NC_TOKEN: 't', F1_PEND_H: 2 }, '1', 'proposta QUA1 awaiting_formalization') === true, 'F1_PEND_H 2');
+lista = [{ stage: 'in_progress', bank_reference: { proposal_number: 'QUA1' }, dates: { created_at: d(190) } }];
+t(await ncPendVelha(env, '1', 'proposta QUA1 awaiting_formalization') === false, 'assinada não conta');
+t(await ncPendVelha(env, '1', '') === false, 'sem número');
+// condição do CONSULTAR CPF
+const cond = (P, c11, env) => P && P.cpf && P.cpf === c11 && !(String(env.AG_CPF_FIM || '1') !== '0' && ['fim', 'erro'].includes(String(P.st)));
+t(cond({ cpf: '1', st: 'fim' }, '1', {}) === false, 'fim libera');
+t(cond({ cpf: '1', st: 'ofer' }, '1', {}) === true, 'vivo recusa');
+t(cond({ cpf: '1', st: 'fim' }, '1', { AG_CPF_FIM: '0' }) === true, 'desligado recusa');
+t(s.includes("&& !(String(env.AG_CPF_FIM || '1') !== '0' && ['fim', 'erro'].includes(String(P.st))))"), 'trecho no worker');
+console.log(ok + '/' + n);
