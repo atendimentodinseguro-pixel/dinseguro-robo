@@ -4,6 +4,10 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 15/12 18:20 — conta 1: B570 (só regra, sem código): desbloqueio só vale indo até o final
+- Stefany 18:00: o cliente 4YNQIQ… parou na tela de escolher a agência (Bloquear/Desbloquear, Voltar/Avançar), disse "foi desbloqueado" e o agente deu parabéns + pediu extrato às 17:57. Regra B570 em REGRAS-ESSENCIAIS-AGENTE e na 07: só dar parabéns/pedir extrato com o print da tela FINAL (pedido feito, protocolo); print da agência = mandar tocar na agência + Avançar até o fim + vídeo.
+- Caso: a correção foi para a fila do agente às 18:03, mas antes de sair o cliente concluiu (o extrato que ele mandou às 18:10 mostra LIBERADO para empréstimo). A correção foi cancelada e saiu só a confirmação às 18:16; o cliente agradeceu às 18:17. C6 980581827 aguardando o banco.
+
 ## 15/12 17:2x — conta 1: B565 RECUSA DEPOIS DA ASSINATURA no ar
 - Caso de origem (Stefany 15/12 17:05): FACTA recusou depois da assinatura ("171 FORA DA POLITICA") e ninguém fez nada. B565: `f2PosRecusa` (no f2Relogio, depois do agVigia) olha pedidos `ass` assinados nos últimos 3 dias (até 3 conferências por rodada, cada um no máx. a cada 10 min). Status do banco com FORA DA POLÍTICA / REPROVAD / RECUSAD / NÃO APROVAD → `posRec`=1 e `f2Cancelada` refaz no próximo banco e manda o link novo com texto próprio ("o banco anterior não liberou na conferência final… já refiz em outro banco… a anterior não gera desconto"). Proposta recusada não conta mais como ativa (f2AssDe, ncTem1559, filtro `outras`, que também ignora aumento). `F2_POSREC`=0 desliga.
 - Publicado por pedaços (tools/deploy/hunks-recusa-pos-assinatura.json, c2437e7) sobre 1.488.162 → no ar 1.491.334, conferido no ar === colado. Teste bloco B565 no teste_f2.mjs; f2 1684 certos · 18 errados (as 18 de antes). Não visto com cliente real.
