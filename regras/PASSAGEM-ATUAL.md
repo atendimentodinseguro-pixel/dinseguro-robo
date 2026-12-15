@@ -4,6 +4,10 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 15/12 12:25 — conta 1: B551 SEM ROBÔ no ar · B550b pronto (não publicado)
+- B551 (bmSemRobo): ordem `agente` parada 5 min na fila do robô do Botmaker → tarefa da nuvem vai direto ao agente; PENDENTE STEFANY vira aviso no WhatsApp (até 3 h). Publicado por pedaços (hunks-sem-robo.json, 44c307f) sobre 1.465.113 → no ar 1.468.003 (= main 453342d). ⚠ Numeração: a outra sessão também usou B551 (retenção) e B552/B553 (régua da port).
+- B550b (7419492, hunks-extrato-uma-vez.json, NÃO publicado): extrato da margem baixa pedido uma vez só. Caso 9JZHRT… (margem R$ 85): 5 pedidos de extrato (09:02, 11:12, 11:42, 11:57, 12:16) + agente dizendo "não precisa"/"desconsidere"; cliente disse 11:11 que não tem o extrato. Pedido posto em `gente` com mbxOk=1 (não pede mais) e decisão com a Stefany.
+
 ## 15/12 09:25 — conta 1: B550 MARGEM BAIXA no ar · robô do Botmaker parado
 - B550: margem do sistema de R$ 25 a R$ 99,99 → no aceite a nuvem NÃO digita: manda a explicação + pedido do extrato (intenção "Extrato de empréstimo") e fica em `mbx`. Extrato chegou → margem do extrato e digita; 30 min sem extrato (`F2_MBX_MIN`) → digita com a margem do sistema. `F2_MBX=0` desliga.
 - Publicado por pedaços (tools/deploy/hunks-margem-baixa.json, commit 990d9b6) sobre o que estava no ar (1.456.113). Conferido: no ar = base + pedaços (1.459.216).
