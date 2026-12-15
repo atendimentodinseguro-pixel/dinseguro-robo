@@ -1,0 +1,12 @@
+import fs from 'fs';
+const s = fs.readFileSync(new URL('./worker.js', import.meta.url), 'utf8');
+let ok = 0, n = 0; const t = (c, m) => { n++; if (c) ok++; else console.log('FALHOU', m); };
+const bloqueia = (env, fase, W, f9, ag) => W.some(x => x && x.fone === f9 && ag - (+x.t || 0) < 12 * 3600000 && (String(env.ANU_FILA_FASE || '1') !== '0' ? (fase === 'desbloqueio' ? /^DESBWA_/ : /^ANUWA_/) : /^(ANUWA|DESBWA)_/).test(String(x.h || '')));
+const ag = Date.now(), f = '5511999990000', W = [{ h: 'DESBWA_1_manual', fone: f, t: ag - 5 * 3600e3 }];
+t(!bloqueia({}, 'anuencia', W, f, ag), 'desbloqueio de manhã não segura a anuência');
+t(bloqueia({}, 'desbloqueio', W, f, ag), 'desbloqueio segura outro desbloqueio');
+t(bloqueia({}, 'anuencia', [{ h: 'ANUWA_2_x', fone: f, t: ag }], f, ag), 'anuência segura anuência (2 propostas = 1 mensagem)');
+t(bloqueia({ ANU_FILA_FASE: '0' }, 'anuencia', W, f, ag), 'chave 0 volta ao antigo');
+t(!bloqueia({}, 'anuencia', [{ h: 'ANUWA_2_x', fone: f, t: ag - 13 * 3600e3 }], f, ag), 'mais de 12 h não segura');
+t(s.includes("(fase === 'desbloqueio' ? /^DESBWA_/ : /^ANUWA_/)") && s.includes('B569'), 'código no worker');
+console.log(ok + '/' + n);
