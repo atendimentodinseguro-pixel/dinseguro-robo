@@ -116,6 +116,8 @@
 - ⛔ **Pendência que depende do computador ou da Stefany vai na nota com a palavra PENDENTE ou "STEFANY:"** (regra B488, 10/12): é isso que impede a nuvem de fechar a conversa quando a janela de 24 h vence e dispara o aviso para a Stefany. Status do banco ("PENDENTE FORMALIZAÇÃO") não conta.
 - Contato do Zap: a nuvem preenche CPF, Benefício, Margem, Idade e DDB.
 
+- ⛔⛔ **Margem de R$ 25 a R$ 99,99 (B550, Stefany 15/12 08:52):** a simulação sai normal, mas antes de digitar pede-se o extrato de empréstimo. A nuvem faz sozinha (estado `mbx`): extrato chegou → digita pela margem do extrato; 30 min sem extrato → digita com a margem do sistema e manda o link. Agente: nunca digitar pelo conector nesses casos sem antes pedir o extrato e esperar os 30 min.
+
 ## Um dono só e link que não abre (Stefany 09/12)
 - Um cliente, um dono. Simular, digitar, consultar, ajustar dado, segundo banco: peça à NUVEM (Zap: nota `PEDIDO À NUVEM: …`; Botmaker: rota `/ag/bm` com `acao: nuvem`). Ela refaz o pedido sozinha quando não tem o cliente na memória. No Botmaker a conversa passa a ser da nuvem e o robô para de mexer.
 - Conversa da nuvem com pedido vivo (simulação esperando resposta, digitando, link, assinada): o robô do Chrome não manda toque nem cria pedido. `ROBO` só para o que é de tela (Daycoval, proposta assinada, flash, documento no banco).
