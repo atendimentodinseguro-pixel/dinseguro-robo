@@ -724,3 +724,11 @@ Este chat ficou sem token e sem o Chrome. Tudo abaixo JÁ ESTÁ NO AR (conferido
 
 - **15/12 12:5x (conta 1) — B560 no ar** (Stefany "sim"), em cima da versão da outra sessão publicada pouco antes (live 1481198 → 1482883, conferido live === colado, AG_CONTA=1). (1) CONSULTAR CPF do agente: atendimento da nuvem ENCERRADO (fim/erro) com o mesmo CPF agora consulta de novo (`AG_CPF_FIM`=0 desliga). (2) F1 "cliente já pago conosco": link antigo nunca assinado (aguardando formalização há mais de `F1_PEND_H`=72 h) não trava mais o desconto da parcela paga que o FullConsig ainda não mostra (`F1_PAGO_PEND`=0 desliga). Teste `nuvem/teste_b560.mjs` 9/9. Ainda não visto com cliente real. Caso de origem: cliente pago em 08/12 voltou pedindo mais; o agente ficou 40 min prometendo.
 - 15/12 (conta 1): B552 (régua de portabilidade em dias úteis, produto 10) segue no ar e DESLIGADA (`PRT_ON` sem valor) até a Stefany aprovar o painel "Portabilidade — acompanhamento e prazos" (Data, lê New Corban + observações de cada proposta).
+
+## B555 — aviso de pago para QUALQUER banco — no ar 15/12 12:50 (B555b 13:0x)
+- Caso: cliente C6 pago às 12:04 e ninguém avisou (o `pagoAviso` era só FACTA; nos outros bancos ia só ordem ao robô).
+- Agora: proposta paga (stage paid / PAGO / integrada / contrato pago) de qualquer banco, nas últimas 6 h → a nuvem manda a /22N (`F2_T22N`) direto: Zap com janela → Botmaker → fila do WhatsApp Web. FACTA continua com o "confira agora".
+- Não repete se a /22N ou o "confira agora" já saiu nas últimas 48 h; proposta da própria nuvem (f2 com `pos` ou `propNc` igual) fica com o pós-pagamento f2.
+- Nenhum canal → alarme ntfy "PAGO sem aviso ao cliente". `bmChatFone` agora também acha a conversa pela tabela `ag`. B555b: Botmaker 401/429/5xx → tenta de novo em 4 s.
+- Chave PAGO_TODOS = 0 volta ao só FACTA. Teste: nuvem/teste_pagotodos.mjs (7/7).
+- ATENÇÃO 15/12: a fila do WhatsApp Web (`wa_ord`) tinha itens parados desde 9h07 (ninguém consumindo).
