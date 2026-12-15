@@ -745,3 +745,9 @@ Este chat ficou sem token e sem o Chrome. Tudo abaixo JÁ ESTÁ NO AR (conferido
 - Chave PAGO_TODOS = 0 volta ao só FACTA. Teste: nuvem/teste_pagotodos.mjs (7/7).
 - Fila do WhatsApp Web (`wa_ord`): os itens FICAM na lista por 12 h mesmo depois de enviados (o robô controla o que já mandou). Item na lista ≠ parado — conferir no próprio WhatsApp Web (15/12: os 5 itens tinham saído às 9h27/9h28 e 12h52).
 - **15/12 14:2x (conta 1) — B561 no ar** (Stefany "sim"; live 1486601 → 1488162, conferido live === colado, AG_CONTA=1, B560 continua). PORTABILIDADE paga (produto Portabilidade / Port com Refin) não manda mais a /22N ("valor enviado em 48 h"): manda comemoração da troca + pedido de DESBLOQUEIO com o vídeo `DESB_VIDEO`, pelo canal de sempre do pagoAviso (Zap com janela → Botmaker → WhatsApp Web), sem repetir (JA_PG reconhece). Nota no Zap pede conferir a averbação do refin. `PORT_PAGO_DESB`=0 volta à /22N. Teste `nuvem/teste_b561.mjs` 9/9. Ainda não visto com cliente real (o 1º caso foi mandado à mão pela fila do WhatsApp Web).
+
+## B556 — anuência no Botmaker sempre com o passo a passo (imagem + vídeo) — 15/12 17:3x
+- Caso Marilene (Quali, 15/12 17:01): a leitura da conversa no Botmaker falhou CALADA → a nuvem caiu na ordem ao robô (só texto com link), sem a imagem /anuencia e o vídeo /anuencia2.
+- Agora `anuAutoBm`: lê de novo em 5 s; se ainda falhar, registra e devolve -1 → a evolução libera a próxima volta (5 min) para tentar de novo, até 12 vezes (`anutry_<id>`); só então vai para a ordem ao robô.
+- "Já mandado" = só a IMAGEM/VÍDEO da anuência (KDRIR/6QPZA). Se só o texto saiu (últimas 6 h), manda só imagem + vídeo, sem repetir o texto.
+- Teste: nuvem/teste_anubm.mjs (4/4).
