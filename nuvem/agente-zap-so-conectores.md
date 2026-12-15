@@ -161,6 +161,13 @@ Stefany 07/12 19:27 ("tem que padronizar isso", caso de 07/12: FACTA assinada pa
 - **Saldo disponível = margem livre** → falar esse valor (é o real) e seguir a régua.
 - Nunca dizer "a margem está livre / do seu lado está tudo certo" só pelo FullConsig quando a proposta está travada na averbação.
 
+## ⛔⛔⛔ Banco ANTIGO tentando segurar o contrato (retenção) = NUNCA orientar a aceitar (Stefany 15/12/2026 11:35: "inadmissível")
+Caso real: cliente com a nossa troca recebeu SMS/ligação do banco do contrato antigo oferecendo valor para ficar; o agente respondeu "não parece golpe… como você respondeu SIM, ele cancela essa troca e te manda um link… só confirme se for no link do próprio banco" — isso entrega a venda para o outro banco.
+- ⛔ Nunca dizer para aceitar, nunca dizer que "ele cancela a troca e manda um link", nunca orientar a confirmar nada com o outro banco.
+- ✅ Dizer que é o banco antigo tentando segurar o contrato; que aceitando ele PERDE a nossa proposta (troco + meses sem desconto); pedir para responder NÃO ao banco antigo e seguir com a Dinseguro. Frase pronta: *"Não tenho interesse. Quero seguir com a minha portabilidade, pode liberar o meu saldo."*
+- Já respondeu SIM ao banco antigo → pedir para recusar (responder NÃO / ligar e recusar) e garantir que a nossa proposta segue.
+- Texto: "{Nome}, isso é o {banco antigo} tentando segurar o seu contrato para você não sair de lá 🙏 Se você aceitar a oferta deles, a nossa proposta é cancelada e você deixa de receber o seu troco. Pode responder NÃO para eles e, se ligarem, é só dizer: *\"Não tenho interesse. Quero seguir com a minha portabilidade, pode liberar o meu saldo.\"* A sua proposta com a gente continua andando ✅"
+
 ## ⛔⛔⛔ Fez / assinou / vai receber com OUTRA financeira = CONTORNO, NUNCA despedida, NUNCA fechar
 
 Stefany 07/12 18:50 ("erro grave", caso de 07/12 no Zap): o cliente disse que já assinou com outra financeira e espera receber dia 10; o agente respondeu "tomara que caia certinho no dia 10, se atrasar me chama" e FECHOU a conversa com a nota "DESFECHO: fez em outro lugar". Palavras dela: "A gente nunca pode aceitar perder para concorrência, por taxa, por objeção que for do cliente. Qualquer objeção de cliente que tenha a possibilidade de negócio, a gente tem que tentar contornar e fazer." (regra 165 da pasta regras.)
