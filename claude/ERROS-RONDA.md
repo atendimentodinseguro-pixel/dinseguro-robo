@@ -31,3 +31,4 @@
 - **1561 régua anuência parou** (1271): conversa não está no Zap (Botmaker) → sem Chrome não dá. Stefany manda o conteúdo da anuência.
 - **Abas do Chrome caídas** (1279 Multicorban, 1280 Zap Responder): computador do atendimento — Stefany.
 - **PENDENTE STEFANY** (Delma, Cristiano, Rosa, Francisco/Elias, Marlene, Maria Izabel, Airla, João Antonio, Ismeraldino, Pedro): pedidos do agente para a Stefany, não é falha técnica.
+- **⚠ Marcar como vista NÃO grava no ar**: POST /ag/falhas com {"vistas":[…]} responde "marcadas: 80", mas 60 s depois as mesmas falhas continuam com visto=0 (testado 2x, também com 2 ids). O main (agFalhas, worker.js:187) faz o UPDATE certo → o código no ar deve ser outro, ou o D1 não está gravando. Falta: conferir no painel D1 (Chrome) `SELECT visto FROM falhas WHERE id = 1289` e o código no ar. Enquanto isso, toda rodada do engenheiro vê as mesmas falhas.
