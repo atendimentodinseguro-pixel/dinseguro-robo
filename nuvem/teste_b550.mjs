@@ -1,0 +1,14 @@
+import fs from 'fs';
+const src = fs.readFileSync(new URL('./port.js', import.meta.url), 'utf8'); const m = src.match(/function portOfertaLe[\s\S]*?\n  const ns = [^\n]*\n/)[0]; const f = new Function(m + '; return portOfertaLe;')();
+let ok = 0, er = 0; const T = (n, c) => { if (c) ok++; else { er++; console.log('  ✗ FALHOU: ' + n); } };
+const J = x => JSON.stringify(x);
+T('B550 "Libera agora" com 2 opções → tudo', J(f('Libera agora', 2)) === '[1,2]');
+T('B550 "pode liberar" com 3 opções → tudo', J(f('pode liberar', 3)) === '[1,2,3]');
+T('B550 "sim quero" → tudo', J(f('Sim quero', 2)) === '[1,2]');
+T('B550 número continua valendo: "1"', J(f('1', 2)) === '[1]');
+T('B550 "3" (k+1) continua tudo', J(f('3', 2)) === '[1,2]');
+T('B550 pergunta não é aceite', f('libera agora?', 2) === null && f('Quanto fica?', 2) === null);
+T('B550 "não quero" não é aceite', f('não quero', 2) === null);
+T('B550 OFERTA_SIM_TUDO = 0 → antigo', f('Libera agora', 2, false) === null);
+T('B550 1 opção continua igual', J(f('sim', 1)) === '[1]');
+console.log('teste_b550: ' + ok + ' certos · ' + er + ' errados');
