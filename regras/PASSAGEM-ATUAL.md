@@ -4,6 +4,11 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 14/12 21:20 — conta 1: B538 CORBAN_AVISO no ar
+- Análise Corban (C6) e atuação/aprovação do master (FACTA) → aviso no WhatsApp da Stefany (avisaNtfy), 1 vez por proposta e fase, só retorno das últimas 24 h (ganchos em ltNc e ltC6). Chave CORBAN_AVISO=0 desliga.
+- Publicado por pedaços (tools/deploy/hunks-corban-aviso.json, commit b9a85a9) sobre o que estava no ar (1.422.187 caracteres; outra sessão tinha publicado depois do ef4137f). Conferido: no ar = base + pedaços (1.424.522 caracteres).
+- Daycoval: às 20:3x entrei no portal (Stefany autorizou) para o relatório quem assinou → a aba fixa do robô do Daycoval caiu; alguém precisa clicar em ENTRAR nela.
+
 ## 14/12 19:55 — conta 1: anuência do Jorge (C6 980564310) não saiu → EVO_AGFORM
 - C6 em AGUARDA ANUENCIA desde 19:15, mas o New Corban deixou a proposta em 'aguardando formalização'; a conferência de 5 em 5 min (f2Evolucao) só olhava 'em andamento' → nunca viu.
 - 19:4x: pus o Jorge na fila do agente (agq, conv bm:GIMNIDU94SXC476TM8AI) para mandar a anuência padrão. A fila foi consumida na hora; não confirmei o envio (Chrome caiu).
