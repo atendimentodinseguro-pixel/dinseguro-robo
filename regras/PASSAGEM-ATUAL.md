@@ -713,3 +713,11 @@ Este chat ficou sem token e sem o Chrome. Tudo abaixo JÁ ESTÁ NO AR (conferido
 ## 15/12 11:49 — B553 no ar: régua da portabilidade LIGADA + termo de compromisso
 - Stefany 11:45: o termo de compromisso da portabilidade (aprovado 10/12 20:21) nunca foi para escala. A régua (RPT, Dia 0 + Dias 1–5) existia mas não pegava ninguém (produto Port com Refin = 10); a outra sessão corrigiu hoje (25f3e87) com PRT_ON=0. B553 (265b5c3): PRT_ON padrão 1 (PRT_ON=0 desliga) e RPT_TX.d0 = texto do compromisso de 10/12 com o troco (R.troco, do Refin da Port); sem 1º vencimento → sem a linha dos meses. Marca do Dia 0 continua 'Responde *COMBINADO*'.
 - 11:51 primeira troca entrou na régua (origem Facta, Botmaker). Dia 0 sai depois que o cliente não falou nos últimos 10 min.
+
+## B554 — follow-up da manhã único (Botmaker e Zap) — no ar 15/12 12:33
+- `fupmRoda` no cron (depois do linkManha): das 8h15 às 12h10, a cada 100 s, até FUP_MANHA_N (10) conversas por volta.
+- Lista do dia = conversas de ONTEM na tabela `ag` (Botmaker `bm:` e Zap), sem repetir telefone; guardada em kv `fupm:<dia>` com o resultado de cada um.
+- Por conversa: lê a conversa no canal dela; pula quem já falou hoje, encerrada/sem margem, pediu para sair, já assinou e janela de 24 h fechada (fica registrado).
+- Fase link → toque com o link de novo; simulação → toque da simulação; resto → agente com ordem "FOLLOW-UP DA MANHÃ". Zap só depois das 9h35.
+- Aviso (ntfy) com o resumo às 10h30 e 12h; alarme se até 9h30 ninguém recebeu. FUP_MANHA=0 desliga.
+- Teste: nuvem/teste_fupm.mjs (12/12).
