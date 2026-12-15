@@ -636,7 +636,7 @@ function extratoDe1687(pags) { const all = (pags || []).map(p => p.map(i => i[2]
   if (R.usada !== undefined && Math.abs(Math.max(0, R.consig - R.usada) - R.disp) > 0.06) return { erro: 'é o extrato do Meu INSS, mas a tabela de margem não confere (consignável − utilizada ≠ disponível)', inss: 1 };
   for (const pg of pags) { const L = pg.find(i => /^\s*BASE DE C.{1,2}LCULO/i.test(i[2])); if (!L) continue; const v = pg.find(i => Math.abs(i[1] - L[1]) <= 3 && i[0] > L[0] && /R\$/.test(i[2])); if (v) R.base = numV(v[2]); const A = pg.find(i => /^\s*TOTAL COMPROMETIDO/i.test(i[2])); const va = A && pg.find(i => Math.abs(i[1] - A[1]) <= 3 && i[0] > A[0] && /R\$/.test(i[2])); if (va) R.compr = numV(va[2]); break; }
   for (const pg of pags) { const L = pg.find(i => /^\s*ATIVOS\s*$/i.test(i[2])); if (!L) continue; const v = pg.find(i => Math.abs(i[1] - L[1]) <= 3 && i[0] > L[0] && /^\s*\d{1,3}\s*$/.test(i[2])); if (v) R.ativos = +v[2].trim(); break; }
-  try { R.ctr = extratoCtr1687(pags); } catch (e) { R.ctr = []; }   /* B531: os contratos do extrato (saldo e taxa da troca) */
+  try { R.ctr = extratoCtr1687(pags); } catch (e) { R.ctr = []; }   /* B531: os contratos do extrato (saldo e taxa da troca) */ R.cbcV = 1;   /* B549 (B533b): leitura já com o banco de origem (CBC) */
   return R; }
 async function extratoLe1687(u8) { const P = await pdfItens1687(u8); if (P.erro) return P; return extratoDe1687(P.pags); }
 /* ---- o extrato dentro do atendimento ---- */
@@ -658,7 +658,7 @@ async function f2ExtratoVe(env, ref) { const ag = Date.now(); const bm = f2Bm168
   else return null;
   if (!A || ag - A.t > 36 * 3600000) return null; const f4 = String(ref.fone || bm || ref.conv || '').slice(-4);
   const id = String(A.t) + ':' + A.nome.slice(-24); const kc = 'extr_' + String(ref.fone || bm || ref.conv).slice(-13); const pos = { id, t: A.t, ult: A.t >= ultCli, nomeArq: A.nome.slice(0, 60) };
-  try { const c = JSON.parse((await kvGet1438(env, kc)) || 'null'); if (c && c.id === id && c.r && (!c.r.ok || Array.isArray(c.r.ctr))) return Object.assign({}, c.r, pos, { cache: 1 });   /* B531: leitura antiga sem os contratos → lê de novo */ } catch (e) {}
+  try { const c = JSON.parse((await kvGet1438(env, kc)) || 'null'); if (c && c.id === id && c.r && (!c.r.ok || (Array.isArray(c.r.ctr) && (c.r.cbcV || String(env.EXT_CBC_RELE || '1') === '0')))) return Object.assign({}, c.r, pos, { cache: 1 });   /* B531: leitura antiga sem os contratos → lê de novo */ } catch (e) {}
   let R; try { const d = await f2ExtratoBaixa(env, A); R = d.erro ? d : await extratoLe1687(d.b); } catch (e) { R = { erro: 'falha ao ler: ' + String((e && e.message) || e).slice(0, 60) }; }
   /* regra 83 (Stefany 30/11 21:09): extrato só vale se for de hoje ou de poucos dias — a margem muda todo mês */
   if (R.ok && R.emitT && ag - R.emitT > 5 * 86400000) R = { erro: 'extrato ANTIGO, emitido em ' + String(R.emit || '').slice(0, 10), velho: 1, inss: 1, definitivo: 1 };
