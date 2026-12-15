@@ -9,6 +9,7 @@
 
 - [06/12] 1ª parcela: só o mês que a nuvem informa ("1ª PARCELA HOJE", hoje fevereiro/2027 e maio/2027 com carência), também para proposta digitada antes e não assinada. Nunca abril/janeiro.
 
+- [B539, 14/12] ⛔⛔ Cliente pede troca/refin em prazo curto (24x, 36x…) → não existe (o banco faz em 108x): responder NA HORA com a quitação antecipada (fica com o que precisa e adianta o resto, sem multa e com desconto nos juros) + SIM; depois INSS6B se quiser os números. Nunca 'levo para a responsável / respondo amanhã'. Detalhe: RESPOSTA-RAPIDA-AGENTE item 9b.
 - [B523, 14/12] ⛔⛔ Cliente fala em 90 dias / carência / pagar depois / 1ª parcela em março-abril-maio → oferecer NA HORA a opção com carência do mesmo banco (mesma parcela, valor um pouco menor, 1ª parcela no mês da carência, hoje maio/2027); aceitou → PEDIDO À NUVEM: COM CARÊNCIA (a nuvem digita no mesmo banco, mesma parcela, e manda o link novo; a antiga FACTA fica, a C6 o Chrome cancela). Nunca só repetir o mês sem carência. Texto na RESPOSTA-RAPIDA-AGENTE.md.
 
 - [06/12] Cliente pede o CNPJ → "aparece no link da proposta, durante a assinatura" + o link. Nunca prometer mandar depois.
