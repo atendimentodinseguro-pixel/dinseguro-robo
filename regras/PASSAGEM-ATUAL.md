@@ -677,3 +677,10 @@ Este chat ficou sem token e sem o Chrome. Tudo abaixo JÁ ESTÁ NO AR (conferido
 - B545 (e447c27): 1ª digitação real do refin FACTA falhou com 'contratos_refin com mais de 15 caracteres' → a FACTA aceita UM contrato por proposta: com 2+ contratos a nuvem lista na 1ª etapa, simula e digita cada contrato pela parcela dele e manda os links juntos (refinFactaConfere → refinOk com links[]). Contrato que sozinho fica com troco abaixo do mínimo da FACTA fica de fora (aviso à Stefany). FACTA_REFIN_1CT=0 volta.
 - B546 (6a066fe): bmEnvia barrava das 21h às 8h quem escreveu há mais de 1 h → com DIG_24H, mensagem com link de proposta sai a qualquer hora (dentro da janela de 24 h).
 - Caso de 14/12 (cliente final 6525): aumento Quali digitado 21:47 e refin FACTA (1 dos 3 contratos; os outros 2 sozinhos ficaram abaixo do troco mínimo) digitado 21:57; os 2 links saíram às 22:03.
+
+## 14/12 22:18–22:23 (conta 1) — B547, B548, B549 no ar
+- **B547** (22:18, main 362dcf7): refin FACTA pela API sempre lista os contratos na FACTA antes (mesmo com 1 contrato — sem isso a FACTA dizia "o contrato escolhido não vale mais para simular") e só digita contrato com saldo devedor > 0 na FACTA (saldo 0 = não faz refin; na digitação dava "saldo devedor não informado"). Aviso de demora/recusa do refin FACTA diz "Facta" (dizia C6). Chave FACTA_REFIN_LISTA=0.
+- **B548** (22:22, 8e37288): digitação pela API (refin FACTA, refin C6, empréstimo novo/aumento menos Quali): RG = número do CPF, emissão 01/02/2026, SSP (regra da Stefany 22:14). Cartão magnético (FullConsig diz cartão ou a conta saiu da regra do cartão) → receive_card true + payment_benefit. Bairro vazio → ViaCEP, senão CENTRO. Chaves RG_CPF, CARTAO_MAG, BAIRRO_CEP = 0.
+- **B549** (B533b): extrato lido antes do CBC é lido de novo. Chave EXT_CBC_RELE=0.
+- Testes: teste_refinfacta 23/23, CLT 106/0, aumdep 7/0, aum 88/1 e f2 17 (iguais à base). Nada visto ainda com cliente real.
+- Tabelas FACTA "INSS REFIN NBC SB" (66362) e "INSS REFIN NBC - 90 Dias SB" (66257) cadastradas no New Corban (ordem da Stefany).
