@@ -731,4 +731,4 @@ Este chat ficou sem token e sem o Chrome. Tudo abaixo JÁ ESTÁ NO AR (conferido
 - Não repete se a /22N ou o "confira agora" já saiu nas últimas 48 h; proposta da própria nuvem (f2 com `pos` ou `propNc` igual) fica com o pós-pagamento f2.
 - Nenhum canal → alarme ntfy "PAGO sem aviso ao cliente". `bmChatFone` agora também acha a conversa pela tabela `ag`. B555b: Botmaker 401/429/5xx → tenta de novo em 4 s.
 - Chave PAGO_TODOS = 0 volta ao só FACTA. Teste: nuvem/teste_pagotodos.mjs (7/7).
-- ATENÇÃO 15/12: a fila do WhatsApp Web (`wa_ord`) tinha itens parados desde 9h07 (ninguém consumindo).
+- Fila do WhatsApp Web (`wa_ord`): os itens FICAM na lista por 12 h mesmo depois de enviados (o robô controla o que já mandou). Item na lista ≠ parado — conferir no próprio WhatsApp Web (15/12: os 5 itens tinham saído às 9h27/9h28 e 12h52).
