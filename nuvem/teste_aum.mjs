@@ -143,7 +143,7 @@ T('A07 texto B507', /conferi aqui: hoje a sua margem para empréstimo novo está
   T('I01 troca falhou → avisa primeiro e oferece o aumento em seguida', okOf === true && w.M.msgs.length === 2 && /banco não aprovou a troca do seu contrato agora 🙏 Mas tenho outra opção pra você/.test(w.M.msgs[0]) && /aumento do salário do INSS/.test(w.M.msgs[1]), w.M.msgs);
   const w2 = mundo({ env: { AUM_AVISO_TROCA: '0' } }); await W.aumOfereceSem(w2.env, Object.assign({}, w2.x, { depois: 1, trocaFalhou: 1 }), w2.f); T('I02 AUM_AVISO_TROCA = 0 → só a oferta', w2.M.msgs.length === 1);
   const SRCX = fs.readFileSync(SRC, 'utf8');
-  T('I03 fila do aumento depois: cliente que escreveu nas últimas 3 h sai na hora, a qualquer hora; os outros só no horário', /const ativo = !!\(P && \+P\.cliT && Date\.now\(\) - \+P\.cliT < atvMin \* 60000\); if \(!noHor && !ativo\) continue;/.test(SRCX) && /AUM_DEPOIS_ATIVO \|\| 180/.test(SRCX));
+  T('I03 fila do aumento depois: cliente que escreveu nas últimas 3 h sai na hora, a qualquer hora; os outros só no horário', /const ativo = !!\(\(P && \+P\.cliT && Date\.now\(\) - \+P\.cliT < atvMin \* 60000\) \|\| V\.agora\); if \(!noHor && !ativo\) continue;/.test(SRCX) && /AUM_DEPOIS_ATIVO \|\| 180/.test(SRCX));
   T('I04 troca falhou e não entra no aumento → agente chamado para avisar', /if \(!ok && troca && String\(env\.AUM_DEPOIS_AG \|\| '1'\) !== '0'/.test(SRCX)); }
 
 { const w = mundo({ env: { AUM_QDOC: '0' } }); await W.aumOfereceSem(w.env, w.x, w.f); await W.aumTrata(w.env, FONE, 'sim', {}); T('B10 AUM_QDOC = 0 → documento anexado por nós (formalization_type desligado)', w.M.digs.length === 1 && w.M.digs[0].body.bank_options.formalization_type === false, w.M.digs[0] && w.M.digs[0].body.bank_options); }
