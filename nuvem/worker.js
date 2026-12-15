@@ -417,6 +417,7 @@ async function f1Roda(env, x) { const t0 = Date.now(); if (await loasMarcado(env
   await log(env, 'f1', String(x.fone).slice(-4) + ' ' + tr.d + ' · ' + tr.m + ' · ' + (Date.now() - t0) + ' ms'); await x.L('F1: ' + tr.d + ' — ' + tr.m);
   if (tr.d === 'loas_sem' && !x.teste && String(env.LOAS_TRAVA || '1') !== '0') { try { await kvPut1438(env, 'loas_' + f13(x.fone), String(Date.now()), { expirationTtl: 30 * 86400 }); } catch (e) {} }   /* B510: LOAS sem margem marca o telefone por 30 dias */
   if (tr.d === 'sem_margem' && f && !f.erro) { try { await aumAnota(env, x, { valorBeneficio: f.valorBeneficio, base: f.extr && f.extr.base, margem: f.margem, extrato: !!(f.extrLido || f.extr), idade: f.idade, especie: f.especie || f.esp, ddb: f.ddb }, 'sem margem na consulta'); } catch (e) {} }
+  if (tr.d === 'nao_localizado' && typeof cltDoInss === 'function') { try { if (await cltDoInss(env, x)) return true; } catch (e) { await log(env, 'erro', String(x.fone).slice(-4) + ' INSS→CLT ' + String((e && e.message) || e).slice(0, 80)); } }   /* Stefany 15/12 20:33: sem benefício do INSS passa pelo CLT antes do 07 */
   const D = k01 ? { et: '6b08ec6b4e1fb1a52dfa6957', nome: 'SEM MARGEM (cliente 01 D → 01 k)', n30: 1 } : F1_DESF[tr.d]; if (!D) { if (tr.d === 'chrome' && /^com margem/.test(tr.m)) { try { return await f2Sim(env, x, f); } catch (e2) { await log(env, 'erro', String(x.fone).slice(-4) + ' F2 ' + String((e2 && e2.message) || e2).slice(0, 80)); return false; } } return false; }   /* F2 (02/12): com margem → a nuvem simula (f2Sim decide; false = Chrome como sempre) */ if (tr.d !== 'sem_margem' && String(env.F1_NEG || '1') === '0') return false;   /* desligar só os negativos novos: variável F1_NEG = 0 */
   /* MARGEM NEGATIVA NÃO VALE (Stefany 13/12 00:30: 'já falei que margem negativa do sistema não vale; quando for assim simula; se ele aceitar, digita apenas com a análise direta do extrato de empréstimo'): a consulta mostra margem NEGATIVA → não é sem margem: a nuvem simula (simulação padrão, parcela R$ 567,34, com a oferta completa) e marca o pedido; no aceite NÃO digita — pede o extrato e só digita pela margem do extrato (f2ExtratoGuarda9). Margem zero continua sem margem. MARG_NEG_SIM = 0 desliga */
   /* B512 (Stefany 13/12 07:42, cliente final 6070: a margem negativa virou simulação de R$ 25.000 pela parcela fixa de R$ 567,34): 'margem negativa logo o cliente não tem margem para empréstimo novo… pode ser falso negativo… mas não impede refinanciamento, portabilidade e aumento. Nunca ofereça margem nova olhando no sistema o cliente com margem negativa. Se após mandar o extrato tiver margem, vale o extrato' → margem negativa segue o caminho do SEM MARGEM (troca/renovação, aumento, sem margem de sempre); empréstimo novo só pela margem do extrato. A simulação pela parcela fixa só volta com MARG_NEG_NOVO = 1 */
@@ -4452,6 +4453,22 @@ const cltProxH = (ag, hh, mm) => { const d = new Date(ag - 3 * 3600000); const a
 const cltProx730 = ag => cltProxH(ag, 7, 30);
 let CLT_DBOK = 0; const CLT_NAO = new Map();   /* conversa sem a etiqueta CLT: não pergunta de novo por 45 s (o bot pode pôr a etiqueta logo depois da 1ª mensagem) */
 function cltLigado(env, fone) { const v = String(env.CLT_ON || ''); if (v === '0') return false; if (v === '1') return true; return String(env.TESTE_FONES || TESTE).split(',').map(f13).includes(f13(fone)); }
+/* INSS SEM BENEFÍCIO → CLT ANTES DO 07 (Stefany 15/12 20:33, caso Silvia): CPF que existe mas não tem benefício do INSS (não aposentado nem pensionista) passa pela consulta do crédito do trabalhador ANTES do 07. Tem CLT → fluxo CLT normal. Não tem → retorno padrão do 07 (F1_SEM_BEN) + etiqueta 07 + card '07 Não identificado' + fecha (sem a oferta do FGTS). Só Zap (Botmaker fica de fora). Chave INSS_CLT: vazio = só os números de teste + a lista INSS_CLT_FONES · 1 = todos · 0 = desliga */
+let CLT_SEMVINC_OFF = false;
+function inssCltLigado(env, fone) { const v = String(env.INSS_CLT || '').trim(); if (v === '0' || String(env.CLT_ON || '') === '0') return false; if (v === '1') return true; return String(env.TESTE_FONES || TESTE).split(',').concat(String(env.INSS_CLT_FONES || '').split(',')).map(f13).filter(Boolean).includes(f13(fone)); }
+async function cltDoInss(env, x) {
+  if (!inssCltLigado(env, x.fone) || /^bm:/.test(String(x.sid || '')) || !(await cltDb(env))) return false;
+  const cpf = so2(x.cpf).padStart(11, '0'); if (!cpfOk(cpf)) return false;
+  const V = await cltLe(env, x.fone); if (V && V.st !== 'fim') return false;   /* já está num fluxo CLT */
+  const C = { fone: f13(x.fone), fEnvio: String(x.fEnvio || x.fone), sid: x.sid, conv: String(x.conv), nome: x.nome || '', nm: (typeof pn === 'function' ? pn(f2NomeZap(x.nome)) : '') || '', st: 'cpf', t0: Date.now(), tCpf: Date.now(), cpf, inss: 1 };
+  await cntMais(env, 'inss_clt'); await cltLog(env, C, 'INSS: CPF sem benefício do INSS → consulta CLT antes do 07');
+  await cltEtq(env, C, [CLT_ET]); await cltCard(env, C, 'cons');
+  if (cltNoite(env, horaBR())) { await cltManda(env, C, CLT_TX.noite(C.nm)); C.st = 'noite'; C.prox = cltProx730(Date.now()); await cltLog(env, C, 'à noite (Dataprev fechado) → consulta CLT às 7h30'); }
+  else { await cltManda(env, C, CLT_TX.cons()); await cltConsulta(env, C); }
+  await cltPoe(env, C);
+  await x.L('F1: sem benefício do INSS → consulta CLT antes do 07'); await log(env, 'f1', String(x.fone).slice(-4) + ' sem benefício do INSS → fluxo CLT (antes do 07)');
+  x.E.ordem = x.ag; x.E.cpf = '***' + String(cpf).slice(-5); x.E.f1 = { t: x.ag, d: 'clt' }; return true;
+}
 async function cltDb(env) { if (!env.DB) return false; if (CLT_DBOK === env.DB) return true; try { await env.DB.prepare('CREATE TABLE IF NOT EXISTS clt (fone TEXT PRIMARY KEY, st TEXT, t INTEGER, v TEXT)').run(); CLT_DBOK = env.DB; return true; } catch (e) { return false; } }
 async function cltLe(env, fone) { if (!(await cltDb(env))) return null; try { const r = await env.DB.prepare('SELECT v FROM clt WHERE fone = ?1').bind(f13(fone)).first(); return r && r.v ? JSON.parse(r.v) : null; } catch (e) { return null; } }
 async function cltPoe(env, C) { if (!(await cltDb(env))) return; C.tMod = Date.now(); if (C.st === 'fim') { if (!C.tFim) C.tFim = C.tMod; } else delete C.tFim;   /* as 12 h contam do encerramento, não da última mensagem (13/12 10:47) */ await env.DB.prepare('INSERT OR REPLACE INTO clt (fone, st, t, v) VALUES (?1, ?2, ?3, ?4)').bind(f13(C.fone), String(C.st), +C.prox || 0, JSON.stringify(C)).run(); }
@@ -4488,6 +4505,8 @@ function cltInfo(ex) {
   for (const v of (br.vinculos || [])) { const mg = v.margem || {}; add(mg.dataAdmissao, mg.valorMargemDisponivel, v.elegivel, ''); if (mg.dataNascimento) o.nasc = cltData(mg.dataNascimento); if (mg.nome) o.nome = String(mg.nome); if (mg.sexo) o.sexo = String(mg.sexo); if (mg.nomeMae) o.mae = String(mg.nomeMae); }
   for (const v of (br.dados || [])) { if (!o.emp.length) add(v.dataAdmissao, v.valorMargemDisponivel, v.elegivel, v.motivoInelegibilidade_descricao); if (v.dataNascimento) o.nasc = cltData(v.dataNascimento); if (v.nome) o.nome = String(v.nome); if (v.sexo_descricao) o.sexo = String(v.sexo_descricao); if (v.nomeMae) o.mae = String(v.nomeMae); }
   o.semDataprev = o.code === 'bank.cpf_not_in_dataprev' || /n[ãa]o localizado na base da dataprev/i.test(o.motivo);
+  /* SEM VÍNCULO (Stefany 15/12 20:39, caso Silvia: FACTA 'não possui vínculo empregatício ativo' → a nuvem achava que 'nenhum banco mostrou a margem' e mandava a selfie do C6). Sem vínculo ativo = sem carteira: não manda o C6. CLT_SEMVINC = 0 desliga */
+  if (o.code === 'bank.no_active_employment' || /n[ãa]o possui v[íi]nculo empregat[íi]cio ativo/i.test(o.motivo)) o.semVinc = true;
   o.semMargem = o.code === 'bank.no_margin' || /remunera[çc][ãa]o zerada|n[ãa]o possui margem/i.test(o.motivo);
   o.fone = o.code === 'bank.client_field_invalid' && /telefone/i.test(o.motivo);
   return o;
@@ -4500,6 +4519,7 @@ function cltDecide(I, hoje) {
   const nasc = (L.find(x => x.nasc) || {}).nasc || '';
   const idade = cltIdade(nasc, hoje);
   if (L.some(x => x.semDataprev)) return { acao: 'sem', motivo: 'CPF sem carteira assinada na Dataprev', idade };
+  if (L.some(x => x.semVinc) && !(typeof CLT_SEMVINC_OFF !== 'undefined' && CLT_SEMVINC_OFF)) return { acao: 'sem', motivo: 'sem vínculo empregatício ativo (FACTA)', idade };
   const comM = emp.filter(e => e.margem !== null && !isNaN(e.margem));
   const melhor = comM.filter(e => e.margem > 0).sort((a, b) => b.margem - a.margem)[0] || null;
   if (!melhor) {
@@ -4634,6 +4654,7 @@ async function cltOfertaAg(env, C, banco, sims, produto) {
   await cltPoe(env, C);
 }
 async function cltSemMargem(env, C, motivo) {
+  if (C.inss && String(env.INSS_CLT_07 || '1') !== '0') { await cltLog(env, C, 'INSS sem benefício e sem crédito CLT (' + motivo + ') → 07'); await cltNota(env, C, 'sem benefício do INSS e sem crédito CLT (' + motivo + '). Mandei o retorno padrão do 07 e fechei.'); await cltManda(env, C, F1_SEM_BEN); await cltEtq(env, C, [F1_DESF.nao_localizado.et]); try { await nvCard(env, cltQuem(C), F1_ST_07, C.nome || C.fone); } catch (e) {} await cntMais(env, 'inss_clt_07'); return cltFecha(env, C, '', '', 'INSS sem benefício + sem crédito CLT → 07'); }
   await cltLog(env, C, 'sem crédito CLT: ' + motivo);
   await cltNota(env, C, 'sem crédito CLT (' + motivo + '). Mandei a mensagem padrão com a oferta do FGTS.');
   const ok = await cltManda(env, C, CLT_TX.sem());
@@ -4669,7 +4690,7 @@ async function cltVolta(env, C, ag) {
       if (!C.c6sLog) { C.c6sLog = 1; await cltLog(env, C, 'C6 sem selfie: ' + (S.ok ? 'JÁ AUTORIZADO, oferta ' + cltResumoOf(S.sims) : 'sem oferta/sem autorização (' + ((S.code + ' ' + S.motivo).trim() || (S.term ? 'sem resposta' : 'não respondeu em 90 s')).slice(0, 100) + ')')); }
       if (S.ok) I.c6 = S; }
     for (const b of ['presencabank', 'facta', 'c6']) { if (!I[b]) continue; if (I[b].nome && !C.nomeOf) C.nomeOf = I[b].nome; if (I[b].nasc && !C.nasc) C.nasc = I[b].nasc; if (I[b].mae && !C.mae) C.mae = I[b].mae; if (I[b].sexo && !C.sexo) C.sexo = I[b].sexo; if (I[b].ok) { C.ofs = C.ofs || {}; C.ofs[b] = cltResumoOf(I[b].sims); } }
-    const D = cltDecide(I, ag); const el = ag - (+C.tCons || ag);
+    CLT_SEMVINC_OFF = String(env.CLT_SEMVINC || '1') === '0'; const D = cltDecide(I, ag); const el = ag - (+C.tCons || ag);
     C.dec = { acao: D.acao, motivo: D.motivo, meses: D.meses, idade: D.idade, margem: D.margem, pres: (I.presencabank.code + ' ' + I.presencabank.motivo).slice(0, 120), facta: (I.facta.code + ' ' + I.facta.motivo).slice(0, 120), c6: I.c6 ? 'oferta sem selfie' : '' };
     if (D.acao !== 'oferta') {
       if ((!I.presencabank.term || !I.facta.term) && el < 4 * CLT_MIN) { prox(1); return cltPoe(env, C); }   /* banco ainda consultando */
@@ -4735,7 +4756,7 @@ async function cltVolta(env, C, ag) {
 }
 /* mensagem do cliente numa conversa do Zap. Devolve true quando o fluxo CLT cuidou (o resto do trata() não roda). */
 async function cltTrata(env, ev, o) {
-  const fone = o.fone; if (!cltLigado(env, fone)) return false; if (/^bm:/.test(String(o.sid || '')) && !o.bm) return false;
+  const fone = o.fone; if (!cltLigado(env, fone) && !inssCltLigado(env, fone)) return false; if (/^bm:/.test(String(o.sid || '')) && !o.bm) return false;
   if (!(await cltDb(env))) return false;
   let C = await cltLe(env, fone);
   if (C && C.st === 'fim' && Date.now() - (+C.tFim || +C.tMod || 0) > 12 * 3600000) C = null;   /* fluxo acabou há mais de 12 h: confere a etiqueta de novo */
