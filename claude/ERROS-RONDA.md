@@ -19,3 +19,15 @@
 - Causa provável: a checagem de "anuência já mandada" era larga demais. A ordem ao robô (`semNossaRe: 'Meu INSS|anuência|6QPZA'`) casava com a cobrança do DESBLOQUEIO do mesmo dia ou com o pedido do extrato (ambos dizem "no Meu INSS") → robô pulou como "já pedido nas últimas 24 h"; e `anuAutoBm` contava "aplicativo MEU INSS" como anuência já enviada. O conteúdo padrão não saiu e a régua parou.
 - Corrigido (ANU_SKIP): só a frase da anuência ("confirmação no Meu INSS" / "confirmação do empréstimo"), "anuência", 6QPZA ou KDRIR contam como já mandada. Testes iguais ao main (12 errados que já existiam, de horário). FALTA PUBLICAR A NUVEM (sem Chrome).
 - Cliente: sem o hash do Botmaker o engenheiro não consegue mandar nem pedir ao robô → Stefany avisada para mandar o conteúdo de anuência.
+
+## 15/12 20:35 — engenheiro (nuvem, sem Chrome): falhas 1210–1289
+- **Agente chamado para caso já encerrado** (9876 4x, 0070 3x, Y1UK75 2x, 4YNQIQ): mesma causa da B566 AG_ENC_AUTO (b0803cc) — rede "NINGUÉM RESPONDEU"/"CLIENTE SEM RESPOSTA"/"VIGIA DO AGENTE" sem olhar a marca do /ag/enc. Correção já no main, **FALTA PUBLICAR A NUVEM**. Obs.: o VIGIA DO AGENTE (B561, agVigia) também chamou Y1UK75 encerrado — conferir se a B566 cobre o agVigia; se não, mesma regra.
+- **Aviso à Stefany com 400** (1216/1220/1223/1229): B569 (61923ea) já no main, FALTA PUBLICAR.
+- **3103 "simulação de R$ 0,00"** (1222): B573 (a92a034) já no main, FALTA PUBLICAR. Cliente com o agente.
+- **Botmaker HTTP 401** (1232 PAGO C6 5332, 1286 PAGO C6 6912, 1247/1258 anuência 6912): B555b já tenta 2x; continua dando 401 para essas conversas. Falta: conferir no Chrome o token/canal do Botmaker dessas 2 conversas. Aviso de pago de 5332 e 6912 NÃO saiu.
+- **C6 sem link 6997** (1266/1289): mesma cliente teve 2 propostas C6 de R$ 2.749,99: 980599731 (19:57, link existe, PENDENTE) e 980599946 (20:25, duplicada, conta de outro banco, sem link). Caso já está em PENDENTE STEFANY (1282). Não mandei link nem cancelei nada — Stefany decide qual vale.
+- **7880 Qualibank 76 anos em 96x** (1211/1236): oferta completa mandou a margem no Quali com prazo 96 (para 76 anos o máximo é 48). f2Q5 barra 74+, então veio pelo caminho da oferta completa/combo (margemTok), que não aplica o prazo pela idade. Falta: aplicar o prazo máximo pela idade na margem da oferta completa (regra já existe: fim do contrato até 80a9m). Cliente com o agente.
+- **9610 Nelson** (1277): robô do Chrome não digitou a FACTA (abas do Zap e Multicorban caídas, 1279/1280). Já existe FACTA 125177505 aberta (pendente formalização, 11/12) → não digitei outra. Agente já anotou na conversa (20:28) que passa para a Stefany.
+- **1561 régua anuência parou** (1271): conversa não está no Zap (Botmaker) → sem Chrome não dá. Stefany manda o conteúdo da anuência.
+- **Abas do Chrome caídas** (1279 Multicorban, 1280 Zap Responder): computador do atendimento — Stefany.
+- **PENDENTE STEFANY** (Delma, Cristiano, Rosa, Francisco/Elias, Marlene, Maria Izabel, Airla, João Antonio, Ismeraldino, Pedro): pedidos do agente para a Stefany, não é falha técnica.
