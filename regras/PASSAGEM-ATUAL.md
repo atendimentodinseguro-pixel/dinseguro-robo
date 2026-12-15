@@ -4,6 +4,12 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 15/12 09:25 — conta 1: B550 MARGEM BAIXA no ar · robô do Botmaker parado
+- B550: margem do sistema de R$ 25 a R$ 99,99 → no aceite a nuvem NÃO digita: manda a explicação + pedido do extrato (intenção "Extrato de empréstimo") e fica em `mbx`. Extrato chegou → margem do extrato e digita; 30 min sem extrato (`F2_MBX_MIN`) → digita com a margem do sistema. `F2_MBX=0` desliga.
+- Publicado por pedaços (tools/deploy/hunks-margem-baixa.json, commit 990d9b6) sobre o que estava no ar (1.456.113). Conferido: no ar = base + pedaços (1.459.216).
+- Caso que originou (Botmaker 9JZHRT…, margem R$ 85): C6 recusou (Política Interna 66), FACTA "não possui margem"; o agente só criou PENDENTE STEFANY. 09:1x: intenção "Extrato de empréstimo" disparada pela nuvem (ok); pedido da nuvem posto em `mbx` com prazo de 20 h (banco já disse sem margem → só digita com o extrato). Ordem de texto `mbx_8579_extrato` na fila do robô.
+- ⚠️ ROBÔ DO BOTMAKER NÃO EXECUTA ORDENS desde ~23h de 14/12 (batida viva ok, mas 94 ordens `bm` paradas às 09:25, quase todas do agente). Aba do Botmaker do Chrome do atendimento precisa ser conferida/recarregada (não abrir pela regra das abas).
+
 ## 14/12 21:55 — conta 1: B539 TED_AJUSTE no ar
 - C6 "AJUSTAR DADOS PGTO" DEPOIS da anuência/averbação/envio de pagamento = TED devolvida → a nuvem pede outra conta sozinha (TED_AUTO: Zap, WhatsApp Web se a janela fechou, ou ordem no Botmaker `evo_<id>_tedauto`) e chama o agente. ANTES da averbação = conta diferente da do INSS → NÃO pede nada ao cliente (só log). EVO_AGFORM passou a aceitar também status PENDENTE. Chave TED_AJUSTE=0 desliga a guarda.
 - Publicado por pedaços (tools/deploy/hunks-ted-ajuste.json, commit b4e35a0) sobre o que estava no ar (1.436.202, já com B541–B543 da outra sessão). Conferido: no ar = base + pedaços (1.437.686 caracteres).
