@@ -1,0 +1,14 @@
+import fs from 'fs';
+const s = fs.readFileSync(new URL('./worker.js', import.meta.url), 'utf8');
+let ok = 0, n = 0; const t = (c, m) => { n++; if (c) ok++; else console.log('FALHOU', m); };
+const i = s.indexOf('const EVO_FASES = '); const fim = s.indexOf('];', i) + 2;
+const EVO_FASES = eval('(' + s.slice(i + 'const EVO_FASES = '.length, fim - 1) + ')');
+const fase = tx => { const f = EVO_FASES.find(x => x[1].test(tx)); return f ? f[0] : ''; };
+const corta = tx => String(tx).split(' · ').slice(0, 3).join(' · ');
+t(corta('AND · AGUARDA ANUENCIA · CONCLUÍDO · CLEIDE DE FATIMA') === 'AND · AGUARDA ANUENCIA · CONCLUÍDO', 'tira o nome do cliente');
+t(fase(corta('AND · AGUARDA ANUENCIA · CONCLUÍDO · FULANA')) === 'anuencia', 'C6 aguarda anuência = fase anuência');
+t(fase('AND · CONSULTA MARGEM · CONCLUÍDO') === '', 'consulta margem não é fase');
+t(s.includes("de LIKE 'C6 Autorizador%' ORDER BY t DESC LIMIT 1") && s.includes("String(env.C6_FONTE || '1') !== '0'"), 'evolução lê a esteira do C6');
+t(s.includes("body: { t: 'evoc6', num }") && s.includes("else if (b.t === 'evoc6')"), 'mudança na esteira dispara a evolução');
+t(s.includes('B575'), 'comentário');
+console.log(ok + '/' + n);
