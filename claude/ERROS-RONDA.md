@@ -219,3 +219,10 @@
 - **2003 (9528 Botmaker) C6 nº # gravada (R$ 6.272,78) sem link no Zap** → nuvem manda sozinha (REP_LINK, olha por 2 h); se não sair, link pela tela do C6 (agente/robô). Sem Chrome aqui.
 - **1998 (1737) agente acordado de novo depois de ENCERRAR** (13:02 "SEM RESPOSTA HÁ 192 MIN"): B566 continua fora do ar. Cliente recusou: nada a mandar.
 - Sem mudança de código. Marcadas como vistas 1989–2016. Segue **FALTA PUBLICAR A NUVEM** (B564 + B566 + B567 + B569 + B573) — precisa do Chrome do atendimento.
+
+## 16/12 16:54 UTC (13:54) — engenheiro (nuvem, sem Chrome): falhas 2017–2028
+- **Marcação de vistas da rodada 13:24 não tinha pegado**: 1949–2016 ainda vinham com visto=0. Marquei 1949–2028 de novo e conferi (0 não vistas).
+- **Pedidos do agente em PENDENTE STEFANY** (13:27–13:37): T356HN Cátia, ZIEIOS (CPF ***), MW4NAK Cristiano, NL0GXC Maria Izabel (2x), 6KNMOP Irismar (nova), GIMNID Jorge Adriano (novo). B551 avisa a Stefany; o aviso por modelo segue dando 400 (B569 sem publicar).
+- **2023/2027 (1737)** agente acordado de novo depois de ENCERRAR: B566 fora do ar. Cliente recusou: nada a mandar.
+- **2017 (6196)** segundo banco sem link FACTA: trava certa. **2024 (9BU1W8)** mensagem saiu. **2028 (5573 Botmaker)** cliente perguntou a taxa de juros depois da oferta → com o agente da API.
+- Sem código novo. Segue **FALTA PUBLICAR A NUVEM** (B564 + B566 + B567 + B569 + B573) — precisa do Chrome do atendimento.
