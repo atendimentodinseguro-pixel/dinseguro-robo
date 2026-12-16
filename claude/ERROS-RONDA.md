@@ -90,3 +90,9 @@
 ## 16/12 05:38 UTC (02:38) — engenheiro (nuvem, sem Chrome): falhas 1370–1371
 - **Agente chamado de novo para caso já encerrado** (1370 6533 "NINGUÉM RESPONDEU" 02:12; 1371 0070 "CLIENTE SEM RESPOSTA HÁ 654 MIN" 02:28): mesma causa da B566 AG_ENC_AUTO (b0803cc), ainda fora do ar. Nada a responder aos clientes (só agradecimento); cancelamento FACTA da 6533 segue PENDENTE STEFANY.
 - Sem mudança de código. Depois das 21h → nada a cliente. Marcadas como vistas. Segue **FALTA PUBLICAR A NUVEM** (B564 + B566 + B567 + B569 + B573).
+
+## 16/12 06:09 UTC (03:09) — engenheiro (nuvem, sem Chrome): falhas 1372–1381
+- **Agente chamado de novo para caso já encerrado** (1377 0070 "CLIENTE SEM RESPOSTA HÁ 688 MIN", 7º chamado): mesma causa da B566 AG_ENC_AUTO (b0803cc), ainda fora do ar. C6 aguardando desbloqueio, nada a responder (só agradecimento).
+- **PENDENTE STEFANY** (1372/1374/1375 JX1333 Ismeraldino, 1373/1378/1379 MW4NAK Cristiano, 1376/1380/1381 OXXM2N João): pedidos do agente para a Stefany, não é falha técnica.
+- **Aviso no WhatsApp da Stefany deu 400** nos 3 (1374/1378/1380; já tinha dado 400 em 1351, e 200 em 1355/1361/1366): o aviso dela não chegou de madrugada. Provável janela de 24 h do WhatsApp fechada no número dela (sem modelo = sem mensagem). Sem regra para mudar o canal → nada mudado; os pedidos seguem na fila para ela ver cedo.
+- Sem mudança de código. Depois das 21h → nada a cliente. Marcadas como vistas. Segue **FALTA PUBLICAR A NUVEM** (B564 + B566 + B567 + B569 + B573).
