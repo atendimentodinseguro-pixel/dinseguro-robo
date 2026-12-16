@@ -809,3 +809,10 @@ Este chat ficou sem token e sem o Chrome. Tudo abaixo JÁ ESTÁ NO AR (conferido
 - Agora: a antiga trocada por CORREÇÃO DE DADO fica marcada (`ant[].aj`). Se ela já está ASSINADA — pela esteira do C6 (tabela `lt`, linhas "C6 Autorizador": AGUARDANDO ENVIO DOC / CONCLUÍDO / AND / INT) ou pelo New Corban (in_progress/paid) — o link da nova sai na hora e a Stefany recebe aviso (avisaNtfy) para decidir se cancela a antiga (a nuvem não cancela). `f2AntNums` não conta mais essas antigas como "já assinou → não manda o link". Troca de VALOR continua como antes. Desliga: `C6_AJ_SOLTA = 0`.
 - Base no ar antes: 1504751 (sem a B577, que continua NÃO publicada); depois: 1507644, 45 bindings, conferido no ar === enviado.
 - Na hora: o link da nova foi liberado à mão (c6Solto) e saiu às 21:37; às 21:41 foi explicado à cliente que a nova é na conta do Agibank.
+
+### B582 — PUBLICADA 16/12 ~10:2x (Stefany "sim, as duas") · commit 5585896 · hunks-b582.json · teste_b582 5/5 · base 1509479 → 1509943, AG_CONTA = 1
+- Caso real 16/12: das 05:20 às ~10h o Botmaker devolveu 429 ("pedidos demais") em rajadas; o agente desistia na 1ª recusa e mandou 71 conversas para PENDENTE STEFANY sem responder. Rajada de 8 leituras seguidas já dá 429; uma por vez passa.
+- bmApi: 429 com as mesmas 3 tentativas do 401 (1,5/4/8 s). BM_429 = 0 desliga.
+- Regra do agente (c1ca4f7, agente-zap-so-conectores.md): 429 ou qualquer 4xx/5xx do Botmaker = sleep 60 e repetir até 3x antes de PENDENTE STEFANY.
+- 10:52: das 14 conversas que estavam esperando, 9 já tinham resposta; 5 ainda esperando (LZ4D4K, NK48X8, 4YNQIQ, O999LS, CLK9D9). Chamar o agente pela tarefa agendada foi barrado pelo modo automático.
+- Falta achar QUEM faz rajada no Botmaker (começou 05:20, com o Chrome fechado → é a nuvem).
