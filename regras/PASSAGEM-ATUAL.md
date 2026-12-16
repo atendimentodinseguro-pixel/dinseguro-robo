@@ -904,3 +904,10 @@ Este chat ficou sem token e sem o Chrome. Tudo abaixo JÁ ESTÁ NO AR (conferido
 - Publicado pela API (só o conteúdo) por cima do vivo 1.557.385 → 1.562.130; conferido igual. teste_b596 18/0; teste_f2 igual à base (1722·19, mesmos erros).
 - Ainda não visto com cliente real. O caso de 16/12 que originou o pedido já tinha recebido o "não aprovou" antes da publicação.
 - B587 conferida 18:50: varredura de 20 dias rodou (rpt_varre20_t gravado) e a régua passou de 5 para 9 trocas, incluindo as 2 C6 assinadas que tinham ficado de fora.
+
+## 16/12 19:08 — conta 1: B597 + B594b NO AR (OK da Stefany 19:07)
+- B597 (Stefany 18:49, caso real de 16/12 no Quali): retorno do banco "já existe outra portabilidade em andamento para o mesmo beneficiário e contrato" (CIP) → aquela troca é RECUSADA: régua dos 5 dias para (rpt fim), contrato 30 dias fora das trocas (kv cipbloq:<cpf>, usado na prévia e na simulação via D.cipBloq), aviso à Stefany e registro. Outras propostas seguem (nada cancelado, conversa não fecha). Detectado no evoUm (status + observações do New Corban). PORT_CIP_DUP = 0 desliga.
+- B594b: os ganchos da B594 no portDeps (facta, factaComum, factaSobra, cartaoMag, pagBen, rgCpf) NÃO tinham ido para o main/ar → a FACTA seguia desligada na troca (PORT_FACTA padrão '0'). Agora padrão '1': FACTA na troca comum, um contrato por vez, só onde C6/Quali não pegam. PORT_FACTA = 0 desliga.
+- Cópia do port.js: a B592 (PORT_FILA_SQL) da outra sessão estava só na cópia dentro do worker.js; foi copiada para o port.js (cópias iguais de novo). portDeps fica dentro do bloco PORT: editar no port.js e copiar.
+- Commit 0d72aad, hunks tools/deploy/hunks-b597.json (6 trechos). Publicado pela API (só o conteúdo) por cima do vivo 1.562.130 → 1.567.794; conferido igual, PORT_FILA_SQL mantido. teste_b597 16/0; f2 1723·18 (1 a menos que a base: a conferência das cópias voltou a passar).
+- Caso de origem: a troca do mesmo contrato C6 foi digitada 2 vezes no Quali (18:14 assinada e recusada na CIP; 18:15 sem assinatura) — a 2ª pode ser a "outra portabilidade". Não cancelado; decisão da Stefany.
