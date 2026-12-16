@@ -897,3 +897,10 @@ Este chat ficou sem token e sem o Chrome. Tudo abaixo JÁ ESTÁ NO AR (conferido
 - O editor da Cloudflare travou 4 vezes (memória do Chrome), então a publicação foi pela API do painel, só o conteúdo do worker.js (mantém variáveis, segredos, D1 e filas). O script confere de novo que o vivo não mudou antes de enviar.
 - B587 (régua dos 5 dias úteis da portabilidade): RPT_PAG = 0 desliga. Ainda não visto com cliente real: os 2 casos C6 assinados que ficaram de fora devem entrar na régua na próxima rodada.
 - B594 (FACTA troca comum, um contrato por vez, onde C6/Quali não pegam): PORT_FACTA_COMUM = 0 e PORT_FACTA_SO_SOBRA = 0 desligam. Ainda não visto com cliente real pela nuvem.
+
+## 16/12 18:50 — conta 1: B596 NO AR (OK da Stefany 18:49)
+- Pedido (18:31): renovação recusada pelo banco, mas outro banco faz a troca daquele mesmo empréstimo → reanalisar e oferecer a troca, para não perder oportunidade.
+- Nuvem (commit 2704d55, hunks tools/deploy/hunks-b596.json, 3 trechos): refinFila, no ramo do "não aprovou" (REFIN_NAO_AVISA), chama refinRecusaTroca antes: prévia da troca só dos contratos do refin (sem refin, sem C6 de destino); banco paga ≥ REFIN_TROCA_MIN (300) → item novo 'port' (b596) na oferta + mensagem "o banco não aprovou a renovação, mas outro banco quita e libera a partir de R$ X — SIM"; SIM (ou o número, 6 h) → caminho do TUDO (ofertaUpgrade → job da portabilidade). Nenhum banco → aviso de sempre. 1 vez por pedido. REFIN_RECUSA_TROCA = 0 desliga.
+- Publicado pela API (só o conteúdo) por cima do vivo 1.557.385 → 1.562.130; conferido igual. teste_b596 18/0; teste_f2 igual à base (1722·19, mesmos erros).
+- Ainda não visto com cliente real. O caso de 16/12 que originou o pedido já tinha recebido o "não aprovou" antes da publicação.
+- B587 conferida 18:50: varredura de 20 dias rodou (rpt_varre20_t gravado) e a régua passou de 5 para 9 trocas, incluindo as 2 C6 assinadas que tinham ficado de fora.
