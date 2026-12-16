@@ -143,3 +143,10 @@
 - **1426 (1881 UCVZYY Jurandir) C6 sem link**: resolvido sozinho — link saiu às 07:31/08:12.
 - **1437/1438 aumento não saiu**: agente já chamado pelo fluxo. **1450 0070** encerrado de novo: B566, fora do ar.
 - Marcadas como vistas todas. Segue **FALTA PUBLICAR A NUVEM** (B564 + B566 + B567 + B569 + B573).
+
+## 16/12 11:48 UTC (08:48) — engenheiro (nuvem, sem Chrome): falhas 1522–1601
+- **Botmaker HTTP 4xx (mesma causa de 08:18, piorou)**: entre 08:25 e 08:45 o agente passou ~20 conversas para PENDENTE STEFANY ("Botmaker deu HTTP 4xx"). O agente manda só o "já estou vendo, só um instante" e não consegue seguir. Conferido às 08:48 pelo /ag/bm ler 4 h: **7 conversas voltam SEM mensagens** (283AX9 Patricia, 6KNMOP Irismar, H15IOM, TZH9J6 Maria Zelia, HFSKPJ Valderi, 22XZ62 Norberto, R4MHLB Maria) → 401 no /messages. Só tela/token do Botmaker resolve; sem Chrome. Nada mudado no código.
+- **Clientes esperando resposta agora**: S8CRQW (mandou extrato pelo link do Acrobat 08:37), F60WRS Valentina (oferta enviada, espera sobrinha mandar PDF), WJT5I8 Laudicer, OXXM2N Joao (link FACTA, está no ônibus), D4GNN5 Graziele ("qual essa a proposta"), X0YRBP Adriana (arquivo 06:54), YL8VP8 Márcia (quer mais valor), R75C88 Julio ("sim"), 4YNQIQ Donizete (desbloqueou, pergunta do dinheiro 07:12), B1L7Z1 Val, JX1333 Ismeraldino ("pagar boletos"), LEYE4R Rose ("sim").
+- **Avisos no WhatsApp da Stefany (B551)**: vários deram 400 (não chegaram); B569 ainda fora do ar.
+- 1553 (8524, segundo banco Quali sem link FACTA): trava funcionou como manda a regra. 1595 (3136, cliente recusou aumento): encerrado pelo agente, ok. 1527 (3255 "Oi" após oferta): agente chamado pelo fluxo.
+- Marcadas como vistas todas. Segue **FALTA PUBLICAR A NUVEM** (B564 + B566 + B567 + B569 + B573).
