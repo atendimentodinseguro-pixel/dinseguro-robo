@@ -4,6 +4,13 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 15/12 21:00 — conta 1: COMPARAÇÃO NO AR × main (só leitura, nada publicado)
+- Baixei o código no ar (`content/v2`, 4.916 linhas, sha256 `6815f08b…da34`) e comparei linha a linha com o main `93d4ea4` (4.924 linhas). A diferença são 13 linhas do main que não estão no ar e 5 linhas do ar em versão anterior. **Nada no ar que não esteja no main.**
+- **No main e NÃO no ar (5 mudanças):** B564 (8bd4728, aviso pelo modelo corta em 600) · B566 (b0803cc, AG_ENC_AUTO) · B567 (15eb914, /ag/falhas só não vistas) · B569 (61923ea, aviso 400 → tenta com 280) · B573 (a92a034, nota do F2 sem "simulação de R$ 0,00"). Publicar o main inteiro agora = exatamente essas 5.
+- **No ar (conferido):** as outras 26 mudanças desde 14/12 22:11, entre elas B550b, B553, B555, B556, B560, B561 (vigia do agente e portabilidade paga), B565, B568, B571, B574 e a do INSS sem benefício → CLT (bcf98fb).
+- **B563 FC_RETENTA** (ramo `fix-fc-retenta`): os 8 pedaços encaixam 1 vez cada no código que está no ar e no main de agora; com ela em cima do main o teste_f2 dá 1694 · 18. Segue NÃO publicada.
+- Não conferido: variáveis do worker (chaves ligadas/desligadas), robô do Chrome e instrução do agente (esses dois vêm direto do GitHub).
+
 ## 15/12 18:20 — conta 1: B570 (só regra, sem código): desbloqueio só vale indo até o final
 - Stefany 18:00: o cliente 4YNQIQ… parou na tela de escolher a agência (Bloquear/Desbloquear, Voltar/Avançar), disse "foi desbloqueado" e o agente deu parabéns + pediu extrato às 17:57. Regra B570 em REGRAS-ESSENCIAIS-AGENTE e na 07: só dar parabéns/pedir extrato com o print da tela FINAL (pedido feito, protocolo); print da agência = mandar tocar na agência + Avançar até o fim + vídeo.
 - Caso: a correção foi para a fila do agente às 18:03, mas antes de sair o cliente concluiu (o extrato que ele mandou às 18:10 mostra LIBERADO para empréstimo). A correção foi cancelada e saiu só a confirmação às 18:16; o cliente agradeceu às 18:17. C6 980581827 aguardando o banco.
