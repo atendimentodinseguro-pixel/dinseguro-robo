@@ -4,6 +4,10 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 16/12 12:5x — conta 1: B584 + B585 no ar
+- B584: data de nascimento que falta na ficha vem do New Corban (f2NascBusca) na simulação e na digitação (F2_NASC_NC=0 desliga). B585: Daycoval pedido pelo agente que o Chrome não faz em 10 min → aviso no WhatsApp da Stefany (f2DcyAviso, 1x/4 h por cliente, 7h–22h) e pedido para gente sem redigitar em banco que recusou (F2_DCY_AVISO=0 desliga). Caso: cliente final 0304 (invalidez 65; FACTA LO, C6 reprovado, Quali recusou) e final 6709.
+- Publicação: o editor da Cloudflare congelou 2 vezes (Chrome do computador muito lento). O código foi publicado pela API de conteúdo do script (PUT …/workers/scripts/dinseguro-zap/content, multipart com metadata main_module worker.js), que troca só o código e mantém as ligações. Conferido: no ar 1.520.242 = base 1.516.017 + pedaços (tools/deploy/hunks-b584-b585.json, 58fb8e7), os 4 pedaços novos presentes 1x e os velhos 0x, sintaxe ok. A aba do editor pode ter ficado aberta com "alterações não salvas" (o mesmo código) — fechar sem implantar.
+
 ## 16/12 10:5x — conta 1: B581 TOQUE DO LINK CONFERIDO no ar
 - Stefany 09:23: o FOLLOW-UP DA MANHÃ mandou "a sua proposta continua pronta" + link a quem já tinha assinado/recebido (Jorge pago, Cleide paga, Marilene assinou Quali, Luciana com link cancelado). B581: `fupmLinkVivo` — o toque do link só sai se o New Corban provar que a proposta DAQUELE link ainda espera assinatura e o cliente não fechou outra nos últimos 45 dias; assinou/pago → nada; cancelado/sem CPF/sem prova → agente conferir; recusa/adiamento ("ano que vem"…) vale mesmo com resposta nossa depois (FUPM_RE_ADIA). FUPM_LINK_CONF=0 desliga.
 - O follow-up de 16/12 ficou pausado 09:30–10:53 (137 conversas) e foi liberado depois da publicação, já com a conferência.
