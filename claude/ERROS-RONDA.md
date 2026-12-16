@@ -279,3 +279,12 @@
 - **2197 (6548)** "Esse valor entra quando?" depois da oferta → com o agente da API. **2198 (5JR4FX)** enviada ok.
 - Marcadas como vistas também 2126–2190 (já tratadas nas rodadas 15:25/15:55/16:26).
 - Sem código novo. Segue **FALTA PUBLICAR A NUVEM** (B564 + B566 + B567 + B569 + B573) e reabrir a aba fixa do Multicorban — precisam do Chrome do atendimento.
+
+## 16/12 20:27 UTC (17:27) — engenheiro (nuvem, sem Chrome): falhas 2206–2224
+- **PENDENTE STEFANY / pedidos do agente** (2206, 2207, 2209–2216, 2221): 6B0ACN Valter (2x), 6R4NTS Blani, O999LS Maria Cabral (3x + complemento), ZIEIOS Maria Angela (2x), TJYBGT Francisco. B551 avisou a Stefany (O999LS na fila). Não é falha técnica.
+- **2223/2224 (O999LS)** aviso web sem confirmação em 7 min → modelo deu 400: B569 ainda fora do ar.
+- **2219/2220/2222 (PVV643, 6KNMOP)** marca de ENCERRADO: leitura do Botmaker 401 → não chamou; mesmo 401 já conhecido.
+- **2218 (1737)** agente acordado de novo depois de ENCERRAR: B566 fora do ar. Cliente recusou: nada a mandar.
+- **2208 (9125)** UM DONO SÓ: margem R$ 0 no extrato de hoje → trava certa.
+- **2217 (3835 Mabel)** pedido ao robô (conferir na FACTA) pego mas sem resultado em 22 min → bola voltou ao agente. Só tela (Chrome do atendimento; aba fixa do Multicorban segue fechada desde 2169).
+- Sem código novo. Segue **FALTA PUBLICAR A NUVEM** (B564 + B566 + B567 + B569 + B573) e reabrir a aba fixa do Multicorban — precisam do Chrome do atendimento.
