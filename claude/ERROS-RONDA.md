@@ -206,3 +206,10 @@
 - 1944 (7451 Botmaker): cliente sem resposta à simulação C6; a nuvem achou proposta C6 # paga no New Corban e não digitou (certo) → agente confere.
 - 1947 (NK48X8 Rosa Maria): pedido do agente à Stefany (PENDENTE STEFANY), não falha técnica.
 - Sem mudança de código. Marcadas como vistas 1944–1947. **FALTA PUBLICAR A NUVEM** (B564 + B566 + B567 + B569 + B573) — precisa do Chrome do atendimento.
+
+## 16/12 15:53 UTC (12:53) — engenheiro (nuvem, sem Chrome): falhas 1908–1987
+- **A lista voltou com 1908–1947 ainda `visto:0`** (as rodadas de 11:21/11:51/12:10 disseram que marcaram). Marquei 1908–1988 agora: a marca funciona (79 de 80 passaram a `visto:1`), mas a rota no ar ainda devolve as já vistas → B567 continua fora do ar.
+- **Agente acordado de novo depois de ENCERRAR** (continua): 1737 (1962 às 12:32 "CLIENTE SEM RESPOSTA HÁ 162 MIN", 1969 às 12:38 "NINGUÉM RESPONDEU"), 0070 (1957, 12:25), 6533 (1965, 12:36 "SEM RESPOSTA HÁ 1068 MIN"). Mesma causa B566 AG_ENC_AUTO: o código do main barra, **falta publicar a nuvem** (B564 + B566 + B567 + B569 + B573). Nada a mandar aos clientes (recusaram / só agradeceram; 6533 cancelamento FACTA segue PENDENTE STEFANY).
+- **Pedidos do agente em PENDENTE STEFANY** (12:10–12:52): NK48X8 Rosa, T356HN Cátia, MW4NAK Cristiano, F2FSUY (retorno combinado), NL0GXC Maria Izabel, ZIEIOS Maria (2x). A nuvem já avisou no WhatsApp da Stefany (B551). Não é falha técnica.
+- 1982 (3638) AJUSTAR DADOS não feito: consulta de agora sem margem → agente responde pela regra. 1956/1984 (0304) segundo banco Quali sem link FACTA: trava certa. 1978 (1683) extrato antigo (regra 83) → agente pede novo.
+- **Quali 96x para 76 anos (1941, 7880)** segue sem correção no código: precisa limitar o prazo da Quali por f2Prazo(idade) na digitação; não mexi (sem Chrome para publicar e testar).
