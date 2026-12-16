@@ -921,3 +921,7 @@ Este chat ficou sem token e sem o Chrome. Tudo abaixo JÁ ESTÁ NO AR (conferido
 - **B602** (dce9c20): INSS não localizado → CLT para TODOS sem a variável (INSS_CLT=0 desliga; INSS_CLT_PADRAO=0 volta a só teste); volta da garantia mantém o CLT dono.
 - Testes: teste_b598 12/0, teste_clt 116/0, fila1/3/4, b588, b589, b596, b597 sem erro.
 - Ainda aberto: 23 clientes do Botmaker sem resposta (Botmaker não carrega desde ~12h; lista passada à Stefany); toques da portabilidade com janela fechada (5) sem retorno; 4 trocas com erro de envio no banco sem aviso.
+
+## 16/12 19:35 — FILA 5 NO AR (Stefany 19:24 "sim" — "porque limitar?")
+- Encerramento da janela de 24 h (zjRelogio): o relógio põe CADA conversa vencida (e cada PDF já baixado) na fila como `{t:'zj', fone}` (marca `zjq:<fone>` 5 min, sem teto, até 1000 por volta); `zjUmFila` trava `zjlk:<fone>` e roda `zjPasso` (o miolo de antes, igual: continue → return). Erro → a fila tenta de novo em 1 min. PDF ainda não baixado não entra na fila (antes ocupava vaga do LIMIT 60). ZJ_Q = 0 volta ao laço antigo (teto ZJ_POR, agora 10).
+- Commit ecd73fb, hunks-fila5.json (3). teste_fila5 7/0; teste_f2 com os mesmos erros da base (os S74/ZJ_PEND rodam pelo laço antigo, sem FILA no teste, e passam). Conferido no ar 19:40: 3 conversas na fila, 1 já movida, sem erro.
