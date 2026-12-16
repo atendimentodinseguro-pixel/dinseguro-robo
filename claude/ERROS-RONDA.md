@@ -78,3 +78,7 @@
 ## 16/12 04:05 UTC (01:05) — engenheiro (nuvem, sem Chrome): falhas 1365–1367
 - **PENDENTE STEFANY** (1365/1366/1367 XDACCC Rudinei): pedido do agente para a Stefany e aviso no WhatsApp dela (200), não é falha técnica.
 - Sem mudança de código. Depois das 21h → nada a cliente. Marcadas como vistas. Segue **FALTA PUBLICAR A NUVEM** (B564 + B566 + B567 + B569 + B573).
+
+## 16/12 04:36 UTC (01:36) — engenheiro (nuvem, sem Chrome): falha 1368
+- **Agente chamado de novo para caso já encerrado** (1368 0070 "NINGUÉM RESPONDEU" 01:29): mesma causa da B566 AG_ENC_AUTO (b0803cc), ainda fora do ar. C6 aguardando, nada pendente com o cliente.
+- Sem mudança de código. Depois das 21h → nada a cliente. Marcada como vista. Segue **FALTA PUBLICAR A NUVEM** (B564 + B566 + B567 + B569 + B573).
