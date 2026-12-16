@@ -82,3 +82,7 @@
 ## 16/12 04:36 UTC (01:36) — engenheiro (nuvem, sem Chrome): falha 1368
 - **Agente chamado de novo para caso já encerrado** (1368 0070 "NINGUÉM RESPONDEU" 01:29): mesma causa da B566 AG_ENC_AUTO (b0803cc), ainda fora do ar. C6 aguardando, nada pendente com o cliente.
 - Sem mudança de código. Depois das 21h → nada a cliente. Marcada como vista. Segue **FALTA PUBLICAR A NUVEM** (B564 + B566 + B567 + B569 + B573).
+
+## 16/12 05:07 UTC (02:07) — engenheiro (nuvem, sem Chrome): falha 1369
+- **Agente chamado de novo para caso já encerrado** (1369 6533 "NINGUÉM RESPONDEU" 01:39): mesma causa da B566 AG_ENC_AUTO (b0803cc), ainda fora do ar. Cancelamento FACTA segue PENDENTE STEFANY (agente não cancela); nada a responder à cliente.
+- Sem mudança de código. Depois das 21h → nada a cliente. Marcada como vista. Segue **FALTA PUBLICAR A NUVEM** (B564 + B566 + B567 + B569 + B573).
