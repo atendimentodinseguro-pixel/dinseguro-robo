@@ -2,7 +2,7 @@
 process.env.TZ = 'America/Sao_Paulo';
 import { DatabaseSync } from 'node:sqlite';
 import fs from 'node:fs';
-const src = fs.readFileSync(new URL('./worker.js', import.meta.url).pathname, 'utf8').replace('export default {', 'const WORKER8 = {') + '\nexport { WORKER8, etqMarca, etqLe, etqSombra, etqDepois, ETQ_ID, etqEtapaCorpo, etqVarre, zrApi };\n';
+const src = fs.readFileSync(new URL('./worker.js', import.meta.url).pathname, 'utf8').replace('export default {', 'const WORKER8 = {') + '\nexport { WORKER8, zrEnvia, etqMarca, etqLe, etqSombra, etqDepois, ETQ_ID, etqEtapaCorpo, etqVarre, zrApi };\n';
 fs.writeFileSync('/tmp/worker_etq_teste.mjs', src); const W = await import('/tmp/worker_etq_teste.mjs');
 let ok = 0, er = 0; const T = (n, c, i) => { if (c) ok++; else { er++; console.log('ERRO:', n, JSON.stringify(i === undefined ? '' : i).slice(0, 600)); } };
 function mundo(envx) { const db = new DatabaseSync(':memory:'); db.exec("CREATE TABLE kv (k TEXT PRIMARY KEY, v TEXT, exp INTEGER); CREATE TABLE falhas (t INTEGER, cat TEXT, linha TEXT); CREATE TABLE zj (fone TEXT PRIMARY KEY, chat TEXT, tCli INTEGER, st TEXT, t INTEGER, v TEXT); CREATE TABLE f2 (fone TEXT PRIMARY KEY, st TEXT, t INTEGER, v TEXT)");
@@ -16,7 +16,7 @@ const F = '5511900000077';
   const n0 = w.chamadas.length; await W.etqMarca(w.env, F, ['C'], [], 'de novo'); T('E02 já tem → não chama o Zap de novo', w.chamadas.length === n0);
   await W.etqDepois(w.env, F, 'Recebi! Já estou vendo quanto o seu benefício libera'); T('E03 "estou vendo" não tira a 00 C', (await W.etqLe(w.env, F)).includes('C'));
   await W.etqDepois(w.env, F, 'Fiz a simulação: R$ 1.000,00'); T('E04 resposta de verdade tira a 00 C', !(await W.etqLe(w.env, F)).includes('C')); }
-{ const w = mundo(); await W.etqMarca(w.env, F, ['T'], [], 'encerrada'); await W.etqSombra(w.env, F, 'Bom dia! Conseguiu ver a proposta?'); T('S01 com 00 T, mensagem automática → anota "teria bloqueado" (e não bloqueia)', /TERIA BLOQUEADO/.test(w.logs()), w.logs());
+{ const w = mundo(); await W.etqMarca(w.env, F, ['T'], [], 'encerrada'); await W.etqSombra(w.env, F, 'Bom dia! Conseguiu ver a proposta?'); T('S01 com 00 T, mensagem automática → BLOQUEADO e anotado', /00 T: BLOQUEADO/.test(w.logs()) && (await W.etqSombra(w.env, F, 'Oi, tudo bem?')) === true, w.logs());
   w.db.prepare("INSERT INTO zj VALUES (?, ?, ?, '', ?, '{}')").run(F, F, Date.now() - 60000, Date.now()); const w2 = mundo(); await W.etqMarca(w2.env, F, ['T'], [], 'enc'); w2.db.prepare("INSERT INTO zj VALUES (?, ?, ?, '', ?, '{}')").run(F, F, Date.now() - 60000, Date.now()); await W.etqSombra(w2.env, F, 'Respondendo sua dúvida'); T('S02 com 00 T mas o cliente acabou de escrever → é resposta, não anota', !/00 T: TERIA/.test(w2.logs()), w2.logs()); }
 { const w = mundo(); await W.etqSombra(w.env, F, 'Sandra, sua opinião é uma estrela guia para nós!'); T('S03 avaliação sem 01 G → anota', /01 G: avalia/.test(w.logs()), w.logs()); const w2 = mundo(); await W.etqMarca(w2.env, F, ['G'], [], 'pago'); await W.etqSombra(w2.env, F, 'sua opinião é uma estrela guia'); T('S04 com 01 G não anota', !/01 G: avalia/.test(w2.logs())); }
 { const w = mundo({ ETQ_MARCA: '0' }); await W.etqMarca(w.env, F, ['C'], [], 'x'); T('E05 ETQ_MARCA = 0 desliga', w.chamadas.length === 0); }
@@ -25,4 +25,6 @@ const F = '5511900000077';
   const w = mundo(); await W.zrApi(w.env, '/api/vincular_etiquetas', { chatId: F, labels_to_add: [P], labels_to_remove: [] }, { fone: F }); const b = (w.chamadas.find(x => /vincular/.test(x.u)) || {}).b || ''; T('P03 pela API do Zap: pôs 01 P e tirou 01 A', b.includes(P) && /labels_to_remove":\["6a43c011/.test(b), b); }
 { const w = mundo(); const ag = Date.now(); w.db.prepare("INSERT INTO f2 VALUES (?, 'feito', ?, ?)").run(F, ag, JSON.stringify({ sid: 'x', conv: 'a'.repeat(24), fEnvio: F, tLink: ag - 30 * 3600000 })); w.db.prepare("INSERT INTO f2 VALUES ('5511900000078', 'feito', ?, ?)").run(ag, JSON.stringify({ sid: 'bm:ABCDEFGHIJ1234567890', conv: 'bm:ABCDEFGHIJ1234567890', tLink: ag - 30 * 3600000 })); await W.etqVarre(w.env);
   T('L01 link há 30 h sem assinar → 00 L (Zap) e Botmaker fora', (await W.etqLe(w.env, F)).includes('L') && !(await W.etqLe(w.env, '5511900000078')).includes('L')); }
+{ const w = mundo({ ETQ_BLOQ: '0' }); await W.etqMarca(w.env, F, ['T'], [], 'enc'); const r = await W.etqSombra(w.env, F, 'Bom dia'); T('B01 ETQ_BLOQ = 0 → só anota, não bloqueia', r === false && /TERIA BLOQUEADO/.test(w.logs()), w.logs()); }
+{ const w = mundo(); await W.etqMarca(w.env, F, ['T'], [], 'enc'); const n0 = w.chamadas.length; const r = await W.zrEnvia(w.env, '50e4da12-0000-0000-0000-000000000000', F, 'Bom dia! Conseguiu ver a proposta?'); T('B02 envio do Zap para quem tem 00 T → não sai (travado)', r && r.travado === 1 && !w.chamadas.slice(n0).some(c => /whatsapp\/message/.test(c.u)), r); }
 console.log('teste_etq: ' + ok + ' certos · ' + er + ' errados');
