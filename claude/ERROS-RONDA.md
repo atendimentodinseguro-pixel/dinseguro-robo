@@ -226,3 +226,8 @@
 - **2023/2027 (1737)** agente acordado de novo depois de ENCERRAR: B566 fora do ar. Cliente recusou: nada a mandar.
 - **2017 (6196)** segundo banco sem link FACTA: trava certa. **2024 (9BU1W8)** mensagem saiu. **2028 (5573 Botmaker)** cliente perguntou a taxa de juros depois da oferta → com o agente da API.
 - Sem código novo. Segue **FALTA PUBLICAR A NUVEM** (B564 + B566 + B567 + B569 + B573) — precisa do Chrome do atendimento.
+
+## 16/12 17:25 UTC (14:25) — engenheiro (nuvem, sem Chrome): falhas 2029–2044
+- **Pedidos do agente em PENDENTE STEFANY** (13:56–14:14): QC7JP9 Elza Laurinda (nova), 6B0ACN Valter Luiz (novo, 2x), T356HN Cátia (2x), GIMNID Jorge Adriano, F2FSUY Helio, MW4NAK Cristiano. B551 avisou no WhatsApp da Stefany (web ✓ em T356HN e NL0GXC). Não é falha técnica.
+- **2038 (1737)** agente acordado de novo depois de ENCERRAR (14:07 "SEM RESPOSTA HÁ 257 MIN"): B566 fora do ar. Cliente recusou: nada a mandar.
+- Sem código novo. Marcadas como vistas (80 ids até 2044; conferido visto=1, mas a rota no ar ainda devolve as vistas = B567 fora). Segue **FALTA PUBLICAR A NUVEM** (B564 + B566 + B567 + B569 + B573) — precisa do Chrome do atendimento.
