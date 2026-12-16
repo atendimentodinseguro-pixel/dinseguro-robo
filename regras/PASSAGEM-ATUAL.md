@@ -789,3 +789,11 @@ Este chat ficou sem token e sem o Chrome. Tudo abaixo JÁ ESTÁ NO AR (conferido
 - Só funciona com a aba do C6 logada. Stefany 21:08: "sempre que necessário a nuvem pode clicar" (Entrar no C6 Autorizador).
 - Pago continua só pelo New Corban (não se sabe como a Esteira mostra pago). Não visto com cliente real. C6_FONTE = 0 desliga.
 - Base no ar antes: 1501432 (publicação da outra sessão depois da B574); depois: 1503258. AG_CONTA = 1 conferido.
+
+### B577 — PRONTA, NÃO publicada (15/12 21:3x) · commit dd2720e · hunks-b577.json (2, conferidos 1x no ar com 1504751) · teste_b577 5/5 · teste_f2 igual à base
+- portC6 (port.js + cópia no worker): contrato da FACTA/Pine/QI que cai na tabela Especial do C6 → a nuvem pede também o par Normal (se a ponderada não barra a Normal) e fica com o de maior comissão. PORT_C6_ESP_NORMAL = 0 desliga. Só com a lista PORT_C6_ESP_BANCOS (não 'todos'). Não visto com cliente real.
+
+### Comissões → nuvem todo dia (15/12 21:3x, Stefany "fazer um formato da nuvem ter acesso à comissão que se atualiza diariamente")
+- Causa: o kv com_port da nuvem era de 10/12 (a cópia no dinseguro-docs também parou em 10/12). Valores do C6 conferidos iguais aos de 15/12.
+- No computador: TechApi-Comissoes\nuvem_com\monta_nuvem.py (gera os docs de Portabilidade, Refin da Port e Refin a partir do último historico_csv e roda scripts\gera_com_nuvem.py → nuvem_com\nuvem\com_port.json). Testado 15/12 21:2x: coleta de 15/12 17:59.
+- Tarefa agendada "Coleta Tabela de Comissões TechApi" ganhou o PASSO 5c: roda o monta_nuvem.py, grava o JSON no D1 (kv com_port_novo) pela aba da Cloudflare e lê com_res; o resultado vai no Push. 1ª vez: 16/12 07:50.
