@@ -271,3 +271,11 @@
 - **2183 (1737)** agente acordado de novo depois de ENCERRAR: B566 fora do ar. Cliente recusou: nada a mandar.
 - **2172 (8929)** C6 gravada sem link da API (a nuvem olha por 2 h) → com o agente da API.
 - Sem código novo. Segue **FALTA PUBLICAR A NUVEM** (B564 + B566 + B567 + B569 + B573) e reabrir a aba fixa do Multicorban — precisam do Chrome do atendimento.
+
+## 16/12 19:56 UTC (16:56) — engenheiro (nuvem, sem Chrome): falhas 2191–2205
+- **PENDENTE STEFANY / pedidos do agente** (2191–2196, 2199, 2200, 2202, 2203): C1N06C Michelle, BLNQV8 Celio, 6B0ACN Valter, O999LS Maria Cabral, 6R4NTS Blani (2x), XVO6RG Mateus (2x). B551 avisou a Stefany (web ✓ O999LS). Não é falha técnica.
+- **2204/2205 (6KNMOP, PVV643)** marca de ENCERRADO: leitura do Botmaker deu 401 → não chamou o agente; a volta seguinte confere de novo. Mesmo 401 por conversa já conhecido (só tela/token do Botmaker).
+- **2201 (1737)** agente acordado de novo depois de ENCERRAR: B566 fora do ar. Cliente recusou: nada a mandar.
+- **2197 (6548)** "Esse valor entra quando?" depois da oferta → com o agente da API. **2198 (5JR4FX)** enviada ok.
+- Marcadas como vistas também 2126–2190 (já tratadas nas rodadas 15:25/15:55/16:26).
+- Sem código novo. Segue **FALTA PUBLICAR A NUVEM** (B564 + B566 + B567 + B569 + B573) e reabrir a aba fixa do Multicorban — precisam do Chrome do atendimento.
