@@ -44,3 +44,8 @@
 - **1310 Q056QB RETORNO_COMBINADO** (Botmaker): "prometeu conferir e avisar" às 13:57, chamado ao robô 3x sem resultado → a ronda parou de abrir. Sem Chrome/Botmaker não dá para responder, e já passou das 21h → Stefany vê amanhã cedo.
 - **PENDENTE STEFANY** (1304 Irismar, 1306 Elias/Francisco, 1307 Cristiano, 1308 ZR0000…, 1311 Valderi, 1312 Alessandra, 1313 Marlene): pedidos do agente para a Stefany, não é falha técnica.
 - Marcar como vista agora grava (1290–1298 aparecem com visto=1). Sem mudança de código nesta rodada.
+
+## 16/12 01:01 UTC (22:01) — engenheiro (nuvem, sem Chrome): falhas 1314–1326
+- **Agente chamado de novo para caso já encerrado** (1318/1322 0070 por "CLIENTE SEM RESPOSTA HÁ 363 MIN" e "NINGUÉM RESPONDEU"; 1324 9876 por "CLIENTE SEM RESPOSTA HÁ 627 MIN"; 1314 YQPWQR): mesma causa da B566 AG_ENC_AUTO (b0803cc). O main já olha a marca do /ag/enc nos 3 caminhos (rede, zelador, semresp do Zap); a B577/B578 foram publicadas como pedaços sobre a base no ar, **sem a B566** → loop continua. **FALTA PUBLICAR A NUVEM** (B564 + B566 + B567 + B569 + B573, lista em PASSAGEM-ATUAL).
+- **PENDENTE STEFANY** (1315/1317 Valderi, 1316/1320 Cristiano, 1319/1321/1325/1326 Marlene, 1323 Elias/Francisco): pedidos do agente para a Stefany, não é falha técnica. Atenção: a Marlene (TCKNOV) agora repete a cada 3–7 min (21:28→21:55, 5x), não mais a cada ~30 min — o agente está sendo chamado de novo para a mesma conversa e regrava o pedido. Sem log de quem chama (o /ag/falhas só traz o começo da linha) → ver no painel amanhã junto com a publicação.
+- Sem mudança de código. Depois das 21h → nada a cliente. Marcadas como vistas.
