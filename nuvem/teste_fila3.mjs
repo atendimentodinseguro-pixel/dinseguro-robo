@@ -1,0 +1,21 @@
+// Teste SEM ENVIO da FILA 3: o relógio dos pedidos manda cada pedido com passo para a fila (sem repetir em 2 min) e a tarefa trava o pedido. uso: node --no-warnings nuvem/teste_fila3.mjs
+process.env.TZ = 'America/Sao_Paulo';
+import { DatabaseSync } from 'node:sqlite';
+import fs from 'node:fs';
+const src = fs.readFileSync(new URL('./worker.js', import.meta.url).pathname, 'utf8').replace('export default {', 'const WORKER8 = {') + '\nexport { f2Relogio, f2UmFila, filaConsome };\n';
+fs.writeFileSync('/tmp/worker_fila3_teste.mjs', src); const W = await import('/tmp/worker_fila3_teste.mjs');
+let ok = 0, er = 0; const T = (n, c, i) => { if (c) ok++; else { er++; console.log('ERRO:', n, JSON.stringify(i === undefined ? '' : i).slice(0, 600)); } };
+function mundo(o) { const db = new DatabaseSync(':memory:'); db.exec('CREATE TABLE kv (k TEXT PRIMARY KEY, v TEXT, exp INTEGER); CREATE TABLE f2 (fone TEXT PRIMARY KEY, st TEXT, t INTEGER, v TEXT); CREATE TABLE falhas (t INTEGER, cat TEXT, linha TEXT)');
+  const env = Object.assign({ NC_TOKEN: 'x', F2_SEMROBO: '0', KV: { m: new Map(), async get(k) { return this.m.get(k) ?? null; }, async put(k, v) { this.m.set(k, v); }, async delete(k) { this.m.delete(k); } },
+    DB: { prepare(sql) { let a = []; const q = { bind(...x) { a = x; return q; }, async first() { try { return db.prepare(sql).get(...a) ?? null; } catch (e) { return null; } }, async run() { try { const r = db.prepare(sql).run(...a); return { meta: { changes: r.changes } }; } catch (e) { return { meta: { changes: 0 } }; } }, async all() { try { return { results: db.prepare(sql).all(...a) }; } catch (e) { return { results: [] }; } } }; return q; } } }, o.env || {});
+  env.FILA = { lotes: [], async sendBatch(L) { this.lotes.push(L); }, async send(b) { this.lotes.push([{ body: b }]); } }; if (o.semFila) delete env.FILA;
+  globalThis.fetch = async () => new Response(JSON.stringify({}), { status: 200, headers: { 'content-type': 'application/json' } });
+  const poe = (fone, st, t) => db.prepare('INSERT OR REPLACE INTO f2 (fone, st, t, v) VALUES (?, ?, ?, ?)').run(fone, st, t, JSON.stringify({ fone, st, cpf: '00000000191', nm: 'Cliente', teste: 1 }));
+  return { env, db, poe }; }
+{ const w = mundo({}); w.poe('5511900000077', 'link', Date.now() - 10 * 60000); w.poe('5511900000088', 'fim', Date.now() - 10 * 60000); await W.f2Relogio(w.env); const M = w.env.FILA.lotes.flat().filter(m => m.body.t === 'f2'); T('K01 pedido com passo vai para a fila; encerrado não', M.length === 1 && M[0].body.t === 'f2' && M[0].body.fone === '5511900000077', M);
+  await W.f2Relogio(w.env); T('K02 na volta seguinte não repete (2 min)', w.env.FILA.lotes.flat().filter(m => m.body.t === 'f2').length === 1, w.env.FILA.lotes.flat().length); }
+{ const w = mundo({}); w.poe('5511900000077', 'link', Date.now() - 10 * 60000); const n = await W.f2UmFila(w.env, { fone: '5511900000077', morto: 0, esp9: 600000 }); const r = w.db.prepare("SELECT st FROM f2 WHERE fone = '5511900000077'").get(); T('K03 a tarefa dá o passo do pedido (link preso → erro/agente)', n === 1 && r.st !== 'link', { n, st: r.st }); const lk = w.db.prepare("SELECT k FROM kv WHERE k LIKE 'f2lk:%'").all(); T('K04 a trava sai no fim', lk.length === 0, lk); }
+{ const w = mundo({}); w.poe('5511900000077', 'link', Date.now() - 10 * 60000); w.db.prepare("INSERT INTO kv (k, v, exp) VALUES ('f2lk:5511900000077', '1', ?)").run(Date.now() + 60000); const n = await W.f2UmFila(w.env, { fone: '5511900000077' }); T('K05 pedido travado por outra tarefa → não mexe', n === 0, n); }
+{ const w = mundo({ env: { F2_Q: '0' } }); w.poe('5511900000077', 'link', Date.now() - 10 * 60000); await W.f2Relogio(w.env); const r = w.db.prepare("SELECT st FROM f2 WHERE fone = '5511900000077'").get(); T('K06 F2_Q = 0 → relógio antigo dá o passo direto', w.env.FILA.lotes.flat().filter(m => m.body.t === 'f2').length === 0 && r.st !== 'link', { st: r.st }); }
+{ const w = mundo({}); let ack = 0, rt = 0; await W.filaConsome({ messages: [{ body: { t: 'f2', fone: '5511900000099' }, ack() { ack++; }, retry() { rt++; } }] }, w.env); T('K07 leitor da fila reconhece a tarefa do pedido', ack === 1 && rt === 0, { ack, rt }); }
+console.log('teste_fila3: ' + ok + ' certos · ' + er + ' errados');
