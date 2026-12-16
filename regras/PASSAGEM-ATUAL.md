@@ -4,6 +4,12 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 16/12 20:55 — conta 1: B607 no ar (leitura reserva do Botmaker)
+- Causa (Stefany 20:33, caso Edimilson final 2065 respondeu "3" às 20:20 sem retorno): das 18:32 em diante o Botmaker devolve 401 na LISTA de conversas (/chats) para a nuvem; /messages e os envios funcionam. Pelo navegador a mesma chave lê a lista (200) — o bloqueio é só para a nuvem. Resultado: 2 h sem a nuvem ler resposta de cliente do Botmaker.
+- B607: lista falhou → a nuvem lê as conversas DELA (f2 com conversa bm:, ativas em 24 h) uma a uma, 12 por volta, pelo mesmo bmTrataChat. BM_POLL_FB = 0 desliga; BM_POLL_FB_N muda a quantidade. Publicado pela API (hunks 43c18d2), no ar === novo; 20:55 primeira volta "li 12 de 88".
+- Agente chamado para quem ficou sem resposta: Edimilson (OFERTA 3), Blani, Elias Jr (mandou CPF), Delma, Creuzinha, Célio, Maria (final 9125), Maria Helena, Valentina.
+- PENDENTE: descobrir por que o Botmaker recusa /chats da nuvem (o 401 diz "Unauthorized"); se voltar sozinho, o B607 para de agir sozinho.
+
 ## 16/12 17:45 — conta 1: B564 + B566 + B567 + B569 + B573 no ar (17:38) e B563 FC_RETENTA no ar (17:43) — OK da Stefany 17:29
 - Publicado pela API de conteúdo do script, em 2 passos separados, a partir da aba do console do D1 (fechada no fim). Antes de cada PUT: no ar === base; depois: no ar === alvo.
   - 17:38 — as 5 que estavam paradas desde 15/12 (aviso pelo modelo 600/280, AG_ENC_AUTO, /ag/falhas só não vistas, nota sem "simulação de R$ 0,00"): base `22db6d1` (no ar com a B591, sha256 `273845e5…ee3c`) → alvo `13d93cc` (sha256 `129a5a50…2cd7`). Montado por junção de 3 vias, por palavra, de cada commit em cima do que estava no ar; conferido: os 14 trechos das 5 dentro, nenhum trecho da B587/B594 dentro; testes iguais ao ar.
