@@ -150,3 +150,9 @@
 - **Avisos no WhatsApp da Stefany (B551)**: vários deram 400 (não chegaram); B569 ainda fora do ar.
 - 1553 (8524, segundo banco Quali sem link FACTA): trava funcionou como manda a regra. 1595 (3136, cliente recusou aumento): encerrado pelo agente, ok. 1527 (3255 "Oi" após oferta): agente chamado pelo fluxo.
 - Marcadas como vistas todas. Segue **FALTA PUBLICAR A NUVEM** (B564 + B566 + B567 + B569 + B573).
+
+## 16/12 12:10 UTC (09:10) — engenheiro (nuvem, sem Chrome): falhas 1602–1672
+- **Botmaker HTTP 4xx (mesma causa de 05:20/08:18/08:48, continua)**: 08:48–09:09 o agente passou mais ~18 conversas para PENDENTE STEFANY ("Botmaker deu HTTP 4xx"): LZX138, LEYE4R, YL8VP8, F60WRS Valentina, TJYBGT Elias, WJT5I8, OXXM2N Joao, NDNG87, R75C88, CLK9D9 Paulo, 8CFMBQ Rosemeire, 9UM6F3 Vandir, 6KJPN3 Edson, KJ20B4 Edinilson (1822, "Preciso de menos"), 3U7OLS, B1L7Z1 Valmir, 283AX9 Patricia, YSF5SB. Conferido 09:10 pelo /ag/bm ler: KJ20B4 e OXXM2N leem; **3U7OLS volta SEM mensagens** (401 no /messages). Só tela/token do Botmaker resolve; sem Chrome. Nada mudado no código.
+- **Avisos à Stefany que NÃO chegaram (modelo deu 400)**: 3U7OLS, 8CFMBQ, B1L7Z1, F60WRS, YL8VP8, OXXM2N, D4GNN5, WJT5I8 — B569 (corte em 280) segue sem publicar.
+- 1611 (3136): encerrado pelo agente, ok.
+- Marcadas como vistas todas. Segue **FALTA PUBLICAR A NUVEM** (B564 + B566 + B567 + B569 + B573).
