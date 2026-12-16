@@ -4,6 +4,15 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 16/12 17:45 — conta 1: B564 + B566 + B567 + B569 + B573 no ar (17:38) e B563 FC_RETENTA no ar (17:43) — OK da Stefany 17:29
+- Publicado pela API de conteúdo do script, em 2 passos separados, a partir da aba do console do D1 (fechada no fim). Antes de cada PUT: no ar === base; depois: no ar === alvo.
+  - 17:38 — as 5 que estavam paradas desde 15/12 (aviso pelo modelo 600/280, AG_ENC_AUTO, /ag/falhas só não vistas, nota sem "simulação de R$ 0,00"): base `22db6d1` (no ar com a B591, sha256 `273845e5…ee3c`) → alvo `13d93cc` (sha256 `129a5a50…2cd7`). Montado por junção de 3 vias, por palavra, de cada commit em cima do que estava no ar; conferido: os 14 trechos das 5 dentro, nenhum trecho da B587/B594 dentro; testes iguais ao ar.
+  - 17:43 — B563 FC_RETENTA: base `13d93cc` → alvo `0bf83e3` (sha256 `d1719861…5a58`), os 8 pedaços de `tools/deploy/hunks-fc-retenta.json`. teste_f2 com o bloco B563 10/10.
+  - Os commits citados estão no ramo `deploy-1612-pendentes` (nuvem/worker.js de cada um = arquivo exato). **Volta:** PUT do worker.js do `13d93cc` (tira só a B563) ou `FC_RETENTA` = 0 nas variáveis.
+- O main agora tem a B563 (worker.js + bloco no teste_f2 + pedaços). **No main e ainda NÃO no ar: só B587 e B594** (chat da portabilidade).
+- Visto no ar depois das 5: o aviso que dava 400 no modelo saiu na versão curta ("400 … → curto 200", 2 casos às 17:38 e 17:41); nenhum erro de código nos primeiros minutos.
+- B563 ainda NÃO vista com cliente real: acompanhar os contadores `fc_retenta` e `fc_retenta_fim` (tabela cnt) e as linhas "FullConsig SEM RESPOSTA → a nuvem segura o pedido" no log f2.
+
 ## 16/12 16:5x — conta 1: ronda "resolva tudo"
 - Gerson (final 2299): fez o desbloqueio às 16:34 (protocolo do INSS); o agente ofereceu o bônus da troca do Itaú. Se ele responder SIM → troca do Itaú só depois de o 266 sair.
 - Patricia (final 6709, CPF 299.578.608-01): NUNCA deu o SIM; o pedido "ROBO digitar no Daycoval" feito sem aceite virou "aceitou" e chamava o agente de hora em hora. D1 f2 voltou para st 'sim' (backup no KV bkp_f2_5513997606709). Se ela der o SIM → Daycoval (C6 reprovou < 30 dias; FACTA proibida, invalidez 49 anos).
