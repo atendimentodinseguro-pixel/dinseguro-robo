@@ -837,6 +837,13 @@ Este chat ficou sem token e sem o Chrome. Tudo abaixo JÁ ESTÁ NO AR (conferido
 - No computador: TechApi-Comissoes\nuvem_com\monta_nuvem.py (gera os docs de Portabilidade, Refin da Port e Refin a partir do último historico_csv e roda scripts\gera_com_nuvem.py → nuvem_com\nuvem\com_port.json). Testado 15/12 21:2x: coleta de 15/12 17:59.
 - Tarefa agendada "Coleta Tabela de Comissões TechApi" ganhou o PASSO 5c: roda o monta_nuvem.py, grava o JSON no D1 (kv com_port_novo) pela aba da Cloudflare e lê com_res; o resultado vai no Push. 1ª vez: 16/12 07:50.
 
+### FILA 1 + B592 — PUBLICADAS 16/12 ~18:07 e ~18:22 (Stefany 18:02 "motivo da demora da nuvem?" · 18:12 "quero montar toda operação") · commits e2341c4 (B592) e 40020aa (FILA 1) · teste_fila1 7/7 · f2 1722/19 (igual à base)
+- B592: a fila das trocas pegava 40 trocas QUAISQUER (56 guardadas) e filtrava depois → a da cliente final 9870 (extrato lido 16:57) nunca andava. Agora filtra o estado antes do LIMIT, a mais antiga primeiro (`PORT_FILA_SQL = 0` volta).
+- FILA 1: cada troca esperando vira tarefa `{t:'port', cpf}` da fila `dinseguro-fila` (que já existia desde 08/12 para zelador/01D/evo); marca `portq:<cpf>` 4 min contra repetição; `portUmFila` com trava `portlk:<cpf>` 5 min. `PORT_Q = 0` volta ao relógio.
+- Consumidor da fila: `max_concurrency` = 5 (antes automático) — no primeiro rodízio a FACTA respondeu "Limite de requisições"; o paralelo precisa respeitar o ritmo dos bancos.
+- Resultado: as 10 trocas presas em "extrato" andaram em minutos. Cliente 9870: sem troca — Quali suspensa para invalidez; C6 Mercantil taxa 1,3498 fora do limite; C6 NBC só R$ 18,67 de comissão (< R$ 20). Agente chamado pela nuvem.
+- PRÓXIMAS FASES (Stefany quer "toda operação" na fila): 2) relógio dos pedidos f2 por cliente; 3) aumento/refin/follow-ups/agente/extratos; antes: recusa por limite de requisições (429/"Limite de requisições") tem que voltar para a fila com espera, não virar "erro".
+
 ### B591 — PUBLICADA 16/12 ~17:35 (Stefany 17:26 "porque não saiu o link?") · commit 1d67602 · hunks-b591.json (1) · teste_f2 1713/18
 - Caso (cliente final 7880, Botmaker): o pedido foi encerrado às 14:36 ("sem banco pela idade", cliente avisada no Zap), mas o agente do Botmaker lia o `parou` velho do robô ("o robô do Chrome não pegou o pedido") e prometeu link às 15:13 e 17:11.
 - Agora: pedido em `fim` com `fimMot`/`semBanco` → o agente recebe "pedido ENCERRADO: <motivo> → NÃO prometer link/proposta/prioridade". `F2_MOT_FIM = 0` desliga.
