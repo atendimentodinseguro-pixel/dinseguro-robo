@@ -159,6 +159,16 @@ const nossas = m => m.M.msgs.filter(x => x.autor !== 'usuario').map(x => x.mensa
 const bate = (m, ms) => m.db.prepare("INSERT OR REPLACE INTO kv (k, v, exp) VALUES ('batida_viva', ?, ?)").run(String(Date.now() - ms), Date.now() + 864e5);   /* batida exata do robô (D1) */ const H = h => { globalThis.__hBR = h; }; const hBR = 10; H(10);   // 10h = dentro do horário da flash; os cenários trocam a hora quando precisa
 const aceitos = m => m.fila().aceitos || [];
 
+{ console.log('B575 — cliente escreve por outra conversa/número do Zap: o pedido passa a sair por ela');
+  const pv = (fo, o = {}) => Object.assign({ st: 'feito', tSt: Date.now(), fone: fo, fEnvio: fo, sid: 'sidVelho', conv: 'b'.repeat(24), nm: 'Jose', nome: 'Jose Teste', cpf: '52998224725', banco: 'FACTA', lib: '10.000,00', parc: '226,64', link: 'https://facta.ly/x1', tLink: Date.now() - 3600000, tSim: Date.now() - 7200000 }, o);
+  { const m = mundo({}); await W.f2Poe(m.env, pv(FC)); await cli(m, FC, 'oi'); const r = await m.linha(FC); const P = r && JSON.parse(r.v);
+    T('B575 conversa nova do cliente vira a do pedido (sid e conv)', P && P.sid === 'sid1' && P.conv === 'a'.repeat(24), P && { sid: P.sid, conv: P.conv }); }
+  { const m = mundo({ env: { F2_SIDCONV: '0' } }); await W.f2Poe(m.env, pv(FC)); await cli(m, FC, 'oi'); const r = await m.linha(FC); const P = r && JSON.parse(r.v);
+    T('B575 F2_SIDCONV=0 mantém o de antes', P && P.sid === 'sidVelho' && P.conv === 'b'.repeat(24), P && { sid: P.sid, conv: P.conv }); }
+  { const m = mundo({}); await W.f2Poe(m.env, pv(FC, { sid: 'bm:ABCDEFGHIJKLMNOPQRST', conv: 'bm:ABCDEFGHIJKLMNOPQRST' })); await cli(m, FC, 'oi'); const r = await m.linha(FC); const P = r && JSON.parse(r.v);
+    T('B575 pedido do Botmaker não é trocado por aqui', !P || /^bm:/.test(String(P.sid)), P && { sid: P.sid, conv: P.conv }); }
+  { const W2 = fs.readFileSync(SRC, 'utf8'); T('B575 pedido refeito (f2Remonta) usa o departamento da conversa do agente', /if \(cz && String\(cz\._id \|\| ''\) === String\(conv \|\| ''\) && !\/\^bm:\/\.test\(sid\)/.test(W2)); } }
+
 { console.log('S1 — número de teste: CPF → simulação → "1" → digitação → link');
   const m = mundo({ env: { F3_DIGITA: 'teste' } }); await cli(m, FT, '529.982.247-25'); let r = await m.linha(FT); const n = nossas(m); if (!r) console.log('DEBUG', JSON.stringify([...m.kv.entries()].filter(([k]) => /^log:/.test(k))).slice(0, 1500));
   T('S1 simulação saiu', n.some(t => /Novo Crédito Disponível/.test(t) && /24\.940,79/.test(t) && /108x de \*R\$ 567,34/.test(t)), n.map(t => t.slice(0, 50)));
