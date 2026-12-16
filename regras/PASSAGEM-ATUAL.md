@@ -4,6 +4,12 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 16/12 16:40 — conta 1: COMPARAÇÃO NO AR × main de novo (só leitura, nada publicado)
+- No ar: 4.985 linhas, 1.531.616 caracteres, sha256 `abb51e82…b062` (bate com "B592 + B593 no ar"). Comparado com o main `37dc0a7` (5.000 linhas): 29 linhas do main não estão no ar e 14 do ar estão em versão anterior. **Nada no ar que não esteja no main.**
+- **No main e NÃO no ar (7):** as 5 de ontem continuam de fora — B564 (8bd4728), B566 (b0803cc), B567 (15eb914), B569 (61923ea), B573 (a92a034) — mais B587 (e39c1f4, régua da port: faltam 5 de 6 trechos) e B594 (b79b924, de 16:25). Das 36 mudanças da nuvem desde 15/12 11:44, 26 estão no ar.
+- **B563 FC_RETENTA** (ramo `fix-fc-retenta`): continua fora; os 8 pedaços encaixam 1 vez cada no código que está no ar e no main de agora.
+- Cuidado: quem publicar o main inteiro leva junto as 7 acima.
+
 ## 16/12 15:1x — conta 1: B592 + B593 no ar (pela API de conteúdo do script)
 - B592: f2PosAssNc — recusa depois da assinatura também em propostas digitadas fora da nuvem (robô/à mão), conferida pelo CPF no New Corban, refaz no próximo banco (F2_POSREC_NC=0 desliga). B593: "documento já pedido" (qualiDocVigia e c6Vigia) só conta pedido de FOTO do documento depois da assinatura (QDOC_JA_ESTRITO=0 desliga).
 - Publicado: base 1.526.063 → no ar 1.531.616 (tools/deploy/hunks-b592-b593.json, ff89bff), conferido no ar === novo. teste_f2 sem falha nova. ⚠ Numeração: B586–B591 são da outra sessão.
