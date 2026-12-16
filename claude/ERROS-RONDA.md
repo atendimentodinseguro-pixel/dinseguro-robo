@@ -113,3 +113,8 @@
 - **Agente chamado de novo para caso já encerrado** (1387 6533 "NINGUÉM RESPONDEU" 04:56): mesma causa da B566 AG_ENC_AUTO (b0803cc), ainda fora do ar. Cancelamento FACTA segue PENDENTE STEFANY (agente não cancela); última da cliente é só agradecimento → nada a responder.
 - **PENDENTE STEFANY** (1386/1388/1389 LZ4D4K Maria): pedido do agente para a Stefany e aviso no WhatsApp dela (200), não é falha técnica.
 - Sem mudança de código. Antes das 8h → nada a cliente. Marcadas como vistas. Segue **FALTA PUBLICAR A NUVEM** (B564 + B566 + B567 + B569 + B573).
+
+## 16/12 08:43 UTC (05:43) — engenheiro (nuvem, sem Chrome): falhas 1390–1414
+- **PENDENTE STEFANY** (1391–1414: NK48X8 Rosa, WJMC7M Zelia, CNV9RH Maria, PVTYP0 Marilda, 6KNMOP Iris, LZ4D4K Maria): pedidos do agente para a Stefany e avisos no WhatsApp dela (maioria 400 = não chegou; LZ4D4K 200). Não é falha técnica. LZ4D4K e 6KNMOP se repetem a cada ~5–30 min.
+- **1390 — 1345 (Botmaker) SEM MARGEM**: extrato lido antes de digitar deu margem R$ 0,00 (simulação era parcela R$ 35,80); o aviso ao cliente NÃO saiu. Antes das 8h → nada a cliente. **Deixada NÃO vista** para a rodada depois das 8h avisar o cliente pela regra de sem margem.
+- Sem mudança de código. Marcadas como vistas (79, menos a 1390). Segue **FALTA PUBLICAR A NUVEM** (B564 + B566 + B567 + B569 + B573).
