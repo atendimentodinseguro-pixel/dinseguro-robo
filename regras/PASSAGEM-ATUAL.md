@@ -807,6 +807,12 @@ Este chat ficou sem token e sem o Chrome. Tudo abaixo JÁ ESTÁ NO AR (conferido
 - No computador: TechApi-Comissoes\nuvem_com\monta_nuvem.py (gera os docs de Portabilidade, Refin da Port e Refin a partir do último historico_csv e roda scripts\gera_com_nuvem.py → nuvem_com\nuvem\com_port.json). Testado 15/12 21:2x: coleta de 15/12 17:59.
 - Tarefa agendada "Coleta Tabela de Comissões TechApi" ganhou o PASSO 5c: roda o monta_nuvem.py, grava o JSON no D1 (kv com_port_novo) pela aba da Cloudflare e lê com_res; o resultado vai no Push. 1ª vez: 16/12 07:50.
 
+### B588 — PUBLICADA 16/12 ~13:20 (Stefany 12:49 "que demora é essa… me fale porque e resolva") · commit f781a51 · hunks-b588.json (2) · teste_b588 8/8 · teste_f2 1708/18 (as 18 de antes)
+- Caso (cliente final 7880, 76 anos, espécie 42): aceitou R$ 6.247,75 em 96x na Quali. C6 e FACTA sem oferta pela idade; a Quali não tinha oferta em 48x e a nuvem caiu na tabela de 96x (644), que o banco recusa na digitação ("76 anos: máximo 48 meses"). Aconteceu ontem 19:33 e hoje 11:44; o pedido foi para "gente" e o agente disse "o link está saindo" sem existir proposta.
+- Agora: (1) a Quali só tenta a tabela de 96x quando a idade permite 96 meses (`f2Prazo`); desliga `Q96_IDADE = 0`. (2) Recusa da digitação pela IDADE → aviso do Daycoval à Stefany (B585, `f2DcyAviso`) com "A REFAZER em Nx" + agente com o motivo curto ("NÃO prometer link; valor muda pelo prazo da idade"); desliga `F2_IDADE_DCY = 0`.
+- Base no ar antes: 1.520.242; depois: 1.521.442, 45 bindings, conferido no ar === enviado.
+- Na hora: cliente avisada no Zap (valor muda, até 48 parcelas, refazendo no banco certo) + nota. Falta digitar no Daycoval pela tela (Stefany).
+
 ### B582 — PUBLICADA 16/12 ~10:47 (Stefany 10:45 "corrija na nuvem") · commit 649577a · hunks-b582.json (1) · teste_b582 4/4
 - Caso: a oferta das 07h tinha 2 partes (refin C6 + aumento Quali). O agente mandou "OFERTA TUDO" e a nuvem só tratou a troca/refin; o registro do aumento (tabela `aum`) ficou parado em `junto` e o aumento nunca foi digitado. Depois a nuvem ficou pedindo re-desbloqueio em vez de mandar a Parte 2.
 - Agora: em `f2OfertaAgente`, se a oferta tem item `aumento` e o `aum` está em `junto` → vira `combo` (se já vai junto na troca) ou chama `aumAceita` (digita e manda o link), passando a conta do cliente (`P.contaCli`). Qualquer outro estado entra no retorno ("o registro do aumento não está esperando"). Desliga: `OFERTA_AG_AUM = 0`.
