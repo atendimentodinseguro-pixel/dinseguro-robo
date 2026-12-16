@@ -32,3 +32,9 @@
 - **Abas do Chrome caídas** (1279 Multicorban, 1280 Zap Responder): computador do atendimento — Stefany.
 - **PENDENTE STEFANY** (Delma, Cristiano, Rosa, Francisco/Elias, Marlene, Maria Izabel, Airla, João Antonio, Ismeraldino, Pedro): pedidos do agente para a Stefany, não é falha técnica.
 - **⚠ Marcar como vista NÃO grava no ar**: POST /ag/falhas com {"vistas":[…]} responde "marcadas: 80", mas 60 s depois as mesmas falhas continuam com visto=0 (testado 2x, também com 2 ids). O main (agFalhas, worker.js:187) faz o UPDATE certo → o código no ar deve ser outro, ou o D1 não está gravando. Falta: conferir no painel D1 (Chrome) `SELECT visto FROM falhas WHERE id = 1289` e o código no ar. Enquanto isso, toda rodada do engenheiro vê as mesmas falhas.
+
+## 16/12 00:00 UTC (21:00) — engenheiro (nuvem, sem Chrome): falhas 1290–1298
+- **Agente chamado de novo para caso já encerrado** (1294 9876 "CLIENTE SEM RESPOSTA HÁ 562 MIN", 1297 6533 "NINGUÉM RESPONDEU", 1293 6533): mesma causa da B566 AG_ENC_AUTO (b0803cc), que continua só no main. **FALTA PUBLICAR A NUVEM** (B566 + B569 + B573). 1298 (4YNQIQ, "Ok" depois do encerramento) = cliente escreveu depois → chamada certa pela F2_ENC, não é loop.
+- **PENDENTE STEFANY** (1290 Rosa, 1292 Elias/Francisco, 1295 Donizete, 1296 Cristiano): pedidos do agente para a Stefany, não é falha técnica. Repetem a cada ~30 min enquanto ela não resolve.
+- **1291 zelador 5656**: toque aceito pela API do Zap mas não apareceu na conversa em 4 s (caso único). Busca pelo final no Zap não acha a conversa; já passou das 21h → nada proativo. Sem mudança de código.
+- Sem mudança de código nesta rodada. Marcadas como vistas.
