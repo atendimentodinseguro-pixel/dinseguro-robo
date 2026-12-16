@@ -135,3 +135,11 @@
 - **1426 — 1881 (Botmaker) C6 nº # gravada (R$ 1.344,22), mas sem link da API**: a nuvem continua olhando por 2 h e manda sozinha. Antes das 8h → nada a cliente. **Deixada NÃO vista**: se o link não aparecer, a rodada depois das 8h faz o pedido ao robô (tela do C6).
 - **1390 (1345 sem margem)** continua NÃO vista (aviso ao cliente depois das 8h).
 - Sem mudança de código. Marcadas como vistas 1425, 1427–1433. Segue **FALTA PUBLICAR A NUVEM** (B564 + B566 + B567 + B569 + B573).
+
+## 16/12 11:18 UTC (08:18) — engenheiro (nuvem, sem Chrome): falhas 1426, 1434–1471
+- **Botmaker 401 por conversa (causa principal)**: desde ~05:20 o agente passou ~20 clientes do Botmaker para PENDENTE STEFANY ("Botmaker deu HTTP 401" depois de 3 tentativas; 1441 anuência também 401). Conferido às 08:18 pelo /ag/bm ler 24 h: a maioria já lê, mas **8 conversas voltam SEM mensagens** mesmo com cliente escrevendo hoje (DBJRJV Roberta, DKHLVJ Fernando, F21YWA Patrícia 04:52, GXZ6YV Lavínia, J2QXRG Soraia, NFG41E Ivan, SZL99B Levi, T1KJLC Airton 08:04) → 401 só no /messages dessas conversas (mesmo padrão de 1232/1286). Só tela/token do Botmaker resolve; sem Chrome. Nada mudado no código.
+- **Avisos no WhatsApp da Stefany**: a maioria deu 400 (não chegou); B569 (reenvio curto) ainda fora do ar.
+- Clientes esperando resposta humana agora (já pedido à Stefany pelo agente): 4YNQIQ Donizete (pergunta do dinheiro após desbloqueio), O999LS Maria (mandou extratos, quer troco/port), JX1333 Ismeraldino, X0YRBP Adriana e WJZK0V Antônio (mandaram arquivo), 5NHQN6 Noeli, LZ4D4K Rose.
+- **1426 (1881 UCVZYY Jurandir) C6 sem link**: resolvido sozinho — link saiu às 07:31/08:12.
+- **1437/1438 aumento não saiu**: agente já chamado pelo fluxo. **1450 0070** encerrado de novo: B566, fora do ar.
+- Marcadas como vistas todas. Segue **FALTA PUBLICAR A NUVEM** (B564 + B566 + B567 + B569 + B573).
