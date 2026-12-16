@@ -4,6 +4,11 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 16/12 10:5x — conta 1: B581 TOQUE DO LINK CONFERIDO no ar
+- Stefany 09:23: o FOLLOW-UP DA MANHÃ mandou "a sua proposta continua pronta" + link a quem já tinha assinado/recebido (Jorge pago, Cleide paga, Marilene assinou Quali, Luciana com link cancelado). B581: `fupmLinkVivo` — o toque do link só sai se o New Corban provar que a proposta DAQUELE link ainda espera assinatura e o cliente não fechou outra nos últimos 45 dias; assinou/pago → nada; cancelado/sem CPF/sem prova → agente conferir; recusa/adiamento ("ano que vem"…) vale mesmo com resposta nossa depois (FUPM_RE_ADIA). FUPM_LINK_CONF=0 desliga.
+- O follow-up de 16/12 ficou pausado 09:30–10:53 (137 conversas) e foi liberado depois da publicação, já com a conferência.
+- Publicado por pedaços (tools/deploy/hunks-b581-link-conferido.json, b86d4cd) sobre 1.511.137 → no ar 1.516.017, conferido no ar === colado. teste_f2 sem falha nova. ⚠ ao renomear número com sed, não pegar o B577 da outra sessão (PORT).
+
 ## 15/12 21:2x — conta 1: B576 MENSAGEM PELA CONVERSA CERTA no ar · B570/B572 (só regra)
 - B576: cliente que escreve por outra conversa/número do Zap → o pedido da nuvem passa a ser dessa conversa (sid + conv + fEnvio) e as mensagens seguintes saem por ela; pedido refeito pelo agente (f2Remonta) usa o departamento da conversa em que o agente escreveu. F2_SIDCONV=0 desliga. Caso de origem (cliente final 8341): conversa viva no "Atendimento" e pedido preso ao "Atendimento 2" de conversa antiga → simulação, link e toque saíram pelo número 2 com a janela fechada (o Zap aceita e só depois marca TIME_TO_SEND_MESSAGE_EXPIRED; a nota dizia "enviada"). Resolvido à mão 21:01 (simulação + link FACTA 125318582 na conversa certa; sid corrigido no D1).
 - Publicado por pedaços (tools/deploy/hunks-b576-conversa-certa.json, 620835c) sobre 1.503.258 → no ar 1.504.751, conferido no ar === colado. teste_f2 1688·18 (as 18 de antes). ⚠ Numeração: B573/B574/B575 são da outra sessão.
