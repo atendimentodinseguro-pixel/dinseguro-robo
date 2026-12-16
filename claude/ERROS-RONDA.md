@@ -64,3 +64,8 @@
 ## 16/12 02:33 UTC (23:33) — engenheiro (nuvem, sem Chrome): falhas 1348–1349
 - **Agente chamado de novo para caso já encerrado** (1348 0070 "CLIENTE SEM RESPOSTA HÁ 460 MIN", 1349 6533 "NINGUÉM RESPONDEU"): mesma causa da B566 AG_ENC_AUTO (b0803cc), ainda fora do ar. **FALTA PUBLICAR A NUVEM** (B564 + B566 + B567 + B569 + B573).
 - Sem mudança de código. Depois das 21h → nada a cliente. Marcadas como vistas.
+
+## 16/12 03:04 UTC (00:04) — engenheiro (nuvem, sem Chrome): falhas 1350–1358
+- **Agente chamado de novo para caso já encerrado** (1354/1357 0070 "CLIENTE SEM RESPOSTA HÁ 493 MIN" e "NINGUÉM RESPONDEU"; 1358 5620 "NINGUÉM RESPONDEU"): mesma causa da B566 AG_ENC_AUTO (b0803cc), ainda fora do ar. **FALTA PUBLICAR A NUVEM** (B564 + B566 + B567 + B569 + B573).
+- **PENDENTE STEFANY** (1350/1351/1352 TJYBGT, 1353/1355/1356 XDACCC Rudinei): pedidos do agente para a Stefany e avisos no WhatsApp dela, não é falha técnica.
+- Sem mudança de código. Depois das 21h → nada a cliente. Marcadas como vistas.
