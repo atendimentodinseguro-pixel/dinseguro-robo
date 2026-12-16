@@ -60,3 +60,7 @@
 - **1344 C6 AUTORIZADOR DESLOGADO** (ronda parou depois de 3x): só tela — 1 clique real em Entrar na aba Autorizador Web do Chrome do atendimento. Stefany amanhã cedo.
 - **PENDENTE STEFANY** (1339 Carlos, 1340 Irismar, 1342 Rosa, 1343 Francisco/Elias): pedidos do agente para a Stefany, não é falha técnica.
 - Sem mudança de código. Depois das 21h → nada a cliente. Marcadas como vistas.
+
+## 16/12 02:33 UTC (23:33) — engenheiro (nuvem, sem Chrome): falhas 1348–1349
+- **Agente chamado de novo para caso já encerrado** (1348 0070 "CLIENTE SEM RESPOSTA HÁ 460 MIN", 1349 6533 "NINGUÉM RESPONDEU"): mesma causa da B566 AG_ENC_AUTO (b0803cc), ainda fora do ar. **FALTA PUBLICAR A NUVEM** (B564 + B566 + B567 + B569 + B573).
+- Sem mudança de código. Depois das 21h → nada a cliente. Marcadas como vistas.
