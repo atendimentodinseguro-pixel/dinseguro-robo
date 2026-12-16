@@ -885,3 +885,9 @@ Este chat ficou sem token e sem o Chrome. Tudo abaixo JÁ ESTÁ NO AR (conferido
 - Regra do agente (c1ca4f7, agente-zap-so-conectores.md): 429 ou qualquer 4xx/5xx do Botmaker = sleep 60 e repetir até 3x antes de PENDENTE STEFANY.
 - 10:52: das 14 conversas que estavam esperando, 9 já tinham resposta; 5 ainda esperando (LZ4D4K, NK48X8, 4YNQIQ, O999LS, CLK9D9). Chamar o agente pela tarefa agendada foi barrado pelo modo automático.
 - Falta achar QUEM faz rajada no Botmaker (começou 05:20, com o Chrome fechado → é a nuvem).
+
+## 16/12 18:3x — conta 1: B587 + B594 NO AR (OK da Stefany 17:30 e 18:30)
+- Publicadas juntas por cima do vivo (base 1.550.903 → 1.556.646), hunks tools/deploy/hunks-b587.json + hunks-b594.json (commit 6aad727), cada trecho achado 1 vez, sintaxe ok, AG_CONTA=1. Conferido: código no ar igual ao montado; bindings intactos.
+- O editor da Cloudflare travou 4 vezes (memória do Chrome), então a publicação foi pela API do painel, só o conteúdo do worker.js (mantém variáveis, segredos, D1 e filas). O script confere de novo que o vivo não mudou antes de enviar.
+- B587 (régua dos 5 dias úteis da portabilidade): RPT_PAG = 0 desliga. Ainda não visto com cliente real: os 2 casos C6 assinados que ficaram de fora devem entrar na régua na próxima rodada.
+- B594 (FACTA troca comum, um contrato por vez, onde C6/Quali não pegam): PORT_FACTA_COMUM = 0 e PORT_FACTA_SO_SOBRA = 0 desligam. Ainda não visto com cliente real pela nuvem.
