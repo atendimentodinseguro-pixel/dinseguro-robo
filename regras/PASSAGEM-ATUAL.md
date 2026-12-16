@@ -4,6 +4,11 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 16/12 15:1x — conta 1: B592 + B593 no ar (pela API de conteúdo do script)
+- B592: f2PosAssNc — recusa depois da assinatura também em propostas digitadas fora da nuvem (robô/à mão), conferida pelo CPF no New Corban, refaz no próximo banco (F2_POSREC_NC=0 desliga). B593: "documento já pedido" (qualiDocVigia e c6Vigia) só conta pedido de FOTO do documento depois da assinatura (QDOC_JA_ESTRITO=0 desliga).
+- Publicado: base 1.526.063 → no ar 1.531.616 (tools/deploy/hunks-b592-b593.json, ff89bff), conferido no ar === novo. teste_f2 sem falha nova. ⚠ Numeração: B586–B591 são da outra sessão.
+- Casos: Donizete (final 4809) na fila do agente para pedir/anexar o documento da Quali QUA0003554041; Valderi (final 6100) na fila do agente (sem retorno desde 15/12 21:42); Gerson (final 2299/CPF 014.377.728-97) recebeu às 15:1x cobrança do desbloqueio + bônus da troca do Itaú (perdida em 15/12) — se disser SIM, fazer a troca.
+
 ## 16/12 14:4x — conta 1: Chrome do atendimento lento → não usar o EDITOR da Cloudflare
 - Stefany 14:37 "porque está lento assim no Botmaker?" (cliente final 0279 respondeu "1" às 14:30 e o robô não andou). A nuvem não tinha pedido dele (é do robô do Chrome); o robô estava vivo (batida 1 min, papel só "atendimento"), mas o Chrome inteiro estava travando (as chamadas da conta 1 davam timeout de 45 s, abas dormindo). A aba do EDITOR da Cloudflare (Monaco com o worker de 1,5 MB) ficou aberta desde 12:30 com "alterações não salvas" e pesava no Chrome compartilhado → fechada às 14:4x.
 - Daqui pra frente: publicar pela API de conteúdo do script (PUT …/workers/scripts/dinseguro-zap/content, multipart metadata {main_module:"worker.js"} + worker.js application/javascript+module) a partir de uma aba leve do painel (ex.: console do D1), conferir no ar === novo e fechar a aba. Não abrir o editor da Cloudflare no Chrome do atendimento.
