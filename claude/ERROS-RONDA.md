@@ -263,3 +263,11 @@
 - **2131 (0304)** régua fase final: conteúdo padrão não saiu em 3 h → pontual, régua parou certo.
 - **2171** documento Quali QUA0003559819: robô falhou → agente chamado (segue da 2092).
 - Sem código novo. Segue **FALTA PUBLICAR A NUVEM** (B564 + B566 + B567 + B569 + B573) — precisa do Chrome do atendimento.
+
+## 16/12 19:26 UTC (16:26) — engenheiro (nuvem, sem Chrome): falhas 2172–2190
+- **PENDENTE STEFANY / pedidos do agente** (2173, 2176–2182, 2187, 2189, 2190): XVO6RG Mateus (2x), O999LS Maria Cabral (4x, uma URGENTE), F2FSUY Helio, 6KNMOP Irismar, H15IOM Aldereno, ZIEIOS Maria, 6R4NTS Blani Mota. Pedidos do agente para a Stefany; não é falha técnica.
+- **2175/2184/2188 (9125)** UM DONO SÓ: não refez o pedido porque o extrato de hoje mostra margem R$ 0 → trava certa; nada a digitar.
+- **2174/2185/2186 (7676)** agente pediu SEGUNDO BANCO sem link FACTA sem assinar → trava certa (mesmo caso da 6196).
+- **2183 (1737)** agente acordado de novo depois de ENCERRAR: B566 fora do ar. Cliente recusou: nada a mandar.
+- **2172 (8929)** C6 gravada sem link da API (a nuvem olha por 2 h) → com o agente da API.
+- Sem código novo. Segue **FALTA PUBLICAR A NUVEM** (B564 + B566 + B567 + B569 + B573) e reabrir a aba fixa do Multicorban — precisam do Chrome do atendimento.
