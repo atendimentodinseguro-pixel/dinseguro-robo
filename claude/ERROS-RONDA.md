@@ -231,3 +231,10 @@
 - **Pedidos do agente em PENDENTE STEFANY** (13:56–14:14): QC7JP9 Elza Laurinda (nova), 6B0ACN Valter Luiz (novo, 2x), T356HN Cátia (2x), GIMNID Jorge Adriano, F2FSUY Helio, MW4NAK Cristiano. B551 avisou no WhatsApp da Stefany (web ✓ em T356HN e NL0GXC). Não é falha técnica.
 - **2038 (1737)** agente acordado de novo depois de ENCERRAR (14:07 "SEM RESPOSTA HÁ 257 MIN"): B566 fora do ar. Cliente recusou: nada a mandar.
 - Sem código novo. Marcadas como vistas (80 ids até 2044; conferido visto=1, mas a rota no ar ainda devolve as vistas = B567 fora). Segue **FALTA PUBLICAR A NUVEM** (B564 + B566 + B567 + B569 + B573) — precisa do Chrome do atendimento.
+
+## 16/12 17:55 UTC (14:55) — engenheiro (nuvem, sem Chrome): falhas 2045–2070
+- **Pedidos do agente em PENDENTE STEFANY** (14:36–14:53): TJYBGT Francisco (2x; aviso web sem confirmação → modelo 200), BLNQV8 Celio, KM2R3K Francisca, T356HN Cátia, 6B0ACN Valter Luiz, MW4NAK Cristiano (URGENTE). B551 avisou no WhatsApp da Stefany. Não é falha técnica.
+- **2050/2061 (6533)** e **2053 (1737)** agente acordado de novo depois de ENCERRAR: B566 fora do ar. 6533 = cancelamento FACTA pendente com a Stefany; 1737 recusou. Nada a mandar.
+- **2045 (1776), 2065 (2870), 2066 (5615)** Botmaker PAROU depois da oferta ("3", "5000.00", "consigo um valor maior") → com o agente da API.
+- **2064 (5353)** flash pela nuvem não lido (http 200, code 0): pontual, mesmo padrão da 1919.
+- Sem código novo. Segue **FALTA PUBLICAR A NUVEM** (B564 + B566 + B567 + B569 + B573) — precisa do Chrome do atendimento.
