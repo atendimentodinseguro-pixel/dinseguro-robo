@@ -828,6 +828,11 @@ Este chat ficou sem token e sem o Chrome. Tudo abaixo JÁ ESTÁ NO AR (conferido
 - No computador: TechApi-Comissoes\nuvem_com\monta_nuvem.py (gera os docs de Portabilidade, Refin da Port e Refin a partir do último historico_csv e roda scripts\gera_com_nuvem.py → nuvem_com\nuvem\com_port.json). Testado 15/12 21:2x: coleta de 15/12 17:59.
 - Tarefa agendada "Coleta Tabela de Comissões TechApi" ganhou o PASSO 5c: roda o monta_nuvem.py, grava o JSON no D1 (kv com_port_novo) pela aba da Cloudflare e lê com_res; o resultado vai no Push. 1ª vez: 16/12 07:50.
 
+### B591 — PUBLICADA 16/12 ~17:35 (Stefany 17:26 "porque não saiu o link?") · commit 1d67602 · hunks-b591.json (1) · teste_f2 1713/18
+- Caso (cliente final 7880, Botmaker): o pedido foi encerrado às 14:36 ("sem banco pela idade", cliente avisada no Zap), mas o agente do Botmaker lia o `parou` velho do robô ("o robô do Chrome não pegou o pedido") e prometeu link às 15:13 e 17:11.
+- Agora: pedido em `fim` com `fimMot`/`semBanco` → o agente recebe "pedido ENCERRADO: <motivo> → NÃO prometer link/proposta/prioridade". `F2_MOT_FIM = 0` desliga.
+- No ar: 1.531.616 → 1.532.194, 45 bindings, conferido no ar === enviado.
+
 ### B589 — PUBLICADA 16/12 ~15:00 (Stefany 14:32 "caso mandar extrato e vier diferente do que a gente fez, tem que ajustar") · commit 12928e6 · hunks-b589.json (8) · teste_b589 10/10 · aum 87/2 e f2 1708/18 (iguais à base)
 - Caso (cliente final 7696, pensão por morte em COTA): aumento Quali de parcela R$ 42 feito pela renda da consulta (R$ 1.621); o extrato mostrou base R$ 578,29. A nuvem/agente reviram só o empréstimo e disseram que o aumento "continua de pé".
 - Agora: `aumCalc` — base do extrato abaixo do mínimo com a consulta no mínimo = cota → conta pela cota (sobe na proporção do mínimo); parcela do aumento abaixo de R$ 20 → não faz (`AUM_COTA`, `AUM_PMIN`). `aumReconfere` — todo extrato lido (pedido, PDF do cliente no Zap, extrato do desbloqueio) refaz o aumento: diferente sem proposta → atualiza/tira a oferta + agente; com proposta → aviso à Stefany + agente, sem cancelar (`AUM_RECONF = 0` desliga).
