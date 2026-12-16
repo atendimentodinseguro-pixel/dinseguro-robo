@@ -939,3 +939,8 @@ Este chat ficou sem token e sem o Chrome. Tudo abaixo JÁ ESTÁ NO AR (conferido
 - 00 S (com a Stefany) fica MANUAL: o agente da API escreve com o mesmo usuário "Stefany Monara", então a nuvem não sabe distinguir.
 - ⚠️ ATENÇÃO, outra sessão: o commit do B595 (portUmFila, PORT_RL_AVISO) está no git mas NÃO estava no ar às 20:33 — o hunk do 00 X foi aplicado no portUmFila do ar (âncora `await portJobs(portDeps(env), [j]);`). Quem for publicar o B595 precisa partir do código do ar.
 - Conferido no ar 20:30: 10 conversas com 00 L, 1 com 00 R, 3 com 00 E; sombra ainda vazia. teste_etq 14/0; teste_f2 igual à base.
+
+## 16/12 20:45 — TRAVA DE VERDADE LIGADA (ETQ_BLOQ, Stefany 20:32 "ok") · commit 698d12f
+- zrEnvia (Zap): conversa com 00 T e cliente sem escrever nos últimos 30 min → a mensagem NÃO sai (volta `{ok:false, travado:1}`) e fica no log:sombra "00 T: BLOQUEADO". Resposta a quem escreveu continua saindo.
+- Avaliação/depoimento ("estrela guia", "deixe sua avaliação", depoimento) só sai com 01 G; sem 01 G a nuvem confere na hora no New Corban (ncTem1559 … paid) — pago → põe 01 G e deixa sair; não pago → BLOQUEADO.
+- Contadores trava_T / trava_G. ETQ_BLOQ = 0 volta ao modo leitura (só anota). Conferido no ar: sem erro, batida e registros normais. teste_etq 16/0, teste_f2 igual à base.
