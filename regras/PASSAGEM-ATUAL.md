@@ -837,6 +837,12 @@ Este chat ficou sem token e sem o Chrome. Tudo abaixo JÁ ESTÁ NO AR (conferido
 - No computador: TechApi-Comissoes\nuvem_com\monta_nuvem.py (gera os docs de Portabilidade, Refin da Port e Refin a partir do último historico_csv e roda scripts\gera_com_nuvem.py → nuvem_com\nuvem\com_port.json). Testado 15/12 21:2x: coleta de 15/12 17:59.
 - Tarefa agendada "Coleta Tabela de Comissões TechApi" ganhou o PASSO 5c: roda o monta_nuvem.py, grava o JSON no D1 (kv com_port_novo) pela aba da Cloudflare e lê com_res; o resultado vai no Push. 1ª vez: 16/12 07:50.
 
+### FILA 2 e FILA 3 — PUBLICADAS 16/12 ~18:40 e ~19:05 · commits d58f5fb (FILA 2) e 24dd54a (FILA 3) · teste_fila1 8/8 · teste_fila3 7/7 · f2 igual à base
+- FILA 2: troca com recusa por LIMITE DE REQUISIÇÕES do banco volta ao estado de antes e a fila tenta de novo em 1 min (até 8x), em vez de virar erro. `PORT_RL = 0` desliga.
+- FILA 3: o laço do relógio dos pedidos (`f2Relogio`) virou `f2Passo(env, row, o)` (o corpo do laço, sem mudança de regra). Com `env.FILA`, cada pedido com passo vira tarefa `{t:'f2', fone, morto, esp9}`; marca `f2q:<fone>` 2 min contra repetição; `f2UmFila` trava `f2lk:<fone>` 3 min; a busca sobe de LIMIT 20 para 200. `F2_Q = 0` volta ao relógio antigo (laço com `f2Passo`).
+- Conferido no ar: pedidos andando pela fila, sem erro do relógio, nenhuma trava presa.
+- FALTA (fase seguinte): aumento (aumRelogio), refin (refinFila), toques da oferta, follow-up da manhã, varreduras do agente e extratos — hoje ainda no relógio de 1 min.
+
 ### FILA 1 + B592 — PUBLICADAS 16/12 ~18:07 e ~18:22 (Stefany 18:02 "motivo da demora da nuvem?" · 18:12 "quero montar toda operação") · commits e2341c4 (B592) e 40020aa (FILA 1) · teste_fila1 7/7 · f2 1722/19 (igual à base)
 - B592: a fila das trocas pegava 40 trocas QUAISQUER (56 guardadas) e filtrava depois → a da cliente final 9870 (extrato lido 16:57) nunca andava. Agora filtra o estado antes do LIMIT, a mais antiga primeiro (`PORT_FILA_SQL = 0` volta).
 - FILA 1: cada troca esperando vira tarefa `{t:'port', cpf}` da fila `dinseguro-fila` (que já existia desde 08/12 para zelador/01D/evo); marca `portq:<cpf>` 4 min contra repetição; `portUmFila` com trava `portlk:<cpf>` 5 min. `PORT_Q = 0` volta ao relógio.
