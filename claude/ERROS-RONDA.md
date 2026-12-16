@@ -175,3 +175,10 @@
 - **1883 (9610 Nelson) pedido ao robô "digitar na FACTA"**: robô pegou e não respondeu em 22 min → bola voltou ao agente pelo fluxo. Sem Chrome aqui.
 - 1872/1877/1879 (1035 segundo banco Quali sem link FACTA): trava certa pela regra. 1866–1881 (9125 sem margem, extrato 07:42): só informativo. 1820/1828/1854 (1737), 1886 (0070), 1887 (9876): encerrados pelo agente, B566 fora do ar.
 - Marcadas como vistas todas. Segue **FALTA PUBLICAR A NUVEM** (B564 + B566 + B567 + B569 + B573 + B582).
+
+## 16/12 13:50 UTC (10:50) — engenheiro (nuvem, sem Chrome): falhas 1888–1903
+- **Botmaker HTTP 4xx/429 (mesma causa desde 05:20, continua)**: 10:26–10:48 mais pedidos do agente em PENDENTE STEFANY (OXXM2N Joao, F2MIA8 Suvanei, TJYBGT Francisco Elias 2x, ZIEIOS Maria). Correção no código (B582), **nuvem ainda não publicada**. Sem Chrome. Nada mudado no código.
+- **Robô do Chrome parado ~20 min em pedidos do agente**: 1896 (1921 Willian, "digitar no D") e 1898 (5055 Elizangela, refin C6 + port). Bola voltou ao agente pelo fluxo. Sem Chrome aqui: conferir a aba do robô.
+- 1892/1894 (1921 segundo banco Quali sem link FACTA): trava certa pela regra. 1899/1901 (9125/1221 sem margem): só informativo. 1888 (3783 FACTA 108x→96x): nuvem já refez. 1889/1893 (1737), 1890 (0070): encerrados pelo agente.
+- 1900 (6533): cliente pediu cancelamento da FACTA # → **PENDENTE STEFANY** (engenheiro nunca cancela).
+- Marcadas como vistas 1888–1903. Segue **FALTA PUBLICAR A NUVEM** (B564 + B566 + B567 + B569 + B573 + B582).
