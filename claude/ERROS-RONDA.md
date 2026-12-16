@@ -129,3 +129,9 @@
 ## 16/12 09:46 UTC (06:46) — engenheiro (nuvem, sem Chrome): falha 1420
 - **1420 — 6533 chamado de novo para caso já encerrado** ("CLIENTE SEM RESPOSTA HÁ 699 MIN" 06:27, rede semresp do Zap): mesma causa da B566 AG_ENC_AUTO (já no código, ainda fora do ar). Cancelamento FACTA segue PENDENTE STEFANY; nada a responder à cliente (última msg "Obgada"); antes das 8h → nada a cliente.
 - Sem mudança de código. Marcada como vista 1420. Segue **FALTA PUBLICAR A NUVEM** (B564 + B566 + B567 + B569 + B573).
+
+## 16/12 10:47 UTC (07:47) — engenheiro (nuvem, sem Chrome): falhas 1425–1433
+- **PENDENTE STEFANY** (1425, 1427–1433: 4YNQIQ Donizete, UCVZYY Jurandir): são pedidos do agente para a Stefany. Os avisos no WhatsApp dela deram 400 (não chegaram) — a correção B569, que manda de novo mais curto, ainda está fora do ar. Não é falha nova.
+- **1426 — 1881 (Botmaker) C6 nº # gravada (R$ 1.344,22), mas sem link da API**: a nuvem continua olhando por 2 h e manda sozinha. Antes das 8h → nada a cliente. **Deixada NÃO vista**: se o link não aparecer, a rodada depois das 8h faz o pedido ao robô (tela do C6).
+- **1390 (1345 sem margem)** continua NÃO vista (aviso ao cliente depois das 8h).
+- Sem mudança de código. Marcadas como vistas 1425, 1427–1433. Segue **FALTA PUBLICAR A NUVEM** (B564 + B566 + B567 + B569 + B573).
