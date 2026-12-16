@@ -161,3 +161,9 @@
 - **Botmaker HTTP 4xx (mesma causa, continua)**: 09:10–09:19 mais conversas em PENDENTE STEFANY: KJ20B4 Edinilson (de novo), F60WRS, S8CRQW (nova), NK48X8 (nova), YL8VP8 Marcia, X0YRBP (nova), YSF5SB JOAO. Só tela/token do Botmaker resolve; sem Chrome. Nada mudado no código.
 - 1625–1672 ainda apareciam como não vistas (marcação da rodada 09:10 não pegou); marcadas agora todas e conferido `visto:1`.
 - Segue **FALTA PUBLICAR A NUVEM** (B564 + B566 + B567 + B569 + B573).
+
+## 16/12 12:50 UTC (09:50) — engenheiro (nuvem, sem Chrome): falhas 1696–1777
+- **Botmaker HTTP 4xx (mesma causa desde 05:20, continua)**: 09:20–09:49 mais ~45 pedidos do agente em PENDENTE STEFANY ("Botmaker deu HTTP 4xx / 401 / segue"): NRAGEV Val, B1L7Z1 Valmir, CEHIFF Sandra, R75C88 Julio, TD07BT, O999LS, GJK3CA Cristiane, JLZBPN Esequiel, B5FLHT Alvaro, KJ20B4 Edinilson, LEYE4R Rosana, NDNG87 Jurandir, ZIEIOS, SMXTU0, NK48X8, YL8VP8 Marcia, OXXM2N Joao, 4YNQIQ Donizete, YSF5SB Joao, FCLDUI Maria, TJYBGT, PGDI9A Marilene, PVV643, T356HN Cátia, S8CRQW, WJT5I8 Laudicer, JX1333 Ismeraldino, XDACCC Rudinei. Só tela/token do Botmaker resolve; sem Chrome. Nada mudado no código.
+- **1718/1719 (7676) REFIN C6 pela API**: "Esta operação já foi enviada com dados diferentes" (mesma idempotency_key de uma digitação anterior) → nuvem mandou aviso neutro ao cliente. Pode já existir proposta desse refin no C6: conferir no New Corban antes de refazer (não achei a conversa no Zap pelo final 7676; deve ser Botmaker). Nada digitado.
+- A rota publicada ainda lista também as já vistas (B567 sem publicar) — marcação funciona (conferido `visto:1`). Marcadas todas.
+- Segue **FALTA PUBLICAR A NUVEM** (B564 + B566 + B567 + B569 + B573).
