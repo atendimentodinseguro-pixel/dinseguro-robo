@@ -246,3 +246,10 @@
 - **2085 (8579)** "Mas como faco pra receber" depois da simulação → com o agente da API.
 - **2092** documento Quali QUA0003559819: Botmaker não leu a conversa; a nuvem tenta de novo a cada 2 min (aviso).
 - Sem código novo.
+
+## 16/12 18:25 UTC (15:25) — engenheiro (nuvem, sem Chrome): falhas 2093–2128
+- **Aviso da Stefany pelo modelo deu 400 de novo** (2100/2101 3U7OLS, 2115/2118 6B0ACN): mesma causa da rodada 15:10 — B569 ainda NÃO está no ar. **FALTA PUBLICAR A NUVEM** (B564 + B566 + B567 + B569 + B573) — precisa do Chrome do atendimento.
+- **PENDENTE STEFANY parados / pedidos do agente** (2093, 2095–2098, 2102–2105, 2108–2112, 2116–2117, 2119–2122, 2124–2128): T356HN Cátia, ZIEIOS, BPLUCY Valdeci (agente pediu DESCONSIDERAR em 2106), C1N06C Michelle Senna, KM2R3K Francisca, 6B0ACN, XG342T. B551 avisou no WhatsApp da Stefany. Não é falha técnica.
+- **2094/2107 (1737), 2113 (BPLUCY), 2114 (GEE4UY)** agente acordado depois de ENCERRAR: B566 fora do ar. Nada a mandar.
+- **2099 (8929)** "Oiiiiiiii" depois da simulação e **2123 (5353)** C6 nº # gravada sem link da API (a nuvem olha por 2 h) → com o agente da API.
+- Sem código novo.
