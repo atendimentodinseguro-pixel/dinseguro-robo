@@ -149,7 +149,7 @@ const o = (w, e) => ({ fone: e.chatId, fEnvio: e.chatId, sid: e.sessionId, conv:
 { // E6: chave desligada / só teste
   const w = mundo({ env: { CLT_ON: '0' } }); const e = Object.assign(w.ev('Oi'), { chatId: '5531900000556' }); const r = await W.cltTrata(w.env, e, o(w, e));
   T('E6 CLT_ON = 0 desliga', r === false && w.M.msgs.length === 0, r);
-  const w2 = mundo({ env: { CLT_ON: '' } }); const e2 = Object.assign(w2.ev('Oi'), { chatId: '5531900000557' }); const r2 = await W.cltTrata(w2.env, e2, o(w2, e2));
+  const w2 = mundo({ env: { CLT_ON: '', INSS_CLT_PADRAO: '0' } }); const e2 = Object.assign(w2.ev('Oi'), { chatId: '5531900000557' }); const r2 = await W.cltTrata(w2.env, e2, o(w2, e2));
   T('E6 sem a chave: só número de teste', r2 === false, r2);
 }
 { // E7: FACTA esperando autorização com margem → espera antes do C6
@@ -399,7 +399,8 @@ const presOk = presPolitica;
   const D2 = W.cltDecide({ presencabank: I(presPolitica), facta: I(factaFone) }, HOJE);
   T('SV2 sem informação de vínculo continua indo ao C6 (C08 igual)', D2.acao === 'c6', D2);
   const mkX = (fone, cpf) => { const L = []; return { fone, fEnvio: fone, sid: 'sess', conv: 'c'.repeat(24), nome: 'Silvia', cpf, ag: Date.now(), E: {}, L: async t => L.push(t), manda: async () => true, _L: L }; };
-  let w = mundo({ labels: [], ex: { 'presencabank-clt': presMatInativa, 'facta-clt': factaSemVinc }, env: { CLT_ON: '', INSS_CLT_FONES: '5531900000001' } });
+  let w = mundo({ labels: [], ex: { 'presencabank-clt': presMatInativa, 'facta-clt': factaSemVinc }, env: { CLT_ON: '', INSS_CLT_PADRAO: '0', INSS_CLT_FONES: '5531900000001' } });
+  T('IC0 B602: sem a variável INSS_CLT o INSS→CLT vale para TODOS', W.inssCltLigado({ CLT_ON: '1' }, '5531999999999') && !W.inssCltLigado({ CLT_ON: '1', INSS_CLT: '0' }, '5531999999999'));
   T('IC1 chave: telefone da lista INSS_CLT_FONES liga · outro telefone não', W.inssCltLigado(w.env, '5531900000001') && !W.inssCltLigado(w.env, '5531999999999'));
   let x = mkX('5531999999999', '11144477735'); let r = await W.cltDoInss(w.env, x);
   T('IC2 telefone fora da lista → não entra (segue o 07 normal)', r === false && w.M.sims.length === 0);
