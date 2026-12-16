@@ -38,3 +38,9 @@
 - **PENDENTE STEFANY** (1290 Rosa, 1292 Elias/Francisco, 1295 Donizete, 1296 Cristiano): pedidos do agente para a Stefany, não é falha técnica. Repetem a cada ~30 min enquanto ela não resolve.
 - **1291 zelador 5656**: toque aceito pela API do Zap mas não apareceu na conversa em 4 s (caso único). Busca pelo final no Zap não acha a conversa; já passou das 21h → nada proativo. Sem mudança de código.
 - Sem mudança de código nesta rodada. Marcadas como vistas.
+
+## 16/12 00:30 UTC (21:30) — engenheiro (nuvem, sem Chrome): falhas 1304–1313
+- **Agente chamado de novo para caso já encerrado** (1309 9876 pela 5ª vez, 1305 5620 — os dois por "NINGUÉM RESPONDEU" da rede): mesma causa da B566 AG_ENC_AUTO (b0803cc). O código do main já olha a marca do /ag/enc na rede (encDepois 'REDE DE SEGURANÇA') → o que está no ar não tem a B566. **FALTA PUBLICAR A NUVEM** (B566 + B569 + B573 + B577).
+- **1310 Q056QB RETORNO_COMBINADO** (Botmaker): "prometeu conferir e avisar" às 13:57, chamado ao robô 3x sem resultado → a ronda parou de abrir. Sem Chrome/Botmaker não dá para responder, e já passou das 21h → Stefany vê amanhã cedo.
+- **PENDENTE STEFANY** (1304 Irismar, 1306 Elias/Francisco, 1307 Cristiano, 1308 ZR0000…, 1311 Valderi, 1312 Alessandra, 1313 Marlene): pedidos do agente para a Stefany, não é falha técnica.
+- Marcar como vista agora grava (1290–1298 aparecem com visto=1). Sem mudança de código nesta rodada.
