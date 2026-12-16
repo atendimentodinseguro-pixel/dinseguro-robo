@@ -777,3 +777,10 @@ Este chat ficou sem token e sem o Chrome. Tudo abaixo JÁ ESTÁ NO AR (conferido
 - `CLT_SEMVINC` (padrão ligado, vale para todo o CLT): FACTA `bank.no_active_employment` = sem carteira → decisão 'sem' (não manda a selfie do C6). 0 desliga.
 - Testes: teste_clt 115 · 0 (9 novos SV/IC); teste_f2 sem falha nova (S36 usa INSS_CLT=0).
 - Pendente: ligar para todos (`INSS_CLT=1`) depois do 1º caso real; a nota "PEDIDO À NUVEM" só é lida até 20 min depois de uma chamada do agente (o teste da Silvia não rodou por isso; o encerramento dela foi feito à mão às 21:01).
+
+### B575 — PUBLICADA 15/12 21:2x (Stefany "sim") · commit 832b03f · hunks-b575.json (4) · teste_b575 6/6
+- Evolução (evoUm) do C6: a situação da Esteira do C6 Autorizador (lt 'C6 Autorizador', últimos 3 dias, sem o nome) entra como mais um retorno; vale o mais novo pela data. Caso real C6 refin de 15/12: New Corban parado desde 11:12 e o cliente estava em anuência.
+- ltC6: proposta do C6 que MUDA na Esteira para fase de ação → fila 'evoc6' (acha a proposta no NC pelo nº do C6) → evoUm na hora.
+- Só funciona com a aba do C6 logada. Stefany 21:08: "sempre que necessário a nuvem pode clicar" (Entrar no C6 Autorizador).
+- Pago continua só pelo New Corban (não se sabe como a Esteira mostra pago). Não visto com cliente real. C6_FONTE = 0 desliga.
+- Base no ar antes: 1501432 (publicação da outra sessão depois da B574); depois: 1503258. AG_CONTA = 1 conferido.
