@@ -770,3 +770,10 @@ Este chat ficou sem token e sem o Chrome. Tudo abaixo JÁ ESTÁ NO AR (conferido
 - Agora `anuAutoBm`: lê de novo em 5 s; se ainda falhar, registra e devolve -1 → a evolução libera a próxima volta (5 min) para tentar de novo, até 12 vezes (`anutry_<id>`); só então vai para a ordem ao robô.
 - "Já mandado" = só a IMAGEM/VÍDEO da anuência (KDRIR/6QPZA). Se só o texto saiu (últimas 6 h), manda só imagem + vídeo, sem repetir o texto.
 - Teste: nuvem/teste_anubm.mjs (4/4).
+
+## 15/12/2026 20:55 — PUBLICADO: INSS sem benefício → CLT antes do 07 + FACTA sem vínculo não manda C6 (chat IA DE ATENDIMENTO)
+- Stefany 15/12 20:33/20:39/20:53 ("sim"). Commit main `bcf98fb`; pares `nuvem/pairs-inss-clt.json` no branch deploy-tag-aum (`eb5092f`). Aplicado em cima do ar que já tinha o B574 (outra sessão publicou no meio; refeito). No ar: SHA `6815f08b9f0b42b9…`, 4916 linhas, 45 bindings (+ `INSS_CLT_FONES`), CLT_DIG = teste.
+- `cltDoInss` (no f1Roda, antes do desfecho do não localizado): CPF válido sem benefício do INSS → fluxo CLT (etiqueta CLT, card cons, consulta Presença + FACTA). Sem crédito CLT → retorno F1_SEM_BEN + etiqueta 07 + card 07 + fecha (sem oferta do FGTS). Chave `INSS_CLT`: vazio = números de teste + `INSS_CLT_FONES` · 1 = todos · 0 desliga. `INSS_CLT_07=0` volta ao texto do CLT. Só Zap.
+- `CLT_SEMVINC` (padrão ligado, vale para todo o CLT): FACTA `bank.no_active_employment` = sem carteira → decisão 'sem' (não manda a selfie do C6). 0 desliga.
+- Testes: teste_clt 115 · 0 (9 novos SV/IC); teste_f2 sem falha nova (S36 usa INSS_CLT=0).
+- Pendente: ligar para todos (`INSS_CLT=1`) depois do 1º caso real; a nota "PEDIDO À NUVEM" só é lida até 20 min depois de uma chamada do agente (o teste da Silvia não rodou por isso; o encerramento dela foi feito à mão às 21:01).
