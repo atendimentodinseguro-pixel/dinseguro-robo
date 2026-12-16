@@ -54,3 +54,9 @@
 - **Agente chamado de novo para caso já encerrado** (1328/1330 0070 por "CLIENTE SEM RESPOSTA HÁ 396 MIN" e "NINGUÉM RESPONDEU"; 1335 6533 por "NINGUÉM RESPONDEU"): mesma causa da B566 AG_ENC_AUTO (b0803cc), ainda fora do ar. **FALTA PUBLICAR A NUVEM** (B564 + B566 + B567 + B569 + B573). 1329 MW4NAK = encerramento normal (retorno combinado 16/12 cedo: links das 2 trocas do Mercantil, PENDENTE STEFANY).
 - **PENDENTE STEFANY** (1327 Cristiano, 1331/1336/1337 Elias/Francisco, 1332 Maria Zelia, 1333/1334 Rosa, 1338 Carlos): pedidos do agente para a Stefany, não é falha técnica.
 - Sem mudança de código. Depois das 21h → nada a cliente. Marcadas como vistas (conferido: 0 não vistas).
+
+## 16/12 02:03 UTC (23:03) — engenheiro (nuvem, sem Chrome): falhas 1339–1347
+- **Agente chamado de novo para caso já encerrado** (1341/1346 0070, 1347 9876 "CLIENTE SEM RESPOSTA HÁ 693 MIN", 1345 6533): mesma causa da B566 AG_ENC_AUTO (b0803cc), ainda fora do ar. **FALTA PUBLICAR A NUVEM** (B564 + B566 + B567 + B569 + B573).
+- **1344 C6 AUTORIZADOR DESLOGADO** (ronda parou depois de 3x): só tela — 1 clique real em Entrar na aba Autorizador Web do Chrome do atendimento. Stefany amanhã cedo.
+- **PENDENTE STEFANY** (1339 Carlos, 1340 Irismar, 1342 Rosa, 1343 Francisco/Elias): pedidos do agente para a Stefany, não é falha técnica.
+- Sem mudança de código. Depois das 21h → nada a cliente. Marcadas como vistas.
