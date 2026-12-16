@@ -238,3 +238,11 @@
 - **2045 (1776), 2065 (2870), 2066 (5615)** Botmaker PAROU depois da oferta ("3", "5000.00", "consigo um valor maior") → com o agente da API.
 - **2064 (5353)** flash pela nuvem não lido (http 200, code 0): pontual, mesmo padrão da 1919.
 - Sem código novo. Segue **FALTA PUBLICAR A NUVEM** (B564 + B566 + B567 + B569 + B573) — precisa do Chrome do atendimento.
+
+## 16/12 18:10 UTC (15:10) — engenheiro (nuvem, sem Chrome): falhas 2071–2092
+- **Aviso da Stefany pelo modelo deu 400** (2072, 2074, 2076, 2083, 2087, 2089 — BLNQV8, KM2R3K, T356HN, TJYBGT, 6B0ACN, MW4NAK): o web não confirmou em 7 min e o modelo voltou 400. Não aparece a linha "curto …" → a nova tentativa com 280 (B569) ainda NÃO está no ar. Causa já corrigida no código; **FALTA PUBLICAR A NUVEM** (B564 + B566 + B567 + B569 + B573) — precisa do Chrome do atendimento.
+- **PENDENTE STEFANY parados** (2077–2080, 2084, 2090, 2091): 6B0ACN Valter Luiz, MW4NAK Cristiano (URGENTE), 3U7OLS Clenoir. Pedidos do agente para a Stefany; não é falha técnica.
+- **2081 (5615)** FACTA cancelou: prazo maior que a extinção do benefício → regra B446 (pedir extrato de empréstimo para saber a data de extinção) — com o agente da API.
+- **2085 (8579)** "Mas como faco pra receber" depois da simulação → com o agente da API.
+- **2092** documento Quali QUA0003559819: Botmaker não leu a conversa; a nuvem tenta de novo a cada 2 min (aviso).
+- Sem código novo.
