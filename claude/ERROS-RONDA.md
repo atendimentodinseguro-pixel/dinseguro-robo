@@ -200,3 +200,9 @@
 - **Agente acordado de novo depois de ENCERRAR**: 1737 (1924, 1932: "CLIENTE SEM RESPOSTA"/"NINGUÉM RESPONDEU" às 11:26 e 11:32) e 7252 (1935/1936: "FOLLOW-UP DA MANHÃ" às 11:37 com caso encerrado desde 15/12 18:08). Mesmo padrão de 9IUJ2G/SCS69Q (14/12): o caminho do sem-resposta e do follow-up da manhã não olha a marca de encerrado. Nada a fazer com os clientes (recusaram; 7252 pediu para não receber mais mensagens). **Falta:** fazer semresp/follow-up da manhã respeitar o encerrado do agente.
 - 1943 (GEE4UY) encerrado: concorrência, recusou. 1938/1927 (6196) aumento sem assinar / "maior valor fica em quanto" → agente. 1926 (9181) link C6 # não enviado → nuvem manda sozinha (REP_LINK).
 - Marcadas como vistas 1923–1943.
+
+## 16/12 15:10 UTC (12:10) — engenheiro (nuvem, sem Chrome): falhas 1944–1947
+- **1945/1946 (1737) agente acordado de novo depois de ENCERRAR** ("CLIENTE SEM RESPOSTA HÁ 128 MIN" 11:58, "NINGUÉM RESPONDEU" 12:04): o código do main já barra isso (encDepois no semRespVarre/rede — B566 AG_ENC_AUTO), mas **não está no ar**: a publicação de 10:54 levou só os pedaços da B581/B582 (hunks), e a rota /ag/falhas no ar ainda devolve as já vistas (`visto:1`) = B567 também fora. Ou seja, **B564 + B566 + B567 + B569 + B573 seguem SEM PUBLICAR** (a nota de 11:21 "nuvem já publicada" valia só para B581/B582). Cliente recusou ("agora não é o momento"): nada a mandar.
+- 1944 (7451 Botmaker): cliente sem resposta à simulação C6; a nuvem achou proposta C6 # paga no New Corban e não digitou (certo) → agente confere.
+- 1947 (NK48X8 Rosa Maria): pedido do agente à Stefany (PENDENTE STEFANY), não falha técnica.
+- Sem mudança de código. Marcadas como vistas 1944–1947. **FALTA PUBLICAR A NUVEM** (B564 + B566 + B567 + B569 + B573) — precisa do Chrome do atendimento.
