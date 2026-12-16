@@ -4,6 +4,11 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 15/12 21:2x — conta 1: B576 MENSAGEM PELA CONVERSA CERTA no ar · B570/B572 (só regra)
+- B576: cliente que escreve por outra conversa/número do Zap → o pedido da nuvem passa a ser dessa conversa (sid + conv + fEnvio) e as mensagens seguintes saem por ela; pedido refeito pelo agente (f2Remonta) usa o departamento da conversa em que o agente escreveu. F2_SIDCONV=0 desliga. Caso de origem (cliente final 8341): conversa viva no "Atendimento" e pedido preso ao "Atendimento 2" de conversa antiga → simulação, link e toque saíram pelo número 2 com a janela fechada (o Zap aceita e só depois marca TIME_TO_SEND_MESSAGE_EXPIRED; a nota dizia "enviada"). Resolvido à mão 21:01 (simulação + link FACTA 125318582 na conversa certa; sid corrigido no D1).
+- Publicado por pedaços (tools/deploy/hunks-b576-conversa-certa.json, 620835c) sobre 1.503.258 → no ar 1.504.751, conferido no ar === colado. teste_f2 1688·18 (as 18 de antes). ⚠ Numeração: B573/B574/B575 são da outra sessão.
+- B570 (desbloqueio só vale até a tela final, não a da agência) e B572 ("AGUARDA DESBLOQ" no New Corban = proposta assinada → mandar ao desbloqueio, sem conferência de tela) estão só nas regras do agente.
+
 ## 15/12 21:00 — conta 1: COMPARAÇÃO NO AR × main (só leitura, nada publicado)
 - Baixei o código no ar (`content/v2`, 4.916 linhas, sha256 `6815f08b…da34`) e comparei linha a linha com o main `93d4ea4` (4.924 linhas). A diferença são 13 linhas do main que não estão no ar e 5 linhas do ar em versão anterior. **Nada no ar que não esteja no main.**
 - **No main e NÃO no ar (5 mudanças):** B564 (8bd4728, aviso pelo modelo corta em 600) · B566 (b0803cc, AG_ENC_AUTO) · B567 (15eb914, /ag/falhas só não vistas) · B569 (61923ea, aviso 400 → tenta com 280) · B573 (a92a034, nota do F2 sem "simulação de R$ 0,00"). Publicar o main inteiro agora = exatamente essas 5.
