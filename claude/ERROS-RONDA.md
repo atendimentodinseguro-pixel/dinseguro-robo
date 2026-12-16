@@ -38,3 +38,8 @@
 - **PENDENTE STEFANY** (1290 Rosa, 1292 Elias/Francisco, 1295 Donizete, 1296 Cristiano): pedidos do agente para a Stefany, não é falha técnica. Repetem a cada ~30 min enquanto ela não resolve.
 - **1291 zelador 5656**: toque aceito pela API do Zap mas não apareceu na conversa em 4 s (caso único). Busca pelo final no Zap não acha a conversa; já passou das 21h → nada proativo. Sem mudança de código.
 - Sem mudança de código nesta rodada. Marcadas como vistas.
+
+## 16/12 00:10 UTC (21:10) — engenheiro (nuvem, sem Chrome): falhas 1299–1301
+- **1299 PVV643 e 1301 0070**: agente chamado de novo em caso já encerrado ("8.15 resultado não chegou", "CLIENTE SEM RESPOSTA HÁ 330 MIN"). Mesma causa da B566 AG_ENC_AUTO, ainda só no main. **FALTA PUBLICAR A NUVEM** (B566 + B569 + B573 + B575).
+- **1300 Rosa Maria (NK48X8)**: PENDENTE STEFANY repetido, não é falha técnica.
+- Sem mudança de código. Marcadas como vistas (agora a marcação grava: 1290–1298 já aparecem com visto=1).
