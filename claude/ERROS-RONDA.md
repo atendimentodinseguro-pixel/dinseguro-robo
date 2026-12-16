@@ -191,3 +191,12 @@
 - 1909 (3341) cliente perguntou "é portabilidade?" → agente. 1914 (3365) link FACTA # não enviado → nuvem manda sozinha (REP_LINK).
 - 1916/1918 (1035/3810) segundo banco Quali sem link FACTA: trava certa pela regra. 1906/1910 (1737): encerrado pelo agente.
 - Marcadas como vistas 1904–1922.
+
+## 16/12 14:51 UTC (11:51) — engenheiro (nuvem, sem Chrome): falhas 1923–1943
+- Nada novo de código publicado nesta rodada (sem Chrome = sem publicar).
+- **Pedidos do agente em PENDENTE STEFANY** (9 linhas, 11:22–11:45): T356HN Cátia 3x, MW4NAK Cristiano, 8PP24D Elizangela, NK48X8 Rosa, ZIEIOS Maria, B1L7Z1 Valmir, NL0GXC Maria Izabel. Pedidos à Stefany, não falha técnica.
+- **1941 (7880) Qualibank recusou: 76 anos com prazo 96x (máx. 48x; contrato tem que acabar antes dos 81).** f2Prazo(76) já dá 48, mas a digitação na Quali foi em 96x (tabela de 96x da Quali não olha a idade). Caso já foi ao agente (PAROU). **Falta:** na digitação/simulação da Quali, limitar o prazo por f2Prazo(idade) como na FACTA (sem regra nova: é a regra do próprio banco). 1928/1939 do mesmo cliente: oferta só da margem e resposta "Eu estou achando" → agente.
+- 1929/1928 (8579/7880) "vão para )": só o registro cortado em 80 letras (worker.js:1180); o aviso inteiro é "vão para a troca". Cosmético.
+- **Agente acordado de novo depois de ENCERRAR**: 1737 (1924, 1932: "CLIENTE SEM RESPOSTA"/"NINGUÉM RESPONDEU" às 11:26 e 11:32) e 7252 (1935/1936: "FOLLOW-UP DA MANHÃ" às 11:37 com caso encerrado desde 15/12 18:08). Mesmo padrão de 9IUJ2G/SCS69Q (14/12): o caminho do sem-resposta e do follow-up da manhã não olha a marca de encerrado. Nada a fazer com os clientes (recusaram; 7252 pediu para não receber mais mensagens). **Falta:** fazer semresp/follow-up da manhã respeitar o encerrado do agente.
+- 1943 (GEE4UY) encerrado: concorrência, recusou. 1938/1927 (6196) aumento sem assinar / "maior valor fica em quanto" → agente. 1926 (9181) link C6 # não enviado → nuvem manda sozinha (REP_LINK).
+- Marcadas como vistas 1923–1943.
