@@ -213,3 +213,9 @@
 - **Pedidos do agente em PENDENTE STEFANY** (12:10–12:52): NK48X8 Rosa, T356HN Cátia, MW4NAK Cristiano, F2FSUY (retorno combinado), NL0GXC Maria Izabel, ZIEIOS Maria (2x). A nuvem já avisou no WhatsApp da Stefany (B551). Não é falha técnica.
 - 1982 (3638) AJUSTAR DADOS não feito: consulta de agora sem margem → agente responde pela regra. 1956/1984 (0304) segundo banco Quali sem link FACTA: trava certa. 1978 (1683) extrato antigo (regra 83) → agente pede novo.
 - **Quali 96x para 76 anos (1941, 7880)** segue sem correção no código: precisa limitar o prazo da Quali por f2Prazo(idade) na digitação; não mexi (sem Chrome para publicar e testar).
+
+## 16/12 16:24 UTC (13:24) — engenheiro (nuvem, sem Chrome): falhas 1989–2016
+- **Pedidos do agente em PENDENTE STEFANY** (12:52–13:05): XG342T Silvia Ines (nova), MW4NAK Cristiano, T356HN Cátia, ZIEIOS Maria/Angela, NL0GXC Maria Izabel. B551 avisou no WhatsApp da Stefany, mas o aviso web não confirmou em 7 min e o modelo deu **400** em XG342T, MW4NAK (2x, duplicado) e T356HN — esses avisos provavelmente NÃO chegaram. Mesma causa B569 (sem publicar).
+- **2003 (9528 Botmaker) C6 nº # gravada (R$ 6.272,78) sem link no Zap** → nuvem manda sozinha (REP_LINK, olha por 2 h); se não sair, link pela tela do C6 (agente/robô). Sem Chrome aqui.
+- **1998 (1737) agente acordado de novo depois de ENCERRAR** (13:02 "SEM RESPOSTA HÁ 192 MIN"): B566 continua fora do ar. Cliente recusou: nada a mandar.
+- Sem mudança de código. Marcadas como vistas 1989–2016. Segue **FALTA PUBLICAR A NUVEM** (B564 + B566 + B567 + B569 + B573) — precisa do Chrome do atendimento.
