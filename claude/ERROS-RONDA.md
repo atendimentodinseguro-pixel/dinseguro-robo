@@ -253,3 +253,13 @@
 - **2094/2107 (1737), 2113 (BPLUCY), 2114 (GEE4UY)** agente acordado depois de ENCERRAR: B566 fora do ar. Nada a mandar.
 - **2099 (8929)** "Oiiiiiiii" depois da simulação e **2123 (5353)** C6 nº # gravada sem link da API (a nuvem olha por 2 h) → com o agente da API.
 - Sem código novo.
+
+## 16/12 18:55 UTC (15:55) — engenheiro (nuvem, sem Chrome): falhas 2129–2171
+- **2169 MULTICORBAN: aba fixa fechada ou deslogada** (chamado repetido 3x em 12 h; a Ronda parou de abrir para ele). Só existe em tela → precisa reabrir/logar a aba fixa do Multicorban no Chrome do atendimento.
+- **Aviso da Stefany pelo modelo deu 400** (2129/2130 T356HN): B569 ainda fora do ar.
+- **PENDENTE STEFANY parados / pedidos do agente** (2132–2167 menos os itens abaixo): KM2R3K Francisca, C1N06C Michelle Senna, XVO6RG Mateus (2x + complemento), TJYBGT Francisco Elias, F2FSUY Helio, BPLUCY, XG342T, ZIEIOS. B551 avisou no WhatsApp da Stefany (web ✓ na maioria). Não é falha técnica.
+- **2168/2170 (1737)** agente acordado de novo depois de ENCERRAR ("SEM RESPOSTA HÁ 353 MIN" 15:43, "NINGUÉM RESPONDEU" 15:49): B566 fora do ar. Cliente recusou: nada a mandar.
+- **2140 (5221)** aceitou FACTA R$ 3.009,12 mas o New Corban diz sem margem; **2145 (8579)** 76 anos, máx 48x, sem oferta (Stefany avisada B588); **2156 (2314)** perguntou a taxa de juros depois da oferta → com o agente da API (Botmaker; sem conector aqui).
+- **2131 (0304)** régua fase final: conteúdo padrão não saiu em 3 h → pontual, régua parou certo.
+- **2171** documento Quali QUA0003559819: robô falhou → agente chamado (segue da 2092).
+- Sem código novo. Segue **FALTA PUBLICAR A NUVEM** (B564 + B566 + B567 + B569 + B573) — precisa do Chrome do atendimento.
