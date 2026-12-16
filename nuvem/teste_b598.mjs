@@ -2,8 +2,8 @@
 process.env.TZ = 'America/Sao_Paulo';
 import { DatabaseSync } from 'node:sqlite';
 import fs from 'node:fs';
-const src = fs.readFileSync(new URL('./worker.js', import.meta.url).pathname, 'utf8').replace('export default {', 'const WORKER8 = {') + '\nexport { WORKER8, fcReConfere, zrSidDe };\n';
-fs.writeFileSync('/tmp/worker_b598_teste.mjs', src); const W = await import('/tmp/worker_b593_teste.mjs');
+const src = fs.readFileSync(new URL('./worker.js', import.meta.url).pathname, 'utf8').replace('export default {', 'const WORKER8 = {') + '\nexport { WORKER8, fcReConfere, zrSidDe, avWebVarre };\n';
+fs.writeFileSync('/tmp/worker_b598b_teste.mjs', src); const W = await import('/tmp/worker_b598b_teste.mjs');
 let ok = 0, er = 0; const T = (n, c, i) => { if (c) ok++; else { er++; console.log('ERRO:', n, JSON.stringify(i === undefined ? '' : i).slice(0, 600)); } };
 function mundo(msgs, envx) { const db = new DatabaseSync(':memory:'); db.exec('CREATE TABLE kv (k TEXT PRIMARY KEY, v TEXT, exp INTEGER); CREATE TABLE f2 (fone TEXT PRIMARY KEY, st TEXT, t INTEGER, v TEXT); CREATE TABLE falhas (t INTEGER, cat TEXT, linha TEXT)');
   const env = Object.assign({ ZR_API_KEY: 'x', KV: { m: new Map(), async get(k) { return this.m.get(k) ?? null; }, async put(k, v) { this.m.set(k, v); }, async delete(k) { this.m.delete(k); } },
@@ -23,4 +23,7 @@ T('S03 department.id', W.zrSidDe({ department: { id: 'd-2' } }) === 'd-2');
 const s = fs.readFileSync(new URL('./worker.js', import.meta.url).pathname, 'utf8');
 T('G01 guarda o CPF antes da consulta e apaga quando termina', /g88 = await fcReGuarda\(env, ev, fone/.test(s) && /if \(g88 && !x88\.fcFalhou\)/.test(s));
 T('Z01 encerramento: 10 por volta', /\(\+env\.ZJ_POR \|\| 10\)/.test(s));
+{ const w = mundo([]); const ag2 = Date.now(); w.db.prepare("INSERT INTO kv (k, v, exp) VALUES ('batida_viva', ?, ?)").run(String(ag2 - 60000), ag2 + 3600000); w.db.prepare("INSERT INTO kv (k, v, exp) VALUES ('av_web', ?, ?)").run(JSON.stringify([{ h: 'AVN_x1', t: ag2 - 20 * 60000, titulo: 'Teste A', detalhe: 'd' }]), ag2 + 3600000); await W.avWebVarre(w.env, [], []); const fic = JSON.parse(w.db.prepare("SELECT v FROM kv WHERE k = 'av_web'").get().v); T('A01 computador ligado e sem confirmação → aviso fica no WhatsApp Web (sem modelo pago)', fic.length === 1 && !w.chamadas.some(u => /whatsapp\/message/.test(u)), { fic, ch: w.chamadas }); }
+{ const w = mundo([]); const ag2 = Date.now(); w.db.prepare("INSERT INTO kv (k, v, exp) VALUES ('batida_viva', ?, ?)").run(String(ag2 - 30 * 60000), ag2 + 3600000); w.db.prepare("INSERT INTO kv (k, v, exp) VALUES ('av_web', ?, ?)").run(JSON.stringify([{ h: 'AVN_x2', t: ag2 - 20 * 60000, titulo: 'Teste B', detalhe: 'd' }]), ag2 + 3600000); await W.avWebVarre(w.env, [], []); T('A02 computador desligado → vai pelo modelo', w.chamadas.some(u => /whatsapp\/message/.test(u)), w.chamadas); }
+T('B600 trava do sem margem deixa passar a volta da garantia/agente', /\(x\.fcRe \|\| x\.agenteCpf\) && String\(env\.SEMM_REFAZ/.test(s));
 console.log('teste_b598: ' + ok + ' certos · ' + er + ' errados');
