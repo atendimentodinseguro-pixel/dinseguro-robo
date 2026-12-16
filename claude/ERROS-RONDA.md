@@ -125,3 +125,7 @@
 - **1417 — PENDENTE STEFANY** (LZ4D4K Maria): pedido do agente para a Stefany, não é falha técnica.
 - **1390 (1345 sem margem)** continua NÃO vista: antes das 8h → nada a cliente; rodada depois das 8h avisa.
 - Sem mudança de código. Marcadas como vistas 1415–1417. Segue **FALTA PUBLICAR A NUVEM** (B564 + B566 + B567 + B569 + B573).
+
+## 16/12 09:46 UTC (06:46) — engenheiro (nuvem, sem Chrome): falha 1420
+- **1420 — 6533 chamado de novo para caso já encerrado** ("CLIENTE SEM RESPOSTA HÁ 699 MIN" 06:27, rede semresp do Zap): mesma causa da B566 AG_ENC_AUTO (já no código, ainda fora do ar). Cancelamento FACTA segue PENDENTE STEFANY; nada a responder à cliente (última msg "Obgada"); antes das 8h → nada a cliente.
+- Sem mudança de código. Marcada como vista 1420. Segue **FALTA PUBLICAR A NUVEM** (B564 + B566 + B567 + B569 + B573).
