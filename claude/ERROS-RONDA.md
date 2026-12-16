@@ -156,3 +156,8 @@
 - **Avisos à Stefany que NÃO chegaram (modelo deu 400)**: 3U7OLS, 8CFMBQ, B1L7Z1, F60WRS, YL8VP8, OXXM2N, D4GNN5, WJT5I8 — B569 (corte em 280) segue sem publicar.
 - 1611 (3136): encerrado pelo agente, ok.
 - Marcadas como vistas todas. Segue **FALTA PUBLICAR A NUVEM** (B564 + B566 + B567 + B569 + B573).
+
+## 16/12 12:20 UTC (09:20) — engenheiro (nuvem, sem Chrome): falhas 1625–1704
+- **Botmaker HTTP 4xx (mesma causa, continua)**: 09:10–09:19 mais conversas em PENDENTE STEFANY: KJ20B4 Edinilson (de novo), F60WRS, S8CRQW (nova), NK48X8 (nova), YL8VP8 Marcia, X0YRBP (nova), YSF5SB JOAO. Só tela/token do Botmaker resolve; sem Chrome. Nada mudado no código.
+- 1625–1672 ainda apareciam como não vistas (marcação da rodada 09:10 não pegou); marcadas agora todas e conferido `visto:1`.
+- Segue **FALTA PUBLICAR A NUVEM** (B564 + B566 + B567 + B569 + B573).
