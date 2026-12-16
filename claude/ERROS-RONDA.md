@@ -167,3 +167,11 @@
 - **1718/1719 (7676) REFIN C6 pela API**: "Esta operação já foi enviada com dados diferentes" (mesma idempotency_key de uma digitação anterior) → nuvem mandou aviso neutro ao cliente. Pode já existir proposta desse refin no C6: conferir no New Corban antes de refazer (não achei a conversa no Zap pelo final 7676; deve ser Botmaker). Nada digitado.
 - A rota publicada ainda lista também as já vistas (B567 sem publicar) — marcação funciona (conferido `visto:1`). Marcadas todas.
 - Segue **FALTA PUBLICAR A NUVEM** (B564 + B566 + B567 + B569 + B573).
+
+## 16/12 13:20 UTC (10:20) — engenheiro (nuvem, sem Chrome): falhas 1808–1887
+- **Botmaker HTTP 4xx/429 (mesma causa desde 05:20, continua)**: 09:55–10:13 mais pedidos do agente em PENDENTE STEFANY (O999LS Maria, KJ20B4 Edinilson, B1L7Z1 Valmir URGENTE, F2MIA8 Suvanei, S8CRQW, OBRBXF Antônio, MW4NAK Cristiano, 4YNQIQ Donizete, TJYBGT Elias, NDNG87 Jurandir, LEYE4R, B5FLHT Alvaro, FCLDUI, JLZBPN Esequiel, 9UM6F3, F60WRS, JSMYOY, YSF5SB Joao, OXXM2N). Correção já no código (B582: 429 com 3 tentativas; agente espera 60 s e repete até 3x — c1ca4f7), **nuvem ainda não publicada**. Sem Chrome. Nada mudado no código.
+- **Avisos à Stefany**: vários 400 / "web não saiu → modelo" (Y7JBGZ, 1EYOAE, 9UM6F3, FCLDUI, NRAGEV) — B569 sem publicar.
+- **1876/1884 (1822 Botmaker) C6 nº # gravada (R$ 8.521,21) sem link da API** (antes deu 429 no New Corban): nuvem olha por 2 h e manda sozinha; se não sair, link pela tela do C6 (agente/robô).
+- **1883 (9610 Nelson) pedido ao robô "digitar na FACTA"**: robô pegou e não respondeu em 22 min → bola voltou ao agente pelo fluxo. Sem Chrome aqui.
+- 1872/1877/1879 (1035 segundo banco Quali sem link FACTA): trava certa pela regra. 1866–1881 (9125 sem margem, extrato 07:42): só informativo. 1820/1828/1854 (1737), 1886 (0070), 1887 (9876): encerrados pelo agente, B566 fora do ar.
+- Marcadas como vistas todas. Segue **FALTA PUBLICAR A NUVEM** (B564 + B566 + B567 + B569 + B573 + B582).
