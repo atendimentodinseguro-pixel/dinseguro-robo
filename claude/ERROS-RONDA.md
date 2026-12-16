@@ -86,3 +86,7 @@
 ## 16/12 05:07 UTC (02:07) — engenheiro (nuvem, sem Chrome): falha 1369
 - **Agente chamado de novo para caso já encerrado** (1369 6533 "NINGUÉM RESPONDEU" 01:39): mesma causa da B566 AG_ENC_AUTO (b0803cc), ainda fora do ar. Cancelamento FACTA segue PENDENTE STEFANY (agente não cancela); nada a responder à cliente.
 - Sem mudança de código. Depois das 21h → nada a cliente. Marcada como vista. Segue **FALTA PUBLICAR A NUVEM** (B564 + B566 + B567 + B569 + B573).
+
+## 16/12 05:38 UTC (02:38) — engenheiro (nuvem, sem Chrome): falhas 1370–1371
+- **Agente chamado de novo para caso já encerrado** (1370 6533 "NINGUÉM RESPONDEU" 02:12; 1371 0070 "CLIENTE SEM RESPOSTA HÁ 654 MIN" 02:28): mesma causa da B566 AG_ENC_AUTO (b0803cc), ainda fora do ar. Nada a responder aos clientes (só agradecimento); cancelamento FACTA da 6533 segue PENDENTE STEFANY.
+- Sem mudança de código. Depois das 21h → nada a cliente. Marcadas como vistas. Segue **FALTA PUBLICAR A NUVEM** (B564 + B566 + B567 + B569 + B573).
