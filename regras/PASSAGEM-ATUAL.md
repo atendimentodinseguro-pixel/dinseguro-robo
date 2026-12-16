@@ -932,3 +932,10 @@ Este chat ficou sem token e sem o Chrome. Tudo abaixo JÁ ESTÁ NO AR (conferido
 - MODO LEITURA: nada é bloqueado. `etqSombra` (antes de cada envio do Zap) só anota no log `log:sombra` (KV) o que TERIA bloqueado: 00 T e mensagem automática (cliente não escreveu nos últimos 30 min) · avaliação/depoimento sem 01 G. Contadores sombra_T / sombra_G. Chaves: ETQ_MARCA=0 tira as etiquetas · ETQ_SOMBRA=0 tira o log.
 - Ainda NÃO ligadas (próximas etapas): 00 S, 00 X, 00 D, 00 L, 01 B, 06 A e a troca automática 01 A→01 P→01 D. Bloqueio de verdade só depois da Stefany olhar o log sombra.
 - Testes: teste_etq 10/0; teste_f2 igual à base (7 asserções "sem etiqueta" passaram a ignorar a 00 C).
+
+## 16/12 20:35 — ETIQUETAS etapas 2 e 3 NO AR, ainda em MODO LEITURA (Stefany 20:22 "como é só no Zap Responder, quero que já publique tudo agora")
+- Commit 62f31bc (hunks-etq2.json). Novas marcações (só Zap; Botmaker fora): 00 L link sem assinar há 24 h (etqVarre, junto do zjRelogio, 10 min) · 00 D documento pendente (docPoe: conversa do Zap que entra/sai da lista doc_pend; fone pela tabela zv/ag) · 00 X troca com erro no banco que não é "sem oferta"/limite (portUmFila) e sai quando a troca é enviada · 06 A contrato com "menos de 12 pagas / 360 dias" (avisos da troca) · 01 B régua da fase final de desbloqueio (rffCria) · assinou (d01Um) tira C/E/R/L/X · pago tira também T/D/B e põe 01 G.
+- Etapa única: toda vez que a nuvem põe 01 P / 01 D / 01 G no Zap (zrApi /api/vincular_etiquetas), tira as etapas anteriores (01 A, 01 P). ETQ_ETAPA = 0 desliga. Isso muda só etiqueta, não envio.
+- 00 S (com a Stefany) fica MANUAL: o agente da API escreve com o mesmo usuário "Stefany Monara", então a nuvem não sabe distinguir.
+- ⚠️ ATENÇÃO, outra sessão: o commit do B595 (portUmFila, PORT_RL_AVISO) está no git mas NÃO estava no ar às 20:33 — o hunk do 00 X foi aplicado no portUmFila do ar (âncora `await portJobs(portDeps(env), [j]);`). Quem for publicar o B595 precisa partir do código do ar.
+- Conferido no ar 20:30: 10 conversas com 00 L, 1 com 00 R, 3 com 00 E; sombra ainda vazia. teste_etq 14/0; teste_f2 igual à base.
