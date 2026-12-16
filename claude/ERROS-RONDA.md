@@ -182,3 +182,12 @@
 - 1892/1894 (1921 segundo banco Quali sem link FACTA): trava certa pela regra. 1899/1901 (9125/1221 sem margem): só informativo. 1888 (3783 FACTA 108x→96x): nuvem já refez. 1889/1893 (1737), 1890 (0070): encerrados pelo agente.
 - 1900 (6533): cliente pediu cancelamento da FACTA # → **PENDENTE STEFANY** (engenheiro nunca cancela).
 - Marcadas como vistas 1888–1903. Segue **FALTA PUBLICAR A NUVEM** (B564 + B566 + B567 + B569 + B573 + B582).
+
+## 16/12 14:21 UTC (11:21) — engenheiro (nuvem, sem Chrome): falhas 1904–1922
+- Nuvem já publicada (B581/B582 às 10:54–10:56); nada novo de código nesta rodada.
+- **Pedidos do agente em PENDENTE STEFANY** (10 linhas, 10:51–11:20): T356HN Cátia 2x, MW4NAK Cristiano 3x, ZIEIOS Maria, F2MIA8 Suvanei, B1L7Z1 Valmir URGENTE, 8PP24D Elizangela, QC7JP9 Elza. Linha cortada, não diz o motivo; são pedidos do agente à Stefany (não falha técnica nova).
+- **1907 (1561) PAGO Quali Banking: aviso de pago NÃO saiu** (Botmaker 401 na conversa) — mesma causa de 1232/1286; só tela/token do Botmaker. Sem Chrome.
+- 1919 (9181) flash pela nuvem não lido (http 200, code 0, sem resposta do banco) — mesmo cliente parou em 1915 (mandou e-mail em vez de responder a simulação) → agente.
+- 1909 (3341) cliente perguntou "é portabilidade?" → agente. 1914 (3365) link FACTA # não enviado → nuvem manda sozinha (REP_LINK).
+- 1916/1918 (1035/3810) segundo banco Quali sem link FACTA: trava certa pela regra. 1906/1910 (1737): encerrado pelo agente.
+- Marcadas como vistas 1904–1922.
