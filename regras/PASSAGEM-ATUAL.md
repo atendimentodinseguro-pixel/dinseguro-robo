@@ -790,7 +790,7 @@ Este chat ficou sem token e sem o Chrome. Tudo abaixo JÁ ESTÁ NO AR (conferido
 - Pago continua só pelo New Corban (não se sabe como a Esteira mostra pago). Não visto com cliente real. C6_FONTE = 0 desliga.
 - Base no ar antes: 1501432 (publicação da outra sessão depois da B574); depois: 1503258. AG_CONTA = 1 conferido.
 
-### B577 — PRONTA, NÃO publicada (15/12 21:3x) · commit dd2720e · hunks-b577.json (2, conferidos 1x no ar com 1504751) · teste_b577 5/5 · teste_f2 igual à base
+### B577 — PUBLICADA 15/12 21:5x (Stefany "sim"; base no ar 1507644 → 1509479, AG_CONTA = 1) · commit dd2720e · hunks-b577.json (2, conferidos 1x no ar com 1504751) · teste_b577 5/5 · teste_f2 igual à base
 - portC6 (port.js + cópia no worker): contrato da FACTA/Pine/QI que cai na tabela Especial do C6 → a nuvem pede também o par Normal (se a ponderada não barra a Normal) e fica com o de maior comissão. PORT_C6_ESP_NORMAL = 0 desliga. Só com a lista PORT_C6_ESP_BANCOS (não 'todos'). Não visto com cliente real.
 
 ### Comissões → nuvem todo dia (15/12 21:3x, Stefany "fazer um formato da nuvem ter acesso à comissão que se atualiza diariamente")
