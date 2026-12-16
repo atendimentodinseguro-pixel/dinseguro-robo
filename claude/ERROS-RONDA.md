@@ -288,3 +288,9 @@
 - **2208 (9125)** UM DONO SÓ: margem R$ 0 no extrato de hoje → trava certa.
 - **2217 (3835 Mabel)** pedido ao robô (conferir na FACTA) pego mas sem resultado em 22 min → bola voltou ao agente. Só tela (Chrome do atendimento; aba fixa do Multicorban segue fechada desde 2169).
 - Sem código novo. Segue **FALTA PUBLICAR A NUVEM** (B564 + B566 + B567 + B569 + B573) e reabrir a aba fixa do Multicorban — precisam do Chrome do atendimento.
+
+## 16/12 21:59 UTC (18:59) — engenheiro (nuvem, sem Chrome): falhas 2323–2379
+- **EXTRATO sem leitura do Botmaker** (2323, 2326, 2331, 2346, 2348, 2355, 2356, 2360, 2364, 2366, 2367, 2371, 2373, 2374, 2377 — finais 1776, 3375 e 8595): leitura da conversa deu erro nas 3 tentativas, a cada ~4 min desde 18:23 → a digitação NÃO segue sem conferir o extrato (B549, certo). Mesmo 401 por conversa já conhecido (2347: poll 401 3x às 18:35, depois voltou). Só tela/token do Botmaker; 1776 e 3375 seguem travados até a leitura voltar.
+- **PENDENTE STEFANY / B551** (2324, 2325, 2327, 2328, 2330, 2332–2345, 2349–2354, 2357, 2358, 2361–2363, 2368–2370, 2372, 2375, 2376, 2378, 2379): ZIEIOS Maria Angela, 9JZHRT Enir, M9DWA3 Beatriz Helena, BLNQV8, BPLUCY, LWOEOK. Avisos à Stefany; não é falha técnica. LWOEOK 4x às 18:33 já corrigido pela FILA 4b (de7890a). Modelo 400 = B569 fora do ar.
+- **2359 (0304)** SEGUNDO BANCO QUALIBANK recusado (sem link da FACTA aberto) → regra certa. **2329 (8595)** aumento sem oferta → agente chamado. **2365 (LWOEOK)** agente encerrou (margem 0) → ok.
+- Sem código novo. Segue **FALTA PUBLICAR A NUVEM** (B564 + B566 + B567 + B569 + B573) — precisa do Chrome do atendimento.
