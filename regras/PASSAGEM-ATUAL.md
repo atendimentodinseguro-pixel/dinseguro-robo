@@ -4,6 +4,15 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 16/12 21:35 — conta 1: B609 no ar (21:32) — FullConsig sem resposta: sem a 2ª consulta na hora — OK da Stefany 21:28
+- O que mudou: na B563, quando o FullConsig não respondia, a nuvem esperava 5 s e consultava de novo DENTRO do atendimento da mensagem. Isso somava tempo e chegava perto do corte de 30 s da Cloudflare (B598). Agora a consulta que falhou só marca a falha e a nova consulta fica com o relógio, pela fila, em 1 min (o resto da B563 não mudou: 3 tentativas, depois fila do Chrome + aviso).
+- Chave: FC_RE_AGORA = 1 religa a 2ª consulta na hora (padrão desligado). FC_RETENTA = 0 continua desligando a B563 inteira.
+- Publicado pela API, 1 pedaço só (tools/deploy/hunks-b609-fc-sem-2a-na-hora.json), em cima do que estava no ar na hora: antes sha256 7c1f212b…f8a7 → depois f94db750…3bd1, no ar === alvo. Volta: trocar o pedaço ao contrário ou FC_RE_AGORA = 1.
+- Teste: bloco B563/B609 13/13; teste_f2 1725 certos · 21 errados (antes 1714 · 30); teste_b598 12·0, teste_clt 116·0, teste_fila5 7·0.
+- ACHADO no teste: 10 testes da B563 estavam falhando no main desde a B598 — não era defeito da nuvem, era o ajudante do teste contando também o registro de promessa (fcre_p…). Corrigido no teste_f2.mjs.
+- ATENÇÃO para quem publicar: às 21:30 o main tinha 1 linha (3011, PORT_RL — limite de requisições na portabilidade) que NÃO estava no ar. Não é minha e não publiquei; continua só no repositório.
+- Saúde até 21:36: nenhuma linha de FullConsig, relógio rodando, contador de erro no mesmo ritmo de antes (140 → 142). Nenhuma falha real do FullConsig desde 17:43, então B563/B609 ainda não foram exercitadas com cliente de verdade.
+
 ## 16/12 20:55 — conta 1: B607 no ar (leitura reserva do Botmaker)
 - Causa (Stefany 20:33, caso Edimilson final 2065 respondeu "3" às 20:20 sem retorno): das 18:32 em diante o Botmaker devolve 401 na LISTA de conversas (/chats) para a nuvem; /messages e os envios funcionam. Pelo navegador a mesma chave lê a lista (200) — o bloqueio é só para a nuvem. Resultado: 2 h sem a nuvem ler resposta de cliente do Botmaker.
 - B607: lista falhou → a nuvem lê as conversas DELA (f2 com conversa bm:, ativas em 24 h) uma a uma, 12 por volta, pelo mesmo bmTrataChat. BM_POLL_FB = 0 desliga; BM_POLL_FB_N muda a quantidade. Publicado pela API (hunks 43c18d2), no ar === novo; 20:55 primeira volta "li 12 de 88".
