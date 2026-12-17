@@ -1112,3 +1112,9 @@ Este chat ficou sem token e sem o Chrome. Tudo abaixo JÁ ESTÁ NO AR (conferido
 - Etiquetas do Zap: Meta Lead · Meta Compra · Meta Assinatura · Meta Pago.
 - Chaves: META_ETAPAS=0 (desliga assinatura/pago), META_ASS_PCT (25), META_ACEITE_VALOR (1), META_COMISSAO=0 (volta ao antigo), META_ETQ=0. Teste à mão: D1 kv 'capi_fila' = [{"fone":"55…","tipo":"lead|compra|assinatura|pago"}] → resultado em 'capi_fila_res'.
 - ⚠️ BLOQUEIO NA META (17/12 12:21): o token da Meta (META_CAPI_TOKEN) NÃO tem permissão na conta do WhatsApp 990407517225974 (GET /dataset 403 #200; POST 400 Authorization Error) e o conjunto fixo 1905596463904334 não tem WhatsApp vinculado (sub 2804132). Todo evento volta 400 até alguém dar ao usuário do token acesso à conta do WhatsApp (0800 686 e 0800 191) no Gerenciador de Negócios. Depois: pôr o teste do cliente final 1377 de novo na capi_fila.
+
+## 17/12 13:27 — B635 no ar (conjunto e token da Meta por conta do WhatsApp)
+- Causa do 400 de todos os eventos: o conjunto 1905596463904334 (criado pelo manual do Zap Responder, tipo Web) não tem conta do WhatsApp; até o botão de Meta Pixel do Zap dá o mesmo erro. O certo é o conjunto "WhatsApp Marketing Message Event Sharing" de cada portfólio dono do número + token gerado nele (Configurações → Configurar integração direta → Gerar token de acesso).
+- 0800 191 (WABA 1189027640334158) → portfólio Matias acecssorios IV, conjunto 4318389331763951 (fixo no código, CAPI_DS_FIXO). Token: variável SECRETA `META_TK_1189027640334158` (a Stefany cola; o Claude não copia token).
+- 0800 686 (WABA 990407517225974) → portfólio Dinseguro Promotora III (business 1426747874990646), só no Facebook da Stefany; esperando convite para romulorochasouza@gmail.com (Chrome "Browser 2"). Depois: ID do conjunto em `META_DS_990407517225974` e token em `META_TK_990407517225974`; testar com o cliente final 1377 (capi_fila).
+- Zap Responder: um Meta Pixel por 0800 com o conjunto e o token certos.
