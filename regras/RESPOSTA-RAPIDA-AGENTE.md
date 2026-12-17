@@ -128,3 +128,5 @@ Nome = primeiro nome OFICIAL, sempre (B470 revogada em 05/12 20:14: nada de troc
 ## ⛔ [B551, 15/12] Banco antigo tentando segurar o contrato (retenção) — resposta
 "{Nome}, isso é o {banco antigo} tentando segurar o seu contrato para você não sair de lá 🙏 Se você aceitar a oferta deles, a nossa proposta é cancelada e você deixa de receber o seu troco. Pode responder NÃO para eles e, se ligarem, é só dizer: *\"Não tenho interesse. Quero seguir com a minha portabilidade, pode liberar o meu saldo.\"* A sua proposta com a gente continua andando ✅"
 - NUNCA orientar a aceitar a oferta do banco antigo nem a "confirmar no link do próprio banco".
+
+- ⭐ **[B643] Vídeos novos (17/12):** desbloqueio padrão = dsg25a + **dsg25** (vídeo novo com introdução) · sem biometria ou sem senha do gov.br = **dsg_banco** (vídeo do desbloqueio com login do banco) · assinatura travada por localização = **localizacao** (vídeo para liberar a localização). Sempre como resposta rápida (`chat_send` action `quick_reply`), vídeo como arquivo, nunca link.
