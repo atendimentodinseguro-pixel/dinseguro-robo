@@ -4,6 +4,11 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 17/12 10:50 — conta 2: B625 + B625b no ar (CPF_VIVO) — OK da Stefany 10:43
+- Antes de simular, a nuvem confere a troca/portabilidade, o refin e o aumento DELA em andamento (7 dias) pelo CPF **e pelo telefone** (outro CPF no mesmo número, 9 a mais/a menos), além das propostas do New Corban. Achou → agente com o que está em andamento ("JÁ TEM OPERAÇÃO NOSSA EM ANDAMENTO PELO CPF"), sem oferta nova. Caso: cliente final 8595 recebeu a mesma oferta completa de novo com a troca aceita desde 16/12 (esperando extrato).
+- Chaves: `CPF_VIVO = 0` desliga tudo; `CPF_VIVO_FONE = 0` só pelo CPF; `CPF_VIVO_DIAS` (padrão 7). Teste `nuvem/teste_cpfvivo.mjs` 12/12; teste_f2 sem falha nova. Publicado pela API de conteúdo (hunks `tools/deploy/hunks-b625b.json`): no ar === enviado, 46 bindings.
+- `AG_CONTA = 2` desde 09:40 (conta 2 assumiu). B623 do 0800 191 (número do cliente do 191) NÃO publicado — Stefany faz na mão; código no ramo `b623-191`.
+
 ## ⭐ TROCA 17/12/2026 09:30 — CONTA 1 → CONTA 2 (Stefany: "vamos passar tudo pro Claude 2… saber tudo que aconteceu desde segunda")
 De segunda 14/12 13:06 até 17/12 manhã o projeto ficou na **conta 1**. Vários chats da conta 1 mexeram ao mesmo tempo (nuvem, portabilidade, CLT, aumento, rondas de erros, Meta) — por isso as entradas abaixo não estão em ordem. Este bloco é o resumo; o detalhe de cada item está na entrada com o número (Bxxx) mais abaixo e no `git log --since=2026-12-14`.
 
