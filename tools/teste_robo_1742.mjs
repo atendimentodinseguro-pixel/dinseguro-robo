@@ -18,5 +18,8 @@ const mundo = (papel, outros, G = {}) => { const ss = new Map([['dins_papel', pa
 { const m = mundo('vigia', []); m.ss.set('dins_morto1742', String(Date.now() - 9 * 60000)); m.f(); T('vigia nunca cobre', m.ss.get('dins_papel') === 'vigia'); }
 { const m = mundo('followup', ['vigia'], { v1742_off: 1 }); m.ss.set('dins_morto1742', String(Date.now() - 9 * 60000)); m.f(); T('v1742_off desliga', m.ss.get('dins_papel') === 'followup'); }
 { const m = mundo('atendimento', ['vigia']); m.ss.set('dins_morto1742', String(Date.now() - 9 * 60000)); m.f(); T('atendimento cobre o followup', m.ss.get('dins_papel') === 'tudo' && m.ss.get('dins_cobre1742') === 'followup'); }
+{ const m = mundo('atendimento', ['tudo', 'vigia']); m.ss.set('dins_papel', 'tudo'); m.ss.set('dins_cobre1742', 'followup'); m.ss.set('dins_orig1742', 'atendimento'); m.f(); T('17.43: outra aba também TUDO → volta a ser atendimento', m.ss.get('dins_papel') === 'atendimento' && !m.ss.has('dins_cobre1742'), [...m.ss]); }
+{ const m = mundo('followup', ['tudo'], { v1743_off: 1 }); m.ss.set('dins_papel', 'tudo'); m.ss.set('dins_cobre1742', 'atendimento'); m.ss.set('dins_orig1742', 'followup'); m.f(); T('17.43 v1743_off: continua cobrindo', m.ss.get('dins_papel') === 'tudo'); }
+{ const m = mundo('followup', ['vigia']); m.ss.set('dins_papel', 'tudo'); m.ss.set('dins_cobre1742', 'atendimento'); m.ss.set('dins_orig1742', 'followup'); m.f(); T('17.43: sozinha continua cobrindo', m.ss.get('dins_papel') === 'tudo'); }
 T('batida chama a 17.42', src.includes('try { autoPapel(); } catch (e) {} try { cobre1742(); } catch (e) {}'));
 console.log('robô 17.42:', ok, 'certos ·', er, 'errados'); process.exit(er ? 1 : 0);
