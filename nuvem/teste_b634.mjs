@@ -1,7 +1,7 @@
-// Teste do B633 (conversões da Meta por etapa: Lead sem valor, Compra R$ 1 no aceite, 25% da comissão na assinatura, o resto no pago). Dados INVENTADOS. uso: node --no-warnings nuvem/teste_b633.mjs
+// Teste do B634 (conversões da Meta por etapa: Lead sem valor, Compra R$ 1 no aceite, 25% da comissão na assinatura, o resto no pago). Dados INVENTADOS. uso: node --no-warnings nuvem/teste_b633.mjs
 import fs from 'node:fs';
 const src = fs.readFileSync(new URL('./worker.js', import.meta.url).pathname, 'utf8').replace('export default {', 'const WORKER8 = {') + '\nexport { capiNovo, capiEtapa, capiEnvia };\n';
-const tmp = new URL('./.tmp_b633.mjs', import.meta.url).pathname; fs.writeFileSync(tmp, src); const W = await import(tmp); fs.unlinkSync(tmp);
+const tmp = new URL('./.tmp_b634.mjs', import.meta.url).pathname; fs.writeFileSync(tmp, src); const W = await import(tmp); fs.unlinkSync(tmp);
 let ok = 0, er = 0; const T = (n, c, x) => { if (c) ok++; else { er++; console.log('ERRO:', n, x !== undefined ? JSON.stringify(x) : ''); } };
 const FONE = '5511999990001', DIA = 864e5;
 const C = { t: 1, novo: { 'C6 BANK': { '1': { n: 'WEB - NORMAL - ACIMA DE 20K', f: [[108, 108, 4, 'B']] } } } };
@@ -38,4 +38,4 @@ T('banco sem tabela de comissão → nada', /sem comissão/.test(await W.capiEta
 T('nome do banco com acento/"Banco" (Banco Presença) → acha a chave', /sem comissão/.test(await W.capiEtapa(env, Object.assign({}, P, { banco: 'Banco Presença', fone: '5511999990005' }), 'assinatura')) === true);
 anuncioT = Date.now() - 8 * DIA; EV = []; r = await W.capiEtapa(env, Object.assign({}, P, { fone: '5511999990006' }), 'assinatura'); T('clique com mais de 7 dias → não manda', EV.length === 0 && /7 dias/.test(r), r);
 T('META_ETAPAS = 0 desliga', (await W.capiEtapa(Object.assign({}, env, { META_ETAPAS: '0' }), P, 'pago')) === 'desligado');
-console.log('B633:', ok, 'certos ·', er, 'errados'); process.exit(er ? 1 : 0);
+console.log('B634:', ok, 'certos ·', er, 'errados'); process.exit(er ? 1 : 0);
