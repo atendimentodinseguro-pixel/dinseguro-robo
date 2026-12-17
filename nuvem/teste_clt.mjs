@@ -443,5 +443,16 @@ const presOk = presPolitica;
   e = w.ev('52998224725'); await W.cltTrata(w.env, e, o(w, e)); await w.volta(1); await W.cltRelogio(w.env); await w.volta(1); await W.cltRelogio(w.env);
   T('G5 CLT_C6ESPERA=0 → como antes (FGTS na hora)', w.est().st === 'fgts_of', w.est().st);
 }
+{ // P1–P3: atendimento parado no agente depois dos dados (Stefany 17/12 12:47: CPF novo só chamava o agente com a oferta antiga)
+  const ini = async (env) => { const w = mundo({ env: env || {}, ex: { 'presencabank-clt': oferta(11143.58, 819.68, 36), 'facta-clt': factaAut1mes } }); let e = w.ev('Oi'); await W.cltTrata(w.env, e, o(w, e)); e = w.ev('111.444.777-35'); await W.cltTrata(w.env, e, o(w, e)); await w.volta(1); await W.cltRelogio(w.env); e = w.ev('Banco Itaú agência 1234 conta 56789-0 corrente, CEP 30140-071'); await W.cltTrata(w.env, e, o(w, e)); return w; };
+  let w = await ini(); const s0 = w.M.sims.length;
+  T('P1 depois dos dados o atendimento fica com o agente', w.est().st === 'agente' && w.est().dadosRec, w.est().st);
+  let e = w.ev('529.982.247-25'); await W.cltTrata(w.env, e, o(w, e));
+  T('P1 CPF diferente com o atendimento no agente → consulta nova', w.est().st === 'cons' && w.est().cpf === '52998224725' && w.M.sims.length > s0, { st: w.est().st, h: (w.est().hist || []).slice(-1) });
+  w = await ini(); const s1 = w.M.sims.length; e = w.ev('111.444.777-35'); await W.cltTrata(w.env, e, o(w, e));
+  T('P2 mesmo CPF logo depois dos dados → continua com o agente (digitação em andamento)', w.est().st === 'agente' && w.M.sims.length === s1, w.est().st);
+  w = await ini({ CLT_AGPRESO: '0' }); const s2 = w.M.sims.length; e = w.ev('529.982.247-25'); await W.cltTrata(w.env, e, o(w, e));
+  T('P3 CLT_AGPRESO=0 → como antes (agente, sem consulta)', w.M.sims.length === s2, w.est().st);
+}
 console.log(`CLT: ${ok} certos · ${er} errados`);
 process.exit(er ? 1 : 0);
