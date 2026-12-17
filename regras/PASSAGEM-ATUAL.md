@@ -51,11 +51,25 @@ De segunda 14/12 13:06 até 17/12 manhã o projeto ficou na **conta 1**. Vários
 - Robô do Chrome não pegou NENHUM pedido de DAYCOVAL em 16/12 (desde 12:26). Conferir com a Stefany se a aba do Daycoval do robô está logada.
 - Esperando OK da Stefany (proposta deste chat, nada feito): fila do robô para o "AVERBE JA" do C6 também para cliente do Zap que diz que desbloqueou (hoje só entra quem é do Botmaker) e procurar no portal da FACTA um botão de reenviar averbação.
 
+### Do chat da NUVEM B614–B622 + 0800 191 (conta 1, 17/12 09:35) — só o que não está acima
+- Tudo publicado pelo método de sempre (só o diff em cima do ar, conferir, OK da Stefany). Chaves de desligar: B617=0, REFIN_IDEM_T=0, REFIN_AVISO_HORA=0, ETQ_1A=0, META_CAPI=0 / ZR_ANUNCIO=0 / META_EV_LEAD / META_EV_COMPRA, NC59_RETENTA=0, ZR_ANUNCIO_CRIA=0. Testes teste_b617…teste_b622 todos ok; baseline do teste_f2 (md5 7b76ea96…) não mudou.
+- B620 (etiquetas antes da simulação): 01 D / 02 D ou 01 E → agente com instrução, sem simulação automática; 01 F → tira a troca (port) da oferta. Leitura com cache de 30 min (KV `etq_`).
+- B621 (Meta, API de Conversões): Lead = cliente simulado com margem > R$ 100; Compra = cliente que aceitou a simulação (> R$ 100). Só para quem veio de anúncio (ctwa_clid de até 7 dias). Conjunto de dados 1905596463904334. META_CAPI_TOKEN foi salvo pela Stefany (binding 46). Até 09:30 de 17/12 nenhum evento real tinha chegado à Meta — conferir.
+- B622: o 429 do New Corban na conferência de proposta não manda mais para o Chrome (tenta de novo em 3 s e 8 s e segue sem Chrome); B615 não pede CPF de quem já mandou; departamento 7 (0800 191) no CAPI_WABA; contato do anúncio é CRIADO no Zap quando não existe (POST /v2/contacts — formato ainda NÃO visto funcionando com cliente real; olhar o primeiro cliente de anúncio novo).
+- **0800 191 foi para o Zap em 17/12 (conectado 08:58, departamento "Atendimento 7 0800 191", id 47fe4c71…, WABA 1189027640334158).** A Stefany: "o número não existe mais no Botmaker, está no Zap".
+  - ⚠️ CAUSA dos avisos "resultado não chegou ao cliente": a B613c manda o que seria do Botmaker pelo Zap com o departamento padrão 6 (0800 686). Cliente que falava com o 191 no Botmaker recebe pelo número errado. **Falta corrigir** (cliente de origem 191 sem conversa no Zap → departamento 7). Precisa de código e OK da Stefany.
+  - O Zap RECUSA mensagem livre do departamento 7 para quem falou pelo Botmaker ("janela fechada… só modelo"): o Zap conta a janela pelos registros dele. O departamento 7 não tem modelo aprovado.
+  - Lista dos clientes do 191 com janela de 24 h aberta: Botmaker → Dashboards → Usuários e sessões, filtro Canal = WhatsApp (558001912261), "Baixar dados usuários" (47 telefones de 16/12 09:28 em diante). Tentativa de continuar pelo Zap em 17/12: 1 saiu, 4 recusados; a Stefany PAROU os envios às 09:28 e mandou deixar como está (5 conversas abertas vazias no departamento 7 — não mexer).
+- Regra corrigida pela Stefany: FullConsig falhou → Multicorban → agente; NUNCA fila do Chrome. C6 portabilidade, refin da port e refin puro são digitados pela NUVEM na API do New Corban (acesso exclusivo), não pelo robô no Autorizador.
+- Regra de port: só o QUALIBANK exclui invalidez (semEsp 4,5,6,32,33,34,51,83,92). C6 e FACTA aceitam invalidez. Cliente de invalidez com prévia vazia (sem contratos achados) em 17/12: causa ainda não achada.
+- Etiquetas do Botmaker importadas para o Zap (10.228 contatos; 01 C 3.097; Não Me Perturbe 43).
+- Tarefa agendada "Relatórios Botmaker + Remarketing + bases (diário 9h)" da conta 1 foi PAUSADA em 17/12 09:30 (pedido da Stefany): a conta 2 assume essa rotina a partir de 18/12.
+
 ### Tarefas agendadas e comissões (chat das comissões, conta 1, 17/12 09:40)
 **Tarefas agendadas são de cada conta.** Todas as de baixo estão na **conta 1** e continuam rodando lá (gastam o limite da conta 1) — a conta 2 não as vê e não tem cópia delas. A Stefany decide: deixar na conta 1, ou a conta 2 cria as suas e a conta 1 pausa as dela (nunca as duas ao mesmo tempo, para não coletar/enviar em dobro).
 - Coleta Tabela de Comissões TechApi — seg a sex 7h50, 11h50, 17h50 (5 produtos + passo 5c: comissões para a nuvem, kv `com_port_novo` → `com_res`).
 - Coleta Refin puro TechApi — seg a sex 7h55, 11h55, 17h55.
-- Funil de vendas diário — 8h48 · Relatórios Botmaker + Remarketing + bases — 9h · Relatório quem assinou (noite) — 22h41.
+- Funil de vendas diário — 8h48 · Relatórios Botmaker + Remarketing + bases — 9h (PAUSADA 17/12 09:30, vai para a conta 2) · Relatório quem assinou (noite) — 22h41.
 - Vigia da verba (Meta Ads) — 7h34 · Conversões Meta - Zap Responder — de hora em hora (:52) · Stories de depoimento — segunda 9h33 · Lance em feriado nacional.
 - Régua de portabilidade de um cliente (criada 08/12, dias 1 a 5) — **já terminou em 15/12 e continua ligada**: pode ser desligada.
 - O "Agente da nuvem" de cada conta é chamado pela nuvem conforme `AG_CONTA` (seção 5).
