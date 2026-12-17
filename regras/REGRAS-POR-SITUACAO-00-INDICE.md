@@ -517,3 +517,4 @@
 - B473 (05/12 20:32) Zap: 1º contato sem CPF → simulação padrão (robô 8.46) pela nuvem; CPF só depois da resposta. Chave F2_SIMPAD.
 - B474 (06/12 10:37) leitura das regras pelo agente em camadas: RESPOSTA-RAPIDA + REGRAS-ESSENCIAIS-AGENTE (todas as ⛔ do 01 e do 09, uma linha cada) sempre; o resto só quando o caso pede (busca por palavra + situação).
 - (08/12 18:47) ajuda com desbloqueio (padrão dsg25a + dsg25, passo a passo, senha gov.br, biometria, horário com profissional) só para quem JÁ ASSINOU E JÁ FOI APROVADO pelo banco; não assinou → link e assinatura primeiro; assinou em análise → parabéns sem desbloqueio. Texto em RESPOSTA-RAPIDA-AGENTE, 01 e 07.
+| B624 | ⭐ Valor escolhido no bot do Zap que cabe nas regras = aceite: digita direto, sem simular de novo (17/12) | 04 |
