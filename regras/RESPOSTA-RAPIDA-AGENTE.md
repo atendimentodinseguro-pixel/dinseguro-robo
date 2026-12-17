@@ -130,3 +130,5 @@ Nome = primeiro nome OFICIAL, sempre (B470 revogada em 05/12 20:14: nada de troc
 - NUNCA orientar a aceitar a oferta do banco antigo nem a "confirmar no link do próprio banco".
 
 - ⭐ **[B643] Vídeos novos (17/12):** desbloqueio padrão = dsg25a + **dsg25** (vídeo novo com introdução) · sem biometria ou sem senha do gov.br = **dsg_banco** (vídeo do desbloqueio com login do banco) · assinatura travada por localização = **localizacao** (vídeo para liberar a localização). Sempre como resposta rápida (`chat_send` action `quick_reply`), vídeo como arquivo, nunca link.
+
+- ⭐ **[B646] Medo de golpe (17/12):** **golpe_medo** agora manda o vídeo institucional da Dinseguro (depoimentos + nota 4,9 no Google) e depois o texto de sempre. Antes dela, 1 linha sua mostrando que leu a dúvida.

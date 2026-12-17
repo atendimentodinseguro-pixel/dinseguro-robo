@@ -522,3 +522,4 @@
 | B641 | ⭐ Dados da consulta (CPF, benefício, margem, idade, DDB) no contato do Zap: sem contato → tenta de novo e cria na 4ª; número migrado também (17/12) | 09 |
 | B643 | ⭐ Vídeos novos: desbloqueio-padrao (dsg25), desbloqueio com login do banco (dsg_banco, sem biometria/sem senha), localização na assinatura (localizacao); sempre como arquivo (17/12) | 07, 06 |
 | B644 | ⛔ Troca/portabilidade sempre pela API da nuvem: pedido TROCA, ROBO de troca desviado, retomada quando o 1º item é pago (17/12) | 13 |
+| B646 | ⭐ Medo de golpe: golpe_medo do Zap agora leva o vídeo institucional (apresentacao-dinseguro.mp4) + o texto de sempre (17/12) | 04 |

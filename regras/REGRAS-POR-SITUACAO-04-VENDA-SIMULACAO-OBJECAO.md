@@ -228,3 +228,6 @@ Valor do bônus = o da Qualibank na simulação; régua do aumento de sempre (B5
 - Não cabe → simulação normal: valor acima do que a margem dá (o cliente NÃO aceitou um valor possível), "Outro valor" depois da escolha, abaixo de R$ 10 mil com margem para mais (escada de subir), oferta completa (troca/refin junto).
 - Chave `F2_BOTVAL = 0` desliga.
 
+
+
+[B646] ⭐⭐ **MEDO DE GOLPE → VÍDEO INSTITUCIONAL DA DINSEGURO (Stefany 17/12 18:16: "esse é o de apresentação para medo de golpe… enviar nas mensagens que já enviamos"):** `midia/apresentacao-dinseguro.mp4` (apresentadora + depoimentos de clientes + nota 4,9 no Google, 95 s). Zap: a resposta rápida **golpe_medo** agora manda o VÍDEO primeiro e depois o mesmo texto de sempre (Google, Instagram, Facebook, sem taxa antecipada). Continua a regra: cliente com medo de golpe / pergunta de onde é a empresa / desconfia → 1 linha pessoal mostrando que leu + **golpe_medo** (resposta rápida, vídeo como arquivo, nunca link). Botmaker: o atalho /golpe_medo de lá é do próprio Botmaker (não foi trocado; o Botmaker está saindo, B613).

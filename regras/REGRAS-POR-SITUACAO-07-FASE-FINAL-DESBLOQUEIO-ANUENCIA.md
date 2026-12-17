@@ -189,6 +189,6 @@
 - **Sem biometria (TSE) ou sem a senha do gov.br → desbloqueio com LOGIN DO BANCO:** `midia/desbloqueio-login-banco.mp4`. Zap: resposta rápida **dsg_banco** (vídeo + texto; criada em 17/12 nos departamentos 1–7). Antes de mandar, perguntar/confirmar que o cliente não tem biometria ou não consegue a senha. Substitui o kit 0/1/2biometria como primeira opção (a 2biometria continua valendo como texto de apoio). Não conseguiu nem pelo banco → seguem as saídas da B371 (Nubank no fim) e o cartório eleitoral.
 - **Assinatura travada por LOCALIZAÇÃO** (o link diz que não conseguiu acessar a localização, ou o cliente marca a opção 2 da resposta 147) → `midia/localizacao-assinatura.mp4`. Zap: resposta rápida **localizacao** (vídeo + texto: liberar a localização e tocar em "Tentar novamente"; criada em 17/12 nos departamentos 1–7).
 - Sempre como **arquivo de vídeo**, nunca link (mesma regra da B640). Vídeo não saiu → agente, não link.
-- **Vídeo de APRESENTAÇÃO da Dinseguro (medo de golpe):** ainda não foi enviado (Stefany 17/12 14:50). Até chegar, medo de golpe segue com **golpe_medo**.
+- **Vídeo de APRESENTAÇÃO da Dinseguro (medo de golpe):** entrou em 17/12 18:16 (`midia/apresentacao-dinseguro.mp4`) — ver B646 na situação 04.
 - O `desbloqueio-padrao.mp4` é a **versão final** (Stefany 17/12 14:50 "desbloqueio pode usar a versão final"), commit e24d622.
 - FALTA: robô do Chrome (`dinseguro-core.js` /dsg25) ainda com o vídeo antigo — trocar quando o robô voltar.
