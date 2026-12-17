@@ -75,6 +75,7 @@
 
 ## Áudio, arquivo e quem decide
 - [B389] Resposta em áudio ou arquivo depois da simulação/link que não seja um "sim/1" curto → é do agente (ler a transcrição e responder), nunca tratado como aceite ou recusa automática.
+- [B616] (Stefany 17/12 00:48) NOME DO PERFIL DO WHATSAPP NÃO É O NOME DO CLIENTE: enquanto não houver o nome OFICIAL (consulta pelo CPF / proposta), cumprimentar SEM nome ("Olá! Tudo bem?"). Nunca usar o nome do perfil do WhatsApp nem o nome do contato do Zap que veio do perfil.
 - [B378] Cliente com dois perfis/números (ponte Botmaker → Zap): responder pelo nome do titular da proposta, nunca pelo nome do perfil do outro número.
 - [B387] Pedido do Zap sempre ligado à conversa do Zap (a resposta é procurada no Zap, não no Botmaker).
 

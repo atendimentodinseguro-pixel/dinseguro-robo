@@ -1,0 +1,26 @@
+// Teste SEM ENVIO do B615 (cliente parado no bot 5 min → pede CPF) e B616 (sem nome do perfil). uso: node --no-warnings nuvem/teste_b615.mjs
+process.env.TZ = 'America/Sao_Paulo';
+import { DatabaseSync } from 'node:sqlite'; import fs from 'node:fs';
+const src = fs.readFileSync(new URL('./worker.js', import.meta.url).pathname, 'utf8').replace('export default {', 'const WORKER8 = {') + '\nexport { bot5Marca, bot5Varre, nmPref };\n';
+fs.writeFileSync('/tmp/worker_b615_teste.mjs', src); const W = await import('/tmp/worker_b615_teste.mjs');
+let ok = 0, er = 0; const T = (n, c, i) => { if (c) ok++; else { er++; console.log('ERRO:', n, JSON.stringify(i ?? '').slice(0, 400)); } };
+const F = '5515990000001';
+async function cena(msgs, envX, idadeMin) { const db = new DatabaseSync(':memory:'); db.exec('CREATE TABLE kv (k TEXT PRIMARY KEY, v TEXT, exp INTEGER); CREATE TABLE f2 (fone TEXT PRIMARY KEY, st TEXT, t INTEGER, v TEXT); CREATE TABLE bot5 (fone TEXT PRIMARY KEY, chat TEXT, conv TEXT, sid TEXT, t INTEGER, feito INTEGER)');
+  const env = Object.assign({ ZR_API_KEY: 'k', DB: { prepare(sql) { let a = []; const q = { bind(...x) { a = x; return q; }, async first() { try { return db.prepare(sql).get(...a) ?? null; } catch (e) { return null; } }, async run() { try { const r = db.prepare(sql).run(...a); return { meta: { changes: r.changes } }; } catch (e) { return { meta: { changes: 0 } }; } }, async all() { try { return { results: db.prepare(sql).all(...a) }; } catch (e) { return { results: [] }; } } }; return q; } } }, envX || {});
+  const env2 = env; const sent = []; globalThis.fetch = async (url, o) => { const u = String(url); if (/\/messages$/.test(u) && !(o && o.method === 'POST')) return new Response(JSON.stringify({ messages: msgs }), { status: 200 }); if (/whatsapp\/message/.test(u)) { sent.push(JSON.parse(o.body)); return new Response('{}', { status: 200 }); } return new Response('{}', { status: 200 }); };
+  await W.bot5Marca(env2, F, { conversationId: 'c1', sessionId: 'dep6', chatId: '551590000001' });
+  db.prepare('UPDATE bot5 SET t = ?').run(Date.now() - idadeMin * 60000);
+  if (envX && envX.__f2) db.prepare('INSERT INTO f2 VALUES (?,?,?,?)').run(F, 'consulta', Date.now(), '{}');
+  await W.bot5Varre(env2); return { sent, row: db.prepare('SELECT * FROM bot5').get() }; }
+const ag = Date.now(), iso = m => new Date(ag - m * 60000).toISOString();
+const cli = m => ({ autor: 'usuario', createdAt: iso(m), mensagem: { type: 'text', mensagem: 'Olá! Posso ter mais informações?' } });
+const bot = (m, t) => ({ autor: 'bot', createdAt: iso(m), mensagem: { type: 'text', mensagem: t || 'Escolha uma das opções abaixo:' } });
+{ const r = await cena([cli(6), bot(6), bot(6)], {}, 6); T('só o bot respondeu há 6 min → pede CPF', r.sent.length === 1 && /CPF/.test(r.sent[0].message) && r.sent[0].number === '551590000001' && !/Ol[aá], [A-Z]/.test(r.sent[0].message), r); T('marca feito', r.row.feito === 1, r.row); }
+{ const r = await cena([cli(3), bot(3)], {}, 3); T('3 min → ainda não', r.sent.length === 0); }
+{ const r = await cena([cli(6), bot(6), { autor: 'atendente', createdAt: iso(5), mensagem: { type: 'text', mensagem: 'Oi!' } }], {}, 6); T('alguém respondeu → não manda', r.sent.length === 0); }
+{ const r = await cena([cli(6), bot(6, 'Me informe o seu CPF')], {}, 6); T('bot já pediu CPF → não manda', r.sent.length === 0); }
+{ const r = await cena([cli(6), bot(6)], { BOT5: '0' }, 6); T('BOT5=0 desliga', r.sent.length === 0); }
+{ const r = await cena([cli(6), bot(6)], { __f2: 1 }, 6); T('pedido da nuvem aberto → não manda', r.sent.length === 0); }
+T('B616: sem nome oficial não usa o do perfil', W.nmPref('', 'Olavo') === '');
+T('B616: nome oficial continua', W.nmPref('MARIA DA SILVA', 'Mary') === 'Maria');
+console.log('B615/B616:', ok, 'certos ·', er, 'errados'); process.exit(er ? 1 : 0);
