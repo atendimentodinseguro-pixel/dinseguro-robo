@@ -4,6 +4,11 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 17/12 11:55 — conta 2: B628 + B629 + B630 no ar (conversões da Meta) — OK da Stefany 11:44/11:48
+- Todos os eventos de 17/12 voltavam 400 "Invalid parameter": o conjunto 1905596463904334 é de SITE (Pixel), sem conta do WhatsApp ligada. **B630 CAPI_DS_WABA**: a nuvem pega (GET) ou cria (POST) o conjunto da própria conta do WhatsApp (`/{waba}/dataset`), guarda 7 dias (`capids_<waba>`) e manda o evento para ele; erro → conjunto fixo + log com o motivo. `META_CAPI_DS` força um conjunto; `CAPI_DS_WABA = 0` volta ao fixo.
+- **B629 META_SO_NOVO** (Stefany: "por enquanto… compra só de empréstimo novo; ainda não tem campanha de refin, de port"): Lead só com margem de empréstimo novo; Compra do refin desligada. `META_SO_NOVO = 0` volta a contar as outras ofertas.
+- B628 (outra sessão): Meta 400 com subcódigo no log. Conferir no 1º cliente de anúncio: log `anuncio` deve trazer "Meta: conjunto da conta do WhatsApp … = …" e depois "LeadSubmitted enviado"; se vier erro de permissão, o token META_CAPI_TOKEN precisa de `whatsapp_business_manage_events`.
+
 ## 17/12 10:50 — conta 2: B625 + B625b no ar (CPF_VIVO) — OK da Stefany 10:43
 - Antes de simular, a nuvem confere a troca/portabilidade, o refin e o aumento DELA em andamento (7 dias) pelo CPF **e pelo telefone** (outro CPF no mesmo número, 9 a mais/a menos), além das propostas do New Corban. Achou → agente com o que está em andamento ("JÁ TEM OPERAÇÃO NOSSA EM ANDAMENTO PELO CPF"), sem oferta nova. Caso: cliente final 8595 recebeu a mesma oferta completa de novo com a troca aceita desde 16/12 (esperando extrato).
 - Chaves: `CPF_VIVO = 0` desliga tudo; `CPF_VIVO_FONE = 0` só pelo CPF; `CPF_VIVO_DIAS` (padrão 7). Teste `nuvem/teste_cpfvivo.mjs` 12/12; teste_f2 sem falha nova. Publicado pela API de conteúdo (hunks `tools/deploy/hunks-b625b.json`): no ar === enviado, 46 bindings.
