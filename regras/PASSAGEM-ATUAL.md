@@ -4,6 +4,13 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 17/12 20:30 — conta 2: B649 + B650 NO AR e robô 17.45 NO AR (Stefany 19:59 "quero agora e 24 horas na nuvem" · 20:08 "sim" para o editor · 20:12 "agora e ajusta a nuvem")
+- Nuvem publicada pelo EDITOR da Cloudflare (o PUT /content deu 403 de proteção da Cloudflare): ar conferido igual ANTES do Implantar; no ar = hunks b649 + b650 sobre o ar (1.698.171 caracteres, 50 bindings, AG_CONTA=2). main = 9e1a7df.
+- B649 rodando: 1º ciclo "todas" pediu 5 consultas ao banco sem erro (ncb_estado/ncb_res no D1).
+- B650 (AUM_SOFACTA_FIM): aumento de quem só pode na FACTA (invalidez 60+ / pensão < 45, B520) recusado pela FACTA → item 'recusado', nota e o agente avisa o cliente; nunca Qualibank. Caso José final 2890 (esp. 32, 62 anos): família avisada 20:14 por ordem da Stefany.
+- Robô 17.45 no main (fd22d48). A aba fixa do Zap ainda roda 17.44 (sem F5); abri uma aba do Zap no MEU grupo do Chrome do atendimento → 17.45, virou a central: batida voltou 20:28 (pap 'tudo'). Multicorban sem sinal há ~57 min (mc).
+- Regra do agente (nuvem/agente-zap-so-conectores.md, 4408113): digita pelo conector A QUALQUER HORA quando a nuvem devolve; nunca "STEFANY: PENDENTE" para digitar/simular/link; Daycoval → C6.
+
 ## 17/12 19:42 — conta 2: B649 + robô 17.45 PRONTOS, publicação às 21h (OK da Stefany 19:42)
 - 19:27 fechei a aba do Botmaker (o robô estava mandando mensagem e recarregando lá — Stefany 19:26 "não tem necessidade"). A aba de Propostas do New Corban ficou aberta no Chrome do atendimento (o robô 12.35 consulta as propostas no banco por ela).
 - B649 (ramo nuvem-b649, a96d64b, teste nuvem/teste_b649.mjs 14/0): NC_CONSULTA_BANCO — a nuvem pede ao New Corban a consulta no banco (POST apiv2 /v2/integrations/<banco>/consult-proposal {proposal_id}, acesso de tela da nuvem) — quentes de 15 em 15 min, lista inteira de hora em hora, 7h–22h, 5 por minuto. Substitui a aba ?p=propostas.
