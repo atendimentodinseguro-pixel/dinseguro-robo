@@ -4,6 +4,13 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 17/12 14:08 — conta 2: B641 no ar (dados da consulta no contato do Zap sem falha) — OK da Stefany 14:08
+- Antes: a consulta grava CPF, Benefício, Margem (com data), Idade e DDB no contato do Zap, mas em 17/12 foram 8 "sem contato" (cliente do anúncio ainda sem contato no Zap) e a nuvem desistia; conversa do Botmaker migrado (bm:) ficava de fora.
+- Agora: sem contato → fila D1 kv `cpfctq:<telefone>` (6 h), nova tentativa a cada 10 min; na 4ª cria o contato (nome + telefone) e grava; até 6 tentativas. Número migrado também grava. Chaves `ZR_CPFCONT_RE = 0` e `ZR_CPFCONT_CRIA = 0`.
+- Publicado (hunks-b641.json, 3 blocos), no ar = enviado, bindings 49 antes e depois, implantação 17:08:30Z. Teste `nuvem/teste_b641.mjs` 15·0, suíte igual.
+- Visto com cliente real: 4 dos 8 de hoje postos na fila → 3 gravados às 14:09 (final 1377 conferido no Zap: CPF, margem, idade); final 1864 ainda sem contato, segue nas tentativas (cria na 4ª). Os outros 3 não têm CPF guardado na nuvem.
+- Ainda não visto com cliente real: a criação do contato na 4ª tentativa.
+
 ## 17/12 13:38 — conta 2: B640 no ar (ANU_CANAL: anuência no número aberto, vídeo novo como arquivo) — OK da Stefany 13:37
 - Causa (casos FACTA cliente final 8254 e cliente final 3860): a evolução usava só o 1º telefone do cadastro; no número migrado do Botmaker (B613) mandava sem olhar a janela, abria conversa no departamento do bot e registrava "enviada"; o vídeo ia como link (antigo, do Botmaker), e a resposta rápida anuencia2 do Zap tinha o vídeo antigo, que não chegou.
 - Agora: número com o Zap aberto entre os telefones do cadastro e os do mesmo CPF (f2/aum/clt/lt); número migrado só com janela aberta em conversa existente (fechada = FALHOU, segue WhatsApp Web); vídeo `midia/anuencia-padrao.mp4` sempre como arquivo, sem a imagem antiga; vídeo falhou → agente, nunca link. Chave `ANU_CANAL = 0`.
