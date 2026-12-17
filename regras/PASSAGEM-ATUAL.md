@@ -80,6 +80,14 @@ De segunda 14/12 13:06 até 17/12 manhã o projeto ficou na **conta 1**. Vários
 - 14/12: a Stefany aprovou o ajuste do `construir_planilha.py` (invalidez inclui ESP 32/92; carência CAR 90/90C; tabela sem faixa de valor entra em todas as faixas com *; faixa de ticket sempre separada COM e SEM carência; invalidez também por ticket) — feito pela conta 2 (commit e28d63f no dinseguro-docs).
 - Comissão nunca vai para este repositório aberto.
 
+
+## 17/12 10:07 — conta 2: B623 no ar (pedido de CPF repetido no meio do fluxo do bot do Zap)
+- Publicada pela API de conteúdo (aba leve do console do D1, sem o editor), hunks `tools/deploy/hunks-b623.json` (commit ca2031d). Conferido: no ar === enviado, 46 bindings antes e depois, deploy 13:07:19Z.
+- Causa (caso final 1377): o CPF chegou no meio das perguntas automáticas do bot do Zap (nome, e-mail, dados bancários); a consulta deu com margem mas a simulação não saiu, e FC_RETENTA, a promessa B598 e a ROB_SEGURA contaram as perguntas do bot como "alguém respondeu"; a B615 olhava só a última mensagem e pediu o CPF de novo.
+- Agora: mensagem do bot do Zap SEM a marca invisível da nuvem é fluxo automático, não resposta (`fluxoBot623`); quem já mandou o CPF nas últimas 3 h não recebe o pedido de CPF da B615 — a nuvem consulta de novo (fcRe). Chave `BOT623 = 0`.
+- Cliente final 1377: posto de novo na fila FC_RETENTA às 10:08 → a nuvem consultou e mandou a simulação às 10:08 (visto com cliente real).
+- ⚠ 10:08: "robô sem sinal há 34 min" — o robô do Chrome está parado desde ~09:33.
+
 ## 16/12 21:35 — conta 1: B609 no ar (21:32) — FullConsig sem resposta: sem a 2ª consulta na hora — OK da Stefany 21:28
 - O que mudou: na B563, quando o FullConsig não respondia, a nuvem esperava 5 s e consultava de novo DENTRO do atendimento da mensagem. Isso somava tempo e chegava perto do corte de 30 s da Cloudflare (B598). Agora a consulta que falhou só marca a falha e a nova consulta fica com o relógio, pela fila, em 1 min (o resto da B563 não mudou: 3 tentativas, depois fila do Chrome + aviso).
 - Chave: FC_RE_AGORA = 1 religa a 2ª consulta na hora (padrão desligado). FC_RETENTA = 0 continua desligando a B563 inteira.
