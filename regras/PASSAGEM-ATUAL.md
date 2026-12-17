@@ -81,6 +81,13 @@ De segunda 14/12 13:06 até 17/12 manhã o projeto ficou na **conta 1**. Vários
 - Comissão nunca vai para este repositório aberto.
 
 
+
+## 17/12 10:43 — conta 2: B626 no ar (valor escolhido no bot do Zap = aceite quando cabe)
+- Publicada pela API de conteúdo (aba leve do D1), hunks `tools/deploy/hunks-b626.json`; o ar tinha mudado antes (outra sessão) e os pedaços foram aplicados em cima da versão nova. Conferido: no ar === enviado, 46 bindings, deploy 13:43:00Z, log da nuvem andando 10:43:17. B625 (outra sessão) NÃO está no ar.
+- O número B624 era da outra sessão (ramo b624-oferta-resto) → esta regra é a **B626** (teste `nuvem/teste_b626.mjs` 9·0).
+- Regra: valor escolhido no bot do Zap ("simulação personalizada… Receba R$ X") que cabe (≤ máximo, ≥ R$ 10 mil ou perto do máximo, ≥ mínimo) → mensagem padrão de aceite e digita direto, sem simular de novo. Não cabe (ex.: final 1377 escolheu 30 mil com máximo 25 mil) → simulação normal. Chave `F2_BOTVAL = 0`.
+- ⚠ Robô do Chrome continua sem sinal (68 min às 10:42).
+
 ## 17/12 10:07 — conta 2: B623 no ar (pedido de CPF repetido no meio do fluxo do bot do Zap)
 - Publicada pela API de conteúdo (aba leve do console do D1, sem o editor), hunks `tools/deploy/hunks-b623.json` (commit ca2031d). Conferido: no ar === enviado, 46 bindings antes e depois, deploy 13:07:19Z.
 - Causa (caso final 1377): o CPF chegou no meio das perguntas automáticas do bot do Zap (nome, e-mail, dados bancários); a consulta deu com margem mas a simulação não saiu, e FC_RETENTA, a promessa B598 e a ROB_SEGURA contaram as perguntas do bot como "alguém respondeu"; a B615 olhava só a última mensagem e pediu o CPF de novo.
