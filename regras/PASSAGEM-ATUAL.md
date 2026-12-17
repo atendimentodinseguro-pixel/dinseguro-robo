@@ -69,6 +69,21 @@ De segunda 14/12 13:06 até 17/12 manhã o projeto ficou na **conta 1**. Vários
 - Aba própria em dash.cloudflare.com (fechar no fim). Pelo JS da página: GET `/api/v4/accounts/<conta>/workers/scripts/dinseguro-zap/content/v2` (formData → worker.js) → aplicar os pedaços de `tools/deploy/hunks-*.json` (cada pedaço tem que aparecer 1 vez só no código DO AR, não no main — outras sessões publicam por cima) → `new Function` para sintaxe → conferir que o ar não mudou → PUT `/content` (metadata main_module + worker.js como application/javascript+module) → conferir no ar === enviado e bindings iguais. Os pedaços saem de `python3 hunks.py` (diferença do worker.js contra o HEAD). Editor da Cloudflare trava o Chrome — não usar.
 - Tudo com teste (teste_f2 comparado com a base, que tem ~20–30 falhas de horário) e chave de desligar. Dizer à Stefany o que ainda não foi visto com cliente real.
 
+### Tarefas agendadas e comissões (chat das comissões, conta 1, 17/12 09:40)
+**Tarefas agendadas são de cada conta.** Todas as de baixo estão na **conta 1** e continuam rodando lá (gastam o limite da conta 1) — a conta 2 não as vê e não tem cópia delas. A Stefany decide: deixar na conta 1, ou a conta 2 cria as suas e a conta 1 pausa as dela (nunca as duas ao mesmo tempo, para não coletar/enviar em dobro).
+- Coleta Tabela de Comissões TechApi — seg a sex 7h50, 11h50, 17h50 (5 produtos + passo 5c: comissões para a nuvem, kv `com_port_novo` → `com_res`).
+- Coleta Refin puro TechApi — seg a sex 7h55, 11h55, 17h55.
+- Funil de vendas diário — 8h48 · Relatórios Botmaker + Remarketing + bases — 9h · Relatório quem assinou (noite) — 22h41.
+- Vigia da verba (Meta Ads) — 7h34 · Conversões Meta - Zap Responder — de hora em hora (:52) · Stories de depoimento — segunda 9h33 · Lance em feriado nacional.
+- Régua de portabilidade de um cliente (criada 08/12, dias 1 a 5) — **já terminou em 15/12 e continua ligada**: pode ser desligada.
+- O "Agente da nuvem" de cada conta é chamado pela nuvem conforme `AG_CONTA` (seção 5).
+
+**Comissões (TechApi):**
+- A conta 2 responde comissão pelos arquivos de `dinseguro-docs/comissoes/` (ler `LEIA-ME.md` e `COMO-RODAR-NO-CLAUDE-2.md`; nunca o site). A conta 1 usa os docs `COMISSOES-*-ATUAL` do projeto.
+- ⚠ **A cópia para o `dinseguro-docs` parou**: o último commit lá é de 14/12 10:28, mas as coletas de 14/12 a 17/12 da conta 1 gravaram só no projeto (o passo 5b das tarefas não está chegando ao repositório). Antes de responder comissão, olhar a data no cabeçalho do arquivo; se for velha, fazer uma coleta (passo a passo em `COMO-RODAR-NO-CLAUDE-2.md`) e gravar em `comissoes/`.
+- 14/12: a Stefany aprovou o ajuste do `construir_planilha.py` (invalidez inclui ESP 32/92; carência CAR 90/90C; tabela sem faixa de valor entra em todas as faixas com *; faixa de ticket sempre separada COM e SEM carência; invalidez também por ticket) — feito pela conta 2 (commit e28d63f no dinseguro-docs).
+- Comissão nunca vai para este repositório aberto.
+
 ## 16/12 21:35 — conta 1: B609 no ar (21:32) — FullConsig sem resposta: sem a 2ª consulta na hora — OK da Stefany 21:28
 - O que mudou: na B563, quando o FullConsig não respondia, a nuvem esperava 5 s e consultava de novo DENTRO do atendimento da mensagem. Isso somava tempo e chegava perto do corte de 30 s da Cloudflare (B598). Agora a consulta que falhou só marca a falha e a nova consulta fica com o relógio, pela fila, em 1 min (o resto da B563 não mudou: 3 tentativas, depois fila do Chrome + aviso).
 - Chave: FC_RE_AGORA = 1 religa a 2ª consulta na hora (padrão desligado). FC_RETENTA = 0 continua desligando a B563 inteira.
