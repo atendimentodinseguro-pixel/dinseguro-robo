@@ -56,4 +56,6 @@ const id24 = n => String(n).padStart(24, 'a');
   T('B640 vídeo falhou → não manda link', !X.sent.some(s => /api\/whatsapp\/message/.test(s.u) && s.b.type !== 'video' && /\.mp4/.test(JSON.stringify(s.b))), X.sent); T('B640 vídeo falhou → false (agente)', r === false && X.lf().some(l => /B640 ANUÊNCIA.*VÍDEO não saiu/.test(l)), X.lf()); }
 // 11. /anuencia2 aponta para o vídeo novo
 T('B640 /anuencia2 = vídeo novo', /anuencia-padrao\.mp4$/.test(W.BM_FIXO['/anuencia2'].media.url));
+{ const FC = '5545900000007'; const X = mk({ [FC]: { id: id24(1), min: 15 } }); const c = { _id: id24(1), sessionId: 'dep-atend-1111111111111111111', chatId: FC }; await W.anuAutoZap(X.env, c, FC, 'Fulano', 'FACTA', '999'); T('B648 vídeo sumido → agente chamado', X.lf('f2').some(l => /0007 B648/.test(l)), X.lf('f2')); }
+{ const FC = '5545900000008'; const X = mk({ [FC]: { id: id24(1), min: 15 } }); X.env._videoNaConversa = 1; const c = { _id: id24(1), sessionId: 'dep-atend-1111111111111111111', chatId: FC }; await W.anuAutoZap(X.env, c, FC, 'Fulano', 'FACTA', '999'); T('B648 vídeo na conversa → agente NÃO chamado', !X.lf('f2').some(l => /0008 B648/.test(l)), X.lf('f2')); }
 console.log('B640:', ok, 'certos ·', er, 'errados'); process.exit(er ? 1 : 0);

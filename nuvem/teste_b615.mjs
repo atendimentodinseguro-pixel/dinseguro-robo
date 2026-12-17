@@ -29,4 +29,9 @@ const bot = (m, t) => ({ autor: 'bot', createdAt: iso(m), mensagem: { type: 'tex
   T('B623 BOT623 = 0 → como antes (segue para o pedido do CPF, sem reconsulta)', r.n623 === globalThis.__n623 && /B615: .*pedi o CPF|REPETIDA/.test(JSON.stringify(r.lf.slice(-1))) , r); }
 T('B616: sem nome oficial não usa o do perfil', W.nmPref('', 'Olavo') === '');
 T('B616: nome oficial continua', W.nmPref('MARIA DA SILVA', 'Mary') === 'Maria');
+
+{ const nv = (m, t) => ({ autor: 'bot', createdAt: iso(m), mensagem: { type: 'text', mensagem: t + '\u2063' } }); const r = await cena([{ autor: 'atendente', createdAt: iso(9), mensagem: { type: 'text', mensagem: 'Me avisa quando concluir' } }, { autor: 'usuario', createdAt: iso(8), mensagem: { type: 'text', mensagem: 'Ok' } }, nv(6, 'boa notícia! Agora falta só a sua confirmação no Meu INSS'), nv(6, 'Se travar em alguma parte, me manda um print')], {}, 8); T('B647 caso 5930: anuência da nuvem (autor bot com marca) → NÃO pede CPF', r.sent.length === 0 && r.row.feito === 2, r); }
+{ const r = await cena([cli(8), { autor: 'bot', createdAt: iso(7), mensagem: { type: 'text', mensagem: 'Recebi sua mensagem\u2063' } }], {}, 8); T('B647: só a nuvem respondeu depois do cliente → NÃO pede CPF', r.sent.length === 0, r); }
+{ const r = await cena([cli(6), bot(6), bot(6)], { BOT5_SOBOT: '0', BOT623: '1' }, 6); T('B647 desligado: fluxo puro do bot continua pedindo', r.row.feito === 1, r); }
+{ const r = await cena([{ autor: 'atendente', createdAt: iso(9), mensagem: { type: 'text', mensagem: 'Oi' } }, cli(8), bot(7)], {}, 8); T('B647: conversa já atendida antes + só bot depois → NÃO pede CPF', r.sent.length === 0, r); }
 console.log('B615/B616:', ok, 'certos ·', er, 'errados'); process.exit(er ? 1 : 0);
