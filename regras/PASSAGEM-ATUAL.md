@@ -4,6 +4,14 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 17/12 18:35 — conta 2: conversões da Meta pelo WhatsApp FUNCIONANDO nos dois números
+- Causa do erro 2804132: os conjuntos de dados que usávamos não eram ligados à conta do WhatsApp (WABA). O suporte do Zap (Kauane) criou os conjuntos certos, ligados à WABA de cada número.
+- 0800 686 → WABA 990407517225974 → conjunto 1783567049412801 (portfólio Dinseguro Promotora III). Cloudflare: META_DS_990407517225974 = 1783567049412801 (variável) + META_TK_990407517225974 (segredo, token novo colado pela Stefany). Zap: "0800 686 - WhatsApp" com o ID e o token novos.
+- 0800 191 → WABA 1189027640334158 → conjunto 1501219118799422 (portfólio Matias acecssorios IV). Cloudflare: META_DS_1189027640334158 = 1501219118799422 (variável nova; vale mais que o CAPI_DS_FIXO do código) + META_TK_1189027640334158 girado com o token novo. Zap: "0800 191 - WhatsApp" com o ID e o token novos.
+- Token só aparece no "Gerar token de acesso" do conjunto DEPOIS de atribuir pessoas a ele (Configurações da empresa → Conjuntos de dados → Atribuir pessoas, acesso total). A Stefany gera/cola; o Claude nunca copia token.
+- Teste 18:30 pela capi_fila: 686 (cliente do anúncio) lead → ok, compra R$ 1 → ok; 191 (cliente final 3004) lead → ok, compra R$ 1 → ok.
+- Conjuntos antigos (1905596463904334, 4318389331763951, 1259885272592073) não servem para WhatsApp; não usar.
+
 ## 17/12 14:08 — conta 2: B641 no ar (dados da consulta no contato do Zap sem falha) — OK da Stefany 14:08
 - Antes: a consulta grava CPF, Benefício, Margem (com data), Idade e DDB no contato do Zap, mas em 17/12 foram 8 "sem contato" (cliente do anúncio ainda sem contato no Zap) e a nuvem desistia; conversa do Botmaker migrado (bm:) ficava de fora.
 - Agora: sem contato → fila D1 kv `cpfctq:<telefone>` (6 h), nova tentativa a cada 10 min; na 4ª cria o contato (nome + telefone) e grava; até 6 tentativas. Número migrado também grava. Chaves `ZR_CPFCONT_RE = 0` e `ZR_CPFCONT_CRIA = 0`.
