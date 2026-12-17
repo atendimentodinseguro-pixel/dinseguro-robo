@@ -146,3 +146,6 @@
 - Ajuste (margem negativa B518, enquadramento) só na parcela do **refin da port**.
 - C6 respondeu "Portabilidade: Valor da taxa X está fora dos limites" → a taxa da portabilidade não tem como ser enquadrada (a parcela dela não muda) → sem troca nesse banco; a recusa explica. Taxa abaixo do mínimo (refin pela ponderada) também não tem jeito.
 - O enquadramento antigo da Flex que baixava a parcela da portabilidade ficou desligado. Chave `PORT_PARC_FIXA = 0` volta ao antigo.
+
+
+[B644] ⛔⛔ **TROCA/PORTABILIDADE SEMPRE PELA API DA NUVEM, NUNCA PELO ROBÔ (Stefany 17/12 15:00: "já era para ter trocado tudo que dá para API; no computador nada que possa ficar na API e na nuvem"; caso cliente final 2299, Zap: troca do Itaú, 2º item da oferta, combinada para depois do pagamento do 1º; pago o 1º, o agente pediu ROBO, o robô estava parado e o cliente ficou esperando):** agente pede `PEDIDO À NUVEM: TROCA` (ou `TROCA <contrato>`); ROBO que fala de simular/digitar troca é desviado para a API; quando o 1º item da oferta é PAGO e a troca escolhida ainda não andou, a nuvem põe a troca sozinha. A nuvem simula (FullConsig/New Corban), digita no banco pela nota (comissão + 20% do troco), manda o texto padrão com o(s) link(s) e faz os toques. Troca já feita ou andando não é refeita. Chave `TROCA_API = 0` desliga. Teste: `nuvem/teste_b644.mjs`.
