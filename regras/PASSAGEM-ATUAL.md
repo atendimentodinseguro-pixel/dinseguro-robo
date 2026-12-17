@@ -126,6 +126,14 @@ De segunda 14/12 13:06 até 17/12 manhã o projeto ficou na **conta 1**. Vários
 
 
 
+## 17/12 20:00 — conta 2: DCY_GUARDA NO AR (OK da Stefany 19:28 e 19:48)
+
+- Caso de origem: cliente final 8625 (invalidez 50 anos). Agente pediu "ROBO: digitar no Daycoval" às 12:00 e prometeu o link; o robô do Chrome estava sem sinal (~6 h) e o Daycoval já tinha recusado o CPF em 02/12 (B444). Às 16:00 o Claude digitou à mão no portal: "CPF fora da política de crédito - 04" de novo, nenhuma proposta criada. Às 19:08 o cliente recebeu o retorno honesto (com OK da Stefany), numa conversa nova (a antiga tinha sido encerrada sem retorno).
+- DCY_GUARDA (0 desliga): (1) recusa do Daycoval guardada por CPF por 60 dias (chave dcyrec_<cpf>; o agente grava com `PEDIDO À NUVEM: RECUSA DAYCOVAL <cpf> <motivo>`) → pedido ROBO "digitar no Daycoval" desse CPF volta ao agente na hora (CONFERIDO no pedido passa); (2) robô do Chrome sem sinal na hora do pedido → fica na fila, mas a Stefany é avisada NA HORA (f2DcyAviso com "SEM SINAL") e uma nota manda o agente não prometer link/prazo. Instrução nova no nuvem/agente-zap-so-conectores.md.
+- Commit c/ teste nuvem/teste_dcyguarda.mjs (16·0); teste_clt 133·0; teste_f2 sem falha nova; aum/b613/f2_hora/refinfacta já falhavam antes. Hunks tools/deploy/hunks-dcy-guarda.json (7/7).
+- Publicado pelo EDITOR, ar conferido ANTES do Implantar. No ar: sha256 6e46b089…, 5.337 linhas, 50 bindings, AG_CONTA=2. Gravada a recusa do CPF final 8625 no D1 (kv dcyrec_…, 60 dias).
+- ⚠️ Continua: o ar tem 3 linhas do zrAnuncioContato (B628/B633) que NÃO estão no GitHub (preservadas de novo).
+
 ## 17/12 14:55 — conta 2 (chat CLT): CLT_PRESMAT + CLT_FACTA_OFF NO AR (OK da Stefany 14:46)
 
 - CLT_PRESMAT (0 desliga): Presença "matrícula não encontrada ou inativa" + FACTA sem emprego (e C6 sem ok) → 'sem' (vai para o FGTS), sem selfie do C6.
