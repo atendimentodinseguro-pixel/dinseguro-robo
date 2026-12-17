@@ -11,4 +11,6 @@ T('01h, pedido real → não avisa', !f({}, {}, () => 1, d24));
 T('10h, pedido real → avisa', !!f({}, {}, () => 10, d24));
 T('10h, TESTE → não avisa', !f({}, { teste: 1 }, () => 10, d24));
 T('REFIN_AVISO_HORA=0, 01h → como antes (avisa com DIG_24H)', !!f({ REFIN_AVISO_HORA: '0' }, {}, () => 1, d24));
+{ const j = s.indexOf('B619: o aviso de recusa'); const c2 = s.slice(s.lastIndexOf("else if (job.estado === 'erro' && !job.avisouRecusa", j), j); const e2 = c2.slice(c2.indexOf("!(String(env.REFIN_AVISO_HORA"), c2.lastIndexOf(') {')); const g = new Function('env', 'job', 'horaBR', 'return ' + e2 + ';');
+  T('recusa 01h → não avisa', !g({}, {}, () => 1)); T('recusa 10h → avisa', !!g({}, {}, () => 10)); T('recusa teste → não avisa', !g({}, { teste: 1 }, () => 10)); T('recusa REFIN_AVISO_HORA=0 → como antes', !!g({ REFIN_AVISO_HORA: '0' }, {}, () => 1)); }
 console.log('B619:', ok, 'certos ·', er, 'errados'); process.exit(er ? 1 : 0);
