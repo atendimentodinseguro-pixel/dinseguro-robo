@@ -4,6 +4,10 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 17/12 18:50 — conta 2: central do robô reaberta (aba do Botmaker, temporária) — "FAZ VC" da Stefany 18:48
+- A central (aba do Botmaker) estava fechada desde 09:34: a fila da nuvem para o Chrome parou (1 aceito parado ~11 h, 6 pedidos "precisa de tela", 130 notas do Zap). Reabri uma aba do Botmaker no Chrome do atendimento: batida voltou e a fila foi consumida em 1 min.
+- Essa aba NÃO pode ser fechada até a fase 2 (central fora do Botmaker, na aba do Zap) ficar pronta e publicada com OK da Stefany. Notas do Botmaker não precisam mais ser lidas (Stefany 18:39).
+
 ## 17/12 18:35 — conta 2: conversões da Meta pelo WhatsApp FUNCIONANDO nos dois números
 - Causa do erro 2804132: os conjuntos de dados que usávamos não eram ligados à conta do WhatsApp (WABA). O suporte do Zap (Kauane) criou os conjuntos certos, ligados à WABA de cada número.
 - 0800 686 → WABA 990407517225974 → conjunto 1783567049412801 (portfólio Dinseguro Promotora III). Cloudflare: META_DS_990407517225974 = 1783567049412801 (variável) + META_TK_990407517225974 (segredo, token novo colado pela Stefany). Zap: "0800 686 - WhatsApp" com o ID e o token novos.
