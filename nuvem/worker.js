@@ -4735,6 +4735,7 @@ let CLT_DBOK = 0; const CLT_NAO = new Map();   /* conversa sem a etiqueta CLT: n
 function cltLigado(env, fone) { const v = String(env.CLT_ON || ''); if (v === '0') return false; if (v === '1') return true; return String(env.TESTE_FONES || TESTE).split(',').map(f13).includes(f13(fone)); }
 /* INSS SEM BENEFÍCIO → CLT ANTES DO 07 (Stefany 15/12 20:33, caso Silvia): CPF que existe mas não tem benefício do INSS (não aposentado nem pensionista) passa pela consulta do crédito do trabalhador ANTES do 07. Tem CLT → fluxo CLT normal. Não tem → retorno padrão do 07 (F1_SEM_BEN) + etiqueta 07 + card '07 Não identificado' + fecha (sem a oferta do FGTS). Só Zap (Botmaker fica de fora). Chave INSS_CLT: vazio = só os números de teste + a lista INSS_CLT_FONES · 1 = todos · 0 = desliga */
 let CLT_SEMVINC_OFF = false;
+let CLT_MARG_MIN_V = 50;   /* margem mínima para valer a selfie do C6 (env CLT_MARG_MIN; 0 desliga) */
 function inssCltLigado(env, fone) { const v = String(env.INSS_CLT || '').trim(); if (v === '0' || String(env.CLT_ON || '') === '0') return false; if (v === '1' || (v === '' && String(env.INSS_CLT_PADRAO || '1') !== '0')) return true; /* B602 (Stefany 16/12 19:18 'foi falado ontem que se não localizar tenta CLT e se não for registrado etiqueta e encerra'): ligado para TODOS sem precisar da variável. INSS_CLT = 0 desliga; INSS_CLT_PADRAO = 0 volta a só teste */ return String(env.TESTE_FONES || TESTE).split(',').concat(String(env.INSS_CLT_FONES || '').split(',')).map(f13).filter(Boolean).includes(f13(fone)); }
 async function cltDoInss(env, x) {
   if (!inssCltLigado(env, x.fone) || /^bm:/.test(String(x.sid || '')) || !(await cltDb(env))) return false;
@@ -4806,8 +4807,14 @@ function cltDecide(I, hoje) {
     if (comM.length || L.some(x => x.semMargem)) return { acao: 'sem', motivo: 'sem margem', idade, margem: comM.length ? Math.max(...comM.map(e => e.margem)) : 0 };
     return { acao: 'c6', motivo: 'nenhum banco mostrou a margem: o C6 decide', idade };
   }
+  /* CLT_MARG_MIN (Stefany 17/12 10:25, cliente com margem de R$ 8,01: mandou a selfie do C6 e o FGTS antes de ele autorizar): margem abaixo da parcela mínima (R$ 50, o que a Presença exige) não vale a selfie do C6 → vai direto para o final (FGTS). 0 desliga */
+  const mMin = typeof CLT_MARG_MIN_V !== 'undefined' ? +CLT_MARG_MIN_V : 50;
+  if (mMin > 0 && melhor.margem < mMin) return { acao: 'sem', motivo: 'margem de R$ ' + melhor.margem.toFixed(2) + ' (abaixo da parcela mínima de R$ ' + mMin + ')', idade, margem: melhor.margem };
+  /* idade: a Presença faz de 20 a 62 anos e o C6 de 21 a 60 — "idade fora da faixa" da Presença também tira o C6 (sem nascimento na ficha) */
+  const idForaP = L.some(x => /idade fora da faixa/i.test(String(x.motivo || '')));
   const meses = cltMeses(melhor.adm, hoje);
   const motNao = [];
+  if (idForaP && idade === null && mMin > 0) motNao.push('idade fora da faixa da Presença (20 a 62), também fora do C6 (21 a 60)');
   if (meses !== null && meses < 3) motNao.push(meses + ' mês(es) de casa (C6 pede 3)');
   if (idade !== null && (idade < 21 || idade > 60)) motNao.push(idade + ' anos (C6 faz de 21 a 60)');
   if (motNao.length) return { acao: 'sem', motivo: 'tem margem (R$ ' + melhor.margem.toFixed(2) + '), mas reprovado: ' + motNao.join(', '), meses, idade, margem: melhor.margem };
@@ -4970,7 +4977,7 @@ async function cltVolta(env, C, ag) {
       if (!C.c6sLog) { C.c6sLog = 1; await cltLog(env, C, 'C6 sem selfie: ' + (S.ok ? 'JÁ AUTORIZADO, oferta ' + cltResumoOf(S.sims) : 'sem oferta/sem autorização (' + ((S.code + ' ' + S.motivo).trim() || (S.term ? 'sem resposta' : 'não respondeu em 90 s')).slice(0, 100) + ')')); }
       if (S.ok) I.c6 = S; }
     for (const b of ['presencabank', 'facta', 'c6']) { if (!I[b]) continue; if (I[b].nome && !C.nomeOf) C.nomeOf = I[b].nome; if (I[b].nasc && !C.nasc) C.nasc = I[b].nasc; if (I[b].mae && !C.mae) C.mae = I[b].mae; if (I[b].sexo && !C.sexo) C.sexo = I[b].sexo; if (I[b].ok) { C.ofs = C.ofs || {}; C.ofs[b] = cltResumoOf(I[b].sims); } }
-    CLT_SEMVINC_OFF = String(env.CLT_SEMVINC || '1') === '0'; const D = cltDecide(I, ag); const el = ag - (+C.tCons || ag);
+    CLT_SEMVINC_OFF = String(env.CLT_SEMVINC || '1') === '0'; CLT_MARG_MIN_V = env.CLT_MARG_MIN !== undefined ? +env.CLT_MARG_MIN : 50; const D = cltDecide(I, ag); const el = ag - (+C.tCons || ag);
     C.dec = { acao: D.acao, motivo: D.motivo, meses: D.meses, idade: D.idade, margem: D.margem, pres: (I.presencabank.code + ' ' + I.presencabank.motivo).slice(0, 120), facta: (I.facta.code + ' ' + I.facta.motivo).slice(0, 120), c6: I.c6 ? 'oferta sem selfie' : '' };
     if (D.acao !== 'oferta') {
       if ((!I.presencabank.term || !I.facta.term) && el < 4 * CLT_MIN) { prox(1); return cltPoe(env, C); }   /* banco ainda consultando */
@@ -4987,6 +4994,8 @@ async function cltVolta(env, C, ag) {
     if (I.link && !C.c6Link) { C.c6Link = I.link; const ok = await cltManda(env, C, CLT_TX.c6(I.link)); await cltCard(env, C, 'c6'); await cltLog(env, C, 'link de selfie do C6 ' + (ok ? 'enviado' : 'NÃO saiu')); }
     if (I.ok) return cltOferta(env, C, 'c6', I.sims, 'clt');
     if (I.term && /^system\.|^envio$|timeout|indispon/i.test(I.code + ' ' + I.motivo) && (+C.c6Tent || 0) < 2) { C.c6Tent = (+C.c6Tent || 0) + 1; await cltLog(env, C, 'C6 deu erro técnico (' + (I.code + ' ' + I.motivo).slice(0, 80) + ') → tento de novo (' + C.c6Tent + 'ª)'); C.ex.c6 = await cltSimula(env, 'c6', 'clt', { simulation_basis: 'by_full_available', client: cltCli(C) }); C.tC6 = ag; prox(1); return cltPoe(env, C); }   /* teste da Stefany 12/12 22:44: 'Resposta do banco em formato inesperado' foi tratado como reprovação */
+    /* CLT_C6ESPERA (Stefany 17/12 10:25 'por que mandou FGTS antes dele autorizar no C6?'): o C6 devolve "esperando a selfie" e encerra a consulta na hora — isso NÃO é selfie vencida. Espera os 30 min do link, perguntando de novo ao C6 (sem gerar link novo) a cada 2 min. 0 volta ao antigo */
+    if (I.term && I.aut && !I.ok && ag - (+C.tC6 || ag) < 32 * CLT_MIN && String(env.CLT_C6ESPERA || '1') !== '0') { if (ag - (+C.tC6Re || +C.tC6 || 0) >= 2 * CLT_MIN) { C.ex.c6 = await cltSimula(env, 'c6', 'clt', { simulation_basis: 'by_full_available', client: cltCli(C), skip_authorization: true }); C.tC6Re = ag; } prox(1); return cltPoe(env, C); }
     if (I.term) return cltSemMargem(env, C, I.aut ? 'selfie do C6 não feita no prazo' : 'C6 não aprovou (' + (I.code + ' ' + I.motivo).trim().slice(0, 120) + ')');
     if (ag - (+C.tC6 || ag) > 34 * CLT_MIN) return cltSemMargem(env, C, 'selfie do C6 não feita em 30 min');
     prox(C.c6Link ? 2 : 0.5); return cltPoe(env, C);

@@ -417,5 +417,31 @@ const presOk = presPolitica;
   let e = w.ev('qual a taxa?'); r = await W.cltTrata(w.env, e, o(w, e));
   T('IC7 com CLT_ON vazio, a resposta do cliente do INSS→CLT continua no fluxo CLT', r === true, { r });
 }
+{ // G1–G5: caso de 17/12 10:18 (margem de R$ 8,01, Presença "idade fora da faixa"; o C6 encerrou com "esperando a selfie" e a nuvem mandou o FGTS no mesmo minuto)
+  const facta8 = { status: 'failed', error: { code: 'bank.credit_policy_denied', bank_message: 'Valor maior que o permitido para politica de credito (R$ 9.000,00).', context: { employments: [{ metadata: { admission_date: '2023-07-03', available_margin: 8.01, eligible: true } }] } } };
+  const presIdade = { status: 'failed', error: { code: 'bank.client_not_eligible', bank_message: 'CPF não elegível: Idade fora da faixa permitida (20-62 anos)' } };
+  const c6EsperaFim = { status: 'completed', result: { flag: 'pending_authorization', simulations: [] }, metadata: { authorization: { status: 'waiting', link: 'https://digi.c6consig.com.br/XYZ', client_action: 'open_link' } } };
+  let w = mundo({ ex: { 'presencabank-clt': presPolitica, 'facta-clt': facta8, 'c6-clt': c6Rodando } });
+  let e = w.ev('52998224725'); await W.cltTrata(w.env, e, o(w, e)); await w.volta(1); await W.cltRelogio(w.env);
+  T('G1 margem de R$ 8,01 → sem selfie do C6, direto para o FGTS', w.est().st === 'fgts_of' && !w.M.sims.some(s => s.banco === 'c6') && /abaixo da parcela mínima/.test((w.est().dec || {}).motivo || ''), w.est().dec);
+  w = mundo({ env: { CLT_MARG_MIN: '0' }, ex: { 'presencabank-clt': presPolitica, 'facta-clt': facta8, 'c6-clt': c6Rodando } });
+  e = w.ev('52998224725'); await W.cltTrata(w.env, e, o(w, e)); await w.volta(1); await W.cltRelogio(w.env);
+  T('G2 CLT_MARG_MIN=0 → como antes (vai para o C6)', w.est().st === 'c6', w.est().st);
+  w = mundo({ ex: { 'presencabank-clt': presIdade, 'facta-clt': margem6m, 'c6-clt': c6Rodando } });
+  e = w.ev('52998224725'); await W.cltTrata(w.env, e, o(w, e)); await w.volta(1); await W.cltRelogio(w.env);
+  T('G3 Presença "idade fora da faixa (20-62)" → também fora do C6, sem selfie', w.est().st === 'fgts_of' && !w.M.sims.some(s => s.banco === 'c6'), w.est().dec);
+  w = mundo({ ex: { 'presencabank-clt': presPolitica, 'facta-clt': margem6m, 'c6-clt': c6EsperaFim } });
+  e = w.ev('52998224725'); await W.cltTrata(w.env, e, o(w, e)); await w.volta(1); await W.cltRelogio(w.env); await w.volta(1); await W.cltRelogio(w.env);
+  const n0 = w.M.sims.filter(s => s.banco === 'c6').length;
+  T('G4 C6 encerra com "esperando a selfie" → link enviado e NADA de FGTS ainda', w.est().st === 'c6' && w.M.msgs.some(m => /digi\.c6consig/.test(m)) && !w.M.msgs.some(m => m.startsWith('Verificamos')), { st: w.est().st, h: (w.est().hist || []).slice(-2) });
+  await w.volta(3); await W.cltRelogio(w.env);
+  const re = w.M.sims.filter(s => s.banco === 'c6').slice(n0);
+  T('G4 pergunta de novo ao C6 sem gerar link (skip_authorization) e não manda o link 2 vezes', re.length >= 1 && re.every(s => s.body.skip_authorization === true) && w.M.msgs.filter(m => /digi\.c6consig/.test(m)).length === 1 && w.est().st === 'c6', { n: re.length, st: w.est().st });
+  await w.volta(32); await W.cltRelogio(w.env); await w.volta(1); await W.cltRelogio(w.env);
+  T('G4 passou dos 30 min sem selfie → aí sim o FGTS', w.est().st === 'fgts_of' && w.M.msgs.some(m => m.startsWith('Verificamos')), w.est().st);
+  w = mundo({ env: { CLT_C6ESPERA: '0' }, ex: { 'presencabank-clt': presPolitica, 'facta-clt': margem6m, 'c6-clt': c6EsperaFim } });
+  e = w.ev('52998224725'); await W.cltTrata(w.env, e, o(w, e)); await w.volta(1); await W.cltRelogio(w.env); await w.volta(1); await W.cltRelogio(w.env);
+  T('G5 CLT_C6ESPERA=0 → como antes (FGTS na hora)', w.est().st === 'fgts_of', w.est().st);
+}
 console.log(`CLT: ${ok} certos · ${er} errados`);
 process.exit(er ? 1 : 0);
