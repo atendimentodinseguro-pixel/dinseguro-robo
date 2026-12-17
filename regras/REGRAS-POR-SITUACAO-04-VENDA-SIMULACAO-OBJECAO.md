@@ -223,7 +223,7 @@ Valor do bônus = o da Qualibank na simulação; régua do aumento de sempre (B5
 - Correção do caso: simulado na FACTA 73164 "Novo Smart 3 90 DIAS SB" (mesma parcela, R$ 1.390,89 a menos que a sem carência) e oferecido ao cliente às 11:56.
 - Nuvem (14/12 12:17, versão 36e1ffba): pedido `PEDIDO À NUVEM: COM CARÊNCIA` → digita no mesmo banco a mesma parcela na tabela com carência e manda o link novo (FACTA: antiga fica; C6: Chrome cancela a antiga; assinada/Daycoval/digitando → devolve ao agente). Chave `F2_AGCAR = 0` desliga.
 
-## ⭐ Valor escolhido no bot do Zap = aceite, quando cabe nas regras (regra B624, Stefany 17/12 10:14 "já era para estar" — mesma regra B096/B194 do robô)
+## ⭐ Valor escolhido no bot do Zap = aceite, quando cabe nas regras (regra B626, Stefany 17/12 10:14 "já era para estar" — mesma regra B096/B194 do robô)
 - No bot do Zap o cliente escolhe a simulação ("Segue uma simulação personalizada… Receba R$ X") antes de mandar o CPF. Se esse valor cabe — até o máximo que o benefício libera, R$ 10 mil ou mais (ou perto do máximo quando a margem não chega a 10 mil) e acima do mínimo — a nuvem NÃO manda simulação de novo: avisa "Já estou fazendo a sua proposta" e digita direto nesse valor (opção 1, sem carência).
 - Não cabe → simulação normal: valor acima do que a margem dá (o cliente NÃO aceitou um valor possível), "Outro valor" depois da escolha, abaixo de R$ 10 mil com margem para mais (escada de subir), oferta completa (troca/refin junto).
 - Chave `F2_BOTVAL = 0` desliga.
