@@ -4,40 +4,6 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
-## 0. COMEÇAR AQUI — CONTA 1 → CONTA 2 (situação em 17/12, 09:40)
-A conta 1 (Claude 1) ficou com o projeto de segunda 14/12 até hoje. Tudo abaixo foi conferido às 09:35. O detalhe de cada mudança está nas entradas datadas logo abaixo (mais nova em cima) e no `git log --since=2026-12-14` (cada commit tem hora e motivo). Clientes com nome/CPF só no texto de abertura que a Stefany cola.
-
-**1. Primeiras coisas na conta 2**
-- `AG_CONTA` está **1** → trocar para **2** (Cloudflare → worker dinseguro-zap → Variáveis) e conferir pela rota `ag_teste`. Conferir que a tarefa "Agente da nuvem" da conta 2 está ligada.
-- ⛔ **Abas (Stefany 14/12, vale para todas as contas):** o Chrome do atendimento é compartilhado. Só abrir a SUA aba de trabalho, no seu grupo, e fechar ao terminar. NUNCA abrir Botmaker, WhatsApp Web, Zap Responder, Tarefas agendadas, C6 Autorizador, Daycoval, Multicorban, FullConsig, Quali nem New Corban Propostas. Dado de cliente: New Corban e Zap pelo conector; nuvem pela aba do console do D1.
-- ⛔ **Não abrir o EDITOR da Cloudflare** (worker de 1,6 MB trava o Chrome compartilhado, 16/12). Publicar pela API (item 3).
-
-**2. O que está no ar (09:35)**
-- Nuvem: 1.622.284 caracteres, sha256 começa `9b3e17a1b95d`, 46 ligações (inclui o segredo META_CAPI_TOKEN). Comparado com o `main`: **igual, menos a B610** (só o texto do aviso "a mensagem NÃO saiu" na oferta completa — cosmético, pode publicar quando quiser). B622 (09:00) já está no ar.
-- Robô do Chrome: **17.42** no main e nas abas. **17.43** (abas ATENDIMENTO e FOLLOW-UP cobrindo uma à outra e não devolvendo) está no ramo `robo-1743` esperando o OK da Stefany.
-- Mudanças grandes desta semana (detalhe nas entradas):
-  - **Migração Botmaker → Zap LIGADA (B613c, 16/12 23:52):** tudo que a nuvem mandaria pelo Botmaker sai pelo Zap (número da conversa do cliente no Zap, senão o 0800 686 0086 = departamento 6). `BM_ZAP_SID=0` desliga. Webhook do Zap para a nuvem com os 30 departamentos (17/12 08:50), bot "Sara" e funis também.
-  - **Botmaker recusa a LISTA de conversas (/chats, 401) para a nuvem desde 16/12 18:32** (pelo navegador a mesma chave funciona). B607 cobre: a nuvem lê as conversas dela uma a uma. Causa ainda desconhecida.
-  - **Anúncio de origem e Meta:** B614 (tabela `anuncio`, referral do clique), B621 (Lead/Compra pela API de Conversões; token salvo 01:40, primeiro evento real ainda NÃO visto), B622 cria o contato do anúncio no Zap.
-  - **Etiquetas no 1º atendimento (B620)**, cliente parado 5 min no bot do Zap → nuvem pede CPF (B615), sem nome oficial não usa o nome do perfil (B616).
-  - **FullConsig sem resposta:** B563 (3 tentativas) + B609 (sem 2ª consulta na hora) + B617 (puxa a ficha do Multicorban; sem ficha → agente, não Chrome).
-  - **Portabilidade/refin do C6 são digitados PELA NUVEM na API do New Corban** (Stefany 17/12 01:00), não pelo robô no Autorizador. B618/B619 (idempotência e aviso só 8h–21h).
-  - Conta 1 (este chat): B576 conversa certa no Zap · B581 toque do link só se o New Corban provar que o link ainda espera assinatura · B584 nascimento pelo New Corban · B585 aviso de Daycoval parado · B592 recusa depois da assinatura em proposta digitada fora da nuvem · B593 "documento já pedido" só conta pedido de FOTO depois da assinatura · B607.
-- Testes de referência: `teste_f2.mjs` ~1725 certos · ~21 errados (de noite sobem para ~30: os de "simulação igual à do robô" dependem da hora; DOCRB às vezes falha sozinho). Mudança nova não pode aumentar o número de errados em relação à base do mesmo horário.
-
-**3. Como publicar a nuvem (igual em todas as sessões)**
-- Números de regra são compartilhados entre sessões: antes de escolher, `git fetch; git grep -ohE "B6[0-9][0-9]" origin/main`. Ao renomear com sed, nunca pegar linha de outra sessão.
-- commit + push no main → `tools/deploy/hunks-*.json` só com o SEU diff (difflib, 1 linha de contexto, cada âncora 1 vez só) → aba leve do console do D1 → GET `/content/v2` (corpo entre o 1º `\r\n\r\n` e `\r\n--`) → aplicar pedaços → `new Function(x.replace('export default {','const X = {'))` → conferir que o ar não mudou → PUT `/workers/scripts/dinseguro-zap/content` (FormData: metadata `{"main_module":"worker.js"}` + `worker.js` application/javascript+module) → conferir no ar === novo → fechar a aba.
-- Sempre "Posso publicar?" antes, e só com o sim da Stefany.
-
-**4. Em aberto (sistema)**
-- Causa do 401 do Botmaker em /chats (B607 cobre enquanto isso).
-- Robô 17.43 (ramo `robo-1743`) e B610: esperando OK para publicar.
-- Robô do Chrome não pegou nenhum pedido de DAYCOVAL em 16/12 (B585 avisou a Stefany). Conferir com ela se a aba do Daycoval do robô está logada.
-- Proposta da conta 1 esperando OK: fila do robô para o "AVERBE JA" do C6 também para cliente do Zap que diz que desbloqueou (hoje só o Botmaker entra) e procurar no portal da FACTA um botão de reenviar averbação.
-- Meta: primeiro evento Lead/Compra real (log 'anuncio'); quando o 0800 191 conectar, pôr o wabaId dele no CAPI_WABA.
-- 13 clientes da lista "sem resposta" do Botmaker (bmsr, 16/12 23:52) — conferir um a um (a tabela bmsr não é limpa quando o agente responde pela API).
-
 ## ⭐ TROCA 17/12/2026 09:30 — CONTA 1 → CONTA 2 (Stefany: "vamos passar tudo pro Claude 2… saber tudo que aconteceu desde segunda")
 De segunda 14/12 13:06 até 17/12 manhã o projeto ficou na **conta 1**. Vários chats da conta 1 mexeram ao mesmo tempo (nuvem, portabilidade, CLT, aumento, rondas de erros, Meta) — por isso as entradas abaixo não estão em ordem. Este bloco é o resumo; o detalhe de cada item está na entrada com o número (Bxxx) mais abaixo e no `git log --since=2026-12-14`.
 
@@ -68,6 +34,13 @@ De segunda 14/12 13:06 até 17/12 manhã o projeto ficou na **conta 1**. Vários
 ### Como publicar a nuvem (o que a conta 1 usou e funcionou)
 - Aba própria em dash.cloudflare.com (fechar no fim). Pelo JS da página: GET `/api/v4/accounts/<conta>/workers/scripts/dinseguro-zap/content/v2` (formData → worker.js) → aplicar os pedaços de `tools/deploy/hunks-*.json` (cada pedaço tem que aparecer 1 vez só no código DO AR, não no main — outras sessões publicam por cima) → `new Function` para sintaxe → conferir que o ar não mudou → PUT `/content` (metadata main_module + worker.js como application/javascript+module) → conferir no ar === enviado e bindings iguais. Os pedaços saem de `python3 hunks.py` (diferença do worker.js contra o HEAD). Editor da Cloudflare trava o Chrome — não usar.
 - Tudo com teste (teste_f2 comparado com a base, que tem ~20–30 falhas de horário) e chave de desligar. Dizer à Stefany o que ainda não foi visto com cliente real.
+
+### Complemento do chat da nuvem B576–B607 (conta 1, 17/12 09:45) — só o que não está acima
+- Conferido de novo às 09:35: no ar === main menos a B610 (sha256 do ar começa `9b3e17a1b95d`).
+- ⛔ Não abrir o EDITOR da Cloudflare no Chrome do atendimento (o worker de 1,6 MB travou o Chrome compartilhado em 16/12). Publicar só pela API de conteúdo, de uma aba leve (console do D1), e fechar a aba.
+- Deste chat, no ar: B576 (mensagem sai pela conversa/departamento certo do Zap), B581 (toque do link só se o New Corban provar que AQUELE link ainda espera assinatura), B584 (nascimento pelo New Corban), B585 (Daycoval pedido que o Chrome não faz em 10 min → aviso à Stefany), B592 (recusa depois da assinatura em proposta digitada fora da nuvem → próximo banco), B593 ("documento já pedido" só conta pedido de FOTO depois da assinatura), B607 (leitura uma a uma quando o Botmaker recusa a lista).
+- Robô do Chrome não pegou NENHUM pedido de DAYCOVAL em 16/12 (desde 12:26). Conferir com a Stefany se a aba do Daycoval do robô está logada.
+- Esperando OK da Stefany (proposta deste chat, nada feito): fila do robô para o "AVERBE JA" do C6 também para cliente do Zap que diz que desbloqueou (hoje só entra quem é do Botmaker) e procurar no portal da FACTA um botão de reenviar averbação.
 
 ### Tarefas agendadas e comissões (chat das comissões, conta 1, 17/12 09:40)
 **Tarefas agendadas são de cada conta.** Todas as de baixo estão na **conta 1** e continuam rodando lá (gastam o limite da conta 1) — a conta 2 não as vê e não tem cópia delas. A Stefany decide: deixar na conta 1, ou a conta 2 cria as suas e a conta 1 pausa as dela (nunca as duas ao mesmo tempo, para não coletar/enviar em dobro).
