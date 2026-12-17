@@ -87,6 +87,12 @@ De segunda 14/12 13:06 até 17/12 manhã o projeto ficou na **conta 1**. Vários
 
 
 
+
+## 17/12 10:55 — conta 2 (chat CLT): CLT_C6ESPERA + CLT_MARG_MIN NO AR (OK da Stefany 10:33 "sim", 10:44 "1" = pelo editor)
+- Caso (cliente final 4132, 10:18): o C6 devolveu "esperando a selfie" e a nuvem tratou como selfie vencida → mandou o link do C6 e o FGTS no mesmo minuto. E a margem dele era R$ 8,01 (FACTA "valor maior que o permitido (R$ 9.000)" é o TETO da FACTA, não oferta; prazo máximo 0).
+- CLT_C6ESPERA (0 desliga): C6 "esperando a selfie" → espera os 30 min do link, pergunta de novo ao C6 a cada 2 min com skip_authorization (sem link novo); FGTS só depois. CLT_MARG_MIN (padrão 50; 0 desliga): margem abaixo de R$ 50 não vai para a selfie do C6; "idade fora da faixa (20-62)" da Presença também tira o C6. Commit 098ab5e, hunks tools/deploy/hunks-clt-c6espera.json. teste_clt 123·0 (G1–G5 novos), teste_f2 sem falha nova.
+- ⚠ PUBLICAÇÃO: o PUT pela API de conteúdo dá 403 NESTA conta (conta 2) → publicado pelo EDITOR da Cloudflare (a Stefany escolheu, sabendo que trava o Chrome uns minutos). ERRO MEU às 10:49: a conferência "ar mudou" e o Implantar saíram juntos e a minha versão passou por cima da B625/B625b (publicada 10:45 por outra sessão). Corrigido às 10:54: versão no ar = a da outra sessão das 10:50 (B627b, que já tinha a minha) + hunks-b625b.json aplicados em sequência. No ar: sha256 b2ee325d…, 5.245 linhas, 46 bindings, AG_CONTA=2; CPF_VIVO, CLT_C6ESPERA e PRIMEIRO_5MIN dentro. Lição: conferir o ar e SÓ DEPOIS clicar em Implantar (nunca na mesma leva).
+
 ## 17/12 10:43 — conta 2: B626 no ar (valor escolhido no bot do Zap = aceite quando cabe)
 - Publicada pela API de conteúdo (aba leve do D1), hunks `tools/deploy/hunks-b626.json`; o ar tinha mudado antes (outra sessão) e os pedaços foram aplicados em cima da versão nova. Conferido: no ar === enviado, 46 bindings, deploy 13:43:00Z, log da nuvem andando 10:43:17. B625 (outra sessão) NÃO está no ar.
 - O número B624 era da outra sessão (ramo b624-oferta-resto) → esta regra é a **B626** (teste `nuvem/teste_b626.mjs` 9·0).
