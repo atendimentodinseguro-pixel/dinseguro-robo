@@ -4817,7 +4817,7 @@ const cltProx730 = ag => cltProxH(ag, 7, 30);
 let CLT_DBOK = 0; const CLT_NAO = new Map();   /* conversa sem a etiqueta CLT: não pergunta de novo por 45 s (o bot pode pôr a etiqueta logo depois da 1ª mensagem) */
 function cltLigado(env, fone) { const v = String(env.CLT_ON || ''); if (v === '0') return false; if (v === '1') return true; return String(env.TESTE_FONES || TESTE).split(',').map(f13).includes(f13(fone)); }
 /* INSS SEM BENEFÍCIO → CLT ANTES DO 07 (Stefany 15/12 20:33, caso Silvia): CPF que existe mas não tem benefício do INSS (não aposentado nem pensionista) passa pela consulta do crédito do trabalhador ANTES do 07. Tem CLT → fluxo CLT normal. Não tem → retorno padrão do 07 (F1_SEM_BEN) + etiqueta 07 + card '07 Não identificado' + fecha (sem a oferta do FGTS). Só Zap (Botmaker fica de fora). Chave INSS_CLT: vazio = só os números de teste + a lista INSS_CLT_FONES · 1 = todos · 0 = desliga */
-let CLT_SEMVINC_OFF = false;
+let CLT_SEMVINC_OFF = false; let CLT_PRESMAT_OFF = false;
 let CLT_MARG_MIN_V = 50;   /* margem mínima para valer a selfie do C6 (env CLT_MARG_MIN; 0 desliga) */
 function inssCltLigado(env, fone) { const v = String(env.INSS_CLT || '').trim(); if (v === '0' || String(env.CLT_ON || '') === '0') return false; if (v === '1' || (v === '' && String(env.INSS_CLT_PADRAO || '1') !== '0')) return true; /* B602 (Stefany 16/12 19:18 'foi falado ontem que se não localizar tenta CLT e se não for registrado etiqueta e encerra'): ligado para TODOS sem precisar da variável. INSS_CLT = 0 desliga; INSS_CLT_PADRAO = 0 volta a só teste */ return String(env.TESTE_FONES || TESTE).split(',').concat(String(env.INSS_CLT_FONES || '').split(',')).map(f13).filter(Boolean).includes(f13(fone)); }
 async function cltDoInss(env, x) {
@@ -4873,6 +4873,7 @@ function cltInfo(ex) {
   if (o.code === 'bank.no_active_employment' || /n[ãa]o possui v[íi]nculo empregat[íi]cio ativo/i.test(o.motivo)) o.semVinc = true;
   o.semMargem = o.code === 'bank.no_margin' || /remunera[çc][ãa]o zerada|n[ãa]o possui margem/i.test(o.motivo);
   o.fone = o.code === 'bank.client_field_invalid' && /telefone/i.test(o.motivo);
+  o.semMat = o.code === 'bank.enrollment_not_found' || /matr[íi]cula n[ãa]o encontrada/i.test(o.motivo);
   return o;
 }
 /* decide o passo depois da 1ª consulta. I = { presencabank, facta, c6? } (saída de cltInfo). Devolve { acao: 'oferta' | 'c6' | 'sem', banco, motivo, meses, idade, margem }. Quem chama decide quanto esperar. */
@@ -4884,6 +4885,8 @@ function cltDecide(I, hoje) {
   const idade = cltIdade(nasc, hoje);
   if (L.some(x => x.semDataprev)) return { acao: 'sem', motivo: 'CPF sem carteira assinada na Dataprev', idade };
   if (L.some(x => x.semVinc) && !(typeof CLT_SEMVINC_OFF !== 'undefined' && CLT_SEMVINC_OFF)) return { acao: 'sem', motivo: 'sem vínculo empregatício ativo (FACTA)', idade };
+  /* CLT_PRESMAT (Stefany 17/12 14:35 'se está assim por que mandou para o C6?'): Presença diz 'matrícula não encontrada ou inativa' e a FACTA não achou emprego (sem vínculo, erro ou nem consultou) → sem carteira ativa: não manda a selfie do C6. FACTA com emprego → segue como antes (a Presença não enxerga todo empregador). 0 desliga */
+  if (I.presencabank && I.presencabank.semMat && !(typeof CLT_PRESMAT_OFF !== 'undefined' && CLT_PRESMAT_OFF) && !(I.facta && I.facta.emp.some(e => e.adm || e.margem !== null)) && !(I.c6 && I.c6.ok)) return { acao: 'sem', motivo: 'Presença: matrícula não encontrada ou inativa, e a FACTA não achou emprego', idade };
   const comM = emp.filter(e => e.margem !== null && !isNaN(e.margem));
   const melhor = comM.filter(e => e.margem > 0).sort((a, b) => b.margem - a.margem)[0] || null;
   if (!melhor) {
@@ -5059,8 +5062,10 @@ async function cltVolta(env, C, ag) {
       if (!S.term && ag - (+C.tCons || ag) < 90000) { C.prox = ag + 20000; return cltPoe(env, C); }
       if (!C.c6sLog) { C.c6sLog = 1; await cltLog(env, C, 'C6 sem selfie: ' + (S.ok ? 'JÁ AUTORIZADO, oferta ' + cltResumoOf(S.sims) : 'sem oferta/sem autorização (' + ((S.code + ' ' + S.motivo).trim() || (S.term ? 'sem resposta' : 'não respondeu em 90 s')).slice(0, 100) + ')')); }
       if (S.ok) I.c6 = S; }
+    /* CLT_FACTA_OFF (Stefany 17/12 14:35): FACTA recusou por 'telefone já informado para outro CPF' (nem consultou) → refaz pela base offline da FACTA (sem telefone e sem pedido ao cliente), uma vez, para saber se tem emprego e margem. 0 desliga */
+    if (I.facta.term && I.facta.fone && !C.factaOff && String(env.CLT_FACTA_OFF || '1') !== '0') { const cl = cltCli(C); C.factaOff = 1; C.ex.facta = await cltSimula(env, 'facta', 'clt', { simulation_basis: 'by_full_available', client: { tax_id: cl.tax_id, name: cl.name, birth_date: cl.birth_date }, bank_options: { employment_source: 'offline' } }); await cltLog(env, C, 'FACTA: telefone já usado em outro CPF → consulta de novo pela base offline (sem telefone)'); C.prox = ag + 20000; return cltPoe(env, C); }
     for (const b of ['presencabank', 'facta', 'c6']) { if (!I[b]) continue; if (I[b].nome && !C.nomeOf) C.nomeOf = I[b].nome; if (I[b].nasc && !C.nasc) C.nasc = I[b].nasc; if (I[b].mae && !C.mae) C.mae = I[b].mae; if (I[b].sexo && !C.sexo) C.sexo = I[b].sexo; if (I[b].ok) { C.ofs = C.ofs || {}; C.ofs[b] = cltResumoOf(I[b].sims); } }
-    CLT_SEMVINC_OFF = String(env.CLT_SEMVINC || '1') === '0'; CLT_MARG_MIN_V = env.CLT_MARG_MIN !== undefined ? +env.CLT_MARG_MIN : 50; const D = cltDecide(I, ag); const el = ag - (+C.tCons || ag);
+    CLT_SEMVINC_OFF = String(env.CLT_SEMVINC || '1') === '0'; CLT_PRESMAT_OFF = String(env.CLT_PRESMAT || '1') === '0'; CLT_MARG_MIN_V = env.CLT_MARG_MIN !== undefined ? +env.CLT_MARG_MIN : 50; const D = cltDecide(I, ag); const el = ag - (+C.tCons || ag);
     C.dec = { acao: D.acao, motivo: D.motivo, meses: D.meses, idade: D.idade, margem: D.margem, pres: (I.presencabank.code + ' ' + I.presencabank.motivo).slice(0, 120), facta: (I.facta.code + ' ' + I.facta.motivo).slice(0, 120), c6: I.c6 ? 'oferta sem selfie' : '' };
     if (D.acao !== 'oferta') {
       if ((!I.presencabank.term || !I.facta.term) && el < 4 * CLT_MIN) { prox(1); return cltPoe(env, C); }   /* banco ainda consultando */

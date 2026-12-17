@@ -127,7 +127,7 @@ const o = (w, e) => ({ fone: e.chatId, fEnvio: e.chatId, sid: e.sessionId, conv:
 }
 { // E8: C6 com erro técnico → tenta de novo antes de reprovar
   let n = 0; const malf = { status: 'failed', error: { code: 'system.malformed_response', message: 'Resposta do banco em formato inesperado.' } };
-  const w = mundo({ ex: { 'presencabank-clt': presPolitica, 'facta-clt': factaFone, 'c6-clt': () => (++n <= 1 ? malf : oferta(6000, 300, 48)) } });
+  const w = mundo({ env: { CLT_FACTA_OFF: '0' }, ex: { 'presencabank-clt': presPolitica, 'facta-clt': factaFone, 'c6-clt': () => (++n <= 1 ? malf : oferta(6000, 300, 48)) } });
   let e = Object.assign(w.ev('52998224725'), { chatId: '5531900000888' }); await W.cltTrata(w.env, e, o(w, e)); await w.volta(5); await W.cltRelogio(w.env); await w.volta(1); await W.cltRelogio(w.env);
   T('E8 C6 "formato inesperado" → tenta de novo (não manda a mensagem de reprovado)', w.est().st === 'c6' && w.est().c6Tent === 1 && !w.M.msgs.some(m => m.startsWith('Verificamos')), { st: w.est().st, t: w.est().c6Tent, h: w.est().hist });
   await w.volta(1); await W.cltRelogio(w.env);
@@ -453,6 +453,25 @@ const presOk = presPolitica;
   T('P2 mesmo CPF logo depois dos dados → continua com o agente (digitação em andamento)', w.est().st === 'agente' && w.M.sims.length === s1, w.est().st);
   w = await ini({ CLT_AGPRESO: '0' }); const s2 = w.M.sims.length; e = w.ev('529.982.247-25'); await W.cltTrata(w.env, e, o(w, e));
   T('P3 CLT_AGPRESO=0 → como antes (agente, sem consulta)', w.M.sims.length === s2, w.est().st);
+}
+{ // M1–M5: Presença 'matrícula não encontrada' + FACTA sem consulta por telefone (Stefany 17/12 14:35: mandou a selfie do C6 mesmo assim)
+  const presMat = { status: 'failed', error: { code: 'bank.enrollment_not_found', bank_message: 'Matrícula não encontrada ou inativa.' } };
+  const factaSemVinc = { status: 'failed', error: { code: 'bank.no_active_employment', message: 'Cliente não possui vínculo empregatício ativo para esta operação.' } };
+  { const D = W.cltDecide({ presencabank: I(presMat), facta: I(factaFone) }, HOJE); T('M1 Presença sem matrícula + FACTA sem consulta → sem (não vai ao C6)', D.acao === 'sem' && /matrícula/.test(D.motivo), D); }
+  { const D = W.cltDecide({ presencabank: I(presMat), facta: I(margem6m) }, HOJE); T('M2 Presença sem matrícula mas FACTA achou emprego com margem → segue para o C6', D.acao === 'c6', D); }
+  let fase = 0;
+  let w = mundo({ ex: { 'presencabank-clt': presMat, 'facta-clt': () => fase++ ? factaSemVinc : factaFone, 'c6-clt': c6Rodando } });
+  let e = w.ev('52998224725'); await W.cltTrata(w.env, e, o(w, e)); await w.volta(1); await W.cltRelogio(w.env);
+  const off = w.M.sims.filter(s => s.banco === 'facta').slice(1);
+  T('M3 FACTA "telefone já usado" → consulta de novo pela base offline, sem telefone', off.length === 1 && (off[0].body.bank_options || {}).employment_source === 'offline' && !off[0].body.client.phone && w.est().st === 'cons', { n: off.length, st: w.est().st });
+  await w.volta(1); await W.cltRelogio(w.env);
+  T('M3 offline sem vínculo → FGTS, sem selfie do C6', w.est().st === 'fgts_of' && !w.M.sims.some(s => s.banco === 'c6'), { st: w.est().st, dec: w.est().dec });
+  fase = 0; w = mundo({ ex: { 'presencabank-clt': presPolitica, 'facta-clt': () => fase++ ? oferta(5000, 300, 36) : factaFone } });
+  e = w.ev('52998224725'); await W.cltTrata(w.env, e, o(w, e)); await w.volta(1); await W.cltRelogio(w.env); await w.volta(1); await W.cltRelogio(w.env);
+  T('M4 offline com oferta → oferta da FACTA', w.est().st === 'of' && w.M.msgs.some(m => /Banco: FACTA/i.test(m)), { st: w.est().st, m: w.M.msgs.slice(-2) });
+  w = mundo({ env: { CLT_PRESMAT: '0', CLT_FACTA_OFF: '0' }, ex: { 'presencabank-clt': presMat, 'facta-clt': factaFone, 'c6-clt': c6Rodando } });
+  e = w.ev('52998224725'); await W.cltTrata(w.env, e, o(w, e)); await w.volta(1); await W.cltRelogio(w.env);
+  T('M5 chaves desligadas → como antes (C6)', w.est().st === 'c6', w.est().st);
 }
 console.log(`CLT: ${ok} certos · ${er} errados`);
 process.exit(er ? 1 : 0);
