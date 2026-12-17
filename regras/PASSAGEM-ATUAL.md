@@ -4,6 +4,14 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 17/12 13:38 — conta 2: B640 no ar (ANU_CANAL: anuência no número aberto, vídeo novo como arquivo) — OK da Stefany 13:37
+- Causa (casos FACTA cliente final 8254 e cliente final 3860): a evolução usava só o 1º telefone do cadastro; no número migrado do Botmaker (B613) mandava sem olhar a janela, abria conversa no departamento do bot e registrava "enviada"; o vídeo ia como link (antigo, do Botmaker), e a resposta rápida anuencia2 do Zap tinha o vídeo antigo, que não chegou.
+- Agora: número com o Zap aberto entre os telefones do cadastro e os do mesmo CPF (f2/aum/clt/lt); número migrado só com janela aberta em conversa existente (fechada = FALHOU, segue WhatsApp Web); vídeo `midia/anuencia-padrao.mp4` sempre como arquivo, sem a imagem antiga; vídeo falhou → agente, nunca link. Chave `ANU_CANAL = 0`.
+- Publicado pela API (hunks-b640.json, 9 blocos), no ar = enviado, bindings 47 antes e depois, implantação 16:38:14Z, registro f2 andando sem erro. Teste `nuvem/teste_b640.mjs` 22·0; teste_b613 14·0 (com ANU_CANAL=0); teste_f2 sem falha nova.
+- Resposta rápida `anuencia2` do Zap (6b0dcb9e94ef50f5cbf56a6a) trocada para o vídeo novo (OK da Stefany 13:37).
+- FALTA: WhatsApp Web (dinseguro-wa.js) só manda texto → lá ainda vai o LINK do vídeo novo; robô (dinseguro-core.js) /anuencia2 ainda com o vídeo antigo — trocar quando o robô voltar. Cliente final 3860 sem o vídeo: janela do Zap fechada, robô parado desde ~09:33.
+- Ainda não visto com cliente real: troca de número pelo CPF e vídeo pelo caminho do número migrado.
+
 ## 17/12 11:55 — conta 2: B628 + B629 + B630 no ar (conversões da Meta) — OK da Stefany 11:44/11:48
 - Todos os eventos de 17/12 voltavam 400 "Invalid parameter": o conjunto 1905596463904334 é de SITE (Pixel), sem conta do WhatsApp ligada. **B630 CAPI_DS_WABA**: a nuvem pega (GET) ou cria (POST) o conjunto da própria conta do WhatsApp (`/{waba}/dataset`), guarda 7 dias (`capids_<waba>`) e manda o evento para ele; erro → conjunto fixo + log com o motivo. `META_CAPI_DS` força um conjunto; `CAPI_DS_WABA = 0` volta ao fixo.
 - **B629 META_SO_NOVO** (Stefany: "por enquanto… compra só de empréstimo novo; ainda não tem campanha de refin, de port"): Lead só com margem de empréstimo novo; Compra do refin desligada. `META_SO_NOVO = 0` volta a contar as outras ofertas.
