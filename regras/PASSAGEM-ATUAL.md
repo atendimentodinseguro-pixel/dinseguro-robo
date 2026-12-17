@@ -108,6 +108,12 @@ De segunda 14/12 13:06 até 17/12 manhã o projeto ficou na **conta 1**. Vários
 
 
 
+
+## 17/12 14:20 — conta 2 (chat CLT): CLT_AGPRESO NO AR (OK da Stefany 14:11)
+- Caso: número de teste preso em 'agente' desde 13/12 (já tinha mandado os dados de uma oferta antiga); hoje 12:31 mandou CPF NOVO e a nuvem só chamava o agente com a oferta velha — nunca consultou.
+- CLT_AGPRESO (0 desliga): em 'agente' depois dos dados, CPF diferente → consulta nova; mesmo CPF com mais de 12 h desde a oferta/dados → consulta nova; mesmo CPF dentro de 12 h continua com o agente. Commit cad4f20^ (hunks tools/deploy/hunks-clt-agpreso.json). teste_clt 127·0, teste_f2 sem falha nova.
+- Publicado pelo EDITOR (o PUT dá 403 nesta conta), conferindo o ar ANTES e só depois Implantar. No ar: sha256 50f8a6f3…, 5.298 linhas, 49 bindings, AG_CONTA=2; CPF_VIVO, CLT_C6ESPERA, CLT_AGPRESO dentro.
+
 ## 17/12 10:55 — conta 2 (chat CLT): CLT_C6ESPERA + CLT_MARG_MIN NO AR (OK da Stefany 10:33 "sim", 10:44 "1" = pelo editor)
 - Caso (cliente final 4132, 10:18): o C6 devolveu "esperando a selfie" e a nuvem tratou como selfie vencida → mandou o link do C6 e o FGTS no mesmo minuto. E a margem dele era R$ 8,01 (FACTA "valor maior que o permitido (R$ 9.000)" é o TETO da FACTA, não oferta; prazo máximo 0).
 - CLT_C6ESPERA (0 desliga): C6 "esperando a selfie" → espera os 30 min do link, pergunta de novo ao C6 a cada 2 min com skip_authorization (sem link novo); FGTS só depois. CLT_MARG_MIN (padrão 50; 0 desliga): margem abaixo de R$ 50 não vai para a selfie do C6; "idade fora da faixa (20-62)" da Presença também tira o C6. Commit 098ab5e, hunks tools/deploy/hunks-clt-c6espera.json. teste_clt 123·0 (G1–G5 novos), teste_f2 sem falha nova.
