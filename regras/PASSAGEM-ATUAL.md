@@ -1,8 +1,39 @@
-# PASSAGEM DE ATENDIMENTO — CONTA 2 → PRÓXIMA CONTA (14/12/2026, 09:15)
+# PASSAGEM DE ATENDIMENTO — CONTA 1 → CONTA 2 (17/12/2026, 09:30)
 
 Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de conta de cliente: este repositório é aberto. Os clientes em aberto, com nome e CPF, vão no texto que a Stefany cola no chat novo.
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
+
+## ⭐ TROCA 17/12/2026 09:30 — CONTA 1 → CONTA 2 (Stefany: "vamos passar tudo pro Claude 2… saber tudo que aconteceu desde segunda")
+De segunda 14/12 13:06 até 17/12 manhã o projeto ficou na **conta 1**. Vários chats da conta 1 mexeram ao mesmo tempo (nuvem, portabilidade, CLT, aumento, rondas de erros, Meta) — por isso as entradas abaixo não estão em ordem. Este bloco é o resumo; o detalhe de cada item está na entrada com o número (Bxxx) mais abaixo e no `git log --since=2026-12-14`.
+
+### Como está o ar agora (conferido 17/12 09:25)
+- **Nuvem** `dinseguro-zap`: 1.622.284 caracteres, 46 bindings (o 46º é o segredo META_CAPI_TOKEN). Tem tudo do main até a **B622**, MENOS a **B610** (aviso "simulação não saiu" com R$ 0,00 — está no main, não está no ar; falta o OK da Stefany para publicar).
+- **AG_CONTA = 1** → a conta 2 assume trocando para **2** (seção 5). A Stefany já mandou passar ("vamos passar tudo pro Claude 2").
+- **Robô** (Tampermonkey) **17.42** no main e nas abas. A **17.43** (abas ATENDIMENTO e FOLLOW-UP do Botmaker se cobrindo uma à outra) ficou num ramo e precisa do OK dela — não está no main.
+- **Botmaker → Zap (B613/B613b/B613c), LIGADO desde 16/12 23:52**: tudo que a nuvem mandaria pelo Botmaker sai pelo Zap (número da conversa do cliente no Zap, senão o padrão: setor '6' = 0800 686 0086). BM_ZAP_SID = 0 desliga. A Stefany fechou as abas FOLLOW-UP e VIGIA do Botmaker. O Botmaker deixa de ser usado em poucos dias.
+- **Zap**: 30 departamentos criados por ela em 17/12 (todos no webhook "Robo Dinseguro Cloudflare", no bot "Sara" e nos funis Vendas INSS e Vendas CLT e FGTS). A nuvem usa o id do departamento.
+
+### O que mudou de 14/12 a 17/12 (resumo; detalhe nas entradas)
+- **14/12**: aumento pela FACTA (B520) e conta do aumento pelo valor do benefício (B524); C6 com usuário novo de API no New Corban; troca com refin C6 (B533/B534); refin da FACTA digitado pela nuvem (B541) e aumento parado não bloqueia (B542); ordem "agora" e DIGITAÇÃO 24 H (B543–B546); B547–B549; DIA91 (passo a passo do desbloqueio no dia da liberação); regra B517 das abas (cada chat só a sua aba).
+- **15/12**: retenção (B551), sem limite de 2 propostas do C6 na troca (B552), régua da portabilidade ligada + termo de compromisso (B553), follow-up da manhã único (B554), aviso de pago de qualquer banco (B555), anuência no Botmaker com imagem + vídeo (B556), INSS sem benefício → CLT antes do 07.
+- **16/12**: C6 Autorizador só no chat da portabilidade (B586); idade fora do prazo → sem banco, aviso à Stefany (B588); recálculo do aumento quando o extrato vem diferente (B589/B589b); proposta que não averba o banco cancela sozinho — não perguntar (B590); pedido encerrado passa o motivo ao agente (B591); fila da troca (B592); **TODA a operação pela fila da Cloudflare** (FILA 1–5: trocas, pedidos f2, 25 rotinas, encerramento das 24 h por conversa, sem teto); avisos sem repetir (FILA 4b); B587, B594/B594b, B595, B596, B597; **corte de 30 s do waitUntil** → garantia do CPF e do arquivo (B598, B612) + promessa "em instantes" sem retorno chama o agente em 8 min (B598); departamento como objeto no follow-up (B599); trava do sem margem deixa passar a nova tentativa (B600); **avisos à Stefany só pelo WhatsApp Web** com o computador ligado (B601); não localizado → CLT para todos (B602); Botmaker 401 por 10 min → aviso (B603); aumento em andamento é dono da conversa (B604, robô 17.41); leitura reserva do Botmaker (B607); FullConsig sem 2ª consulta na hora (B609); régua da port não começa com refin C6 pendente (B611); **ETIQUETAS DE ESTADO no Zap** (00 T/C/R/E/S/X/D/L, 01 B, 01 G, 06 A) com a **trava 00 T e avaliação só com pago LIGADAS** (ETQ_BLOQ); B613 migração Botmaker → Zap.
+- **17/12 (madrugada/manhã)**: B614 anúncio de origem; B615 cliente parado 5 min no bot → nuvem pede o CPF; B616 sem nome oficial não usa o nome do perfil; B617 FullConsig sem resposta 3x → Multicorban → agente (não Chrome); B618/B619 refin pela API (idempotência e aviso só 8h–21h); **C6 portabilidade/refin são digitados pela nuvem na API do New Corban** (não pelo robô no Autorizador); B620 etiquetas lidas antes da simulação; **B621 eventos Lead/Compra para a Meta (API de Conversões) — META_CAPI_TOKEN salvo**; B622 (429 do New Corban, B615 não pede CPF de quem mandou, WABA do 0800 191, contato do anúncio).
+
+### Em aberto (sistema) — conferir no git log antes de agir
+1. **Botmaker 401**: a nuvem leva 401 do Botmaker na LISTA de conversas (/chats) desde 16/12 18:32 e em algumas conversas também no /messages (casos finais 1776 e 3375, e o documento Quali QUA0003557094). A chave vale até 2031 e lê pelo navegador. B607 lê as conversas da nuvem uma a uma; B603 avisa a Stefany. Com a migração para o Zap isso perde importância.
+2. **B610** (main, fora do ar) e **robô 17.43** (ramo) — esperam OK da Stefany.
+3. **Etiquetas**: no primeiro dia, olhar `log:sombra` (KV) com a Stefany — o que a trava 00 T e a regra "avaliação só com 01 G" bloquearam (contadores trava_T / trava_G). 00 S é manual (o agente escreve com o mesmo usuário da Stefany).
+4. **Follow-up da manhã** (fupm): conferir hoje se o 404 sumiu depois da B599 (16/12: 36 de 204 deram 404 e 8 sem conversa).
+5. **WhatsApp Web do robô** não confirmou 27 avisos em 16/12 (B601 agora segura no WhatsApp Web enquanto o computador estiver ligado) — conferir se a aba está aberta e conectada.
+6. **Portabilidade com a janela de 24 h fechada** (5 clientes em 16/12): os toques seguintes não saem; a Stefany decide se vai por modelo pago ou WhatsApp Web.
+7. **B551**: a mesma pendência PENDENTE é gravada mais de uma vez (o aviso repetido já é segurado pela FILA 4b; a origem continua).
+8. **Meta**: primeiro evento Lead/Compra real ainda não visto (log 'anuncio' / Gerenciador de Eventos, conjunto 1905596463904334); quando o 0800 191 conectar, pôr o wabaId dele no CAPI_WABA.
+9. Tags do Botmaker → etiquetas do Zap (parte da migração) e os clientes da lista "sem resposta" do Botmaker (bmsr não é limpa quando o agente responde pela API — não serve como lista de quem espera).
+
+### Como publicar a nuvem (o que a conta 1 usou e funcionou)
+- Aba própria em dash.cloudflare.com (fechar no fim). Pelo JS da página: GET `/api/v4/accounts/<conta>/workers/scripts/dinseguro-zap/content/v2` (formData → worker.js) → aplicar os pedaços de `tools/deploy/hunks-*.json` (cada pedaço tem que aparecer 1 vez só no código DO AR, não no main — outras sessões publicam por cima) → `new Function` para sintaxe → conferir que o ar não mudou → PUT `/content` (metadata main_module + worker.js como application/javascript+module) → conferir no ar === enviado e bindings iguais. Os pedaços saem de `python3 hunks.py` (diferença do worker.js contra o HEAD). Editor da Cloudflare trava o Chrome — não usar.
+- Tudo com teste (teste_f2 comparado com a base, que tem ~20–30 falhas de horário) e chave de desligar. Dizer à Stefany o que ainda não foi visto com cliente real.
 
 ## 16/12 21:35 — conta 1: B609 no ar (21:32) — FullConsig sem resposta: sem a 2ª consulta na hora — OK da Stefany 21:28
 - O que mudou: na B563, quando o FullConsig não respondia, a nuvem esperava 5 s e consultava de novo DENTRO do atendimento da mensagem. Isso somava tempo e chegava perto do corte de 30 s da Cloudflare (B598). Agora a consulta que falhou só marca a falha e a nova consulta fica com o relógio, pela fila, em 1 min (o resto da B563 não mudou: 3 tentativas, depois fila do Chrome + aviso).
@@ -350,7 +381,7 @@ Este chat ficou sem token e sem o Chrome. Tudo abaixo JÁ ESTÁ NO AR (conferido
 - ⛔ **A TROCA DE CONTA É DECISÃO DA STEFANY (14/12 13:13: "não, eu troco quando eu decidir").** Nada de troca automática por semana nem por limite. Só mexer no `AG_CONTA` quando ela mandar. A conta de fora continua como reserva só se a escolhida der erro (como já é).
 - No cofre da Cloudflare: `AG_URL`/`AG_TOKEN` = tarefa do agente na **conta 2**; `AG_URL_1`/`AG_TOKEN_1` = tarefa na conta do **Claude 1**.
 - Variável **`AG_CONTA`**: `1` chama primeiro a conta 1, `2` chama primeiro a conta 2. A outra só entra se a escolhida der erro.
-- Na passagem estava em **1**. Para a conta 2 assumir: Cloudflare → worker `dinseguro-zap` → Configurações → Variáveis → `AG_CONTA = 2` → implantar. Conferir pela rota `ag_teste` (GET): tem que responder `conta: 2` e `primeira: 2`.
+- Em 17/12 09:25 estava em **1**. Para a conta 2 assumir: Cloudflare → worker `dinseguro-zap` → Configurações → Variáveis → `AG_CONTA = 2` → implantar. Conferir pela rota `ag_teste` (GET): tem que responder `conta: 2` e `primeira: 2`.
 - Conferir também que a tarefa "Agente da nuvem" da conta 2 está ligada e lê `nuvem/agente-zap-so-conectores.md` deste repositório.
 
 ## 6. O que mudou de 07/12 a 09/12
