@@ -109,6 +109,14 @@ De segunda 14/12 13:06 até 17/12 manhã o projeto ficou na **conta 1**. Vários
 
 
 
+## 17/12 14:55 — conta 2 (chat CLT): CLT_PRESMAT + CLT_FACTA_OFF NO AR (OK da Stefany 14:46)
+
+- CLT_PRESMAT (0 desliga): Presença "matrícula não encontrada ou inativa" + FACTA sem emprego (e C6 sem ok) → 'sem' (vai para o FGTS), sem selfie do C6.
+- CLT_FACTA_OFF (0 desliga): FACTA "telefone já informado para outro CPF" → 1 consulta nova pela base offline (employment_source 'offline', sem telefone), sem mandar nada ao cliente.
+- Commit bd0bf55 (hunks tools/deploy/hunks-clt-presmat.json, 5/5). teste_clt 133·0, teste_f2 sem falha nova.
+- Publicado pelo EDITOR, conferindo o ar ANTES e só depois Implantar. No ar: sha256 d9b6c103…, 5.303 linhas, 49 bindings, AG_CONTA=2; B628/B643/CLT_AGPRESO/CLT_C6ESPERA preservados.
+- ⚠️ O ar tinha, antes desta publicação, uma mudança no cadastro de cliente de anúncio no Zap (zrAnuncioContato, B628/B633, ~linhas 2640–2645) que NÃO está no GitHub. Foi preservada. A sessão dona precisa subir esse trecho para o main.
+
 ## 17/12 14:20 — conta 2 (chat CLT): CLT_AGPRESO NO AR (OK da Stefany 14:11)
 - Caso: número de teste preso em 'agente' desde 13/12 (já tinha mandado os dados de uma oferta antiga); hoje 12:31 mandou CPF NOVO e a nuvem só chamava o agente com a oferta velha — nunca consultou.
 - CLT_AGPRESO (0 desliga): em 'agente' depois dos dados, CPF diferente → consulta nova; mesmo CPF com mais de 12 h desde a oferta/dados → consulta nova; mesmo CPF dentro de 12 h continua com o agente. Commit cad4f20^ (hunks tools/deploy/hunks-clt-agpreso.json). teste_clt 127·0, teste_f2 sem falha nova.
