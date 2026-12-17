@@ -26,8 +26,8 @@ const n0 = EV.length; r = await W.capiEtapa(env, P, 'pago'); T('pago de novo →
 T('etiquetas Meta Lead, Compra, Assinatura e Pago', ETQ.length === 4 && new Set(ETQ).size === 4, ETQ);
 // clique antigo: assinatura leva tudo, pago não manda nada
 KVD.clear(); KV.clear(); EV = []; anuncioT = Date.now() - 5.5 * DIA; const P2 = Object.assign({}, P, { fone: '5511999990002' });
-r = await W.capiEtapa(env, P2, 'assinatura'); T('clique com 5 dias → assinatura leva a comissão inteira', ultimo().custom_data && ultimo().custom_data.value === 1200, { r, e: ultimo() });
-r = await W.capiEtapa(env, P2, 'pago'); T('… e o pago não soma nada', /nada a somar/.test(r) && EV.length === 1, r);
+r = await W.capiEtapa(env, P2, 'assinatura'); T('clique com 5 dias → assinatura continua 25% (300)', ultimo().custom_data && ultimo().custom_data.value === 300, { r, e: ultimo() });
+r = await W.capiEtapa(env, P2, 'pago'); T('… e o pago manda o resto (900)', ultimo().custom_data && ultimo().custom_data.value === 900 && EV.length === 2, r);
 // sem assinatura registrada: pago manda a comissão inteira
 KVD.clear(); KV.clear(); EV = []; anuncioT = Date.now() - DIA; const P3 = Object.assign({}, P, { fone: '5511999990003' });
 r = await W.capiEtapa(env, P3, 'pago'); T('pago sem assinatura → comissão inteira', ultimo().custom_data && ultimo().custom_data.value === 1200, { r, e: ultimo() });
