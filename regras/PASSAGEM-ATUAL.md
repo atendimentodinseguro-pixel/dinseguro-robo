@@ -4,6 +4,11 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 17/12 19:42 — conta 2: B649 + robô 17.45 PRONTOS, publicação às 21h (OK da Stefany 19:42)
+- 19:27 fechei a aba do Botmaker (o robô estava mandando mensagem e recarregando lá — Stefany 19:26 "não tem necessidade"). A aba de Propostas do New Corban ficou aberta no Chrome do atendimento (o robô 12.35 consulta as propostas no banco por ela).
+- B649 (ramo nuvem-b649, a96d64b, teste nuvem/teste_b649.mjs 14/0): NC_CONSULTA_BANCO — a nuvem pede ao New Corban a consulta no banco (POST apiv2 /v2/integrations/<banco>/consult-proposal {proposal_id}, acesso de tela da nuvem) — quentes de 15 em 15 min, lista inteira de hora em hora, 7h–22h, 5 por minuto. Substitui a aba ?p=propostas.
+- Robô 17.45 (ramo robo-1745, e7bc41f, teste tools/teste_robo_1745.mjs 23/0): o robô não roda no Botmaker; a central (fila da nuvem: documento Quali/C6, PDFs, WhatsApp Web, esteira C6, gente, refin C6, notas; batida com papel 'tudo') vai para UMA aba do Zap (trava GM central1745_dono). NÃO pega ordens/aceitos (motor do Botmaker): a nuvem digita sozinha depois de F2_ESPERA_MIN; DAYCOVAL fica sem digitação automática (próximo passo). GM v1745_off = 1 volta.
+
 ## 17/12 18:50 — conta 2: central do robô reaberta (aba do Botmaker, temporária) — "FAZ VC" da Stefany 18:48
 - A central (aba do Botmaker) estava fechada desde 09:34: a fila da nuvem para o Chrome parou (1 aceito parado ~11 h, 6 pedidos "precisa de tela", 130 notas do Zap). Reabri uma aba do Botmaker no Chrome do atendimento: batida voltou e a fila foi consumida em 1 min.
 - Essa aba NÃO pode ser fechada até a fase 2 (central fora do Botmaker, na aba do Zap) ficar pronta e publicada com OK da Stefany. Notas do Botmaker não precisam mais ser lidas (Stefany 18:39).
