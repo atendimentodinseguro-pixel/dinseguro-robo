@@ -519,3 +519,4 @@
 - (08/12 18:47) ajuda com desbloqueio (padrão dsg25a + dsg25, passo a passo, senha gov.br, biometria, horário com profissional) só para quem JÁ ASSINOU E JÁ FOI APROVADO pelo banco; não assinou → link e assinatura primeiro; assinou em análise → parabéns sem desbloqueio. Texto em RESPOSTA-RAPIDA-AGENTE, 01 e 07.
 | B626 | ⭐ Valor escolhido no bot do Zap que cabe nas regras = aceite: digita direto, sem simular de novo (17/12) | 04 |
 | B640 | ⛔ Anuência: número com o Zap aberto (pelo CPF), vídeo novo anuencia-padrao.mp4 como arquivo, nunca link; número migrado só com janela aberta (17/12) | 07 |
+| B641 | ⭐ Dados da consulta (CPF, benefício, margem, idade, DDB) no contato do Zap: sem contato → tenta de novo e cria na 4ª; número migrado também (17/12) | 09 |
