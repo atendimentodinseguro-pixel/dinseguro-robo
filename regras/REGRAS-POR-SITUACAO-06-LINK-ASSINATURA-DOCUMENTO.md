@@ -261,3 +261,15 @@ Chaves de desligar (nuvem): `ZEL_PAG=0`, `ZEL_D01CONF=0`, `ZEL_LINKNC=0`. Contad
 [B643] ⭐ **ASSINATURA TRAVADA POR LOCALIZAÇÃO → VÍDEO `localizacao-assinatura.mp4` (Stefany 17/12 14:11):** cliente que não consegue assinar porque o link não acessa a localização (tela "Não conseguimos acessar sua localização", ou a opção 2 da resposta 147) → 1 linha curta pessoal + resposta rápida **localizacao** do Zap (vídeo como arquivo + "libera a localização e toca em Tentar novamente"). Detalhes na situação 07, B643.
 
 [B662] ⛔⛔ **DOCUMENTO QUE O ROBÔ NÃO CONSEGUIU ANEXAR → A NUVEM TENTA DE NOVO SOZINHA, SEMPRE (Stefany 18/12 10:08: "quando dá esse erro alguém tem que voltar automaticamente e fazer a anexação").** Depois das 4 tentativas rápidas (a cada 10 min), o robô ganha nova tentativa a cada 30 min (8h–21h, só com a central do Zap viva), enquanto o banco pedir o documento, até 5 dias. Não tenta de novo: proposta cancelada/reprovada, "não é documento pendente", arquivos seguidos demais, arquivo inválido. Chave `DOC_SEMPRE` (0 = para na 4ª) e `DOC_SEMPRE_MIN` (minutos entre tentativas, padrão 30).
+
+## Radar de quem não assinou — B692 (Stefany 18/12 16:52; textos aprovados 17:16)
+- Proposta esperando assinatura no New Corban (com link) → do **2º ao 10º dia** (contado do dia em que foi digitada) a nuvem manda **1 lembrete por dia** com o link, das 9h às 19h:
+  - dia 2: "continua aprovada e separada aqui…";
+  - dias 3, 5, 7 e 9: "ainda dá tempo… faço com você agora, passo a passo";
+  - dias 4, 6 e 8: "Bom dia/Boa tarde… ficou alguma dúvida?";
+  - dia 10: "último lembrete… se o banco já tiver cancelado, responde *QUERO* que eu refaço".
+- Conversa do Zap aberta → sai pelo Zap; fechada → fila do WhatsApp Web.
+- Não manda se o cliente escreveu nas últimas 12 h (o agente está cuidando) nem se saiu mensagem nossa nas últimas 20 h (não empilha com os toques do link). Cliente que some de novo volta a receber.
+- Duas propostas do mesmo cliente → 1 mensagem por dia.
+- Etiqueta **01 E** do 2º dia em diante (relatório de disparo). Assinou ou a proposta caiu → a nuvem tira a 01 E que ela pôs.
+- Quem faz é a nuvem, não o agente. Chaves: NASS (tudo), NASS_ET (só a etiqueta).
