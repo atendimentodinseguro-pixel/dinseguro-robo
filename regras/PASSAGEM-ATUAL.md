@@ -5,6 +5,13 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
 
+## 18/12 13:25 — conta 2: FLASH_FALHA + CARD_CONTATO NO AR (OK da Stefany 13:07)
+- Caso cliente final 3026 (2 benefícios segundo a Stefany; a nuvem só achou 1): a flash não foi lida (nuvem e robô) e a nuvem digitou com a margem do FullConsig (R$ 274,25); a cliente tinha 2 empréstimos de 19 e 24 dias (Bradesco, NBC) que já usaram a margem → FACTA de R$ 12 mil assinada que vai ser recusada. Card criado sem o contato.
+- Feito no caso: mensagem honesta à cliente + oferta do aumento REABERTA (D1 aum st=oferta; Quali ~R$ 1.977,82) + nota ao agente; card vinculado ao contato. Falta o nº do 2º benefício (pedido à Stefany). Troca: Quali a partir de ~24/12 (contrato do Bradesco com 30 dias).
+- FLASH_FALHA: aceite no horário da flash, sem flash lida, depois dos 10 min do robô → a nuvem tenta a flash de novo (1 vez); não leu e há empréstimo com menos de FLASH_REC_DIAS (90) → NÃO digita com o FullConsig, agente pede o extrato. Sem empréstimo recente → como antes. Pedido novo guarda empRec (dias do empréstimo mais novo). FLASH_FALHA = 0 desliga.
+- CARD_CONTATO: todo card que a nuvem cria/move/confere ganha o contato (PUT /api/v2/crm/cards/<id> {contacts:[id]} — sonda de 18/12: 'contacts' vale, 'contactIds' dá 400, PATCH não existe). 1 vez por card a cada 30 dias. CARD_CONTATO = 0 desliga.
+- Publicado sobre o live de outras sessões (5557 linhas). sha 28080530…, 5569 linhas, 51 bindings (eram 53 às 12:12 — mudança de outra sessão, não desta), AG_CONTA=2. teste_flash_card 18·0; f2 igual antes/depois.
+
 ## 18/12 12:12 — conta 2: REFIN_AVISO NO AR (OK da Stefany 12:06)
 - Caso: final 8449 aceitou refin C6 às 11:55; a nuvem digitou pela API às 11:56 (operação 399975), mas o aviso dizia "o robô grava no C6 Autorizador" (texto de antes de 13/12). Stefany: "já pedimos para ir para nuvem… cansativo".
 - Agora: refin aceito que vai pela API (REFIN_API ligado, o padrão) NÃO gera aviso — nos 2 lugares ("Oferta completa: aceitou o REFIN" e "Oferta: pediu TUDO → REFIN"). Os avisos de recusa/erro continuam. Aviso só volta se REFIN_API = 0 (robô) ou REFIN_AVISO = 1.
