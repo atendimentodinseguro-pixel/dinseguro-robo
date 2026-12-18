@@ -533,3 +533,4 @@
 | B685 | ⛔⛔ Pós-pagamento: sem confirmação nunca /W40; perguntas "já caiu?" 2 h / dia seguinte 9h / outro dia 9h; 3ª sem resposta → agente confere no banco; agradecimento antes de confirmar → agente pergunta com empatia. Nuvem publicada 18/12 13:54 (chave POS_CONFIRMA) | 08 |
 | B687 | ⛔⛔ Conta do pagamento nunca pelo New Corban (conta velha depois de AJUSTAR DADOS BANCÁRIOS); sem certeza, não citar banco e perguntar onde recebe; nunca pedir outra conta/reenvio sem conferir no banco | 08 |
 - B686 (18/12 14:26): refin da port "Líquido + Bruto" — bruto sobre o saldo portado, líquido sobre o troco (a nuvem já faz assim; nada a publicar). Relatório: feito.
+- B697 (18/12 19:09, publicada): fila do WhatsApp Web para o robô — avisos da Stefany primeiro, mais novos primeiro, máx. 20 (o robô só lia os 20 primeiros; com mais de 20 em 12 h nada novo saía — caso 17:39–19:08). Chave WA_ORD_NOVOS. Conferido no ar: avisos e mensagens de cliente saindo.
