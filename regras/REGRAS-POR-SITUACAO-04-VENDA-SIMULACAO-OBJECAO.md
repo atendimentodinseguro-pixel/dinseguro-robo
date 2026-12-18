@@ -231,3 +231,10 @@ Valor do bônus = o da Qualibank na simulação; régua do aumento de sempre (B5
 
 
 [B646] ⭐⭐ **MEDO DE GOLPE → VÍDEO INSTITUCIONAL DA DINSEGURO (Stefany 17/12 18:16: "esse é o de apresentação para medo de golpe… enviar nas mensagens que já enviamos"):** `midia/apresentacao-dinseguro.mp4` (apresentadora + depoimentos de clientes + nota 4,9 no Google, 95 s). Zap: a resposta rápida **golpe_medo** agora manda o VÍDEO primeiro e depois o mesmo texto de sempre (Google, Instagram, Facebook, sem taxa antecipada). Continua a regra: cliente com medo de golpe / pergunta de onde é a empresa / desconfia → 1 linha pessoal mostrando que leu + **golpe_medo** (resposta rápida, vídeo como arquivo, nunca link). Botmaker: o atalho /golpe_medo de lá é do próprio Botmaker (não foi trocado; o Botmaker está saindo, B613).
+
+[B675] ⛔⛔ **A OFERTA COMPLETA SEMPRE LEVA O AUMENTO DE SALÁRIO QUANDO O CLIENTE ENTRA NA RÉGUA (Stefany 18/12 12:18, cliente final 1854: aposentado, 71 anos, com margem e troca; a oferta saiu com empréstimo novo + troca e sem o aumento — "a nuvem não pode esquecer de oferecer o aumento").**
+- **Causa:** o aumento só entrava junto na oferta completa de quem é SEM margem, e o bônus do aumento (B509) pula quem já tem oferta completa. Por isso, cliente COM margem e com troca ou refin nunca via o aumento.
+- **Agora:** toda oferta completa leva também o item "Pré-proposta do aumento do INSS", pela régua de sempre (B508: Qualibank; espécie, idade, LOAS).
+- **Exceção:** empréstimo novo na Qualibank, igual ao bônus.
+- **Agente:** ao montar ou ajustar uma oferta, não esquecer o aumento (`PEDIDO À NUVEM: AUMENTO`).
+- **Nuvem:** `aumNaOferta675`, chave AUM_OFERTA.

@@ -143,6 +143,14 @@ Stefany 18/12 11:58, cliente final 9421: ele já tinha tido proposta C6 em 01/12
 - Só peça CPF se não houver NADA disso no histórico. Isso não é busca pelo telefone (B505): é o histórico do próprio cliente.
 - Cliente que volta com histórico: fale do que já aconteceu (ex.: "a sua proposta de dezembro não chegou a ser assinada, quer que eu veja o valor de hoje?") e consulte pelo CPF do histórico.
 
+## ⛔⛔ NUNCA ESQUECER O AUMENTO DE SALÁRIO (regra B675, Stefany 18/12 12:18)
+
+Caso de 18/12, cliente final 1854 (aposentado, 71 anos, com margem e troca): a oferta saiu com empréstimo novo e troca, sem o aumento. Nas palavras dela: "a nuvem não pode esquecer de oferecer o aumento".
+
+- Se você monta ou ajusta uma oferta (valor novo pelo extrato, troca, contorno) para um cliente que entra na régua do aumento e ainda não recebeu a oferta do aumento, inclua o aumento. A régua do aumento é: aposentado, até 73 anos, sem LOAS, sem invalidez e sem pensão abaixo de 45 anos.
+- Para isso, mande a nota `PEDIDO À NUVEM: AUMENTO`, como no B650. A nuvem simula e manda o texto padrão.
+- Não precisa pedir se a nota da nuvem já mostra "B675 aumento ENTROU na oferta completa" ou se o aumento já foi oferecido nos últimos 7 dias.
+
 ## Cliente sem valor na mão: consultar, nunca pedir extrato
 
 Erro que não pode repetir (Stefany 03/12 15:14, caso Joaquim: mandou o CPF, ficou sem valor, voltou com "Oi" e o agente pediu o extrato — "nada a ver"):
