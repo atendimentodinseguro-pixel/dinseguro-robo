@@ -32,3 +32,12 @@ Data assinatura · Proposta CPF Nome · DDB · CPF · Referral ID · Referral UR
 - **C6:** leitura do C6 Autorizador (tabela `lt` da nuvem, "formalização concluída"), porque o C6 não aparece formalizado no New Corban. A hora é a da leitura.
 - **Daycoval:** portal, em Minhas Propostas.
 - **CLT (Crédito do Trabalhador):** New Corban (convênio Crédito do Trabalhador) ou portal do banco. Sem venda no período, a coluna aparece vazia.
+
+## B656 — De onde vem o anúncio (Referral ID / Referral URL) — sempre preencher (Stefany 18/12 09:36)
+
+Para cada venda, procurar o anúncio pelo telefone do cliente, nesta ordem:
+1. **Zap:** tabela `anuncio` da nuvem (D1). A nuvem grava ali o anúncio de quem chega pelo Zap: `source_id` = Referral ID, `source_url` = Referral URL, `headline` = título do anúncio. O título vai no comentário da célula. Compare pelos 8 últimos dígitos do telefone, por causa do 9 a mais ou a menos.
+2. **Botmaker:** variáveis Referral ID e Referral URL do chat.
+3. Sem nenhum dos dois, a célula fica vazia, com comentário dizendo por quê.
+
+A nuvem só grava o anúncio do Zap desde **17/12/2026 00:43**. Clientes do Zap que chegaram de 13 a 16/12 (depois que o Botmaker passou para o Zap) não têm o anúncio gravado em lugar nenhum.
