@@ -208,3 +208,7 @@
 ## Largada 18/12 e anuência do novo — B693 (Stefany 18/12 17:28)
 - Quem já estava na fase de desbloqueio (ou sem assinar) **até 15 dias antes de 18/12** entra no radar e conta os 10 dias **a partir de 18/12**, junto com a primeira turma. Chave RADAR_INI (padrão 2026-12-18).
 - **Anuência do empréstimo NOVO** entra no mesmo radar de 10 dias (Zap com janela aberta e cliente calado 3 h+, ou WhatsApp Web). **Portabilidade fica de fora** (segue com os 3 dias de antes; é cuidada separado). Chave ANU_RAD.
+
+## Etiqueta 01 S — B694 (Stefany 18/12 19:09)
+- Assinou e falta a **anuência do empréstimo novo** há 12 h ou mais → etiqueta **"01 S - Assinou falta anuência"** (para o relatório de disparo). Portabilidade fica de fora.
+- Saiu da fase → a nuvem tira a 01 S. Passou da anuência para o desbloqueio → troca a 01 S pela 01 R (depois de 12 h na fase nova). Chave RAD_ANU.

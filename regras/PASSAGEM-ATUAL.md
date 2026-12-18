@@ -1345,3 +1345,4 @@ Este chat ficou sem token e sem o Chrome. Tudo abaixo JÁ ESTÁ NO AR (conferido
 - Teste: nuvem/teste_b669.mjs 5/0. teste_f2 sem mudança (50 errados de base).
 - 18/12 17:xx **B692 RADAR NÃO ASSINOU** no ar (textos aprovados 17:16): 1 lembrete/dia do 2º ao 10º dia com o link, Zap ou WhatsApp Web, etiqueta 01 E. Teste nuvem/teste_b692.mjs 12/0. Ainda não visto com cliente real.
 - 18/12 17:4x **B693**: largada 18/12 para quem já estava parado (até 15 dias antes) nos dois radares; anuência do empréstimo novo no radar de 10 dias (portabilidade fora).
+- 18/12 19:1x **B694**: etiqueta 01 S - Assinou falta anuência (anuência do novo, 12 h+; portabilidade fora). Teste teste_b669 12/0.
