@@ -1,0 +1,31 @@
+# REGRAS POR SITUAÇÃO — 15 — RELATÓRIO "QUEM ASSINOU" (padrão final)
+
+> **Quando ler:** sempre que a Stefany pedir o relatório de quem assinou, os assinados, o relatório das vendas, ou um período (ex.: "de 08/12 até hoje").
+> Padrão fechado pela Stefany em 17/12/2026, das 22:21 às 22:45 ("manda o relatório completo final, as análises completas finais, separados por abas, todas abas juntas… padronize para sempre sair assim").
+> Gerador: `tools/relatorio_quem_assinou.py` (lê um JSON com as assinaturas e monta tudo). Nada de cliente vai para este repositório: os arquivos com dados ficam só na pasta de trabalho e são mandados no chat.
+
+## B655 — O que mandar, sempre
+
+1. **Só vendas nas listas.** Não entram proposta duplicada do mesmo cliente (o New Corban marca), cancelada/reprovada nem travada por margem (status do banco com "margem consignável excedida" da Dataprev e ainda não paga). Quantas ficaram de fora aparece só na aba Análises.
+2. **Um arquivo completo** `Quem assinou - <período> - completo.xlsx`, com as abas nesta ordem:
+   - **Resumo:** uma linha por dia com Vendas, Valor, Comissão a receber, e para cada produto (Novo, Aumento, Port + refin, Refin, CLT) a quantidade, o R$ e a comissão. Também Com carência 90d e Sem carência. Linha Total.
+   - **Análises:** por serviço, por banco, por status, carência, banco × serviço, origem (com anúncio ou sem referral), o que ficou de fora (duplicadas, canceladas, sem margem, com a lista das sem margem) e os dados que faltaram (sem %, sem DDB, sem telefone, sem referral).
+   - **Todas:** todas as vendas do período numa aba só.
+   - **Uma aba por dia** (`Dia DD-MM`).
+3. **Um arquivo por dia** `Quem assinou - DD.MM.AAAA.xlsx`, com a lista do dia.
+4. **No chat, junto com os arquivos, a tabela de resumo:** Dia · Vendas · Valor · Novo · Aumento · Port + refin · Refin · CLT · Carência 90d / sem · Comissão. Em cada produto vai `qtd · valor · com. comissão`. Depois vem a tabelinha por serviço (Vendas, Valor, Comissão).
+
+## Colunas da lista (todas as abas de lista e os arquivos do dia)
+
+Data assinatura · Proposta CPF Nome · DDB · CPF · Referral ID · Referral URL · Banco · **Serviço** · Valor · % comissão · Telefone · Status · Status detalhado · Valor bruto · Comissão a receber · Carência 90d
+
+- **Serviço:** Novo, Aumento, Portabilidade, Refin da port, Refin ou CLT. É sempre preenchido.
+- **Comissão a receber:** `=ROUND(Valor bruto × % comissão; 2)`, pelas tabelas do TechApi (dinseguro-docs/comissoes).
+- Formato: Arial, Tabela do Excel, primeira linha congelada, linha Total, CPF e telefone como texto. Campo que não deu para pegar fica vazio, com comentário na célula dizendo por quê. Nunca se inventa um valor.
+
+## De onde vem cada assinatura
+
+- **FACTA e Quali:** New Corban, pela data de formalização.
+- **C6:** leitura do C6 Autorizador (tabela `lt` da nuvem, "formalização concluída"), porque o C6 não aparece formalizado no New Corban. A hora é a da leitura.
+- **Daycoval:** portal, em Minhas Propostas.
+- **CLT (Crédito do Trabalhador):** New Corban (convênio Crédito do Trabalhador) ou portal do banco. Sem venda no período, a coluna aparece vazia.
