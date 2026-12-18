@@ -1,0 +1,23 @@
+// Teste do B663 (régua da port: benefício bloqueado → mensagem do desbloqueio, nunca "o banco está enviando o pedido do saldo"). uso: node --no-warnings nuvem/teste_b663.mjs
+import fs from 'node:fs';
+const src = fs.readFileSync(new URL('./worker.js', import.meta.url).pathname, 'utf8');
+let ok = 0, er = 0; const T = (n, c) => { if (c) ok++; else { er++; console.log('ERRO:', n); } };
+const rptArt = b => /^(facta|caixa|crefisa|pine)/i.test(b) ? 'a' : 'o';
+const dbqSrc = src.match(/dbq: \(n, b\) => (.*?),   \/\* B663 \*\//)[1]; const dbq = new Function('rptArt', 'return (n, b) => ' + dbqSrc)(rptArt);
+const marca = new Function('return ' + src.match(/dbq: (\/bloqueado para empr\[ée\]stimo\/i)/)[1])();
+const tx = dbq('Vera', 'Facta');
+T('texto casa com a marca (não repete)', marca.test(tx));
+T('texto não diz que o pedido está saindo', !/enviando o pedido do saldo/i.test(tx));
+T('texto ensina o Meu INSS e o 135', /Meu INSS/.test(tx) && /135/.test(tx));
+T('minha mensagem manual de 18/12 casa com a marca', marca.test('o seu benefício está *bloqueado para empréstimo* no INSS'));
+const bq = st => Object.values(st || {}).some(t => /DESBLOQ/i.test(String(t)));
+T('refin AGUARDA DESBLOQ BNF → bloqueado', bq({ a: 'AGUARDA REFIN', b: 'AGUARDA DESBLOQ BNF' }));
+T('REPRESA ENVIO CIP → não bloqueado', !bq({ a: 'REPRESA ENVIO CIP', b: 'AGUARDA SLDO PORT' }));
+T('sem st → não bloqueado', !bq(undefined));
+const i = src.indexOf('/* B663 (Stefany'); const bloco = src.slice(i, src.indexOf('R.prox = ag + 30 * 60000; await grava(); continue; }', i));
+T('chave B663', /String\(env\.B663 \|\| '1'\) !== '0'/.test(bloco));
+T('bloqueado não manda a do envio (else if)', /\} \} \} else if \(!R\.cipAv/.test(bloco));
+T('uma vez só (dbqAv)', /!R\.dbqAv && !nos\(RPT_MARCA\.dbq\)/.test(bloco));
+T('aviso à Stefany fala do bloqueio', /bq663 \? 'Benefício BLOQUEADO/.test(bloco));
+T('segue dentro do bloco do B654 (antes do continue)', i > src.indexOf('/* B654 RPT_CIP') && i < src.indexOf('/* Dias 1 a 5 */', src.indexOf('/* B654 RPT_CIP')));
+console.log(`B663: ${ok} ok, ${er} erro(s)`); process.exit(er ? 1 : 0);
