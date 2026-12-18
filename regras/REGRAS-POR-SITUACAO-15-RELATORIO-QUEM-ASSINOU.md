@@ -46,4 +46,4 @@ A nuvem só grava o anúncio do Zap desde **17/12/2026 00:43**. Clientes do Zap 
 - No **refin da port "Líquido + Bruto"**: a parte do **bruto é sobre o saldo portado** e a parte do **líquido é sobre o troco**. (Confirma a regra de PORTABILIDADE-REGRAS-BANCOS; não é sobre o financiado do refin.)
 - A divisão (quanto no líquido e quanto no bruto) vem do arquivo de comissões (dinseguro-docs/comissoes).
 - Proposta **sem tabela no New Corban**: a tabela sai pela faixa da taxa (a faixa está no nome da tabela, ex.: "TX 1,739 A 1,700").
-- No relatório a linha do refin mostra o % efetivo sobre o troco, e o comentário da célula mostra as duas partes.
+- **No relatório (Stefany 18/12 14:30, "ela fica na port"):** a linha da **Portabilidade** leva a comissão da tabela de port **+ a parte do bruto do refin da port** (as duas sobre o saldo portado); a linha do **Refin da port** leva só a parte do líquido (sobre o troco). O total do cliente não muda. Se a port não estiver na lista de assinadas, a parte do bruto fica no refin (comentário avisa).
