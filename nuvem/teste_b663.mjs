@@ -1,0 +1,27 @@
+// Teste do B663 (régua da port: benefício bloqueado → mensagem do desbloqueio, nunca "o banco está enviando o pedido do saldo"). uso: node --no-warnings nuvem/teste_b663.mjs
+import fs from 'node:fs';
+const src = fs.readFileSync(new URL('./worker.js', import.meta.url).pathname, 'utf8');
+let ok = 0, er = 0; const T = (n, c) => { if (c) ok++; else { er++; console.log('ERRO:', n); } };
+const rptArt = b => /^(facta|caixa|crefisa|pine)/i.test(b) ? 'a' : 'o';
+const dbqSrc = src.match(/dbq: \(n, b\) => (.*?),   \/\* B663 \*\//)[1]; const dbq = new Function('rptArt', 'return (n, b) => ' + dbqSrc)(rptArt);
+const marca = new Function('return ' + src.match(/dbq: (\/bloqueado para empr\[ée\]stimo\/i)/)[1])();
+const tx = dbq('Vera', 'Facta');
+T('texto casa com a marca (não repete)', marca.test(tx));
+T('texto não diz que o pedido está saindo', !/enviando o pedido do saldo/i.test(tx));
+T('texto ensina o Meu INSS e o 135', /Meu INSS/.test(tx) && /135/.test(tx));
+T('minha mensagem manual de 18/12 casa com a marca', marca.test('o seu benefício está *bloqueado para empréstimo* no INSS'));
+const bq = st => Object.values(st || {}).some(t => /DESBLOQ/i.test(String(t)));
+T('refin AGUARDA DESBLOQ BNF → bloqueado', bq({ a: 'AGUARDA REFIN', b: 'AGUARDA DESBLOQ BNF' }));
+T('REPRESA ENVIO CIP → não bloqueado', !bq({ a: 'REPRESA ENVIO CIP', b: 'AGUARDA SLDO PORT' }));
+T('sem st → não bloqueado', !bq(undefined));
+const i = src.indexOf('/* B663 DESBLOQUEIO NA RÉGUA'); const fimB = src.indexOf('/* Dias 1 a 5 */', i); const bloco = src.slice(i, fimB);
+T('chave B663', /String\(env\.B663 \|\| '1'\) !== '0'/.test(bloco));
+T('vale para qualquer banco (antes do bloco só do C6)', i > 0 && i < src.indexOf("if (String(env.RPT_CIP || '1') !== '0' && R.c6", i - 50000) && bloco.indexOf('R.c6') > bloco.indexOf('const bq663'));
+T('primeira vez sem repetir o que já saiu', /!R\.dbqAv \? !nos\(RPT_MARCA\.dbq\)/.test(bloco));
+T('1 lembrete no dia útil seguinte', /!R\.dbqLe && ag >= rptUtil\(\+R\.dbqAv, 1\)/.test(bloco));
+T('pedido à mão conta como pedido', /if \(bq663 && !R\.dbqAv && nos\(RPT_MARCA\.dbq\)\) R\.dbqAv = ag;/.test(bloco));
+T('bloqueado não recebe a do envio do saldo', /if \(!bq663 && !R\.cipAv/.test(bloco));
+T('aviso à Stefany fala do bloqueio', /bq663 \? 'Benefício BLOQUEADO/.test(bloco));
+const ant = src.slice(src.lastIndexOf('async function rptRoda', i), i);
+T('noite já sai antes (8h-21h)', /if \(hh < 8 \|\| hh >= 21\) \{ R\.prox = f2Prox8\(ag\)/.test(ant));
+console.log(`B663: ${ok} ok, ${er} erro(s)`); process.exit(er ? 1 : 0);
