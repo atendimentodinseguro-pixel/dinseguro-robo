@@ -1,14 +1,14 @@
 [
  {
-  "a": "try { await avisaNtfy(env, 'Oferta: pediu TUDO → REFIN',",
-  "b": "if (refinAvisoRobo(env)) try { await avisaNtfy(env, 'Oferta: pediu TUDO → REFIN',"
+  "old": "try { await avisaNtfy(env, 'Oferta: pediu TUDO → REFIN',",
+  "new": "if (refinAvisoRobo(env)) try { await avisaNtfy(env, 'Oferta: pediu TUDO → REFIN',"
  },
  {
-  "a": "        try { await avisaNtfy(env, 'Oferta completa: aceitou o REFIN', ",
-  "b": "        if (!auto9 || refinAvisoRobo(env)) try { await avisaNtfy(env, 'Oferta completa: aceitou o REFIN', "
+  "old": "        try { await avisaNtfy(env, 'Oferta completa: aceitou o REFIN', ",
+  "new": "        if (!auto9 || refinAvisoRobo(env)) try { await avisaNtfy(env, 'Oferta completa: aceitou o REFIN', "
  },
  {
-  "a": "async function refinPoe(env, o) {",
-  "b": "/* REFIN_AVISO (Stefany 18/12 12:04–12:06, caso final 8449: 'já pedimos para ir para nuvem… cansativo'): o refin aceito é digitado pela API do New Corban desde 13/12 (REFIN_API) e o aviso ainda dizia 'o robô grava no C6 Autorizador'. Agora: refin pela API → sem aviso (não tem nada para ela fazer); só avisa se recusar/der erro (avisos que já existem) ou se REFIN_API = 0 (aí é o robô). REFIN_AVISO = 1 volta o aviso de sempre. */\nfunction refinAvisoRobo(env) { return String(env.REFIN_API || '1') === '0' || String(env.REFIN_AVISO || '0') === '1'; }\nasync function refinPoe(env, o) {"
+  "old": "async function refinPoe(env, o) {",
+  "new": "/* REFIN_AVISO (Stefany 18/12 12:04–12:06, caso final 8449: 'já pedimos para ir para nuvem… cansativo'): o refin aceito é digitado pela API do New Corban desde 13/12 (REFIN_API) e o aviso ainda dizia 'o robô grava no C6 Autorizador'. Agora: refin pela API → sem aviso (não tem nada para ela fazer); só avisa se recusar/der erro (avisos que já existem) ou se REFIN_API = 0 (aí é o robô). REFIN_AVISO = 1 volta o aviso de sempre. */\nfunction refinAvisoRobo(env) { return String(env.REFIN_API || '1') === '0' || String(env.REFIN_AVISO || '0') === '1'; }\nasync function refinPoe(env, o) {"
  }
 ]
