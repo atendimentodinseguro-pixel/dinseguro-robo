@@ -119,3 +119,5 @@
 3. nas conversas anteriores do contato: CPF que o cliente mandou, ou nº/link de proposta que ele já teve → New Corban pelo nº da proposta → CPF.
 
 Achou → consulta com esse CPF e fala do histórico. Só pede CPF se não achar nada. Vale para a nuvem (`cpfHist670`, chave CPF_HIST) e para o agente (seção B670 em nuvem/agente-zap-so-conectores.md). Continua valendo o B505: nada de achar CPF só pelo número no New Corban ou no FullConsig.
+
+[B668] ⛔⛔ **CPF RECEBIDO = A NUVEM CONSULTA E RESPONDE, MESMO QUE ANTES O CASO TENHA IDO PARA O CHROME (Stefany 18/12 13:10, cliente final 3875 esperou 1 h).** A recusa "a nuvem já consultou e o caso saiu dela (Chrome/encerrado)" só vale por 30 min; depois disso o `PEDIDO À NUVEM: CONSULTAR CPF` é feito e a nuvem manda o resultado sozinha (simulação, sem margem ou troca). Chave `CPF_CHROME_ESPERA` (0 = volta às 12 h).
