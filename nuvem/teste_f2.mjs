@@ -1704,6 +1704,12 @@ const numL = v => +String(v || '').replace(/\./g, '').replace(',', '.') || 0;
   T('RFF mesmo cliente já acompanhado na outra conversa → encerra sem alarme', /outra conversa/.test(String(R9(m).fim)), R9(m).fim);
   m = prep({ RFF_QUIETO: '0' }); m.M.msgs.push(msg('usuario', 'oi', 400), msg('atendente', 'O seu benefício foi concedido pelo INSS em 12/11/2026, benefício novo', 200)); await W.rffRoda(m.env);
   T('RFF_QUIETO = 0 → como antes', /não saiu em 3 h/.test(String(R9(m).fim)), R9(m).fim);
+  m = prep(); m.M.msgs.push(msg('usuario', 'oi', 400), msg('comentario', '🧑‍💻 AGENTE NUVEM 11:17 — SEM ENVIO DE PROPÓSITO (tarefa FACTA "264 aguardando desbloqueio"): cliente já desbloqueou', 100)); await W.rffRoda(m.env);
+  T('B665 agente anotou SEM ENVIO DE PROPÓSITO depois de criar a régua → encerra sem alarme', /de propósito/.test(String(R9(m).fim)), R9(m).fim);
+  m = prep({ RFF_SEMENVIO: '0' }); m.M.msgs.push(msg('usuario', 'oi', 400), msg('comentario', '🧑‍💻 AGENTE NUVEM 11:17 — SEM ENVIO DE PROPÓSITO', 100)); await W.rffRoda(m.env);
+  T('B665 RFF_SEMENVIO = 0 → como antes (alarme)', /não saiu em 3 h/.test(String(R9(m).fim)), R9(m).fim);
+  m = prep(); m.M.msgs.push(msg('usuario', 'oi', 400), msg('comentario', '🧑‍💻 AGENTE NUVEM 06:00 — SEM ENVIO DE PROPÓSITO', 300)); await W.rffRoda(m.env);
+  T('B665 nota SEM ENVIO antiga (antes da régua) → continua o alarme', /não saiu em 3 h/.test(String(R9(m).fim)), R9(m).fim);
 }
 { const cQ = { parcela: 1165.48, total: 96, restantes: 88, taxa: 1.81, valor: 12421.14, quitacao: 52274.51 };
   const S = W.portSaldo(cQ, null); T('SALDO prova pela QUITAÇÃO: contrato de refin (valor = troco antigo) com a taxa do FullConsig batendo a quitação → calcula na taxa dele', S.ok && S.fonte === 'FullConsig (prova pela quitação)' && S.taxa === 1.81 && S.n === 89 && Math.abs(S.saldo - 52274.51) / 52274.51 < 0.01, JSON.stringify(S));
