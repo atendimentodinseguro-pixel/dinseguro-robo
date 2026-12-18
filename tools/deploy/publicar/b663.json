@@ -9,10 +9,14 @@
 ],
 [
 "if (!R.cipAv && ag >= rptUtil(+R.d0, 1) && !nos(RPT_MARCA.cip)) { const r = await manda(RPT_TX.cip(R.nm, R.bco)); if (r.ok) { R.cipAv = ag; n++; } }",
-"/* B663 (Stefany 18/12 10:22, caso da cliente final 8319: refin C6 em AGUARDA DESBLOQ BNF, benefício bloqueado pelo segurado; a régua mandava Dia 1-3 e ia dizer \"o banco está enviando o pedido do saldo\"): com o benefício bloqueado o pedido do saldo não sai — a mensagem é a do desbloqueio (uma vez), nunca a do envio. B663 = 0 desliga */ const bq663 = String(env.B663 || '1') !== '0' && Object.values(R.st || {}).some(t => /DESBLOQ/i.test(String(t))); if (bq663) { if (!R.dbqAv && !nos(RPT_MARCA.dbq)) { const r = await manda(RPT_TX.dbq(R.nm, R.bco)); if (r.ok) { R.dbqAv = ag; n++; await log(env, 'f2', String(R.fone).slice(-4) + ' RÉGUA DA PORT: C6 ' + R.num + ' benefício bloqueado para empréstimo → mandei como desbloquear (B663)'); } } } else if (!R.cipAv && ag >= rptUtil(+R.d0, 1) && !nos(RPT_MARCA.cip)) { const r = await manda(RPT_TX.cip(R.nm, R.bco)); if (r.ok) { R.cipAv = ag; n++; } }"
+"if (!bq663 && !R.cipAv && ag >= rptUtil(+R.d0, 1) && !nos(RPT_MARCA.cip)) { const r = await manda(RPT_TX.cip(R.nm, R.bco)); if (r.ok) { R.cipAv = ag; n++; } }   /* B663: bloqueado não recebe esta */"
 ],
 [
 "'C6 ' + R.num + ': ' + c6Txt(x54) + ' há 2 dias úteis depois da assinatura. Ver no Autorizador o que segura o envio do saldo.'",
 "'C6 ' + R.num + ': ' + c6Txt(x54) + ' há 2 dias úteis depois da assinatura. ' + (bq663 ? 'Benefício BLOQUEADO PARA EMPRÉSTIMO (refin em AGUARDA DESBLOQ BNF): o cliente precisa desbloquear no Meu INSS / 135.' : 'Ver no Autorizador o que segura o envio do saldo.')"
+],
+[
+"let base54 = +R.d0;",
+"/* B663 DESBLOQUEIO NA RÉGUA (Stefany 18/12 10:22 e 10:35 'padroniza: para todo mundo que tiver portabilidade, já pede desbloqueio logo para andar; coloca na rotina da nuvem'; caso da cliente final 8319: refin C6 em AGUARDA DESBLOQ BNF desde 14/12, benefício bloqueado pelo segurado, e a régua mandava Dia 1-3): qualquer port (qualquer banco) com status de DESBLOQUEIO → na hora (8h-21h) a mensagem de como desbloquear; 1 lembrete no dia útil seguinte se continuar; no C6 nunca a do 'banco enviando o pedido do saldo'. B663 = 0 desliga */ const bq663 = String(env.B663 || '1') !== '0' && Object.values(R.st || {}).some(t => /DESBLOQ/i.test(String(t))); if (bq663 && (!R.dbqAv ? !nos(RPT_MARCA.dbq) : (!R.dbqLe && ag >= rptUtil(+R.dbqAv, 1)))) { const r = await manda(RPT_TX.dbq(R.nm, R.bco)); if (r.ok) { if (R.dbqAv) R.dbqLe = ag; else R.dbqAv = ag; n++; await log(env, 'f2', String(R.fone).slice(-4) + ' RÉGUA DA PORT: benefício bloqueado para empréstimo (' + Object.values(R.st || {}).join(' / ') + ') → mandei como desbloquear' + (R.dbqLe ? ' (lembrete)' : '') + ' (B663)'); } else { try { await cntMais(env, 'b663_falhou'); } catch (eC) {} } } if (bq663 && !R.dbqAv && nos(RPT_MARCA.dbq)) R.dbqAv = ag;   /* já foi pedido (à mão ou antes): conta como pedido, para o lembrete */\n      let base54 = +R.d0;"
 ]
 ]
