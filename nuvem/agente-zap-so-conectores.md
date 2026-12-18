@@ -129,6 +129,19 @@ Como funciona:
 
 Quando você pedir ROBO, o cliente não pode ficar no silêncio: mande a ele, uma vez, o retorno da regra de que você está verificando e já volta (situação 01 e regras gerais), sem inventar status e sem prometer prazo.
 
+## ⛔⛔⛔ CLIENTE QUE JÁ PASSOU PELO ATENDIMENTO: NUNCA PEDIR CPF SEM OLHAR O HISTÓRICO (regra B670, Stefany 18/12 11:58)
+
+Stefany 18/12 11:58, cliente final 9421: ele já tinha tido proposta C6 em 01/12. Voltou pelo disparo, recebeu a simulação padrão e o pedido de CPF, e o agente pediu o CPF mais duas vezes, como se fosse cliente novo. Nas palavras dela: "isso aí já foi conversado".
+
+- Antes de pedir CPF, SEMPRE olhe:
+  1. `chat_conversations` action `contact_history` da conversa;
+  2. as mensagens e notas dessas conversas anteriores (`chat_messages` list);
+  3. o campo CPF do contato (`contacts` get).
+- Achou CPF que o cliente mandou, ou CPF no contato → use esse.
+- Achou **nº de proposta** (C6 980…, FACTA 12…, Quali QUA…) ou link de proposta → `listar_propostas` com `ids_no_banco` = esse número → CPF do cliente → siga com ele, sem pedir.
+- Só peça CPF se não houver NADA disso no histórico. Isso não é busca pelo telefone (B505): é o histórico do próprio cliente.
+- Cliente que volta com histórico: fale do que já aconteceu (ex.: "a sua proposta de dezembro não chegou a ser assinada, quer que eu veja o valor de hoje?") e consulte pelo CPF do histórico.
+
 ## Cliente sem valor na mão: consultar, nunca pedir extrato
 
 Erro que não pode repetir (Stefany 03/12 15:14, caso Joaquim: mandou o CPF, ficou sem valor, voltou com "Oi" e o agente pediu o extrato — "nada a ver"):

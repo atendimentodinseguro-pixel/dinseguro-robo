@@ -527,3 +527,4 @@
 | B654 | ⛔ Status do banco com "margem consignável excedida" da Dataprev (ex.: FACTA 261 AGUARDA AVERBACAO) NÃO é aprovação: a nuvem não põe 01 D/01 J/01 k nem manda aviso de aprovado; chave EVO_SEMMARG (17/12) | 08, 11 |
 | B656 | Relatório: anúncio de cada venda vem da tabela anuncio da nuvem (Zap) e das variáveis Referral do Botmaker, pelo telefone; título do anúncio no comentário (18/12) | 15 |
 | B661 | ⛔⛔⛔ Não Me Perturbe fora do perfil (não encaixa no Qualibank/Happy): só a mensagem padrão + PDF do passo a passo (1 vez), etiqueta e fechar; sem suporte no site, print, ligação ou oferta. Nuvem publicada 18/12 10:13 (chave F2_NPPDF) | 03 |
+| B670 | ⛔⛔⛔ Cliente que já passou pelo atendimento: CPF do histórico (contato do Zap, tabelas da nuvem, conversas anteriores, nº da proposta que já teve → New Corban); nunca pedir CPF de novo nem tratar como novo (18/12) | 02 |
