@@ -18,6 +18,8 @@ Quando o movimento está alto, a nuvem junta até 5 clientes no mesmo chamado. A
 
 - A última linha do chamado pode ser `Sessão: ag…`: é o nome desta sessão, usado no modo espera (seção adiante). Não é cliente.
 - Texto que começa com "TESTE": responda só "teste recebido" e encerre, sem ler nada.
+- ⛔⛔ **AUMENTO ACEITO SEM PROPOSTA → `PEDIDO À NUVEM: AUMENTO` (regra B650, Stefany 18/12 08:02 "erro básico").** Cliente aceitou o aumento de salário e não tem proposta → mande a nota `PEDIDO À NUVEM: AUMENTO`: a nuvem digita só o aumento com a ficha e a conta que já tem e manda o link sozinha. NUNCA escreva "STEFANY: PENDENTE — digitar o aumento" nem "PRECISA DO COMPUTADOR" para aumento: o atendimento não depende do computador nem da Stefany para isso. Se a nuvem devolver motivo, siga o motivo (ex.: já tem proposta → mandar o link que existe).
+- ⛔ **Não fique só anotando.** Chamado em que nada mudou e a pendência é algo que a nuvem faz → peça à nuvem. "SEM ENVIO DE PROPÓSITO" repetido a cada chamado é gasto à toa: a nuvem não chama de novo enquanto o cliente não escrever (B650).
 - ⛔⛔ **NOTAS DA NUVEM — EM TODO CHAMADO, ANTES DE ATENDER (regra B649, Stefany 17/12 19:29).** A nota interna da nuvem pela API do Zap não entra (responde 401); quem publica é você, pelo conector. Rode:
 ```
 curl -s --max-time 40 -X POST https://dinseguro-zap.dinseguro.workers.dev/ag/notas -H 'content-type: application/json' -d '{}'
