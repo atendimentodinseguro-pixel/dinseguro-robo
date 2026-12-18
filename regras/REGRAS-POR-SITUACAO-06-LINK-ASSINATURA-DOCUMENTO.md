@@ -271,5 +271,6 @@ Chaves de desligar (nuvem): `ZEL_PAG=0`, `ZEL_D01CONF=0`, `ZEL_LINKNC=0`. Contad
 - Conversa do Zap aberta → sai pelo Zap; fechada → fila do WhatsApp Web.
 - Não manda se o cliente escreveu nas últimas 12 h (o agente está cuidando) nem se saiu mensagem nossa nas últimas 20 h (não empilha com os toques do link). Cliente que some de novo volta a receber.
 - Duas propostas do mesmo cliente → 1 mensagem por dia.
-- Etiqueta **01 E** do 2º dia em diante (relatório de disparo). Assinou ou a proposta caiu → a nuvem tira a 01 E que ela pôs.
+- Etiqueta **01 E** do 2º dia em diante (relatório de disparo).
+- B693: proposta digitada até 15 dias antes de 18/12 conta 18/12 como o 2º dia (a contagem começa junto com a primeira turma). Assinou ou a proposta caiu → a nuvem tira a 01 E que ela pôs.
 - Quem faz é a nuvem, não o agente. Chaves: NASS (tudo), NASS_ET (só a etiqueta).

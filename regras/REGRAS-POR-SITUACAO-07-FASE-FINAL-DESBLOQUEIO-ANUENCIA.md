@@ -204,3 +204,7 @@
 - A proposta saiu da fase (desbloqueou, averbou, pagou ou foi cancelada) → a nuvem tira a 01 R sozinha.
 - A cada 6 h a nuvem confere no New Corban se a proposta etiquetada ainda está em andamento; pagou ou cancelou → tira a 01 R (B669b).
 - Quem faz é a nuvem, não o agente. Chaves: RAD (etiqueta), RAD_ZAP (cobrança pelo Zap), RAD_DIAS (padrão 10), RAD_H (padrão 12).
+
+## Largada 18/12 e anuência do novo — B693 (Stefany 18/12 17:28)
+- Quem já estava na fase de desbloqueio (ou sem assinar) **até 15 dias antes de 18/12** entra no radar e conta os 10 dias **a partir de 18/12**, junto com a primeira turma. Chave RADAR_INI (padrão 2026-12-18).
+- **Anuência do empréstimo NOVO** entra no mesmo radar de 10 dias (Zap com janela aberta e cliente calado 3 h+, ou WhatsApp Web). **Portabilidade fica de fora** (segue com os 3 dias de antes; é cuidada separado). Chave ANU_RAD.
