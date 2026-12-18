@@ -2,9 +2,9 @@
 import fs from 'node:fs';
 const src = fs.readFileSync(new URL('./worker.js', import.meta.url).pathname, 'utf8');
 let ok = 0, er = 0; const T = (n, c) => { if (c) ok++; else { er++; console.log('ERRO:', n); } };
-const re = new Function('return ' + src.match(/const RPT_NAO_ENVIOU = (\/.*?\/i);/)[1])();
-for (const a of ['REPRESA ENVIO CIP', 'AGUARDA REFIN', 'AGUARDA FORM DIG WEB', 'DOCUMENTOS PENDENTES']) T('não enviou: ' + a, re.test(a + ' AND'));
-for (const a of ['AGUARDA SLDO PORT', 'AGUARDA AVERBACAO', 'ANALISE CREDITO', 'AGUARDA PAGAMENTO', 'INTEGRADA']) T('já enviou: ' + a, !re.test(a + ' AND'));
+const reE = new Function('return ' + src.match(/const RPT_ENVIOU = (\/.*?\/i);/)[1])(); const re = { test: x => !reE.test(x) };
+for (const a of ['REPRESA ENVIO CIP', 'AGUARDA REFIN', 'AGUARDA FORM DIG WEB', 'DOCUMENTOS PENDENTES', 'CONSULTA MARGEM', 'AJUSTAR TABELA', 'ANALISE CREDITO']) T('não enviou: ' + a, re.test(a + ' AND'));
+for (const a of ['AG SALDO', 'AGUARDA SLDO PORT', 'AGUARDA AVERBACAO', 'AVERBE JA', 'AGUARDA ANUENCIA', 'AGUARDA PAGAMENTO', 'INTEGRADA']) T('já enviou: ' + a, !re.test(a + ' AND'));
 const i = src.indexOf('/* B654 RPT_CIP'); const bloco = src.slice(i, src.indexOf('/* Dias 1 a 5 */', i));
 T('segura com continue antes dos Dias', /R\.prox = ag \+ 30 \* 60000; await grava\(\); continue; \}/.test(bloco));
 T('mensagem única', /!R\.cipAv && ag >= rptUtil\(\+R\.d0, 1\) && !nos\(RPT_MARCA\.cip\)/.test(bloco));
