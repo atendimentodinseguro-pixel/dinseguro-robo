@@ -133,6 +133,13 @@ De segunda 14/12 13:06 até 17/12 manhã o projeto ficou na **conta 1**. Vários
 
 
 
+## 17/12 21:15 — conta 2: CLT_PRESMAT DESLIGADO (variável CLT_PRESMAT=0; OK da Stefany 21:13)
+
+- Motivo (Stefany 21:10–21:12, teste celular final 0836): o Presença responde "Matrícula não encontrada ou inativa" também para quem TEM carteira mas não é elegível nele (ex.: menos de 12 meses de casa — o C6 aceita a partir de 3), e a FACTA offline tem buracos ("Nenhum dado encontrado!" para quem tem carteira; o doc do fluxo já dizia "FACTA offline nunca decide"). A regra mandava direto para o FGTS gente que poderia sair no C6.
+- Agora: esse caso volta a mandar a selfie do C6 (como antes de 17/12 14:55). CLT_FACTA_OFF continua ligado (a nova consulta da FACTA sem telefone só busca a ficha).
+- Feito pela tela de Variáveis do worker ("Adicionar variável e implantar"), sem mexer no código. No ar depois: 51 bindings, AG_CONTA=2, CLT_PRESMAT=0 (texto), código 5.383 linhas com DCY_GUARDA/CLT_FACTA_OFF dentro.
+- Para ligar de novo: apagar a variável CLT_PRESMAT (ou pôr 1). Antes de religar, só com outra regra (ex.: Presença + FACTA COM autorização dizendo sem vínculo).
+
 ## 17/12 20:00 — conta 2: DCY_GUARDA NO AR (OK da Stefany 19:28 e 19:48)
 
 - Caso de origem: cliente final 8625 (invalidez 50 anos). Agente pediu "ROBO: digitar no Daycoval" às 12:00 e prometeu o link; o robô do Chrome estava sem sinal (~6 h) e o Daycoval já tinha recusado o CPF em 02/12 (B444). Às 16:00 o Claude digitou à mão no portal: "CPF fora da política de crédito - 04" de novo, nenhuma proposta criada. Às 19:08 o cliente recebeu o retorno honesto (com OK da Stefany), numa conversa nova (a antiga tinha sido encerrada sem retorno).
