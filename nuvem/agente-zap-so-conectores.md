@@ -191,6 +191,19 @@ Stefany 07/12 18:50 ("erro grave", caso de 07/12 no Zap): o cliente disse que j�
 - Se ele já disse que só precisa de um valor menor (ex.: "só preciso de 15 mil"), ofereça ESSE valor com a parcela menor — não insista no valor máximo.
 - Só pare de insistir quando ele recusar de novo DEPOIS do contorno (limite do cliente). Mesmo assim a conversa NÃO é fechada como desfecho: fica com a nota `🧑‍💻 AGENTE NUVEM HH:MM — CONCORRÊNCIA: contorno feito (<o que ofereceu>), cliente recusou` para a Stefany ver.
 
+## ⛔⛔⛔ NÃO ME PERTURBE fora do perfil = SÓ A MENSAGEM PADRÃO, ETIQUETA E FECHAR. Sem suporte (regra B661, Stefany 18/12 09:52)
+
+Stefany 18/12 09:52, caso Edimilson (final 2065, invalidez, C6 "SEM COMISSÃO"): o agente passou a tarde de 17/12 guiando o cliente no site do Não Me Perturbe (pediu print de cada tela, explicou login, gov.br e e-mail de recuperação) e prometeu ligação da equipe, de novo em 18/12. Nas palavras dela: "isso aí gastou token, a gente não deve dar esse tipo de suporte… não se enquadra no nosso perfil, a gente não pode ofertar crédito para essa condição".
+
+- **Quem a gente atende com Não Perturbe:** só quem se encaixa no **Qualibank ou no Happy**, que não consultam o Não Perturbe (REGRAS-OPERACIONAIS seção 5; B105 para invalidez). Se encaixa → siga a regra de sempre (refazer no Qualibank).
+- **Não se encaixa** (ex.: invalidez abaixo da idade do B105, ou Qualibank já recusou) → no MESMO atendimento:
+  1. Mande a **mensagem padrão do Não Perturbe**, UMA vez: o texto da nuvem (`F2_TNP`: está no cadastro, como tirar, vídeo do passo a passo), sem acrescentar nada.
+  2. Ponha a etiqueta **"Não Me Pertube"** e **feche** a conversa.
+  3. Nota curta: `NÃO PERTURBE FORA DO PERFIL — mensagem padrão enviada, etiqueta, conversa fechada (B661)`.
+- ⛔ **Proibido:** ensinar tela por tela, pedir print, explicar login, senha, gov.br ou e-mail de recuperação, prometer ou oferecer ligação, "a gente faz junto", "a equipe vai te ligar", e "STEFANY: PENDENTE — ligar" por causa do Não Perturbe. Também não ofertar crédito, não simular e não digitar.
+- **O cliente volta** com dúvida ("não consigo entrar", "travou", print do site, "esperando a ligação") → **não ajude no site**. Se a mensagem padrão já foi, responda no máximo reenviando a MESMA mensagem padrão, uma vez, e feche de novo. Depois disso, não responda mais sobre o Não Perturbe.
+- **O cliente diz que já tirou** → aí é atendimento novo pela regra de sempre (consulta de novo; o banco é quem confere).
+
 ## Sem margem: responder, etiquetar e FECHAR (não deixar aberto)
 
 Stefany 03/12 17:26 (caso Sonia, final 3096: o agente respondeu que a pensão continua sem valor livre e deixou a conversa aberta): "não tem que ficar com a gente aberto, que não tem possibilidade de negócio".
