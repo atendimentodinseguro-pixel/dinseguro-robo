@@ -9,12 +9,15 @@ linhas.json = lista de assinaturas, uma por proposta, com os campos:
   banco 'FACTA' | 'QUALI' | 'C6' | 'DAYCOVAL' | ...        serv  'Novo' | 'Aumento' | 'Portabilidade' | 'Refin da port' | 'Refin' | 'CLT'
   valor (liberado)  bruto (base da comissão)  pct (fração, ex. 0.0892, ou null)
   st    'Pago' | 'Em andamento' | 'Aguardando formalização' | 'Cancelado'    detx (status detalhado)
-  car   true se tabela com carência de 90 dias
+  car   true se tabela com carência de 90 dias      contrato  nº do contrato portado (portabilidade / refin da port)
   dup   true se o New Corban marca duplicada   canc  true se cancelada/reprovada   semm  true se sem margem (Dataprev: margem consignável excedida)
   notas {campo: texto} — vira comentário na célula (campo faltando, hora aproximada etc.)
 
 Regras do padrão:
   * As listas trazem SÓ as vendas: sem duplicada, sem cancelada e sem as travadas por margem.
+    Duplicada = mesmo número de contrato (portabilidade e refin da port: o contrato portado, campo "contrato" do JSON;
+    os outros: o número da proposta no banco) e mesmo serviço. A marca "duplicada" do New Corban não vale: cada contrato
+    da portabilidade e o refin dele são vendas separadas. Portabilidade: Valor = saldo portado (Valor bruto).
     Quantas ficaram de fora aparece só na aba Análises.
   * Arquivo completo: Resumo (por dia, com quantidade, valor e comissão por produto) · Análises ·
     Todas (todas as vendas numa aba) · uma aba por dia. Mais um arquivo por dia.
@@ -95,7 +98,18 @@ def main(arq, saida, rotulo=None):
     R = json.load(open(arq))
     if isinstance(R, dict): R = [r for v in R.values() for r in v]
     for r in R:
-        r.setdefault('semm', False); r.setdefault('dup', False); r.setdefault('canc', False)
+        r.setdefault('semm', False); r.setdefault('canc', False)
+        # Portabilidade: o valor é o saldo portado (Valor bruto), não o troco (Stefany 17/12 22:52)
+        if r['serv'] == 'Portabilidade' and r.get('bruto'): r['valor'] = r['bruto']
+    # Duplicada = MESMO número de contrato (Stefany 17/12 22:52): na portabilidade e no refin da port é o contrato portado
+    # (campo contrato); nos outros é o número da proposta no banco. Mesmo cliente e mesmo serviço de uma proposta anterior não cancelada.
+    # A marca "duplicada" do New Corban NÃO vale: ela pega cada contrato da portabilidade e o refin dele como duplicado (Stefany 17/12 22:52, caso Ernesto)
+    vistos = []
+    for r in sorted(R, key=lambda r: (r['ord'], r['prop'])):
+        r['dup_nc'] = bool(r.get('dup')); r['dup'] = False
+        if r['canc']: continue
+        if any(o['cpf'] == r['cpf'] and o['serv'] == r['serv'] and (o.get('contrato') or o['prop']) == (r.get('contrato') or r['prop']) for o in vistos): r['dup'] = True
+        else: vistos.append(r)
     V = sorted([r for r in R if not (r['dup'] or r['canc'] or r['semm'])], key=dt)
     fora = [r for r in R if r['dup'] or r['canc'] or r['semm']]
     dias = sorted({dt(r).date() for r in R})
@@ -191,7 +205,7 @@ def main(arq, saida, rotulo=None):
         ['Sem referral', f'=B{k0 + 2}-B{k0}', f'=C{k0 + 2}-C{k0}', f'=D{k0 + 2}-D{k0}'],
         ['Todas as vendas', f'=COUNTA({A("B")})', f'=SUM({A("I")})', f'=SUM({A("O")})']], total=False, moeda=(3, 4))
     titulo('Ficaram fora das listas (não são venda)')
-    gr = [('Duplicada do mesmo cliente (New Corban)', [r for r in fora if r['dup']]),
+    gr = [('Duplicada (mesmo número de contrato)', [r for r in fora if r['dup']]),
           ('Cancelada / reprovada', [r for r in fora if r['canc'] and not r['dup']]),
           ('Sem margem (Dataprev: margem consignável excedida)', [r for r in fora if r['semm'] and not r['dup'] and not r['canc']])]
     ini, fim = tabela(['Motivo', 'Propostas', 'Valor liberado', 'Comissão que teria'], [[g, len(x), round(sum(r['valor'] or 0 for r in x), 2), round(sum(com(r) for r in x), 2)] for g, x in gr], moeda=(3, 4))

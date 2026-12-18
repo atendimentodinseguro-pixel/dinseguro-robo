@@ -6,7 +6,10 @@
 
 ## B655 — O que mandar, sempre
 
-1. **Só vendas nas listas.** Não entram proposta duplicada do mesmo cliente (o New Corban marca), cancelada/reprovada nem travada por margem (status do banco com "margem consignável excedida" da Dataprev e ainda não paga). Quantas ficaram de fora aparece só na aba Análises.
+1. **Só vendas nas listas.** Não entram duplicada, cancelada/reprovada nem travada por margem (status do banco com "margem consignável excedida" da Dataprev e ainda não paga). Quantas ficaram de fora aparece só na aba Análises.
+   - **Duplicada é pelo NÚMERO DO CONTRATO** (Stefany 17/12 22:52). Na portabilidade e no refin da port, é o contrato portado (`contracts[].number` na ficha da proposta no New Corban). Nos outros serviços, é o número da proposta no banco. Mesmo contrato e mesmo serviço = duplicada.
+   - ⛔ A marca "duplicada" do New Corban NÃO vale. Ela marca cada contrato da portabilidade, e o refin dele, como duplicado do primeiro (caso Ernesto: 6 contratos portados, 12 propostas, todas são venda).
+   - **Portabilidade: Valor = saldo portado** (Valor bruto), não o troco. Refin da port: Valor = liberado.
 2. **Um arquivo completo** `Quem assinou - <período> - completo.xlsx`, com as abas nesta ordem:
    - **Resumo:** uma linha por dia com Vendas, Valor, Comissão a receber, e para cada produto (Novo, Aumento, Port + refin, Refin, CLT) a quantidade, o R$ e a comissão. Também Com carência 90d e Sem carência. Linha Total.
    - **Análises:** por serviço, por banco, por status, carência, banco × serviço, origem (com anúncio ou sem referral), o que ficou de fora (duplicadas, canceladas, sem margem, com a lista das sem margem) e os dados que faltaram (sem %, sem DDB, sem telefone, sem referral).
