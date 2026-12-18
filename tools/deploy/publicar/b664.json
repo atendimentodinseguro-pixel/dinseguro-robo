@@ -1,0 +1,10 @@
+[
+[
+"if (st9 && st9 !== 'bot') { await marca();",
+"/* B664 FILA COM MENU DO BOT (Stefany 18/12 11:11, caso final 5180, lead de anúncio no 0800 686: o bot do Zap mandou o menu 'Escolha uma das opções' e a conversa já estava na FILA — status diferente de 'bot' —, então a B627b achou que já tinha caído no atendimento e a nuvem chamou o agente 15 s depois, por cima do menu; contagem de 18/12 até 11h: 55 conversas puladas assim, 1 só esperou). Fila (sem atendente) + a última mensagem é do bot, uma pergunta/menu de menos de 5 min → o cliente ainda está no bot: espera os 5 min. Conversa com atendente (aberta) continua sem espera. B664 = 0 desliga */ let fila664 = false; if (st9 && st9 !== 'bot' && String(env.B664 || '1') !== '0' && /wait|pend|fila|aguard|queue/.test(st9)) { try { const g6 = await zrGet(env, '/api/v2/conversations/' + conv + '/messages'); const m6 = ((g6 && g6.j && g6.j.messages) || []).filter(m => m && !m.isRemoved && m.autor !== 'system' && m.autor !== 'comentario').sort((a, b) => (Date.parse(a.createdAt) || 0) - (Date.parse(b.createdAt) || 0)); const u6 = m6[m6.length - 1]; if (u6 && fluxoBot623(env, u6) && Date.now() - (Date.parse(u6.createdAt) || 0) < 5 * 60000 && /escolh|op[çc][ãa]o|op[çc][õo]es|digite|responda|selecione|\\?\\s*$/i.test(f2TxtMsg(u6))) { fila664 = true; try { await cntMais(env, 'b664_fila_menu'); } catch (eC) {} } } catch (e) {} }\n    if (st9 && st9 !== 'bot' && !fila664) { await marca();"
+],
+[
+"const noBot = st9 === 'bot' || ms.some(",
+"const noBot = st9 === 'bot' || fila664 || ms.some("
+]
+]
