@@ -1,15 +1,18 @@
-// Teste do B653: conversa nova sem resposta do bot → espera 15 s antes de conferir. uso: node --no-warnings nuvem/teste_b653.mjs
-import fs from 'node:fs';
-const src = fs.readFileSync(new URL('./worker.js', import.meta.url).pathname, 'utf8');
-let ok = 0, er = 0; const T = (n, c) => { if (c) ok++; else { er++; console.log('ERRO:', n); } };
-const i = src.indexOf('/* B653 ('); const a = src.lastIndexOf('\n', i) + 1; const linha = src.slice(a, i);
-const corpo = linha.trim().replace(/^try \{/, '').replace(/\} catch \(e\) \{\}\s*$/, '');
-const F = new Function('zrGet', 'cntMais', 'env', 'conv', 'esperou', 'return (async () => { const setTimeout = (f, ms) => { esperou.ms = ms; f(); }; ' + corpo + ' })();');
-const msgs = arr => async () => ({ http: 200, j: { messages: arr } });
-const agora = new Date().toISOString(), velho = new Date(Date.now() - 120000).toISOString();
-let e = {}; await F(msgs([{ autor: 'usuario', createdAt: agora }]), async () => 0, {}, 'c', e); T('só o cliente, agora → espera 15 s', e.ms === 15000);
-e = {}; await F(msgs([{ autor: 'usuario', createdAt: agora }, { autor: 'bot', createdAt: agora }]), async () => 0, {}, 'c', e); T('bot já respondeu → não espera', !e.ms);
-e = {}; await F(msgs([{ autor: 'usuario', createdAt: velho }]), async () => 0, {}, 'c', e); T('mensagem de 2 min atrás → não espera', !e.ms);
-e = {}; await F(msgs([{ autor: 'usuario', createdAt: agora }]), async () => 0, { B653: '0' }, 'c', e); T('B653 = 0 desliga', !e.ms);
-T('antes da leitura do status (st9)', src.indexOf('/* B653 (') < src.indexOf("let st9 = ''; try { const c9 = await nvConv(env, fone)"));
-console.log(`B653: ${ok} ok, ${er} erro(s)`); process.exit(er ? 1 : 0);
+// Teste SEM ENVIO do B653 (chamada de repetição só quando algo mudou + contagem por tipo). uso: node --no-warnings nuvem/teste_b653.mjs
+process.env.TZ = 'America/Sao_Paulo';
+import { DatabaseSync } from 'node:sqlite'; import fs from 'node:fs';
+const src = fs.readFileSync(new URL('./worker.js', import.meta.url).pathname, 'utf8').replace('export default {', 'const WORKER8 = {') + '\nexport { agSoMudou, agTipo };\n';
+fs.writeFileSync('/tmp/worker_b653_teste.mjs', src); const W = await import('/tmp/worker_b653_teste.mjs');
+let ok = 0, er = 0; const T = (n, c, i) => { if (c) ok++; else { er++; console.log('ERRO:', n, JSON.stringify(i ?? '').slice(0, 300)); } };
+const db = new DatabaseSync(':memory:'); db.exec('CREATE TABLE kv (k TEXT PRIMARY KEY, v TEXT, exp INTEGER)'); const mem = {};
+let msgs = []; globalThis.fetch = async (u) => /messages/.test(String(u)) ? new Response(JSON.stringify({ messages: msgs }), { status: 200 }) : new Response('{}', { status: 200 });
+const env = { ZR_API_KEY: 'k', DB: { prepare(sql) { let a = []; const q = { bind(...x) { a = x; return q; }, async first() { try { return db.prepare(sql).get(...a) ?? null; } catch (e) { return null; } }, async run() { const r = db.prepare(sql).run(...a); return { meta: { changes: r.changes } }; }, async all() { return { results: db.prepare(sql).all(...a) }; } }; return q; } }, KV: { async get(k) { return mem[k] ?? null; }, async put(k, v) { mem[k] = v; }, async delete(k) { delete mem[k]; } } };
+const iso = m => new Date(Date.now() - m * 60000).toISOString(); const C = 'a'.repeat(24);
+const cli = (m, t) => ({ autor: 'usuario', createdAt: iso(m), mensagem: { type: 'text', mensagem: t || 'Sim' } }); const nota = (m, t) => ({ autor: 'comentario', createdAt: iso(m), mensagem: { type: 'text', mensagem: '🧑‍💻 AGENTE NUVEM 07:56 — ' + (t || 'SEM ENVIO DE PROPÓSITO') } }); const nos = m => ({ autor: 'bot', createdAt: iso(m), mensagem: { type: 'text', mensagem: 'link\u2063' } });
+msgs = [cli(60), nota(50)]; let r = await W.agSoMudou(env, '5548900000001', C, 'CLIENTE SEM RESPOSTA HÁ 42 MIN — …'); T('repetição e a última é a nota do agente → pula', r.pula === true, r);
+msgs = [cli(60), nota(50), cli(5, 'e aí?')]; r = await W.agSoMudou(env, '5548900000001', C, 'CLIENTE SEM RESPOSTA HÁ 12 MIN — …'); T('cliente escreveu depois da nota → chama', r.pula === false, r);
+msgs = [cli(60), nota(50), nos(10)]; r = await W.agSoMudou(env, '5548900000001', C, 'PROMESSA NÃO CUMPRIDA HÁ 52 MIN'); T('a nuvem mandou algo depois da nota → chama', r.pula === false, r);
+msgs = [cli(60), nota(50)]; r = await W.agSoMudou(env, '5548900000001', C, 'DOCUMENTO CHEGOU PELO WHATSAPP: …'); T('chamada que não é de repetição → chama', r.pula === false, r);
+env.AG_SO_MUDOU = '0'; msgs = [cli(60), nota(50)]; r = await W.agSoMudou(env, '5548900000001', C, 'VIGIA DO AGENTE: cliente SEM RESPOSTA há 30 min'); T('AG_SO_MUDOU=0 → chama', r.pula === false, r); delete env.AG_SO_MUDOU;
+T('tipo da chamada', W.agTipo('CLIENTE SEM RESPOSTA HÁ 42 MIN — a última') === 'CLIENTE_SEM_RESPOSTA', W.agTipo('CLIENTE SEM RESPOSTA HÁ 42 MIN'));
+console.log('B653:', ok, 'certos ·', er, 'errados'); process.exit(er ? 1 : 0);
