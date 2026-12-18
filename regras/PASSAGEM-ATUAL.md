@@ -5,6 +5,12 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
 
+## 18/12 10:40 — conta 2: ANZR_ACHA NO AR (OK da Stefany 10:36)
+
+- Na 1ª volta do ANZR_CURA, 10 clientes antigos deram 400 'Contact already exists': a conversa deles está encerrada, o nvConv não acha o contato e a nuvem tentava criar. Agora, sem conversa, a nuvem procura o contato pelo telefone (com e sem o 9; /v2/contacts?search= e ?phone=, confere os 8 últimos dígitos) e só faz o PUT do anúncio. O log 'anuncio' anota 1 vez por dia o HTTP de cada busca, para saber qual a API aceita. ANZR_ACHA = 0 desliga.
+- Commit a895614 (teste nuvem/teste_anzr_acha.mjs 6·0). Hunks mínimos tools/deploy/hunks-anzr-acha.json aplicados sobre o ar. No ar: sha256 5f538a70…, 5.486 linhas, 53 bindings, AG_CONTA=2.
+- ⚠️ Se a busca da API não funcionar (log "ANZR_ACHA: busca … HTTP 404"), aqueles 10 vão avisar a Stefany depois de 12 tentativas (~4 h). Conferir o log antes disso.
+
 ## 18/12 10:35 — conta 2: ANZR_CURA NO AR (OK da Stefany 10:21 "pode publicar")
 
 - Pedido (Stefany 18/12 10:14–10:21): todo cliente que veio de anúncio tem que ter o anúncio no contato do Zap (relatório por anúncio / ROAS); "se tiver um erro, a própria nuvem já tem que se autocorrigir… não ficar dependendo da gente"; "nem todos os contatos vêm de anúncio".
