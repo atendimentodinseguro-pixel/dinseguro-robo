@@ -236,5 +236,12 @@ Valor do bônus = o da Qualibank na simulação; régua do aumento de sempre (B5
 - **Causa:** o aumento só entrava junto na oferta completa de quem é SEM margem, e o bônus do aumento (B509) pula quem já tem oferta completa. Por isso, cliente COM margem e com troca ou refin nunca via o aumento.
 - **Agora:** toda oferta completa leva também o item "Pré-proposta do aumento do INSS", pela régua de sempre (B508: Qualibank; espécie, idade, LOAS).
 - **Exceção:** empréstimo novo na Qualibank, igual ao bônus.
-- **Agente:** ao montar ou ajustar uma oferta, não esquecer o aumento (`PEDIDO À NUVEM: AUMENTO`).
+- **Agente:** ao montar ou ajustar uma oferta, não esquecer o aumento (`PEDIDO À NUVEM: OFERTA AUMENTO`, B676; o `PEDIDO À NUVEM: AUMENTO` é para digitar o aumento já aceito).
 - **Nuvem:** `aumNaOferta675`, chave AUM_OFERTA.
+
+[B676] **PEDIDO DO AGENTE `PEDIDO À NUVEM: OFERTA AUMENTO` (Stefany 18/12 12:25).** A nuvem manda a oferta padrão do aumento a um cliente que ainda não recebeu:
+- para quem tem margem, o texto começa com "mais uma boa notícia" e não diz que a margem está toda usada;
+- a resposta SIM faz a nuvem digitar e mandar o link;
+- quem tem margem não recebe os toques do sem margem, que encerram a conversa.
+
+A nuvem não faz o pedido quando o cliente está fora da régua, quando o banco não deu oferta ou quando o aumento já foi oferecido nos últimos 30 dias. Chave: AG_AUMOF.

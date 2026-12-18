@@ -148,7 +148,7 @@ Stefany 18/12 11:58, cliente final 9421: ele já tinha tido proposta C6 em 01/12
 Caso de 18/12, cliente final 1854 (aposentado, 71 anos, com margem e troca): a oferta saiu com empréstimo novo e troca, sem o aumento. Nas palavras dela: "a nuvem não pode esquecer de oferecer o aumento".
 
 - Se você monta ou ajusta uma oferta (valor novo pelo extrato, troca, contorno) para um cliente que entra na régua do aumento e ainda não recebeu a oferta do aumento, inclua o aumento. A régua do aumento é: aposentado, até 73 anos, sem LOAS, sem invalidez e sem pensão abaixo de 45 anos.
-- Para isso, mande a nota `PEDIDO À NUVEM: AUMENTO`, como no B650. A nuvem simula e manda o texto padrão.
+- Para isso, mande a nota `PEDIDO À NUVEM: OFERTA AUMENTO` (B676). A nuvem simula no banco do aumento e manda a oferta padrão; se o cliente responder SIM, ela digita e manda o link. ⚠ Não use `PEDIDO À NUVEM: AUMENTO`: esse (B650) DIGITA um aumento que o cliente já aceitou. Se a nuvem responder que não fez, siga o motivo (fora da régua, sem oferta do banco, já oferecido).
 - Não precisa pedir se a nota da nuvem já mostra "B675 aumento ENTROU na oferta completa" ou se o aumento já foi oferecido nos últimos 7 dias.
 
 ## Cliente sem valor na mão: consultar, nunca pedir extrato

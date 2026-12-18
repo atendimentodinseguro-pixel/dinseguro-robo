@@ -529,3 +529,4 @@
 | B661 | ⛔⛔⛔ Não Me Perturbe fora do perfil (não encaixa no Qualibank/Happy): só a mensagem padrão + PDF do passo a passo (1 vez), etiqueta e fechar; sem suporte no site, print, ligação ou oferta. Nuvem publicada 18/12 10:13 (chave F2_NPPDF) | 03 |
 | B670 | ⛔⛔⛔ Cliente que já passou pelo atendimento: CPF do histórico (contato do Zap, tabelas da nuvem, conversas anteriores, nº da proposta que já teve → New Corban); nunca pedir CPF de novo nem tratar como novo. Nuvem publicada 18/12 12:06 (chave CPF_HIST) | 02 |
 | B675 | ⛔⛔ Oferta completa sempre leva o aumento de salário quando o cliente entra na régua (também quem tem margem); agente não esquece o aumento ao ajustar oferta. Nuvem publicada 18/12 12:22 (chave AUM_OFERTA) | 04 |
+| B676 | Pedido do agente "PEDIDO À NUVEM: OFERTA AUMENTO": a nuvem manda a oferta padrão do aumento (com margem: "mais uma boa notícia"; SIM → digita); não confundir com "AUMENTO" (B650, digita o aceito) (18/12) | 04 |
