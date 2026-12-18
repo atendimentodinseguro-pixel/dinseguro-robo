@@ -197,7 +197,7 @@ Stefany 18/12 09:52, caso Edimilson (final 2065, invalidez, C6 "SEM COMISSÃO"):
 
 - **Quem a gente atende com Não Perturbe:** só quem se encaixa no **Qualibank ou no Happy**, que não consultam o Não Perturbe (REGRAS-OPERACIONAIS seção 5; B105 para invalidez). Se encaixa → siga a regra de sempre (refazer no Qualibank).
 - **Não se encaixa** (ex.: invalidez abaixo da idade do B105, ou Qualibank já recusou) → no MESMO atendimento:
-  1. Mande a **mensagem padrão do Não Perturbe**, UMA vez: o texto da nuvem (`F2_TNP`: está no cadastro, como tirar, vídeo do passo a passo), sem acrescentar nada.
+  1. Mande a **mensagem padrão do Não Perturbe**, UMA vez: o texto da nuvem (`F2_TNP`: está no cadastro, como tirar, vídeo do passo a passo https://www.youtube.com/watch?v=QsnvTZN6f-M), sem acrescentar nada. Logo depois, o **PDF do passo a passo** (Stefany 18/12 10:06): `chat_send` action `message` com `fileUrl` = `https://cdn.jsdelivr.net/gh/atendimentodinseguro-pixel/dinseguro-robo@92b3d37/midia/passo-a-passo-nao-me-perturbe.pdf` e `fileName` = `Passo a passo - Não Me Perturbe.pdf`, sem legenda.
   2. Ponha a etiqueta **"Não Me Pertube"** e **feche** a conversa.
   3. Nota curta: `NÃO PERTURBE FORA DO PERFIL — mensagem padrão enviada, etiqueta, conversa fechada (B661)`.
 - ⛔ **Proibido:** ensinar tela por tela, pedir print, explicar login, senha, gov.br ou e-mail de recuperação, prometer ou oferecer ligação, "a gente faz junto", "a equipe vai te ligar", e "STEFANY: PENDENTE — ligar" por causa do Não Perturbe. Também não ofertar crédito, não simular e não digitar.
