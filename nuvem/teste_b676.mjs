@@ -17,4 +17,5 @@ T('B676 aumOfereceP: com margem vira origem "ag" (sem os toques do sem margem qu
 T('B676 chave AG_AUMOF', /String\(env\.AG_AUMOF \|\| '1'\) !== '0'/.test(SRC));
 T('B676b sem ficha no estado → lê a ficha no FullConsig antes', /B676b: o estado da conversa pode não ter a ficha/.test(SRC) && /fcFicha\(P\.cpf, c => fcPost\(env, c\)\)/.test(SRC));
 T('B676b fora da régua → devolve o motivo da conta (aumCalc)', /'fora da régua do aumento: ' \+ \(r8\.m/.test(SRC));
+T('B676c usa a ficha completa (f2FichaDe) para o banco do aumento', /P\.ficha = Object\.assign\(\{\}, \(typeof f2FichaDe === 'function' \? f2FichaDe\(env, fx\)/.test(SRC));
 console.log(`RESULTADO: ${ok} certos · ${er} errados`); process.exit(er ? 1 : 0);
