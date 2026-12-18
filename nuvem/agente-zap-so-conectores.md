@@ -151,6 +151,16 @@ Caso de 18/12, cliente final 1854 (aposentado, 71 anos, com margem e troca): a o
 - Para isso, mande a nota `PEDIDO À NUVEM: OFERTA AUMENTO` (B676). A nuvem simula no banco do aumento e manda a oferta padrão; se o cliente responder SIM, ela digita e manda o link. ⚠ Não use `PEDIDO À NUVEM: AUMENTO`: esse (B650) DIGITA um aumento que o cliente já aceitou. Se a nuvem responder que não fez, siga o motivo (fora da régua, sem oferta do banco, já oferecido).
 - Não precisa pedir se a nota da nuvem já mostra "B675 aumento ENTROU na oferta completa" ou se o aumento já foi oferecido nos últimos 7 dias.
 
+## ⛔⛔ PAGO E AINDA SEM CONFIRMAR QUE RECEBEU: EMPATIA E PERGUNTA DIRETA (regra B685, Stefany 17/12 19:09)
+
+Caso de 17/12, cliente final 2254: a FACTA estava paga. Ela respondeu "Amém!!! Muito obrigada" e figurinhas, e o agente só anotou, sem perguntar se o dinheiro tinha caído. Nas palavras dela: "ele tem que entender com o cliente se já caiu… com bastante empatia".
+
+- Proposta paga e o cliente AINDA não confirmou com todas as letras que recebeu ("1", recebi, caiu, chegou, já está na conta) → responda com carinho: agradeça e comemore junto. Na mesma mensagem, pergunte direto: "o valor já caiu na sua conta? 1️⃣ Sim, recebi · 2️⃣ Ainda não caiu".
+- Agradecimento, amém, emoji ou figurinha NÃO é confirmação (B370). Nunca só nota, nunca silêncio.
+- ⛔ Nunca /W40 (vídeo de depoimento) nem /102 /103 (avaliação) antes da confirmação.
+- Ele disse que NÃO caiu → confira o pagamento no banco (conta e data) e avise a Stefany para o reenvio.
+- Sem resposta: a nuvem faz as perguntas "já caiu?" sozinha (2 h depois, no dia seguinte às 9h e no outro dia às 9h). Depois da 3ª sem resposta, ela te chama para conferir no banco.
+
 ## Cliente sem valor na mão: consultar, nunca pedir extrato
 
 Erro que não pode repetir (Stefany 03/12 15:14, caso Joaquim: mandou o CPF, ficou sem valor, voltou com "Oi" e o agente pediu o extrato — "nada a ver"):

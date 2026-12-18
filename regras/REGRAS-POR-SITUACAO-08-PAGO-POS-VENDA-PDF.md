@@ -70,3 +70,17 @@
 [B376] 111. **"NÃO MEXER" NÃO BARRA O PÓS-VENDA (Stefany 01/12 12:35 "corrija o sistema no atendimento do Fernando"; caso cliente [telefone removido] Zap: respondeu "1" (recebi) às 12:21, o agente respondeu "Que alegria…" e parou, e a /W40 do robô foi barrada por um "não mexer" que estava na conversa):** robô 14.74 — cliente PAGO que confirmou o recebimento recebe o pós-venda (/W40, /102, /103) mesmo com "não mexer". Fernando: "não mexer" tirado, /W40 saiu 12:36; /102 + /103 em 30 min ou quando ele responder.
 
 [B377] 112. ⭐⭐ **SOBROU MARGEM → OFERECER O VALOR EXTRA NO PÓS-VENDA (Stefany 01/12 12:43 "o cliente que tem mais margem, como a gente faz o follow-up… para todos os clientes quando tem resto de margem"; caso cliente [telefone removido]: margem R$ 567,35, contrato com parcela R$ 225,70 — sobravam R$ 341,65 de parcela, cerca de R$ 15 mil, e a /W40 saiu sem oferecer):** robô 14.75 — quando o cliente pago CONFIRMA que recebeu: calcula a sobra (margem da consulta − parcela do contrato). **Sobra ≥ R$ 40** → antes da /W40 manda: "ainda sobrou margem… cerca de R$ X (sobra × 44) na mesma conta, parcela de até R$ Y — 1️⃣ Quero 2️⃣ Agora não". **Quero** → chama o agente: criar o pedido novo com a parcela da sobra (`dinsAutoCpf` com `valorVigia`), simular e mandar o link (a /W40 espera 2 h). **Agora não** ou 30 min sem resposta → segue a /W40. **Sem resposta** → 1 lembrete da oferta no dia seguinte às 10h. **Sem sobra** → /W40 na hora. Valor sempre "cerca de" até simular. Fernando: oferta mandada 12:5x (cerca de R$ 15.000, parcela até R$ 341,65; responde "QUERO").
+
+[B685] ⛔⛔ **PÓS-PAGAMENTO NA NUVEM SEGUE O B370: SEM CONFIRMAÇÃO, NUNCA /W40 (Stefany 17/12 19:09, cliente final 2254: FACTA paga, a /W40 saiu 30 min depois da /22N sem ela confirmar, e o agente só anotou o "Amém, obrigada").**
+
+A nuvem fazia: /22N → sem resposta em 30 min → /W40. Isso contrariava o B370.
+
+Agora:
+1. /22N.
+2. Sem confirmação, perguntas "já caiu?" ("{nome}, o valor do seu empréstimo já caiu na sua conta? 😊 1️⃣ Sim, recebi 2️⃣ Ainda não caiu"): 2 h depois, no dia seguinte às 9h e no outro dia às 9h, sempre das 8h às 21h.
+3. 3 h depois da 3ª pergunta sem resposta → o agente confere no banco e fala com o cliente.
+4. Confirmou ("1", recebi, caiu…) → /W40 e, 30 min depois, /102 + /103, como antes.
+5. "2" depois de uma pergunta = ainda não caiu → o agente confere no banco e pede o reenvio.
+6. Agradecimento, amém ou emoji antes de confirmar → o agente responde com carinho e pergunta direto se caiu.
+
+Chave POS_CONFIRMA = 0 volta à régua antiga. Agente: seção B685 em nuvem/agente-zap-so-conectores.md.
