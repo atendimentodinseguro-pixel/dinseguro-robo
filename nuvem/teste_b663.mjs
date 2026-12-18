@@ -5,7 +5,7 @@ let ok = 0, er = 0; const T = (n, c) => { if (c) ok++; else { er++; console.log(
 const rptArt = b => /^(facta|caixa|crefisa|pine)/i.test(b) ? 'a' : 'o';
 const dbqSrc = src.match(/dbq: \(n, b\) => (.*?),   \/\* B663 \*\//)[1]; const dbq = new Function('rptArt', 'return (n, b) => ' + dbqSrc)(rptArt);
 const marca = new Function('return ' + src.match(/dbq: (\/bloqueado para empr\[ée\]stimo\/i)/)[1])();
-const tx = dbq('Vera', 'Facta');
+const tx = dbq('Maria', 'Facta');
 T('texto casa com a marca (não repete)', marca.test(tx));
 T('texto não diz que o pedido está saindo', !/enviando o pedido do saldo/i.test(tx));
 T('texto ensina o Meu INSS e o 135', /Meu INSS/.test(tx) && /135/.test(tx));
