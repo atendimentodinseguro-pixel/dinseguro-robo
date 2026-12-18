@@ -192,3 +192,5 @@
 - **Vídeo de APRESENTAÇÃO da Dinseguro (medo de golpe):** entrou em 17/12 18:16 (`midia/apresentacao-dinseguro.mp4`) — ver B646 na situação 04.
 - O `desbloqueio-padrao.mp4` é a **versão final** (Stefany 17/12 14:50 "desbloqueio pode usar a versão final"), commit e24d622.
 - FALTA: robô do Chrome (`dinseguro-core.js` /dsg25) ainda com o vídeo antigo — trocar quando o robô voltar.
+
+[B664] ⛔⛔ **MENSAGEM "NA FILA DO WHATSAPP WEB" NÃO É MENSAGEM ENTREGUE (Stefany 18/12 11:43).** Com a janela de 24 h fechada, a cobrança de desbloqueio/anuência/vídeo vai para a fila do WhatsApp Web do robô e só sai com a aba do WhatsApp Web aberta no Chrome do atendimento (as abas de tela do robô ficam no chat da nuvem). A nota da nuvem agora diz "colocada na FILA do WhatsApp Web… NÃO confirma a entrega". O agente não trata isso como cobrança feita. Aviso da Stefany parado mais de 20 min na fila com o computador ligado → a nuvem manda 1 aviso pelo modelo dizendo que o WhatsApp Web do robô parou e quantas mensagens de cliente esperam (no máximo 1 a cada 2 h; chave `WA_MORTO`).
