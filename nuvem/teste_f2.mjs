@@ -1850,6 +1850,23 @@ const numL = v => +String(v || '').replace(/\./g, '').replace(',', '.') || 0;
   m = prep(0, { TED_AJUSTE: '0' }); await W.evoUm(m.env, 15446215); O = ords(m);
   T('TED_AJUSTE = 0 desliga a trava (todo AJUSTAR DADOS vira pedido de conta)', O.some(x => /tedauto/.test(x)), O.length);
 }
+{ console.log('B654: FACTA 261 AGUARDA AVERBACAO com "MARGEM CONSIGNÁVEL EXCEDIDA" da Dataprev não é aprovação (Stefany 17/12 22:28)');
+  const AGt = { F3_DIGITA: 'teste', AG_URL: 'https://api.anthropic.com/v1/claude_code/routines/trig_01TESTEabc/fire', AG_TOKEN: 'sk-ant-oat01-token-de-mentira-0123456789' };
+  const TX = '261 - AGUARDA AVERBACAO - ASSINATURA DIGITAL OK - ENTRANTE - Retorno Dataprev: HW - MARGEM CONSIGNÁVEL EXCEDIDA';
+  T('B654 sem a trava a fase seria "aprovado" (o erro de 17/12)', (W.evoFase(TX) || [])[0] === 'aprovado', W.evoFase(TX));
+  const ag = Date.now(), iso = t => new Date(t - 3 * 3600000).toISOString().slice(0, 19).replace('T', ' ');
+  const prep = (tx, e) => { const m = mundo({ env: Object.assign({}, AGt, e || {}) }); m.db.exec('CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT, exp INTEGER)'); m.M.semZap = 1;
+    m.M.detalhe = { id: 15499001, stage: 'in_progress', customer: { name: 'CLIENTE FINAL TESTE', cpf: '11144477735', phones: [{ area_code: '21', number: '988880000' }] }, proposal: { bank: { name: 'FACTA' }, released_amount: 20000, installment_amount: 600 }, bank_reference: { proposal_number: '125999001', bank_status: 'PENDENTE', bank_status_description: tx, status_date: iso(ag - 60000) } };
+    m.M.obs = [{ source: 'API', text: tx, created_at: new Date(ag - 60000).toISOString() }, { source: 'API', text: 'ASSINATURA DIGITAL OK', created_at: new Date(ag - 3600000).toISOString() }]; return m; };
+  const tudo = async m => { let o = []; try { o = m.db.prepare('SELECT * FROM bm').all().map(r => JSON.stringify(r)); } catch (e) {} let l = []; try { const v = await m.env.KV.get('log:f2'); l = Array.isArray(v) ? v : JSON.parse(v || '[]'); } catch (e) { l = [String(await m.env.KV.get('log:f2'))]; } return { o, l }; };
+  let m = prep(TX); await W.evoUm(m.env, 15499001); let R = await tudo(m);
+  T('B654 margem excedida → nenhuma ordem/aviso de aprovado', !R.o.some(x => /APROVAD/i.test(x)), R.o.map(x => x.slice(0, 200)));
+  T('B654 registra no log por que não tratou como aprovado', R.l.some(x => /B654/.test(x)), R.l);
+  m = prep(TX, { EVO_SEMMARG: '0' }); await W.evoUm(m.env, 15499001); R = await tudo(m);
+  T('B654 EVO_SEMMARG = 0 volta como antes (trata como aprovado)', !R.l.some(x => /B654/.test(x)) && (R.o.length > 0 || R.l.some(x => /APROVA/i.test(x))), { o: R.o.map(x => x.slice(0, 160)), l: R.l });
+  m = prep('261 - AGUARDA AVERBACAO - ASSINATURA DIGITAL OK - ENTRANTE'); await W.evoUm(m.env, 15499001); R = await tudo(m);
+  T('B654 o mesmo status SEM margem excedida continua como antes', !R.l.some(x => /B654/.test(x)), R.l);
+}
 { console.log('CORBAN_AVISO: análise Corban / atuação do master → aviso no WhatsApp da Stefany (14/12 21:13)');
   const NUM = '5531989446187'; const av = m => m.M.msgs.filter(x => x.para === NUM); const AGc = { F3_DIGITA: 'teste', AG_URL: 'https://api.anthropic.com/v1/claude_code/routines/trig_01TESTEabc/fire', AG_TOKEN: 'sk-ant-oat01-token-de-mentira-0123456789' };
   const novo = e => { const m = mundo({ env: Object.assign({}, AGc, e || {}) }); m.db.exec('CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT, exp INTEGER)'); return m; };
