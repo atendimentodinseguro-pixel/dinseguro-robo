@@ -1214,3 +1214,8 @@ Este chat ficou sem token e sem o Chrome. Tudo abaixo JÁ ESTÁ NO AR (conferido
 - Lista dos anúncios em D1 kv `meta_camp` (8 anúncios; anúncio novo = só acrescentar o id, sem publicar). Atrasados: kv `capi_camp_refaz` = '1' faz a nuvem rever as propostas do dia (resultado em `capi_camp_res`). Desliga: META_CAMP = 0.
 - Atrasados de hoje rodados 20:41: 76 propostas lidas, nenhum dos 10 clientes da campanha assinou hoje → nenhuma Compra enviada (e nenhum deles tinha conversão antes).
 - Publicado pelo editor (PUT /content segue 403). B651 + B651b. Teste nuvem/teste_b651.mjs 13/0.
+
+## 17/12 21:15 — B652 no ar: ordem de anexar documento espera a central (conta 2)
+- Caso final 1771 (3 refin da port C6 pedindo documento): as ordens de anexar gastaram as 4 tentativas enquanto a central (aba do Zap) estava parada 09:34–20:25 — o robô nunca recebeu. Mesmo problema em mais 6 clientes (C6 e Quali).
+- B652 (DOC_CENTRAL): batida_viva com mais de 3 min → a ordem rb=1 espera e não conta falha. Teste nuvem/teste_b652.mjs 5/0. Publicado pelo editor com OK da Stefany (21:02).
+- 21:00: 9 ordens retomadas à mão em doc_pend (rb=1, rbR=0); na …903 os arquivos foram copiados da …809 (mesmo cliente). Até 21:15 o robô não executou nenhuma: aba do C6 Autorizador / Quali provavelmente fechada ou deslogada (o robô do C6 só anexa 7h–22h).
