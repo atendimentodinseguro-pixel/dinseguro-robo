@@ -1,0 +1,24 @@
+// RFF_JASAIU: a régua da fase final não registra falha quando o conteúdo padrão já tinha saído antes dela (falha 3306, final 0393).
+import fs from 'fs';
+const s = fs.readFileSync(new URL('./worker.js', import.meta.url), 'utf8');
+const pega = n => { const i = s.indexOf(n); let j = s.indexOf('{', i), k = 0; for (let x = j; x < s.length; x++) { if (s[x] === '{') k++; else if (s[x] === '}' && !--k) return s.slice(i, x + 1); } };
+const lin = n => { const i = s.indexOf(n); return s.slice(i, s.indexOf(';', s.indexOf('};', i) + 1) + 1); };
+const RFF_RE = eval('(' + lin('const RFF_RE = ').replace(/^const RFF_RE = /, '').replace(/;$/, '') + ')');
+const rffJaSaiu = eval('(' + pega('function rffJaSaiu(') + ')');
+const ag = Date.UTC(2026, 11, 18, 17, 0), M = 60000, R = { fase: 'desbloqueio', cria: ag - 4 * 60 * M };
+let e = 0; const ok = (n, c, v) => { if (!c) e++; console.log((c ? 'ok   ' : 'ERRO ') + n, v || ''); };
+let r = rffJaSaiu({}, R, [{ u: false, t: ag - 1400 * M, tx: 'video desbloqueio-padrao.mp4' }, { u: true, t: ag - 1300 * M, tx: 'ok' }], []);
+ok('vídeo saiu 1 dia antes da régua → sem alarme', /já tinha saído antes/.test(r), r);
+r = rffJaSaiu({}, R, [{ u: true, t: ag - 400 * M, tx: 'oi' }], [{ t: ag - 100 * M, tx: '🧑‍💻 AGENTE NUVEM 12:21 — RESPONDIDO: Vídeo dsg25a+dsg25 já saiu em 17/12; não repeti' }]);
+ok('nota do agente "vídeo já saiu" → sem alarme', /já tinha saído antes/.test(r), r);
+r = rffJaSaiu({ RFF_JASAIU: '0' }, R, [{ u: false, t: ag - 1400 * M, tx: 'video desbloqueio-padrao.mp4' }], []);
+ok('RFF_JASAIU = 0 → como antes (alarme)', r === '', r);
+r = rffJaSaiu({}, R, [{ u: false, t: ag - 7 * 1440 * M, tx: 'video desbloqueio-padrao.mp4' }], []);
+ok('conteúdo de 7 dias atrás → continua o alarme', r === '', r);
+r = rffJaSaiu({}, R, [{ u: false, t: ag - 600 * M, tx: 'confirmacao-inss.mp4' }], []);
+ok('conteúdo de OUTRA fase (anuência) → continua o alarme', r === '', r);
+r = rffJaSaiu({}, R, [{ u: true, t: ag - 600 * M, tx: 'desbloqueio-padrao.mp4' }], []);
+ok('arquivo mandado pelo CLIENTE não conta', r === '', r);
+r = rffJaSaiu({}, R, [], [{ t: ag - 600 * M, tx: '🧑‍💻 AGENTE NUVEM 06:00 — vídeo já saiu' }]);
+ok('nota do agente antiga (antes da régua) → continua o alarme', r === '', r);
+console.log(e ? e + ' errados' : '0 errados'); process.exit(e ? 1 : 0);
