@@ -194,3 +194,12 @@
 - FALTA: robô do Chrome (`dinseguro-core.js` /dsg25) ainda com o vídeo antigo — trocar quando o robô voltar.
 
 [B664] ⛔⛔ **MENSAGEM "NA FILA DO WHATSAPP WEB" NÃO É MENSAGEM ENTREGUE (Stefany 18/12 11:43).** Com a janela de 24 h fechada, a cobrança de desbloqueio/anuência/vídeo vai para a fila do WhatsApp Web do robô e só sai com a aba do WhatsApp Web aberta no Chrome do atendimento (as abas de tela do robô ficam no chat da nuvem). A nota da nuvem agora diz "colocada na FILA do WhatsApp Web… NÃO confirma a entrega". O agente não trata isso como cobrança feita. Aviso da Stefany parado mais de 20 min na fila com o computador ligado → a nuvem manda 1 aviso pelo modelo dizendo que o WhatsApp Web do robô parou e quantas mensagens de cliente esperam (no máximo 1 a cada 2 h; chave `WA_MORTO`).
+
+## Radar do desbloqueio — B669 (Stefany 18/12 16:52)
+- Assinou, banco aprovou e só falta o cliente desbloquear o benefício: a nuvem cobra **1 vez por dia por 10 dias** (antes eram 3), contados do dia em que a proposta entrou na fase.
+  - Janela de 24 h fechada → mensagem do desbloqueio com o vídeo pela fila do WhatsApp Web (como já era).
+  - Janela aberta e cliente calado há 3 h ou mais (sem mensagem dele e sem nossa) → a cobrança do dia vai pelo próprio Zap, com nota no atendimento.
+  - Sempre de 9h às 19h; nunca em contato "não mexer".
+- Na fase de desbloqueio há **12 h ou mais** → etiqueta **"01 R - Assinou não desbloqueou"** no contato do Zap. É a etiqueta que entra no gerador de relatórios para disparo (linha de disparo).
+- A proposta saiu da fase (desbloqueou, averbou, pagou ou foi cancelada) → a nuvem tira a 01 R sozinha.
+- Quem faz é a nuvem, não o agente. Chaves: RAD (etiqueta), RAD_ZAP (cobrança pelo Zap), RAD_DIAS (padrão 10), RAD_H (padrão 12).

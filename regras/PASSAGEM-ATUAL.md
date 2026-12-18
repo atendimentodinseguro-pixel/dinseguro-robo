@@ -1337,3 +1337,9 @@ Este chat ficou sem token e sem o Chrome. Tudo abaixo JÁ ESTÁ NO AR (conferido
 - **B691** (13:53): troca pedida pelo AGENTE (PEDIDO À NUVEM: TROCA, B644) não pedia o extrato ao cliente e digitava 15 min depois (caso final 2869). Agora pede o extrato (vídeo + texto padrão) quando não há um válido (1 vez/6 h) e PORT_ESPERA_EXTRATO = 30 min (vale também para o SIM da oferta). B691=0 volta.
 - **B690 DOIS_BEN = anota** (13:53): a ficha do FullConsig guarda o outro benefício inteiro (outrosF); quando sai a oferta completa, a rotina agendada calcula trocas/refin do 2º benefício e anota em kv `b690:<fone>` + log "B690 SÓ ANOTA" (não manda, não digita). Fase 2 (mandar e digitar no benefício certo) só depois de a Stefany ver 3–5 casos. DOIS_BEN=0 desliga.
 - teste_f2: 50 errados já antes da B690 (base do main); B690 não mudou a contagem.
+
+### 18/12 17:xx — conta 2: B669 RADAR DO DESBLOQUEIO (pedido da Stefany 16:52)
+- Etiqueta nova no Zap: "01 R - Assinou não desbloqueou" (global). A nuvem põe depois de 12 h na fase de desbloqueio e tira quando a proposta sai da fase (radVarre, a cada 15 min, 8h–21h).
+- Cobrança do desbloqueio: 10 dias (era 3). Janela fechada → WhatsApp Web; janela aberta e cliente calado 3 h+ → Zap.
+- Ainda NÃO feito: radar de quem fez proposta e não assinou (precisa do OK da Stefany nos textos); mensagem da linha de disparo (rascunho mandado para OK).
+- Teste: nuvem/teste_b669.mjs 5/0. teste_f2 sem mudança (50 errados de base).
