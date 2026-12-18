@@ -7,7 +7,7 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 ## 17/12 20:30 — conta 2: B649 + B650 NO AR e robô 17.45 NO AR (Stefany 19:59 "quero agora e 24 horas na nuvem" · 20:08 "sim" para o editor · 20:12 "agora e ajusta a nuvem")
 - Nuvem publicada pelo EDITOR da Cloudflare (o PUT /content deu 403 de proteção da Cloudflare): ar conferido igual ANTES do Implantar; no ar = hunks b649 + b650 sobre o ar (1.698.171 caracteres, 50 bindings, AG_CONTA=2). main = 9e1a7df.
 - B649 rodando: 1º ciclo "todas" pediu 5 consultas ao banco sem erro (ncb_estado/ncb_res no D1).
-- B650 (AUM_SOFACTA_FIM): aumento de quem só pode na FACTA (invalidez 60+ / pensão < 45, B520) recusado pela FACTA → item 'recusado', nota e o agente avisa o cliente; nunca Qualibank. Caso José final 2890 (esp. 32, 62 anos): família avisada 20:14 por ordem da Stefany.
+- B650 (AUM_SOFACTA_FIM): aumento de quem só pode na FACTA (invalidez 60+ / pensão < 45, B520) recusado pela FACTA → item 'recusado', nota e o agente avisa o cliente; nunca Qualibank. Caso cliente final 2890. 32, 62 anos): família avisada 20:14 por ordem da Stefany.
 - Robô 17.45 no main (fd22d48). A aba fixa do Zap ainda roda 17.44 (sem F5); abri uma aba do Zap no MEU grupo do Chrome do atendimento → 17.45, virou a central: batida voltou 20:28 (pap 'tudo'). Multicorban sem sinal há ~57 min (mc).
 - Regra do agente (nuvem/agente-zap-so-conectores.md, 4408113): digita pelo conector A QUALQUER HORA quando a nuvem devolve; nunca "STEFANY: PENDENTE" para digitar/simular/link; Daycoval → C6.
 
@@ -1230,4 +1230,9 @@ Este chat ficou sem token e sem o Chrome. Tudo abaixo JÁ ESTÁ NO AR (conferido
 
 ## 17/12 21:28 — B653 no ar: 1ª mensagem antes do bot (conta 2)
 - Caso final 2128 (0800 191): a 1ª mensagem chegou na nuvem antes de o bot do Zap responder → a B627 (5 min) não viu fluxo do bot e saiu "Vi sua mensagem…" 16 s depois. B653: conversa nova só com mensagem do cliente (1ª há < 60 s) → espera 15 s e só então confere. B653 = 0 desliga. Teste nuvem/teste_b653.mjs 5/0. Publicado com OK da Stefany (21:26).
-- Pendente de decisão da Stefany: trocas do José (final 2890) no C6 com comissão R$ 17 e R$ 12 (abaixo do mínimo de R$ 20). Edina (final 5672): consulta às 8h (nota na conversa).
+- Pendente de decisão da Stefany: trocas do cliente final 2890 no C6 com comissão R$ 17 e R$ 12 (abaixo do mínimo de R$ 20). cliente final 5672 (esposa): consulta às 8h (nota na conversa).
+
+## 17/12 22:05 — cliente final 1771: documentos do C6 anexados à mão (conta 2)
+- As 3 refin da port do C6 desse cliente saíram de DOCUMENTOS PENDENTES para ANÁLISE (documental/crédito). A frente do RG já estava; faltava o verso + Aprova. doc_pend marcado rb=2.
+- Método (sem senha, sem baixar no contêiner): aba do Zap baixa a foto (s3 do Zap aceita CORS de lá) → copia PNG para a área de transferência → na aba do C6, ctrl+v num ouvinte de 'paste' → canvas → JPEG → DataTransfer no input de arquivo da janela "Upload de Arquivos" → Adicionar → Anexar → Fechar → Aprova.
+- DEFEITO DO ROBÔ (corrigir): na aba do C6 aberta direto na esteira, clicar na atividade troca a página inteira (CNANMT) → o c6Doc27 morre e fica parado na documentação. O C6 aceita UM login por usuário: logar em outra aba derruba a sessão e a proposta aberta fica bloqueada ~20 min.
