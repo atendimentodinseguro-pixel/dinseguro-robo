@@ -47,3 +47,7 @@ A nuvem só grava o anúncio do Zap desde **17/12/2026 00:43**. Clientes do Zap 
 - A divisão (quanto no líquido e quanto no bruto) vem do arquivo de comissões (dinseguro-docs/comissoes).
 - Proposta **sem tabela no New Corban**: a tabela sai pela faixa da taxa (a faixa está no nome da tabela, ex.: "TX 1,739 A 1,700"). ⚠️ As faixas do C6 se sobrepõem (a ESP vai de 1,850 a 1,500 e as Flex ficam dentro dela): a taxa sozinha não decide. Marcar "tabela a confirmar" e perguntar à Stefany (caso de 18/12 16:57: port + refin do C6 sem tabela eram ESP, não Flex).
 - **No relatório (Stefany 18/12 14:30, "ela fica na port"):** a linha da **Portabilidade** leva a comissão da tabela de port **+ a parte do bruto do refin da port** (as duas sobre o saldo portado); a linha do **Refin da port** leva só a parte do líquido (sobre o troco). O total do cliente não muda. Se a port não estiver na lista de assinadas, a parte do bruto fica no refin (comentário avisa).
+
+## Auditoria de comissão (Stefany 18/12/2026 16:59: "deve ter mais erros")
+- O % de comissão sai do arquivo de comissões (dinseguro-docs/comissoes, com_port) pelo **código da tabela + prazo**, nunca por % fixo escrito à mão pelo nome da tabela (o C6 mudou os % na coleta de 11/12 e o % fixo ficou velho).
+- Antes de entregar relatório com comissão: conferir cada linha contra o arquivo (código + prazo). Diferença aceita só no par port + refin "Líquido + Bruto" (port = % da port + parte do bruto; refin = parte do líquido). Tabela que não está no arquivo vai como "sem %" e é avisada.
