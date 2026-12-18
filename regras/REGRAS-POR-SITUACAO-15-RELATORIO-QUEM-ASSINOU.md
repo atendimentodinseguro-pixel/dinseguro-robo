@@ -41,3 +41,11 @@ Para cada venda, procurar o anúncio pelo telefone do cliente, nesta ordem:
 3. Sem nenhum dos dois, a célula fica vazia, com comentário dizendo por quê.
 
 A nuvem só grava o anúncio do Zap desde **17/12/2026 00:43**. Clientes do Zap que chegaram de 13 a 16/12 (depois que o Botmaker passou para o Zap) não têm o anúncio gravado em lugar nenhum.
+
+## B686 — Comissão de portabilidade + refin da port (Stefany 18/12/2026 14:19–14:20)
+- "Na port tem uma parte que é port e refin de port, de parte do bruto e do líquido": são **duas comissões**.
+  - **Portabilidade:** % da tabela de port sobre o saldo portado.
+  - **Refin da port "Líquido + Bruto":** % do líquido sobre o **troco** + % do bruto sobre o **valor financiado do refin** (não o saldo portado).
+- A divisão (quanto no líquido e quanto no bruto) vem do arquivo de comissões (dinseguro-docs/comissoes); Stefany conferiu a divisão das tabelas do C6 em 18/12 14:20.
+- Proposta **sem tabela no New Corban**: a tabela sai pela faixa da taxa (a faixa está no nome da tabela, ex.: "TX 1,739 A 1,700").
+- No relatório a linha do refin mostra o % efetivo sobre o troco, e o comentário da célula mostra as duas partes.
