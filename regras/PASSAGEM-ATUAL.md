@@ -4,6 +4,17 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+
+## 18/12 10:35 — conta 2: ANZR_CURA NO AR (OK da Stefany 10:21 "pode publicar")
+
+- Pedido (Stefany 18/12 10:14–10:21): todo cliente que veio de anúncio tem que ter o anúncio no contato do Zap (relatório por anúncio / ROAS); "se tiver um erro, a própria nuvem já tem que se autocorrigir… não ficar dependendo da gente"; "nem todos os contatos vêm de anúncio".
+- Caso: de 17/12 19:52 a 18/12 07:39 o Zap respondeu 400 'Missing phone' e 13 clientes de anúncio ficaram sem o anúncio no contato (B652 consertou o formato às 08:38, mas ninguém refez).
+- ANZR_CURA (0 desliga): cada tentativa fica anotada (D1 kv anzr_<fone>); de minuto em minuto até 5 clientes da tabela anuncio (30 dias) sem 'ok' são refeitos, 20 min entre tentativas, 12 tentativas → 1 aviso à Stefany e para. Só mexe em quem está na tabela anuncio (clique de anúncio com id); contato que não veio de anúncio não é tocado. Contato criado sem o anúncio não conta como certo.
+- Commit 80b4063 (teste nuvem/teste_anzr.mjs 16·0; clt 133·0; dcyguarda 16·0; f2 sem falha nova). O hunk 1 não casou no ar (o ar tem o comentário do B652 com outro texto): aplicado só a troca do return no ar, conferido.
+- Publicado pelo EDITOR, ar conferido antes. No ar: sha256 6fbd9e94…, 5.478 linhas, 53 bindings, AG_CONTA=2, CLT_PRESMAT=0.
+- ⚠️ O GitHub tem RFF_NOITE (linhas ~3482–3486) e diferença na linha ~1160 que NÃO estavam no ar — de outra sessão, não publiquei. O ar tem o comentário do B652 diferente do GitHub.
+- A conferir: o Zap guarda a origem por anúncio na conversa (lookup "ads": 19 anúncios, 85 conversas) e a tabela anuncio tem 70 desde 17/12 → comparar e, se faltar alguém, completar pela conversa do Zap.
+
 ## 17/12 20:30 — conta 2: B649 + B650 NO AR e robô 17.45 NO AR (Stefany 19:59 "quero agora e 24 horas na nuvem" · 20:08 "sim" para o editor · 20:12 "agora e ajusta a nuvem")
 - Nuvem publicada pelo EDITOR da Cloudflare (o PUT /content deu 403 de proteção da Cloudflare): ar conferido igual ANTES do Implantar; no ar = hunks b649 + b650 sobre o ar (1.698.171 caracteres, 50 bindings, AG_CONTA=2). main = 9e1a7df.
 - B649 rodando: 1º ciclo "todas" pediu 5 consultas ao banco sem erro (ncb_estado/ncb_res no D1).
