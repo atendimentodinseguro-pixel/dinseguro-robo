@@ -1,0 +1,32 @@
+import fs from 'fs';
+const s = fs.readFileSync(new URL('./worker.js', import.meta.url), 'utf8');
+const pega = n => { const i = s.indexOf(n); let d = 0, j = s.indexOf('{', i); for (let k = j; k < s.length; k++) { if (s[k] === '{') d++; else if (s[k] === '}') { d--; if (!d) return s.slice(i, k + 1); } } };
+let ok = 0, er = 0; const t = (c, n) => { if (c) ok++; else { er++; console.log('FALHOU', n); } };
+const LOG = [], GENTE = [], KV = {}, FETCH = [];
+const ctx = { log: async (e, l, m) => LOG.push(m), f2Log: async (e, P, m) => LOG.push(m), f2Poe: async () => {}, cntMais: async () => {}, brl2: v => (+v).toFixed(2).replace('.', ','),
+  f2Gente: async (e, P, m) => GENTE.push(m), kvGet1438: async (e, k) => KV[k], kvPut1438: async (e, k, v) => { KV[k] = v; }, ZR: 'https://zr', FLASH: 'chrome', f2FlashNuvem: async () => ctx.FLASH,
+  fetch: async (u, o) => { FETCH.push([u, o]); return { ok: ctx.FOK, status: ctx.FOK ? 200 : 400, text: async () => 'x' }; }, FOK: true };
+const fn = new Function(...Object.keys(ctx), pega('function f2EmpRecDias') + '\n' + pega('async function f2FlashFalha') + '\n' + pega('async function nvCardContato') + '\nreturn { f2EmpRecDias, f2FlashFalha, nvCardContato };');
+const F = fn(...Object.values(ctx));
+const dd = n => { const d = new Date(Date.now() - 3 * 3600000 - n * 864e5); return String(d.getUTCDate()).padStart(2, '0') + '/' + String(d.getUTCMonth() + 1).padStart(2, '0') + '/' + d.getUTCFullYear(); };
+t(F.f2EmpRecDias({ contratos: [{ averb: dd(24) }, { averb: dd(19) }, { averb: dd(400) }] }) === 19, 'menor idade de contrato = 19');
+t(F.f2EmpRecDias({ contratos: [] }) === null, 'sem contrato = null');
+const env = { MC_LOGIN: 'x', MC_FLASH: '1' }; const P0 = () => ({ tipo: 'aceite', porque: 'aceitou no critério e horário da flash', flashOk: 0, marg: 274.25, lib: '12.129,68', parc: '274,24', empRec: 19 });
+let P = P0(); t(await F.f2FlashFalha(env, P) === 'gente' && GENTE.length === 1 && /EXTRATO/.test(GENTE[0]), 'caso Tania: flash não lida + empréstimo 19 dias → agente pede extrato');
+t(await F.f2FlashFalha(env, P) === '', 'não repete (flash2)');
+P = P0(); P.empRec = 200; t(await F.f2FlashFalha(env, P) === '', 'empréstimo antigo → digita como antes');
+P = P0(); P.empRec = null; t(await F.f2FlashFalha(env, P) === '', 'sem empréstimo → digita como antes');
+ctx.FLASH = 'digita'; const F2 = fn(...Object.values(ctx)); P = P0(); t(await F2.f2FlashFalha(env, P) === 'digita', '2ª flash lida → digita pela regra da flash');
+P = P0(); P.flashOk = 1; t(await F.f2FlashFalha(env, P) === '', 'flash já lida → nada');
+P = P0(); P.porque = 'FullConsig sem conta'; t(await F.f2FlashFalha(env, P) === '', 'fora do caso de flash → nada');
+P = P0(); t(await F.f2FlashFalha({ FLASH_FALHA: '0' }, P) === '', 'chave desliga');
+const cid = 'a'.repeat(24), card = 'b'.repeat(24);
+t(await F.nvCardContato({ ZR_API_KEY: 'k' }, card, { contato: { _id: cid } }) === '200' && /crm\/cards\/b{24}$/.test(FETCH[0][0]) && FETCH[0][1].method === 'PUT' && JSON.parse(FETCH[0][1].body).contacts[0] === cid, 'PUT contacts no card');
+t(await F.nvCardContato({ ZR_API_KEY: 'k' }, card, { contato: { _id: cid } }) === 'já estava' && FETCH.length === 1, 'não repete no mesmo card');
+t(await F.nvCardContato({ ZR_API_KEY: 'k' }, card, { contato: cid }) === 'já estava', 'contato como texto');
+t(await F.nvCardContato({ CARD_CONTATO: '0' }, 'c'.repeat(24), { contato: cid }) === '', 'chave desliga');
+t(await F.nvCardContato({}, 'c'.repeat(24), {}) === '', 'sem contato → nada');
+t(s.includes("if (st && st === stageId) { if (cardId) await nvCardContato(env, cardId, c);") && s.includes("await nvCardContato(env, cardId, c); return 'movido '") && s.includes('if (id2) await nvCardContato(env, id2, c2);'), 'nvCard chama nos 3 caminhos');
+t(s.includes("{ const ff = await f2FlashFalha(env, P); if (ff === 'digita') { await f2Digita(env, P, P.tipo); return 1; } if (ff === 'gente') return 1; }"), 'f2Chrome chama a guarda');
+t((s.match(/empRec: f2EmpRecDias\(f\)/g) || []).length === 2, 'empRec gravado no pedido');
+console.log(ok + '·' + er); process.exit(er ? 1 : 0);
