@@ -5,6 +5,11 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
 
+## 18/12 12:12 — conta 2: REFIN_AVISO NO AR (OK da Stefany 12:06)
+- Caso: final 8449 aceitou refin C6 às 11:55; a nuvem digitou pela API às 11:56 (operação 399975), mas o aviso dizia "o robô grava no C6 Autorizador" (texto de antes de 13/12). Stefany: "já pedimos para ir para nuvem… cansativo".
+- Agora: refin aceito que vai pela API (REFIN_API ligado, o padrão) NÃO gera aviso — nos 2 lugares ("Oferta completa: aceitou o REFIN" e "Oferta: pediu TUDO → REFIN"). Os avisos de recusa/erro continuam. Aviso só volta se REFIN_API = 0 (robô) ou REFIN_AVISO = 1.
+- Publicado sobre o live com a B670 de outra sessão (o live mudou no meio; refiz os hunks em cima do novo). sha a165de26…, 5515 linhas, 53 bindings, AG_CONTA=2. Teste teste_refin_aviso 7·0; f2 e refinfacta iguais antes e depois.
+
 ## 18/12 11:10 — conta 2: anúncio no contato do Zap conferido à mão (71 de 71)
 - Resultado da 1ª volta do ANZR_CURA: 34 ok sozinhos; 37 com 400 'Contact already exists'. Motivo: conversa encerrada E contato gravado sem o 9 (ex.: 55 82 9xxxx vira 55 82 xxxx no Zap).
 - A busca do ANZR_ACHA NÃO filtra: /v2/contacts?search= e ?phone= devolvem HTTP 200 com os 10 primeiros contatos de sempre (o filtro é ignorado). O conector do Zap (contacts list, search = 8 últimos dígitos) acha certo.
