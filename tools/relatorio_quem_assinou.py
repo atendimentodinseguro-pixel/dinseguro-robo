@@ -16,7 +16,7 @@ linhas.json = lista de assinaturas, uma por proposta, com os campos:
 Regras do padrão:
   * As listas trazem SÓ as vendas: sem duplicada, sem cancelada e sem as travadas por margem.
     Duplicada = mesmo número de contrato (portabilidade e refin da port: o contrato portado, campo "contrato" do JSON;
-    os outros: o número da proposta no banco) e mesmo serviço. A marca "duplicada" do New Corban não vale: cada contrato
+    os outros: o número da proposta no banco) e mesmo serviço, OU mesmo cliente, mesmo serviço e mesmo valor. A marca "duplicada" do New Corban não vale: cada contrato
     da portabilidade e o refin dele são vendas separadas. Portabilidade: Valor = saldo portado (Valor bruto).
     Quantas ficaram de fora aparece só na aba Análises.
   * Arquivo completo: Resumo (por dia, com quantidade, valor e comissão por produto) · Análises ·
@@ -103,12 +103,13 @@ def main(arq, saida, rotulo=None):
         if r['serv'] == 'Portabilidade' and r.get('bruto'): r['valor'] = r['bruto']
     # Duplicada = MESMO número de contrato (Stefany 17/12 22:52): na portabilidade e no refin da port é o contrato portado
     # (campo contrato); nos outros é o número da proposta no banco. Mesmo cliente e mesmo serviço de uma proposta anterior não cancelada.
+    # Também é duplicada: mesmo cliente, mesmo serviço e MESMO VALOR (Stefany 17/12 22:58: port e refin têm valores diferentes; valor igual = repetida)
     # A marca "duplicada" do New Corban NÃO vale: ela pega cada contrato da portabilidade e o refin dele como duplicado (Stefany 17/12 22:52, caso Ernesto)
     vistos = []
     for r in sorted(R, key=lambda r: (r['ord'], r['prop'])):
         r['dup_nc'] = bool(r.get('dup')); r['dup'] = False
         if r['canc']: continue
-        if any(o['cpf'] == r['cpf'] and o['serv'] == r['serv'] and (o.get('contrato') or o['prop']) == (r.get('contrato') or r['prop']) for o in vistos): r['dup'] = True
+        if any(o['cpf'] == r['cpf'] and o['serv'] == r['serv'] and ((o.get('contrato') or o['prop']) == (r.get('contrato') or r['prop']) or abs((o['valor'] or 0) - (r['valor'] or 0)) < 0.01) for o in vistos): r['dup'] = True
         else: vistos.append(r)
     V = sorted([r for r in R if not (r['dup'] or r['canc'] or r['semm'])], key=dt)
     fora = [r for r in R if r['dup'] or r['canc'] or r['semm']]
@@ -205,7 +206,7 @@ def main(arq, saida, rotulo=None):
         ['Sem referral', f'=B{k0 + 2}-B{k0}', f'=C{k0 + 2}-C{k0}', f'=D{k0 + 2}-D{k0}'],
         ['Todas as vendas', f'=COUNTA({A("B")})', f'=SUM({A("I")})', f'=SUM({A("O")})']], total=False, moeda=(3, 4))
     titulo('Ficaram fora das listas (não são venda)')
-    gr = [('Duplicada (mesmo número de contrato)', [r for r in fora if r['dup']]),
+    gr = [('Duplicada (mesmo contrato ou mesmo valor)', [r for r in fora if r['dup']]),
           ('Cancelada / reprovada', [r for r in fora if r['canc'] and not r['dup']]),
           ('Sem margem (Dataprev: margem consignável excedida)', [r for r in fora if r['semm'] and not r['dup'] and not r['canc']])]
     ini, fim = tabela(['Motivo', 'Propostas', 'Valor liberado', 'Comissão que teria'], [[g, len(x), round(sum(r['valor'] or 0 for r in x), 2), round(sum(com(r) for r in x), 2)] for g, x in gr], moeda=(3, 4))
