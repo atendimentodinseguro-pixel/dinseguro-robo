@@ -15,4 +15,6 @@ T('B676 sem margem continua com o texto de sempre', /margem para empréstimo nov
 T('B676 oferta com margem tem valor, parcela, nada adiantado e SIM', /R\$ 3\.000,00/.test(com) && /R\$ 113,78/.test(com) && /nada adiantado/.test(com) && /\*SIM\*/.test(com));
 T('B676 aumOfereceP: com margem vira origem "ag" (sem os toques do sem margem que encerram a conversa)', /origem: com \? 'ag' : 'sem'/.test(SRC) && /AUM_TX\.oferta\(A\.nm, A\.libOf, A\.parcOf, !!com\)/.test(SRC));
 T('B676 chave AG_AUMOF', /String\(env\.AG_AUMOF \|\| '1'\) !== '0'/.test(SRC));
+T('B676b sem ficha no estado → lê a ficha no FullConsig antes', /B676b: o estado da conversa pode não ter a ficha/.test(SRC) && /fcFicha\(P\.cpf, c => fcPost\(env, c\)\)/.test(SRC));
+T('B676b fora da régua → devolve o motivo da conta (aumCalc)', /'fora da régua do aumento: ' \+ \(r8\.m/.test(SRC));
 console.log(`RESULTADO: ${ok} certos · ${er} errados`); process.exit(er ? 1 : 0);
