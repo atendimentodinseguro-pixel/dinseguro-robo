@@ -1,0 +1,27 @@
+name: publicar-nuvem
+# Publica a nuvem sem computador: basta salvar um arquivo de trechos em tools/deploy/publicar/ (ou rodar à mão com o nome do arquivo).
+on:
+  push:
+    branches: [main]
+    paths: ['tools/deploy/publicar/*.json']
+  workflow_dispatch:
+    inputs:
+      arquivo:
+        description: 'caminho do arquivo de trechos (ex.: tools/deploy/publicar/b660.json)'
+        required: true
+concurrency: { group: publicar-nuvem, cancel-in-progress: false }
+permissions: { contents: read }
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: publicar
+        env:
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+        run: |
+          if [ -n "${{ github.event.inputs.arquivo }}" ]; then L="${{ github.event.inputs.arquivo }}"; else L=$(git diff --name-only --diff-filter=A HEAD~1 HEAD -- 'tools/deploy/publicar/*.json'); fi
+          for f in $L; do echo "== $f"; node tools/deploy/publicar.mjs "$f"; done
