@@ -1,0 +1,21 @@
+// Teste B662 DOC_SEMPRE: depois das 4 tentativas rápidas, nova tentativa a cada 30 min com a central viva. uso: node --no-warnings nuvem/teste_b661.mjs
+process.env.TZ = 'America/Sao_Paulo';
+import { DatabaseSync } from 'node:sqlite'; import fs from 'node:fs';
+const src = fs.readFileSync(new URL('./worker.js', import.meta.url).pathname, 'utf8').replace('export default {', 'const WORKER8 = {') + '\nexport { docVarre, docLe };\n';
+fs.writeFileSync('/tmp/worker_b662_teste.mjs', src); const W = await import('/tmp/worker_b662_teste.mjs');
+let ok = 0, er = 0; const T = (n, c, i) => { if (c) ok++; else { er++; console.log('ERRO:', n, JSON.stringify(i ?? '').slice(0, 300)); } };
+const RealDate = Date; const base = new RealDate('2026-12-18T10:00:00-03:00').getTime(); let agora = base; globalThis.Date = class extends RealDate { constructor(...a) { super(...(a.length ? a : [agora])); } static now() { return agora; } };
+const db = new DatabaseSync(':memory:'); db.exec('CREATE TABLE kv (k TEXT PRIMARY KEY, v TEXT, exp INTEGER)');
+globalThis.fetch = async () => new Response(JSON.stringify({ data: [] }), { status: 200 });
+const mem = {}; const env = { DB: { prepare(sql) { let a = []; const q = { bind(...x) { a = x; return q; }, async first() { try { return db.prepare(sql).get(...a) ?? null; } catch (e) { return null; } }, async run() { try { const r = db.prepare(sql).run(...a); return { meta: { changes: r.changes } }; } catch (e) { return { meta: {} }; } }, async all() { try { return { results: db.prepare(sql).all(...a) }; } catch (e) { return { results: [] }; } } }; return q; }, async batch() { return []; } }, KV: { async get(k) { return mem[k] ?? null; }, async put(k, v) { mem[k] = v; }, async delete(k) { delete mem[k]; } } };
+const poe = L => db.prepare("INSERT OR REPLACE INTO kv (k,v,exp) VALUES ('doc_pend', ?, ?)").run(JSON.stringify(L), agora + 864e5);
+const viva = t => db.prepare("INSERT OR REPLACE INTO kv (k,v,exp) VALUES ('batida_viva', ?, ?)").run(String(t), agora + 864e5);
+const item = o => Object.assign({ id: 'QUA0000001', num: 'QUA0000001', banco: 'Quali', canal: 'Zap', ref: '5571900000001', conv: 'a'.repeat(24), t: agora - 3 * 3600000, t0: agora - 3 * 3600000, n: 3, tAv: agora, rb: 3, rbR: 4, rbD: 'o robô não fez em 8 min (aba do Quali fechada ou parada)', arqs: [{ u: 'https://s3.zapresponder.com.br/x.jpg', mime: 'image/jpeg', c: 'zr' }] }, o);
+const dbg = (await import('/tmp/worker_b662_teste.mjs')); const um = async () => (await W.docLe(env)).find(x => x.num === 'QUA0000001') || {};
+viva(agora - 30000); poe([item({ tF: agora - 40 * 60000 })]); await W.docVarre(env); let r = await um(); T('4 tentativas gastas, 40 min depois, central viva → nova tentativa', r.rb === 1 && r.rbR === 5, r);
+poe([item({ tF: agora - 15 * 60000 })]); await W.docVarre(env); r = await um(); T('só 15 min depois → espera', r.rb === 3, r);
+viva(agora - 10 * 60000); poe([item({ tF: agora - 40 * 60000 })]); await W.docVarre(env); r = await um(); T('central parada → espera', r.rb === 3, r);
+viva(agora - 30000); poe([item({ tF: agora - 40 * 60000, rbD: 'proposta CANCELADA no banco' })]); await W.docVarre(env); r = await um(); T('cancelada → não tenta', r.rb !== 1, r);
+env.DOC_SEMPRE = '0'; poe([item({ tF: agora - 40 * 60000 })]); await W.docVarre(env); r = await um(); T('DOC_SEMPRE=0 → para na 4ª', r.rb !== 1, r); delete env.DOC_SEMPRE;
+poe([item({ tF: agora - 12 * 60000, rbR: 1 })]); await W.docVarre(env); r = await um(); T('tentativas rápidas continuam (2ª, 12 min)', r.rb === 1 && r.rbR === 2, r);
+console.log('B662:', ok, 'certos ·', er, 'errados'); process.exit(er ? 1 : 0);

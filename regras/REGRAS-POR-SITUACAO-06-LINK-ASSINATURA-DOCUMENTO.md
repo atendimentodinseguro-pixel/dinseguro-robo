@@ -259,3 +259,5 @@ Chaves de desligar (nuvem): `ZEL_PAG=0`, `ZEL_D01CONF=0`, `ZEL_LINKNC=0`. Contad
 
 
 [B643] ⭐ **ASSINATURA TRAVADA POR LOCALIZAÇÃO → VÍDEO `localizacao-assinatura.mp4` (Stefany 17/12 14:11):** cliente que não consegue assinar porque o link não acessa a localização (tela "Não conseguimos acessar sua localização", ou a opção 2 da resposta 147) → 1 linha curta pessoal + resposta rápida **localizacao** do Zap (vídeo como arquivo + "libera a localização e toca em Tentar novamente"). Detalhes na situação 07, B643.
+
+[B662] ⛔⛔ **DOCUMENTO QUE O ROBÔ NÃO CONSEGUIU ANEXAR → A NUVEM TENTA DE NOVO SOZINHA, SEMPRE (Stefany 18/12 10:08: "quando dá esse erro alguém tem que voltar automaticamente e fazer a anexação").** Depois das 4 tentativas rápidas (a cada 10 min), o robô ganha nova tentativa a cada 30 min (8h–21h, só com a central do Zap viva), enquanto o banco pedir o documento, até 5 dias. Não tenta de novo: proposta cancelada/reprovada, "não é documento pendente", arquivos seguidos demais, arquivo inválido. Chave `DOC_SEMPRE` (0 = para na 4ª) e `DOC_SEMPRE_MIN` (minutos entre tentativas, padrão 30).
