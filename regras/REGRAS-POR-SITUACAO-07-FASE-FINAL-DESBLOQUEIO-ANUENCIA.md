@@ -202,4 +202,5 @@
   - Sempre de 9h às 19h; nunca em contato "não mexer".
 - Na fase de desbloqueio há **12 h ou mais** → etiqueta **"01 R - Assinou não desbloqueou"** no contato do Zap. É a etiqueta que entra no gerador de relatórios para disparo (linha de disparo).
 - A proposta saiu da fase (desbloqueou, averbou, pagou ou foi cancelada) → a nuvem tira a 01 R sozinha.
+- A cada 6 h a nuvem confere no New Corban se a proposta etiquetada ainda está em andamento; pagou ou cancelou → tira a 01 R (B669b).
 - Quem faz é a nuvem, não o agente. Chaves: RAD (etiqueta), RAD_ZAP (cobrança pelo Zap), RAD_DIAS (padrão 10), RAD_H (padrão 12).
