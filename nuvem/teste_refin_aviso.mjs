@@ -1,0 +1,12 @@
+import fs from 'fs';
+const s = fs.readFileSync(new URL('./worker.js', import.meta.url), 'utf8');
+const m = s.match(/function refinAvisoRobo\(env\) \{[^\n]*\}/); let ok = 0, er = 0;
+const t = (c, n) => { if (c) ok++; else { er++; console.log('FALHOU', n); } };
+t(!!m, 'função existe'); const f = new Function('return ' + m[0])();
+t(f({}) === false, 'padrão (API) → sem aviso');
+t(f({ REFIN_API: '0' }) === true, 'REFIN_API=0 (robô) → aviso');
+t(f({ REFIN_AVISO: '1' }) === true, 'REFIN_AVISO=1 → aviso');
+t(s.includes("if (!auto9 || refinAvisoRobo(env)) try { await avisaNtfy(env, 'Oferta completa: aceitou o REFIN'"), 'oferta completa usa a chave');
+t(s.includes("if (refinAvisoRobo(env)) try { await avisaNtfy(env, 'Oferta: pediu TUDO → REFIN'"), 'pediu TUDO usa a chave');
+t(s.includes("avisaNtfy(env, 'Refin ' + refinBancoNm(job) + ' não gravado'"), 'aviso de erro continua');
+console.log(ok + '·' + er); process.exit(er ? 1 : 0);
