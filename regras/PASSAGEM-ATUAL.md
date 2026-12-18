@@ -5,6 +5,12 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
 
+## 18/12 13:45 — conta 2: FONE_ATEND NO AR (OK da Stefany 13:39)
+- Caso Quali QUA0003579062 (CPF final 4653): a anuência saiu pelo WhatsApp Web para o 1º telefone do cadastro do New Corban (final 4859), que não era o da cliente; o WhatsApp dela é o final 2242 (contato do Zap). Stefany apagou a mensagem errada. Coloquei a anuência na fila do WhatsApp Web para o número certo e gravei kv atfone_<cpf>.
+- FONE_ATEND: toda leitura GET /proposals/<id> (ncReq2) volta com os telefones reordenados — 1º o do atendimento: (1) kv atfone_<cpf> (Claude/Stefany ou agente com "PEDIDO À NUVEM: TELEFONE CERTO <cpf> <tel>"); (2) número das conversas da nuvem com o CPF (f2/aum/clt, o mais recente); (3) conversa do Zap aberta. 1 telefone só → igual. 2+ telefones sem confirmação → a proposta volta SEM telefone (nada automático sai) e a Stefany é avisada 1 vez por proposta. Cache 10 min (kv atfc_<cpf>). FONE_ATEND = 0 desliga. Regra no agente-zap-so-conectores.md.
+- Atenção: clientes só do Botmaker com 2+ telefones vão gerar aviso no começo.
+- sha 62fee001…, 5583 linhas, 51 bindings, AG_CONTA=2. teste_fone_atend 15·0; f2 sem erro novo.
+
 ## 18/12 13:25 — conta 2: FLASH_FALHA + CARD_CONTATO NO AR (OK da Stefany 13:07)
 - Caso cliente final 3026 (2 benefícios segundo a Stefany; a nuvem só achou 1): a flash não foi lida (nuvem e robô) e a nuvem digitou com a margem do FullConsig (R$ 274,25); a cliente tinha 2 empréstimos de 19 e 24 dias (Bradesco, NBC) que já usaram a margem → FACTA de R$ 12 mil assinada que vai ser recusada. Card criado sem o contato.
 - Feito no caso: mensagem honesta à cliente + oferta do aumento REABERTA (D1 aum st=oferta; Quali ~R$ 1.977,82) + nota ao agente; card vinculado ao contato. Falta o nº do 2º benefício (pedido à Stefany). Troca: Quali a partir de ~24/12 (contrato do Bradesco com 30 dias).
