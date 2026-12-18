@@ -84,3 +84,5 @@ Agora:
 6. Agradecimento, amém ou emoji antes de confirmar → o agente responde com carinho e pergunta direto se caiu.
 
 Chave POS_CONFIRMA = 0 volta à régua antiga. Agente: seção B685 em nuvem/agente-zap-so-conectores.md.
+
+[B687] ⛔⛔ **CONTA DO PAGAMENTO NUNCA PELO NEW CORBAN (Stefany 18/12 17:05, cliente final 9832: C6 980551232 paga no SICOOB; o agente leu a conta da Caixa no New Corban, disse ao cliente que o dinheiro foi para a Caixa e pediu outra conta).** O New Corban guarda a conta da digitação; quando o banco pede AJUSTAR DADOS BANCÁRIOS / CBC da IF pagadora inválido, a conta é trocada no banco e o New Corban não atualiza. Nunca informar ao cliente a conta do pagamento lendo o New Corban; se o histórico tem ajuste de conta, a conta paga é a do ajuste (notas da conversa / tela do banco). Sem certeza: não citar banco nem agência, perguntar em qual banco ele recebe o benefício e pedir para olhar lá. Nunca pedir outra conta nem reenvio sem conferir no banco e avisar a Stefany. Agente: seção B685 em nuvem/agente-zap-so-conectores.md.
