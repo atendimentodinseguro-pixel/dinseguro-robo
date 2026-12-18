@@ -524,3 +524,4 @@
 | B644 | ⛔ Troca/portabilidade sempre pela API da nuvem: pedido TROCA, ROBO de troca desviado, retomada quando o 1º item é pago (17/12) | 13 |
 | B646 | ⭐ Medo de golpe: golpe_medo do Zap agora leva o vídeo institucional (apresentacao-dinseguro.mp4) + o texto de sempre (17/12) | 04 |
 | B655 | ⭐ Relatório "quem assinou" padrão final: só vendas (sem duplicada — pelo nº do contrato ou mesmo valor, nunca pela marca do New Corban —, cancelada, sem margem; portabilidade pelo saldo portado), arquivo completo com Resumo, Análises, Todas e uma aba por dia + arquivo por dia + tabela no chat com qtd · valor · comissão por produto; coluna Serviço; gerador tools/relatorio_quem_assinou.py (17/12) | 15 |
+| B654 | ⛔ Status do banco com "margem consignável excedida" da Dataprev (ex.: FACTA 261 AGUARDA AVERBACAO) NÃO é aprovação: a nuvem não põe 01 D/01 J/01 k nem manda aviso de aprovado; chave EVO_SEMMARG (17/12) | 08, 11 |
