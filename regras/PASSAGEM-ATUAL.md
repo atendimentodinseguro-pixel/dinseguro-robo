@@ -5,6 +5,12 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
 
+## 18/12 11:10 — conta 2: anúncio no contato do Zap conferido à mão (71 de 71)
+- Resultado da 1ª volta do ANZR_CURA: 34 ok sozinhos; 37 com 400 'Contact already exists'. Motivo: conversa encerrada E contato gravado sem o 9 (ex.: 55 82 9xxxx vira 55 82 xxxx no Zap).
+- A busca do ANZR_ACHA NÃO filtra: /v2/contacts?search= e ?phone= devolvem HTTP 200 com os 10 primeiros contatos de sempre (o filtro é ignorado). O conector do Zap (contacts list, search = 8 últimos dígitos) acha certo.
+- Conferi os 37 pelo conector: 18 já tinham o anúncio, 19 ganharam agora (PUT só do campo do anúncio; os outros campos ficaram iguais, conferido). Marquei os 37 como ok no D1 (kv anzr_*, ult 'conferido no conector 18/12'), para não gerar aviso à toa.
+- Pendente: descobrir o parâmetro de busca que a API pública aceita; até lá, cliente de anúncio com conversa encerrada cai no aviso das 12 tentativas.
+
 ## 18/12 10:40 — conta 2: ANZR_ACHA NO AR (OK da Stefany 10:36)
 
 - Na 1ª volta do ANZR_CURA, 10 clientes antigos deram 400 'Contact already exists': a conversa deles está encerrada, o nvConv não acha o contato e a nuvem tentava criar. Agora, sem conversa, a nuvem procura o contato pelo telefone (com e sem o 9; /v2/contacts?search= e ?phone=, confere os 8 últimos dígitos) e só faz o PUT do anúncio. O log 'anuncio' anota 1 vez por dia o HTTP de cada busca, para saber qual a API aceita. ANZR_ACHA = 0 desliga.
