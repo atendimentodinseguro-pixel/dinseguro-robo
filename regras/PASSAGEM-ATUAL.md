@@ -1348,3 +1348,4 @@ Este chat ficou sem token e sem o Chrome. Tudo abaixo JÁ ESTÁ NO AR (conferido
 - 18/12 19:1x **B694**: etiqueta 01 S - Assinou falta anuência (anuência do novo, 12 h+; portabilidade fora). Teste teste_b669 12/0.
 - 19/12 09:4x **B695**: não assinou → no máximo 3 lembretes pelo WhatsApp Web (Zap segue até o 10º dia). Radar de não assinou PAUSADO (nass_t no futuro) até a Stefany aprovar os textos sem pedido de resposta + vídeo.
 - 19/12 09:5x **B696**: textos novos do WhatsApp Web (desbloqueio, anuência, não assinou) sem pedir resposta e sem cancelar; vídeo em tela pela nuvem no Zap. Radar de não assinou religado.
+- 19/12 10:3x **B699** (checagem do ciclo): régua da portabilidade mandava pelo Botmaker (desligado) → erro HTML 8x; agora vai pelo Zap com a janela aberta (RPT_ZAP1). Radar de não assinou a cada 30 min (New Corban dando limite de requisições).
