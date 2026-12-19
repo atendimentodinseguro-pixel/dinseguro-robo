@@ -1,7 +1,7 @@
 // Teste B692 radar de quem não assinou. uso: node --no-warnings nuvem/teste_b692.mjs
 process.env.TZ = 'America/Sao_Paulo';
 import { DatabaseSync } from 'node:sqlite'; import fs from 'node:fs';
-const src = fs.readFileSync(new URL('./worker.js', import.meta.url).pathname, 'utf8').replace('export default {', 'const WORKER8 = {') + '\nexport { nassVarre, NASS_TX, NASS_WA_TX };\n';
+const src = fs.readFileSync(new URL('./worker.js', import.meta.url).pathname, 'utf8').replace('export default {', 'const WORKER8 = {') + '\nexport { nassVarre, NASS_TX, NASS_WA_TX, nassBarra708 };\n';
 fs.writeFileSync('/tmp/worker_b692_teste.mjs', src); const W = await import('/tmp/worker_b692_teste.mjs');
 let ok = 0, er = 0; const T = (n, c, i) => { if (c) ok++; else { er++; console.log('ERRO:', n, JSON.stringify(i ?? '').slice(0, 500)); } };
 const RealDate = Date; let agora = new RealDate('2026-12-18T10:00:00-03:00').getTime(); globalThis.Date = class extends RealDate { constructor(...a) { super(...(a.length ? a : [agora])); } static now() { return agora; } };
@@ -9,7 +9,7 @@ const db = new DatabaseSync(':memory:'); db.exec('CREATE TABLE kv (k TEXT PRIMAR
 const env = { RADAR_INI: '2026-12-01', ZR_API_KEY: 'k', NC_TOKEN: 'n', DB: { prepare(sql) { let a = []; const q = { bind(...x) { a = x; return q; }, async first() { try { return db.prepare(sql).get(...a) ?? null; } catch (e) { return null; } }, async run() { try { const r = db.prepare(sql).run(...a); return { meta: { changes: r.changes } }; } catch (e) { return { meta: {} }; } }, async all() { try { return { results: db.prepare(sql).all(...a) }; } catch (e) { return { results: [] }; } } }; return q; }, async batch() { return []; } }, KV: { async get() { return null; }, async put() {}, async delete() {} } };
 let stg = 'awaiting_formalization', criada = '2026-12-16 15:00:00', msgs = [], conv = null; let ch = [];
 globalThis.fetch = async (u, o) => { u = String(u); const b = (o && o.body) ? String(o.body) : ''; ch.push(u.replace(/^https?:\/\/[^/]+/, '') + ' ' + b.slice(0, 300));
-  const P = { id: 77, stage: stg, dates: { created_at: criada }, released_amount: 3200.5, customer: { name: 'MARIA SILVA', phones: [{ area_code: '62', number: '988887777' }] }, bank_reference: { proposal_number: '9001', formalization_link: 'https://assina.exemplo/abc', bank_status: 'AGUARDANDO FORMALIZACAO' } };
+  const P = { id: 77, stage: stg, dates: { created_at: criada }, released_amount: 3200.5, customer: { name: 'MARIA SILVA', cpf: '01234567890', phones: [{ area_code: '62', number: '988887777' }] }, bank_reference: { proposal_number: '9001', formalization_link: 'https://assina.exemplo/abc', bank_status: 'AGUARDANDO FORMALIZACAO' } };
   if (/\/proposals\/77/.test(u)) return new Response(JSON.stringify({ data: P }), { status: 200 });
   if (/\/proposals\?/.test(u)) return new Response(JSON.stringify({ data: stg === 'awaiting_formalization' ? [P] : [], meta: {} }), { status: 200 });
   if (/conversations\/[a-f0-9x]+\/messages/.test(u)) return new Response(JSON.stringify({ messages: msgs }), { status: 200 });
@@ -39,4 +39,14 @@ env.RADAR_INI = '2026-12-01'; stg = 'awaiting_formalization'; db.prepare("DELETE
 c1 = await run(); T('B701 1º dia, janela aberta, 4 h sem conversa → manda pelo Zap', c1.some(x => /continua aprovada/.test(x) && !/wa_ord/.test(x)) && !db.prepare("SELECT v FROM kv WHERE k='wa_ord'").get(), c1);
 agora += 40 * 60000; c1 = await run(); T('B701 1º dia não repete', !c1.some(x => /continua aprovada/.test(x)), c1);
 db.prepare("DELETE FROM kv").run(); agora = new RealDate('2026-12-19T13:30:00-03:00').getTime(); msgs = [{ autor: 'bot', createdAt: '2026-12-19T09:10:00-03:00', mensagem: 'link' }]; c1 = await run(); T('B701 1º dia, janela fechada → nada (espera o 2º dia)', !c1.some(x => /continua aprovada/.test(x)) && !db.prepare("SELECT v FROM kv WHERE k='wa_ord'").get(), c1); conv = null; msgs = [];
+{ const ag0 = Date.now(); const fmt = ms => new RealDate(ms - 3 * 3600000).toISOString().replace('T', ' ').slice(0, 19); const X = { id: 1, stage: 'awaiting_formalization', dates: { created_at: fmt(ag0 - 2 * 864e5) }, bank_reference: { bank_status: 'PENDENTE FORMALIZACAO' } };
+  T('B708 duplicada', /duplicada/.test(W.nassBarra708(Object.assign({}, X, { is_duplicate: true }), [], null)));
+  T('B708 outra PAGA', /PAGA/.test(W.nassBarra708(X, [X, { id: 2, stage: 'paid', dates: { created_at: fmt(ag0 - 20 * 864e5) }, proposal: { bank: { name: 'C6' } } }], null)));
+  T('B708 outra assinada', /ASSINADA/.test(W.nassBarra708(X, [{ id: 3, stage: 'in_progress', dates: { created_at: fmt(ag0 - 864e5) } }], null)));
+  T('B708 mais nova esperando', /mais nova/.test(W.nassBarra708(X, [{ id: 4, stage: 'awaiting_formalization', dates: { created_at: fmt(ag0 - 3600000) } }], null)));
+  T('B708 nova duplicada não conta', W.nassBarra708(X, [{ id: 4, is_duplicate: true, stage: 'awaiting_formalization', dates: { created_at: fmt(ag0 - 3600000) } }], null) === '');
+  T('B708 margem excedida', /banco/.test(W.nassBarra708(Object.assign({}, X, { bank_reference: { bank_status: 'PENDENTE', bank_status_description: 'Margem consignável excedida' } }), [], null)));
+  T('B708 etiqueta sem margem', /01 I/.test(W.nassBarra708(X, [], { labels: ['6a43bfc737dcd38f1bb54e56'] })));
+  T('B708 cancelada velha não barra', W.nassBarra708(X, [{ id: 5, stage: 'canceled', dates: { created_at: fmt(ag0 - 5 * 864e5) } }], { labels: ['6b08ec6a6cadf2616f61e8eb'] }) === '');
+  T('B708 paga há 200 dias não barra', W.nassBarra708(X, [{ id: 6, stage: 'paid', dates: { created_at: fmt(ag0 - 200 * 864e5) } }], null) === ''); }
 console.log('B692:', ok, 'certos ·', er, 'errados'); process.exit(er ? 1 : 0);

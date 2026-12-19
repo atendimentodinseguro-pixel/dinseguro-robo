@@ -1362,3 +1362,4 @@ Este chat ficou sem token e sem o Chrome. Tudo abaixo JÁ ESTÁ NO AR (conferido
 - **Robô 17.50** (C6 documento): guarda o aviso "anexado com sucesso" (antes calado), fecha a janela e confere a linha DOC IDENTIFICACAO antes de dar erro, e a ordem que não acha a proposta na esteira termina em 8 esperas (não trava a fila). GM v1750_off = 1 volta ao antigo. testes/teste_robo_1750.mjs 7/0.
 - O ramo nuvem-b695 continua obsoleto (não publicar).
 - 19/12 12:2x **robô 17.51**: Quali — nº da PORT que também aparece como 'Contrato:' na linha do refin fazia o robô dizer 'não apareceu na lista' (cliente Elva, QUA…857, 7 tentativas). GM v1751_off.
+- 19/12 12:5x **B708** filtro do radar de não assinou (duplicada, paga, assinada, mais nova, margem excedida, etiquetas de sem margem/pago/fase final; 1 por telefone por dia). Radar estava pausado das 12:47 até a publicação.
