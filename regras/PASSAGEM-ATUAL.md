@@ -1356,3 +1356,8 @@ Este chat ficou sem token e sem o Chrome. Tudo abaixo JÁ ESTÁ NO AR (conferido
 - Cliente final 2024: explicação enviada à mão (com OK) e marca mfrust gravada à mão.
 - A "B695" deste chat (ramo nuvem-b695) NÃO deve ser publicada: o número foi usado por outra sessão e os radares B692–B699 já cobrem desbloqueio/anuência por 10 dias.
 - teste_f2 está quebrando (TypeError linha 1343) já no main antes da B700.
+
+## 19/12 11:36 — B701 e robô 17.50 no ar (OK da Stefany 11:34)
+- **B701** (radar de quem não assinou): 1º dia pelo Zap (janela aberta, 3 h depois do link e 3 h sem conversa, 1 vez); redigitação de proposta já assinada do mesmo produto tira a 01 D e põe a 01 E. Chaves NASS_D1 e NASS_TIRA_D (0 desliga). Publicada pelo workflow_dispatch (run 50499741290), 1842698 → 1844972. Atenção: o push automático só olha o último commit (HEAD~1..HEAD); se o .json não for o último, disparar à mão com `gh api …/dispatches -f 'inputs[arquivo]=…'`.
+- **Robô 17.50** (C6 documento): guarda o aviso "anexado com sucesso" (antes calado), fecha a janela e confere a linha DOC IDENTIFICACAO antes de dar erro, e a ordem que não acha a proposta na esteira termina em 8 esperas (não trava a fila). GM v1750_off = 1 volta ao antigo. testes/teste_robo_1750.mjs 7/0.
+- O ramo nuvem-b695 continua obsoleto (não publicar).
