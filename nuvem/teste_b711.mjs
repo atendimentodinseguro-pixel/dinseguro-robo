@@ -1,0 +1,21 @@
+// Teste B711: documento com mais de 2 fotos — última rajada de 2 vale; senão o agente escolhe pelos ids. uso: node --no-warnings nuvem/teste_b711.mjs
+import fs from 'node:fs'; import { DatabaseSync } from 'node:sqlite';
+const src = fs.readFileSync(new URL('./worker.js', import.meta.url).pathname, 'utf8').replace('export default {', 'const WORKER8 = {') + '\nexport { docArqs };\n';
+fs.writeFileSync('/tmp/worker_b711_teste.mjs', src); const W = await import('/tmp/worker_b711_teste.mjs');
+let ok = 0, er = 0; const T = (n, c, i) => { if (c) ok++; else { er++; console.log('ERRO:', n, JSON.stringify(i ?? '').slice(0, 400)); } };
+const db = new DatabaseSync(':memory:'); db.exec('CREATE TABLE kv (k TEXT PRIMARY KEY, v TEXT, exp INTEGER)');
+const env = { ZR_API_KEY: 'k', DB: { prepare(sql) { let a = []; const q = { bind(...x) { a = x; return q; }, async first() { try { return db.prepare(sql).get(...a) ?? null; } catch (e) { return null; } }, async run() { try { db.prepare(sql).run(...a); } catch (e) {} return { meta: {} }; }, async all() { try { return { results: db.prepare(sql).all(...a) }; } catch (e) { return { results: [] }; } } }; return q; } }, KV: { async get() { return null; }, async put() {}, async delete() {} } };
+const ag = Date.now(); const ft = (id, segAtras) => ({ _id: id, autor: 'usuario', createdAt: new Date(ag - segAtras * 1000).toISOString(), mensagem: { type: 'image', url: 'https://s3.x/' + id + '.jpg', mimetype: 'image/jpeg' } });
+let MSGS = [], agente = []; globalThis.fetch = async (u, o) => { u = String(u); if (/conversations\/[0-9a-f]{24}\/messages/.test(u)) return new Response(JSON.stringify({ messages: MSGS }), { status: 200 }); if (/history/.test(u)) return new Response('[]', { status: 200 }); if (/claude|routines|fire|\/ag/.test(u)) { agente.push(u + ' ' + String(o && o.body || '').slice(0, 500)); } return new Response('{"ok":true}', { status: 200 }); };
+const it = { canal: 'Zap', conv: 'cccccccccccccccccccccccc', ref: '5500000000001', num: '980000001', banco: 'C6', nome: 'Teste' };
+const I = n => String(n).padStart(24, 'a');
+MSGS = [ft(I(1), 400), ft(I(2), 386), ft(I(3), 245), ft(I(4), 236)]; let r = await W.docArqs(env, Object.assign({}, it));
+T('4 fotos = 2 rajadas → vale a última (frente e verso refeitos)', r.arqs && r.arqs.length === 2 && /0003\.jpg|a3\.jpg/.test(r.arqs[0].u) && /a4\.jpg/.test(r.arqs[1].u), r);
+MSGS = [ft(I(1), 100), ft(I(2), 80), ft(I(3), 60)]; r = await W.docArqs(env, Object.assign({}, it, { num: '980000002' }));
+T('3 fotos juntas → ambíguo, marca escolha', r.erro && r.escolha === 1, r);
+r = await W.docArqs(env, Object.assign({}, it, { num: '980000002', escolha: [I(3), I(1)] }));
+T('escolha do agente (ids) → frente e verso na ordem dada', r.arqs && r.arqs.length === 2 && /a3\.jpg/.test(r.arqs[0].u) && /a1\.jpg/.test(r.arqs[1].u), r);
+MSGS = [ft(I(1), 50), ft(I(2), 40)]; r = await W.docArqs(env, Object.assign({}, it, { num: '980000003' }));
+T('2 fotos → como antes', r.arqs && r.arqs.length === 2, r);
+env.DOC_RAJADA = '0'; MSGS = [ft(I(1), 400), ft(I(2), 386), ft(I(3), 245), ft(I(4), 236)]; r = await W.docArqs(env, Object.assign({}, it, { num: '980000004' })); T('DOC_RAJADA=0 desliga', !!r.erro, r);
+console.log('B711:', ok, 'certos ·', er, 'errados'); process.exit(er ? 1 : 0);

@@ -277,3 +277,7 @@ Chaves de desligar (nuvem): `ZEL_PAG=0`, `ZEL_D01CONF=0`, `ZEL_LINKNC=0`. Contad
 - B695 (Stefany 19/12 09:38): pelo WhatsApp Web no MÁXIMO 3 lembretes por proposta (quem não assinou tem menos intenção e pode bloquear o número); pelo Zap segue até o 10º dia. Desbloqueio e anuência continuam 10. Chave NASS_WA_MAX.
 - B693: proposta digitada até 15 dias antes de 18/12 conta 18/12 como o 2º dia (a contagem começa junto com a primeira turma). Assinou ou a proposta caiu → a nuvem tira a 01 E que ela pôs.
 - Quem faz é a nuvem, não o agente. Chaves: NASS (tudo), NASS_ET (só a etiqueta).
+
+## Mais de 2 fotos do documento — B711 (Stefany 19/12 16:16 "resolva definitivamente")
+- A leva de fotos é separada em rajadas (mais de 1 min entre fotos = rajada nova). Se a ÚLTIMA rajada tem 2 fotos juntas, ela é a frente e o verso (o cliente refez, por exemplo fora do plástico). Chave DOC_RAJADA.
+- Se ainda ficar ambíguo, a nuvem chama o AGENTE com os ids das mensagens; ele olha as fotos e responde `PEDIDO À NUVEM: ROBO: anexar no <banco> o documento na proposta <nº> — arquivos <id frente> <id verso>`. A nuvem usa exatamente essas. Chave DOC_ESCOLHA.
