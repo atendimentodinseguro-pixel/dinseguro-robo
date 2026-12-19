@@ -51,3 +51,7 @@ A nuvem só grava o anúncio do Zap desde **17/12/2026 00:43**. Clientes do Zap 
 ## Auditoria de comissão (Stefany 18/12/2026 16:59: "deve ter mais erros")
 - O % de comissão sai do arquivo de comissões (dinseguro-docs/comissoes, com_port) pelo **código da tabela + prazo**, nunca por % fixo escrito à mão pelo nome da tabela (o C6 mudou os % na coleta de 11/12 e o % fixo ficou velho).
 - Antes de entregar relatório com comissão: conferir cada linha contra o arquivo (código + prazo). Diferença aceita só no par port + refin "Líquido + Bruto" (port = % da port + parte do bruto; refin = parte do líquido). Tabela que não está no arquivo vai como "sem %" e é avisada.
+
+## Quali — portabilidade + refin da port (Stefany 19/12/2026 10:38)
+- A Quali paga a comissão **sobre as duas operações**, com o **mesmo %** da tabela do combo (ex.: 676 PORT + REFIN): a linha da **Portabilidade** leva o % sobre o **saldo portado**, e a linha do **Refin da port** leva o mesmo % sobre o **bruto do refin**. Nenhuma das duas pode sair sem comissão.
+- O gerador sempre baixa a coleta mais nova do TechApi (dinseguro-docs) antes de montar o relatório (caso de 19/12: tabela FACTA 73792 entrou às 17:52 de 18/12 e o relatório saiu sem comissão).
