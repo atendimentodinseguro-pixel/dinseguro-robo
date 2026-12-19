@@ -19,7 +19,7 @@ const run = async () => { db.prepare("DELETE FROM kv WHERE k IN ('nass_t')").run
 T('texto dia 2', /continua aprovada/.test(W.NASS_TX(2, 'MARIA', 3200.5, 'L')) && /R\$ 3\.200,50/.test(W.NASS_TX(2, 'MARIA', 3200.5, 'L')));
 T('texto dia 3 e 4', /Ainda dá tempo|ainda dá tempo/.test(W.NASS_TX(3, 'Maria', 0, 'L')) && /dúvida/.test(W.NASS_TX(4, 'Maria', 0, 'L')));
 T('texto dia 10', /último lembrete/.test(W.NASS_TX(10, 'Maria', 1, 'L')) && /QUERO/.test(W.NASS_TX(10, 'Maria', 1, 'L')));
-criada = '2026-12-18 08:00:00'; let c1 = await run(); T('1º dia: nada', !c1.some(x => /vincular|wa_ord/.test(x)) && !db.prepare("SELECT v FROM kv WHERE k='wa_ord'").get(), c1);
+criada = '2026-12-18 08:00:00'; let c1 = await run(); T('1º dia, menos de 3 h: nada (B701)', !c1.some(x => /vincular|wa_ord/.test(x)) && !db.prepare("SELECT v FROM kv WHERE k='wa_ord'").get(), c1); db.prepare("DELETE FROM kv").run();
 criada = '2026-12-16 15:00:00'; c1 = await run(); const wo = db.prepare("SELECT v FROM kv WHERE k='wa_ord'").get(); T('3º dia, sem conversa → fila do WhatsApp Web com o texto sem pedir resposta', wo && /continua \*aprovada\*/.test(wo.v) && !/QUERO|me chama|responde/i.test(wo.v) && /assina\.exemplo/.test(wo.v), [c1, wo]);
 T('etiqueta 01 E posta', c1.some(x => /vincular_etiquetas/.test(x) && /6b23589029381b8583653291/.test(x) && /labels_to_add":\["6b23/.test(x)), c1);
 agora += 30 * 60000; c1 = await run(); T('mesmo dia não repete', JSON.parse(db.prepare("SELECT v FROM kv WHERE k='wa_ord'").get().v).length === 1, c1);
@@ -34,4 +34,9 @@ agora = new RealDate('2026-12-27T10:00:00-03:00').getTime(); db.prepare("DELETE 
 agora = new RealDate('2026-12-18T10:00:00-03:00').getTime(); criada = '2026-12-01 10:00:00'; c1 = await run(); T('passou do 10º dia: nada', !c1.some(x => /vincular/.test(x)), c1);
 env.RADAR_INI = '2026-12-01'; stg = 'awaiting_formalization'; criada = '2026-12-10 10:00:00'; db.prepare("DELETE FROM kv").run(); let nW = 0; for (const dd of ['11', '12', '13', '14', '15', '16']) { agora = new RealDate('2026-12-' + dd + 'T10:00:00-03:00').getTime(); db.prepare("DELETE FROM kv WHERE k='wa_ord'").run(); await run(); if (db.prepare("SELECT v FROM kv WHERE k='wa_ord'").get()) nW++; } T('B695: no máximo 3 pelo WhatsApp Web', nW === 3, nW);
 T('WA sem QUERO/cancelar/vídeo', !/QUERO|cancel|mp4|v[íi]deo/i.test(W.NASS_WA_TX(0,'Ana',10,'L') + W.NASS_WA_TX(2,'Ana',10,'L')));
+/* B701: 1º dia pelo Zap (janela aberta), 1 vez, 3 h depois do link e 3 h sem conversa */
+env.RADAR_INI = '2026-12-01'; stg = 'awaiting_formalization'; db.prepare("DELETE FROM kv").run(); agora = new RealDate('2026-12-19T13:30:00-03:00').getTime(); criada = '2026-12-19 08:09:20'; conv = { _id: 'abc123abc123abc123abc123', sessionId: 's1' }; msgs = [{ autor: 'usuario', createdAt: '2026-12-19T09:00:00-03:00', mensagem: 'ok' }, { autor: 'bot', createdAt: '2026-12-19T09:10:00-03:00', mensagem: 'link' }];
+c1 = await run(); T('B701 1º dia, janela aberta, 4 h sem conversa → manda pelo Zap', c1.some(x => /continua aprovada/.test(x) && !/wa_ord/.test(x)) && !db.prepare("SELECT v FROM kv WHERE k='wa_ord'").get(), c1);
+agora += 40 * 60000; c1 = await run(); T('B701 1º dia não repete', !c1.some(x => /continua aprovada/.test(x)), c1);
+db.prepare("DELETE FROM kv").run(); agora = new RealDate('2026-12-19T13:30:00-03:00').getTime(); msgs = [{ autor: 'bot', createdAt: '2026-12-19T09:10:00-03:00', mensagem: 'link' }]; c1 = await run(); T('B701 1º dia, janela fechada → nada (espera o 2º dia)', !c1.some(x => /continua aprovada/.test(x)) && !db.prepare("SELECT v FROM kv WHERE k='wa_ord'").get(), c1); conv = null; msgs = [];
 console.log('B692:', ok, 'certos ·', er, 'errados'); process.exit(er ? 1 : 0);

@@ -1,0 +1,21 @@
+// Teste do B701 (radar de quem não assinou: 1º dia pelo Zap e 01 D → 01 E na redigitação). uso: node --no-warnings nuvem/teste_b701.mjs
+import fs from 'node:fs';
+const src = fs.readFileSync(new URL('./worker.js', import.meta.url).pathname, 'utf8');
+let ok = 0, er = 0; const T = (n, c) => { if (c) ok++; else { er++; console.log('ERRO:', n); } };
+const f = src.match(/function nassRedigitou701\(props, id, prod, t0\) \{[^\n]*\n/)[0]; const R = new Function(f + '; return nassRedigitou701;')();
+const t0 = Date.parse('2026-12-19T08:09:20-03:00');
+const assinada = { id: 1, stage: 'in_progress', proposal: { product: { name: 'Margem Livre' } }, dates: { created_at: '2026-12-18 23:23:52', formalization_date: '2026-12-18 23:36:00' } };
+T('assinada antes, mesmo produto → redigitação', R([assinada], 2, 'Margem Livre', t0));
+T('assinada é de outro produto (port) → não', !R([{ ...assinada, proposal: { product: { name: 'Port com Refin' } } }], 2, 'Margem Livre', t0));
+T('assinada depois da nova → não', !R([{ ...assinada, dates: { ...assinada.dates, created_at: '2026-12-19 09:00:00' } }], 2, 'Margem Livre', t0));
+T('sem assinatura (formalization vazia) → não', !R([{ ...assinada, dates: { created_at: assinada.dates.created_at } }], 2, 'Margem Livre', t0));
+T('cancelada → não', !R([{ ...assinada, stage: 'canceled' }], 2, 'Margem Livre', t0));
+const nv = src.slice(src.indexOf('async function nassVarre(env)'), src.indexOf('async function nassVarre(env)') + 12000);
+T('1º dia entra (NASS_D1)', /const d1_701 = d === 1 && String\(env\.NASS_D1 \|\| '1'\) !== '0'; if \(\(d < 2 && !d1_701\) \|\| d > 10\) continue;/.test(nv));
+T('1º dia: 3 h depois do link, 3 h sem conversa, janela aberta, 1 vez', /if \(ag - t0 < 3 \* 3600000 \|\| ag - tCli < 3 \* 3600000 \|\| ag - tNos < 3 \* 3600000 \|\| !aberta701 \|\| R\.d1\)/.test(nv));
+T('1º dia não usa o WhatsApp Web', /if \(!aberta701 && ag - t0 >= 3 \* 3600000\) \{ R\.dia = dia; \}/.test(nv));
+T('1º dia usa o texto do "continua aprovada"', /NASS_TX\(d1_701 \? 2 :/.test(nv));
+T('etiqueta 01 E no 1º dia só depois de 3 h', /!R\.tag && \(!d1_701 \|\| ag - t0 >= 3 \* 3600000\)/.test(nv));
+T('tira a 01 D só na redigitação', /if \(nassRedigitou701\(/.test(nv) && /tira701 = \['6b08ec6a6cadf2616f61e8eb'\]/.test(nv) && /labels_to_remove: tira701/.test(nv));
+T('do 2º dia em diante segue a regra antiga (else if)', /else if \(ag - tCli < 12 \* 3600000 \|\| ag - tNos < 20 \* 3600000/.test(nv));
+console.log(`B701: ${ok} ok, ${er} erro(s)`); process.exit(er ? 1 : 0);

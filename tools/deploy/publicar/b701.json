@@ -1,0 +1,26 @@
+[
+[
+"if (d < 2 || d > 10) continue;   /* B693: digitada antes da largada → a largada é o 2º dia */",
+"const d1_701 = d === 1 && String(env.NASS_D1 || '1') !== '0'; if ((d < 2 && !d1_701) || d > 10) continue;   /* B693: digitada antes da largada → a largada é o 2º dia · B701: 1º dia também (proposta de hoje sem assinar há 3 h) */"
+],
+[
+"R.fone = f13(tel); R.nm = String((dd.customer || {}).name || (x.customer || {}).name || '');",
+"R.fone = f13(tel); R.cpf = String((dd.customer || {}).cpf || (x.customer || {}).cpf || ''); R.prod = String((((dd.proposal || x.proposal) || {}).product || {}).name || ''); R.t0 = t0; R.nm = String((dd.customer || {}).name || (x.customer || {}).name || '');"
+],
+[
+"if (String(env.NASS_ET || '1') !== '0' && !R.tag) { try { const z = await zrApi(env, '/api/vincular_etiquetas', { chatId: f9, labels_to_add: [NASS_ET], labels_to_remove: [] }, { fone: f9 }); if (/ok/i.test(String(z))) R.tag = ag; } catch (e) {} }",
+"if (String(env.NASS_ET || '1') !== '0' && !R.tag && (!d1_701 || ag - t0 >= 3 * 3600000)) { let tira701 = []; if (String(env.NASS_TIRA_D || '1') !== '0' && R.cpf) { try { const rC = await ncReq2(env, 'GET', '/proposals?search=' + String(R.cpf).replace(/\\D/g, '').replace(/^0+/, '') + '&search_type=cpf&per_page=30'); if (nassRedigitou701(((rC && rC.data) || []), id, R.prod, +R.t0 || t0)) tira701 = ['6b08ec6a6cadf2616f61e8eb']; } catch (e) {} }   /* B701 (Stefany 19/12 10:29, caso final 7309: assinou a FACTA, o banco recusou, foi refeita em outro banco e a nova não foi assinada — a conversa seguia com 01 D 'fechou negócio'): proposta nova do mesmo produto, sem assinar, digitada DEPOIS de uma assinada → tira a 01 D e põe a 01 E. NASS_TIRA_D = 0 não tira */ try { const z = await zrApi(env, '/api/vincular_etiquetas', { chatId: f9, labels_to_add: [NASS_ET], labels_to_remove: tira701 }, { fone: f9 }); if (/ok/i.test(String(z))) { R.tag = ag; if (tira701.length) { R.tirouD = ag; try { await cntMais(env, 'b701_tirou_d'); } catch (e) {} } } } catch (e) {} }"
+],
+[
+"if (ag - tCli < 12 * 3600000 || ag - tNos < 20 * 3600000 || ag - (+R.t || 0) < 20 * 3600000) {",
+"if (d1_701) { const aberta701 = !!(c && c._id && !c.isFechado && tCli && ag - tCli < 23 * 3600000); if (ag - t0 < 3 * 3600000 || ag - tCli < 3 * 3600000 || ag - tNos < 3 * 3600000 || !aberta701 || R.d1) { if (!aberta701 && ag - t0 >= 3 * 3600000) { R.dia = dia; } else R.prox = Math.max(t0 + 3 * 3600000, tCli + 3 * 3600000, tNos + 3 * 3600000); await kp(kR, JSON.stringify(R), 15 * 864e5); continue; } }   /* B701: no 1º dia só pelo Zap (janela aberta), 1 vez, 3 h depois do link e 3 h sem conversa; janela fechada → espera o 2º dia */ else if (ag - tCli < 12 * 3600000 || ag - tNos < 20 * 3600000 || ag - (+R.t || 0) < 20 * 3600000) {"
+],
+[
+"const tx = NASS_TX(R.ult10 ? Math.min(d, 9) : d, R.nm, R.v, link);",
+"const tx = NASS_TX(d1_701 ? 2 : (R.ult10 ? Math.min(d, 9) : d), R.nm, R.v, link); if (d1_701) R.d1 = ag;"
+],
+[
+"async function nassVarre(env) {",
+"/* B701: a cliente tem uma proposta do MESMO produto ASSINADA (em andamento) que foi digitada ANTES desta, que está sem assinar → é redigitação (a anterior não seguiu) */\nfunction nassRedigitou701(props, id, prod, t0) { const pr = String(prod || '').toLowerCase(); return (props || []).some(q => q && String(q.id) !== String(id) && q.stage === 'in_progress' && String(((q.proposal || {}).product || {}).name || '').toLowerCase() === pr && !!((q.dates || {}).formalization_date) && (Date.parse(String((q.dates || {}).created_at || '').replace(' ', 'T') + '-03:00') || 0) < t0); }\nasync function nassVarre(env) {"
+]
+]
