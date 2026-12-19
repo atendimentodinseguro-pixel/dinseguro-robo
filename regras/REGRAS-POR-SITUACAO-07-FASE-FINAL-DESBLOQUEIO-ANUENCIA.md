@@ -219,3 +219,6 @@
 - Anuência: "Olá, {nome}! … Seu empréstimo está aprovado ✅. Falta só confirmar a autorização no aplicativo Meu INSS para o banco liberar o dinheiro na sua conta. É rapidinho, siga o passo a passo do vídeo 👇 [vídeo]".
 - Pelo Zap (janela aberta) a **nuvem** manda o texto e o **vídeo em tela** (migZap640). No WhatsApp Web o vídeo vai como link. Chave RAD_VIDTELA.
 - Os mesmos textos (01 R e 01 S) valem para a linha de disparo.
+
+## Fase nova sempre é avisada — B709 (Stefany 19/12 12:47)
+- O filtro "fase já avisada há menos de 2 h" (B659) só vale se a mensagem recente fala da MESMA fase (desbloqueio, anuência, documento ou conta). Pedido de foto do documento não segura o aviso de desbloqueio. Chave FF_MESMA_FASE.

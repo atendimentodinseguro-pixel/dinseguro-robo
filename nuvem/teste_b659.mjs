@@ -33,5 +33,7 @@ msgs = [cli(900, 'ok'), nota(14, '☁️ NUVEM 09:01 — ANUÊNCIA pendente (FAC
 msgs = [cli(900, 'ok'), nota(200, '☁️ NUVEM 06:01 — mensagem enviada')]; r = await W.agSoMudou(env, F, C, 'NUVEM: FASE FINAL — proposta FACTA nº 1'); T('envio há 3 h → chama', r.pula === false, r);
 msgs = [nota(14, '☁️ NUVEM — mensagem enviada'), cli(3, 'já fiz')]; r = await W.agSoMudou(env, F, C, 'NUVEM: FASE FINAL — proposta FACTA nº 1'); T('cliente escreveu depois → chama', r.pula === false, r);
 msgs = [cli(900, 'ok'), bot(10)]; r = await W.agSoMudou(env, F, C, 'NUVEM: FASE FINAL — proposta'); T('só bot do Zap → chama', r.pula === false, r);
+msgs = [cli(10, 'foto'), at(4, 'Consegue tirar agora uma foto da frente e outra do verso do documento?')]; r = await W.agSoMudou(env, F, C, 'NUVEM: FASE FINAL — proposta Quali nº 1 · DESBLOQUEIO do benefício'); T('B709 pedido de FOTO não segura o DESBLOQUEIO', r.pula === false, r);
+msgs = [cli(30, 'ok'), at(4, 'Falta só desbloquear o seu benefício no Meu INSS')]; r = await W.agSoMudou(env, F, C, 'NUVEM: FASE FINAL — proposta Quali nº 1 · DESBLOQUEIO do benefício'); T('B709 desbloqueio já avisado → segura', r.pula === true, r);
 env.AG_FF_RECENTE = '0'; msgs = [cli(900, 'ok'), nota(14, '☁️ NUVEM — mensagem enviada')]; r = await W.agSoMudou(env, F, C, 'NUVEM: FASE FINAL'); T('AG_FF_RECENTE=0', r.pula === false, r);
 console.log('B659:', ok, 'certos ·', er, 'errados'); process.exit(er ? 1 : 0);
