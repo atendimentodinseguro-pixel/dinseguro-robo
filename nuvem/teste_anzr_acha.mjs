@@ -27,4 +27,17 @@ const r = await W.zrAnuncioContato({ ZR_API_KEY: 'x' }, '5581985303040', '120252
 T('contato achado → PUT do anúncio, sem POST', r === '200' && CHAM.some(c => /^PUT \/v2\/contacts\/aaaa/.test(c)) && !CHAM.some(c => /^POST/.test(c)), { r, CHAM });
 // 5) ANZR_ACHA=0 volta ao jeito antigo (cria)
 CHAM.length = 0; await W.zrAnuncioContato({ ZR_API_KEY: 'x', ANZR_ACHA: '0' }, '5581985303040', '1'); T('ANZR_ACHA=0 desliga a busca', CHAM.some(c => /^POST \/v2\/contacts/.test(c)), CHAM);
+// 6) ANZR_EXISTE: POST 400 'Contact already exists' e a 2ª busca acha → PUT, sem 2º POST
+{ let busca = 0; CHAM.length = 0; LOGS = [];
+  RESP = q => /search=|phone=/.test(q) ? (busca++ >= 5 ? { http: 200, j: { contacts: [{ _id: ID, phones: ['558185303040'] }] } } : { http: 200, j: { contacts: [] } }) : /\/v2\/contacts\/aaaa/.test(q) ? { http: 200, j: { contact: { _id: ID, additionalFields: {} } } } : { http: 404, j: null };
+  globalThis.fetch = async (u, o) => { const m = (o && o.method || 'GET'); CHAM.push(m + ' ' + String(u).replace(/^https?:\/\/[^/]+/, '')); if (m === 'POST') return { ok: false, status: 400, json: async () => ({}), text: async () => '{"error":true,"statusCode":400,"message":"Contact already exists","errorCode":3}' }; return { ok: true, status: 200, json: async () => ({}), text: async () => '' }; };
+  const r6 = await W.zrAnuncioContato({ ZR_API_KEY: 'x' }, '5581985303040', '9');
+  T('já existe + 2ª busca acha → PUT, um POST só', r6 === '200' && CHAM.filter(c => /^POST/.test(c)).length === 1 && CHAM.some(c => /^PUT \/v2\/contacts\/aaaa/.test(c)), { r6, CHAM });
+// 7) já existe e a busca não acha → 'já existe', sem 2º POST e sem linha de falha
+  CHAM.length = 0; LOGS = []; RESP = q => ({ http: 200, j: { contacts: [] } });
+  const r7 = await W.zrAnuncioContato({ ZR_API_KEY: 'x' }, '5581985303040', '9');
+  T('já existe + não acha → já existe, sem 2º POST', r7 === 'já existe' && CHAM.filter(c => /^POST/.test(c)).length === 1, { r7, CHAM });
+  T('linha do log não vira falha', LOGS.some(l => /ANZR_EXISTE/.test(l)) && !LOGS.some(l => /ANZR_EXISTE/.test(l) && /n[ãa]o consegui|HTTP [45]\d\d|falhou/i.test(l)), LOGS);
+// 8) ANZR_EXISTE=0 → jeito antigo (2º POST)
+  CHAM.length = 0; await W.zrAnuncioContato({ ZR_API_KEY: 'x', ANZR_EXISTE: '0' }, '5581985303040', '9'); T('ANZR_EXISTE=0 desliga', CHAM.filter(c => /^POST/.test(c)).length === 2, CHAM); }
 console.log('ANZR_ACHA:', ok, 'certos ·', er, 'errados'); process.exit(er ? 1 : 0);
