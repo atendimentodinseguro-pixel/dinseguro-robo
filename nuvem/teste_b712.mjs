@@ -1,0 +1,21 @@
+// Teste B712: rodapé com link de volta e reconhecimento do código. uso: node --no-warnings nuvem/teste_b712.mjs
+import fs from 'node:fs'; import { DatabaseSync } from 'node:sqlite';
+const src = fs.readFileSync(new URL('./worker.js', import.meta.url).pathname, 'utf8').replace('export default {', 'const WORKER8 = {') + '\nexport { waRodape712, wlinkVeio712, DESB_WA_TX };\n';
+fs.writeFileSync('/tmp/worker_b712_teste.mjs', src); const W = await import('/tmp/worker_b712_teste.mjs');
+let ok = 0, er = 0; const T = (n, c, i) => { if (c) ok++; else { er++; console.log('ERRO:', n, JSON.stringify(i ?? '').slice(0, 400)); } };
+T('DESBWA → rodapé DES', /Precisa de ajuda\? Fale com a gente:_ wa\.me\/message\/NH5SH3NFSWWGG1$/.test(W.waRodape712('DESBWA_1_x', 'oi', {})));
+T('ANUWA → ANU', /OWLPPYUZ4FJRN1$/.test(W.waRodape712('ANUWA_1', 'oi', {})));
+T('NASSWA → ASS', /YRZ55CIZHAL4H1$/.test(W.waRodape712('NASSWA_1', 'oi', {})));
+T('aviso à Stefany (AVN) sem rodapé', W.waRodape712('AVN_x', 'oi', {}) === 'oi');
+T('não duplica', (W.waRodape712('DESBWA_1', W.waRodape712('DESBWA_1', 'oi', {}), {}).match(/wa\.me/g) || []).length === 1);
+T('WA_RODAPE=0 desliga', W.waRodape712('DESBWA_1', 'oi', { WA_RODAPE: '0' }) === 'oi');
+const db = new DatabaseSync(':memory:'); db.exec('CREATE TABLE kv (k TEXT PRIMARY KEY, v TEXT, exp INTEGER)');
+const env = { ZR_API_KEY: 'k', DB: { prepare(sql) { let a = []; const q = { bind(...x) { a = x; return q; }, async first() { try { return db.prepare(sql).get(...a) ?? null; } catch (e) { return null; } }, async run() { try { db.prepare(sql).run(...a); } catch (e) {} return { meta: {} }; } }; return q; } }, KV: { async get() { return null; }, async put() {}, async delete() {} } };
+let ch = []; globalThis.fetch = async (u, o) => { ch.push(String(u) + ' ' + String((o && o.body) || '').slice(0, 200)); if (/chatId/.test(String(u))) return new Response(JSON.stringify({ conversation: { _id: 'cccccccccccccccccccccccc', ultimaMensagemCliente: new Date().toISOString() } }), { status: 200 }); return new Response('{"ok":true}', { status: 200 }); };
+let r = await W.wlinkVeio712(env, '5500000000001', 'MARIA SILVA', 'cccccccccccccccccccccccc', 'Olá! Quero ajuda para desbloquear meu benefício (código DES)');
+T('código DES reconhecido → motivo', /VEIO DO LINK/.test(r) && /DESBLOQUEAR/.test(r), r);
+T('etiqueta 00 W posta', ch.some(x => /vincular_etiquetas/.test(x) && /6b26e8a8ec567c9cd8fa5591/.test(x)), ch);
+ch = []; r = await W.wlinkVeio712(env, '5500000000001', 'MARIA', 'cccccccccccccccccccccccc', 'código DES'); T('mesmo dia não repete o tratamento', /já tratou hoje/.test(r) && !ch.some(x => /vincular/.test(x)), r);
+r = await W.wlinkVeio712(env, '5500000000002', 'JOÃO', 'cccccccccccccccccccccccc', 'quero ajuda'); T('sem código → nada', r === '');
+r = await W.wlinkVeio712(env, '5500000000003', 'ANA', 'cccccccccccccccccccccccc', 'Olá! Quero ajuda para assinar minha proposta (código ASS)'); T('ASS → pede reenvio do link ao agente', /NÃO ASSINOU/.test(r) && /reenvie o link/.test(r), r);
+console.log('B712:', ok, 'certos ·', er, 'errados'); process.exit(er ? 1 : 0);
