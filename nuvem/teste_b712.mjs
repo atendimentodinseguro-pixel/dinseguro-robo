@@ -3,7 +3,7 @@ import fs from 'node:fs'; import { DatabaseSync } from 'node:sqlite';
 const src = fs.readFileSync(new URL('./worker.js', import.meta.url).pathname, 'utf8').replace('export default {', 'const WORKER8 = {') + '\nexport { waRodape712, wlinkVeio712, DESB_WA_TX };\n';
 fs.writeFileSync('/tmp/worker_b712_teste.mjs', src); const W = await import('/tmp/worker_b712_teste.mjs');
 let ok = 0, er = 0; const T = (n, c, i) => { if (c) ok++; else { er++; console.log('ERRO:', n, JSON.stringify(i ?? '').slice(0, 400)); } };
-T('DESBWA → rodapé DES', /Precisa de ajuda\? Fale com a gente:_ wa\.me\/message\/NH5SH3NFSWWGG1$/.test(W.waRodape712('DESBWA_1_x', 'oi', {})));
+T('DESBWA → rodapé DES', /Precisa de ajuda\? Fale com a gente:_\nwa\.me\/message\/NH5SH3NFSWWGG1$/.test(W.waRodape712('DESBWA_1_x', 'oi', {})));
 T('ANUWA → ANU', /OWLPPYUZ4FJRN1$/.test(W.waRodape712('ANUWA_1', 'oi', {})));
 T('NASSWA → ASS', /YRZ55CIZHAL4H1$/.test(W.waRodape712('NASSWA_1', 'oi', {})));
 T('aviso à Stefany (AVN) sem rodapé', W.waRodape712('AVN_x', 'oi', {}) === 'oi');

@@ -224,9 +224,11 @@
 - O filtro "fase já avisada há menos de 2 h" (B659) só vale se a mensagem recente fala da MESMA fase (desbloqueio, anuência, documento ou conta). Pedido de foto do documento não segura o aviso de desbloqueio. Chave FF_MESMA_FASE.
 
 ## Rodapé com link de volta — B712 (Stefany 19/12 17:23–17:25)
-- Toda mensagem que sai pelo WhatsApp Web do robô (desbloqueio, anuência, não assinou) termina com: "_Precisa de ajuda? Fale com a gente:_ <link>". Links oficiais do WhatsApp do número 0800 191 2261 (Gerenciador do WhatsApp > Links da mensagem), com a frase pronta:
+- Toda mensagem que sai pelo WhatsApp Web do robô (desbloqueio, anuência, não assinou) termina com: "_Precisa de ajuda? Fale com a gente:_ (quebra de linha) <link>". Links oficiais do WhatsApp do número 0800 191 2261 (Gerenciador do WhatsApp > Links da mensagem), com a frase pronta:
   - DES (desbloqueio): wa.me/message/NH5SH3NFSWWGG1 — "Olá! Quero ajuda para desbloquear meu benefício (código DES)"
   - ANU (anuência): wa.me/message/OWLPPYUZ4FJRN1 — "Olá! Quero ajuda para confirmar a autorização no Meu INSS (código ANU)"
   - ASS (assinatura): wa.me/message/YRZ55CIZHAL4H1 — "Olá! Quero ajuda para assinar minha proposta (código ASS)"
 - Mesmos links podem ir no rodapé da linha de disparo (01 R → DES, 01 S → ANU, 01 E → ASS).
 - Chegou o código no Zap → etiqueta "00 W - Veio do link"; DES/ANU: a nuvem manda o passo a passo com o vídeo em tela na hora; ASS: o agente reenvia o link da proposta mais nova (com os filtros do B708). O agente é sempre chamado com o contexto. Chaves WA_RODAPE e WLINK.
+
+- B713 (Stefany 19/12 18:24 "ficou embolado… faltou um espaçamentinho"): nas mensagens do WhatsApp Web de desbloqueio e anuência, o link do vídeo fica sozinho entre linhas em branco, a frase do vídeo vira parágrafo próprio, e o link do rodapé vai na linha de baixo de "_Precisa de ajuda? Fale com a gente:_".
