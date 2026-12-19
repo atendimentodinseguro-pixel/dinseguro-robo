@@ -534,3 +534,4 @@
 | B687 | ⛔⛔ Conta do pagamento nunca pelo New Corban (conta velha depois de AJUSTAR DADOS BANCÁRIOS); sem certeza, não citar banco e perguntar onde recebe; nunca pedir outra conta/reenvio sem conferir no banco | 08 |
 - B686 (18/12 14:26): refin da port "Líquido + Bruto" — bruto sobre o saldo portado, líquido sobre o troco (a nuvem já faz assim; nada a publicar). Relatório: feito.
 - B697 (18/12 19:09, publicada): fila do WhatsApp Web para o robô — avisos da Stefany primeiro, mais novos primeiro, máx. 20 (o robô só lia os 20 primeiros; com mais de 20 em 12 h nada novo saía — caso 17:39–19:08). Chave WA_ORD_NOVOS. Conferido no ar: avisos e mensagens de cliente saindo.
+- B698 (19/12 10:21, publicada): avisos "Anexar documento no banco" da mesma volta num aviso só; lembrete depois do 3º a cada 3 h (antes 1 h). Chave DOC_AGRUPA / DOC_AVISO_LONGO_MIN. Conferido no ar (live = enviado). Ainda não visto: o 1º aviso agrupado.
