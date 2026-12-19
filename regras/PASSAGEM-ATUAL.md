@@ -1349,3 +1349,10 @@ Este chat ficou sem token e sem o Chrome. Tudo abaixo JÁ ESTÁ NO AR (conferido
 - 19/12 09:4x **B695**: não assinou → no máximo 3 lembretes pelo WhatsApp Web (Zap segue até o 10º dia). Radar de não assinou PAUSADO (nass_t no futuro) até a Stefany aprovar os textos sem pedido de resposta + vídeo.
 - 19/12 09:5x **B696**: textos novos do WhatsApp Web (desbloqueio, anuência, não assinou) sem pedir resposta e sem cancelar; vídeo em tela pela nuvem no Zap. Radar de não assinou religado.
 - 19/12 10:3x **B699** (checagem do ciclo): régua da portabilidade mandava pelo Botmaker (desligado) → erro HTML 8x; agora vai pelo Zap com a janela aberta (RPT_ZAP1). Radar de não assinou a cada 30 min (New Corban dando limite de requisições).
+
+### 19/12 10:28 — conta 2: B700 MARGEM_FRUST no ar (GitHub, OK da Stefany 10:26)
+- Caso final 2024: empréstimo novo assinado, depois o extrato da cliente mostrou benefício BLOQUEADO e margem disponível R$ 0,00 (a nossa FACTA não averbou → a margem é de outros contratos); a nuvem só anotou, o agente achou que a margem zerada era a nossa proposta e seguiu pedindo desbloqueio.
+- B700: extrato com benefício bloqueado + disponível < parcela do empréstimo novo esperando averbação (mesmo benefício, até 30 dias, não pago) → explica ao cliente pelo Zap, grava `mfrust:<fone>` (30 dias), para as cobranças do desbloqueio (anuWaVarre/radar 01 R, rffRoda desbloqueio, dia91Vigia), nota + aviso. Nunca cancela. MARGEM_FRUST=0 desliga. teste_b700 15/0.
+- Cliente final 2024: explicação enviada à mão (com OK) e marca mfrust gravada à mão.
+- A "B695" deste chat (ramo nuvem-b695) NÃO deve ser publicada: o número foi usado por outra sessão e os radares B692–B699 já cobrem desbloqueio/anuência por 10 dias.
+- teste_f2 está quebrando (TypeError linha 1343) já no main antes da B700.
