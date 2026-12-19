@@ -212,3 +212,10 @@
 ## Etiqueta 01 S — B694 (Stefany 18/12 19:09)
 - Assinou e falta a **anuência do empréstimo novo** há 12 h ou mais → etiqueta **"01 S - Assinou falta anuência"** (para o relatório de disparo). Portabilidade fica de fora.
 - Saiu da fase → a nuvem tira a 01 S. Passou da anuência para o desbloqueio → troca a 01 S pela 01 R (depois de 12 h na fase nova). Chave RAD_ANU.
+
+## Textos do WhatsApp Web e vídeo em tela — B696 (Stefany 19/12 09:07–09:48)
+- No WhatsApp Web do robô **não tem interação**: a mensagem nunca pede resposta ("responde QUERO", "me chama", "me avisa aqui"), nunca fala em cancelamento e vai sempre com o vídeo do procedimento.
+- Desbloqueio: "Olá, {nome}! … Seu empréstimo está aprovado ✅ e o dinheiro já está reservado … Falta só desbloquear o benefício para empréstimo no aplicativo Meu INSS. Leva uns 2 minutos, é só seguir o passo a passo do vídeo 👇 [vídeo] Assim que o banco enxergar o desbloqueio, o dinheiro é liberado na sua conta 🙏". Nos dias seguintes muda só a abertura ("Bom dia/Boa tarde … continua aprovado").
+- Anuência: "Olá, {nome}! … Seu empréstimo está aprovado ✅. Falta só confirmar a autorização no aplicativo Meu INSS para o banco liberar o dinheiro na sua conta. É rapidinho, siga o passo a passo do vídeo 👇 [vídeo]".
+- Pelo Zap (janela aberta) a **nuvem** manda o texto e o **vídeo em tela** (migZap640). No WhatsApp Web o vídeo vai como link. Chave RAD_VIDTELA.
+- Os mesmos textos (01 R e 01 S) valem para a linha de disparo.

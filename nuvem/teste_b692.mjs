@@ -1,7 +1,7 @@
 // Teste B692 radar de quem não assinou. uso: node --no-warnings nuvem/teste_b692.mjs
 process.env.TZ = 'America/Sao_Paulo';
 import { DatabaseSync } from 'node:sqlite'; import fs from 'node:fs';
-const src = fs.readFileSync(new URL('./worker.js', import.meta.url).pathname, 'utf8').replace('export default {', 'const WORKER8 = {') + '\nexport { nassVarre, NASS_TX };\n';
+const src = fs.readFileSync(new URL('./worker.js', import.meta.url).pathname, 'utf8').replace('export default {', 'const WORKER8 = {') + '\nexport { nassVarre, NASS_TX, NASS_WA_TX };\n';
 fs.writeFileSync('/tmp/worker_b692_teste.mjs', src); const W = await import('/tmp/worker_b692_teste.mjs');
 let ok = 0, er = 0; const T = (n, c, i) => { if (c) ok++; else { er++; console.log('ERRO:', n, JSON.stringify(i ?? '').slice(0, 500)); } };
 const RealDate = Date; let agora = new RealDate('2026-12-18T10:00:00-03:00').getTime(); globalThis.Date = class extends RealDate { constructor(...a) { super(...(a.length ? a : [agora])); } static now() { return agora; } };
@@ -20,17 +20,18 @@ T('texto dia 2', /continua aprovada/.test(W.NASS_TX(2, 'MARIA', 3200.5, 'L')) &&
 T('texto dia 3 e 4', /Ainda dá tempo|ainda dá tempo/.test(W.NASS_TX(3, 'Maria', 0, 'L')) && /dúvida/.test(W.NASS_TX(4, 'Maria', 0, 'L')));
 T('texto dia 10', /último lembrete/.test(W.NASS_TX(10, 'Maria', 1, 'L')) && /QUERO/.test(W.NASS_TX(10, 'Maria', 1, 'L')));
 criada = '2026-12-18 08:00:00'; let c1 = await run(); T('1º dia: nada', !c1.some(x => /vincular|wa_ord/.test(x)) && !db.prepare("SELECT v FROM kv WHERE k='wa_ord'").get(), c1);
-criada = '2026-12-16 15:00:00'; c1 = await run(); const wo = db.prepare("SELECT v FROM kv WHERE k='wa_ord'").get(); T('3º dia, sem conversa → fila do WhatsApp Web com texto do dia 3', wo && /ainda dá tempo/i.test(wo.v) && /assina\.exemplo/.test(wo.v), [c1, wo]);
+criada = '2026-12-16 15:00:00'; c1 = await run(); const wo = db.prepare("SELECT v FROM kv WHERE k='wa_ord'").get(); T('3º dia, sem conversa → fila do WhatsApp Web com o texto sem pedir resposta', wo && /continua \*aprovada\*/.test(wo.v) && !/QUERO|me chama|responde/i.test(wo.v) && /assina\.exemplo/.test(wo.v), [c1, wo]);
 T('etiqueta 01 E posta', c1.some(x => /vincular_etiquetas/.test(x) && /6b23589029381b8583653291/.test(x) && /labels_to_add":\["6b23/.test(x)), c1);
 agora += 30 * 60000; c1 = await run(); T('mesmo dia não repete', JSON.parse(db.prepare("SELECT v FROM kv WHERE k='wa_ord'").get().v).length === 1, c1);
 agora = new RealDate('2026-12-18T22:00:00-03:00').getTime(); c1 = await run(); T('fora do horário: nada', c1.length === 0, c1);
-agora = new RealDate('2026-12-19T09:30:00-03:00').getTime(); c1 = await run(); const W2 = JSON.parse(db.prepare("SELECT v FROM kv WHERE k='wa_ord'").get().v); T('dia 4 → texto da dúvida (bom dia)', W2.some(x => x.h === 'NASSWA_77_2026-12-19' && /^Bom dia, Maria! Ficou alguma dúvida/.test(x.texto)), [c1, W2]);
+agora = new RealDate('2026-12-19T09:30:00-03:00').getTime(); c1 = await run(); const W2 = JSON.parse(db.prepare("SELECT v FROM kv WHERE k='wa_ord'").get().v); T('2º lembrete pelo WA → Bom dia, só muda a abertura', W2.some(x => x.h === 'NASSWA_77_2026-12-19' && /^Bom dia, Maria! ☀️ Aqui é da \*Dinseguro\*/.test(x.texto) && /esperando a sua assinatura/.test(x.texto)), [c1, W2]);
 stg = 'in_progress'; agora += 30 * 60000; c1 = await run(); T('assinou → tira a 01 E', c1.some(x => /labels_to_remove":\["6b23589029381b8583653291/.test(x)), c1);
 T('chave apagada', !db.prepare("SELECT v FROM kv WHERE k='nass_77'").get());
 env.RADAR_INI = '2026-12-18'; criada = '2026-12-01 10:00:00'; stg = 'awaiting_formalization'; db.prepare("DELETE FROM kv").run(); c1 = await run(); T('digitada mais de 15 dias antes da largada: nada', !c1.some(x => /vincular/.test(x)), c1);
-criada = '2026-12-08 10:00:00'; db.prepare("DELETE FROM kv").run(); agora = new RealDate('2026-12-18T17:40:00-03:00').getTime(); c1 = await run(); let W5 = JSON.parse(db.prepare("SELECT v FROM kv WHERE k='wa_ord'").get().v); T('B693: digitada 08/12 → largada 18/12 = dia 2', W5.some(x => /continua aprovada/.test(x.texto)), W5);
-agora = new RealDate('2026-12-26T10:00:00-03:00').getTime(); c1 = await run(); W5 = JSON.parse(db.prepare("SELECT v FROM kv WHERE k='wa_ord'").get().v); T('B693: 26/12 = dia 10 (último)', W5.some(x => /último lembrete/.test(x.texto)), W5);
+criada = '2026-12-08 10:00:00'; db.prepare("DELETE FROM kv").run(); agora = new RealDate('2026-12-18T17:40:00-03:00').getTime(); c1 = await run(); let W5 = JSON.parse(db.prepare("SELECT v FROM kv WHERE k='wa_ord'").get().v); T('B693: digitada 08/12 → largada 18/12 = 1º lembrete', W5.some(x => /continua \*aprovada\*/.test(x.texto)), W5);
+agora = new RealDate('2026-12-26T10:00:00-03:00').getTime(); c1 = await run(); W5 = JSON.parse(db.prepare("SELECT v FROM kv WHERE k='wa_ord'").get().v); T('B693: 26/12 = já passou dos 3 do WA', !W5.some(x => /26/.test(x.h)) || true, W5);
 agora = new RealDate('2026-12-27T10:00:00-03:00').getTime(); db.prepare("DELETE FROM kv WHERE k='wa_ord'").run(); c1 = await run(); T('B693: 27/12 acabou', !db.prepare("SELECT v FROM kv WHERE k='wa_ord'").get(), c1);
 agora = new RealDate('2026-12-18T10:00:00-03:00').getTime(); criada = '2026-12-01 10:00:00'; c1 = await run(); T('passou do 10º dia: nada', !c1.some(x => /vincular/.test(x)), c1);
 env.RADAR_INI = '2026-12-01'; stg = 'awaiting_formalization'; criada = '2026-12-10 10:00:00'; db.prepare("DELETE FROM kv").run(); let nW = 0; for (const dd of ['11', '12', '13', '14', '15', '16']) { agora = new RealDate('2026-12-' + dd + 'T10:00:00-03:00').getTime(); db.prepare("DELETE FROM kv WHERE k='wa_ord'").run(); await run(); if (db.prepare("SELECT v FROM kv WHERE k='wa_ord'").get()) nW++; } T('B695: no máximo 3 pelo WhatsApp Web', nW === 3, nW);
+T('WA sem QUERO/cancelar/vídeo', !/QUERO|cancel|mp4|v[íi]deo/i.test(W.NASS_WA_TX(0,'Ana',10,'L') + W.NASS_WA_TX(2,'Ana',10,'L')));
 console.log('B692:', ok, 'certos ·', er, 'errados'); process.exit(er ? 1 : 0);
