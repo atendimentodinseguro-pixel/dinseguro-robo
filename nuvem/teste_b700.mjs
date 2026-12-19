@@ -1,0 +1,26 @@
+// Teste do B700 (margem frustrada: extrato mostra que não há margem para o empréstimo novo esperando averbação). uso: node --no-warnings nuvem/teste_b700.mjs
+import fs from 'node:fs';
+const src = fs.readFileSync(new URL('./worker.js', import.meta.url).pathname, 'utf8');
+let ok = 0, er = 0; const T = (n, c) => { if (c) ok++; else { er++; console.log('ERRO:', n); } };
+const i = src.indexOf('/* B700 MARGEM FRUSTRADA'), j = src.indexOf('async function mfrust700', i);
+const brl2 = v => (+v).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const F = new Function('brl2', src.slice(i, j) + '; return { mfrustAcha700, MFRUST_TX };')(brl2);
+const ag = Date.parse('2026-12-19T10:00:00-03:00');
+const novo = { stage: 'in_progress', customer: { name: 'MARIA TESTE' }, benefit: { registration_number: '1234567890' }, proposal: { bank: { name: 'FACTA' }, product: { name: 'Margem Livre' }, released_amount: 20000, installment_amount: 450 }, bank_reference: { proposal_number: '125000000' }, dates: { created_at: '2026-12-18 15:00:00' } };
+const EX = { ok: 1, bloq: 1, disp: 0, nb: '1234567890' };
+T('bloqueado + disponível 0 + parcela 450 → frustrada', (F.mfrustAcha700([novo], EX, ag) || []).length === 1);
+T('benefício LIBERADO → não conclui (a nossa pode já ter averbado)', F.mfrustAcha700([novo], { ...EX, bloq: 0 }, ag) === null);
+T('margem disponível cobre a parcela → não é frustrada', F.mfrustAcha700([novo], { ...EX, disp: 460 }, ag) === null);
+T('portabilidade não entra', F.mfrustAcha700([{ ...novo, proposal: { ...novo.proposal, product: { name: 'Port com Refin' } } }], EX, ag) === null);
+T('aumento não entra', F.mfrustAcha700([{ ...novo, proposal: { ...novo.proposal, product: { name: 'Aumento Salarial' } } }], EX, ag) === null);
+T('outro benefício não entra', F.mfrustAcha700([{ ...novo, benefit: { registration_number: '999' } }], EX, ag) === null);
+T('paga não entra', F.mfrustAcha700([{ ...novo, dates: { ...novo.dates, payment_date: '2026-12-18' } }], EX, ag) === null);
+T('cancelada não entra', F.mfrustAcha700([{ ...novo, stage: 'canceled' }], EX, ag) === null);
+const tx = F.MFRUST_TX('Maria', 'FACTA', 20000, 0); T('texto explica e libera do desbloqueio', /não precisa mais fazer o desbloqueio/.test(tx) && /R\$ 0,00/.test(tx) && /FACTA/.test(tx) && !/cancel/i.test(tx));
+T('gancho no extrato (e não chama o agente depois)', /if \(await mfrust700\(env, \{ fone, fEnvio: String\(ev\.chatId \|\| fone\), sid, conv \}, EX9\)\) return;/.test(src));
+T('radar do desbloqueio respeita', /if \(fase === 'desbloqueio' && await mfrustTem700\(env, f9\)\)/.test(src));
+T('dia da liberação respeita', /if \(await mfrustTem700\(env, f9\)\) \{ await kp\(kf, 'margem frustrada \(B700\)'/.test(src));
+T('régua da fase final respeita (desbloqueio)', /R\.fase !== 'anuencia' && await mfrustTem700\(env, R\.fone\)/.test(src));
+T('chave MARGEM_FRUST', /String\(env\.MARGEM_FRUST \|\| '1'\) === '0'/.test(src));
+T('nunca cancela', !/cancel(ar|a)\s*\(|trocar_status|\/cancel/i.test(src.slice(i, src.indexOf('async function primeiro627', i))));
+console.log(`B700: ${ok} ok, ${er} erro(s)`); process.exit(er ? 1 : 0);
