@@ -1,0 +1,33 @@
+// Teste B716: dia da liberação (texto novo, banco já liberou) e 'já desbloqueei' → AVERBE JÁ pelo robô. uso: node --no-warnings nuvem/teste_b716.mjs
+import fs from 'node:fs'; import { DatabaseSync } from 'node:sqlite';
+const src = fs.readFileSync(new URL('./worker.js', import.meta.url).pathname, 'utf8').replace('export default {', 'const WORKER8 = {') + '\nexport { D91_ZAP_TX, D91_CEDO_RE, averbVeio716, waRodape712, AV716_RE };\n';
+fs.writeFileSync('/tmp/worker_b716_teste.mjs', src); const W = await import('/tmp/worker_b716_teste.mjs');
+let ok = 0, er = 0; const T = (n, c, i) => { if (c) ok++; else { er++; console.log('ERRO:', n, JSON.stringify(i ?? '').slice(0, 400)); } };
+const t1 = W.D91_ZAP_TX('Maria', 25270.86, 1), t0 = W.D91_ZAP_TX('Maria', 25270.86, 0);
+T('texto fala do prazo e de hoje', /completou o prazo de 90 dias/.test(t1) && /cair na sua conta \*hoje\*/.test(t1) && /R\$ 25\.270,86/.test(t1));
+T('texto tem o vídeo em linha própria', /\n\nhttps:\/\/\S+desbloqueio-padrao\.mp4\n\n/.test(t1));
+T('WhatsApp Web: print pelo link', /print pelo link abaixo/.test(t1) && !/print aqui/.test(t1));
+T('Zap: print aqui', /print aqui/.test(t0));
+const r1 = W.waRodape712('DESBWA_123_5', t1, {});
+T('rodapé DES uma vez', (r1.match(/wa\.me\/message\/NH5SH3NFSWWGG1/g) || []).length === 1, r1.slice(-120));
+T('C6 AVERBE JA = banco liberou', W.D91_CEDO_RE.test('AVERBE JA') && W.D91_CEDO_RE.test('IF - BENEFICIO BLOQUEADO NA CONCESSAO') && !W.D91_CEDO_RE.test('AGUARDA DESBLOQ ENTRANTE'));
+T('frases de desbloqueio', ['já desbloqueei', 'Pronto, fiz', 'consegui', 'ta feito', 'segue o print'].every(x => W.AV716_RE.test(x)) && !W.AV716_RE.test('qual o valor?'));
+// averbVeio716 com D1 em memória e New Corban simulado
+const db = new DatabaseSync(':memory:'); db.exec('CREATE TABLE kv (k TEXT PRIMARY KEY, v TEXT, exp INTEGER)');
+const DB = { prepare: q => { const st = db.prepare(q); const w = (...a) => ({ first: async () => st.get(...a) || null, all: async () => ({ results: st.all(...a) }), run: async () => st.run(...a) }); return Object.assign(w(), { bind: (...a) => w(...a) }); } };
+const ag = Date.now(); db.prepare('INSERT INTO kv VALUES (?,?,?)').run('desbF_5562900000001', JSON.stringify({ id: 111, num: '980000001', bn: 'C6' }), ag + 864e5);
+db.prepare('INSERT INTO kv VALUES (?,?,?)').run('rad_222', JSON.stringify({ fone: '5562900000002', t0: ag }), ag + 864e5);
+const prop = { 111: { bank: 'Banco C6', st: 'AVERBE JA', num: '980000001', nome: 'MARIA TESTE' }, 222: { bank: 'QUALIBANK', st: 'Aguardando Averbação', num: 'QUA0000001', nome: 'JOAO TESTE' } };
+globalThis.fetch = async u => { const id = String(u).match(/proposals\/(\d+)/)?.[1]; const p = prop[id]; return { ok: !!p, status: p ? 200 : 404, json: async () => p ? { data: { proposal: { bank: { name: p.bank } }, bank_reference: { bank_status_description: p.st, proposal_number: p.num }, customer: { name: p.nome } } } : {} }; };
+const env = { DB, NC_TOKEN: 'x' };
+const a1 = await W.averbVeio716(env, '5562900000001', 'já desbloqueei');
+const ord = JSON.parse(db.prepare("SELECT v FROM kv WHERE k='averb_ord'").get()?.v || '[]');
+T('C6: ordem para o robô', ord.length === 1 && ord[0].nome === 'MARIA TESTE' && ord[0].max === 20 && ord[0].cada === 120000 && ord[0].banco === 'C6', ord);
+T('C6: recado ao agente', /ROBÔ clicar no AVERBE JÁ/.test(a1), a1);
+T('não repete em 6 h', (await W.averbVeio716(env, '5562900000001', 'pronto')) === '');
+const a2 = await W.averbVeio716(env, '5562900000002', 'consegui, segue o print');
+T('Quali: tarefa de averbar ao agente', /NOVA TENTATIVA DE AVERBAÇÃO/.test(a2), a2);
+T('sem proposta no radar → nada', (await W.averbVeio716(env, '5562900000009', 'já desbloqueei')) === '');
+T('frase sem relação → nada', (await W.averbVeio716(env, '5562900000001', 'qual o valor?')) === '');
+T('AVERB_AUTO=0 desliga', (await W.averbVeio716(Object.assign({}, env, { AVERB_AUTO: '0' }), '5562900000001', 'já desbloqueei')) === '');
+console.log('B716: ' + ok + ' certos · ' + er + ' errados');
