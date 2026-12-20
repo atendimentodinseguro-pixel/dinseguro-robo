@@ -1373,3 +1373,5 @@ Este chat ficou sem token e sem o Chrome. Tudo abaixo JÁ ESTÁ NO AR (conferido
   - Defeito achado: a Compra da COMPRA - PUBLICO ABERTO (B651) nunca saiu desde 17/12 — a ficha de uma proposta no New Corban não traz o campo stage. Corrigido; e a Compra da campanha agora também sai pelo fluxo da nuvem na assinatura (não depende do New Corban). CAMP_F2 = 0 desliga.
   - Margem frustrada (B700) não recebe a Compra da campanha.
   - Atrasados da campanha mandados pela fila capi_fila: Leads de 3 clientes que tinham margem abaixo de R$ 100 e a Compra (70% da comissão) do único assinado que vale. Cliente com margem frustrada ficou de fora.
+
+- 20/12 13h45 — B718: régua da portabilidade não mandava o Dia 0 para proposta sem conversa do Zap gravada (62 falhas "página de erro" hoje). Agora acha a conversa pelo telefone e usa o departamento dela; sem conversa no Zap → registra "sem conversa" e não tenta. RPT_SID = 0 desliga. Também: robô parado de 19/12 ~19:54 a 20/12 12:10 (Chrome do atendimento sem as abas); o Claude tinha conectado no Chrome do Rômulo — o certo é o "Browser 2" (Chrome da Dinseguro).
