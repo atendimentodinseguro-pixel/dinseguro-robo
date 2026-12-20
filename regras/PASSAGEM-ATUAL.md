@@ -1367,3 +1367,9 @@ Este chat ficou sem token e sem o Chrome. Tudo abaixo JÁ ESTÁ NO AR (conferido
 - 19/12 14:5x **B710**: pedido de extrato repetido para quem já tinha mandado — a busca do extrato olhava a conversa guardada e não a atual do Zap; e um extrato velho mandado depois do bom passava a valer. Corrigido.
 - 19/12 16:3x **B711**: documento com 4 fotos (frente e verso no plástico + refeitos fora) travava o anexo do C6 (12 avisos). Agora vale a última rajada de 2; ambíguo → agente escolhe pelos ids. O caso do C6 de 19/12 foi destravado à mão (arquivos escolhidos) e o robô vai anexar.
 - 19/12 17:4x **B712** rodapé com link de volta (links oficiais wa.me/message do 0800 191: DES, ANU, ASS) nas mensagens do WhatsApp Web + reconhecimento do código no Zap (etiqueta 00 W, passo a passo, agente).
+
+- 20/12 07h — B715 CONVERSÕES DA META (pergunta do Rômulo 19/12 20:54 "o reconhecimento de conversão está correto?"; regra dele 20/12 07:36/07:39 "reconhecimento acima de 100 é de campanha específica, tanto para lead quanto para compra… hoje todas têm a regra do 100 menos a de público aberto"):
+  - Mínimo de R$ 100 (Lead e Compra) vale para todas as campanhas, MENOS a "COMPRA - PUBLICO ABERTO" (lista meta_camp, campo min = 0): nela, margem acima de zero já dá Lead. O mínimo de cada campanha fica no campo min da lista meta_camp (muda sem publicar). CAMP_MIN = 0 volta o mínimo para todas.
+  - Defeito achado: a Compra da COMPRA - PUBLICO ABERTO (B651) nunca saiu desde 17/12 — a ficha de uma proposta no New Corban não traz o campo stage. Corrigido; e a Compra da campanha agora também sai pelo fluxo da nuvem na assinatura (não depende do New Corban). CAMP_F2 = 0 desliga.
+  - Margem frustrada (B700) não recebe a Compra da campanha.
+  - Atrasados da campanha mandados pela fila capi_fila: Leads de 3 clientes que tinham margem abaixo de R$ 100 e a Compra (70% da comissão) do único assinado que vale. Cliente com margem frustrada ficou de fora.
