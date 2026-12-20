@@ -240,3 +240,11 @@
   - Por enquanto vai pelo WhatsApp Web; a Stefany vai criar um template oficial da Meta para esses casos (sai até com o computador desligado) — quando existir, trocar.
   - Banco liberou antes da data (AVERBE JÁ / bloqueado na concessão / aguarda averbação, até 3 dias antes de DDB + 91) → entra no mesmo dia. D91_CEDO = 0 desliga.
   - Cliente que recebeu o desbloqueio diz que desbloqueou ou manda print: C6 em AVERBE JÁ → o robô clica no AVERBE JÁ de 2 em 2 min, no máximo 20 vezes; saiu do AVERBE JÁ → chama o agente para avisar o cliente e seguir a fase; 20 sem averbar → agente pede print/extrato e avisa a Stefany. Qualibank em aguardando averbação → o agente faz a Nova tentativa de averbação no mesmo ritmo (cada tentativa gasta ficha). FACTA averba sozinha (~6h). Desligar: AVERB_AUTO = 0 (nuvem) · GM v1752_off (robô).
+
+- B719 + robô 17.54 (Stefany 20/12 13:54–14:02): VIDEOCHAMADA DO QUALI (depois da anuência)
+  - Proposta do Quali em "Aguardando Aprovação - Pós-venda" (observação "enviada para auditoria NuVidio") e o banco não escreveu o link → a nuvem pede ao robô (aba do Quali) para ler o Link do Convite em Visualizar → Auditoria; o link volta para a nuvem.
+  - O link só sai de SEGUNDA A SEXTA, das 9h às 18h (horário do atendimento por vídeo do banco — Stefany vai confirmar o horário exato); fora disso espera a próxima janela.
+  - Janela do Zap aberta → texto do vídeo (com a linha "⏰ O atendimento por vídeo do banco funciona de segunda a sexta, das 9h às 18h"). Janela fechada → WhatsApp Web com o rodapé "_Precisa de atendimento?_ 👇" + link VID (wa.me/message/PTMJX3G5BA6NK1, código VID). 10 min sem resposta → pergunta se conseguiu.
+  - Cliente que chega pelo link VID → etiqueta 00 W + agente ajuda com a videochamada.
+  - Rodapé de TODAS as cobranças do WhatsApp Web mudou para "_Precisa de atendimento?_ 👇" + link (sem "clique no link").
+  - Desligar: VID_QUALI = 0 (leitura pelo robô) · VID_HORA = 0 (trava de horário) · GM v1754_off = 1 (robô).
