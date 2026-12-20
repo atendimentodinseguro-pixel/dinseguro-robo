@@ -248,3 +248,4 @@
   - Cliente que chega pelo link VID → etiqueta 00 W + agente ajuda com a videochamada.
   - Rodapé de TODAS as cobranças do WhatsApp Web mudou para "_Precisa de atendimento?_ 👇" + link (sem "clique no link").
   - Desligar: VID_QUALI = 0 (leitura pelo robô) · VID_HORA = 0 (trava de horário) · GM v1754_off = 1 (robô).
+- B720 (20/12): cliente do vídeo sem conversa no Zap (antigo Botmaker) recebe o link pela fila do WhatsApp Web, com o rodapé VID. VID_SEMZAP_WA = 0 desliga.
