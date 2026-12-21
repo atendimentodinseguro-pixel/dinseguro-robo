@@ -295,3 +295,4 @@ Chaves de desligar (nuvem): `ZEL_PAG=0`, `ZEL_D01CONF=0`, `ZEL_LINKNC=0`. Contad
 - O resgate existe desde 16/12 (B615): 5 min parado no bot sem escolher → a nuvem pede o CPF. Ele estava sendo pulado porque a resposta automática da própria nuvem ("Oi! Recebi sua mensagem… já te respondo") contava como "a Dinseguro já falou" (trava B647). Em 3 h: 1 pedido feito, 322 pulados.
 - Agora a resposta automática não conta. Atendente, agente ou mensagem de verdade da nuvem continuam travando o pedido de CPF. `B733 = 0` volta ao antigo. Teste: `testes/teste_nuvem_b733.mjs`.
 - Na publicação: os parados de hoje (até 3 h) voltaram para a fila do resgate uma vez.
+- B735 (21/12 17:00): o DISPARO (template da campanha) também não conta como "a Dinseguro já falou" no resgate B615 — quase todos os parados de hoje vieram de quem tocou "Clique Aqui" no disparo. E cada pulo do resgate agora grava o motivo no log `bot5` (p1…p8), para achar o próximo erro rápido. `B735 = 0` volta.
