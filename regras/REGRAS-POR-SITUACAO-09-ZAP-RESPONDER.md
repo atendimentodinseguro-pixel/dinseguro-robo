@@ -306,3 +306,4 @@ Chaves de desligar (nuvem): `ZEL_PAG=0`, `ZEL_D01CONF=0`, `ZEL_LINKNC=0`. Contad
 - Causa: a nuvem gravava o nome e guardava "já estava" por 30 dias. O Zap volta o nome do perfil, e ela não conferia mais.
 - Agora, na SIMULAÇÃO, a nuvem grava no contato do Zap o NOME OFICIAL da ficha e os campos CPF/Benefício/Margem (com data)/Idade/DDB. A memória do nome caiu para 30 min.
 - `B740 = 0` volta.
+- B741 (21/12 18:15): campos novos no contato do Zap (Valor, Parcela, Proposta, Espécie, Situação, Objeção, Objetivo). A nuvem preenche na simulação e no link. O agente grava objeção/objetivo/situação com `PEDIDO À NUVEM: CADASTRO objecao=… ; objetivo=…`. Nunca apaga campo existente. `B741 = 0` desliga. Teste: `testes/teste_nuvem_b741.mjs`.
