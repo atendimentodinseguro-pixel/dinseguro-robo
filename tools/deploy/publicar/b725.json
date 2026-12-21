@@ -1,0 +1,14 @@
+[
+[
+"const lib = numL2(P.libReal || P.lib) || (typeof P.lib === 'number' ? P.lib : 0); if (!(lib > 0)) return null; const pz = +P.prazo || 108;",
+"const lv725 = (P.libReal != null && P.libReal !== '') ? P.libReal : P.lib; const lib = typeof lv725 === 'number' ? lv725 : (numL2(lv725) || 0); if (!(lib > 0)) return null; const pz = +P.prazo || 108;   /* B725 (Rômulo 21/12 13:05: 2 Compras de 20/12 somaram R$ 110.179,55): o valor liberado chegava como NÚMERO (1637.84) da proposta do New Corban e o numL2 lê o ponto como milhar (163784) → comissão 100× maior (R$ 155.496,67 numa proposta de R$ 16.524). Número fica número; texto ('1.637,84') segue pelo numL2 */"
+],
+[
+"const lib = numL2(P.libReal || P.lib) || (typeof P.lib === 'number' ? P.lib : 0); if (quando === 'aceite')",
+"const lv725 = (P.libReal != null && P.libReal !== '') ? P.libReal : P.lib; const lib = typeof lv725 === 'number' ? lv725 : (numL2(lv725) || 0); if (quando === 'aceite')"
+],
+[
+"const min = await capiMin715(env, fone); if (!(+valor > 0) || !(+valor >= min)) return 'abaixo de R$ ' + min;",
+"const min = await capiMin715(env, fone); if (!(+valor > 0) || !(+valor >= min)) return 'abaixo de R$ ' + min;   if (tipo !== 'lead' && String(env.META_TRAVA || '1') !== '0') { const vE = vEv != null ? +vEv : NaN; const mx = +env.META_MAX_VALOR > 0 ? +env.META_MAX_VALOR : 5000; let mot = ''; if (!(vE > 0)) mot = 'sem o valor da comissão (a Compra nunca leva o valor liberado nem o do contrato)'; else if (vE > mx) mot = 'valor R$ ' + brl2(vE) + ' acima da trava de R$ ' + brl2(mx) + ' (empréstimo de R$ ' + brl2(+valor) + ')'; if (mot) { await log(env, 'anuncio', nm4 + ' B725 TRAVA: Compra NÃO enviada à Meta — ' + mot); try { await avisaNtfy(env, 'Compra da Meta travada', '…' + nm4 + ': ' + mot); } catch (e) {} return 'travado: ' + mot; } }   /* B725 (Rômulo 21/12 13:05): a Compra leva SEMPRE a comissão (value, BRL); sem comissão não sai, e acima de R$ 5.000 (META_MAX_VALOR) não sai e vira aviso. META_TRAVA = 0 desliga a trava */"
+]
+]
