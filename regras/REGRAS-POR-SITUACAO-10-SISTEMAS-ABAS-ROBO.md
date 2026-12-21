@@ -298,3 +298,9 @@ Chaves de desligar (nuvem): `ZEL_PAG=0`, `ZEL_D01CONF=0`, `ZEL_LINKNC=0`. Contad
 - Causa 1: o botão **Aprova** da tela DOCUMENTAÇÃO é SPAN > DIV > **A** (o envio fica no link A). O robô clicava no SPAN de fora e nada acontecia. Agora clica no A.
 - Causa 2: o C6 não escreve "Anexado" na linha; o documento anexado aparece com a **caixinha de DOC IDENTIFICACAO marcada**. Agora, caixinha marcada = não anexa de novo, só clica em Aprova.
 - Desligar: GM `v1765_off = 1`. Teste: `testes/teste_robo_1765.cjs`.
+
+## Vigia das abas não reabre mais (robô 17.66, 21/12)
+- O Chrome congela aba parada; o sinal dela some e o vigia reabria a aba → aba repetida (WhatsApp Web, Quali, Daycoval, Multicorban).
+- Agora o vigia **não reabre**: mostra um aviso vermelho no canto da tela do Zap dizendo qual aba está sem sinal e há quanto tempo. O WhatsApp Web também não reabre mais o Zap.
+- Aba fechada → alguém reabre na mão. Aba aberta e congelada → é só clicar nela.
+- Desligar: GM `v1766_off = 1` (volta a reabrir). Teste: `testes/teste_robo_1766.cjs`.
