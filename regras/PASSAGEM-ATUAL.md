@@ -1388,3 +1388,8 @@ Este chat ficou sem token e sem o Chrome. Tudo abaixo JÁ ESTÁ NO AR (conferido
 ## 21/12 14:10 — B730 no ar (OK da Stefany 14:07)
 - Cliente com 2+ conversas abertas no Zap: nvConv devolve a conversa onde o cliente escreveu por último (usa tCli722 quando existe). Caso final 6548: aviso de aprovado (PAGO C6) às 13:42 foi pelo WhatsApp Web porque a nuvem pegou a conversa em espera (sem mensagem dele). Vale para todos os avisos que acham a conversa pelo telefone. NVCONV_MELHOR = 0 volta. teste_b730 6·0.
 - Atenção: nuvem/worker.js do repositório está ATRÁS do código no ar (ex.: B722/tCli722 só existe no b722.json). Os trechos casam no ar, mas não confiar no worker.js como cópia fiel.
+
+## 21/12 14:25 — B731 no ar (OK da Stefany 14:10)
+- Radar de quem não assinou (B692/B708): a lista do New Corban não traz bank_status_description; agora a nuvem lê a proposta antes de pôr a 01 E/cobrar. Descrição pós-assinatura (saldo, ajustar refin, represada, consulta margem, averbação, pagamento, desbloqueio/anuência, assinatura OK, concluído) → barra como B708 (tira a 01 E que pôs, sem lembrete). Margem excedida/insuficiente também passa a ser vista. NASS_BANCO_ASS = 0 desliga. teste_b731 20·0.
+- Caso Sonia (19/12): a 01 E já tinha saído da conversa; o registro do radar dela está barrado pelo B708 (FACTA assinada no mesmo CPF).
+- Cuidado no push: `git push … | tail -1 && break` engole o erro de non-fast-forward; conferir o tamanho na linha "publicado".
