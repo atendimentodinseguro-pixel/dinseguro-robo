@@ -1,8 +1,41 @@
-# PASSAGEM DE ATENDIMENTO — CONTA 1 → CONTA 2 (17/12/2026, 09:30)
+# PASSAGEM DE ATENDIMENTO — CONTA 2 → CONTA 1 (21/12/2026, 19:40)
 
 Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de conta de cliente: este repositório é aberto. Os clientes em aberto, com nome e CPF, vão no texto que a Stefany cola no chat novo.
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
+
+## ⭐ TROCA 21/12/2026 19:40 — CONTA 2 → CONTA 1 (passagem semanal; Stefany 21/12 19:24)
+De 17/12 09:30 até 21/12 o projeto ficou na **conta 2**, com vários chats mexendo ao mesmo tempo (nuvem, robô do Chrome, radares, portabilidade, CLT, Meta, comissões, leads do FullConsig). As entradas abaixo desta seção são o registro de cada um; o git log é a fonte final (`git log --since=2026-12-17 --format='%ad %h %s' --date=format:'%d/%m %H:%M'`).
+
+### 1. Primeiros passos da conta 1 (nesta ordem)
+1. Ler este arquivo inteiro + `regras/REGRAS-POR-SITUACAO-00-INDICE.md` (regras até a **B753**; antes de numerar uma nova: `git log --format=%s | grep -o 'B[0-9]\{3\}' | sort -u | tail -3`).
+2. **AG_CONTA = 1** na Cloudflare (Workers → dinseguro-zap → Configurações → Variáveis): hoje está **2**. Pedir o OK da Stefany antes (é uma implantação). Com AG_CONTA = 1 o agente do Zap passa a rodar pela tarefa da conta 1 (AG_URL_1 / AG_TOKEN_1).
+3. Conferir que **B733** e **B734** estão no ar: as duas execuções da publicação (workflow publicar-nuvem, 21/12 19:50 e 19:54) terminaram com "ar igual ao enviado: false" e tamanho igual (1.908.642). As seguintes (B735–B753) saíram com sucesso. Se faltarem no ar: rodar à mão o workflow com `inputs[arquivo]=tools/deploy/publicar/b733.json` (e b734).
+4. Não confiar no `nuvem/worker.js` do repositório como cópia do ar: ele está ATRÁS (várias regras só existem nos .json de `tools/deploy/publicar/`). Todo trecho novo tem de casar no código que está no ar.
+
+### 2. Como publicar agora (mudou nesta semana)
+- **Pelo GitHub, sem computador:** criar um arquivo NOVO `tools/deploy/publicar/bNNN.json` com os trechos (old/new) e dar push no main → o workflow `publicar-nuvem` aplica no ar (tools/deploy/publicar.mjs) e confere. Alterar um .json que já existe NÃO dispara: usar `gh api repos/atendimentodinseguro-pixel/dinseguro-robo/actions/workflows/publicar-nuvem.yml/dispatches -f ref=main -f 'inputs[arquivo]=tools/deploy/publicar/bNNN.json'`. O push só olha o último commit (HEAD~1..HEAD): se o .json não for o último commit, disparar à mão. Conferir no log a linha "publicado: … ar igual ao enviado: true".
+- Variável de ambiente (ex.: AG_CONTA) continua sendo pela tela da Cloudflare (Configurações → Variáveis → implantar).
+- Tudo com teste (`nuvem/teste_*.mjs`), chave de desligar e o OK da Stefany para publicar. Registrar cada publicação NESTE arquivo.
+
+### 3. O que entrou de 17/12 a 21/12 (resumo; detalhe nas entradas abaixo e no git log)
+- **17–18/12 (nuvem):** CLT (C6 espera, margem mínima, FACTA_OFF; CLT_PRESMAT desligado = 0, porque "matrícula não encontrada" da Presença NÃO quer dizer sem carteira); DCY_GUARDA (recusa do Daycoval guardada 60 dias; agente não promete link com robô sem sinal; comando `RECUSA DAYCOVAL`); ANZR_CURA/ANZR_ACHA (anúncio no contato do Zap se autocorrige); REFIN_AVISO (refin pela API não gera aviso); FLASH_FALHA (flash não lida + empréstimo < 90 dias → não digita com a margem do FullConsig, agente pede extrato); CARD_CONTATO (card do CRM sempre com o contato); FONE_ATEND (mensagem automática só no número do ATENDIMENTO; proposta com 2+ telefones sem confirmação → não manda nada e avisa a Stefany; comando `TELEFONE CERTO <cpf> <tel>`); B687 (conta do pagamento nunca pelo New Corban — conta velha depois de AJUSTAR DADOS BANCÁRIOS); B680 resposta pronta; B690 2º benefício; B691 troca pede extrato.
+- **18–19/12 (radares, regras em `areas/radares-cobranca` do projeto):** 01 R (assinou e não desbloqueou), 01 S (falta anuência), 01 E (não assinou: no máx. 3 mensagens pelo WhatsApp Web); textos do WhatsApp Web sem pedir resposta, com vídeo e rodapé com link de volta ao 0800 191 (B712); B700 margem frustrada; B701/B708/B731 filtros do radar de não assinou.
+- **20/12:** B715 conversões da Meta (mínimo R$ 100 por campanha, menos COMPRA - PUBLICO ABERTO); B718 régua da portabilidade sem conversa no Zap; B719/B720 link da videochamada do Quali (seg–sex 9h–18h; B746 também sábado 8h–13h, nunca feriado); robô 17.53–17.56 (login sozinho do C6 com senha guardada no Tampermonkey, vigia das abas).
+- **21/12:** B721–B753 (link de vídeo do Quali; anuência da portabilidade na cobrança diária; janela de 24 h lida em várias páginas — quem tem janela aberta recebe pelo Zap, nunca pelo WhatsApp Web; agentes da nuvem abrem conforme a fila, teto 10; B690b/c 2º benefício manda a oferta e a nuvem digita a troca no benefício certo; B730 conversa certa quando há 2+ abertas; B732 troca sem link; B733–B737 resgate de quem parou no bot; B738/B739 margem negativa; B740/B741 campos do cadastro no contato do Zap; B742–B745 pós-pagamento e bônus do aumento; B747 flash que falha confere o Multicorban; B748 link aos 30 min em qualquer valor; B749–B753). Robô do Chrome **17.73** (documento do C6 e do Quali anexados pelo robô; vigia das abas avisa em vez de reabrir).
+- **Comissões:** a conta 2 cuida das tabelas do TechApi pelo repositório fechado `dinseguro-docs` (pasta comissoes/; nunca neste repositório aberto).
+
+### 4. Tarefas agendadas que FICAM na conta 2 (gastam a conta 2; não duplicar na conta 1 sem a Stefany)
+Coleta de comissões TechApi (seg–sex 7h50/11h50/17h50) · Relatórios + Remarketing + bases (diário 8h53) · Foto da saúde do Painel Dinseguro (de 2 em 2 h) · Engenheiro da nuvem por API (de 3 em 3 h + chamado por falha nova) · Ronda imediata · Agente do Zap por API 3 (este deixa de ser chamado com AG_CONTA = 1). A tarefa "Vigia das abas do robô" foi DESLIGADA em 21/12 (abria abas repetidas).
+
+### 5. Em aberto (sistema) — conferir antes de agir
+1. **AG_CONTA = 1** e **B733/B734** (passo 1).
+2. **Documento no banco:** em 18/12 a Stefany recebia o mesmo aviso "Anexar documento no banco" dezenas de vezes (uma proposta C6 chegou ao 62º aviso em 4 h, quando a regra era 1 por hora depois do 3º). O robô do C6/Quali evoluiu até a 17.73 em 21/12; conferir se o aviso repetido ainda acontece (log:aviso no KV) e se o C6 já anexa de verdade (DOC_ROBO_C6).
+3. **ANZR_ACHA:** a busca de contato da API pública do Zap (`/v2/contacts?search=` e `?phone=`) IGNORA o filtro (devolve sempre os 10 primeiros). Cliente de anúncio com conversa fechada e contato sem o 9 não ganha o anúncio sozinho → cai no aviso das 12 tentativas. Falta achar o parâmetro certo.
+4. **FONE_ATEND:** acompanhar os avisos "QUAL É O WHATSAPP DO CLIENTE?" (clientes antigos só do Botmaker com 2+ telefones caem aqui). O número certo se grava com `PEDIDO À NUVEM: TELEFONE CERTO <cpf> <tel>` ou direto no D1 (kv `atfone_<cpf>`).
+5. **Robô do Chrome sem sinal = Daycoval parado** (17/12 ficou ~6 h fora). O Chrome certo é o "Browser 2" (Dinseguro), nunca o do Rômulo.
+6. Caso do 2º benefício: a nuvem só enxerga o 2º benefício quando o FullConsig traz os dois (caso de 18/12 em que a Stefany viu 2 benefícios no INSS e a nuvem só 1).
+
 
 
 ## 18/12 13:45 — conta 2: FONE_ATEND NO AR (OK da Stefany 13:39)
