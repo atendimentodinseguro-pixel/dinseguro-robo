@@ -331,3 +331,10 @@ Chaves de desligar (nuvem): `ZEL_PAG=0`, `ZEL_D01CONF=0`, `ZEL_LINKNC=0`. Contad
 - Visto ao vivo às 15:24–15:27 (2 propostas): a DOCUMENTAÇÃO abria, ficava ~15 s parada e a aba voltava para a esteira, sem anexar e sem devolver resultado (a nuvem marcava "o robô não fez em 8 min").
 - Causa: a mesma aba tem outras rotinas (AVERBE JÁ a cada 8 s, leitura das páginas da esteira, busca de link e port) que, fora da esteira, mandam a aba de volta para ela — matando o anexo no meio.
 - Agora, enquanto o documento está em andamento (marca de até 4 min), essas rotinas esperam. GM `v1770_off = 1` volta ao antigo. Teste: `testes/teste_robo_1770.cjs`.
+
+## C6: a DOCUMENTAÇÃO abria sozinha e travava em laço (robô 17.72, 21/12)
+- Visto ao vivo às 15:52–15:55: depois de uma abertura que deu "registro sendo utilizado", o C6 guarda essa abertura pendente e REPETE no próximo Pesquisar/Atualizar — mesmo voltando à esteira pelo endereço, o aviso reaparecia em toda carga da página.
+- Quando o C6 soltava, ele abria a DOCUMENTAÇÃO da proposta antiga sem o robô pedir. O robô voltava pelo endereço (que não solta a proposta) e o C6 abria de novo — laço que segurava a proposta e congelava a aba.
+- Agora: na DOCUMENTAÇÃO sem pedido, o robô lê o nº da proposta na própria tela. Se ela está na fila de documento, termina ali (anexa/Aprova). Se não, sai pelo botão **Voltar** da tela, que solta a proposta no C6.
+- O que destrava na hora, à mão: ir para a página inicial do Autorizador e voltar pela Esteira → Aprovação/Consulta.
+- GM `v1772_off = 1` volta ao antigo. Teste: `testes/teste_robo_1772.cjs`.
