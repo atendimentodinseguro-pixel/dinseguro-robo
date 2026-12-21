@@ -1375,3 +1375,8 @@ Este chat ficou sem token e sem o Chrome. Tudo abaixo JÁ ESTÁ NO AR (conferido
   - Atrasados da campanha mandados pela fila capi_fila: Leads de 3 clientes que tinham margem abaixo de R$ 100 e a Compra (70% da comissão) do único assinado que vale. Cliente com margem frustrada ficou de fora.
 
 - 20/12 13h45 — B718: régua da portabilidade não mandava o Dia 0 para proposta sem conversa do Zap gravada (62 falhas "página de erro" hoje). Agora acha a conversa pelo telefone e usa o departamento dela; sem conversa no Zap → registra "sem conversa" e não tenta. RPT_SID = 0 desliga. Também: robô parado de 19/12 ~19:54 a 20/12 12:10 (Chrome do atendimento sem as abas); o Claude tinha conectado no Chrome do Rômulo — o certo é o "Browser 2" (Chrome da Dinseguro).
+
+## 21/12 13:45 — B690b no ar (2 benefícios, fase 2 MANDA; Stefany 13:32 "liga")
+- Conferência 21/12: 35 ofertas completas desde 18/12 13:55, 1 cliente com 2 benefícios (final 4415, 2º benefício esp. 92 com 3 trocas: R$ 1.700 + 900 + 1.300). Contadores desde 19/12: b680_link 1 · b691_pediu 4 · b700_frust 1 · b692_wa 68/67/34.
+- Agora: quando a conta do outro benefício termina (1–3 min depois da oferta completa), a nuvem manda ao cliente as opções dele como ALÉM da oferta, sem pedir SIM (o SIM da oferta completa = tudo do 1º benefício). Nota ao agente + ntfy à Stefany: digitação do 2º benefício é MANUAL (portAcao lê só o benefício principal). 8–20 h; espera até 24 h (mPend). DOIS_BEN 'anota' volta à fase 1, 0 desliga. Contador b690_mandou. teste_b690b 17·0.
+- Próximo passo possível: digitação automática do 2º benefício (portAcao com o nb do item).
