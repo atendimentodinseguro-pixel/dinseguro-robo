@@ -1,0 +1,26 @@
+[
+ [
+  "ng9, job.semC6 ? { bancos: Object.keys(PORT_BANCOS).filter(b => b !== 'C6') } : {}));",
+  "ng9, (job.semC6 || job.foraC6) ? { bancos: Object.keys(PORT_BANCOS).filter(b => b !== 'C6') } : {}));   /* B754: foraC6 = o C6 reprovou esta troca → fora do C6 de verdade (o semC6 é zerado pelo B552 quando não há limite de propostas do C6) */"
+ ],
+ [
+  "else if (D.semLinkRefaz && soC6 && reprov && !job.redo732 && !job.semC6) { job.redo732 = ag;",
+  "else if (D.semLinkRefaz && soC6 && reprov && !job.foraC6) { job.redo732 = ag; job.foraC6 = 1;"
+ ],
+ [
+  "if (b.nb) job.nb = String(b.nb); else delete job.nb; if (b.semC6) job.semC6 = 1; if (b.foneP)",
+  "if (b.nb) job.nb = String(b.nb); else delete job.nb; if (b.semC6) job.semC6 = 1; if (b.foraC6) job.foraC6 = 1; if (b.foneP)"
+ ],
+ [
+  "if (job.opsAnt.some(o => /C6/i.test(String(o.banco || ''))) || b.semC6) job.semC6 = 1;",
+  "if (job.opsAnt.some(o => /C6/i.test(String(o.banco || ''))) || b.semC6) job.semC6 = 1; if (b.foraC6) job.foraC6 = 1;"
+ ],
+ [
+  "? { semC6: 1 } : {}));   /* B732",
+  "? { semC6: 1, foraC6: 1 } : {}));   /* B732"
+ ],
+ [
+  "async function semLink732Varre(env) { if (String(env.PORT_SEMLINK_REFAZ || '1') === '0' || !env.DB) return 0; let n = 0; try {",
+  "async function semLink732Varre(env) { if (String(env.PORT_SEMLINK_REFAZ || '1') === '0' || !env.DB) return 0; let n = 0; try { const rd = ((await env.DB.prepare(\"SELECT k, v FROM kv WHERE k LIKE 'portjob:%' AND v LIKE '%\\\"redo732\\\"%' AND v LIKE '%\\\"estado\\\":\\\"digitado\\\"%' AND v NOT LIKE '%\\\"foraC6\\\"%' LIMIT 3\").all()).results) || []; const Dr = portDeps(env); for (const r of rd) { let job = null; try { job = JSON.parse(r.v); } catch (e) { continue; } if (!job || job.estado !== 'digitado' || job.foraC6 || Date.now() - (+job.tDig || 0) < 20 * 60000) continue; const kc = 'chk754:' + String(job.cpf || ''); try { if (await env.DB.prepare('SELECT 1 FROM kv WHERE k = ?1 AND (exp IS NULL OR exp > ?2)').bind(kc, Date.now()).first()) continue; await env.DB.prepare('INSERT OR REPLACE INTO kv (k, v, exp) VALUES (?1, ?2, ?3)').bind(kc, '1', Date.now() + 30 * 60000).run(); } catch (e) { continue; } try { const Dq = Object.assign({}, Dr, { notaFone: async (f, t) => { if (/REFAZENDO/.test(String(t))) await Dr.notaFone(f, t); } }); await semLink732(Dq, job, Date.now()); if (job.foraC6) { n++; await log(env, 'f2', String(job.fone || '').slice(-4) + ' B754: refeita de novo fora do C6 (o B732 tinha caído no C6 outra vez)'); } } catch (e) {} } } catch (e) {}   /* B754: as refeitas do B732 que caíram de novo no C6 (o semC6 era zerado) e o C6 reprovou → refaz fora do C6 de verdade, sem esperar 6 h */\n  try {"
+ ]
+]
