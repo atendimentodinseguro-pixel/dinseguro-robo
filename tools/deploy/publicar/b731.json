@@ -1,0 +1,10 @@
+[
+ [
+  "function nassBarra708(x, P, c) {",
+  "/* B731 (Stefany 21/12 14:10 'sim', caso Sonia de 19/12: as trocas do C6 já estavam assinadas no banco — 'AG SALDO', 'AJUSTAR REFIN' — mas o New Corban seguia em 'aguardando formalização', e o radar punha a 01 E 'não assinou'): a LISTA do New Corban não traz a descrição do status do banco, então a nuvem lê a proposta antes de marcar/cobrar. Descrição que só aparece DEPOIS da assinatura (saldo da portabilidade, ajuste do refin, represada, consulta de margem, averbação, pagamento, desbloqueio/anuência, assinatura OK, concluído) → não é 'não assinou': não põe a 01 E, tira a que pôs e não manda lembrete. A mesma leitura passa a valer para margem excedida/insuficiente (a regra do B708 olhava um campo que a lista não traz). NASS_BANCO_ASS = 0 desliga */\nconst NASS_ASS_RE = /S(A)?LDO|AJUSTAR REFIN|REPRESAD|CONSULTA MARGEM|AVERB|INTEGRAD|\\bPAGO\\b|PAGAMENTO|DESBLOQ|ANU[EÊ]NCIA|ASSINATURA( DIGITAL)? OK|CONCLU[IÍ]D|FORMALIZAD/i, NASS_NAO_ASS_RE = /AGUARDA FORM|FORM DIG|PENDENTE FORM|AG(UARDA)? ASSINATURA|SEM ASSINATURA/i;\nfunction nassAssDesc731(ds) { const d = String(ds || '').trim(); if (!d) return ''; if (/SEM MARGEM|EXCEDID|INSUFIC|EXPIRAD|INCONSIST|REPROV|RECUS|CANCEL/i.test(d)) return 'banco: ' + d.slice(0, 60); if (NASS_ASS_RE.test(d) && !NASS_NAO_ASS_RE.test(d)) return 'o banco já mostra a proposta ASSINADA (' + d.slice(0, 40) + ')'; return ''; }\nasync function nassBancoAss731(env, id) { if (String(env.NASS_BANCO_ASS || '1') === '0') return ''; try { const dt = await ncReq2(env, 'GET', '/proposals/' + id); const dd = (dt && dt.data) || dt || {}; return nassAssDesc731(((dd.bank_reference || {}).bank_status_description) || ''); } catch (e) { return ''; } }\nfunction nassBarra708(x, P, c) {"
+ ],
+ [
+  "const b708 = nassBarra708(x, P708, c708); if (b708) {",
+  "let b708 = nassBarra708(x, P708, c708); if (!b708) { nD++; b708 = await nassBancoAss731(env, id); }   /* B731 */ if (b708) {"
+ ]
+]
