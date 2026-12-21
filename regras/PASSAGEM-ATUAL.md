@@ -51,7 +51,7 @@ Remarketing, bases de disparo/ligação/Meta Ads e arquivo de disparo sob pedido
 
 
 
-### 6. Meta Ads + listas de leads do FullConsig (chat da Meta/leads da conta 2, 19–21/12; pedidos do Rômulo)
+### 7. Meta Ads + listas de leads do FullConsig (chat da Meta/leads da conta 2, 19–21/12; pedidos do Rômulo)
 Regras completas: `claude/ROBO-LEADS-FULLCONSIG.md` no projeto da conta 2 (copiar para o projeto da conta 1 se não estiver lá).
 - **Listas FC 19-12:** 8 campanhas do FullConsig geradas e baixadas até zerar (1,78 milhão de leads dentro da regra, 127 arquivos), separadas por faixa de idade (30–39, 40–49, 50–59, 60–64, 65+; a 20–29 existe mas não foi usada) em público de telefone e de e-mail. Pastas no OneDrive do Rômulo (`Campanhas INSS\Campanhas organizadas Claude`). Piloto e organizador em `_robo\` dessa pasta. O Chrome do FullConsig é o do Rômulo ("Browser 1", 8447a326…), NUNCA o do atendimento.
 - **Entrante roda toda semana:** a próxima começa na DIB **01/12/2026** (primeiro dia em que o volume caiu) até o dia da geração; ler a DIB real no arquivo e pôr no nome.
