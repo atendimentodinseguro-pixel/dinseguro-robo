@@ -83,3 +83,5 @@
 ## Extrato já mandado não se pede de novo — B710 (Stefany 19/12 14:32)
 - Antes de pedir o extrato, a nuvem procura o PDF também na conversa ATUAL do Zap do telefone (não só na conversa guardada, que pode ser antiga ou do Botmaker). Chave EXT_ZAPATUAL.
 - Se o último PDF do cliente é extrato ANTIGO mas um anterior (de hoje) vale, usa o anterior.
+
+[B747] ⛔ MARGEM QUE NÃO EXISTE (Rômulo 21/12 18:43): a regra "nunca fez empréstimo e margem baixa = R$ 567,35" só vale quando NINGUÉM mostra contrato. (1) Se o Multicorban (consulta normal) mostra contrato, a regra dos R$ 567,35 não vale e fica a margem menor. (2) Flash não lida 2 vezes → a nuvem faz a consulta normal do Multicorban: margem menor que a parcela → NÃO digita, CASO DE DECISÃO (troca/portabilidade/aumento ou sem margem); margem confirmada → digita. (3) Nada confirmou e a margem era a suposta de R$ 567,35 → NÃO digita; agente pede o extrato de empréstimo. `B747 = 0` volta ao antigo.
