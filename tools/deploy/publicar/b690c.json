@@ -1,0 +1,42 @@
+[
+ [
+  "return R; } f = await portCipTira(D, cpf, f, R);   /* B597 */\n  const nasc = (String(f.nascimento || '').match(/(\\d{2})\\/(\\d{2})\\/(\\d{4})/) || []); const F = { cpf, nome: f.nome || '', nasc:",
+  "return R; } if (opts.nb) { const nbK = x => String(x || '').replace(/\\D/g, '').replace(/^0+/, ''); const nb9 = nbK(opts.nb); if (nb9 && nbK(f.beneficio) !== nb9) { const o9 = (f.outrosF || []).find(b => nbK(b && b.beneficio) === nb9); if (!o9) { R.motivo = 'o benefício ' + nb9 + ' não está na ficha do FullConsig deste CPF'; return R; } const f9 = Object.assign({}, f); for (const [k9, v9] of Object.entries(o9)) if (v9 !== undefined && v9 !== null && v9 !== '' && k9 !== 'outrosF' && k9 !== 'outros') f9[k9] = v9; if (!(o9.conta && o9.conta.completa)) f9.conta = f.conta; f9.outrosF = []; f9.outros = []; f = f9; R.nb2 = nb9; } }   /* B690c: troca do 2º benefício (job.nb) — a ficha passa a ser a do benefício escolhido, com os dados pessoais e o endereço da ficha principal */ f = await portCipTira(D, cpf, f, R);   /* B597 */\n  const nasc = (String(f.nascimento || '').match(/(\\d{2})\\/(\\d{2})\\/(\\d{4})/) || []); const F = { cpf, nome: f.nome || '', nasc:"
+ ],
+ [
+  "so: Array.isArray(job.so) ? job.so : null, fone: job.fone || null }, ng9,",
+  "so: Array.isArray(job.so) ? job.so : null, fone: job.fone || null }, job.nb ? { nb: job.nb } : {}, ng9,"
+ ],
+ [
+  "if (Array.isArray(b.contratos) && b.contratos.length) job.so = b.contratos.map(String).slice(0, 8); if (b.semC6) job.semC6 = 1;",
+  "if (Array.isArray(b.contratos) && b.contratos.length) job.so = b.contratos.map(String).slice(0, 8); if (b.nb) job.nb = String(b.nb); else delete job.nb; if (b.semC6) job.semC6 = 1;"
+ ],
+ [
+  "job.so = (Array.isArray(b.contratos) ? b.contratos : []).map(String).slice(0, 8); if (!job.so.length) return { ok: false, motivo: 'sem contratos novos' };",
+  "job.so = (Array.isArray(b.contratos) ? b.contratos : []).map(String).slice(0, 8); if (!job.so.length) return { ok: false, motivo: 'sem contratos novos' }; if (b.nb) job.nb = String(b.nb); else delete job.nb;"
+ ],
+ [
+  "const amp = !!(pj && pj.fone && !/^(novo|previa|sem_previa|fim|erro|cancelado|recusou)$/.test(est)); const D = portDeps(env); const r9 = await portAcao(D, { acao: amp ? 'amplia' : 'aceitou', cpf, fone: P.fEnvio || P.fone, foneP: P.fone, nome: P.nm || P.nome, contratos: cs, aceite: String(porque || 'TROCA').slice(0, 40) });",
+  "let nb690 = '', cs690 = cs; try { const r690 = await env.DB.prepare('SELECT v FROM kv WHERE k = ?1').bind('b690:' + String(P.fone || fone)).first(); const o690 = r690 && r690.v ? JSON.parse(r690.v) : null; const mapa = {}; for (const x of ((o690 && o690.res) || [])) for (const y of (x.itens || [])) if (y.contrato) mapa[String(y.contrato)] = String(x.nb); const d690 = cs.filter(c => mapa[c]); if (d690.length) { nb690 = mapa[d690[0]]; cs690 = d690.filter(c => mapa[c] === nb690); } } catch (e) {}   /* B690c: contrato do OUTRO benefício (oferta B690) → a troca digita no benefício dele; uma ordem = um benefício (os do principal vão numa ordem TROCA separada) */\n  const amp = !!(pj && pj.fone && !/^(novo|previa|sem_previa|fim|erro|cancelado|recusou)$/.test(est)); const D = portDeps(env); const r9 = await portAcao(D, Object.assign({ acao: amp ? 'amplia' : 'aceitou', cpf, fone: P.fEnvio || P.fone, foneP: P.fone, nome: P.nm || P.nome, contratos: cs690, aceite: String(porque || 'TROCA').slice(0, 40) }, nb690 ? { nb: nb690 } : {}));"
+ ],
+ [
+  "  if (h < 8 || h >= 20 || P.oferta.ofPend) { o.mPend = 1; o.mNao = h < 8 || h >= 20 ? 'fora do horário (8–20 h)' : 'a oferta completa ainda não terminou de sair'; return true; }",
+  "  if (P.oferta.ofPend) { o.mPend = 1; o.mNao = 'a oferta completa ainda não terminou de sair'; return true; }   /* B690c (Stefany 21/12 13:53 'por que só de 8 às 20? nosso fluxo é 24 horas'): sai junto com a oferta completa, a qualquer hora */"
+ ],
+ [
+  "const h = new Date(ag - 3 * 3600000).getUTCHours(); let P = null;",
+  "let P = null;"
+ ],
+ [
+  "'. Se o cliente quiser incluir: confirmar quais e avisar a Stefany para digitar (a nuvem ainda NÃO digita sozinha o 2º benefício). O SIM/números da oferta completa continuam valendo só para o 1º benefício.'",
+  "'. Se o cliente quiser incluir: PEDIDO À NUVEM: TROCA ' + (o.res || []).map(x => (x.itens || []).filter(y => y.tipo === 'port' && y.contrato).map(y => y.contrato).join(' ')).filter(Boolean).join(' ') + ' (só os contratos que ele quiser) — a nuvem digita no benefício certo, pela API, com extrato, link e toques como qualquer troca. Uma ordem TROCA por benefício. O SIM/números da oferta completa continuam valendo só para o 1º benefício.'"
+ ],
+ [
+  "' (a partir de R$ ' + brl2(tot) + '). Se ele quiser, a digitação desse benefício é manual.'",
+  "' (a partir de R$ ' + brl2(tot) + '). Se ele quiser, o agente pede TROCA e a nuvem digita no benefício certo.'"
+ ],
+ [
+  "Deixa nota para o agente e avisa a Stefany: a digitação do 2º benefício ainda é feita por gente (a troca automática lê só o benefício principal). Só das 8 h às 20 h, com a oferta completa já entregue; fora disso espera até 24 h.",
+  "Deixa nota para o agente (ordem TROCA com os contratos) e avisa a Stefany; a troca do 2º benefício é digitada pela nuvem no benefício certo (B690c). A qualquer hora, assim que a oferta completa terminou de sair; espera até 24 h."
+ ]
+]
