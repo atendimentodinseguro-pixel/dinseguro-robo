@@ -296,3 +296,7 @@ Chaves de desligar (nuvem): `ZEL_PAG=0`, `ZEL_D01CONF=0`, `ZEL_LINKNC=0`. Contad
 - Agora a resposta automática não conta. Atendente, agente ou mensagem de verdade da nuvem continuam travando o pedido de CPF. `B733 = 0` volta ao antigo. Teste: `testes/teste_nuvem_b733.mjs`.
 - Na publicação: os parados de hoje (até 3 h) voltaram para a fila do resgate uma vez.
 - B735 (21/12 17:00): o DISPARO (template da campanha) também não conta como "a Dinseguro já falou" no resgate B615 — quase todos os parados de hoje vieram de quem tocou "Clique Aqui" no disparo. E cada pulo do resgate agora grava o motivo no log `bot5` (p1…p8), para achar o próximo erro rápido. `B735 = 0` volta.
+- B737 (21/12 17:20, Rômulo "resolva tudo"):
+  - (1) A API do Zap devolve 'online' para a conversa que está no bot. A trava B647 só aceitava 'bot', então os parados no menu (casos finais 2759 e 0867 das fotos) eram pulados como "fora do bot". Agora 'online' vale como bot.
+  - (2) Cliente que parou justamente no pedido de CPF do bot: 30 min depois, das 8h às 21h, a nuvem manda 1 lembrete com o texto padrão do pedido de CPF, sem nome ("Para eu consultar o valor liberado no seu benefício, me envie por favor o seu *CPF*…"). A trava de mensagem repetida no dia impede que saia duas vezes.
+  - `B737 = 0` volta ao antigo. Teste: `testes/teste_nuvem_b737.mjs`.
