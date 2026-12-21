@@ -331,3 +331,10 @@
 - Agora, antes de digitar (aceite ou 30 min), se a consulta da troca achou margem negativa, a nuvem NÃO digita e chama o agente (CASO DE DECISÃO: explicar com cuidado, ver troca/portabilidade e aumento; sem o sem margem padrão).
 - `B738 = 0` volta. Teste: `testes/teste_nuvem_b738.mjs`.
 - Falta ainda: a simulação de empréstimo novo nem deveria ter saído com margem negativa. Ver de onde vem a margem do FullConsig quando ela diverge do Multicorban.
+
+## Margem negativa na consulta → nada de simulação de empréstimo novo (B739, 21/12)
+- Regra do Rômulo (21/12 17:54): "para ver se dá aumento tem que pedir extrato para ver se tá negativo · troca não encaixa pela quantidade de pagas".
+- Quando a consulta (prévia da troca/extrato) acha MARGEM NEGATIVA, a simulação de empréstimo novo NÃO sai, mesmo que o FullConsig mostre margem (pode estar velho, sem o último contrato).
+  - Tem troca que cabe (a prévia já confere parcelas pagas, dias de contrato e o negativo) → vai só a troca.
+  - Não tem troca → oferta do AUMENTO, que com margem negativa PEDE O EXTRATO para conferir se o aumento cobre o negativo. Se o aumento não entrar → agente (CASO DE DECISÃO: pedir o extrato, explicar com cuidado). Nunca o sem margem padrão nem fechar.
+- `B739 = 0` volta. Teste: `testes/teste_nuvem_b739.mjs`. Junto com o B738 (não digita se achar o negativo depois).
