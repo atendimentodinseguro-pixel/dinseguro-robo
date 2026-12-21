@@ -20,7 +20,7 @@
   "  return { semLinkRefaz: String(env.PORT_SEMLINK_REFAZ || '1') !== '0', notaFone: async (fone, tx) => { const f9 = f13(fone); const c = await nvConv(env, f9); if (c && c._id) await nvNota(env, { fone: f9, fEnvio: f9, conv: String(c._id), sid: zrSidDe(c) }, tx); },   /* B732 */ c6RefinApi: String(env.PORT_C6_REFIN_API || '1') !== '0',"
  ],
  [
-  "if (typeof b690Varre === 'function') ctx.waitUntil(b690Varre(env).catch(() => {}));   /* B690 */",
-  "if (typeof b690Varre === 'function') ctx.waitUntil(b690Varre(env).catch(() => {}));   /* B690 */ if (typeof semLink732Varre === 'function') ctx.waitUntil(semLink732Varre(env).catch(() => {}));   /* B732 */"
+  "ctx.waitUntil(b690Varre(env).catch(() => {}));",
+  "ctx.waitUntil(b690Varre(env).catch(() => {})); if (typeof semLink732Varre === 'function') ctx.waitUntil(semLink732Varre(env).catch(() => {}));   /* B732 */"
  ]
 ]
