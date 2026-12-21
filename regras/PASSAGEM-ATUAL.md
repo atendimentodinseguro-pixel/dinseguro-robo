@@ -35,6 +35,7 @@ Coleta de comissões TechApi (seg–sex 7h50/11h50/17h50) · Relatórios + Remar
 4. **FONE_ATEND:** acompanhar os avisos "QUAL É O WHATSAPP DO CLIENTE?" (clientes antigos só do Botmaker com 2+ telefones caem aqui). O número certo se grava com `PEDIDO À NUVEM: TELEFONE CERTO <cpf> <tel>` ou direto no D1 (kv `atfone_<cpf>`).
 5. **Robô do Chrome sem sinal = Daycoval parado** (17/12 ficou ~6 h fora). O Chrome certo é o "Browser 2" (Dinseguro), nunca o do Rômulo.
 6. Caso do 2º benefício: a nuvem só enxerga o 2º benefício quando o FullConsig traz os dois (caso de 18/12 em que a Stefany viu 2 benefícios no INSS e a nuvem só 1).
+7. **Comissões (TechApi):** a última coleta gravada no `dinseguro-docs` é de **18/12 17:52–18:02**. As 3 rodadas automáticas de 21/12 (7h50, 11h50, 17h50) terminaram como "sucesso", mas não baixaram nenhum CSV, provavelmente porque o Chrome do atendimento ou o computador estava sem conexão na hora. A conta 2 confere amanhã às 7h50. A tarefa e o roteiro continuam na conta 2 (`comissoes/COMO-RODAR-NO-CLAUDE-2.md` no repositório fechado). A conta 1 responde pergunta de comissão SÓ pelos arquivos `comissoes/` e não cria coleta própria.
 
 
 
