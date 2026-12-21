@@ -228,6 +228,7 @@
   - DES (desbloqueio): wa.me/message/NH5SH3NFSWWGG1 — "Olá! Quero ajuda para desbloquear meu benefício (código DES)"
   - ANU (anuência): wa.me/message/OWLPPYUZ4FJRN1 — "Olá! Quero ajuda para confirmar a autorização no Meu INSS (código ANU)"
   - ASS (assinatura): wa.me/message/YRZ55CIZHAL4H1 — "Olá! Quero ajuda para assinar minha proposta (código ASS)"
+  - VID (videochamada do Quali, B719): wa.me/message/PTMJX3G5BA6NK1 — "Olá! Quero ajuda com a videochamada do banco (código VID)"
 - Mesmos links podem ir no rodapé da linha de disparo (01 R → DES, 01 S → ANU, 01 E → ASS).
 - Chegou o código no Zap → etiqueta "00 W - Veio do link"; DES/ANU: a nuvem manda o passo a passo com o vídeo em tela na hora; ASS: o agente reenvia o link da proposta mais nova (com os filtros do B708). O agente é sempre chamado com o contexto. Chaves WA_RODAPE e WLINK.
 
