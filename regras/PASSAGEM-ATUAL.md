@@ -1380,3 +1380,7 @@ Este chat ficou sem token e sem o Chrome. Tudo abaixo JÁ ESTÁ NO AR (conferido
 - Conferência 21/12: 35 ofertas completas desde 18/12 13:55, 1 cliente com 2 benefícios (final 4415, 2º benefício esp. 92 com 3 trocas: R$ 1.700 + 900 + 1.300). Contadores desde 19/12: b680_link 1 · b691_pediu 4 · b700_frust 1 · b692_wa 68/67/34.
 - Agora: quando a conta do outro benefício termina (1–3 min depois da oferta completa), a nuvem manda ao cliente as opções dele como ALÉM da oferta, sem pedir SIM (o SIM da oferta completa = tudo do 1º benefício). Nota ao agente + ntfy à Stefany: digitação do 2º benefício é MANUAL (portAcao lê só o benefício principal). 8–20 h; espera até 24 h (mPend). DOIS_BEN 'anota' volta à fase 1, 0 desliga. Contador b690_mandou. teste_b690b 17·0.
 - Próximo passo possível: digitação automática do 2º benefício (portAcao com o nb do item).
+
+## 21/12 14:05 — B690c no ar (OK da Stefany 14:01)
+- A oferta do 2º benefício sai a qualquer hora (sem o limite 8–20 h; Stefany: "nosso fluxo é 24 horas").
+- Troca do 2º benefício digitada pela NUVEM: a nota do B690 traz "PEDIDO À NUVEM: TROCA <contratos>"; troca644 acha o benefício do contrato no registro b690:<fone> e manda nb ao portAcao (aceitou/amplia guardam job.nb); portSimula troca a ficha pela do benefício nb (outrosF), com nome/endereço/conta da principal. Uma ordem TROCA por benefício (o portjob é um por CPF). Renovação (refin) do 2º benefício ainda segue o caminho normal. teste_b690c 14·0.
