@@ -245,3 +245,5 @@ Valor do bônus = o da Qualibank na simulação; régua do aumento de sempre (B5
 - quem tem margem não recebe os toques do sem margem, que encerram a conversa.
 
 A nuvem não faz o pedido quando o cliente está fora da régua, quando o banco não deu oferta ou quando o aumento já foi oferecido nos últimos 30 dias. Chave: AG_AUMOF.
+
+[B748] ⭐ 30 MIN SEM RESPOSTA → LINK EM QUALQUER VALOR (Rômulo 21/12 18:54, cliente de R$ 3.164,94 ficou sem link): a regra antiga 7.67 ("abaixo de R$ 5.000 não digita sem confirmação") está REVOGADA. Simulação enviada e 30 min sem resposta (das 8h às 21h) → a nuvem digita e manda o link, seja qual for o valor. Continua valendo: cliente respondeu → agente; oferta de quem não tem margem → espera a escolha. `F2_MIN30` = piso em R$ se um dia quiserem de volta; `B748 = 0` volta aos R$ 5 mil.
