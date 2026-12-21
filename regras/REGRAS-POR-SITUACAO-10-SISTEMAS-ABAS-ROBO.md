@@ -316,3 +316,8 @@ Chaves de desligar (nuvem): `ZEL_PAG=0`, `ZEL_D01CONF=0`, `ZEL_LINKNC=0`. Contad
   3. clica em **Entrar**.
 - Entrar 1 vez a cada 30 min (senha errada não insiste). Não entrou → alguém entra na mão.
 - Desligar: GM `v1767_off = 1`. Teste: `testes/teste_robo_1767.cjs`.
+
+## C6: abria a DOCUMENTAÇÃO e voltava sem anexar (robô 17.68, 21/12)
+- Visto ao vivo: o robô clicava na atividade, a página trocava para a DOCUMENTAÇÃO e em 6 s voltava para a esteira, sem anexar.
+- Causa: a página nova procurava o pedido só pelo id; se a nuvem tinha reenviado o mesmo pedido (id novo) ou a proposta estava pausada, não achava e voltava.
+- Agora acha pelo id ou pelo número da proposta (mesmo pausada) e não espera os 2 min de mexida humana. GM `v1768_off = 1` volta ao antigo. Teste: `testes/teste_robo_1768.cjs`.
