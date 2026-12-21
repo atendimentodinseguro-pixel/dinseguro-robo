@@ -338,3 +338,9 @@ Chaves de desligar (nuvem): `ZEL_PAG=0`, `ZEL_D01CONF=0`, `ZEL_LINKNC=0`. Contad
 - Agora: na DOCUMENTAÇÃO sem pedido, o robô lê o nº da proposta na própria tela. Se ela está na fila de documento, termina ali (anexa/Aprova). Se não, sai pelo botão **Voltar** da tela, que solta a proposta no C6.
 - O que destrava na hora, à mão: ir para a página inicial do Autorizador e voltar pela Esteira → Aprovação/Consulta.
 - GM `v1772_off = 1` volta ao antigo. Teste: `testes/teste_robo_1772.cjs`.
+
+## Abas repetidas: vinham da cópia velha do robô (robô 17.73, 21/12)
+- WhatsApp Web, Quali, Multicorban e Daycoval reabriam repetidos mesmo com o vigia novo só avisando (17.66).
+- Causa: o Tampermonkey guarda uma cópia do robô pelo `@require` do carregador (a de 20/12, robô 17.55). Essa cópia sai logo no começo, mas o bloco do vigia fica ANTES da saída e seguia reabrindo abas.
+- Agora a cópia nova liga `v1755_off = 1`, que desliga o vigia velho; o vigia novo usa `v1773_off`. Teste: `testes/teste_robo_1773.cjs`.
+- Lição: bloco novo no topo do robô roda também na cópia velha do `@require` — tem que ter chave de desligar que a cópia nova consiga ligar.
