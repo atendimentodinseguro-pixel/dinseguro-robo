@@ -148,3 +148,38 @@ Leia este arquivo inteiro antes de agir. O diário detalhado, com cada mudança,
 - **Troca de um CPF:** `select v from kv where k = 'portjob:<cpf com 11 dígitos>';`. O campo `estado` vale: `extrato` → `digitando` → `digitado` → `enviado`, ou `sem_link` / `erro`.
 - **Radar de quem não assinou:** `select k, v from kv where k = 'nass_<id da proposta no New Corban>';`. O campo `sem` mostra o motivo de não cobrar.
 - **Fila do WhatsApp Web:** `select v from kv where k = 'wa_ord';`.
+
+## 5. Complemento do chat NUVEM DINSEGURO principal (conta 2, 21/12 19:5x)
+
+Outra sessão escreveu as seções 1 a 4. Aqui vai só o que faltava.
+
+**Tarefas agendadas da conta 2 que estão ligadas.** Tarefa agendada é de cada conta: a conta 1 não vê estas.
+- Coleta de comissões TechApi: seg a sex, 7h50, 11h50 e 17h50.
+- Relatórios + Remarketing + bases: todo dia, 8h53. O Botmaker está congelado desde 18/12.
+- Foto da saúde do Painel Dinseguro: 8h31 a 20h31, de 2 em 2 h.
+- Engenheiro da nuvem por API: de 3 em 3 h e quando a nuvem chama.
+- Chamadas pela nuvem: "Agente do Zap por API 3 (só conectores)" e "Ronda imediata".
+- Lembrete único: conferir as 13 campanhas novas da Meta, 22/12 às 8h30.
+
+A Stefany decide se continuam na conta 2 ou se passam para a conta 1. Nunca as duas ao mesmo tempo, para não coletar nem mandar em dobro. O agente da nuvem segue o `AG_CONTA` (seção 5 do `PASSAGEM-ATUAL.md`), e a troca dele também é decisão dela.
+
+**Chrome.** O Chrome do atendimento é o "Browser 2", deviceId `029ef019-7b2c-42a9-8448-4c76c276b785`. O "Browser 1" é o Chrome do Rômulo: não usar. As 7 abas do robô estão listadas na regra 01 ("ABAS DO ROBÔ PRIMEIRO").
+
+**Relatório "quem assinou" e relatório das pagas.**
+- Regra: `regras/REGRAS-POR-SITUACAO-15-RELATORIO-QUEM-ASSINOU.md`.
+- Gerador: repositório fechado `dinseguro-docs/relatorios/quem-assinou/` (ler o LEIA-ME). O xlsx sai pelo `tools/relatorio_quem_assinou.py`.
+- A % vem do arquivo de comissões, pelo código da tabela + prazo. Rodar o `audita.py` antes de entregar.
+- Último entregue: 19 e 20/12.
+- Lacuna: FACTA tabela 72427 sem % (2 propostas).
+
+**"Averbadas que faltam pagar" no Quali.** Filtrar no portal pelos 4 status de averbado e incluir também "Pendente" depois da averbação. Em 21/12 uma cliente ficou de fora porque estava em "Pendente".
+
+**Links com código (B712/B719).** São 4 links do 0800 191:
+- DES: "Olá! Quero ajuda para desbloquear meu benefício (código DES)"
+- ANU: "Olá! Quero ajuda para confirmar a autorização no Meu INSS (código ANU)"
+- ASS: "Olá! Quero ajuda para assinar minha proposta (código ASS)"
+- VID: "Olá! Quero ajuda com a videochamada do banco (código VID)"
+
+A Stefany está configurando o bot do Zap para ficar calado quando a mensagem contém "código DES", "código ANU", "código ASS" ou "código VID". A regra 07 já tem as 4 frases.
+
+**Extração das conversas do Botmaker (evidências).** O histórico está baixado até 02/12. Falta baixar de 02/12 em diante e remontar as conversas que continuaram depois. A Stefany vai pedir. Passo a passo no documento `claude/EXTRACAO-HISTORICO-BOTMAKER.md` do projeto: o robô está no localStorage de go.botmaker.com no Browser 2, chave `__bmTudoSrc`.
