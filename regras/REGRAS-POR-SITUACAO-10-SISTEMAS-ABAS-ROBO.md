@@ -321,3 +321,8 @@ Chaves de desligar (nuvem): `ZEL_PAG=0`, `ZEL_D01CONF=0`, `ZEL_LINKNC=0`. Contad
 - Visto ao vivo: o robô clicava na atividade, a página trocava para a DOCUMENTAÇÃO e em 6 s voltava para a esteira, sem anexar.
 - Causa: a página nova procurava o pedido só pelo id; se a nuvem tinha reenviado o mesmo pedido (id novo) ou a proposta estava pausada, não achava e voltava.
 - Agora acha pelo id ou pelo número da proposta (mesmo pausada) e não espera os 2 min de mexida humana. GM `v1768_off = 1` volta ao antigo. Teste: `testes/teste_robo_1768.cjs`.
+
+## C6: aviso "O registro está sendo utilizado" congelava a aba (robô 17.69, 21/12)
+- Visto ao vivo às 15:16: o robô abriu de novo uma proposta que ele mesmo tinha aberto às 14:37 sem terminar. O C6 segura a proposta ~46 min e mostrou uma janela de aviso que congela a aba até alguém apertar OK — o robô não consegue fechar essa janela (ela aparece antes do código dele carregar).
+- Agora, no clique da atividade, a proposta já fica pausada 47 min. Se terminar (anexou + Aprova) ou der erro, as pausas antigas (17.61/17.64) continuam valendo. A retomada (17.68) acha o pedido mesmo pausado.
+- GM `v1769_off = 1` volta ao antigo. Teste: `testes/teste_robo_1769.cjs`.
