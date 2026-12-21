@@ -126,7 +126,8 @@ Leia este arquivo inteiro antes de agir. O diário detalhado, com cada mudança,
 1. **B754, pronta e NÃO publicada** (ramo `nuvem-b754`, teste 6·0).
    - A B732 refez as trocas dos finais 1854 e 2434 "fora do C6", mas elas caíram **no C6 de novo**: a B552 zera o `semC6` quando não há limite de propostas do C6. O C6 reprovou outra vez às 16:31 e nenhum cliente recebeu link.
    - A B754 cria a marca `foraC6`, que a digitação respeita, e refaz essas duas fora do C6 em minutos.
-   - **Antes de mexer, confira se a Stefany deu o OK no chat da nuvem** (`gh run list --workflow publicar-nuvem.yml`). Se não deu, peça.
+   - O `b754.json` e o worker.js com a B754 **já estão no main** (entraram junto com esta passagem), mas **não foram publicados**: o push só publica um .json novo no último commit.
+   - **Antes de mexer, confira se a Stefany deu o OK no chat da nuvem** (`gh run list --workflow publicar-nuvem.yml`; procure a linha "== tools/deploy/publicar/b754.json"). Se não deu, peça. Com o OK, publique à mão: `gh api … dispatches -f 'inputs[arquivo]=tools/deploy/publicar/b754.json'`.
 2. **Trocas sem link (B732):**
    - 9791, 5301 e 2065: C6 vivo sem link. Acompanhar até o link sair.
    - 8476: o link existe desde 17/12 e nunca foi ao cliente. A Stefany decide se manda.
