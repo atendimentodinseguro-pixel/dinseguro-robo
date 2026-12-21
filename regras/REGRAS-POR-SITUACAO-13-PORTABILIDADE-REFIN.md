@@ -156,3 +156,14 @@
   - **C6:** o refin da port fica em **"AG SALDO + ANUENCIA"** → o cliente tem **5 dias corridos** para confirmar no Meu INSS, senão a proposta vence. "AG SALDO" / "AGUARDA SLDO PORT" sozinhos = só espera da CIP, nada a pedir ao cliente.
   - **Quali:** tem a fase **"Anuência da Portabilidade"**. Com o benefício bloqueado aparece "Anuência da Portabilidade – Benefício bloqueado pelo beneficiário" → primeiro o **desbloqueio padrão**, depois a anuência (caso real 21/12 10:19).
   - **Cobrança:** a portabilidade agora entra na cobrança de anuência e na etiqueta 01 S (antes ficava de fora, B694): **1 por dia, até 5 dias**, pelo Zap (janela aberta e cliente calado há 3 h) ou pelo WhatsApp Web, com imagem/vídeo. Texto: "{Nome}, a troca do seu contrato já está andando no banco 🎉 Agora falta só a *sua confirmação no Meu INSS* para o banco seguir com a troca. Olha aqui como fazer 👇 (vídeo) Se travar em alguma parte, me manda um print que eu te ajudo 🙏". Chaves: PORT_ANU_RAD (0 volta ao antigo), PORT_ANU_DIAS (5), ANU_AGFORM (inclui port do C6 que o New Corban deixa em "aguardando formalização").
+
+## Portabilidade recusada → refazer (B724, 21/12)
+- Sinal: no histórico do New Corban aparece **"Status: Portabilidade Recusada"** e uma perna do par (Port com Refin ou Refin da Port) fica **cancelada/reprovada**. Port e refin andam juntas: caiu uma, cai a outra.
+- O que fazer: **refazer a mesma proposta** (mesmo contrato de origem, mesmo prazo) e mandar ao cliente o texto aprovado, com o link novo:
+  > {Nome}, tudo bem? O banco cancelou a troca do seu contrato do *{banco de origem}*, aquele de parcela de *R$ {parcela}*, que ia te liberar *R$ {troco}* 😕 Aconteceu alguma coisa? O banco onde está esse empréstimo te ligou ou te ofereceu alguma proposta? Você aceitou?
+  > Se ainda quiser seguir com essa troca, já refiz ela pra você. É só assinar de novo por esse link 👇
+  > {link}
+- Sem troco (port sem refin): sai a parte "que ia te liberar". Mais de um contrato no mesmo dia: uma mensagem só, um contrato por linha.
+- Antes de refazer: se já há outra port do **mesmo contrato** andando, não refaz. Não precisa cancelar a antiga.
+- **Invalidez no C6: o refin da port só em tabela Flex** (com a Esp o C6 devolve "AJUSTAR REFIN").
+- Nuvem: B724, chave `RET_REDIG` ('leitura' = só acha e avisa · '1' faz · '0' desliga). Começa em leitura.
