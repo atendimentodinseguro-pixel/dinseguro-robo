@@ -269,3 +269,9 @@ Chaves de desligar (nuvem): `ZEL_PAG=0`, `ZEL_D01CONF=0`, `ZEL_LINKNC=0`. Contad
 - Trava: Compra sem valor de comissão não sai; acima de **R$ 5.000** (`META_MAX_VALOR`) não sai e vira aviso. `META_TRAVA = 0` desliga.
 - Só manda com o `ctwa_clid` do clique no anúncio (sem ele, não manda). Vale igual para o 0800 686 e o 0800 191 2261.
 - A Meta não deixa apagar evento: as Compras de 20/12 ficam e devem ser ignoradas nas análises.
+
+## Cliente que volta sem CPF guardado (B726, 21/12)
+- Caso: cliente do 0800 191 veio pelo link do rodapé (código ASS), recebeu as boas-vindas e ficou sem resposta.
+- Causa: sem CPF guardado e com a simulação padrão já mandada, a nuvem pedia uma busca ao robô do Chrome e marcava "CPF pedido" sem pedir. Aba parada = cliente parado.
+- Agora: com o Zap na nuvem, chama o **agente da nuvem na hora** (acha a proposta pelo telefone no New Corban e responde pelo estágio; não achou, pede o CPF). Link do rodapé (DES/ANU/ASS/VID) vai direto ao agente.
+- Desligar: `B726 = 0`.
