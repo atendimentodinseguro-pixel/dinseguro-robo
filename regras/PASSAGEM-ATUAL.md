@@ -1,5 +1,7 @@
 # PASSAGEM DE ATENDIMENTO — CONTA 2 → CONTA 1 (21/12/2026, 19:40)
 
+> ⭐ **TROCA 21/12/2026 ~19:45 — CONTA 2 → CONTA 1 (Claude 1).** Comece por `regras/PASSAGEM-SEMANAL-21-12.md`: resumo da semana, como publicar, pendências e o complemento do chat principal (seção 5). Este arquivo continua sendo o diário detalhado. Os clientes em aberto, com nome e CPF, vão no texto que a Stefany cola no chat novo.
+
 Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de conta de cliente: este repositório é aberto. Os clientes em aberto, com nome e CPF, vão no texto que a Stefany cola no chat novo.
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
