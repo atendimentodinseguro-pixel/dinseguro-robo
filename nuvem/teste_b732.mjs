@@ -25,5 +25,6 @@ T('o runner chama na hora do sem_link', /job\.estado = 'sem_link'; await D\.jobP
 T('pedido TROCA refaz troca sem link', /\/\^\(erro\|cancelado\|recusou\|sem_previa\|novo\|previa\|sem_link\)\$\/\.test\(est\)/.test(src));
 T('pedido TROCA tira o C6 quando foi o C6', /est === 'sem_link' && \(\(pj && pj\.ops\) \|\| \[\]\)\.some\(o => o && \/C6\/i\.test/.test(src));
 T('portDeps liga', /semLinkRefaz: String\(env\.PORT_SEMLINK_REFAZ \|\| '1'\) !== '0', notaFone:/.test(src));
+job = jobC6(); NC = [prop('P1', 'awaiting_formalization', 'ANDAMENTO', 'https://x.y/z')]; await semLink732(Object.assign({}, D, { semLinkRefaz: false }), job, 7000); T('antiga com link → só nota, não manda sozinha', job.estado === 'sem_link' && /troca é antiga/.test(notas[6]));
 T('varredura dos antigos: 1 vez, antigos só nota', /v NOT LIKE '%\\"n732\\"%'/.test(src) && /velho \? Object\.assign\(\{\}, D, \{ semLinkRefaz: false \}\)/.test(src) && /semLink732Varre\(env\)\.catch/.test(src));
 console.log(`B732: ${ok} ok, ${er} erro(s)`); process.exit(er ? 1 : 0);
