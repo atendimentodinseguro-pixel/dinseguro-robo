@@ -300,3 +300,9 @@ Chaves de desligar (nuvem): `ZEL_PAG=0`, `ZEL_D01CONF=0`, `ZEL_LINKNC=0`. Contad
   - (1) A API do Zap devolve 'online' para a conversa que está no bot. A trava B647 só aceitava 'bot', então os parados no menu (casos finais 2759 e 0867 das fotos) eram pulados como "fora do bot". Agora 'online' vale como bot.
   - (2) Cliente que parou justamente no pedido de CPF do bot: 30 min depois, das 8h às 21h, a nuvem manda 1 lembrete com o texto padrão do pedido de CPF, sem nome ("Para eu consultar o valor liberado no seu benefício, me envie por favor o seu *CPF*…"). A trava de mensagem repetida no dia impede que saia duas vezes.
   - `B737 = 0` volta ao antigo. Teste: `testes/teste_nuvem_b737.mjs`.
+
+## Cadastro do contato padronizado na simulação (B740, 21/12)
+- Caso do Rômulo 21/12 18:01 (cliente final 4415): o contato ficou com o nome do perfil do WhatsApp ("Alamir😎") em vez do nome oficial.
+- Causa: a nuvem gravava o nome e guardava "já estava" por 30 dias. O Zap volta o nome do perfil, e ela não conferia mais.
+- Agora, na SIMULAÇÃO, a nuvem grava no contato do Zap o NOME OFICIAL da ficha e os campos CPF/Benefício/Margem (com data)/Idade/DDB. A memória do nome caiu para 30 min.
+- `B740 = 0` volta.
