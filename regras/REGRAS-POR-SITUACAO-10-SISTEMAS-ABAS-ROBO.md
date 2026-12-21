@@ -326,3 +326,8 @@ Chaves de desligar (nuvem): `ZEL_PAG=0`, `ZEL_D01CONF=0`, `ZEL_LINKNC=0`. Contad
 - Visto ao vivo às 15:16: o robô abriu de novo uma proposta que ele mesmo tinha aberto às 14:37 sem terminar. O C6 segura a proposta ~46 min e mostrou uma janela de aviso que congela a aba até alguém apertar OK — o robô não consegue fechar essa janela (ela aparece antes do código dele carregar).
 - Agora, no clique da atividade, a proposta já fica pausada 47 min. Se terminar (anexou + Aprova) ou der erro, as pausas antigas (17.61/17.64) continuam valendo. A retomada (17.68) acha o pedido mesmo pausado.
 - GM `v1769_off = 1` volta ao antigo. Teste: `testes/teste_robo_1769.cjs`.
+
+## C6: outra rotina da aba tirava o robô da DOCUMENTAÇÃO no meio (robô 17.70, 21/12)
+- Visto ao vivo às 15:24–15:27 (2 propostas): a DOCUMENTAÇÃO abria, ficava ~15 s parada e a aba voltava para a esteira, sem anexar e sem devolver resultado (a nuvem marcava "o robô não fez em 8 min").
+- Causa: a mesma aba tem outras rotinas (AVERBE JÁ a cada 8 s, leitura das páginas da esteira, busca de link e port) que, fora da esteira, mandam a aba de volta para ela — matando o anexo no meio.
+- Agora, enquanto o documento está em andamento (marca de até 4 min), essas rotinas esperam. GM `v1770_off = 1` volta ao antigo. Teste: `testes/teste_robo_1770.cjs`.
