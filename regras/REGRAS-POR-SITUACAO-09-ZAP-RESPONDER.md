@@ -284,3 +284,8 @@ Chaves de desligar (nuvem): `ZEL_PAG=0`, `ZEL_D01CONF=0`, `ZEL_LINKNC=0`. Contad
   - movimento baixo → os 90 s de sempre (`AG_NOVA_S`).
 - Teto de sessões ao mesmo tempo: **10** (B728, era 6; `AG_PARADOS` muda). Continua o limite de sessões novas por hora e o fechamento da sessão parada sem cliente.
 - Desligar: `AG_AUTO = 0` (volta ao tempo fixo).
+
+## Mensagem do cliente nunca fica sem resposta por corte (B730, 21/12)
+- Caso: cliente escreveu, a nuvem mandou "já estou olhando" e o processo foi cortado no meio (limite de tempo da Cloudflare) — o agente nunca foi chamado.
+- Agora toda mensagem do cliente fica guardada até o processo terminar; se for cortado, o relógio entrega a mesma mensagem de novo em 1 min (só se ninguém respondeu de verdade). Antes isso valia só para arquivo/CPF.
+- Desligar: `GARANTE_TXT = 0`.
