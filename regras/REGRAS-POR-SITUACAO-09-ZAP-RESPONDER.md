@@ -275,3 +275,12 @@ Chaves de desligar (nuvem): `ZEL_PAG=0`, `ZEL_D01CONF=0`, `ZEL_LINKNC=0`. Contad
 - Causa: sem CPF guardado e com a simulação padrão já mandada, a nuvem pedia uma busca ao robô do Chrome e marcava "CPF pedido" sem pedir. Aba parada = cliente parado.
 - Agora: com o Zap na nuvem, chama o **agente da nuvem na hora** (acha a proposta pelo telefone no New Corban e responde pelo estágio; não achou, pede o CPF). Link do rodapé (DES/ANU/ASS/VID) vai direto ao agente.
 - Desligar: `B726 = 0`.
+
+## Agentes da nuvem pela demanda (B727, 21/12)
+- Com todas as sessões do agente ocupadas, a nuvem abre outra conforme a fila e o movimento:
+  - 3 ou mais clientes na fila → abre já;
+  - 2 na fila → depois de 30 s;
+  - 1 na fila com movimento alto (6+ clientes nos últimos 30 min, `AG_PICO`) → depois de 45 s;
+  - movimento baixo → os 90 s de sempre (`AG_NOVA_S`).
+- Continua valendo o teto de sessões (`AG_PARADOS`) e o fechamento da sessão parada sem cliente.
+- Desligar: `AG_AUTO = 0` (volta ao tempo fixo).
