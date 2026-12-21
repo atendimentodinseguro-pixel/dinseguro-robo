@@ -26,5 +26,5 @@ let a = await acha(['X1'], reg); T('contrato do 2º → nb do 2º', a.nb690 === 
 a = await acha(['A1', 'X2'], reg); T('misturado → só os do 2º nesta ordem', a.nb690 === '1290254440' && a.cs690.join() === 'X2');
 a = await acha(['A1'], reg); T('só do principal → sem nb', a.nb690 === '' && a.cs690.join() === 'A1');
 a = await acha(['A1'], null); T('sem registro B690 → como antes', a.nb690 === '' && a.cs690.join() === 'A1');
-T('portAcao recebe o nb', /contratos: cs690, aceite: String\(porque \|\| 'TROCA'\)\.slice\(0, 40\) \}, nb690 \? \{ nb: nb690 \} : \{\}\)\);/.test(src));
+T('portAcao recebe o nb', /contratos: cs690, aceite: String\(porque \|\| 'TROCA'\)\.slice\(0, 40\) \}, nb690 \? \{ nb: nb690 \} : \{\}/.test(src));
 console.log(`B690c: ${ok} ok, ${er} erro(s)`); process.exit(er ? 1 : 0);

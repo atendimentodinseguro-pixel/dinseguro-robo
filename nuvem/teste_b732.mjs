@@ -1,0 +1,22 @@
+// Teste do B732 (troca sem link não trava). uso: node --no-warnings nuvem/teste_b732.mjs
+import fs from 'node:fs';
+const src = fs.readFileSync(new URL('./worker.js', import.meta.url).pathname, 'utf8');
+let ok = 0, er = 0; const T = (n, c) => { if (c) ok++; else { er++; console.log('ERRO:', n); } };
+const i = src.indexOf('async function semLink732'), j = src.indexOf('function portDeps(env)', i); const fn = src.slice(i, j);
+const semLink732 = new Function(fn + '; return semLink732;')();
+const notas = [], pos = []; const D = { semLinkRefaz: true, notaFone: async (f, t) => notas.push(t), jobPoe: async j => pos.push(JSON.parse(JSON.stringify(j))) };
+const jobC6 = () => ({ cpf: '1', fone: '5500999990000', estado: 'sem_link', tDig: 1, ops: [{ banco: 'C6', contratos: ['X1'], propostas: ['P1', 'P2'], troco: 2463 }] });
+let job = jobC6(); await semLink732(D, job, 1000);
+T('C6 sem link → refaz sem o C6', job.estado === 'extrato' && job.extratoOk === 1 && job.semC6 === 1 && job.so.join() === 'X1' && job.ops.length === 0 && job.redo732 === 1000);
+T('guarda a proposta antiga em opsAnt', (job.opsAnt || []).some(o => o.banco === 'C6' && o.semLink === 1 && o.propostas.join() === 'P1,P2'));
+T('nota na conversa: refazendo em outro banco', /REFAZENDO agora em outro banco, sem o C6/.test(notas[0] || '') && pos.length === 1);
+job.ops = [{ banco: 'QUALIBANK', contratos: ['X1'], propostas: ['Q1'] }]; job.estado = 'sem_link'; await semLink732(D, job, 2000);
+T('já refez → só avisa com a ordem TROCA', job.estado === 'sem_link' && /Já refiz uma vez/.test(notas[1]) && /PEDIDO À NUVEM: TROCA X1/.test(notas[1]));
+job = { fone: '5500999990000', estado: 'sem_link', ops: [{ banco: 'FACTA', contratos: ['Y1', 'Y2'], propostas: ['F1'] }] }; await semLink732(D, job, 3000);
+T('outro banco sem link → não refaz sozinho, avisa', job.estado === 'sem_link' && /PEDIDO À NUVEM: TROCA Y1 Y2\./.test(notas[2]));
+job = jobC6(); await semLink732(Object.assign({}, D, { semLinkRefaz: false }), job, 4000); T('PORT_SEMLINK_REFAZ = 0 → só avisa', job.estado === 'sem_link' && /\(sai sem o C6\)/.test(notas[3]));
+T('o runner chama na hora do sem_link', /job\.estado = 'sem_link'; await D\.jobPoe\(job\);[^\n]*try \{ await semLink732\(D, job, ag\); \} catch \(e\) \{\} continue; \}/.test(src));
+T('pedido TROCA refaz troca sem link', /\/\^\(erro\|cancelado\|recusou\|sem_previa\|novo\|previa\|sem_link\)\$\/\.test\(est\)/.test(src));
+T('pedido TROCA tira o C6 quando foi o C6', /est === 'sem_link' && \(\(pj && pj\.ops\) \|\| \[\]\)\.some\(o => o && \/C6\/i\.test/.test(src));
+T('portDeps liga', /semLinkRefaz: String\(env\.PORT_SEMLINK_REFAZ \|\| '1'\) !== '0', notaFone:/.test(src));
+console.log(`B732: ${ok} ok, ${er} erro(s)`); process.exit(er ? 1 : 0);
