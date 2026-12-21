@@ -1384,3 +1384,7 @@ Este chat ficou sem token e sem o Chrome. Tudo abaixo JÁ ESTÁ NO AR (conferido
 ## 21/12 14:05 — B690c no ar (OK da Stefany 14:01)
 - A oferta do 2º benefício sai a qualquer hora (sem o limite 8–20 h; Stefany: "nosso fluxo é 24 horas").
 - Troca do 2º benefício digitada pela NUVEM: a nota do B690 traz "PEDIDO À NUVEM: TROCA <contratos>"; troca644 acha o benefício do contrato no registro b690:<fone> e manda nb ao portAcao (aceitou/amplia guardam job.nb); portSimula troca a ficha pela do benefício nb (outrosF), com nome/endereço/conta da principal. Uma ordem TROCA por benefício (o portjob é um por CPF). Renovação (refin) do 2º benefício ainda segue o caminho normal. teste_b690c 14·0.
+
+## 21/12 14:10 — B730 no ar (OK da Stefany 14:07)
+- Cliente com 2+ conversas abertas no Zap: nvConv devolve a conversa onde o cliente escreveu por último (usa tCli722 quando existe). Caso final 6548: aviso de aprovado (PAGO C6) às 13:42 foi pelo WhatsApp Web porque a nuvem pegou a conversa em espera (sem mensagem dele). Vale para todos os avisos que acham a conversa pelo telefone. NVCONV_MELHOR = 0 volta. teste_b730 6·0.
+- Atenção: nuvem/worker.js do repositório está ATRÁS do código no ar (ex.: B722/tCli722 só existe no b722.json). Os trechos casam no ar, mas não confiar no worker.js como cópia fiel.
