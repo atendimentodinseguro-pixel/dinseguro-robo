@@ -304,3 +304,7 @@ Chaves de desligar (nuvem): `ZEL_PAG=0`, `ZEL_D01CONF=0`, `ZEL_LINKNC=0`. Contad
 - Agora o vigia **não reabre**: mostra um aviso vermelho no canto da tela do Zap dizendo qual aba está sem sinal e há quanto tempo. O WhatsApp Web também não reabre mais o Zap.
 - Aba fechada → alguém reabre na mão. Aba aberta e congelada → é só clicar nela.
 - Desligar: GM `v1766_off = 1` (volta a reabrir). Teste: `testes/teste_robo_1766.cjs`.
+
+## C6 não volta mais para o "ensaio" (B729, 21/12)
+- Antes: qualquer erro do robô num documento do C6 (aba deslogada, laço) colocava TODO o C6 em modo ensaio — o robô abria a tela DOCUMENTAÇÃO, olhava e voltava sem anexar, e o pedido ficava girando.
+- Agora: erro vira aviso só daquele pedido; o C6 continua anexando e clicando em Aprova (17.65). `DOC_C6_REENSAIO = 1` volta ao antigo.
