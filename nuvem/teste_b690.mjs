@@ -17,7 +17,7 @@ T('fora: LOAS', M.b690Elegiveis([{ ...b2, especie: '87' }]).length === 0);
 T('fora: cessado', M.b690Elegiveis([{ ...b2, situacao: 'CESSADO' }]).length === 0);
 T('fora: DDB < 90 dias', M.b690Elegiveis([{ ...b2, ddb: new Date(Date.now() - 10 * 864e5).toLocaleDateString('pt-BR') }]).length === 0);
 T('fora: sem contrato e sem margem', M.b690Elegiveis([{ ...b2, contratos: [], margem: 5 }]).length === 0);
-const env = { DB }; const P = { fone: '5500999990000', oferta: { itens: [{ tipo: 'aumento', valor: 1000 }] } };
+const env = { DB, DOIS_BEN: 'anota' }; const P = { fone: '5500999990000', oferta: { itens: [{ tipo: 'aumento', valor: 1000 }] } };
 await M.b690Poe(env, P, '123', [b2], { beneficio: '111', nome: 'TESTE', nascimento: '01/01/1960' });
 T('entrou na fila', /"st":"fila"/.test(DBm.get('b690:5500999990000') || ''));
 await M.b690Poe(env, P, '123', [b2], {}); T('não duplica em 6 h', (JSON.parse(DBm.get('b690:5500999990000')).t > 0));
@@ -27,5 +27,5 @@ T('log só anota', logs.some(l => /B690 SÓ ANOTA/.test(l) && /total R\$ 1800/.t
 const DBo = new Map(); const M0 = mk({ cntMais: async () => {}, log: async () => {}, portDeps: () => ({}), portPrevia: async () => ({}), portOfertaItens: () => [] }); await M0.b690Poe({ DB, DOIS_BEN: '0' }, { fone: '5500999990001' }, '1', [b2], {}); T('DOIS_BEN = 0 desliga', !DBm.has('b690:5500999990001'));
 // 3) ganchos
 T('gancho na f2Oferta', /if \(oF690\.length\) await b690Poe\(env, P, cpf, oF690/.test(src)); T('gancho no agendado', /ctx\.waitUntil\(b690Varre\(env\)/.test(src)); T('prévia expõe outrosF sem entrar no JSON', /Object\.defineProperty\(R, 'outrosF', \{ value: .*enumerable: false \}\)/.test(src));
-T('nada manda ao cliente nem digita', !/manda\(|zrEnvia|digitar|ncDigita|refinPoe/.test(blk));
+T('nada digita (fase 2 só manda mensagem, pela b690Manda)', (b6 => !/digitar\(|ncDigita|refinPoe|portAcao/.test(b6) && (b6.match(/zrEnvia\(/g) || []).length === 1)(blk.slice(0, blk.indexOf('/* B700'))));
 console.log(`B690: ${ok} ok, ${er} erro(s)`); process.exit(er ? 1 : 0);
