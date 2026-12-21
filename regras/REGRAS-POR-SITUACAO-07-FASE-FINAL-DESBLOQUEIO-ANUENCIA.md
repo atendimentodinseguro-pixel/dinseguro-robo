@@ -249,3 +249,4 @@
   - Rodapé de TODAS as cobranças do WhatsApp Web mudou para "_Precisa de atendimento?_ 👇" + link (sem "clique no link").
   - Desligar: VID_QUALI = 0 (leitura pelo robô) · VID_HORA = 0 (trava de horário) · GM v1754_off = 1 (robô).
 - B720 (20/12): cliente do vídeo sem conversa no Zap (antigo Botmaker) recebe o link pela fila do WhatsApp Web, com o rodapé VID. VID_SEMZAP_WA = 0 desliga.
+- **B721 (21/12, Stefany "quem ficou de receber o link às 9h não recebeu"):** o link de vídeo do Quali não saía na segunda porque a nuvem só olhava observações de 3 dias (o aviso de sexta à tarde já tinha caído) e o pedido ao robô para ler a Auditoria nunca se repetia. Agora: observações de 6 dias (VID_OB_DIAS), link já lido pelo robô vale sempre (VID_LINKSALVO), o pedido ao robô repete a cada 2 h, e quem já tem link entra primeiro na volta (VID_PRIOR).
