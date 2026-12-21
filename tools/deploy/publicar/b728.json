@@ -1,0 +1,1 @@
+[["const teto = Math.max(1, +env.AG_PARADOS || 6);", "const teto = Math.max(1, +env.AG_PARADOS || 10);   /* B728 (Rômulo 21/12 13:58 'pode fazer'): teto de sessões do agente ao mesmo tempo sobe de 6 para 10 — com a B727 as sessões a mais só abrem com fila de verdade; o limite de sessões novas por hora continua protegendo o uso das contas. AG_PARADOS = 6 volta ao antigo */"]]

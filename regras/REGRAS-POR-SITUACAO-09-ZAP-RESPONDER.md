@@ -282,5 +282,5 @@ Chaves de desligar (nuvem): `ZEL_PAG=0`, `ZEL_D01CONF=0`, `ZEL_LINKNC=0`. Contad
   - 2 na fila → depois de 30 s;
   - 1 na fila com movimento alto (6+ clientes nos últimos 30 min, `AG_PICO`) → depois de 45 s;
   - movimento baixo → os 90 s de sempre (`AG_NOVA_S`).
-- Continua valendo o teto de sessões (`AG_PARADOS`) e o fechamento da sessão parada sem cliente.
+- Teto de sessões ao mesmo tempo: **10** (B728, era 6; `AG_PARADOS` muda). Continua o limite de sessões novas por hora e o fechamento da sessão parada sem cliente.
 - Desligar: `AG_AUTO = 0` (volta ao tempo fixo).
