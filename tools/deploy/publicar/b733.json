@@ -1,0 +1,6 @@
+[
+ [
+  "const nos9 = ms.some(m => m.autor !== 'usuario' && (m.autor !== 'bot' || /\\u2063/.test(f2TxtMsg(m))));",
+  "const nos9 = ms.some(m => m.autor !== 'usuario' && (m.autor !== 'bot' || /\\u2063/.test(f2TxtMsg(m))) && !(String(env.B733 || '1') !== '0' && AG_AUTO.test(f2TxtMsg(m))));   /* B733 (Rômulo 21/12 16:48, caso final 2759: cliente parado no menu do bot desde 15:17 sem ninguém falar): a resposta automática da nuvem ('Recebi sua mensagem… já te respondo', 'Vi sua mensagem aqui…') contava como 'a Dinseguro já falou' e o B615 nunca pedia o CPF — 322 pulados contra 1 pedido em 3 h. Agora a resposta automática não conta. B733 = 0 volta ao antigo */"
+ ]
+]

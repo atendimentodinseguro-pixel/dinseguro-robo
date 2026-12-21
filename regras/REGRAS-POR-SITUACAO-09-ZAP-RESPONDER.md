@@ -289,3 +289,9 @@ Chaves de desligar (nuvem): `ZEL_PAG=0`, `ZEL_D01CONF=0`, `ZEL_LINKNC=0`. Contad
 - Caso: cliente escreveu, a nuvem mandou "já estou olhando" e o processo foi cortado no meio (limite de tempo da Cloudflare) — o agente nunca foi chamado.
 - Agora toda mensagem do cliente fica guardada até o processo terminar; se for cortado, o relógio entrega a mesma mensagem de novo em 1 min (só se ninguém respondeu de verdade). Antes isso valia só para arquivo/CPF.
 - Desligar: `GARANTE_TXT = 0`.
+
+## Cliente parado no menu do bot do Zap ficava sem ninguém (B733, 21/12)
+- Caso do Rômulo 21/12 16:48: cliente respondeu os menus até 15:17, o bot ficou esperando a escolha do crédito e ninguém falou mais nada. O agente anotou "SEM ENVIO DE PROPÓSITO: cliente no fluxo do bot" (certo, não fala por cima do bot), mas o resgate não aconteceu.
+- O resgate existe desde 16/12 (B615): 5 min parado no bot sem escolher → a nuvem pede o CPF. Ele estava sendo pulado porque a resposta automática da própria nuvem ("Oi! Recebi sua mensagem… já te respondo") contava como "a Dinseguro já falou" (trava B647). Em 3 h: 1 pedido feito, 322 pulados.
+- Agora a resposta automática não conta. Atendente, agente ou mensagem de verdade da nuvem continuam travando o pedido de CPF. `B733 = 0` volta ao antigo. Teste: `testes/teste_nuvem_b733.mjs`.
+- Na publicação: os parados de hoje (até 3 h) voltaram para a fila do resgate uma vez.
