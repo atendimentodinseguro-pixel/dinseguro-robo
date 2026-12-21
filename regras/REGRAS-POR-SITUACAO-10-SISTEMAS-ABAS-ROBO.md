@@ -291,3 +291,10 @@ Chaves de desligar (nuvem): `ZEL_PAG=0`, `ZEL_D01CONF=0`, `ZEL_LINKNC=0`. Contad
 - **17.60 (21/12, Stefany "Quali cheio de gente para anexar documento"):** port + refin no Quali são 2 propostas e as duas pedem documento. Depois de anexar numa, o robô acha a proposta-par (linha com `Contrato: <nº>` e o mesmo CPF) e anexa os mesmos arquivos nela. Desliga: GM `v1760_off` = 1.
 - **17.61 (21/12, Stefany "está repetindo toda hora tentando entrar… lá está o prazo para entrar"):** C6 com a proposta travada ("O registro está sendo utilizado… previsão de desbloqueio em HH:MM") → o robô PAUSA o documento dessa proposta até esse horário (+1 min), ou 20 min se não achar o horário, mesmo que a nuvem mande ordem nova. Regra: aviso do banco com prazo = esperar o prazo, nunca insistir. Desliga: GM `v1761_off` = 1.
 - **17.64 (21/12, Stefany "o C6 o robô trava toda hora… na hora de aprovar ele atualiza a página e perde tudo… sem ninguém para anexar, deixa parado"):** o Aprova do C6 recarrega a página → o robô agora marca o Aprova antes de clicar e, na página nova, espera 25 s e dá a ordem por feita (não navega no meio). Mesma proposta aberta 2x em 1 h sem terminar → para e pausa 1 h (o laço deixava o registro travado em nome do próprio usuário do robô, "em outra instância"). Pausa de proposta travada = 60 min. Sem ordem = não mexe na tela. Desliga: GM `v1764_off` = 1.
+
+
+## C6 — anexou e não enviou para análise (robô 17.65, 21/12)
+- Caso: o robô anexava o documento várias vezes e a proposta ficava em "AGUARDA FORM DIG WEB / AGUARDANDO ENVIO DOC.".
+- Causa 1: o botão **Aprova** da tela DOCUMENTAÇÃO é SPAN > DIV > **A** (o envio fica no link A). O robô clicava no SPAN de fora e nada acontecia. Agora clica no A.
+- Causa 2: o C6 não escreve "Anexado" na linha; o documento anexado aparece com a **caixinha de DOC IDENTIFICACAO marcada**. Agora, caixinha marcada = não anexa de novo, só clica em Aprova.
+- Desligar: GM `v1765_off = 1`. Teste: `testes/teste_robo_1765.cjs`.
