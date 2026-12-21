@@ -308,3 +308,11 @@ Chaves de desligar (nuvem): `ZEL_PAG=0`, `ZEL_D01CONF=0`, `ZEL_LINKNC=0`. Contad
 ## C6 não volta mais para o "ensaio" (B729, 21/12)
 - Antes: qualquer erro do robô num documento do C6 (aba deslogada, laço) colocava TODO o C6 em modo ensaio — o robô abria a tela DOCUMENTAÇÃO, olhava e voltava sem anexar, e o pedido ficava girando.
 - Agora: erro vira aviso só daquele pedido; o C6 continua anexando e clicando em Aprova (17.65). `DOC_C6_REENSAIO = 1` volta ao antigo.
+
+## New Corban: sessão expirada (robô 17.67, 21/12)
+- A aba do New Corban mostra "Sessão expirada" → o robô resolve sozinho, sem digitar senha (caminho testado à mão em 21/12 14:13):
+  1. senha salva já preenchida → **Desbloquear**; senão → **Entrar com outro usuário** (ou recarrega a página);
+  2. na tela de login, clica na **conta salva (@Elizete)** → o Chrome preenche a senha salva;
+  3. clica em **Entrar**.
+- Entrar 1 vez a cada 30 min (senha errada não insiste). Não entrou → alguém entra na mão.
+- Desligar: GM `v1767_off = 1`. Teste: `testes/teste_robo_1767.cjs`.
