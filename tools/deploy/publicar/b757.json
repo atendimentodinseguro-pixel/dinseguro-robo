@@ -1,0 +1,22 @@
+[
+[
+"const f = semMarg654(env, top.tx) ? null : evoFase755(env, top.tx);",
+"const f = semMarg654(env, top.tx) ? null : evoFase757(env, top.tx, d);   /* B757 */"
+],
+[
+"(evoFase755(env, r.tx) && !(fase === 'desbloqueio' && flip755(env, R9, r)))",
+"(evoFase757(env, r.tx, p) && !(fase === 'desbloqueio' && flip755(env, R9, r)))"
+],
+[
+"? null : evoFase755(env, diz9.tx);   /* B755 */",
+"? null : evoFase757(env, diz9.tx, p);   /* B755 · B757 */"
+],
+[
+"sit9 = desbWaPode((det && det.data) || det || {}, R9, ag);",
+"sit9 = desbWaPode757(env, (det && det.data) || det || {}, R9, ag);   /* B757 */"
+],
+[
+"function pago756(env, p, PG) {",
+"/* B757 (Stefany 22/12 11:48, cliente C6 da troca: \"o banco fez o pagamento do saldo da portabilidade; agora, na parte do refinanciamento da portabilidade, ela tem que voltar a desbloquear o benefício. Quando está nesse status, em averbação, você tem que mandar o cliente fazer o desbloqueio — desbloqueio, vai averbar, depois a anuência, até receber o troco. Isso tem que ser feito para todos os clientes; com várias propostas são vários desbloqueios, um para cada saldo pago. Padronize na nuvem\"): o REFIN DA PORTABILIDADE (produto 'Refin da Port') parado em 'EM AVERBACAO' ou 'Averbação não realizada. Será realizada uma nova tentativa…' quer dizer que o saldo foi pago e o benefício está bloqueado de novo → passa a ser fase DESBLOQUEIO: a evolução grava a fase e manda o desbloqueio padrão (agente), e o radar cobra todo dia (Zap ou WhatsApp Web) até o banco mudar o status; depois seguem a averbação e a anuência como sempre. Cada refin é uma proposta, então o cliente com várias trocas recebe o desbloqueio de cada uma quando o saldo dela for pago (a fila do WhatsApp Web junta as do mesmo dia numa mensagem só). B757 = 0 desliga. */\nconst B757_RE = /^\\s*(AND\\s*·\\s*)?EM\\s+AVERBA[CÇ][AÃ]O\\b|AVERBA[CÇ][AÃ]O\\s+N[AÃ]O\\s+REALIZADA/i;\nfunction refinPort757(d) { return /REFIN\\s+DA\\s+PORT/i.test(String((((d || {}).proposal || {}).product || {}).name || '')); }\nfunction evoFase757(env, tx, d) { const f = evoFase755(env, tx); if (f || String((env && env.B757) || '1') === '0') return f; if (refinPort757(d) && B757_RE.test(String(tx || ''))) return EVO_FASES.find(x => x[0] === 'desbloqueio') || null; return null; }\nfunction desbWaPode757(env, d9, R9, ag) { if (String((env && env.B757) || '1') !== '0' && refinPort757(d9)) { const tx = (R9 || []).map(r => String((r && r.tx) || '')); const ult = tx.find(t => B757_RE.test(t) || evoFase(t)) || ''; if (B757_RE.test(ult) && !/ENTRANTE|CONCESS[AÃ]O|TRANSFER[EÊ]NCIA\\s+DE\\s+BENEF/i.test(tx.join(' | '))) return ''; } return desbWaPode(d9, R9, ag); }\nfunction pago756(env, p, PG) {"
+]
+]

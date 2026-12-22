@@ -167,3 +167,10 @@
 - Antes de refazer: se já há outra port do **mesmo contrato** andando, não refaz. Não precisa cancelar a antiga.
 - **Invalidez no C6: o refin da port só em tabela Flex** (com a Esp o C6 devolve "AJUSTAR REFIN").
 - Nuvem: B724, chave `RET_REDIG` ('leitura' = só acha e avisa · '1' faz · '0' desliga). Começa em leitura.
+
+## ⭐ REGRA DA STEFANY 22/12/2026 11:48 — REFIN DA PORTABILIDADE EM AVERBAÇÃO = DESBLOQUEIO DE NOVO (B757)
+- Quando o banco paga o **saldo da portabilidade**, o **refinanciamento da portabilidade** (o troco) vai para averbação e o cliente **tem que desbloquear o benefício de novo**.
+- Status que dizem isso (C6): **"EM AVERBACAO"** e **"Averbação não realizada. Será realizada uma nova tentativa…"** no refin da port → mandar o **desbloqueio padrão** (linha + passo a passo + vídeo) e cobrar todo dia até o banco mudar o status.
+- Depois segue o procedimento normal: desbloqueio → averbação → **anuência** → o cliente recebe o troco.
+- Vale para **todos os clientes**. Cliente com **várias propostas** = **vários desbloqueios**: um para cada saldo que o banco pagar (cada refin é uma proposta).
+- Na nuvem: B757 (a evolução e o radar tratam o refin da port nesses status como fase de desbloqueio). B757 = 0 desliga.
