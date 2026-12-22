@@ -202,3 +202,6 @@ O valor liberado do refin da FACTA cai ~1 min depois da digitação (ex.: R$ 1.8
 
 ## FACTA: a mensagem do link sai com o valor REAL do refin (B775, OK da Stefany 22/12 15:13)
 A nuvem espera 3 min depois da digitação na FACTA, relê no New Corban o valor liberado do refin e monta a mensagem com o valor real (a FACTA recalcula ~1 min depois). New Corban fora → sai com o da simulação, como antes. B775 = 0 desliga. O agente continua conferindo o valor no New Corban antes de falar valor ao cliente.
+
+## Follow-up pós-retenção / portabilidade frustrada (Stefany 22/12 15:26 — B776)
+A régua da portabilidade não para mais calada quando a troca é reprovada por retenção ou por "portabilidade já finalizada": manda ao cliente (Zap ou WhatsApp Web, 8h–21h; fora disso espera) a pergunta se o banco antigo ligou/ofereceu/depositou valor e, se não, pede o extrato de empréstimos atualizado para refazer; chama o agente. Uma vez por cliente em 7 dias. Outros cancelamentos (substituída, desistência) seguem como antes. B776 = 0 volta ao antigo.
