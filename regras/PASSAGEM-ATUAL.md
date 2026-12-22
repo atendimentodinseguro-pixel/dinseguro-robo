@@ -1501,3 +1501,10 @@ Este chat ficou sem token e sem o Chrome. Tudo abaixo JÁ ESTÁ NO AR (conferido
 - B762 no ar (Stefany 13:36 "corrija tudo na nuvem e agente"): proposta substituída (mesmo CPF/banco/produto, outra criada 10 min–3 dias depois com parcela menor) não gera "APROVADA + data" nem tarefa de retorno; kv `semdata762_<id NC>` cala a data automática da proposta. Regra "data só da proposta que vale" nas regras do agente. Chave B762.
 - Caso real 22/12 (FACTA, cliente final 5757): proposta errada assinada → nuvem mandou data dela às 13:24 e o agente às 13:26 mandou "não assina o link novo". Corrigido à mão às 13:33; cliente com `semdata762` na proposta certa.
 - Ainda não visto com cliente real: B761, B762. Falta: erro do AJUSTE PELA MARGEM (avisou valor novo e digitou o antigo sem carência).
+
+## 22/12 14:1x — engenheiro: B763 PRONTA, NÃO publicada (esperando o OK da Stefany)
+- Caso (falha 3681, cliente final 4559): pediu para cancelar em 21/12 17:48 e em 22/12 08:07 a nuvem mandou o link da mesma proposta; recusou de novo às 13:23. O radar B692 ainda mandaria lembrete até o 10º dia.
+- **B763** (regra B255 "desistiu: não insistir"): o agente encerra com motivo de recusa DO CLIENTE → 15 dias sem lembrete automático de link (radar B692, toque da manhã, follow-up da manhã, zelador) para proposta feita antes da recusa; proposta nova segue normal. `B763 = 0` desliga. teste_b763 15·0.
+- Não publicada porque a bateria principal (teste_f2_hora) NÃO dá 0 errados: já para no S76 (vídeo do pós-venda) também sem a B763. Resultados iguais antes e depois; teste_aum (2), teste_b613 (1), teste_b641 (1) e teste_refinfacta (não termina em 50 s) também já eram assim.
+- Para publicar: renomear `tools/deploy/publicar/b763.json.pronto` para `.json` e pôr no main. Depois, encerrar de novo o caso 4559 pela rota /ag/enc com o motivo "cliente recusou depois do contorno" (a marca só é gravada por encerramento feito depois da publicação).
+- Não coberto: resposta "3 - Cancelar" sem o agente encerrar o caso (foi o que houve em 21/12).

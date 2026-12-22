@@ -1,0 +1,21 @@
+// Teste do B763 (cliente que recusou não recebe lembrete do link). uso: TZ=UTC node --no-warnings nuvem/teste_b763.mjs
+import fs from 'node:fs';
+const src = fs.readFileSync(new URL('./worker.js', import.meta.url).pathname, 'utf8');
+let ok = 0, er = 0; const T = (n, c) => { if (c) ok++; else { er++; console.log('ERRO:', n); } };
+const lin = ini => { const i = src.indexOf(ini); return src.slice(i, src.indexOf('\n', i)); };
+const { poe, rec, RE } = new Function('f13', lin('const RECUSA763_RE') + '\n' + lin('async function recusa763Poe(') + '\n' + lin('async function recusou763(') + '\nreturn { poe: recusa763Poe, rec: recusou763, RE: RECUSA763_RE };')(x => String(x));
+const kv = {}; const env = { DB: { prepare: q => ({ bind: (k, v, exp) => ({ run: async () => { kv[k] = { v, exp }; }, first: async () => (kv[k] && kv[k].exp > v ? { v: kv[k].v } : null) }) }) } };
+const F = '5511900000000', ag = Date.now();
+T('sem recusa → lembrete segue', await rec(env, F, ag - 1e7) === false);
+T('motivo real do caso é recusa', RE.test('cliente recusou de novo depois do contorno: pediu para cancelar em 21/12'));
+T('pediu para sair é recusa', RE.test('pediu para sair'));
+for (const m of ['retorno combinado para o dia 05', 'já recebeu a resposta final', 'banco recusou, sem outro banco', 'proposta cancelada no banco, cliente avisado']) T('não é recusa do cliente: ' + m, !RE.test(m));
+T('retorno combinado não grava', await poe(env, F, 'retorno combinado para o dia 05') === false && await rec(env, F, ag - 1e7) === false);
+T('recusa grava', await poe(env, F, 'cliente recusou depois do contorno') === true);
+T('proposta feita antes da recusa → sem lembrete', await rec(env, F, ag - 1e7) === true);
+T('proposta nova depois da recusa → lembrete normal', await rec(env, F, Date.now() + 60000) === false);
+T('outro cliente não é afetado', await rec(env, '5511911111111', ag - 1e7) === false);
+T('B763 = 0 desliga', await rec({ ...env, B763: '0' }, F, ag - 1e7) === false);
+T('os 4 lembretes olham a recusa', (src.match(/await recusou763\(env/g) || []).length === 4);
+T('agEncerra grava a recusa', src.includes('if (fone) await recusa763Poe(env, fone, mot);'));
+console.log(`B763: ${ok} ok, ${er} erro(s)`); process.exit(er ? 1 : 0);
