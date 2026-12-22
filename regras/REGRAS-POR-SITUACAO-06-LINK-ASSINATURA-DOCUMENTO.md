@@ -286,3 +286,4 @@ Chaves de desligar (nuvem): `ZEL_PAG=0`, `ZEL_D01CONF=0`, `ZEL_LINKNC=0`. Contad
 ## ⛔⭐ REGRA DA STEFANY 22/12/2026 13:14 — LINK COM VALOR ERRADO: REFAZER NA HORA (B761)
 - Digitou errado (valor/parcela acima da margem, tabela errada) → a proposta errada **cancela sozinha** (não cancelar, não esperar o banco, não perguntar se assinou). Fazer **na hora** a proposta certa na margem certa, na opção que o cliente escolheu, mandar o link e pedir para **desconsiderar o link anterior**.
 - Pedido "passado ao Chrome" não espera mais 10 min: a central do Chrome não pega a fila de aceitos desde 17/12 → a nuvem assume em 1 min (B761).
+- ⛔ Vale **MESMO QUE A ERRADA JÁ ESTEJA ASSINADA/AUTORIZADA**: nunca pedir para o cliente NÃO assinar o link certo, nunca "confirmar com a responsável qual vale", nunca falar em "ficar com dois" (erro do agente 22/12 13:26).
