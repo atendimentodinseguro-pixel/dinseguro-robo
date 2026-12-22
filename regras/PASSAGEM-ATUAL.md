@@ -1487,3 +1487,6 @@ Este chat ficou sem token e sem o Chrome. Tudo abaixo JÁ ESTÁ NO AR (conferido
 - Os pedaços estão em `tools/deploy/publicar/b758.json.pronto` e `b759.json.pronto` (extensão .pronto para o push NÃO publicar). Com o OK: renomear para .json e commitar (um commit por json, cada um dispara a Action) ou disparar à mão.
 - Regras do agente: limite de 2 propostas do C6 REVOGADO em todos os arquivos (commit 35d53a3); regra nova no topo de REGRAS-ESSENCIAIS-AGENTE e seção "TODAS AS OPORTUNIDADES" na situação 13.
 - Ainda não visto com cliente real. A troca pedida às 12:39 pelo agente para o cliente final 2590 (contrato do Paraná) ficou sem retorno da nuvem — motivo não visto (este chat não lê o D1).
+
+## 22/12 13:05 — B760 no ar (conta 1, este chat) — pedido da Stefany 13:00
+- Vídeo de depoimento no pós-venda (depois da /W40) → a nuvem pergunta 1 vez se o cliente AUTORIZA a divulgação nos canais e redes sociais (SIM/NÃO) e deixa nota; o agente registra a resposta. B760 = 0 desliga. teste_b760 10·0; ar igual: true. ATENÇÃO: B758 e B759 são da outra sessão (.pronto, esperando OK) — por isso este ficou B760. Ainda não visto com cliente real (a cliente do pedido recebeu a pergunta à mão).
