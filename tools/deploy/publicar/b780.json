@@ -1,0 +1,22 @@
+[
+[
+"async function refinApiPasso(env, job) {",
+"function linkObs780(L) { for (const o of (L || [])) { if (!o || String(o.source || '') !== 'API') continue; const m = String(o.text || '').match(/https:\\/\\/web\\.c6consig\\.com\\.br\\/[A-Za-z0-9]+/); if (m) return m[0]; } return ''; }   /* B780: link do C6 nas observações (da mais nova para a mais velha) */\nasync function refinApiPasso(env, job) {"
+],
+[
+"    if (!/^https?:\\/\\//.test(link)) { if (Date.now() - (+job.tDig || 0) > 40 * 60000) return refinOk(env, { cpf, ok: 0, erro: 'API: proposta '",
+"    if (!/^https?:\\/\\//.test(link) && d.proposal_id && String(env.B780 || '1') !== '0') { try { const o7 = await ncReq2(env, 'GET', '/proposals/' + d.proposal_id + '/observations?per_page=50'); link = linkObs780((o7 && o7.data) || []); if (link) await log(env, 'f2', String(job.fone).slice(-4) + ' B780: link do C6 achado nas observações do New Corban (campo de link vazio), proposta ' + (num || '?')); } catch (e) {} }   /* B780 (falhas 3691/3692, 22/12, cliente final 0339): o New Corban deixou o campo do link vazio e o link do C6 veio só numa observação; a nuvem esperou 40 min e avisou 'sistema instável' a quem já tinha assinado. B780 = 0 desliga */\n    if (!/^https?:\\/\\//.test(link)) { if (Date.now() - (+job.tDig || 0) > 40 * 60000) return refinOk(env, { cpf, ok: 0, erro: 'API: proposta '"
+],
+[
+"        if (/oferec|proposta|desist|cancel|n[ãa]o quero (mais|seguir)|baixou os juros|reduz|diminu/i.test(t)) { await agente(",
+"        if (String(env.B778 || '1') !== '0' && nossa778(t)) { await agente('o cliente encaminhou de volta uma mensagem NOSSA da régua da portabilidade (não é oferta do banco nem desistência). Se ele perguntou se é nossa, confirmar; se escreveu algo a mais, responder.'); continue; }   /* B778 (falha 3693, 22/12, cliente final 6979): o texto encaminhado tem 'proposta' e 'cancelada' e a régua parava como se ele tivesse desistido. B778 = 0 desliga */\n        if (/oferec|proposta|desist|cancel|n[ãa]o quero (mais|seguir)|baixou os juros|reduz|diminu/i.test(t)) { await agente("
+],
+[
+"async function rptAcha(env) {",
+"function nossa778(t) { const s = String(t || ''); return s.length > 120 && Object.keys(RPT_MARCA).some(k => RPT_MARCA[k].test(s)); }   /* B778: texto comprido com a marca de uma mensagem da régua = mensagem nossa encaminhada */\nasync function rptAcha(env) {"
+],
+[
+"if (r644 && r644.ok) return 1; if (/^TROCA/i.test(cmd))",
+"if (r644 && r644.ok && r644.ja && String(env.B779 || '1') !== '0') return nao(r644.motivo + '. Confira no New Corban: proposta andando → acompanhar; CANCELADA ou nenhuma proposta → a nuvem não refaz sozinha, siga pelas regras'); if (r644 && r644.ok) return 1; if (/^TROCA/i.test(cmd))"
+]
+]
