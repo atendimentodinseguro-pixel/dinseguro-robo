@@ -1,0 +1,14 @@
+[
+ [
+  "map(f2TxtMsg).slice(-3).join(' '))) continue; P.ret30 = ag;",
+  "map(f2TxtMsg).slice(-3).join(' '))) continue; if (String(env.RET_OBR || '1') !== '0' && /n[ãa]o[\\s,.!]*(muito\\s+)?obrigad/i.test(ms.filter(m => m.autor === 'usuario').map(f2TxtMsg).slice(-3).join(' '))) continue;   /* RET_OBR (engenheiro 22/12: cliente disse 'Não obrigado' e a RETOMA digitou mesmo assim): é recusa igual a 'não quero'. RET_OBR = 0 desliga */ P.ret30 = ag;"
+ ],
+ [
+  "      const r1 = await fetch(ZR + '/v2/contacts', { method: 'POST',",
+  "      /* ANZR_EXISTE (engenheiro 19/12: 7309 e 6979, 18/12 21:23–21:57): o POST voltou 400 'Contact already exists' — o Zap criou o contato na mesma hora (corrida) ou a busca por telefone não achou. Antes tentava criar de novo (mesmo 400) e virava falha. Agora: procura de novo; achou → segue para o PUT do anúncio; não achou → anota 'já existe' (a cura tenta de novo em 20 min), sem falha. ANZR_EXISTE = 0 desliga */\n      if (String(env.ANZR_EXISTE || '1') !== '0' && r0.status === 400 && /already exists/i.test(m0)) { let c2 = ''; try { c2 = await zrAchaContato(env, fone); } catch (e) {} if (!/^[0-9a-f]{24}$/.test(c2)) { await log(env, 'anuncio', String(fone).slice(-4) + ' ANZR_EXISTE: contato de anúncio já existe no Zap, a busca por telefone ainda não acha → a cura põe o anúncio na próxima rodada'); return 'já existe'; } cid = c2; }\n      if (!/^[0-9a-f]{24}$/.test(cid)) {\n      const r1 = await fetch(ZR + '/v2/contacts', { method: 'POST',"
+ ],
+ [
+  ": 'erro ') + r1.status; }   /* ANZR_CURA:",
+  ": 'erro ') + r1.status; } }   /* ANZR_CURA:"
+ ]
+]

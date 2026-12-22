@@ -7,7 +7,7 @@ T('só pega dcy765 com ficha', src.includes("if (!a || !a.dcy765 || !a.ficha ||"
 T('pedido nasce ficha_ok DAYCOVAL aceito', src.includes("tipo: 'cpf', estado: 'ficha_ok', banco: 'DAYCOVAL', bancoStefany: 'DAYCOVAL'") && src.includes("aceite: 1, parcBot: pc75"));
 T('devolve em /dcy_res', src.includes("await fetch(N.base + '/dcy_res/' + N.seg, { method: 'POST', body: JSON.stringify(corpo) })"));
 T('não troca de banco no robô', src.includes("function proxBanco1315(o, falhou) { if (o && o.z1775 && !+GM_getValue('v1775_off', 0)) return '';"));
-T('versão', src.includes("const VERSAO = '17.75'"));
+T('versão', /const VERSAO(_1775)? = '17.75'/.test(src));
 // o executor da aba do Daycoval aceita o pedido como nasce
 const o = { tipo: 'cpf', estado: 'ficha_ok', banco: 'DAYCOVAL', ficha: { cpf: '1' }, aceite: 1, chk936: Date.now(), t: Date.now() };
 const filtro = x => x && x.tipo === 'cpf' && x.estado === 'ficha_ok' && (x.chk936 || !(x.aceite || x.simGravar || x.aceitouSim) || Date.now() - (+x.t || 0) > 90000) && (x.tipo !== 'cpf' || x.aceite || x.simGravar || x.ab1086Done || Date.now() - (+x.t || 0) > 60000) && !(x.ex50 && !x.ex50Ok && (x.aceite || x.simGravar || x.aceitouSim)) && x.banco === 'DAYCOVAL' && x.ficha && x.ficha.cpf;
