@@ -189,3 +189,7 @@
 
 ## FACTA: só o link da portabilidade (Stefany 22/12 14:50 — B771)
 A FACTA devolve 2 links (portabilidade e refin). Ao cliente vai **só o link da portabilidade**: o do refin não abre no começo e vai junto. A nuvem já manda assim (B771; B771 = 0 volta a mandar os 2).
+
+## C6: um link só para tudo (Stefany 22/12 14:55 — B772)
+O C6 junta port, refin e novo no mesmo link. A nuvem espera todas as trocas ficarem prontas e manda uma mensagem só por link (link igual = junta; link diferente = separado). A troca que não passou (sem oferta ou erro do banco) é contada ao cliente na mesma mensagem ("❌ Não passou no banco agora: parte X…"). B772 = 0 volta ao antigo.
+A CONFERIR: se o empréstimo novo do C6 digitado junto com port + refin sai no mesmo link (Stefany acha que sim).

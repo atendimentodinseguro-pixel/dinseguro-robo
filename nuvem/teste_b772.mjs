@@ -1,0 +1,28 @@
+// Teste do B772 (mesmo link = 1 mensagem; troca que não passou é contada). uso: TZ=UTC node --no-warnings nuvem/teste_b772.mjs
+import fs from 'node:fs';
+const src = fs.readFileSync(new URL('./worker.js', import.meta.url).pathname, 'utf8');
+let ok = 0, er = 0; const T = (n, c) => { if (c) ok++; else { er++; console.log('ERRO:', n); } };
+const i = src.indexOf('function port772('); const fn = src.slice(i, src.indexOf('\n', i));
+const portCabOp = (job, o) => '[CAB ' + (o.contratos || []).join(',') + ']';
+const portTextoPronto = (nome, b, L, link) => '[TXT ' + b + ' ' + L.map(x => x.contrato).join(',') + ' ' + link + ']';
+const port772 = new Function('portCabOp', 'portTextoPronto', fn + '\n; return port772;')(portCabOp, portTextoPronto);
+const job = { nome: 'Fulana', partes: [{ k: 2, de: 4, nome: 'Troca do seu contrato do Pine', contrato: '111' }, { k: 3, de: 4, nome: 'Troca do seu contrato do Pine', contrato: '222' }, { k: 4, de: 4, nome: 'Troca do seu contrato da Facta', contrato: '333' }], pacote: { bancos: { C6: [{ contrato: '111' }, { contrato: '222' }], FACTA: [{ contrato: '333' }] } }, ops: [] };
+let v = [{ banco: 'C6', contratos: ['111'], link: 'L1' }, { banco: 'C6', contratos: ['222'], link: 'L1' }];
+let r = port772(job, v, ['a', 'b']);
+T('mesmo link → 1 mensagem', r.length === 1);
+T('mensagem junta os 2 contratos', /111,222/.test(r[0]) && /L1/.test(r[0]));
+v = [{ banco: 'C6', contratos: ['111'], link: 'L1' }, { banco: 'C6', contratos: ['222'], link: 'L2' }];
+r = port772(job, v, ['a', 'b']);
+T('links diferentes → 2 mensagens como antes', r.length === 2 && r[0] === 'a' && r[1] === 'b');
+job.foraSo = [{ contrato: '333', motivo: 'x' }];
+r = port772(job, [{ banco: 'C6', contratos: ['111', '222'], link: 'L1' }], ['a']);
+T('troca sem oferta contada ao cliente', /Não passou no banco/.test(r[0]) && /parte 4 \(troca do seu contrato da Facta\)/.test(r[0]));
+job.foraSo = []; job.ops = [{ banco: 'FACTA', contratos: ['333'], erro: 'recusou' }, { banco: 'C6', contratos: ['111', '222'], link: 'L1' }];
+r = port772(job, [job.ops[1]], ['a']);
+T('operação com erro contada ao cliente', /parte 4/.test(r[0]));
+job.ops = []; r = port772(job, [{ banco: 'C6', contratos: ['111', '222'], link: 'L1' }], ['a']);
+T('tudo passou → texto igual', r.length === 1 && r[0] === 'a');
+r = port772(job, [{ banco: 'C6', contratos: ['111'], link: 'L1', comMargem: 1 }, { banco: 'C6', contratos: ['222'], link: 'L1' }], ['a', 'b']);
+T('combo com empréstimo novo não é juntado', r.length === 2);
+T('chave B772 no portDeps', /b772: String\(env\.B772 \|\| '1'\) !== '0'/.test(src) && /if \(D\.b772\) \{ try \{ job\.textos = port772/.test(src));
+console.log(`B772: ${ok} ok, ${er} erro(s)`); process.exit(er ? 1 : 0);
