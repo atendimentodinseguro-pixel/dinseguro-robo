@@ -1,0 +1,10 @@
+[
+ [
+  "if (String((env && env.FALHA_ORDEM) || '1') === '0') return t; const i =",
+  "if (String((env && env.FALHA_ORDEM) || '1') === '0') return t; if (/^\\S+ agente ENCERROU o caso: /.test(t) || /^\\S+ FC_RETENTA: alguém já respondeu o cliente/.test(t)) return '';   /* B755 (engenheiro 22/12, falhas 3621/3622): avisos de que deu certo; 'parou'/'falhou' vinham do meio do texto e chamavam o engenheiro à toa */ const i ="
+ ],
+ [
+  "if (P) { if (['gente', 'erro'].includes(String(P.st))) { const r =",
+  "if (P) { const des755 = String(P.st) === 'chrome' && String(env.ENC_DESISTE || '1') !== '0' && /\\bdesisti(u|ram)\\b|pediu (para|pra) cancelar/i.test(mot) && !/n[ãa]o desisti/i.test(mot);   /* B755 (falha 3622): o cliente desistiu e o pedido que só esperava o robô ('chrome') continuava vivo — passado o prazo, a nuvem seguia com ele. Só fecha o pedido da nuvem; não cancela proposta em banco. Digitação já em curso não é tocada. ENC_DESISTE = 0 desliga */ if (des755 || ['gente', 'erro'].includes(String(P.st))) { const r ="
+ ]
+]
