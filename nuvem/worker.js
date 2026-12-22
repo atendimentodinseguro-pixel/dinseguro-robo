@@ -5661,6 +5661,8 @@ async function cltFgtsPasso(env, C) {
   await cltFgtsSimula(env, C); await cltPoe(env, C);
 }
 /* volta de um cliente (relógio de 1 min ou mensagem dele) */
+/* B781 (Stefany 22/12 18:08 'CLT é ticket baixo e muito volume… passou de meia hora sem retorno, avisar o cliente que está encerrando, portas abertas, e fecha'): encerramento automático do CLT com o aviso padrão (F2_TENC, o mesmo do INSS). Fora das 8h–21h o aviso e o fechamento ficam para as 8h05; com a janela de 24 h vencida fecha sem aviso. B781 = 0 volta a fechar sem aviso */
+async function clt781Enc(env, C, ag, h, etq, stage, motivo) { if (String(env.B781 || '1') === '0') return cltFecha(env, C, etq, stage, motivo); if (h < 8 || h >= 21) { if (!C.enc781) { C.enc781 = 1; await cltLog(env, C, motivo + ' — fora do horário: o aviso de encerramento e o fechamento ficam para as 8h'); } C.prox = cltProxH(ag, 8, 5); return cltPoe(env, C); } if (+C.tCli > 0 && ag - +C.tCli > 23 * 3600000) return cltFecha(env, C, etq, stage, motivo + ' (janela de 24 h vencida: fechado sem aviso)'); const ok = await cltManda(env, C, F2_TENC(C.nm || '', h)); await cntMais(env, 'clt_enc781'); return cltFecha(env, C, etq, stage, motivo + (ok ? ' — avisei o encerramento (portas abertas)' : ' — o aviso de encerramento NÃO saiu')); }
 async function cltVolta(env, C, ag) {
   ag = ag || Date.now(); const h = env.__HORA !== undefined ? +env.__HORA : horaBR(); const prox = m => { C.prox = ag + m * CLT_MIN; };
   if (C.st === 'cons') {
@@ -5701,7 +5703,7 @@ async function cltVolta(env, C, ag) {
     prox(C.c6Link ? 2 : 0.5); return cltPoe(env, C);
   }
   if (C.st === 'fgts_of') {
-    if (ag - (+C.tFgtsOf || ag) >= 30 * CLT_MIN) return cltFecha(env, C, CLT_ET_N, 'fgtsMudo', 'não respondeu a oferta do FGTS em 30 min');
+    if (ag - (+C.tFgtsOf || ag) >= 30 * CLT_MIN) return clt781Enc(env, C, ag, h, CLT_ET_N, 'fgtsMudo', 'não respondeu a oferta do FGTS em 30 min');
     prox(Math.max(1, Math.ceil((30 * CLT_MIN - (ag - (+C.tFgtsOf || ag))) / CLT_MIN))); return cltPoe(env, C);
   }
   if (C.st === 'fgts_aut') {
@@ -5711,7 +5713,7 @@ async function cltVolta(env, C, ag) {
     if (fim && (F.facta.semSaldo || F.presencabank.semSaldo) && !(F.facta.naoAut && F.presencabank.naoAut) && !F.facta.adesao && !F.presencabank.adesao) { await cltManda(env, C, CLT_TX.fgtsSem()); return cltFecha(env, C, CLT_ET_F, 'fgtsSem', 'FGTS sem saldo (' + (F.facta.motivo || F.presencabank.motivo).slice(0, 100) + ')'); }
     if (fim && (F.facta.adesao || F.presencabank.adesao) && !C.avAdesao) { C.avAdesao = 1; await cltManda(env, C, CLT_TX.fgtsAdesao()); await cltLog(env, C, 'FGTS: falta a adesão ao saque-aniversário'); }
     const desde = ag - (+C.tFgtsAut || ag);
-    if (desde >= 60 * CLT_MIN && C.cob) return cltFecha(env, C, CLT_ET_R, 'fgtsNaoAut', 'quis o FGTS e não autorizou os bancos');
+    if (desde >= 60 * CLT_MIN && C.cob) return clt781Enc(env, C, ag, h, CLT_ET_R, 'fgtsNaoAut', 'quis o FGTS e não autorizou os bancos');
     if (desde >= 30 * CLT_MIN && !C.cob) { if (h >= 8 && h < 21) { C.cob = ag; await cltManda(env, C, CLT_TX.fgtsCob(C.nm)); await cltLog(env, C, 'cobrança da autorização do FGTS'); } else { C.cob = ag; } C.tFgtsAut = ag - 30 * CLT_MIN; }
     if (fim) await cltFgtsSimula(env, C);   /* nova consulta a cada volta (3 min) até autorizar */
     prox(3); return cltPoe(env, C);
@@ -5738,6 +5740,7 @@ async function cltVolta(env, C, ag) {
   if (C.st === 'dig') { if (C.dig && C.dig.opId) return cltConfereDig(env, C, false); if (ag - (+C.tMod || ag) > 5 * CLT_MIN) return cltDigPara(env, C, 'a digitação parou no meio (sem operação) — conferir na lista de propostas antes de refazer'); prox(1); return cltPoe(env, C); }
   if (C.st === 'noite') { if (cltNoite(env, h)) { C.prox = cltProx730(ag); return cltPoe(env, C); } await cltConsulta(env, C); return cltPoe(env, C); }
   if (C.st === 'cpf') {
+    if (String(env.B781 || '1') !== '0') { const fal781 = 30 * CLT_MIN - (ag - (+C.tCpf || ag)); if (fal781 <= 0) return clt781Enc(env, C, ag, h, null, null, 'não mandou o CPF em 30 min'); prox(Math.max(1, Math.ceil(fal781 / CLT_MIN))); return cltPoe(env, C); }   /* B781: sem CPF em 30 min → aviso de encerramento e fecha (antes: saía do fluxo em 2 h e ficava aberto) */
     if (ag - (+C.tCpf || ag) > 2 * 60 * CLT_MIN) { C.st = 'fim'; C.prox = 0; await cltLog(env, C, 'CPF não veio em 2 h: saí do fluxo (o zelador segue com a conversa)'); return cltPoe(env, C); }
     prox(30); return cltPoe(env, C);
   }

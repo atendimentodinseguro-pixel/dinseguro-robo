@@ -55,7 +55,7 @@ Funil **"Vendas CLT e FGTS"**: Chegou CLT → Consultando CPF → Selfie C6 envi
 - Oferta: apresentar (regra 33), pedir a conta do titular (conferir se o banco aceita: lista em CLT-ROTEIROS-BANCOS), simular de novo pelo conector para pegar o `offer_token` e digitar. Presença pede endereço completo, nome da mãe e sexo. Mandar o link. Assinou → etiqueta `04 D - CLT fechou negócio`.
 - Na FACTA o telefone fica preso ao primeiro CPF em que foi usado; a FACTA manda 1 pedido de autorização por vez por CPF.
 
-## 22/12 18:08 — Encerramento automático do CLT (Stefany) — B781 (preparado, publicar só com OK)
+## 22/12 18:08 — Encerramento automático do CLT (Stefany) — B781 (publicado 22/12 18:16 com o "sim" dela)
 - CLT é ticket baixo e muito volume: a nuvem faz tudo (consulta, simulação, oferta) sem acionar o agente; agente só em caso específico.
 - Sem retorno em 30 min → a nuvem manda o aviso padrão de encerramento (o mesmo do INSS: "vou encerrar o seu atendimento por aqui… a porta continua aberta") e FECHA a conversa:
   - sem crédito CLT (mensagem padrão + oferta do FGTS) e cliente calado 30 min → aviso + fecha (etiqueta 04 N);
