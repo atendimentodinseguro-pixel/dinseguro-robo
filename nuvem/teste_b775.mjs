@@ -1,0 +1,23 @@
+// Teste do B775 (FACTA: relê o valor real do refin antes da mensagem). uso: TZ=UTC node --no-warnings nuvem/teste_b775.mjs
+import fs from 'node:fs';
+const src = fs.readFileSync(new URL('./worker.js', import.meta.url).pathname, 'utf8');
+let ok = 0, er = 0; const T = (n, c) => { if (c) ok++; else { er++; console.log('ERRO:', n); } };
+const i = src.indexOf('if (D.b775 && vivas.length'); const j = src.indexOf('B775 = 0 volta ao antigo */', i) + 'B775 = 0 volta ao antigo */'.length; const st = src.slice(i, j);
+const pN = src.slice(src.indexOf('const portN2 ='), src.indexOf('\n', src.indexOf('const portN2 ='))); const pB = src.slice(src.indexOf('const portBrl'), src.indexOf('\n', src.indexOf('const portBrl')));
+const roda = new Function(pN + '\n' + pB + '\n return async (D, job, vivas) => { for (const _ of [1]) { ' + st + ' return "passou"; } return "esperou"; };')();
+const agora = 1_000_000_000;
+const mk = () => ({ cpf: '11144477735', pacote: { bancos: { FACTA: [{ contrato: '111', troco: 1858.60 }] } }, ops: [] });
+const op = () => ({ banco: 'FACTA', contratos: ['111'], propostas: ['9001', '9002'], troco: 1858.60, link: 'L', t: agora - 60000 });
+let logs = []; const D = { b775: true, agora: () => agora, jobPoe: async () => {}, log: async m => logs.push(m), nc: async () => ({ data: [{ bank_reference: { proposal_number: '9002' }, proposal: { released_amount: 571.69 } }] }) };
+let job = mk(), o = op(); T('menos de 3 min da digitação → espera', await roda(D, job, [o]) === 'esperou' && !job.v775);
+o.t = agora - 200000; T('depois de 3 min → segue', await roda(D, job, [o]) === 'passou' && job.v775 === 1);
+T('valor real no texto (pacote)', job.pacote.bancos.FACTA[0].troco === 571.69 && o.troco === 571.69 && o.trocoSim === 1858.60);
+T('anotou no log', /1\.858,60.*571,69/.test(logs.join(' ')));
+job = mk(); o = op(); o.t = 0; job.v775 = 1; T('já conferido → não relê', await roda(D, job, [o]) === 'passou' && job.pacote.bancos.FACTA[0].troco === 1858.60);
+job = mk(); o = op(); o.t = 0; o.banco = 'C6'; T('outro banco → não mexe', await roda(D, job, [o]) === 'passou' && !job.v775);
+job = mk(); job.pacote.bancos.FACTA = [{ contrato: '111', troco: 1000 }, { contrato: '222', troco: 3000 }]; o = op(); o.t = 0; o.contratos = ['111', '222']; o.troco = 4000; D.nc = async () => ({ data: [{ bank_reference: { proposal_number: '9002' }, proposal: { released_amount: 2000 } }] });
+await roda(D, job, [o]); T('combo: divide o real na proporção', job.pacote.bancos.FACTA[0].troco === 500 && job.pacote.bancos.FACTA[1].troco === 1500);
+job = mk(); o = op(); o.t = 0; D.nc = async () => { throw new Error('fora'); }; T('New Corban fora → segue com o da simulação', await roda(D, job, [o]) === 'passou' && job.pacote.bancos.FACTA[0].troco === 1858.60);
+job = mk(); o = op(); o.t = agora; T('B775 = 0 → antigo (não espera)', await roda(Object.assign({}, D, { b775: false }), job, [o]) === 'passou');
+T('chave no portDeps', /return \{ b775: String\(env\.B775 \|\| '1'\) !== '0', b772/.test(src));
+console.log(`B775: ${ok} ok, ${er} erro(s)`); process.exit(er ? 1 : 0);

@@ -199,3 +199,6 @@ A regra B442 (FACTA no invalidez só com 60 anos ou mais OU mais de 15 anos de D
 
 ## FACTA recalcula o refin depois da digitação (22/12, casos finais 5972 e 8200)
 O valor liberado do refin da FACTA cai ~1 min depois da digitação (ex.: R$ 1.858,60 → R$ 571,69). Antes de dizer valor ao cliente, conferir o valor liberado do refin no New Corban DEPOIS da digitação. Nunca repetir o valor da simulação.
+
+## FACTA: a mensagem do link sai com o valor REAL do refin (B775, OK da Stefany 22/12 15:13)
+A nuvem espera 3 min depois da digitação na FACTA, relê no New Corban o valor liberado do refin e monta a mensagem com o valor real (a FACTA recalcula ~1 min depois). New Corban fora → sai com o da simulação, como antes. B775 = 0 desliga. O agente continua conferindo o valor no New Corban antes de falar valor ao cliente.
