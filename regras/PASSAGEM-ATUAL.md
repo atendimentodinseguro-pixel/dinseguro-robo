@@ -1494,3 +1494,10 @@ Este chat ficou sem token e sem o Chrome. Tudo abaixo JÁ ESTÁ NO AR (conferido
 ## 22/12 13:10 — B758 e B759 no ar (conta 1, este chat; OK da Stefany 13:05 "1 sim")
 - B758 publicada pelo push (ar igual: true). B759: o 1º push falhou (trecho das rotinas com "/* B690 */" não existe no ar) → b759.json corrigido e publicado por workflow_dispatch (ar igual: true).
 - Stefany 13:05 "2 direto para o cliente": a B759 deve OFERECER ao cliente (modo REV_OPORT = 1, o agente oferece). A variável REV_OPORT ainda NÃO foi criada (o modo automático do Claude barrou a mudança no painel) — sem ela vale "anota" (só nota). Ainda não visto com cliente real.
+
+## 22/12 13:31–13:41 (conta 1)
+- REV_OPORT = 1 criado (OK Stefany 13:15): B759 oferece a reanálise direto ao cliente.
+- B761 no ar (OK 13:31): pedido "passado ao Chrome" → a nuvem assume em 1 min; "o Chrome fez" só conta proposta criada depois do repasse. Regra "link com valor errado" (vale mesmo com a errada assinada; nunca pedir para não assinar o link certo).
+- B762 no ar (Stefany 13:36 "corrija tudo na nuvem e agente"): proposta substituída (mesmo CPF/banco/produto, outra criada 10 min–3 dias depois com parcela menor) não gera "APROVADA + data" nem tarefa de retorno; kv `semdata762_<id NC>` cala a data automática da proposta. Regra "data só da proposta que vale" nas regras do agente. Chave B762.
+- Caso real 22/12 (FACTA, cliente final 5757): proposta errada assinada → nuvem mandou data dela às 13:24 e o agente às 13:26 mandou "não assina o link novo". Corrigido à mão às 13:33; cliente com `semdata762` na proposta certa.
+- Ainda não visto com cliente real: B761, B762. Falta: erro do AJUSTE PELA MARGEM (avisou valor novo e digitou o antigo sem carência).
