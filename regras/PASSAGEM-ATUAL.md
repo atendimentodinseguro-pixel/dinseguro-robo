@@ -19,6 +19,11 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 - Stefany deu o OK às 11:35 para trocar o AG_CONTA para 1. Ao conferir pela API do painel, ele JÁ estava em 1 (trocado por uma implantação pelo painel entre 21/12 21:32 e 22/12 01:18). Nada foi implantado agora. AG_URL_1 e AG_TOKEN_1 presentes; 51 bindings.
 - B733 e B734 estão no ar: a falha da publicação foi só na conferência final (leu cedo). Prova: a B734 começou com o ar já com +441 caracteres (a B733) e a B735 com +2.309 (a B734).
 
+## 22/12 11:40 — conta 1 assumiu (Claude 1)
+- Conferido: B754 publicada em 21/12 21:31 por outra sessão (log "ar igual ao enviado: true"); AG_CONTA = 1 já estava feito; Chrome do atendimento = Browser 2 (029ef019).
+- Tarefas da conta 1 religadas em 21/12 21:40 (coleta de comissões, refin puro, quem assinou, funil 8h48, vigia da verba, conversões Meta). Desligadas agora com o OK da Stefany: régua do Israel (terminou 15/12) e as 2 rondas do vigia de sábado (:07 e :12, usam o Botmaker desligado).
+- Faltam na conta 1: relatórios + remarketing 8h53 (versão Botmaker congelado), foto da saúde do painel e engenheiro da nuvem — esperando o texto das tarefas da conta 2. A conta 2 precisa pausar as que já rodam aqui.
+
 ## ⭐ TROCA 21/12/2026 19:40 — CONTA 2 → CONTA 1 (passagem semanal; Stefany 21/12 19:24)
 De 17/12 09:30 até 21/12 o projeto ficou na **conta 2**, com vários chats mexendo ao mesmo tempo (nuvem, robô do Chrome, radares, portabilidade, CLT, Meta, comissões, leads do FullConsig). As entradas abaixo desta seção são o registro de cada um; o git log é a fonte final (`git log --since=2026-12-17 --format='%ad %h %s' --date=format:'%d/%m %H:%M'`).
 
