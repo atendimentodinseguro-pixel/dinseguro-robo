@@ -15,6 +15,10 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 - **⭐ PEDIDO DA STEFANY 21/12 22:34 (fazer em 22/12):** "Quali e muitos outros sem desbloquear o benefício e sem fazer a anuência — resolver todos os casos amanhã e PADRONIZAR NA NUVEM; FACTA e C6 também." Levantamento das 23h: 49 propostas assinadas paradas em desbloqueio/anuência (43 clientes; FACTA 14 desbloqueio "266", Quali 13 desbloqueio, C6 8 desbloqueio + 14 anuência/saldo). Causas achadas: (1) na EVOLUÇÃO o desbloqueio só chama o agente (não há envio automático como na anuência); (2) janela de 24 h fechada → 1 mensagem pelo WhatsApp Web e a régua RFF encerra quieta ("o conteúdo foi pelo WhatsApp Web") — ninguém cobra nos dias seguintes; (3) a FACTA alterna AUTORIZADO ↔ 266 a cada ~6 min e chama o agente toda vez; (4) as abas do robô (WhatsApp Web incluso) estavam fechadas desde a troca de conta. Lista com nomes/telefones fica fora do repositório (chat da conta 1).
 - Ainda **não visto com cliente real**: B754 e a troca AG_CONTA = 1 (primeiro chamado do agente pela conta 1).
 
+## 22/12 11:40 — conta 1: AG_CONTA conferido = 1 (sem mudança)
+- Stefany deu o OK às 11:35 para trocar o AG_CONTA para 1. Ao conferir pela API do painel, ele JÁ estava em 1 (trocado por uma implantação pelo painel entre 21/12 21:32 e 22/12 01:18). Nada foi implantado agora. AG_URL_1 e AG_TOKEN_1 presentes; 51 bindings.
+- B733 e B734 estão no ar: a falha da publicação foi só na conferência final (leu cedo). Prova: a B734 começou com o ar já com +441 caracteres (a B733) e a B735 com +2.309 (a B734).
+
 ## ⭐ TROCA 21/12/2026 19:40 — CONTA 2 → CONTA 1 (passagem semanal; Stefany 21/12 19:24)
 De 17/12 09:30 até 21/12 o projeto ficou na **conta 2**, com vários chats mexendo ao mesmo tempo (nuvem, robô do Chrome, radares, portabilidade, CLT, Meta, comissões, leads do FullConsig). As entradas abaixo desta seção são o registro de cada um; o git log é a fonte final (`git log --since=2026-12-17 --format='%ad %h %s' --date=format:'%d/%m %H:%M'`).
 
