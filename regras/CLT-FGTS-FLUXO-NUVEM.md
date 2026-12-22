@@ -77,3 +77,8 @@ Funil **"Vendas CLT e FGTS"**: Chegou CLT → Consultando CPF → Selfie C6 envi
   - voltou depois do encerramento sem oferta → sem CPF: pede o CPF; com CPF: reenvia a mensagem padrão com o FGTS (1x em 12 h). CPF novo → consulta nova.
 - A conferência de "cliente sem resposta" não chama mais o agente para cliente CLT sem oferta.
 - Chave B782 = 0 volta ao antigo. Teste: nuvem/teste_b782.mjs (e teste_clt R2 roda com B782 = 0).
+
+## B784 — INSS sem benefício, mas com carteira assinada (Stefany 22/12 18:23, OK 18:35)
+- Cliente que entrou pelo INSS, não tem benefício e a consulta CLT ACHOU emprego (sem margem, margem abaixo da mínima ou reprovado) é cliente CLT: a nuvem manda o "sem crédito CLT + oferta do FGTS", etiqueta 04 I, etapa fgts_of; sem resposta em 30 min → encerramento do B781.
+- O 07 (retorno padrão + fecha) fica só para quem NÃO tem carteira assinada (sem vínculo, matrícula não encontrada, fora da Dataprev).
+- Chave B784 = 0 volta ao antigo.

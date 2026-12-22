@@ -1,0 +1,6 @@
+[
+[
+"  if (C.inss && String(env.INSS_CLT_07 || '1') !== '0') {",
+"  const emp784 = String(env.B784 || '1') !== '0' && /margem/i.test(String(motivo || '')) && !/sem carteira|sem v[ií]nculo|n[ãa]o encontrada|dataprev/i.test(String(motivo || ''));   /* B784 (Stefany 22/12 18:23, cliente CLT que entrou pelo INSS: tinha carteira assinada sem margem, a nuvem mandou o 07 e fechou e o agente fez tudo): INSS sem benefício + EMPREGO achado (sem margem, margem baixa, reprovado) → fluxo CLT (sem crédito + oferta do FGTS), não o 07. B784 = 0 desliga */\n  if (emp784 && C.inss) { await cltLog(env, C, 'INSS sem benefício, mas tem carteira assinada (' + motivo + ') → fluxo CLT: sem crédito + oferta do FGTS (B784), sem 07'); await cntMais(env, 'b784_inss_clt'); }\n  if (C.inss && !emp784 && String(env.INSS_CLT_07 || '1') !== '0') {"
+]
+]
