@@ -99,7 +99,7 @@
 
 [B162] - **C6 sem margem real** (Autorizador → detalhe → "Valor da margem disponível: 0,00", só cartão) → retorno de sem margem + Q15 + fechar (PADRAO-VIGIA-GERENTE, caso Tereza).
 
-[B165] - **C6 com 2 propostas abertas no mesmo CPF → a 3ª é REPROVADA em 1 minuto**, sem motivo (robô 6.01 já trava). Como desde 28/11 não se cancela proposta, o caminho é o próximo banco da régua; se só o C6 fizer o cliente, perguntar à Stefany. ⛔ Nunca cancelar proposta assinada. Se a Stefany mandar cancelar alguma: depois disso o link antigo fica inválido — pegar o link NOVO e conferir que é diferente do que está no chat (PADRAO-CANCELAMENTO-C6, casos Marilza e Alessandro).
+[B165] - ⛔ REVOGADO (Stefany 22/12 12:53: "não tem limite de propostas mais e faz tudo no mesmo link para port e refin"; já valia na nuvem desde a B552 de 15/12) — o C6 NÃO tem mais limite de 2 propostas abertas por CPF. Não adiar troca, não mandar para outro banco e não cancelar por causa disso. Texto antigo, só histórico: **C6 com 2 propostas abertas no mesmo CPF → a 3ª é REPROVADA em 1 minuto**, sem motivo (robô 6.01 já trava). Como desde 28/11 não se cancela proposta, o caminho é o próximo banco da régua; se só o C6 fizer o cliente, perguntar à Stefany. ⛔ Nunca cancelar proposta assinada. Se a Stefany mandar cancelar alguma: depois disso o link antigo fica inválido — pegar o link NOVO e conferir que é diferente do que está no chat (PADRAO-CANCELAMENTO-C6, casos Marilza e Alessandro).
 
 [B169] - **Nome:** nunca o nome de outro cliente na simulação — conferir que o nome da ficha é o da conversa antes de mandar (PADRAO-REGRAS-12-11-2026, erro 110 Fabiano/Josias).
 
@@ -285,7 +285,7 @@
 
 [B438] - FACTA repetida NÃO é problema: não cancelar, não tratar como erro. O cuidado é só mandar ao cliente o link da proposta certa (a do valor combinado).
 
-[B439] - C6 continua com limite (regra 53).
+[B439] - ⛔ REVOGADO (Stefany 22/12 12:53: "não tem limite de propostas mais e faz tudo no mesmo link para port e refin"; já valia na nuvem desde a B552 de 15/12) — o C6 NÃO tem mais limite de 2 propostas abertas por CPF. Não adiar troca, não mandar para outro banco e não cancelar por causa disso. Texto antigo, só histórico: C6 continua com limite (regra 53).
 
 
 ## (origem) REGRAS 53 EM DIANTE (30/11 e 01/12/2026)

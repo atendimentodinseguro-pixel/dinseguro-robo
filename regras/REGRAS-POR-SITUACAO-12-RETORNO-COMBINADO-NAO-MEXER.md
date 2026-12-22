@@ -63,7 +63,7 @@
 
 [B437] - "facta não tem limite de proposta igual c6; as que não assina cancela automática com o tempo e não atrapalha as outras."
 
-[B439] - C6 continua com limite (regra 53).
+[B439] - ⛔ REVOGADO (Stefany 22/12 12:53: "não tem limite de propostas mais e faz tudo no mesmo link para port e refin"; já valia na nuvem desde a B552 de 15/12) — o C6 NÃO tem mais limite de 2 propostas abertas por CPF. Não adiar troca, não mandar para outro banco e não cancelar por causa disso. Texto antigo, só histórico: C6 continua com limite (regra 53).
 
 
 ## (origem) REGRAS 53 EM DIANTE (30/11 e 01/12/2026)
