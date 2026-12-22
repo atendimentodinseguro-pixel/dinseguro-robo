@@ -1,0 +1,10 @@
+[
+ [
+  "if (V && V.st !== 'fim') return !!(V.inss && Date.now() - (+V.t0 || 0) < 6 * 3600000",
+  "const corte9 = String(env.CLT_CORTE || '1') !== '0'; if (V && V.st !== 'fim' && !(corte9 && V.ini && V.st === 'noite' && V.cpf === cpf)) return !!(V.inss && Date.now() - (+V.t0 || 0) < 6 * 3600000"
+ ],
+ [
+  "  await cltEtq(env, C, [CLT_ET]); await cltCard(env, C, 'cons');\n  if (cltNoite(env, horaBR())) {",
+  "  /* CLT_CORTE (22/12, falha 3623): o atendimento foi cortado nos 30 s da Cloudflare depois da etiqueta CLT e antes de gravar o estado; a mensagem seguinte entrou como CLT nova e a nuvem pediu de novo o CPF que o cliente já tinha mandado. Agora o estado (com o CPF) é gravado ANTES da etiqueta; se cortar, a garantia (B598) retoma ou o relógio consulta (3 min; à noite, 7h30). CLT_CORTE = 0 desliga */\n  if (corte9) { C.ini = 1; C.st = 'noite'; C.prox = cltNoite(env, horaBR()) ? cltProx730(Date.now()) : Date.now() + 3 * 60000; await cltPoe(env, C); }\n  await cltEtq(env, C, [CLT_ET]); await cltCard(env, C, 'cons'); delete C.ini;\n  if (cltNoite(env, horaBR())) {"
+ ]
+]

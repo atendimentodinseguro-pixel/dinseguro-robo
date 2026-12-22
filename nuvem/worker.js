@@ -5350,10 +5350,12 @@ function inssCltLigado(env, fone) { const v = String(env.INSS_CLT || '').trim();
 async function cltDoInss(env, x) {
   if (!inssCltLigado(env, x.fone) || /^bm:/.test(String(x.sid || '')) || !(await cltDb(env))) return false;
   const cpf = so2(x.cpf).padStart(11, '0'); if (!cpfOk(cpf)) return false;
-  const V = await cltLe(env, x.fone); if (V && V.st !== 'fim') return !!(V.inss && Date.now() - (+V.t0 || 0) < 6 * 3600000 && String(env.INSS_CLT_VOLTA || '1') !== '0');   /* já está num fluxo CLT · B602: se é o fluxo que o próprio INSS→CLT abriu (volta da garantia depois de corte), o CLT continua dono — não cai no 07 */
+  const V = await cltLe(env, x.fone); const corte9 = String(env.CLT_CORTE || '1') !== '0'; if (V && V.st !== 'fim' && !(corte9 && V.ini && V.st === 'noite' && V.cpf === cpf)) return !!(V.inss && Date.now() - (+V.t0 || 0) < 6 * 3600000 && String(env.INSS_CLT_VOLTA || '1') !== '0');   /* já está num fluxo CLT · B602: se é o fluxo que o próprio INSS→CLT abriu (volta da garantia depois de corte), o CLT continua dono — não cai no 07 */
   const C = { fone: f13(x.fone), fEnvio: String(x.fEnvio || x.fone), sid: x.sid, conv: String(x.conv), nome: x.nome || '', nm: (typeof pn === 'function' ? pn(f2NomeZap(x.nome)) : '') || '', st: 'cpf', t0: Date.now(), tCpf: Date.now(), cpf, inss: 1 };
   await cntMais(env, 'inss_clt'); await cltLog(env, C, 'INSS: CPF sem benefício do INSS → consulta CLT antes do 07');
-  await cltEtq(env, C, [CLT_ET]); await cltCard(env, C, 'cons');
+  /* CLT_CORTE (22/12, falha 3623): o atendimento foi cortado nos 30 s da Cloudflare depois da etiqueta CLT e antes de gravar o estado; a mensagem seguinte entrou como CLT nova e a nuvem pediu de novo o CPF que o cliente já tinha mandado. Agora o estado (com o CPF) é gravado ANTES da etiqueta; se cortar, a garantia (B598) retoma ou o relógio consulta (3 min; à noite, 7h30). CLT_CORTE = 0 desliga */
+  if (corte9) { C.ini = 1; C.st = 'noite'; C.prox = cltNoite(env, horaBR()) ? cltProx730(Date.now()) : Date.now() + 3 * 60000; await cltPoe(env, C); }
+  await cltEtq(env, C, [CLT_ET]); await cltCard(env, C, 'cons'); delete C.ini;
   if (cltNoite(env, horaBR())) { await cltManda(env, C, CLT_TX.noite(C.nm)); C.st = 'noite'; C.prox = cltProx730(Date.now()); await cltLog(env, C, 'à noite (Dataprev fechado) → consulta CLT às 7h30'); }
   else { await cltManda(env, C, CLT_TX.cons()); await cltConsulta(env, C); }
   await cltPoe(env, C);

@@ -417,6 +417,23 @@ const presOk = presPolitica;
   let e = w.ev('qual a taxa?'); r = await W.cltTrata(w.env, e, o(w, e));
   T('IC7 com CLT_ON vazio, a resposta do cliente do INSS→CLT continua no fluxo CLT', r === true, { r });
 }
+{ // CC: CLT_CORTE (22/12, falha 3623): cortado nos 30 s depois da etiqueta CLT e antes de gravar o estado
+  const F = '5531900000001', CPF = '11144477735';
+  const mk = () => ({ fone: F, fEnvio: F, sid: 'sess', conv: 'c'.repeat(24), nome: 'Silvia', cpf: CPF, ag: Date.now(), E: {}, L: async () => {}, manda: async () => true });
+  const corta = async (env, hora) => { const w = mundo({ labels: [], ex: { 'presencabank-clt': presPolitica, 'facta-clt': oferta(5000, 200, 48) }, env: Object.assign({ __HORA: hora }, env) }); const f0 = globalThis.fetch; let parou = false;
+    globalThis.fetch = (u, i) => { if (/vincular_etiquetas/.test(String((u && u.url) || u))) { parou = true; return new Promise(() => {}); } return f0(u, i); };
+    W.cltDoInss(w.env, mk()); for (let i = 0; i < 100 && !parou; i++) await new Promise(z => setTimeout(z, 5)); globalThis.fetch = f0; w.M.labels = [W.CLT_ET]; return { w, parou }; };
+  let { w, parou } = await corta({}, 5);
+  T('CC1 cortado na etiqueta → o estado já está gravado com o CPF', parou && !!w.est() && w.est().cpf === CPF && w.est().inss === 1, { parou, est: w.est() });
+  let e = w.ev('Recebo  loas'); await W.cltTrata(w.env, e, o(w, e));
+  T('CC2 a mensagem seguinte NÃO pede o CPF de novo', !w.M.msgs.some(m => /CPF\* \(só os números\)/.test(m)), w.M.msgs);
+  ({ w } = await corta({}, 10)); let r = await W.cltDoInss(w.env, mk());
+  T('CC3 a garantia (B598) entrega de novo → retoma e consulta 1 vez', r === true && w.est().st === 'cons' && !w.est().ini && w.M.sims.filter(s => s.prod === 'clt').length === 2, { r, st: w.est() && w.est().st, sims: w.M.sims.length });
+  r = await W.cltDoInss(w.env, mk());
+  T('CC4 já consultando → não consulta em dobro', r === true && w.M.sims.filter(s => s.prod === 'clt').length === 2, w.M.sims.length);
+  ({ w } = await corta({ CLT_CORTE: '0' }, 10));
+  T('CC5 CLT_CORTE = 0 volta ao de antes (nada gravado no corte)', !w.est(), w.est());
+}
 { // G1–G5: caso de 17/12 10:18 (margem de R$ 8,01, Presença "idade fora da faixa"; o C6 encerrou com "esperando a selfie" e a nuvem mandou o FGTS no mesmo minuto)
   const facta8 = { status: 'failed', error: { code: 'bank.credit_policy_denied', bank_message: 'Valor maior que o permitido para politica de credito (R$ 9.000,00).', context: { employments: [{ metadata: { admission_date: '2023-07-03', available_margin: 8.01, eligible: true } }] } } };
   const presIdade = { status: 'failed', error: { code: 'bank.client_not_eligible', bank_message: 'CPF não elegível: Idade fora da faixa permitida (20-62 anos)' } };
