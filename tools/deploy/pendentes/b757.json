@@ -1,0 +1,6 @@
+[
+ [
+  "if (!ach) { if (ag > rffPrazo(env, +R.cria || 0)) {",
+  "if (!ach) { if (!R.h && R.conv && R.fone && (+R.nTroca || 0) < 3 && String(env.RFF_OUTRACONV || '1') !== '0') { let c7 = null; try { c7 = await nvConv(env, R.fone); } catch (e) {} if (c7 && c7._id && !c7.isFechado && String(c7._id) !== String(R.conv)) { const s7 = zrSidDe(c7); R.nTroca = (+R.nTroca || 0) + 1; R.conv = String(c7._id); if (s7) R.sid = s7; R.prox = ag + 60000; await grava(); await log(env, 'f2', String(R.fone).slice(-4) + ' RÉGUA FASE FINAL: o cliente está em outra conversa do Zap → a régua passou para ela'); continue; } }   /* B757 (engenheiro 22/12, final 4415: régua criada 08:00 na conversa que fechou às 08:01; o vídeo do desbloqueio saiu 08:02 na conversa nova, a régua só olhava a antiga → sem cobrança e falha falsa 3 h depois). No máximo 3 trocas. RFF_OUTRACONV = 0 desliga */ if (ag > rffPrazo(env, +R.cria || 0)) {"
+ ]
+]
