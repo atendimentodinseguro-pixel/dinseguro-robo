@@ -1,0 +1,23 @@
+// Teste do B770 (pedido TROCA: contrato com traço e CPF achado fora da memória). uso: TZ=UTC node --no-warnings nuvem/teste_b770.mjs
+import fs from 'node:fs';
+const src = fs.readFileSync(new URL('./worker.js', import.meta.url).pathname, 'utf8');
+let ok = 0, er = 0; const T = (n, c) => { if (c) ok++; else { er++; console.log('ERRO:', n); } };
+const i = src.indexOf('async function troca644('), j = src.indexOf('\nasync function ', i + 10); const fn = src.slice(i, j);
+const ic = src.indexOf('const cpfOk ='); const cpfOkL = src.slice(ic, src.indexOf('\n', src.indexOf('return dv(9)', ic)));
+let kv = {}, nc = '', poe = [], acao = null;
+const deps = { so2: x => String(x || '').replace(/\D/g, ''), kvGet1438: async k => kv[k] || '', ncCpfPorFone: async () => nc, f13: x => String(x).replace(/\D/g, ''), nvConv: async () => ({ _id: 'c1' }), zrSidDe: () => 's1', f2Poe: async p => poe.push(JSON.parse(JSON.stringify(p))), f2Log: async () => {}, portDeps: () => ({}), portAcao: async (D, o) => { if (o.acao !== 'extrato') acao = o; return { ok: true }; }, f2ExtratoVe: async () => ({ ok: true }), zrEnvia: async () => ({ ok: true }), f2PedeExtrato: async () => true, EXTRATO_TXT: '', cntMais: async () => {} };
+const troca644 = new Function(...Object.keys(deps), cpfOkL + '\n' + fn + '\n; return troca644;')(...Object.values(deps));
+const env = { DB: { prepare: () => ({ bind: () => ({ first: async () => null, run: async () => {} }) }) } };
+const CPF = '11144477735';
+let r = await troca644(env, null, '5511900000000', 'troca no C6 dos contratos 11122233301-101 e 11122233302-331', 'pedido TROCA');
+T('sem CPF e sem fonte → recusa', !r.ok && /CPF/.test(r.motivo));
+nc = CPF; r = await troca644(env, null, '5511900000000', 'troca no C6 dos contratos 11122233301-101 e 11122233302-331', 'pedido TROCA');
+T('sem P: CPF pelo New Corban, pedido entra', r.ok && acao && acao.cpf === CPF);
+T('contratos com traço inteiros', acao && JSON.stringify(acao.contratos) === JSON.stringify(['11122233301-101', '11122233302-331']));
+nc = ''; acao = null; r = await troca644(env, { fone: '5511900000000', st: 'fim' }, '5511900000000', 'TROCA ' + CPF + ' contrato 11122233301-101', 'pedido TROCA');
+T('CPF no pedido vale e não vira contrato', r.ok && acao.cpf === CPF && JSON.stringify(acao.contratos) === '["11122233301-101"]');
+acao = null; r = await troca644(env, { fone: '1', cpf: CPF, oferta: { itens: [{ tipo: 'port', contrato: '11122233301', n: 2 }] } }, '1', 'TROCA 11122233301-101', 'pedido TROCA');
+T('contrato da oferta sem traço casa com o pedido com traço', r.ok && JSON.stringify(acao.contratos) === '["11122233301"]');
+acao = null; r = await troca644(Object.assign({}, env, { B770: '0' }), null, '1', 'TROCA 11122233301-101', 'x');
+T('B770 = 0 volta ao antigo', !r.ok);
+console.log(`B770: ${ok} ok, ${er} erro(s)`); process.exit(er ? 1 : 0);
