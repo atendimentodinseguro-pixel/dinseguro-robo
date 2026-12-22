@@ -1,0 +1,38 @@
+[
+ [
+  "  for (const op of (job.ops || [])) { if (op.link || op.erro || op.anotado) continue;\n",
+  "  for (const op of (job.ops || [])) { if (op.link || op.erro || op.anotado) continue;\n    if (D.opMorta && (op.propostas || []).length) { const m9 = ps.filter(x => op.propostas.map(String).includes(String((x.bank_reference || {}).proposal_number || ''))); if (m9.length && m9.every(x => x.stage === 'canceled' || /REPROV|CANCEL|RECUS/i.test(String((x.bank_reference || {}).bank_status || '')))) { op.erro = 'o banco reprovou a proposta'; op.reprov = 1; n++; if ((job.ops || []).some(o => !o.erro) && D.notaFone) { try { await D.notaFone(job.foneP || job.fone, 'TROCA REPROVADA (B755): o ' + op.banco + ' reprovou a troca do(s) contrato(s) ' + (op.contratos || []).join(', ') + '. As outras trocas seguem e o link delas não espera mais por esta. Para refazer em outro banco: PEDIDO À NUVEM: TROCA ' + (op.contratos || []).join(' ') + '.'); } catch (e) {} } continue; } }   /* B755 (22/12, falhas 3654/3655, cliente final 9487): o C6 reprovou 2 de 5 trocas e os links prontos da FACTA ficaram presos, porque a nuvem só manda quando TODAS têm link. Troca morta no banco deixa de segurar as outras. B755 = 0 volta ao antigo */\n"
+ ],
+ [
+  "const cob = !!pj && cs.every(c => (pj.so",
+  "const mortos755 = ((pj && pj.ops) || []).filter(o => o && o.reprov); const morto755 = c => mortos755.some(o => (o.contratos || []).map(String).includes(c)); const cob = !!pj && cs.every(c => !morto755(c) && (pj.so"
+ ],
+ [
+  "est === 'sem_link' && ((pj && pj.ops) || []).some(o => o && /C6/i.test(String(o.banco || ''))) ? {",
+  "(est === 'sem_link' && ((pj && pj.ops) || []).some(o => o && /C6/i.test(String(o.banco || '')))) || (cs.some(morto755) && mortos755.some(o => /C6/i.test(String(o.banco || '')))) ? {"
+ ],
+ [
+  "/* B732 */ c6RefinApi:",
+  "/* B732 */ opMorta: String(env.B755 || '1') !== '0', c6RefinApi:"
+ ],
+ [
+  "async function docArqs(env, it, hh, desde) { const ag = Date.now(); const H = Math.max(1, Math.min(72, +hh || +env.DOC_ROBO_H || 12)); const L = [];",
+  "async function docArqs(env, it, hh, desde) { const ag = Date.now(); const esc755 = it.canal !== 'Botmaker' && Array.isArray(it.escolha) && it.escolha.length > 0 && String(env.B755 || '1') !== '0'; const H = esc755 ? 240 : Math.max(1, Math.min(72, +hh || +env.DOC_ROBO_H || 12)); const L = [];   /* B755 (22/12, cliente final 8737): arquivo que o agente ESCOLHEU pelo id era procurado só nas últimas 12 h e na 1ª página da conversa → 'não achei'. Com escolha: 10 dias e todas as páginas */"
+ ],
+ [
+  "const g = await zrGet(env, '/api/v2/conversations/' + conv + '/messages'); if (!g || g.http !== 200 || !g.j) return { erro: 'não consegui ler a conversa do Zap' };",
+  "let g = await zrGet(env, '/api/v2/conversations/' + conv + '/messages'); if (!g || g.http !== 200 || !g.j) return { erro: 'não consegui ler a conversa do Zap' }; if (esc755) { let ms = g.j.messages || [], cur = g.j.nextCursor; for (let pg = 0; pg < 12 && cur && !it.escolha.every(id => ms.some(m => m && String(m._id || m.id || '') === id)); pg++) { const g2 = await zrGet(env, '/api/v2/conversations/' + conv + '/messages?cursor=' + encodeURIComponent(cur)); if (!g2 || g2.http !== 200 || !g2.j || !(g2.j.messages || []).length) break; ms = ms.concat(g2.j.messages); cur = g2.j.nextCursor; } g = { http: 200, j: { messages: ms } }; }"
+ ],
+ [
+  "x.c })), escolhidos: 1 }; }   /* B711",
+  "x.c })), escolhidos: 1 }; if (esc755) return { erro: 'não achei na conversa o arquivo que o agente escolheu (' + it.escolha.join(' ') + ')', vazio: 1 }; }   /* B711"
+ ],
+ [
+  "L.sort((a, b) => a.t - b.t); const U = L.filter((x, i) => L.findIndex(y => y.u === x.u) === i && !(+desde > 0 && x.t < +desde)); if (!U.length) return",
+  "L.sort((a, b) => a.t - b.t); const U = L.filter((x, i) => L.findIndex(y => y.u === x.u) === i && !(+desde > 0 && x.t < +desde)); if (!U.length && !esc755) return"
+ ],
+ [
+  "const leva = [U[U.length - 1]]; for (let i = U.length - 2; i >= 0 && leva[0].t",
+  "const leva = U.length ? [U[U.length - 1]] : []; for (let i = U.length - 2; i >= 0 && leva[0].t"
+ ]
+]

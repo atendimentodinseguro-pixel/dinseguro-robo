@@ -1,0 +1,27 @@
+// Teste B755: troca reprovada não segura os links das outras; arquivo escolhido pelo agente é achado em qualquer página/hora. uso: node --no-warnings nuvem/teste_b755.mjs
+import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { DatabaseSync } from 'node:sqlite';
+const src = fs.readFileSync(new URL('./worker.js', import.meta.url).pathname, 'utf8').replace('export default {', 'const WORKER8 = {') + '\nexport { docArqs, portLinks, portJobs, troca644 };\n';
+const arq = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'b755-')), 'w.mjs'); fs.writeFileSync(arq, src); const W = await import(arq);
+let ok = 0, er = 0; const T = (n, c, i) => { if (c) ok++; else { er++; console.log('ERRO:', n, JSON.stringify(i ?? '').slice(0, 500)); } };
+const p = (num, stage, st, link) => ({ stage, bank_reference: { proposal_number: num, bank_status: st, formalization_link: link || null } });
+const PS = [p('F1', 'awaiting_formalization', 'PENDENTE FORMALIZACAO', 'https://x/f1'), p('C1', 'canceled', 'REPROVADA'), p('C2', 'canceled', 'REPROVADA')];
+const novo = () => ({ cpf: '00000000191', fone: '5500000000001', nome: 'MARIA TESTE', estado: 'digitado', tDig: Date.now(), pacote: { bancos: { FACTA: [{ contrato: 'A1', troco: 100, parcela: 50, prazo: 108 }], C6: [{ contrato: 'B1', troco: 200, parcela: 60, prazo: 108 }] } }, ops: [{ banco: 'FACTA', contratos: ['A1'], propostas: ['F1'] }, { banco: 'C6', contratos: ['B1'], propostas: ['C1', 'C2'] }] });
+const mk = (on, ps) => { const o = { notas: [], envios: [] }; o.D = { agora: () => Date.now(), opMorta: on, nc: async () => ({ data: ps || PS }), jobPoe: async () => {}, avisa: async () => {}, log: async () => {}, horaOk: () => true, manda: async (f, t) => { o.envios.push(t); return true; }, notaFone: async (f, t) => { o.notas.push(t); } }; return o; };
+let j = novo(), m = mk(true); await W.portJobs(m.D, [j]);
+T('C6 morto → o link da FACTA sai', j.estado === 'enviado' && m.envios.length === 1 && /x\/f1/.test(m.envios[0]), { j, e: m.envios });
+T('uma nota com a ordem de refazer', m.notas.length === 1 && /TROCA B1\.$/.test(m.notas[0]), m.notas);
+j = novo(); m = mk(false); await W.portJobs(m.D, [j]); T('desligada → como antes (segura)', j.estado === 'digitado' && !m.envios.length, j);
+j = novo(); m = mk(true, [PS[0], p('C1', 'canceled', 'REPROVADA'), p('C2', 'in_progress', 'ANDAMENTO')]); await W.portJobs(m.D, [j]); T('só uma perna morta → espera', j.estado === 'digitado' && !m.envios.length, j);
+j = novo(); j.ops.shift(); m = mk(true); await W.portJobs(m.D, [j]); T('todas mortas → nada enviado, segue o caminho do B732', j.estado === 'digitado' && !m.envios.length && !m.notas.length, j);
+const db = new DatabaseSync(':memory:'); db.exec('CREATE TABLE kv (k TEXT PRIMARY KEY, v TEXT, exp INTEGER)');
+const env = { ZR_API_KEY: 'k', DB: { prepare(sql) { let a = []; const q = { bind(...x) { a = x; return q; }, async first() { try { return db.prepare(sql).get(...a) ?? null; } catch (e) { return null; } }, async run() { try { db.prepare(sql).run(...a); } catch (e) {} return { meta: {} }; }, async all() { try { return { results: db.prepare(sql).all(...a) }; } catch (e) { return { results: [] }; } } }; return q; } }, KV: { async get() { return null; }, async put() {}, async delete() {} } };
+const I = n => String(n).padStart(24, 'a'); const ft = (n, h, mime) => ({ _id: I(n), autor: 'usuario', createdAt: new Date(Date.now() - h * 3600000).toISOString(), mensagem: { type: 'image', url: 'https://s3.x/' + I(n) + '.jpg', mimetype: mime || 'image/jpeg' } });
+let P1 = [ft(1, 1), ft(2, 1)], P2 = [ft(3, 18)];
+globalThis.fetch = async u => { u = String(u); if (/\/messages/.test(u)) return new Response(JSON.stringify(/cursor=/.test(u) ? { messages: P2 } : { messages: P1, nextCursor: 'c2' }), { status: 200 }); return new Response('[]', { status: 200 }); };
+const it = { canal: 'Zap', conv: 'c'.repeat(24), ref: '5500000000001', num: '980000001', banco: 'C6' };
+let r = await W.docArqs(env, { ...it, escolha: [I(3), I(3)] }); T('escolhido há 18 h, na 2ª página → achado', r.arqs && r.arqs.length === 2 && r.arqs.every(x => x.u.includes(I(3))), r);
+r = await W.docArqs(env, { ...it, escolha: [I(9)] }); T('escolhido que não existe → erro, nunca outro arquivo', !!r.erro && !r.arqs, r);
+r = await W.docArqs(env, { ...it }); T('sem escolha → como antes (12 h, 1ª página)', r.arqs && r.arqs.length === 2 && !r.arqs.some(x => x.u.includes(I(3))), r);
+P1 = []; P2 = []; r = await W.docArqs(env, { ...it, escolha: [I(3)] }); T('conversa sem arquivo → erro', !!r.erro, r);
+T('TROCA de contrato reprovado refaz fora do C6', /!morto755\(c\) && \(pj\.so/.test(src) && /cs\.some\(morto755\)[^?]{0,120}\? \{ semC6: 1, foraC6: 1 \}/.test(src));
+console.log('B755:', ok, 'certos ·', er, 'errados'); process.exit(er ? 1 : 0);
