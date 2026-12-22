@@ -1526,8 +1526,9 @@ Este chat ficou sem token e sem o Chrome. Tudo abaixo JÁ ESTÁ NO AR (conferido
 - 22/12 15:25 (OK da Stefany): campanha "COMPRA - FC ENTRANTE DIB … LANCE 20 | WHATSAPP 191 | 22-12" (120252828355250060, 5 anúncios) incluída na lista de campanhas da nuvem (kv meta_camp), com os mesmos % das outras (novo 70, port 40, refin 100, mínimo 0). Agora são 30 campanhas. As 7 campanhas novas de 22/12 estão todas na lista.
 - Eventos para a Meta (situação 22/12 15:20): empréstimo novo e refin saem na assinatura; refin sem comissão no arquivo NÃO sai (C6 refin, 2 tabelas do Quali); portabilidade sem envio no dia (não confirmado); CLT e FGTS NÃO são reconhecidos (sem campanha na lista e sem cálculo de comissão desses produtos).
 
-## 22/12 17:49 — Campanhas de empréstimo NOVO e ENTRANTE contam só empréstimo novo (Stefany)
-- Na lista meta_camp da nuvem, as campanhas FC NOVO MARGEM 200+ e FC ENTRANTE DIB (todas as versões: LANCE 10, LANCE 20 e as de teste) ficaram com port 0 e refin 0; novo segue 70.
-- Efeito: cliente que veio dessas campanhas e assinou portabilidade ou refin NÃO gera Compra para a Meta (a nuvem marca "sem % na campanha"). Empréstimo novo continua gerando Compra.
+## 22/12 17:49 / 18:06 — Quem conta só empréstimo novo nas conversões da Meta (Stefany)
+- 18:06 (corrige 17:49): FC NOVO MARGEM 200+ VOLTOU a reconhecer tudo (novo 70, port 40, refin 100). Só a FC ENTRANTE DIB da lista meta_camp ficou com port 0 e refin 0.
+- Campanhas fora da lista meta_camp (GERAL POR IDADE DDB 06-09 a 20-10-2026 = entrante; HIGIENIZADOS DDB 01-01-2025 = novo; ENTRANTE DIB LANCE 10; LEAD/COMPRA antigas) já contam só empréstimo novo pela regra geral (capiEtapa recusa AUMENT/REFIN/PORT). Não precisam entrar na lista.
+- Efeito: cliente da ENTRANTE DIB que assinou só portabilidade/refin não gera Compra ("sem % na campanha").
 - Só dado no D1, sem mudança de código. Cópia de antes: kv meta_camp_bkp_2212b.
-- Campanha nova de empréstimo novo/entrante que entrar na lista: já cadastrar com port 0 e refin 0.
+- Campanha nova de entrante que entrar na lista: já cadastrar com port 0 e refin 0.
