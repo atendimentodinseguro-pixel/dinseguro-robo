@@ -33,6 +33,7 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 ## 22/12 11:40 — conta 1 assumiu (Claude 1)
 - Conferido: B754 publicada em 21/12 21:31 por outra sessão (log "ar igual ao enviado: true"); AG_CONTA = 1 já estava feito; Chrome do atendimento = Browser 2 (029ef019).
 - Tarefas da conta 1 religadas em 21/12 21:40 (coleta de comissões, refin puro, quem assinou, funil 8h48, vigia da verba, conversões Meta). Desligadas agora com o OK da Stefany: régua do Israel (terminou 15/12) e as 2 rondas do vigia de sábado (:07 e :12, usam o Botmaker desligado).
+- 22/12 16:5x (Stefany: "não quero ficar abrindo o Botmaker"): as tarefas "Funil de vendas diário" e "Relatório quem assinou (noite)" foram reescritas SEM Botmaker (funil: nuvem f2 + New Corban; quem assinou: regra 15 + tabela anuncio da nuvem). Nenhuma tarefa da conta 1 abre mais o Botmaker.
 - Faltam na conta 1: relatórios + remarketing 8h53 (versão Botmaker congelado), foto da saúde do painel e engenheiro da nuvem — esperando o texto das tarefas da conta 2. A conta 2 precisa pausar as que já rodam aqui.
 
 ## ⭐ TROCA 21/12/2026 19:40 — CONTA 2 → CONTA 1 (passagem semanal; Stefany 21/12 19:24)
