@@ -152,3 +152,5 @@ Caso real 22/12 (FACTA, cliente final 5757): link de valor errado → a nuvem ma
 - ⛔ Nunca "combinado, te aguardo" e nunca registrar "aceitar e esperar" no 1º nem no 2º não (B120 vale com MAIS força quando o erro foi nosso).
 - 1º não → a mensagem de recuperação acima (se ainda não foi). 2º não → perguntar o motivo real com 2 opções ("foi a confusão dos links ou a parcela?") e resolver ESSE motivo (parcela → oferecer valor menor/outra parcela na hora; medo/confiança → Dinseguro há mais de 5 anos, matriz em BH, nunca pede dinheiro antecipado, só um contrato) + o link de novo. 3º não → oferecer ligação ("posso pedir para a nossa equipe te ligar agora pra te explicar em 2 minutinhos?") e avisar a Stefany (📞 LIGAR). Só depois disso, se ele mantiver, combinar o dia do retorno (2 opções) e registrar.
 - Cliente sem responder depois da mensagem de recuperação: 1 toque no mesmo dia (dentro do horário 8h–21h), curto, com o link; não encher.
+
+- **Cliente quer cancelar** → pôr a etiqueta **00 K - Quer cancelar** (a nuvem para de mandar automático) e tentar converter; converteu → tirar a 00 K. (B773)
