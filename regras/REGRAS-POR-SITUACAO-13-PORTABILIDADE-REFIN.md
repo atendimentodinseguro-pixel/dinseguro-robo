@@ -174,3 +174,10 @@
 - Depois segue o procedimento normal: desbloqueio → averbação → **anuência** → o cliente recebe o troco.
 - Vale para **todos os clientes**. Cliente com **várias propostas** = **vários desbloqueios**: um para cada saldo que o banco pagar (cada refin é uma proposta).
 - Na nuvem: B757 (a evolução e o radar tratam o refin da port nesses status como fase de desbloqueio). B757 = 0 desliga.
+
+## ⭐ TODAS AS OPORTUNIDADES, SEMPRE (Stefany 22/12 12:55, cliente final 2590)
+- "Não quero nenhum cliente que a gente deixe passar a oportunidade. Todos os clientes têm que fazer todas as oportunidades." O C6 não tem limite de propostas e junta port + refin no mesmo link (ver REGRAS-ESSENCIAIS-AGENTE, regra do C6 sem limite).
+- **Pacote da troca (B758, chave `PORT_TODAS`):** o C6 conta como 1 link; não existe mais corte por "link a mais"; todos os contratos que cabem entram (até 26).
+- **Reanálise depois do pago (B759, chave `REV_OPORT`):** a nuvem revê as oportunidades do cliente que teve proposta paga (prévia de novo, 1 vez a cada 30 dias) e deixa nota na conversa com o que ainda dá para fazer. Começa em `anota` (só nota); `1` também chama o agente para oferecer.
+- Agente: sempre que rever um cliente (voltou, pago, acompanhamento), conferir se ficou contrato sem troca ou renovação e oferecer; aceitou → `PEDIDO À NUVEM: TROCA <contratos>`.
+
