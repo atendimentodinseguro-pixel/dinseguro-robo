@@ -39,7 +39,7 @@
     const st = X.st; st.fase = 'lendo páginas antigas'; st.antLidas = 0; st.antCasadas = 0; st.antNaoCasou = 0;
     const dH = await window.__root.getDirectoryHandle('conversas-html');
     const re = /<img loading="lazy" src="([^"]+)"|<video controls preload="metadata" src="([^"]+)"|<audio controls preload="none" src="([^"]+)"|<a class="f" href="([^"]+)"/g;
-    for (const c of X.convs) { if (!c.ant) continue; const fimAnt = c.ant.e.fimIso; const meus = urlsDe(c.msgs.filter(m => m.creationTime.slice(0, 19) + 'Z' <= fimAnt)); if (!meus.length) continue;
+    for (const c of X.convs) { if (!c.ant) continue; const fimAnt = Date.parse(c.ant.e.fimIso); const meus = urlsDe(c.msgs.filter(m => Date.parse(m.creationTime) <= fimAnt)); if (!meus.length) continue;
       const h = await texto(dH, c.arq + '.html'); st.antLidas++; if (!h) { st.antNaoCasou++; continue; }
       const srcs = []; let m; re.lastIndex = 0; while ((m = re.exec(h))) srcs.push(m[1] || m[2] || m[3] || m[4]);
       if (srcs.length !== meus.length) { st.antNaoCasou++; continue; }
@@ -87,20 +87,20 @@
 
   // 5) índice: mesma tabela do modelo, refeita a partir das listas (com as conversas novas/atualizadas)
   const linhaDe = e => '<tr><td>' + BMG.esc(e.nome) + '</td><td>' + BMG.esc(e.tel) + '</td><td>' + (e.tags || []).map(t => '<span class="tg">' + BMG.esc(t) + '</span>').join('') + '</td><td>' + e.n + '</td><td>' + e.ini + '</td><td>' + e.fim + '</td><td><a href="conversas-html/' + encodeURIComponent(e.arq) + '.html" target="_blank">Conversa</a> · <a href="conversas-pdf/' + encodeURIComponent(e.arq) + '.pdf" target="_blank">PDF</a></td></tr>';
-  const csvC = v => { const s = String(v == null ? '' : v); return /[;"\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  const csvC = v => String(v == null ? '' : v).replace(/[\r\n]+/g, ' ').replace(/;/g, ',');   // igual ao índice antigo: sem aspas
   const linhaCsv = e => [e.nome, e.tel, (e.tags || []).join(', '), e.n, e.ini, e.fim, e.arq].map(csvC).join(';');
   X.montaIndice = (listas, cabeca, cauda) => { const todos = [].concat(...listas); todos.sort((a, b) => a.fimIso < b.fimIso ? 1 : a.fimIso > b.fimIso ? -1 : 0); return { html: cabeca + todos.map(linhaDe).join('') + cauda, n: todos.length, todos }; };
   // confere se a tabela refeita a partir das listas antigas sai igual à que está na pasta (antes de mexer)
-  X.confereIndice = async () => { const h = await texto(window.__root, 'indice.html'); if (!h) return { erro: 'sem indice.html' }; const a = h.indexOf('<tbody id="tb">') + 15, b = h.lastIndexOf('</tbody>'); const r = X.montaIndice(window.__listas, h.slice(0, a), h.slice(b)); let i = 0; while (i < h.length && h[i] === r.html[i]) i++; const csv = await texto(window.__root, 'indice-clientes.csv'); const linhas = csv ? csv.replace(/^\uFEFF/, '').split(/\r?\n/).filter(Boolean) : []; const asc = r.todos.slice().reverse(); let j = 0; while (j < asc.length && linhas[j + 1] === linhaCsv(asc[j])) j++; return { igual: r.html === h, tam: h.length, meu: r.html.length, primeiraDif: i, csvLinhas: linhas.length - 1, csvIguaisAte: j, csvBom: !!csv && csv.charCodeAt(0) === 0xFEFF, csvFimLinha: csv && /\r\n/.test(csv) ? 'CRLF' : 'LF', cabecalhoCsv: linhas[0] || '' }; };
-  X.indice = async (ordemCsv) => {
+  X.confereIndice = async () => { const h = await texto(window.__root, 'indice.html'); if (!h) return { erro: 'sem indice.html' }; const a = h.indexOf('<tbody id="tb">') + 15, b = h.lastIndexOf('</tbody>'); const r = X.montaIndice(window.__listas, h.slice(0, a), h.slice(b)); let i = 0; while (i < h.length && h[i] === r.html[i]) i++; const csv = await texto(window.__root, 'indice-clientes.csv'); const linhas = csv ? csv.replace(/^\uFEFF/, '').split(/\r?\n/) : []; const asc = r.todos; let j = 0; while (j < asc.length && linhas[j + 1] === linhaCsv(asc[j])) j++; return { igual: r.html === h, tam: h.length, meu: r.html.length, primeiraDif: i, csvLinhas: linhas.length - 1, csvIguaisAte: j, csvFimLinha: csv && /\r\n/.test(csv) ? 'CRLF' : 'LF', csvTerminaComQuebra: !!csv && /\n$/.test(csv) }; };
+  X.indice = async () => {
     const st = X.st; st.fase = 'índice'; const root = window.__root; const h = await texto(root, 'indice.html'); const csv = await texto(root, 'indice-clientes.csv'); if (!h) throw new Error('sem indice.html');
-    if (!(await texto(root, 'indice-ate-02-12-2026.html'))) await grava(root, 'indice-ate-02-12-2026.html', h); if (csv && !(await texto(root, 'indice-clientes-ate-02-12-2026.csv'))) await grava(root, 'indice-clientes-ate-02-12-2026.csv', csv);
+    if (!(await texto(root, 'indice-ate-02-12-2026.html'))) await grava(root, 'indice-ate-02-12-2026.html', h); if (csv && !(await texto(root, 'indice-clientes-ate-02-12-2026.csv'))) await grava(root, 'indice-clientes-ate-02-12-2026.csv', await (await root.getFileHandle('indice-clientes.csv')).getFile());
     const listas = window.__listas.map(L => L.slice()); let trocadas = 0, acrescentadas = 0;
-    for (const c of X.convs) { if (!c.feito) continue; const M = c.msgs; const e = { nome: c.nome, tel: c.tel, tags: c.tags, n: M.length, ini: fmt(M[0].creationTime), fim: fmt(M[M.length - 1].creationTime), fimIso: M[M.length - 1].creationTime.slice(0, 19) + 'Z', arq: c.arq }; if (c.ant) { listas[c.ant.li][c.ant.ei] = e; trocadas++; } else { listas[7].push(e); acrescentadas++; } }
+    for (const c of X.convs) { if (!c.feito) continue; const M = c.msgs; const e = { nome: c.nome, tel: c.tel, tags: c.tags, n: M.length, ini: fmt(M[0].creationTime), fim: fmt(M[M.length - 1].creationTime), fimIso: M[M.length - 1].creationTime, arq: c.arq }; if (c.ant) { listas[c.ant.li][c.ant.ei] = e; trocadas++; } else { listas[7].push(e); acrescentadas++; } }
     const a = h.indexOf('<tbody id="tb">') + 15, b = h.lastIndexOf('</tbody>'); let cabeca = h.slice(0, a); const r = X.montaIndice(listas, '', '');
     cabeca = cabeca.replace(/<div>[\d.]+ clientes?,/, '<div>' + r.n.toLocaleString('pt-BR') + ' clientes,');
     await grava(root, 'indice.html', cabeca + r.html + h.slice(b));
-    if (csv) { const bom = csv.charCodeAt(0) === 0xFEFF ? '\uFEFF' : ''; const nl = /\r\n/.test(csv) ? '\r\n' : '\n'; const cab = csv.replace(/^\uFEFF/, '').split(/\r?\n/)[0]; const ord = ordemCsv === 'desc' ? r.todos : r.todos.slice().reverse(); await grava(root, 'indice-clientes.csv', bom + [cab].concat(ord.map(linhaCsv)).join(nl) + nl); }
+    if (csv) { const nl = /\r\n/.test(csv) ? '\r\n' : '\n'; const cab = csv.replace(/^\uFEFF/, '').split(/\r?\n/)[0]; await grava(root, 'indice-clientes.csv', new Blob(['\uFEFF' + [cab].concat(r.todos.map(linhaCsv)).join(nl)], { type: 'text/csv' })); }
     X.listasNovas = listas; Object.assign(st, { fase: 'índice pronto', indiceClientes: r.n, trocadas, acrescentadas }); return st;
   };
   // guarda as listas novas no navegador (com cópia das antigas), para o robô antigo da montagem continuar coerente
