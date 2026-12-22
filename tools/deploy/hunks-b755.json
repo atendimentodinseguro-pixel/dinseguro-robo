@@ -1,0 +1,14 @@
+[
+ [
+  "if (!c.ok) return { erro: 'pela consulta de agora: ' + c.m +",
+  "if (!c.ok) return { sem755: f2Sem755(env, { fone, conv, Pv, bm, cz, nomeC, cpf, teste }, f), erro: 'pela consulta de agora: ' + c.m +"
+ ],
+ [
+  "async function f2Remonta(env, fone, conv, Pv, cpfDica) {",
+  "/* B755 (22/12, cliente final 6782): a consulta refeita deu SEM MARGEM e o cliente não ficava na memória; o pedido OFERTA AUMENTO logo depois voltava 'não tenho este cliente na memória'. Aqui só monta quem é o cliente para a oferta de sempre (aumOfereceSem). B755 = 0 desliga */\nfunction f2Sem755(env, q, f) { const d = q.cz ? (q.cz.departamento_responsavel_atendimento || q.cz.sessionId || q.cz.departamento || q.cz.departmentId) : null; const sid = q.bm ? String(q.conv) : String((d && (d._id || d.id)) || d || (q.Pv && q.Pv.sid) || ''); if (!sid) return null; return { x: { fone: String(q.fone), fEnvio: String((q.Pv && q.Pv.fEnvio) || (q.cz && q.cz.chatId) || q.fone), sid, conv: String(q.conv || ''), nome: q.nomeC || '', cpf: q.cpf, teste: q.teste ? 1 : 0 }, f }; }\nasync function f2Remonta(env, fone, conv, Pv, cpfDica) {"
+ ],
+ [
+  "if (!P || !P.cpf) return await nao('não tenho este cliente na memória (sem CPF consultado pela nuvem) → não dá para oferecer o aumento');",
+  "if ((!P || !P.cpf) && String(env.B755 || '1') !== '0') { const A5 = await aumLe(env, fone); if (A5 && !['fim', 'nao'].includes(String(A5.st))) return await nao('o aumento deste cliente já está em ' + A5.st + ' → não ofereço de novo'); const R5 = await f2Remonta(env, fone, conv, P, ''); if (R5.P) P = R5.P; else if (R5.sem755) { if (await aumOfereceSem(env, R5.sem755.x, R5.sem755.f)) { await log(env, 'f2', f4 + ' B755 OFERTA DO AUMENTO: consultei de novo (sem margem) e atendi o pedido do agente'); return 1; } return await nao('consultei de novo (sem margem), mas o aumento não saiu: fora da régua, o banco não deu oferta ou já foi oferecido nos últimos 30 dias — ver log:aum'); } else return await nao(R5.erro); }   /* B755 */ if (!P || !P.cpf) return await nao('não tenho este cliente na memória (sem CPF consultado pela nuvem) → não dá para oferecer o aumento');"
+ ]
+]
