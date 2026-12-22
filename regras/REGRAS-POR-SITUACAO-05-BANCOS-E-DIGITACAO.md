@@ -338,3 +338,5 @@
   - Tem troca que cabe (a prévia já confere parcelas pagas, dias de contrato e o negativo) → vai só a troca.
   - Não tem troca → oferta do AUMENTO, que com margem negativa PEDE O EXTRATO para conferir se o aumento cobre o negativo. Se o aumento não entrar → agente (CASO DE DECISÃO: pedir o extrato, explicar com cuidado). Nunca o sem margem padrão nem fechar.
 - `B739 = 0` volta. Teste: `testes/teste_nuvem_b739.mjs`. Junto com o B738 (não digita se achar o negativo depois).
+
+- ⭐ (Stefany 22/12 14:05 — B765 + robô 17.75) **DAYCOVAL ACEITO É DIGITADO PELO ROBÔ, SEM PEDIDO DO AGENTE.** Pedido do Daycoval aceito na nuvem (invalidez 40–52 e os demais que a régua manda ao Daycoval) vai com a ficha e a conta para a central do robô (aba do Zap); a aba do portal Daycoval digita e o link volta à nuvem, que manda no Zap com o texto de sempre. A nuvem espera até 20 min (B765_MIN) ou o erro do robô; só então vai ao banco reserva. Robô sem sinal → não espera. CPF com Daycoval já assinado → não vai ao reserva, vem para o agente. O agente NÃO precisa pedir "ROBO: digitar no Daycoval" nesses casos.

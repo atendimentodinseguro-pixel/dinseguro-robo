@@ -1,0 +1,25 @@
+// Teste do B765 (Daycoval aceito → robô 17.75 digita e devolve o link). uso: TZ=UTC node --no-warnings nuvem/teste_b765.mjs
+import fs from 'node:fs';
+const src = fs.readFileSync(new URL('./worker.js', import.meta.url).pathname, 'utf8');
+let ok = 0, er = 0; const T = (n, c) => { if (c) ok++; else { er++; console.log('ERRO:', n); } };
+const fn = nome => { const i = src.indexOf('async function ' + nome + '('); let j = src.indexOf('\nasync function ', i + 10); return src.slice(i, j); };
+let P = null, troca = true, enviado = 0, logs = [];
+const deps = { f13: x => String(x).replace(/\D/g, ''), so2: x => String(x || '').replace(/\D/g, ''), f2Pega: async () => P, f2Troca: async (e, p, de, para) => { if (!troca || p.st !== de) return false; p.st = para; return true; }, f2Poe: async () => {}, f2Log: async (e, p, m) => logs.push(m), f2LinkEnvia: async (e, p) => { enviado++; p.st = 'feito'; }, f2Gente: async () => { logs.push('gente'); } };
+const dcyRes765 = new Function(...Object.keys(deps), fn('dcyRes765') + '\n; return dcyRes765;')(...Object.values(deps));
+const novo = () => ({ st: 'chrome', fone: '5519900001111', cpf: '11122233344', lib: '10.083,81', parc: '228,37', dcy765: 1, tipo: 'aceite' });
+P = novo(); let r = await dcyRes765({}, { fone: '5519900001111', cpf: '11122233344', ok: 1, link: 'https://dcy.app/x', proposta: '123', liberado: '10.050,00', parcela: '228,37', prazo: 108 });
+T('link do robô → manda pelo f2LinkEnvia', r.ok && r.enviado && enviado === 1 && P.banco === 'DAYCOVAL' && P.link === 'https://dcy.app/x' && P.libReal === '10.050,00');
+P = novo(); enviado = 0; r = await dcyRes765({}, { fone: '5519900001111', cpf: '99988877766', ok: 1, link: 'https://dcy.app/x' });
+T('CPF diferente → não mexe', !r.ok && enviado === 0 && P.st === 'chrome');
+P = novo(); r = await dcyRes765({}, { fone: '5519900001111', cpf: '11122233344', ok: 0, erro: 'fora da política' });
+T('erro do robô → marca para a nuvem assumir', r.erro && /política/.test(P.dcyErro765) && P.st === 'chrome');
+P = Object.assign(novo(), { st: 'feito' }); enviado = 0; r = await dcyRes765({}, { fone: '5519900001111', cpf: '11122233344', ok: 1, link: 'https://dcy.app/x' });
+T('pedido que já saiu do chrome → não manda de novo', r.ja === 'feito' && enviado === 0);
+P = novo(); r = await dcyRes765({}, { fone: '5519900001111', cpf: '11122233344', ok: 0, erro: 'Daycoval: este CPF JÁ TEM proposta assinada nº 9' });
+T('já tem assinada → agente, sem reserva', r.assinada && P.st === 'erro' && logs.includes('gente'));
+P = novo(); r = await dcyRes765({ B765: '0' }, { fone: '5519900001111', cpf: '11122233344', ok: 1, link: 'https://dcy.app/x' });
+T('B765 = 0 desliga', !r.ok);
+T('f2Repassa marca dcy765 e leva ficha/conta só no Daycoval', src.includes("P.dcy765 = 1; delete P.dcyErro765; } else delete P.dcy765;") && src.includes("...(P.dcy765 ? { dcy765: 1, ficha: P.ficha, conta: P.conta || null, idade: P.idade, margem: P.marg } : {})"));
+T('f2Chrome espera o robô (até B765_MIN) e não espera robô sem sinal', src.includes("if (P.dcy765 && String(env.B765 || '1') !== '0' && !P.dcyErro765 && min < (+env.B765_MIN || 20)) { let morto765 = 0; try { morto765 = await roboSemSinal(env); } catch (e) {} if (!morto765) return 0; }"));
+T('rota /dcy_res', src.includes("p === 'dcy_res') { let b = {}; try { b = JSON.parse(await req.text()); }"));
+console.log(`B765: ${ok} ok, ${er} erro(s)`); process.exit(er ? 1 : 0);

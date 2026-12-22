@@ -181,3 +181,4 @@
 - **Reanálise depois do pago (B759, chave `REV_OPORT`):** a nuvem revê as oportunidades do cliente que teve proposta paga (prévia de novo, 1 vez a cada 30 dias) e deixa nota na conversa com o que ainda dá para fazer. Começa em `anota` (só nota); `1` também chama o agente para oferecer.
 - Agente: sempre que rever um cliente (voltou, pago, acompanhamento), conferir se ficou contrato sem troca ou renovação e oferecer; aceitou → `PEDIDO À NUVEM: TROCA <contratos>`.
 
+- ⭐ (Stefany 22/12 14:10–14:14 — B766) **RÉGUA DA PORTABILIDADE (1 a 5 dias) CHEGA A TODOS:** cliente sem conversa no Zap ou sem janela de 24 h (antigo Botmaker) recebe a mensagem do dia pela fila do WhatsApp Web (8h–20h, até 12 por volta). Antes ficava "Dia X NÃO saiu".
