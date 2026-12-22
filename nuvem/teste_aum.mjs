@@ -93,7 +93,7 @@ T('A07 texto B507', /conferi aqui: hoje a sua margem para empréstimo novo está
   await W.aumTrata(w.env, FONE, 'sim', {}); const A = w.est();
   T('C05 SIM → digita na FACTA no produto 12 (Aumento Salarial) com a oferta Smart', w.M.digs.length === 1 && w.M.digs[0].banco === 'facta' && w.M.digs[0].body.product_id === 12 && w.M.digs[0].body.offer_token === 'tokF1' && A.st === 'link', { digs: w.M.digs.map(d => [d.banco, d.body.product_id, d.body.offer_token]), st: A.st }); }
 { const w = mundo({ f: { especie: '32', idade: 66 }, sim: ofertaFsoIletrado }); const okOf = await W.aumOfereceSem(w.env, w.x, w.f); T('C06 FACTA sem Smart (só iletrado) → não oferece', okOf === false && w.M.msgs.length === 0); }
-{ const w = mundo({ f: { especie: '21', idade: 40 }, sim: ofertaF }); const okOf = await W.aumOfereceSem(w.env, w.x, w.f); T('C07 pensão 40 anos → FACTA Smart, nunca Quali', okOf === true && w.M.sims.every(s => s.banco === 'facta'), w.M.sims.map(s => s.banco)); }
+{ const w = mundo({ f: { especie: '21', idade: 40, extr: { base: 1621 } }, sim: ofertaF }); const okOf = await W.aumOfereceSem(w.env, w.x, w.f); T('C07 pensão 40 anos → FACTA Smart, nunca Quali', okOf === true && w.M.sims.every(s => s.banco === 'facta'), w.M.sims.map(s => s.banco)); }
 { const w = mundo({ sim: ofertaF }); const okOf = await W.aumOfereceSem(w.env, w.x, w.f); T('C08 aposentado comum → só Quali (nunca FACTA)', w.M.sims.length >= 1 && w.M.sims.every(s => s.banco === 'qualibank'), w.M.sims.map(s => s.banco)); }
 { const w = mundo({ env: { AUM_ON: '0' } }); const okOf = await W.aumOfereceSem(w.env, w.x, w.f); T('C03 AUM_ON = 0 desliga', okOf === false && w.M.sims.length === 0); }
 /* ---------- não / outra coisa / lembrete / 24 h ---------- */

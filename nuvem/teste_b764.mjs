@@ -1,0 +1,24 @@
+// Teste do B764 (aumento nunca pela renda errada: cota de pensão). uso: TZ=UTC node --no-warnings nuvem/teste_b764.mjs
+import fs from 'node:fs';
+const src = fs.readFileSync(new URL('./worker.js', import.meta.url).pathname, 'utf8');
+let ok = 0, er = 0; const T = (n, c) => { if (c) ok++; else { er++; console.log('ERRO:', n); } };
+const pega = ini => { const i = src.indexOf(ini); let j = src.indexOf('\nfunction ', i + 10); const j2 = src.indexOf('\nasync function ', i + 10); if (j2 > 0 && (j < 0 || j2 < j)) j = j2; const j3 = src.indexOf('\nconst ', i + 10); if (j3 > 0 && j3 < j) j = j3; return src.slice(i, j); };
+const AUMl = src.slice(src.indexOf('const AUM = {'), src.indexOf('\n', src.indexOf('const AUM = {')));
+const PEN = src.match(/const F2_PENSAO = \[[^\]]*\];/)[0]; const INV = (src.match(/const F2_INVAL = \[[^\]]*\];/) || ['const F2_INVAL = [];'])[0];
+const f = new Function(AUMl + '\n' + PEN + '\n' + INV + '\n' + pega('function aumIR(') + '\n' + pega('function aumCalc(') + '\n; return aumCalc;')();
+const r1 = f({ env: {}, valorBeneficio: 1621, base: 863.8, idade: 45, especie: '21' });
+T('pensão em cota (base 863,80) → parcela ~22,38', r1.ok && Math.abs(r1.parc - 22.38) < 0.05);
+const r2 = f({ env: {}, valorBeneficio: 1621, idade: 45, especie: '21' });
+T('pensão no mínimo SEM base → não calcula', !r2.ok && /B764/.test(r2.m));
+const r3 = f({ env: {}, valorBeneficio: 1412, idade: 45, especie: '21' });
+T('valor abaixo do mínimo sem base → não calcula', !r3.ok && /B764/.test(r3.m));
+const r4 = f({ env: {}, valorBeneficio: 1412, base: 863.8, idade: 45, especie: '21' });
+T('valor abaixo do mínimo com base → cota', r4.ok && Math.abs(r4.parc - 22.38) < 0.05);
+const r5 = f({ env: {}, valorBeneficio: 1621, idade: 66, especie: '41' });
+T('aposentadoria no mínimo segue normal (R$ 42)', r5.ok && Math.abs(r5.parc - 42) < 0.05);
+const r6 = f({ env: { B764: '0' }, valorBeneficio: 1621, idade: 45, especie: '21' });
+const r7 = f({ env: { B764_PEN: '0' }, valorBeneficio: 1621, idade: 45, especie: '21' });
+T('B764_PEN = 0 tira só a trava da pensão no mínimo', r7.ok && Math.abs(r7.parc - 42) < 0.05);
+T('B764 = 0 volta ao antigo', r6.ok && Math.abs(r6.parc - 42) < 0.05);
+T('bônus passa a base do extrato', src.includes("const r = aumCalc({ env, valorBeneficio: F.renda, base: P.extr && P.extr.base,"));
+console.log(`B764: ${ok} ok, ${er} erro(s)`); process.exit(er ? 1 : 0);
