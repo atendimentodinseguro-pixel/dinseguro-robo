@@ -249,3 +249,21 @@ A nuvem não faz o pedido quando o cliente está fora da régua, quando o banco 
 [B748] ⭐ 30 MIN SEM RESPOSTA → LINK EM QUALQUER VALOR (Rômulo 21/12 18:54, cliente de R$ 3.164,94 ficou sem link): a regra antiga 7.67 ("abaixo de R$ 5.000 não digita sem confirmação") está REVOGADA. Simulação enviada e 30 min sem resposta (das 8h às 21h) → a nuvem digita e manda o link, seja qual for o valor. Continua valendo: cliente respondeu → agente; oferta de quem não tem margem → espera a escolha. `F2_MIN30` = piso em R$ se um dia quiserem de volta; `B748 = 0` volta aos R$ 5 mil.
 
 [B750] CONVERSÃO DA META NAS CAMPANHAS FC (Rômulo 21/12 19:06): além da campanha do Público Aberto, as campanhas FC novas (Port Aporte, Refin C6, Rede Contrato Curto, Port Margem 0-30, Novo Margem 200+, Port Taxa 1,00-1,69 — versões "por idade" de 20-12 e "novo formato" de 21-12) convertem QUALQUER serviço que a nuvem reconhece, com as mesmas regras do Público Aberto: novo 70%, portabilidade 40% e refin 100% da comissão, sem o mínimo de R$ 100; a Compra sai na assinatura. A FC ENTRANTE DIB fica FORA (segue a regra geral). A lista fica no D1, chave `meta_camp` (muda sem publicar; a nuvem relê a cada 5 min). Anúncio NOVO criado depois de 21/12 19:10 numa dessas campanhas precisa ser incluído na lista.
+
+## ⛔⛔⛔ RECUPERAR A VENDA DEPOIS DE ERRO NOSSO (Stefany 22/12 13:45–13:47: "fez a gente perder a venda por erro grave… convença ela… gere valor… não faça a gente perder venda novamente e treine o agente para essas situações")
+Caso real 22/12 (FACTA, cliente final 5757): link de valor errado → a nuvem mandou "APROVADA" da proposta errada → o agente mandou "não assina o link novo ainda, vou confirmar com a responsável qual vale, pra você não ficar com dois" → a cliente esfriou: "Não, obrigada, vou esperar até janeiro".
+**1. NUNCA criar a dúvida (é isso que perde a venda):**
+- ⛔ Nunca mandar o cliente NÃO assinar / esperar um retorno interno. Dúvida interna se resolve por dentro (nota + aviso à Stefany) SEM falar com o cliente; ao cliente só vai a resposta certa.
+- ⛔ Nunca expor o problema interno: "entrou no banco", "confirmar com a responsável", "qual vale", "ficar com dois", "deu erro no sistema", nem duas mensagens que se contradizem.
+- ⛔ Nunca data antes de a proposta que vale ser aprovada (regra 01); cliente que já ouviu data errada → não falar mais de data, só se ele perguntar.
+**2. Quando o erro já aconteceu — a mensagem de recuperação (uma só, completa):**
+1) assumir em 1 linha ("quem te pede desculpa sou eu pela confusão") — sem explicar o erro;
+2) segurança: "vale só UM contrato, o do link novo; o outro o banco cancela sozinho, você não fica com dois";
+3) valor em lista curta: 💰 valor na conta · 📆 parcela "dentro da sua margem" · 🗓️ carência ("a 1ª parcela só vem em <mês/ano>: até lá você não paga nada") quando a tabela tiver carência;
+4) urgência honesta: "fazendo agora você garante esse valor e essa condição; depois o banco pode mudar a taxa e o valor";
+5) facilitar: "é só a selfie, leva 1 minutinho" + o link;
+6) pergunta fechada: "quer que eu te ajude a fazer agora?".
+**3. Cliente diz "vou esperar até janeiro / mês que vem / não, obrigada" depois do erro:**
+- ⛔ Nunca "combinado, te aguardo" e nunca registrar "aceitar e esperar" no 1º nem no 2º não (B120 vale com MAIS força quando o erro foi nosso).
+- 1º não → a mensagem de recuperação acima (se ainda não foi). 2º não → perguntar o motivo real com 2 opções ("foi a confusão dos links ou a parcela?") e resolver ESSE motivo (parcela → oferecer valor menor/outra parcela na hora; medo/confiança → Dinseguro há mais de 5 anos, matriz em BH, nunca pede dinheiro antecipado, só um contrato) + o link de novo. 3º não → oferecer ligação ("posso pedir para a nossa equipe te ligar agora pra te explicar em 2 minutinhos?") e avisar a Stefany (📞 LIGAR). Só depois disso, se ele mantiver, combinar o dia do retorno (2 opções) e registrar.
+- Cliente sem responder depois da mensagem de recuperação: 1 toque no mesmo dia (dentro do horário 8h–21h), curto, com o link; não encher.

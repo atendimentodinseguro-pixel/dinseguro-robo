@@ -200,3 +200,21 @@
 - ⛔⭐ (Stefany 22/12 13:14 — "já falei mil vezes") **LINK COM VALOR ERRADO / DIGITADO ERRADO:** NÃO travar, NÃO esperar conferência no banco, NÃO cancelar e NÃO perguntar se assinou. A proposta errada (ex.: parcela acima da margem) cancela sozinha. Fazer NA HORA a proposta na margem certa, com a opção que o cliente escolheu (com ou sem carência), mandar o link novo e pedir para ele **desconsiderar o link anterior**. ⛔ **Vale MESMO QUE A ERRADA JÁ ESTEJA ASSINADA / AUTORIZADA no banco:** nunca dizer ao cliente para NÃO assinar o link certo, nunca falar em "confirmar com a responsável qual vale" nem em "ficar com dois". O certo é sempre o link novo; a errada cancela sozinha. Na nuvem: B761 (o "o Chrome fez" não conta mais a proposta errada que já existia; a nuvem assume em 1 min).
 
 - ⛔⛔ (Stefany 22/12 13:36 — B762) **DATA SÓ DA PROPOSTA QUE VALE.** Proposta substituída (link de valor errado, refeita na margem certa) **nunca** gera "APROVADA" nem data, mesmo assinada ou autorizada no banco: ela cancela sozinha e não se fala dela. A data sai só da proposta nova e só depois de ela ser aprovada no banco (antes disso, o prazo nosso: até 60 minutos depois de concluir pelo link). Cliente pergunta "só cai dia X?" antes de a proposta que vale aprovar → nunca confirmar data. **Cliente que já ouviu data errada: não falar mais de data, a não ser que ele pergunte.** A nuvem já pula sozinha a proposta substituída (mesmo CPF, banco e produto, outra criada depois com parcela menor) e não manda data da proposta marcada "sem data".
+
+## ⛔⛔⛔ RECUPERAR A VENDA DEPOIS DE ERRO NOSSO (Stefany 22/12 13:45–13:47: "fez a gente perder a venda por erro grave… convença ela… gere valor… não faça a gente perder venda novamente e treine o agente para essas situações")
+Caso real 22/12 (FACTA, cliente final 5757): link de valor errado → a nuvem mandou "APROVADA" da proposta errada → o agente mandou "não assina o link novo ainda, vou confirmar com a responsável qual vale, pra você não ficar com dois" → a cliente esfriou: "Não, obrigada, vou esperar até janeiro".
+**1. NUNCA criar a dúvida (é isso que perde a venda):**
+- ⛔ Nunca mandar o cliente NÃO assinar / esperar um retorno interno. Dúvida interna se resolve por dentro (nota + aviso à Stefany) SEM falar com o cliente; ao cliente só vai a resposta certa.
+- ⛔ Nunca expor o problema interno: "entrou no banco", "confirmar com a responsável", "qual vale", "ficar com dois", "deu erro no sistema", nem duas mensagens que se contradizem.
+- ⛔ Nunca data antes de a proposta que vale ser aprovada (regra 01); cliente que já ouviu data errada → não falar mais de data, só se ele perguntar.
+**2. Quando o erro já aconteceu — a mensagem de recuperação (uma só, completa):**
+1) assumir em 1 linha ("quem te pede desculpa sou eu pela confusão") — sem explicar o erro;
+2) segurança: "vale só UM contrato, o do link novo; o outro o banco cancela sozinho, você não fica com dois";
+3) valor em lista curta: 💰 valor na conta · 📆 parcela "dentro da sua margem" · 🗓️ carência ("a 1ª parcela só vem em <mês/ano>: até lá você não paga nada") quando a tabela tiver carência;
+4) urgência honesta: "fazendo agora você garante esse valor e essa condição; depois o banco pode mudar a taxa e o valor";
+5) facilitar: "é só a selfie, leva 1 minutinho" + o link;
+6) pergunta fechada: "quer que eu te ajude a fazer agora?".
+**3. Cliente diz "vou esperar até janeiro / mês que vem / não, obrigada" depois do erro:**
+- ⛔ Nunca "combinado, te aguardo" e nunca registrar "aceitar e esperar" no 1º nem no 2º não (B120 vale com MAIS força quando o erro foi nosso).
+- 1º não → a mensagem de recuperação acima (se ainda não foi). 2º não → perguntar o motivo real com 2 opções ("foi a confusão dos links ou a parcela?") e resolver ESSE motivo (parcela → oferecer valor menor/outra parcela na hora; medo/confiança → Dinseguro há mais de 5 anos, matriz em BH, nunca pede dinheiro antecipado, só um contrato) + o link de novo. 3º não → oferecer ligação ("posso pedir para a nossa equipe te ligar agora pra te explicar em 2 minutinhos?") e avisar a Stefany (📞 LIGAR). Só depois disso, se ele mantiver, combinar o dia do retorno (2 opções) e registrar.
+- Cliente sem responder depois da mensagem de recuperação: 1 toque no mesmo dia (dentro do horário 8h–21h), curto, com o link; não encher.
