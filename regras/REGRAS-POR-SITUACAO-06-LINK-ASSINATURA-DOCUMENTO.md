@@ -281,3 +281,8 @@ Chaves de desligar (nuvem): `ZEL_PAG=0`, `ZEL_D01CONF=0`, `ZEL_LINKNC=0`. Contad
 ## Mais de 2 fotos do documento — B711 (Stefany 19/12 16:16 "resolva definitivamente")
 - A leva de fotos é separada em rajadas (mais de 1 min entre fotos = rajada nova). Se a ÚLTIMA rajada tem 2 fotos juntas, ela é a frente e o verso (o cliente refez, por exemplo fora do plástico). Chave DOC_RAJADA.
 - Se ainda ficar ambíguo, a nuvem chama o AGENTE com os ids das mensagens; ele olha as fotos e responde `PEDIDO À NUVEM: ROBO: anexar no <banco> o documento na proposta <nº> — arquivos <id frente> <id verso>`. A nuvem usa exatamente essas. Chave DOC_ESCOLHA.
+
+
+## ⛔⭐ REGRA DA STEFANY 22/12/2026 13:14 — LINK COM VALOR ERRADO: REFAZER NA HORA (B761)
+- Digitou errado (valor/parcela acima da margem, tabela errada) → a proposta errada **cancela sozinha** (não cancelar, não esperar o banco, não perguntar se assinou). Fazer **na hora** a proposta certa na margem certa, na opção que o cliente escolheu, mandar o link e pedir para **desconsiderar o link anterior**.
+- Pedido "passado ao Chrome" não espera mais 10 min: a central do Chrome não pega a fila de aceitos desde 17/12 → a nuvem assume em 1 min (B761).
