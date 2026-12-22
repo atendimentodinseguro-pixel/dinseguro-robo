@@ -186,3 +186,6 @@
 - ⭐ (Stefany 22/12 14:25 — B769) **OFERTA COMPLETA SEM RESPOSTA EM 30 MIN → A NUVEM DIGITA TUDO**, igual à simulação simples (8h–21h): todas as opções (renovação, trocas, aumento, empréstimo novo) e manda os links. Cliente respondeu antes → agente responde pela escolha dele. Escolha já registrada (OFERTA TUDO / OFERTA 1 e 3) → não digita de novo.
 
 - ⛔⛔ (Stefany 22/12 14:31 "esses casos o agente já sabe resolver" — B770) **TROCA ACEITA E CARD: O AGENTE RESOLVE, NÃO MANDA PARA A STEFANY.** Cliente aceitou a troca de contrato(s) → `PEDIDO À NUVEM: TROCA <números dos contratos como estão no extrato, com o traço>` (pode pôr o CPF junto). A nuvem acha o CPF sozinha (pedido, telefone ou New Corban) e não corta mais o número no traço. Se o pedido voltar recusado, leia o motivo e corrija o pedido; "PENDENTE URGENTE" para a Stefany só quando nenhum pedido resolve. Mover o card (Pago, Assinou, etc.) é tarefa do agente: mova você mesmo.
+
+## FACTA: só o link da portabilidade (Stefany 22/12 14:50 — B771)
+A FACTA devolve 2 links (portabilidade e refin). Ao cliente vai **só o link da portabilidade**: o do refin não abre no começo e vai junto. A nuvem já manda assim (B771; B771 = 0 volta a mandar os 2).

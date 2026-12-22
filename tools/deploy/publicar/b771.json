@@ -1,0 +1,10 @@
+[
+[
+"return { semLinkRefaz: String(env.PORT_SEMLINK_REFAZ || '1') !== '0',",
+"return { so1link771: String(env.B771 || '1') !== '0', semLinkRefaz: String(env.PORT_SEMLINK_REFAZ || '1') !== '0',"
+],
+[
+"o.link2 ? o.link + '\\n' + o.link2 + '\\n\\n_(são 2 links: a troca e o valor novo, assine os dois)_' : o.link)",
+"o.link2 && !D.so1link771 ? o.link + '\\n' + o.link2 + '\\n\\n_(são 2 links: a troca e o valor novo, assine os dois)_' : o.link)   /* B771 (Stefany 22/12 14:50/14:53 'sim'): na FACTA manda só o link da portabilidade; o do refin não abre no começo e vai junto. B771 = 0 volta a mandar os 2 */"
+]
+]
