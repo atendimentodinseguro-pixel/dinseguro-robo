@@ -193,3 +193,9 @@ A FACTA devolve 2 links (portabilidade e refin). Ao cliente vai **só o link da 
 ## C6: um link só para tudo (Stefany 22/12 14:55 — B772)
 O C6 junta port, refin e novo no mesmo link. A nuvem espera todas as trocas ficarem prontas e manda uma mensagem só por link (link igual = junta; link diferente = separado). A troca que não passou (sem oferta ou erro do banco) é contada ao cliente na mesma mensagem ("❌ Não passou no banco agora: parte X…"). B772 = 0 volta ao antigo.
 A CONFERIR: se o empréstimo novo do C6 digitado junto com port + refin sai no mesmo link (Stefany acha que sim).
+
+## FACTA no invalidez também na TROCA (Stefany 22/12 15:05 "erro grave" — B774, OK 15:08)
+A regra B442 (FACTA no invalidez só com 60 anos ou mais OU mais de 15 anos de DDB) vale também para a portabilidade + refin. Caso: cliente de 32 anos, invalidez, DDB 2024, troca digitada na FACTA. Agora a nuvem recusa a FACTA nesse caso e a troca vai para o próximo banco da régua. Sem DDB conhecida e abaixo de 60 anos → não vai para a FACTA. B774 = 0 desliga.
+
+## FACTA recalcula o refin depois da digitação (22/12, casos finais 5972 e 8200)
+O valor liberado do refin da FACTA cai ~1 min depois da digitação (ex.: R$ 1.858,60 → R$ 571,69). Antes de dizer valor ao cliente, conferir o valor liberado do refin no New Corban DEPOIS da digitação. Nunca repetir o valor da simulação.
