@@ -1,0 +1,22 @@
+// Teste do B774 (FACTA na troca de invalidez: 60+ ou DDB > 15 anos). uso: TZ=UTC node --no-warnings nuvem/teste_b774.mjs
+import fs from 'node:fs';
+const src = fs.readFileSync(new URL('./worker.js', import.meta.url).pathname, 'utf8');
+let ok = 0, er = 0; const T = (n, c) => { if (c) ok++; else { er++; console.log('ERRO:', n); } };
+const pega = (ini) => { const i = src.indexOf(ini); return src.slice(i, src.indexOf('\n', i)); };
+const linhas = [pega('function portIdade('), pega('const portEhQI ='), pega('const portCodOrig ='), pega('const portNorm ='), pega('const portTem ='), pega('const PORT_INVAL ='), pega('let B774_ON = true;')];
+const i = src.indexOf('function portElegivel(rg, c, agora, esp, nasc, ddb)'); const fimL = src.indexOf('\nfunction ', i + 10); const pe = src.slice(i, fimL);
+const mod = new Function(linhas.join('\n') + '\n' + pe + '\n; return { portElegivel, liga: v => { B774_ON = v; } };')();
+const rgF = { invIdade: 60, invDdb: 15, proprio: ['FACTA'], proprioCod: ['935', '149'], naoPortaCod: [], naoPorta: [], condicional: [] };
+const c = { banco: '341', bancoNome: 'ITAU', contrato: '111' };
+const t = Date.UTC(2026, 11, 22, 18);
+let r = mod.portElegivel(rgF, c, t, 32, '1994-12-09', '14/04/2024');
+T('invalidez 32 anos, DDB 2024 → FACTA recusa', !r.ok && /B774/.test(r.motivo));
+r = mod.portElegivel(rgF, c, t, 32, '1960-01-01', '14/04/2024'); T('invalidez 66 anos → FACTA pode', !/B774/.test(String(r.motivo || '')));
+r = mod.portElegivel(rgF, c, t, 32, '1980-01-01', '01/01/2009'); T('invalidez com DDB de 17 anos → FACTA pode', !/B774/.test(String(r.motivo || '')));
+r = mod.portElegivel(rgF, c, t, 32, '1980-01-01', ''); T('invalidez sem DDB e 46 anos → recusa', !r.ok);
+r = mod.portElegivel(rgF, c, t, 21, '1994-12-09', '14/04/2024'); T('pensão (não invalidez) → não barra', !/B774/.test(String(r.motivo || '')));
+r = mod.portElegivel({ proprio: [], proprioCod: [], naoPortaCod: [], naoPorta: [], condicional: [] }, c, t, 32, '1994-12-09', '14/04/2024'); T('outro banco (sem invIdade) → não barra', !/B774/.test(String(r.motivo || '')));
+mod.liga(false); r = mod.portElegivel(rgF, c, t, 32, '1994-12-09', '14/04/2024'); T('B774 = 0 → não barra', !/B774/.test(String(r.motivo || '')));
+T('ddb vai para a ficha da troca e para as 2 chamadas', /ddb: String\(f\.ddb \|\| ''\), renda/.test(src) && (src.match(/\+F\.esp, F\.nasc, F\.ddb\)/g) || []).length === 2);
+T('chave lida no portDeps', /B774_ON = String\(env\.B774 \|\| '1'\) !== '0'; return \{ b772/.test(src));
+console.log(`B774: ${ok} ok, ${er} erro(s)`); process.exit(er ? 1 : 0);
