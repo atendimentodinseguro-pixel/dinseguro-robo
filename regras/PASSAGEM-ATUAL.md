@@ -6,6 +6,14 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## ✅ CONTA 1 ASSUMIU — 21/12/2026 ~21:45 (decisões da Stefany)
+- **Abas de tela do robô** (Zap Responder, Quali, C6 Autorizador, Daycoval) passam para a conta 1 nesta semana (Stefany: "Sim, passam para você").
+- **B754 publicada** (Stefany "Sim, pode publicar"): disparo manual do publicar-nuvem → "publicado: 6 trecho(s) · ar igual ao enviado: true · configurações iguais: true".
+- **AG_CONTA = 1** (Stefany "Sim, troque para 1"): trocado no painel do Cloudflare; conferido pela API de configurações (AG_CONTA "1", 51 ligações, B754 no ar). Tarefa "Agente da nuvem (API) - conta Claude 1" está ligada.
+- **B733 e B734 conferidas no ar** (os trechos estão no código publicado), apesar das execuções antigas terem dito "ar igual: false".
+- **Fila do robô do Daycoval:** a fila de aceitos está vazia; o pedido de 21/12 19:25 foi devolvido pela nuvem às 19:36 (robô não digitou em 11 min). A batida do robô está viva, mas a leitura das propostas do portal do Daycoval (kv rob_dcy) não traz proposta nova desde 18/12 21:46 → suspeita: aba do Daycoval deslogada/pedindo token. O cliente do C6 da mesma lista já recebeu o link pela nuvem (19:53).
+- Ainda **não visto com cliente real**: B754 e a troca AG_CONTA = 1 (primeiro chamado do agente pela conta 1).
+
 ## ⭐ TROCA 21/12/2026 19:40 — CONTA 2 → CONTA 1 (passagem semanal; Stefany 21/12 19:24)
 De 17/12 09:30 até 21/12 o projeto ficou na **conta 2**, com vários chats mexendo ao mesmo tempo (nuvem, robô do Chrome, radares, portabilidade, CLT, Meta, comissões, leads do FullConsig). As entradas abaixo desta seção são o registro de cada um; o git log é a fonte final (`git log --since=2026-12-17 --format='%ad %h %s' --date=format:'%d/%m %H:%M'`).
 
