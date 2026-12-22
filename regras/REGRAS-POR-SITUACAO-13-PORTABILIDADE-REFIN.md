@@ -205,3 +205,6 @@ A nuvem espera 3 min depois da digitação na FACTA, relê no New Corban o valor
 
 ## Follow-up pós-retenção / portabilidade frustrada (Stefany 22/12 15:26 — B776)
 A régua da portabilidade não para mais calada quando a troca é reprovada por retenção ou por "portabilidade já finalizada": manda ao cliente (Zap ou WhatsApp Web, 8h–21h; fora disso espera) a pergunta se o banco antigo ligou/ofereceu/depositou valor e, se não, pede o extrato de empréstimos atualizado para refazer; chama o agente. Uma vez por cliente em 7 dias. Outros cancelamentos (substituída, desistência) seguem como antes. B776 = 0 volta ao antigo.
+
+## Régua: uma mensagem por passo por cliente (Stefany 22/12 15:40 'sim' — B777)
+Cliente com várias trocas recebe UMA mensagem de cada passo da régua no dia (antes saía uma por proposta: caso Veronice, 4 "Dia 0" iguais). B777 = 0 volta ao antigo.

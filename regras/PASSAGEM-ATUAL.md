@@ -12,6 +12,7 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 - O que a B768 faz: rota `/bm_exp/<chave temporária>?p=<caminho>` ANTES da conferência do caminho secreto. Só GET, só `/messages` e `/chats` da API do Botmaker (via `bmApi`, a chave do Botmaker não sai da nuvem). A chave temporária foi criada dentro da aba do Chrome do atendimento e só o hash dela está no código. A rota se fecha sozinha em 27/12/2026 00:00 (Brasília). **BM_EXP = 0 desliga na hora.**
 - Teste: `nuvem/teste_b768.mjs` 15·0. O `teste_f2.mjs` já quebrava do mesmo jeito antes da mudança (linha 368, cópia do repositório atrás do ar).
 - Depois de terminar a extração: pode tirar o trecho do ar (ou deixar vencer em 27/12).
+- **Terminou em 22/12 15:45.** Histórico do Botmaker completo na pasta LOTE BOTMAKER: 1.211 conversas de dezembro (964 novas + 247 continuadas), índice com 52.337. A chave temporária da B768 foi apagada da aba, então a rota não responde mais a ninguém; pode ser retirada do código na próxima faxina (ou deixar fechar sozinha em 27/12). Ferramenta e lições: `tools/botmaker-historico/LEIA.md`. Atenção para quem mexe com a API do Botmaker: pedir histórico conversa por conversa em volume fez a API responder 401 por alguns minutos por volta das 14:50 (voltou sozinha).
 
 ## ✅ CONTA 1 ASSUMIU — 21/12/2026 ~21:45 (decisões da Stefany)
 - **Abas de tela do robô** (Zap Responder, Quali, C6 Autorizador, Daycoval) passam para a conta 1 nesta semana (Stefany: "Sim, passam para você").
