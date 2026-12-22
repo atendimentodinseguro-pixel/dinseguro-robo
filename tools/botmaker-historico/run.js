@@ -41,9 +41,11 @@
     const re = /<img loading="lazy" src="([^"]+)"|<video controls preload="metadata" src="([^"]+)"|<audio controls preload="none" src="([^"]+)"|<a class="f" href="([^"]+)"/g;
     for (const c of X.convs) { if (!c.ant) continue; const fimAnt = Date.parse(c.ant.e.fimIso); const meus = urlsDe(c.msgs.filter(m => Date.parse(m.creationTime) <= fimAnt)); if (!meus.length) continue;
       const h = await texto(dH, c.arq + '.html'); st.antLidas++; if (!h) { st.antNaoCasou++; continue; }
-      const srcs = []; let m; re.lastIndex = 0; while ((m = re.exec(h))) srcs.push(m[1] || m[2] || m[3] || m[4]);
-      if (srcs.length !== meus.length) { st.antNaoCasou++; continue; }
-      meus.forEach((x, i) => { const s = srcs[i]; if (s.startsWith('../')) { let p = s.slice(3); try { p = decodeURIComponent(p); } catch (e) {} c.midia[x.u] = p; if (!X.mapa[x.u]) X.mapa[x.u] = p; } }); st.antCasadas++; }
+      // casa por tipo (imagem, vídeo, áudio, arquivo), na ordem de cada tipo: mensagens do mesmo segundo podem estar em outra ordem na página antiga
+      const ant = { image: [], video: [], audio: [], file: [] }; let m; re.lastIndex = 0; while ((m = re.exec(h))) (m[1] ? ant.image : m[2] ? ant.video : m[3] ? ant.audio : ant.file).push(m[1] || m[2] || m[3] || m[4]);
+      const meusT = { image: [], video: [], audio: [], file: [] }; for (const x of meus) (meusT[x.m.content.type] || meusT.file).push(x);
+      let casou = 0, falhou = 0; for (const k of Object.keys(ant)) { if (ant[k].length !== meusT[k].length) { falhou += meusT[k].length; continue; } meusT[k].forEach((x, i) => { const s = ant[k][i]; if (s.startsWith('../')) { let p = s.slice(3); try { p = decodeURIComponent(p); } catch (e) {} c.midia[x.u] = p; if (!X.mapa[x.u]) X.mapa[x.u] = p; casou++; } }); }
+      if (falhou) st.antNaoCasou++; else st.antCasadas++; }
     st.fase = 'páginas antigas lidas'; return st;
   };
 
