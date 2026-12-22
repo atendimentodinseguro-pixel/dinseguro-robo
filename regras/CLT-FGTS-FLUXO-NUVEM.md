@@ -54,3 +54,14 @@ Funil **"Vendas CLT e FGTS"**: Chegou CLT → Consultando CPF → Selfie C6 envi
 - O chamado começa com "CLIENTE CLT (consignado do trabalhador / FGTS — NÃO é INSS)". Não falar de benefício, desbloqueio, anuência nem oferecer INSS.
 - Oferta: apresentar (regra 33), pedir a conta do titular (conferir se o banco aceita: lista em CLT-ROTEIROS-BANCOS), simular de novo pelo conector para pegar o `offer_token` e digitar. Presença pede endereço completo, nome da mãe e sexo. Mandar o link. Assinou → etiqueta `04 D - CLT fechou negócio`.
 - Na FACTA o telefone fica preso ao primeiro CPF em que foi usado; a FACTA manda 1 pedido de autorização por vez por CPF.
+
+## 22/12 18:08 — Encerramento automático do CLT (Stefany) — B781 (preparado, publicar só com OK)
+- CLT é ticket baixo e muito volume: a nuvem faz tudo (consulta, simulação, oferta) sem acionar o agente; agente só em caso específico.
+- Sem retorno em 30 min → a nuvem manda o aviso padrão de encerramento (o mesmo do INSS: "vou encerrar o seu atendimento por aqui… a porta continua aberta") e FECHA a conversa:
+  - sem crédito CLT (mensagem padrão + oferta do FGTS) e cliente calado 30 min → aviso + fecha (etiqueta 04 N);
+  - pediu o CPF e não mandou em 30 min → aviso + fecha (antes: saía do fluxo em 2 h e ficava aberto);
+  - quis o FGTS e não autorizou os bancos: cobrança aos 30 min, aviso + fecha aos 60 min (etiqueta R);
+  - FGTS sem saldo: mensagem própria e fecha (já era assim).
+- Fora das 8h–21h o aviso e o fechamento ficam para as 8h05; com a janela de 24 h vencida, fecha sem aviso.
+- Oferta aprovada sem resposta continua com os toques do INSS novo (1 h, manhã seguinte, +2 h encerra com aviso).
+- Chave B781 = 0 volta ao antigo. Teste: nuvem/teste_b781.mjs.
