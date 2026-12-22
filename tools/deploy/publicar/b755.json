@@ -1,0 +1,14 @@
+[
+ [
+  ".toUpperCase(), lib: +((x.proposal || {}).released_amount) || 0, parc: +((x.proposal || {}).installment_amount) || 0, prazo: +((x.proposal || {}).term) || 0, t: dt(x) })) }; } catch (e) { return { erro: 'New Corban não respondeu' }; } }",
+  ".toUpperCase(), prod: String((((x.proposal || {}).product) || {}).name || ''), lib: +((x.proposal || {}).released_amount) || 0, parc: +((x.proposal || {}).installment_amount) || 0, prazo: +((x.proposal || {}).term) || 0, t: dt(x) })) }; } catch (e) { return { erro: 'New Corban não respondeu' }; } }"
+ ],
+ [
+  "|| [])[1] || ''; let R9 = null; try { R9 = await f2Remonta(",
+  "|| [])[1] || ''; const tr755 = String(env.F2_AJTROCA || '1') !== '0' ? /port|refin/i : null; const cT = cpfOk1688(cD) ? cD : ((P && P.cpf) || ''); if (tr755 && cT) { const abT = await ncAbertas1688(env, cT); const sT = ((abT && abT.L) || []).filter(x => x.stage === 'awaiting_formalization'); if (sT.length && sT.every(x => tr755.test(x.prod))) return nao('as propostas sem assinar deste CPF são de TROCA/REFIN (' + sT.map(x => x.banco + ' nº ' + x.num).join(', ').slice(0, 200) + '): o AJUSTAR DADOS só refaz empréstimo novo. Não é \"sem margem\" e não precisa refazer nada. Deixe nota CONTA CERTA (B027) com o dado certo e chame a Stefany para acertar na tela do banco'); }   /* B755 (engenheiro 22/12): troca sem assinar + AJUSTAR DADOS devolvia \"sem margem\" (a conta é de empréstimo novo) e, com margem, refaria a troca como empréstimo novo. F2_AJTROCA = 0 desliga */ let R9 = null; try { R9 = await f2Remonta("
+ ],
+ [
+  ".filter(x => x.stage === 'awaiting_formalization' && x.parc > 0).sort((a, b) => b.t - a.t)[0]; if (!a9) return nao('não achei proposta SEM ASSINAR deste CPF no New Corban para ajustar",
+  ".filter(x => x.stage === 'awaiting_formalization' && x.parc > 0 && !(tr755 && tr755.test(x.prod))).sort((a, b) => b.t - a.t)[0]; if (!a9) return nao('não achei proposta SEM ASSINAR deste CPF no New Corban para ajustar"
+ ]
+]
