@@ -1525,3 +1525,9 @@ Este chat ficou sem token e sem o Chrome. Tudo abaixo JÁ ESTÁ NO AR (conferido
 - A CONFERIR: o empréstimo novo do C6 digitado junto com port + refin sai no mesmo link? (Stefany acha que sim.) Redigitação de portabilidade tem que usar saldo, parcelas a vencer e parcela do retorno da CIP (caso Sônia: 76 em vez de 77) — correção na nuvem ainda não feita.
 - 22/12 15:25 (OK da Stefany): campanha "COMPRA - FC ENTRANTE DIB … LANCE 20 | WHATSAPP 191 | 22-12" (120252828355250060, 5 anúncios) incluída na lista de campanhas da nuvem (kv meta_camp), com os mesmos % das outras (novo 70, port 40, refin 100, mínimo 0). Agora são 30 campanhas. As 7 campanhas novas de 22/12 estão todas na lista.
 - Eventos para a Meta (situação 22/12 15:20): empréstimo novo e refin saem na assinatura; refin sem comissão no arquivo NÃO sai (C6 refin, 2 tabelas do Quali); portabilidade sem envio no dia (não confirmado); CLT e FGTS NÃO são reconhecidos (sem campanha na lista e sem cálculo de comissão desses produtos).
+
+## 22/12 17:49 — Campanhas de empréstimo NOVO e ENTRANTE contam só empréstimo novo (Stefany)
+- Na lista meta_camp da nuvem, as campanhas FC NOVO MARGEM 200+ e FC ENTRANTE DIB (todas as versões: LANCE 10, LANCE 20 e as de teste) ficaram com port 0 e refin 0; novo segue 70.
+- Efeito: cliente que veio dessas campanhas e assinou portabilidade ou refin NÃO gera Compra para a Meta (a nuvem marca "sem % na campanha"). Empréstimo novo continua gerando Compra.
+- Só dado no D1, sem mudança de código. Cópia de antes: kv meta_camp_bkp_2212b.
+- Campanha nova de empréstimo novo/entrante que entrar na lista: já cadastrar com port 0 e refin 0.
