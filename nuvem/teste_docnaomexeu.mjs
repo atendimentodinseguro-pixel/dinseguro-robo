@@ -1,0 +1,24 @@
+// Robô devolve 'ok' sem ter anexado (C6: a atividade não é de documento) → a nuvem não pode escrever "anexou". uso: node nuvem/teste_docnaomexeu.mjs
+import fs from 'node:fs';
+const src = fs.readFileSync(new URL('./worker.js', import.meta.url).pathname, 'utf8');
+let ok = 0, er = 0; const T = (n, c) => { if (c) ok++; else { er++; console.log('ERRO:', n); } };
+const pega = (ini, fim) => { const i = src.indexOf(ini), j = src.indexOf(fim, i); if (i < 0 || j < 0) throw new Error('não achei ' + ini); return src.slice(i, j); };
+const docRes0 = pega('const DOC_NAOMEXEU_RE', '/* devolve false (não registrou)');
+const varre0 = pega('async function docVarre(env)', '/* ===== O ROBÔ DO CHROME ANEXA SOZINHO NO QUALI');
+const roda = async (d, env = {}) => { let L = [{ id: '1', oid: 'o1', num: '980000000', banco: 'C6', canal: 'Zap', conv: 'a'.repeat(24), ref: '5500000000000', rb: 1 }]; const logs = [], notas = [], cont = [];
+  const f = new Function('d1x1438', 'docLe', 'docPoe', 'log', 'cntMais', 'nvNota', 'docVarre', 'hm2', 'DOC_RUIM_RE', 'DOC_ESPERA_RE', docRes0 + '; return docRes;')(async () => 1, async () => L, async (e, x) => { L = x; }, async (e, c, t) => { logs.push(t); }, async (e, k) => { cont.push(k); }, async (e, o, t) => { notas.push(t); }, async () => 0, () => '18:29', /baixa/i, /analis/i);
+  await f(Object.assign({ DB: {} }, env), [{ id: 'o1', r: 'ok', d }]); return { it: L[0], logs, notas, cont }; };
+const avisa = async rbD => { const agora = Date.now(); let lote; const it = { id: '1', num: '980000000', banco: 'C6', canal: 'Zap', rb: 2, rbD, t: agora, t0: agora, tRb: agora - 3 * 3600000, n: 0 };
+  const f = new Function('d1x1438', 'horaBR', 'docLe', 'docPoe', 'log', 'docResolvido', 'docRoboOn', 'docCentralViva', 'docAvLote698', 'hm2', src.match(/const DOC_NAOMEXEU_RE = .*;/)[0] + varre0 + '; return docVarre;')(async () => 1, () => 18, async () => [it], async () => {}, async () => {}, async () => false, () => true, async () => true, async (e, l) => { lote = l; }, () => '18:29');
+  await f({ DB: {} }); return String(lote && lote[0] && lote[0][1]); };
+const NM = 'a atividade da proposta 980000000 é "ANALISE CREDITO" (não é documento pendente) — não mexi', AN = 'anexei frente e verso';
+let r = await roda(NM);
+T('log não diz que anexou', /NÃO anexou/.test(r.logs[0]) && !/ROBÔ ANEXOU/.test(r.logs[0]));
+T('nota não diz que anexou', r.notas.length === 1 && /NÃO anexou/.test(r.notas[0]) && !/Chrome anexou/.test(r.notas[0]));
+T('não conta como anexado', !r.cont.includes('doc_robo_ok'));
+T('a conferência no banco continua', r.it.rb === 2 && r.it.tRb > 0);
+r = await roda(AN); T('anexou de verdade: igual a antes', /ROBÔ ANEXOU/.test(r.logs[0]) && /Chrome anexou/.test(r.notas[0]) && r.cont.includes('doc_robo_ok'));
+r = await roda(NM, { DOC_NAOMEXEU: '0' }); T('chave 0 volta ao de antes', /ROBÔ ANEXOU/.test(r.logs[0]));
+T('aviso à Stefany não diz que anexou', /NÃO anexou/.test(await avisa(NM)));
+T('aviso normal igual a antes', /o robô anexou o documento/.test(await avisa(AN)));
+console.log('teste_docnaomexeu:', ok, 'certos ·', er, 'errados'); process.exit(er ? 1 : 0);
