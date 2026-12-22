@@ -11,7 +11,8 @@
   BMG.quem = quem;
 
   // nome do arquivo: "<nome limpo> - <telefone>" (sem emoji nem símbolo); sem nome aproveitável → só o telefone
-  BMG.nomeLimpo = nome => { let n = String(nome || '').replace(/[\uFE00-\uFE0F\u200B-\u200D\u2060-\u2064]/g, '').replace(/[^\p{L}\p{M}\p{N}'. ]/gu, ' ').replace(/\s+/g, ' ').trim().slice(0, 50).trim(); return /[\p{L}\p{N}]/u.test(n) ? n : ''; };
+  BMG.nomeLimpo = nome => { let n = String(nome || '').replace(/[\uFE00-\uFE0F\u200B-\u200D\u2060-\u2064]/g, '').replace(/[^\p{L}\p{M}\p{N}'. ]/gu, ' ').replace(/\s+/g, ' ').trim().slice(0, 50).trim(); n = n.replace(/^[.\s]+/, '');   // nome de arquivo não pode começar com ponto (o índice antigo também tira)
+    return /[\p{L}\p{N}]/u.test(n) ? n : ''; };
   BMG.arq = (nome, tel) => { const n = BMG.nomeLimpo(nome); return n ? n + ' - ' + tel : String(tel); };
 
   // texto do WhatsApp → HTML

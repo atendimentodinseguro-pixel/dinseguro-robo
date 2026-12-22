@@ -87,6 +87,32 @@
     st.fase = X.parar ? 'parado a pedido' : 'conversas geradas'; return st;
   };
 
+  // 4b) igual ao gera, em várias filas ao mesmo tempo (6 filas: ~1,3 conversa por segundo). Quem falhar por disputa de arquivo fica sem "feito": rode de novo com 1 fila.
+  X.geraPar = async nTrab => {
+    const st = X.st; st.fase = 'gerando'; const root = window.__root; const dH = await root.getDirectoryHandle('conversas-html'); const dP = await root.getDirectoryHandle('conversas-pdf'); const dirs = {};
+    const L = X.convs; st.gerTotal = L.length; st.gerFeitas = st.gerFeitas || 0; st.gerErros = st.gerErros || 0; st.paginas = st.paginas || 0; let i = 0;
+    const trab = async () => { while (i < L.length && !X.parar) { const c = L[i++]; if (c.feito || c.fazendo) continue; c.fazendo = true; try {
+        for (const { u, m } of urlsDe(c.msgs)) { if (!c.midia[u] && X.mapa[u]) c.midia[u] = X.mapa[u]; if (m.content.type !== 'image' || c.img[u]) continue;
+          if (X.imgs[u]) { c.img[u] = X.imgs[u]; continue; }
+          const loc = c.midia[u]; if (!loc) continue; try { const ps = loc.split('/'); let d = root; for (let k = 0; k < ps.length - 1; k++) { const ch = ps.slice(0, k + 1).join('/'); d = dirs[ch] || (dirs[ch] = await d.getDirectoryHandle(ps[k])); } const f = await (await d.getFileHandle(ps[ps.length - 1])).getFile(); const j = await X.jpeg(f); if (j) { c.img[u] = j; if ((X.usos && X.usos.get(u) || 0) > 2) X.imgs[u] = j; } } catch (e) { st.imgNaoLida = (st.imgNaoLida || 0) + 1; } }
+        await grava(dH, c.arq + '.html', BMG.html(c)); const p = BMG.pdf(c); await grava(dP, c.arq + '.pdf', p.bytes); st.paginas += p.paginas; c.pags = p.paginas; c.feito = true; c.img = {}; st.gerFeitas++;
+      } catch (e) { st.gerErros++; X.falhas.push('conversa: ' + String(e && e.message || e).slice(0, 80)); } c.fazendo = false; } };
+    await Promise.all(Array.from({ length: nTrab || 4 }, trab)); st.fase = X.parar ? 'parado a pedido' : 'conversas geradas'; return st;
+  };
+
+  // histórico antigo de conversas que já existiam antes: vem dos dados brutos da própria pasta (dados-brutos/meses), sem usar a API
+  X.antigoLocal = async ids => { const quer = new Set(ids); const porChat = {}; const dm = await (await window.__root.getDirectoryHandle('dados-brutos')).getDirectoryHandle('meses'); const nomes = []; for await (const n of dm.keys()) if (/^mensagens-(\d{4}-\d{2}|ultimos-3-dias)\.json$/.test(n)) nomes.push(n); nomes.sort();
+    for (const n of nomes) { const f = await (await dm.getFileHandle(n)).getFile(); if (f.size < 10) continue; let j = JSON.parse(await f.text()); for (const m of j) { const id = m.chat && m.chat.chatId; if (id && quer.has(id)) (porChat[id] || (porChat[id] = [])).push(m); } j = null; await new Promise(r => setTimeout(r, 50)); }
+    window.__old = window.__old || {}; for (const id of Object.keys(porChat)) window.__old[id] = (window.__old[id] || []).concat(porChat[id]); return { conversas: Object.keys(porChat).length, mensagens: Object.values(porChat).reduce((a, l) => a + l.length, 0) }; };
+
+  // depois do mapaAntigo e da midia: vídeo enviado pelo robô/atendente tem o nome no próprio endereço, então o arquivo certo em videos-padrao sai do título e não da posição.
+  // Motivo: a hora das mensagens só vai até o segundo e a API não devolve sempre na mesma ordem as mensagens do mesmo segundo; casar pela posição troca os vídeos de uma rajada entre si.
+  // Arquivo (PDF) do robô mandado em rajada tem o mesmo problema: conferir pelo tamanho (baixar o endereço e comparar com os arquivos candidatos) e passar o certo em "certos" { url: 'midia/arquivo.pdf' }.
+  X.acertaMidia = async certos => { const dV = await window.__root.getDirectoryHandle('videos-padrao'); const padrao = new Map(); for await (const n of dV.keys()) { const m = /^(\d{3})-(.+)\.mp4$/i.exec(n); if (m) padrao.set(m[2].toLowerCase(), 'videos-padrao/' + n); }
+    const esperado = u => { const sl = slug(tituloDaUrl(u)); return sl ? padrao.get(sl.toLowerCase()) || '' : ''; }; let corrigidos = 0; const refazer = new Set();
+    for (const c of X.convs) for (const { u, m } of urlsDe(c.msgs)) { let t = (certos || {})[u] || ''; if (!t && m.content.type === 'video' && m.from !== 'user') t = esperado(u); if (!t) continue; X.mapa[u] = t; if (c.midia[u] !== t) { if (c.feito) refazer.add(c.id); c.midia[u] = t; corrigidos++; } }
+    for (const c of X.convs) if (refazer.has(c.id)) c.feito = false; return { corrigidos, refazer: refazer.size }; };
+
   // 5) índice: mesma tabela do modelo, refeita a partir das listas (com as conversas novas/atualizadas)
   const linhaDe = e => '<tr><td>' + BMG.esc(e.nome) + '</td><td>' + BMG.esc(e.tel) + '</td><td>' + (e.tags || []).map(t => '<span class="tg">' + BMG.esc(t) + '</span>').join('') + '</td><td>' + e.n + '</td><td>' + e.ini + '</td><td>' + e.fim + '</td><td><a href="conversas-html/' + encodeURIComponent(e.arq) + '.html" target="_blank">Conversa</a> · <a href="conversas-pdf/' + encodeURIComponent(e.arq) + '.pdf" target="_blank">PDF</a></td></tr>';
   const csvC = v => String(v == null ? '' : v).replace(/[\r\n]+/g, ' ').replace(/;/g, ',');   // igual ao índice antigo: sem aspas
