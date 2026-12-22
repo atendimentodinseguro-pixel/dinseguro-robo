@@ -1,0 +1,14 @@
+[
+ [
+  "const falhaTxt = (env, linha) => {",
+  "/* FALHA_JARESP (engenheiro 22/12, falha 3636): 'alguém já respondeu o cliente depois da consulta que falhou' é aviso de caso resolvido, não falha. FALHA_JARESP = 0 desliga */\nconst falhaTxt = (env, linha) => {"
+ ],
+ [
+  "if (i < 0 || i > 8) return t; const j = t.indexOf(' · ', i); return j > 0 ? t.slice(0, j) : t; };",
+  "if (i < 0 || i > 8) return String((env && env.FALHA_JARESP) || '1') !== '0' && / FC_RETENTA: alguém já respondeu o cliente /.test(t) ? '' : t; const j = t.indexOf(' · ', i); return j > 0 ? t.slice(0, j) : t; };"
+ ],
+ [
+  "' RESUMO FINAL: envio falhou' + (P.resumoFim ? ' (desisti)' : '')",
+  "' RESUMO FINAL: envio falhou' + (P.resumoFim ? ' (desisti)' : '') + ' · tentativa ' + P.resumoTent + ' · http ' + (r.http || 0) + (r.jaAssinou ? ' · link já assinado' : '') + (r.naoMexer ? ' · não mexer' : '') + (r.travado ? ' · trava da etiqueta' : '') + ' · ' + String(r.txt || '').slice(0, 90)"
+ ]
+]
