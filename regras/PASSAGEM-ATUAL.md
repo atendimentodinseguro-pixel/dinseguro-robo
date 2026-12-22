@@ -1532,3 +1532,7 @@ Este chat ficou sem token e sem o Chrome. Tudo abaixo JÁ ESTÁ NO AR (conferido
 - Efeito: cliente da ENTRANTE DIB que assinou só portabilidade/refin não gera Compra ("sem % na campanha").
 - Só dado no D1, sem mudança de código. Cópia de antes: kv meta_camp_bkp_2212b.
 - Campanha nova de entrante que entrar na lista: já cadastrar com port 0 e refin 0.
+
+## 22/12 18:35 — B783 e B784 (OK da Stefany "SIM")
+- **B783 PRIMEIRO CONTATO NO BOT:** conversa em que só o cliente e o bot do Zap falaram, com o bot falando nos últimos 5 min, conta como "cliente no bot" em qualquer status (fila, pendente…), menos atendimento aberto com atendente. A nuvem não manda "Já te respondo" nem chama o agente; espera **3 min** sem interação (antes 5; BOT5_MIN ainda manda se configurada). Caso: 22/12 18:20, menu + vídeo + apresentação no mesmo segundo e status de fila → a nuvem falou por cima 20 s depois. Contador b783_so_bot. Chave B783.
+- **B784:** INSS sem benefício + carteira assinada sem margem → fluxo CLT (FGTS), não 07. Detalhe em CLT-FGTS-FLUXO-NUVEM.md. Contador b784_inss_clt. Chave B784.
