@@ -182,3 +182,5 @@
 - Agente: sempre que rever um cliente (voltou, pago, acompanhamento), conferir se ficou contrato sem troca ou renovação e oferecer; aceitou → `PEDIDO À NUVEM: TROCA <contratos>`.
 
 - ⭐ (Stefany 22/12 14:10–14:14 — B766) **RÉGUA DA PORTABILIDADE (1 a 5 dias) CHEGA A TODOS:** cliente sem conversa no Zap ou sem janela de 24 h (antigo Botmaker) recebe a mensagem do dia pela fila do WhatsApp Web (8h–20h, até 12 por volta). Antes ficava "Dia X NÃO saiu".
+
+- ⭐ (Stefany 22/12 14:25 — B769) **OFERTA COMPLETA SEM RESPOSTA EM 30 MIN → A NUVEM DIGITA TUDO**, igual à simulação simples (8h–21h): todas as opções (renovação, trocas, aumento, empréstimo novo) e manda os links. Cliente respondeu antes → agente responde pela escolha dele. Escolha já registrada (OFERTA TUDO / OFERTA 1 e 3) → não digita de novo.

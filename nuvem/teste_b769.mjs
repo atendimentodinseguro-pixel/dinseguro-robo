@@ -1,0 +1,21 @@
+// Teste do B769 (oferta completa sem resposta em 30 min → digita tudo). uso: TZ=UTC node --no-warnings nuvem/teste_b768.mjs
+import fs from 'node:fs';
+const src = fs.readFileSync(new URL('./worker.js', import.meta.url).pathname, 'utf8');
+let ok = 0, er = 0; const T = (n, c) => { if (c) ok++; else { er++; console.log('ERRO:', n); } };
+const i = src.indexOf('async function f2Trinta('), j = src.indexOf('\nasync function ', i + 10); const fn = src.slice(i, j);
+let ms = [], chamou = null, gente = 0, hora = 10;
+const deps = { f2Conversa: async () => ms, F2_ANUNCIO: /^Olá! Posso ter mais/, f2TxtMsg: m => m.t, f2Troca: async (e, p, de, para) => { if (p.st !== de) return false; p.st = para; return true; }, f2Gente: async () => { gente++; }, zrEnvia: async () => ({ ok: true }), f2OfertaAgente: async (e, p, ns) => { chamou = ns; p.oferta.quer = ns; return 'ok'; }, f2Log: async () => {}, nvNota: async () => {}, horaBR: () => hora, numL2: x => +String(x || 0).replace(/\./g, '').replace(',', '.') || 0, f2Poe: async () => {}, hm2: () => '' };
+const f2Trinta = new Function(...Object.keys(deps), fn + '\n; return f2Trinta;')(...Object.values(deps));
+const P0 = () => ({ st: 'sim', tSim: Date.now() - 31 * 60000, lib: '0,00', semMargem: 1, oferta: { itens: [{ n: 1 }, { n: 2 }, { n: 10 }] } });
+let P = P0(); ms = [{ autor: 'bot', createdAt: new Date().toISOString(), t: 'oferta' }]; await f2Trinta({}, P);
+T('sem resposta → digita TUDO', JSON.stringify(chamou) === '[1,2,10]' && P.st === 'repassado');
+P = P0(); chamou = null; ms = [{ autor: 'usuario', createdAt: new Date().toISOString(), t: 'quanto fica?' }]; await f2Trinta({}, P);
+T('cliente respondeu → agente, não digita', chamou === null && gente === 1 && P.st === 'gente');
+P = P0(); chamou = null; P.oferta.quer = [1]; await f2Trinta({}, P);
+T('escolha já registrada → não digita de novo', chamou === null);
+P = P0(); chamou = null; ms = []; await f2Trinta({ B769: '0' }, P);
+T('B769 = 0 volta a esperar', chamou === null);
+P = P0(); chamou = null; hora = 22; await f2Trinta({}, P); hora = 10;
+T('fora do horário → não digita', chamou === null);
+T('dispatcher manda a oferta completa sem margem para o f2Trinta', src.includes("!(String(env.B769 || '1') !== '0' && P.oferta && (P.oferta.itens || []).length > 1 && !P.oferta.quer) ? await f2SemmToque(env, P) : await f2Trinta(env, P))"));
+console.log(`B769: ${ok} ok, ${er} erro(s)`); process.exit(er ? 1 : 0);
