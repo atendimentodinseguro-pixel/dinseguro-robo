@@ -1,0 +1,6 @@
+[
+[
+"=== '0') return t; const i = t.indexOf(' BOTMAKER: ordem ao robô (');",
+"=== '0') return t; if (String((env && env.FALHA_ENC) || '1') !== '0' && /^\\S+ agente ENCERROU o caso: /.test(t) && !t.includes(' · JÁ estava encerrado desde ')) return ''; /* FALHA_ENC (engenheiro 22/12, falhas 3560 e 3675): caso encerrado pelo agente é desfecho certo; a palavra 'recusou' do motivo virava falha falsa. Encerrado de novo (JÁ estava encerrado) continua aparecendo. FALHA_ENC = 0 desliga */ const i = t.indexOf(' BOTMAKER: ordem ao robô (');"
+]
+]
