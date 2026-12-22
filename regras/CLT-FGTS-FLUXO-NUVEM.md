@@ -65,3 +65,15 @@ Funil **"Vendas CLT e FGTS"**: Chegou CLT → Consultando CPF → Selfie C6 envi
 - Fora das 8h–21h o aviso e o fechamento ficam para as 8h05; com a janela de 24 h vencida, fecha sem aviso.
 - Oferta aprovada sem resposta continua com os toques do INSS novo (1 h, manhã seguinte, +2 h encerra com aviso).
 - Chave B781 = 0 volta ao antigo. Teste: nuvem/teste_b781.mjs.
+
+## 22/12 18:17 — A NUVEM atende o CLT, não o agente (Stefany) — B782 (publicado 22/12 18:21 com o "sim" dela)
+- "Estamos gastando muito atendimento com o pessoal do CLT… é a nuvem que tem que atender." Agente só onde tem venda: oferta aprovada com dúvida/objeção, cliente mandou os dados/foto da conta, proposta digitada.
+- Nas etapas sem venda a nuvem responde com texto padrão (limite por etapa; passou disso fica calada e o encerramento do B781 fecha):
+  - pediu o CPF e veio outra coisa → "Para eu fazer a sua consulta, preciso só do seu *CPF* (só os números) 🙏 Assim que você mandar, eu já consulto nos bancos." (1x)
+  - noite → mensagem padrão da noite (1x) · consultando → "Recebi! Já estou consultando…" ou o link da selfie do C6 (2x, a cada 10 min)
+  - sem crédito / oferta do FGTS, outra coisa → "Se quiser que eu simule o seu *FGTS*, é só responder *FGTS* 👍" (1x)
+  - autorizando o FGTS no app → passo a passo de novo e depois a cobrança (2x, a cada 10 min)
+  - digitando → "Seu contrato já está sendo preparado! Em instantes eu te mando aqui o link para assinar pelo celular 🙏" (2x, a cada 5 min)
+  - voltou depois do encerramento sem oferta → sem CPF: pede o CPF; com CPF: reenvia a mensagem padrão com o FGTS (1x em 12 h). CPF novo → consulta nova.
+- A conferência de "cliente sem resposta" não chama mais o agente para cliente CLT sem oferta.
+- Chave B782 = 0 volta ao antigo. Teste: nuvem/teste_b782.mjs (e teste_clt R2 roda com B782 = 0).

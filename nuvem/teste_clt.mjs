@@ -271,12 +271,12 @@ const presOk = presPolitica;
   let e = Object.assign(w.ev('52998224725'), { chatId: '5531900000221' }); await W.cltTrata(w.env, e, o(w, e)); await w.volta(1); await W.cltRelogio(w.env);
   w.db.prepare("UPDATE clt SET st = 'fim', v = json_set(v, '$.st', 'fim', '$.prox', 0)").run(); const s0 = w.M.sims.length;
   e = Object.assign(w.ev('oi'), { chatId: '5531900000221' }); await W.cltTrata(w.env, e, o(w, e));
-  T('R1 depois de encerrado, mensagem comum vai ao agente', w.est().st === 'fim' && w.M.sims.length === s0, w.est().st);
+  T('R1 depois de encerrado, mensagem comum não consulta de novo (B782: a nuvem responde)', ['fim', 'fgts_of'].includes(w.est().st) && w.M.sims.length === s0, w.est().st);
   e = Object.assign(w.ev('111.444.777-35'), { chatId: '5531900000221' }); await W.cltTrata(w.env, e, o(w, e));
   T('R1 CPF novo depois de encerrado → consulta de novo', w.est().st === 'cons' && w.M.sims.length > s0 && w.est().cpf === '11144477735', { st: w.est().st, n: w.M.sims.length - s0 });
 }
-{ // R2: várias mensagens depois de encerrado → 1 chamada do agente em 2 min
-  const w = mundo({ ex: { 'presencabank-clt': presNoMargin, 'facta-clt': factaNoMargin } });
+{ // R2: várias mensagens depois de encerrado → 1 chamada do agente em 2 min (comportamento antigo: B782 = 0)
+  const w = mundo({ env: { B782: '0' }, ex: { 'presencabank-clt': presNoMargin, 'facta-clt': factaNoMargin } });
   let e = Object.assign(w.ev('52998224725'), { chatId: '5531900000222' }); await W.cltTrata(w.env, e, o(w, e)); await w.volta(1); await W.cltRelogio(w.env);
   w.db.prepare("UPDATE clt SET st = 'fim', v = json_set(v, '$.st', 'fim', '$.prox', 0)").run(); const nAg = () => (w.est().hist || []).filter(x => /agente chamado/.test(x)).length; const a0 = nAg();
   for (const t of ['oi', 'quero saber do empréstimo', 'alô?']) { e = Object.assign(w.ev(t), { chatId: '5531900000222' }); await W.cltTrata(w.env, e, o(w, e)); }
