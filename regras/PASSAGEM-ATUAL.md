@@ -1520,6 +1520,9 @@ Este chat ficou sem token e sem o Chrome. Tudo abaixo JÁ ESTÁ NO AR (conferido
 - B771: FACTA port + refin → manda ao cliente só o link da portabilidade. Chave B771.
 - B772: trocas com o mesmo link (C6 junta tudo) vão numa mensagem só; troca sem oferta/erro é contada ao cliente. Chave B772.
 - B773: etiqueta Zap "00 K - Quer cancelar" (id 6b2abb8192d0e3594e56d506) trava toda mensagem automática (zrEnvia). Chave B773.
+- B777 (engenheiro 22/12, FALTA PUBLICAR): refin C6 com o link só nas observações do New Corban → a nuvem acha e manda. Chave B777.
+- B778 (engenheiro 22/12, FALTA PUBLICAR): cliente encaminhou mensagem nossa da régua da portabilidade → não conta como desistência. Chave B778.
+- B779 (engenheiro 22/12, FALTA PUBLICAR): pedido TROCA "já está andando" → a nuvem devolve o motivo ao agente. Chave B779. teste_b777 16·0.
 - A CONFERIR: o empréstimo novo do C6 digitado junto com port + refin sai no mesmo link? (Stefany acha que sim.) Redigitação de portabilidade tem que usar saldo, parcelas a vencer e parcela do retorno da CIP (caso Sônia: 76 em vez de 77) — correção na nuvem ainda não feita.
 - 22/12 15:25 (OK da Stefany): campanha "COMPRA - FC ENTRANTE DIB … LANCE 20 | WHATSAPP 191 | 22-12" (120252828355250060, 5 anúncios) incluída na lista de campanhas da nuvem (kv meta_camp), com os mesmos % das outras (novo 70, port 40, refin 100, mínimo 0). Agora são 30 campanhas. As 7 campanhas novas de 22/12 estão todas na lista.
 - Eventos para a Meta (situação 22/12 15:20): empréstimo novo e refin saem na assinatura; refin sem comissão no arquivo NÃO sai (C6 refin, 2 tabelas do Quali); portabilidade sem envio no dia (não confirmado); CLT e FGTS NÃO são reconhecidos (sem campanha na lista e sem cálculo de comissão desses produtos).
