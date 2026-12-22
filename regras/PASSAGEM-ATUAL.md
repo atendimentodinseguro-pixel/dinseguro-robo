@@ -1508,3 +1508,16 @@ Este chat ficou sem token e sem o Chrome. Tudo abaixo JÁ ESTÁ NO AR (conferido
 - B762 no ar (Stefany 13:36 "corrija tudo na nuvem e agente"): proposta substituída (mesmo CPF/banco/produto, outra criada 10 min–3 dias depois com parcela menor) não gera "APROVADA + data" nem tarefa de retorno; kv `semdata762_<id NC>` cala a data automática da proposta. Regra "data só da proposta que vale" nas regras do agente. Chave B762.
 - Caso real 22/12 (FACTA, cliente final 5757): proposta errada assinada → nuvem mandou data dela às 13:24 e o agente às 13:26 mandou "não assina o link novo". Corrigido à mão às 13:33; cliente com `semdata762` na proposta certa.
 - Ainda não visto com cliente real: B761, B762. Falta: erro do AJUSTE PELA MARGEM (avisou valor novo e digitou o antigo sem carência).
+
+## 22/12 tarde (conta 1) — publicados com OK da Stefany (todos "ar igual ao enviado: true"; NENHUM visto com cliente real ainda)
+- B763 + robô 17.74: averbação do C6 também em AG DESBLOQ/BLOQUEAD/CONSULTA MARGEM; o robô continua conferindo no Autorizador. Chave B763 / GM v1774_off.
+- B764: aumento nunca pela renda errada (bruto abaixo do mínimo = cota; sem base → não oferece). Chaves B764, B764_PEN.
+- B765 + robô 17.75: Daycoval aceito é digitado pelo robô (auto_ordens 'DY'+fone) e o resultado volta por /dcy_res. Chave B765 / GM v1775_off.
+- B766: régua da portabilidade (dias 1 a 5) sem Zap vai pela fila do WhatsApp Web. Chave B766.
+- B767: números de 10 a 40 nas opções com dois emojis (acabou o "undefined"). Chave B767.
+- B769: oferta completa sem resposta em 30 min → a nuvem digita tudo. Chave B769.
+- B770: pedido TROCA acha o CPF fora da memória e não corta o contrato no traço. Chave B770.
+- B771: FACTA port + refin → manda ao cliente só o link da portabilidade. Chave B771.
+- B772: trocas com o mesmo link (C6 junta tudo) vão numa mensagem só; troca sem oferta/erro é contada ao cliente. Chave B772.
+- B773: etiqueta Zap "00 K - Quer cancelar" (id 6b2abb8192d0e3594e56d506) trava toda mensagem automática (zrEnvia). Chave B773.
+- A CONFERIR: o empréstimo novo do C6 digitado junto com port + refin sai no mesmo link? (Stefany acha que sim.) Redigitação de portabilidade tem que usar saldo, parcelas a vencer e parcela do retorno da CIP (caso Sônia: 76 em vez de 77) — correção na nuvem ainda não feita.
