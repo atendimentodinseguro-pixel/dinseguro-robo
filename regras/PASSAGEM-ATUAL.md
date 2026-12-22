@@ -6,6 +6,13 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 22/12 14:40 — B768: exportação do histórico do Botmaker (evidências), só leitura (conta 1, chat da extração)
+- Pedido da Stefany (22/12 11:40 'resolva agora'; 14:21 'baixa na api da botmaker e bem rapido e depois converte em pdf', em resposta ao pedido de OK para publicar): baixar as conversas do Botmaker de 02/12 em diante. O histórico até 02/12 (51.373 conversas) já está montado na pasta LOTE BOTMAKER do computador do atendimento.
+- Por que precisou da nuvem: desde o robô 17.45 o robô não roda mais no Botmaker e a leitura da API pelo navegador (`dinsBmGet`) deixou de existir; só a nuvem tem a chave.
+- O que a B768 faz: rota `/bm_exp/<chave temporária>?p=<caminho>` ANTES da conferência do caminho secreto. Só GET, só `/messages` e `/chats` da API do Botmaker (via `bmApi`, a chave do Botmaker não sai da nuvem). A chave temporária foi criada dentro da aba do Chrome do atendimento e só o hash dela está no código. A rota se fecha sozinha em 27/12/2026 00:00 (Brasília). **BM_EXP = 0 desliga na hora.**
+- Teste: `nuvem/teste_b768.mjs` 15·0. O `teste_f2.mjs` já quebrava do mesmo jeito antes da mudança (linha 368, cópia do repositório atrás do ar).
+- Depois de terminar a extração: pode tirar o trecho do ar (ou deixar vencer em 27/12).
+
 ## ✅ CONTA 1 ASSUMIU — 21/12/2026 ~21:45 (decisões da Stefany)
 - **Abas de tela do robô** (Zap Responder, Quali, C6 Autorizador, Daycoval) passam para a conta 1 nesta semana (Stefany: "Sim, passam para você").
 - **B754 publicada** (Stefany "Sim, pode publicar"): disparo manual do publicar-nuvem → "publicado: 6 trecho(s) · ar igual ao enviado: true · configurações iguais: true".
