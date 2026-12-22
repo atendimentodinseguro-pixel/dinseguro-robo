@@ -1490,3 +1490,7 @@ Este chat ficou sem token e sem o Chrome. Tudo abaixo JÁ ESTÁ NO AR (conferido
 
 ## 22/12 13:05 — B760 no ar (conta 1, este chat) — pedido da Stefany 13:00
 - Vídeo de depoimento no pós-venda (depois da /W40) → a nuvem pergunta 1 vez se o cliente AUTORIZA a divulgação nos canais e redes sociais (SIM/NÃO) e deixa nota; o agente registra a resposta. B760 = 0 desliga. teste_b760 10·0; ar igual: true. ATENÇÃO: B758 e B759 são da outra sessão (.pronto, esperando OK) — por isso este ficou B760. Ainda não visto com cliente real (a cliente do pedido recebeu a pergunta à mão).
+
+## 22/12 13:10 — B758 e B759 no ar (conta 1, este chat; OK da Stefany 13:05 "1 sim")
+- B758 publicada pelo push (ar igual: true). B759: o 1º push falhou (trecho das rotinas com "/* B690 */" não existe no ar) → b759.json corrigido e publicado por workflow_dispatch (ar igual: true).
+- Stefany 13:05 "2 direto para o cliente": a B759 deve OFERECER ao cliente (modo REV_OPORT = 1, o agente oferece). A variável REV_OPORT ainda NÃO foi criada (o modo automático do Claude barrou a mudança no painel) — sem ela vale "anota" (só nota). Ainda não visto com cliente real.
