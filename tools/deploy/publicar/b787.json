@@ -1,0 +1,14 @@
+[
+[
+"function campTipo(d) { const n = String((((d || {}).proposal || {}).product || {}).name || '');",
+"/* B787 (Stefany 22/12 19:15): CLT e FGTS na Compra da campanha. B787 = 0 desliga */\nfunction campTipo787(d) { const pp = (d || {}).proposal || {}; const t = [(pp.product || {}).name, (pp.covenant || {}).name, pp.table_name].map(x => String(x || '')).join(' '); const pid = +((pp.product || {}).id) || 0, cid = +((pp.covenant || {}).id) || 0; if (pid === 7 || cid === 100000 || /FGTS|SAQUE.?ANIVERS/i.test(t)) return 'fgts'; if (pid === 13 || cid === 54451 || /\\bCLT\\b|TRABALHADOR|CONSIGNADO\\s+PRIVADO/i.test(t)) return 'clt'; return ''; }\nfunction comClt787(C, d, B, tipo) { try { const pp = (d && d.proposal) || {}; const S = ((C || {})[tipo] || {})[B] || {}; const lib = +pp.released_amount || 0, fin = +pp.financed_amount || lib, prazo = +pp.term || 0; let x = S[String(pp.table_code || '')]; if (!x) { const nm = String(pp.table_name || ''); const k = Object.keys(S).find(k => k && k.length >= 4 && nm.includes(k)); if (k) x = S[k]; } if (!x || !Array.isArray(x.f) || !x.f.length) return null; const f = x.f.find(y => prazo >= +y[0] && prazo <= +y[1]) || (x.f.length === 1 ? x.f[0] : null); if (!f) return null; const pct = +f[2] || 0; const v = (f[3] === 'L' ? lib : fin) * pct / 100; return v > 0 ? { valor: Math.round(v * 100) / 100, pct, base: tipo + ' ' + (f[3] || 'B'), tipo } : null; } catch (e) { return null; } }\nasync function comCampLe787(env) { const C = await refinComLe(env); if (String(env.B787 || '1') === '0') return C; try { const r = await env.DB.prepare(\"SELECT v FROM kv WHERE k = 'com_clt'\").first(); const L = r && r.v ? JSON.parse(r.v) : null; if (L) return Object.assign({}, C || {}, { clt: L.clt || {}, fgts: L.fgts || {} }); } catch (e) {} return C; }\nfunction campTipo(d) { if (String((globalThis.__ENV778 || {}).B787 || '1') !== '0' && typeof campTipo787 === 'function') { const t787 = campTipo787(d); if (t787) return t787; } const n = String((((d || {}).proposal || {}).product || {}).name || '');"
+],
+[
+"const lib = +pp.released_amount || 0, fin = +pp.financed_amount || lib; const prazo = +pp.term || 108;",
+"if (tipo === 'clt' || tipo === 'fgts') return comClt787(C, d, B, tipo);   /* B787 */ const lib = +pp.released_amount || 0, fin = +pp.financed_amount || lib; const prazo = +pp.term || 108;"
+],
+[
+"const C = await refinComLe(env); const c = comPropCalc(C, d);",
+"const C = await comCampLe787(env); const c = comPropCalc(C, d);"
+]
+]
