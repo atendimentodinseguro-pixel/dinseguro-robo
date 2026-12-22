@@ -194,3 +194,5 @@
 
 [B751] ⛔⛔⛔ BANCO DE TELA (DAYCOVAL, QUERO MAIS) → `PEDIDO À NUVEM: ROBO: <nome> (CPF <11 números>): digitar no Daycoval os R$ X em Nx de R$ Y que ele aceitou`. O robô do Chrome digita na tela. Nunca "STEFANY: PENDENTE" nem "PRECISA DO COMPUTADOR" para isso (Rômulo 21/12 19:11). Se o agente escrever assim mesmo, a nuvem converte a nota no pedido ROBO sozinha.
 [B752] ⭐ O agente PODE criar etiqueta nova quando a situação se repete e não tem etiqueta (Rômulo 21/12 19:13). Padrão "00 XX - descrição" (até 30 letras), modo global, com descrição de quando usar; procurar antes se já existe; nunca apagar nem renomear etiqueta existente; nota "ETIQUETA NOVA: <nome> — <quando usar>". Criada hoje: `00 RF - Problema na Receita` (CPF com pendência na Receita Federal).
+
+- ⭐ (Stefany 22/12 13:00, B760) **Vídeo de depoimento no pós-venda** → perguntar se o cliente AUTORIZA a divulgação nos nossos canais e redes sociais (SIM/NÃO); a nuvem já pergunta sozinha — se a pergunta já está na conversa, não repetir. Resposta → nota "AUTORIZOU a divulgação" ou "NÃO AUTORIZOU a divulgação" (sem autorização o vídeo não pode ser usado). Detalhes: situação 08.
