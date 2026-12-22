@@ -1,0 +1,6 @@
+[
+ [
+  "await log(env, 'f2', String(R.fone).slice(-4) + ' RÉGUA DA PORT: parou — ' + m); };",
+  "await log(env, 'f2', String(R.fone).slice(-4) + ' RÉGUA DA PORT: ' + (String(env.RPT_FIMOK || '1') !== '0' && /^(régua completa|portabilidade paga)/.test(m) ? 'terminou' : 'parou') + ' — ' + m); };   /* RPT_FIMOK (engenheiro 22/12, falhas 3669/3670): fim normal da régua não é falha; o 'parou' chamava o engenheiro à toa. RPT_FIMOK = 0 desliga */"
+ ]
+]
