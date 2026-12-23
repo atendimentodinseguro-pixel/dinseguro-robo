@@ -1,0 +1,10 @@
+[
+ [
+  "const ov = L.find(x => [9, 10].includes(",
+  "const ov = L.find(x => [3, 9, 10].includes("
+ ],
+ [
+  "peça o extrato atualizado' };\n    const viv = out",
+  "peça o extrato atualizado' };\n    if (CIP_DUP_RE.test(tx) || /J[AÁ]\\s+EXISTE\\s+UM\\s+PROCESSO\\s+DE\\s+PORTABILIDADE/i.test(tx)) return { r: 'nao', motivo: 'já existe outro processo de portabilidade em andamento para este contrato (retorno do INSS) — refazer agora dá a mesma recusa em qualquer banco' };   /* falha 3868 */\n    const viv = out"
+ ]
+]

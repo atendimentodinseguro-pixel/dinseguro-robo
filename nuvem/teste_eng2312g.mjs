@@ -4,7 +4,7 @@ import fs from 'node:fs';
 const src = fs.readFileSync(new URL('./worker.js', import.meta.url).pathname, 'utf8');
 let ok = 0, er = 0; const T = (n, c, i) => { if (c) ok++; else { er++; console.log('ERRO:', n, JSON.stringify(i || '').slice(0, 400)); } };
 const pega = ini => { const i = src.indexOf(ini); return src.slice(i, src.indexOf('\nasync function ', i + 10)); };
-const fns = pega('async function trocaMorta(') + '\n' + pega('async function troca644(');
+const fns = src.match(/const CIP_DUP_RE = .*/)[0] + '\n' + pega('async function trocaMorta(') + '\n' + pega('async function troca644(');
 const ia = src.indexOf('async function portAcao('); const fAcao = src.slice(ia, src.indexOf('\nasync function ', ia + 10));
 const ic = src.indexOf('const cpfOk ='); const cpfOkL = src.slice(ic, src.indexOf('\n', src.indexOf('return dv(9)', ic)));
 const CPF = '11144477735', C = '0152000001';
@@ -36,4 +36,6 @@ x = await roda({ job: J({ ops: [{ banco: 'FACTA', propostas: ['901'], contratos:
 x = await roda({ job: J(), props: mortas, obs: RET, falha: 1 }); T('leitura falhou → não refaz e avisa', !x.r.ok && /não consegui conferir/.test(x.r.motivo) && x.job.estado === 'enviado', x);
 for (const e of ['extrato', 'digitando', 'digitado', 'link', 'pede_conta']) { x = await roda({ job: J({ estado: e }), props: mortas, obs: RET }); T('job ' + e + ' não é mexido', x.r.ja === 1 && x.job.estado === e, x); }
 x = await roda({ job: J(), props: mortas, obs: RET, env: { TROCA_MORTA: '0' } }); T('TROCA_MORTA = 0 → como antes', x.r.ja === 1 && x.job.estado === 'enviado', x);
+x = await roda({ job: J(), props: mortas, obs: 'Solicitação não aprovada: VS - Não é permitida a abertura de nova autorização pois já existe um processo de portabilidade em andamento para este contrato' }); T('outro processo aberto no INSS → não refaz e avisa', !x.r.ok && /outro processo/.test(x.r.motivo) && x.job.estado === 'enviado', x);
+x = await roda({ job: J(), props: [...mortas, p('951', 'PENDENTE FORMALIZACAO', 3)], obs: RET }); T('troca viva na FACTA (produto 3) segura', !x.r.ok && /outra troca/.test(x.r.motivo), x);
 console.log(`ENG2312G: ${ok} ok, ${er} erro(s)`); process.exit(er ? 1 : 0);
