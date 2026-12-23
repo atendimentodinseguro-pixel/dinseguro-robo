@@ -1,0 +1,20 @@
+// Teste do B811 (simulação avulsa pela nuvem). Dados INVENTADOS. uso: node --no-warnings nuvem/teste_b811.mjs
+import fs from 'node:fs';
+const nomes = ['ncReq2', 'log'];
+const src = fs.readFileSync(new URL('./worker.js', import.meta.url).pathname, 'utf8').replace('export default {', 'const WORKER8 = {') + '\nexport { simAv811, JOBF };\nexport function __stub(n, f) { switch (n) {' + nomes.map(n => `case '${n}': ${n} = f; break;`).join(' ') + '} }\n';
+const tmp = new URL('./.tmp_b811.mjs', import.meta.url).pathname; fs.writeFileSync(tmp, src); const W = await import(tmp); fs.unlinkSync(tmp);
+let ok = 0, er = 0; const T = (n, c, x) => { if (c) ok++; else { er++; console.log('ERRO:', n, x !== undefined ? JSON.stringify(x) : ''); } };
+const KV = {}; const DB = { prepare(sql) { let b = []; const o = { bind(...a) { b = a; return o; }, async first() { const m = sql.match(/k = '(\w+)'/); return m && KV[m[1]] ? { v: KV[m[1]] } : null; }, async run() { if (/DELETE/.test(sql)) { const m = sql.match(/k = '(\w+)'/); delete KV[m[1]]; } else KV[b[0]] = b[1]; return {}; } }; return o; } };
+const CH = []; W.__stub('log', async () => {}); W.__stub('ncReq2', async (e, m, c, body) => { CH.push([m, c, body]); if (m === 'POST') return { data: { execution_id: 'EX1' } }; return { data: { status: 'completed', result: { offers: [{ released_amount: 1000 }] } } }; });
+const env = { DB, NC_TOKEN: 'x' };
+T('sem pedido não faz nada', (await W.simAv811(env)) === 0 && CH.length === 0);
+KV.simav811 = JSON.stringify({ caminho: '/integrations/c6/simulate-refin', dados: { covenant_group: 'inss', client: { tax_id: '00000000000' } } });
+T('roda 1', (await W.simAv811(env)) === 1);
+T('usou login da nuvem do C6', CH[0][1] === '/integrations/c6/simulate-refin' && CH[0][2].bank_username === '02267367688_005279', CH[0]);
+const R = JSON.parse(KV.simav811_res); T('gravou resultado', R.status === 'completed' && R.execution_id === 'EX1');
+T('apagou o pedido (não repete)', !KV.simav811 && (await W.simAv811(env)) === 0);
+KV.simav811 = JSON.stringify({ caminho: '/integrations/c6/send-refin', dados: {} }); CH.length = 0;
+await W.simAv811(env); T('recusa caminho que não é simulação (nunca digita)', CH.length === 0 && /não é de simulação/.test(JSON.parse(KV.simav811_res).erro));
+KV.simav811 = JSON.stringify({ caminho: '/integrations/c6/simulate-refin', dados: {} }); T('B811=0 desliga', (await W.simAv811(Object.assign({}, env, { B811: '0' }))) === 0);
+T('job registrado', typeof W.JOBF.simAv811 === 'function');
+console.log('teste_b811', ok, '·', er); process.exit(er ? 1 : 0);
