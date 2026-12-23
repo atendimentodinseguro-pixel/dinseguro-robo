@@ -30,6 +30,13 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 - Stefany deu o OK às 11:35 para trocar o AG_CONTA para 1. Ao conferir pela API do painel, ele JÁ estava em 1 (trocado por uma implantação pelo painel entre 21/12 21:32 e 22/12 01:18). Nada foi implantado agora. AG_URL_1 e AG_TOKEN_1 presentes; 51 bindings.
 - B733 e B734 estão no ar: a falha da publicação foi só na conferência final (leu cedo). Prova: a B734 começou com o ar já com +441 caracteres (a B733) e a B735 com +2.309 (a B734).
 
+## 22/12 23:05 — conta 1: B798 e B799 (OK da Stefany 23:01 "sim")
+
+- **B798** (Stefany 22:54 e 22:59): a múltipla da FACTA não grava ("Tabela não encontrada", mesmo com produto 14/15 configurado) → a FACTA segue na troca COMUM, uma proposta por contrato. Quando saem 2+ links da FACTA, a mensagem ao cliente vai ORGANIZADA em mensagens curtas (abertura com o total e "vou mandar N links"; uma mensagem por link: "Link X de N", banco de origem, parcela, quanto cai e o link da portabilidade; fechamento pedindo para assinar todos). Motivo: mensagem longa vira "Ler mais" no WhatsApp e os links de baixo somem para o cliente leigo. B798 = 0 volta ao antigo.
+- **B799** (Stefany 22:49, caso real de 22/12): troca do C6 reprovada (ex.: "proposta não localizada no CTC") vira erro NA HORA no portLinks; os links que passaram vão ao cliente e a troca reprovada é refeita fora do C6 (redo799, uma vez, com nota na conversa e aviso). Antes só o B732 refazia, depois de 6 h e só se a troca fosse toda do C6. B799 = 0 volta ao antigo.
+- Teste `nuvem/teste_b798.mjs` 22·0; B772 8·0, B771 6·0, B732 14·0, B775 10·0, B594 14/14, B797 22·0, B789 12·0. `teste_f2.mjs` quebra na linha 368 igual a antes.
+- Publicação: `tools/deploy/publicar/b798.json` (6 trechos, gerado por `tools/deploy/gera_b798.py`).
+
 ## 22/12 11:40 — conta 1 assumiu (Claude 1)
 - Conferido: B754 publicada em 21/12 21:31 por outra sessão (log "ar igual ao enviado: true"); AG_CONTA = 1 já estava feito; Chrome do atendimento = Browser 2 (029ef019).
 - Tarefas da conta 1 religadas em 21/12 21:40 (coleta de comissões, refin puro, quem assinou, funil 8h48, vigia da verba, conversões Meta). Desligadas agora com o OK da Stefany: régua do Israel (terminou 15/12) e as 2 rondas do vigia de sábado (:07 e :12, usam o Botmaker desligado).
