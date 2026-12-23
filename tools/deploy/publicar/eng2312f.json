@@ -1,0 +1,10 @@
+[
+ [
+  "        if (/oferec|proposta|desist|cancel|n[ãa]o quero (mais|seguir)|baixou os juros|reduz|diminu/i.test(t)) { await agente(",
+  "        if (rptCopia(env, t)) { await log(env, 'f2', String(R.fone).slice(-4) + ' RÉGUA DA PORT: o cliente encaminhou de volta a NOSSA mensagem → sigo (RPT_COPIA)'); await agente('o cliente encaminhou de volta a NOSSA própria mensagem da régua (não é oferta do banco antigo nem desistência). Se ele ainda não teve resposta, confirmar que a mensagem é nossa.'); continue; }\n        if (!rptRotulo(env, t) && /oferec|proposta|desist|cancel|n[ãa]o quero (mais|seguir)|baixou os juros|reduz|diminu/i.test(t)) { await agente("
+ ],
+ [
+  "async function rptRoda(env) {",
+  "/* RPT_COPIA (engenheiro 23/12, falhas 3843-3845, 3851-3852): a régua parava como 'oferta/desistência' quando o cliente encaminhava de volta a NOSSA mensagem (ela fala em 'oferta' e 'cancelada') ou só dizia qual proposta assinou ('Proposta 01'). RPT_COPIA = 0 volta ao de antes */\nconst rptCopia = (env, t) => String((env && env.RPT_COPIA) || '1') !== '0' && String(t || '').length > 80 && Object.values(RPT_MARCA).some(re => re.test(t));\nconst rptRotulo = (env, t) => String((env && env.RPT_COPIA) || '1') !== '0' && /^\\W*(?:(?:feit[oa]|pront[oa]|assinei|assinad[oa]|fiz|ok)\\W+)?(?:[ao]\\s+)?proposta\\s*(?:n[ºo°.]*\\s*)?\\d{1,2}\\W*(?:(?:feit[oa]|pront[oa]|assinad[oa]|ok)\\W*)?$/i.test(String(t || ''));\nasync function rptRoda(env) {"
+ ]
+]
