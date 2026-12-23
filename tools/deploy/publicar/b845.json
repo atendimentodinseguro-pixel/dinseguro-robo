@@ -1,0 +1,30 @@
+[
+[
+"const b830On = env => String((env && env.B830) || '1') !== '0';",
+"const b845On = env => String((env && env.B845) || '1') !== '0';   /* B845 (plantão do engenheiro 23/12): a 1ª falha de TELA do robô no documento do Quali não vira aviso à Stefany antes da nova tentativa que a nuvem já fazia sozinha em 10 min; ordem na fila do robô (a aba respondeu outra ordem há pouco) espera até 2,5x o prazo sem contar como falha. B845 = 0 volta ao de antes */\nconst DOC_TELA845 = /a tela aberta n[ãa]o [ée] a do contrato|ainda estava carregando|vers[ãa]o nova do sistema/i;\nconst doc845Segura = (env, it) => b845On(env) && !!it && it.rb === 3 && it.banco === 'Quali' && !(+it.n > 0) && (+it.rbR || 0) < Math.max(0, Math.min(3, env.B845_N === undefined ? 1 : +env.B845_N || 0)) && Array.isArray(it.arqs) && it.arqs.length > 0 && DOC_TELA845.test(String(it.rbD || '')) && docRoboOn(env, it);\nasync function doc845Marca(env, banco, ag) { try { if (!b845On(env) || !banco) return; await env.DB.prepare('INSERT OR REPLACE INTO kv (k, v, exp) VALUES (?1, ?2, ?3)').bind('doc845_' + String(banco), String(ag), ag + 3600000).run(); } catch (e) {} }\nasync function doc845Viva(env, banco, ag, ms) { try { if (!banco) return false; const r = await env.DB.prepare('SELECT v FROM kv WHERE k = ?1 AND exp > ?2').bind('doc845_' + String(banco), ag).first(); return !!(r && ag - (+r.v || 0) >= 0 && ag - (+r.v || 0) < ms); } catch (e) { return false; } }\nconst b830On = env => String((env && env.B830) || '1') !== '0';"
+],
+[
+"      if (it.rb === 1 && !it.ens) { if (ag - (+it.t || 0) < RB) { fica.push(it); continue; } it.rb = 3;",
+"      if (it.rb === 1 && !it.ens) { if (ag - (+it.t || 0) < RB) { fica.push(it); continue; } if (b845On(env) && ag - (+it.t || 0) < Math.round(2.5 * RB) && (await doc845Viva(env, it.banco, ag, RB))) { if (!it.b845f) { it.b845f = ag; mud = true; try { await cntMais(env, 'b845_fila'); } catch (e845) {} await log(env, 'aviso', 'documento ' + (it.banco || '') + ' ' + it.num + ': ' + Math.round(RB / 60000) + ' min sem resposta, mas a aba do ' + (it.banco || 'banco') + ' respondeu outra ordem há pouco (esta está na fila do robô) → espero até ' + Math.round(2.5 * RB / 60000) + ' min sem contar como falha (B845)'); } fica.push(it); continue; }   /* B845 */ it.rb = 3;"
+],
+[
+"      if (+it.n > 0 && ag - (+it.tAv || 0) < (forte && +it.n >= 3 ?",
+"      if (forte && doc845Segura(env, it) && ag - (+it.tF || ag) < 25 * 60000) { if (!it.b845) { it.b845 = ag; mud = true; try { await cntMais(env, 'b845_segurou'); } catch (e845) {} await log(env, 'aviso', 'documento Quali ' + it.num + ': 1º tropeço de TELA do robô → a nuvem manda o robô de novo em 10 min ANTES de avisar a Stefany (B845)'); } fica.push(it); continue; }   /* B845: a nova tentativa (10 min) fica logo acima; se ela também falhar, o aviso e o agente saem como sempre */\n      if (+it.n > 0 && ag - (+it.tAv || 0) < (forte && +it.n >= 3 ?"
+],
+[
+"': o robô NÃO conseguiu anexar (' + it.rbD + ') → aviso à Stefany');",
+"': o robô NÃO conseguiu anexar (' + it.rbD + ')' + (doc845Segura(env, it) ? ' → nova tentativa em 10 min antes de avisar a Stefany (B845)' : ' → aviso à Stefany'));"
+],
+[
+"const st9 = d.includes('status no banco:') ? d.split('status no banco:').pop().trim().slice(0, 80) : d.slice(0, 80); m++;",
+"const st9 = d.includes('status no banco:') ? d.split('status no banco:').pop().trim().slice(0, 80) : d.slice(0, 80); m++; await doc845Marca(env, iv.banco, ag);"
+],
+[
+"      const it = L.find(y => y && y.oid && y.oid === id9); if (!it || it.rb === 2) continue;",
+"      const it = L.find(y => y && y.oid && y.oid === id9); if (!it || it.rb === 2) continue; await doc845Marca(env, it.banco, ag);"
+],
+[
+"      else if (x.r === 'ok') { it.rb = 2; it.tRb = ag; it.rbD = d;",
+"      else if (x.r === 'ok') { if (it.b845 && !(+it.n > 0)) { try { await cntMais(env, 'b845_poupou'); } catch (e845) {} } it.rb = 2; it.tRb = ag; it.rbD = d;"
+]
+]
