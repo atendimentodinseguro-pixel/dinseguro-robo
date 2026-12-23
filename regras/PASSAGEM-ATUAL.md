@@ -6,6 +6,15 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 23/12 16:25 — plantão do engenheiro (rodada agendada das 15:53): B837 NO AR
+
+- **B837 (16:18, "ar igual ao enviado: true")** — a evolução da proposta e o radar da cobrança diária não decidem mais a fase com leitura pela metade. A evolução lê a ficha e as observações do banco no New Corban e vale o retorno mais novo; quando a leitura das observações falhava (limite de requisições / pausa B822) o erro era engolido e a fase saía só do status da ficha. Na FACTA o status fica em "DATAPREV - AUTORIZADO" e o "266 BENEFÍCIO BLOQUEADO" do dia só vem nas observações → fase "aprovado" gravada, agente chamado para dar retorno de aprovado, e na volta seguinte "desbloqueio" de novo (8 chamadas em 1 h para 2 propostas; com a fase "aprovado" o radar pula a proposta). O radar tinha o mesmo engolir e marcava o dia inteiro como "situação mudou".
+- **Agora:** evolução sem as observações não decide nada nessa volta e tenta na próxima (6 voltas seguidas → 1 linha de falha, no máximo 1 por hora; aviso de pago pelo status continua na hora). Radar sem as observações marca só 20 min ("New Corban sem resposta"). Sem texto para cliente, sem regra nova. Chave `B837`; contadores `b837_semobs`, `b837_radar`; marca por proposta `evo837_<id>`. teste_b837 30·0 (14 defeitos plantados, todos pegos); suíte igual antes e depois (188 passam; as mesmas 8 já falhavam).
+- **Ainda NÃO visto com cliente real:** o B837.
+- **Fila de documentos:** apagado o item antigo (21/12) que tinha CPF no lugar do número da proposta (só gerava aviso repetido).
+- **Em aberto para a próxima rodada:** radar B669 — cobrança do dia pelo Zap que "NÃO saiu" marca o dia como enviado, não diz o motivo e não tenta outro caminho.
+- **Números:** B835 e B836 saíram de outros chats nesta hora (o B837 nasceu B836 e foi renumerado no envio). Com vários chats publicando, a suíte em duas metades (cada uma num /tmp só seu, `unshare -m`) leva ~2 min e diminui a janela de colisão.
+
 ## 23/12 15:57 — B835 (chat do histórico do Botmaker): chave nova da rota de leitura B768
 
 - **B835** — a Stefany pediu (23/12 15:43 "tenta baixar apenas o dele na api agora para ver"; "sim" às 15:55 para publicar) testar pela API um cliente cujo áudio e imagem não abrem no PDF do lote. A rota de leitura B768 (`bm_exp`, só GET, só /messages e /chats) estava sem chave desde 22/12; o B835 só troca o hash da chave temporária. Continua fechando sozinha em 27/12/2026 e `BM_EXP = 0` desliga na hora. Sem mensagem a cliente, sem mudança no atendimento. teste_b768 15·0.
