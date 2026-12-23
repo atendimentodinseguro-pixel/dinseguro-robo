@@ -5452,7 +5452,8 @@ const CLT_TX = {
   fgtsCob: nm => (nm ? nm + ', c' : 'C') + 'onseguiu autorizar no app do FGTS? É só pesquisar *Facta Financeira* e *CDC Sociedade de Crédito* e confirmar 👍',
   fgtsAdesao: () => 'Pelo que o banco mostrou, falta ativar o *saque-aniversário* no app do FGTS (em *Sistemática de saque*). Depois de ativar, autorize *Facta Financeira* e *CDC Sociedade de Crédito* e me avisa aqui 👍',
   fgtsSem: () => 'Consultei aqui e, neste momento, o seu FGTS não tem valor disponível para antecipar. Seu contato fica guardado e, se aparecer novidade, eu te chamo 🙏',
-  noite: nm => 'Recebi seu CPF' + (nm ? ', ' + nm : '') + '! 🙏 O sistema do governo que libera a consulta do crédito do trabalhador fica fechado à noite. Logo cedo eu faço a consulta e te mando o resultado aqui, combinado?',
+  noite: nm => (String((typeof CLT_789_ENV !== 'undefined' && CLT_789_ENV.B789) || '1') === '0') ? 'Recebi seu CPF' + (nm ? ', ' + nm : '') + '! 🙏 O sistema do governo que libera a consulta do crédito do trabalhador fica fechado à noite. Logo cedo eu faço a consulta e te mando o resultado aqui, combinado?' : 'Recebi seu CPF' + (nm ? ', ' + nm : '') + '! 🙏 A consulta do crédito do trabalhador é feita no sistema do governo (Dataprev), que só funciona até as 22h. Amanhã cedo eu faço a sua simulação e te mando aqui, combinado?',
+  dp789: nm => 'Só um instante' + (nm ? ', ' + nm : '') + '! 🙏 O sistema do governo (Dataprev) que libera a consulta do crédito do trabalhador está instável agora. Vou tentar de novo daqui a pouco e te mando a simulação aqui.',
   /* FASE 2 (12/12 23:30, para a Stefany aprovar antes de ligar CLT_DIG): oferta curta, sem nome de banco nem termo técnico (regra 33) */
   /* MODELO DO CONCORRENTE (Stefany 13/12 10:54–10:55: 'No CLT vamos seguir o modelo do nosso concorrente' · 'São duas mensagens separadas'). 1ª parcela: 2 meses à frente (oferta em dezembro → fevereiro), como no modelo */
   ofM: (d, bn, fg, mes) => 'Encontramos um valor disponível 😀\n\nOperação: ' + (fg ? 'Antecipação do FGTS' : 'Margem Livre') + '\nValor liberado: ' + cltBrl(d.v) + (fg ? '' : '\nValor parcela: ' + cltBrl(d.p) + '\nPrazo: ' + d.n + ' meses') + '\n\nBanco: ' + bn + (fg ? '\nSem parcela no salário: o valor sai do saque-aniversário do FGTS' : '\n1ª parcela: ' + mes + '\nParcelas descontadas direto do contracheque'),
@@ -5469,7 +5470,9 @@ const CLT_TX = {
 /* Stefany 12/12 22:55: 'CLT tem que constar no Dataprev. O Dataprev só fornece informações até as 22 horas… acho que volta às 6 da manhã'. Das 22h às 6h a nuvem guarda o CPF e consulta às 7h30 (o resultado sai a partir das 8h). CLT_NOITE = 0 desliga. */
 const cltNoite = (env, h) => { if (env.__HORA !== undefined) h = +env.__HORA; return String(env.CLT_NOITE || '1') !== '0' && (h >= 22 || h < 6); };
 const cltProxH = (ag, hh, mm) => { const d = new Date(ag - 3 * 3600000); const alvo = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), hh, mm) + 3 * 3600000; return alvo > ag ? alvo : alvo + 86400000; };
-const cltProx730 = ag => cltProxH(ag, 7, 30);
+/* B789 (Stefany 22/12 22:30 'SIM 6H NA NUVEM'): a consulta da manhã sai às 6h05 (o Dataprev volta às 6h). B789 = 0 volta às 7h30 */
+let CLT_789_ENV = {};
+const cltProx730 = ag => String(CLT_789_ENV.B789 || '1') === '0' ? cltProxH(ag, 7, 30) : cltProxH(ag, 6, 5);
 let CLT_DBOK = 0; const CLT_NAO = new Map();   /* conversa sem a etiqueta CLT: não pergunta de novo por 45 s (o bot pode pôr a etiqueta logo depois da 1ª mensagem) */
 function cltLigado(env, fone) { const v = String(env.CLT_ON || ''); if (v === '0') return false; if (v === '1') return true; return String(env.TESTE_FONES || TESTE).split(',').map(f13).includes(f13(fone)); }
 /* INSS SEM BENEFÍCIO → CLT ANTES DO 07 (Stefany 15/12 20:33, caso Silvia): CPF que existe mas não tem benefício do INSS (não aposentado nem pensionista) passa pela consulta do crédito do trabalhador ANTES do 07. Tem CLT → fluxo CLT normal. Não tem → retorno padrão do 07 (F1_SEM_BEN) + etiqueta 07 + card '07 Não identificado' + fecha (sem a oferta do FGTS). Só Zap (Botmaker fica de fora). Chave INSS_CLT: vazio = só os números de teste + a lista INSS_CLT_FONES · 1 = todos · 0 = desliga */
@@ -5530,6 +5533,8 @@ function cltInfo(ex) {
   o.semMargem = o.code === 'bank.no_margin' || /remunera[çc][ãa]o zerada|n[ãa]o possui margem/i.test(o.motivo);
   o.fone = o.code === 'bank.client_field_invalid' && /telefone/i.test(o.motivo);
   o.semMat = o.code === 'bank.enrollment_not_found' || /matr[íi]cula n[ãa]o encontrada/i.test(o.motivo);
+  /* B789: Dataprev fora/instável (virada de competência, provedor de margem em manutenção, falha ao consultar a margem) = NÃO é resposta do banco sobre o cliente */
+  o.dpFora = /clt_margin_provider_maintenance|transient_vendor_message/.test(o.code) || /virada de compet|falha ao consultar a margem|provedor de margem|dataprev.{0,40}(indispon|instab|manuten|fora do ar)/i.test(o.motivo);
   return o;
 }
 /* decide o passo depois da 1ª consulta. I = { presencabank, facta, c6? } (saída de cltInfo). Devolve { acao: 'oferta' | 'c6' | 'sem', banco, motivo, meses, idade, margem }. Quem chama decide quanto esperar. */
@@ -5541,6 +5546,8 @@ function cltDecide(I, hoje) {
   const idade = cltIdade(nasc, hoje);
   if (L.some(x => x.semDataprev)) return { acao: 'sem', motivo: 'CPF sem carteira assinada na Dataprev', idade };
   if (L.some(x => x.semVinc) && !(typeof CLT_SEMVINC_OFF !== 'undefined' && CLT_SEMVINC_OFF)) return { acao: 'sem', motivo: 'sem vínculo empregatício ativo (FACTA)', idade };
+  /* B789 (Stefany 22/12 22:30): Dataprev fora/instável e nenhum banco mostrou emprego ou margem → não é 'sem crédito': espera e consulta de novo (de dia em 30 min, à noite às 6h05). B789 = 0 desliga */
+  if (String(CLT_789_ENV.B789 || '1') !== '0' && L.some(x => x.dpFora) && !L.some(x => x.ok || (x.emp || []).some(e => e.margem !== null && !isNaN(e.margem)))) return { acao: 'dataprev', motivo: 'Dataprev fora do ar ou instável: consultar de novo', idade };
   /* CLT_PRESMAT (Stefany 17/12 14:35 'se está assim por que mandou para o C6?'): Presença diz 'matrícula não encontrada ou inativa' e a FACTA não achou emprego (sem vínculo, erro ou nem consultou) → sem carteira ativa: não manda a selfie do C6. FACTA com emprego → segue como antes (a Presença não enxerga todo empregador). 0 desliga */
   if (I.presencabank && I.presencabank.semMat && !(typeof CLT_PRESMAT_OFF !== 'undefined' && CLT_PRESMAT_OFF) && !(I.facta && I.facta.emp.some(e => e.adm || e.margem !== null)) && !(I.c6 && I.c6.ok)) return { acao: 'sem', motivo: 'Presença: matrícula não encontrada ou inativa, e a FACTA não achou emprego', idade };
   const comM = emp.filter(e => e.margem !== null && !isNaN(e.margem));
@@ -5709,6 +5716,14 @@ async function cltFgtsPasso(env, C) {
 /* volta de um cliente (relógio de 1 min ou mensagem dele) */
 /* B781 (Stefany 22/12 18:08 'CLT é ticket baixo e muito volume… passou de meia hora sem retorno, avisar o cliente que está encerrando, portas abertas, e fecha'): encerramento automático do CLT com o aviso padrão (F2_TENC, o mesmo do INSS). Fora das 8h–21h o aviso e o fechamento ficam para as 8h05; com a janela de 24 h vencida fecha sem aviso. B781 = 0 volta a fechar sem aviso */
 async function clt781Enc(env, C, ag, h, etq, stage, motivo) { if (String(env.B781 || '1') === '0') return cltFecha(env, C, etq, stage, motivo); if (h < 8 || h >= 21) { if (!C.enc781) { C.enc781 = 1; await cltLog(env, C, motivo + ' — fora do horário: o aviso de encerramento e o fechamento ficam para as 8h'); } C.prox = cltProxH(ag, 8, 5); return cltPoe(env, C); } if (+C.tCli > 0 && ag - +C.tCli > 23 * 3600000) return cltFecha(env, C, etq, stage, motivo + ' (janela de 24 h vencida: fechado sem aviso)'); const ok = await cltManda(env, C, F2_TENC(C.nm || '', h)); await cntMais(env, 'clt_enc781'); return cltFecha(env, C, etq, stage, motivo + (ok ? ' — avisei o encerramento (portas abertas)' : ' — o aviso de encerramento NÃO saiu')); }
+/* B789 (Stefany 22/12 22:30): o Dataprev só informa o CLT das 6h às 22h e às vezes cai de dia. Consulta que voltou com o Dataprev fora → avisa o cliente 1 vez e consulta de novo: de dia a cada 30 min (até 4 vezes); à noite, ou depois das 4 tentativas, às 6h05 do dia seguinte. B789 = 0 desliga (volta a tratar como sem crédito) */
+async function clt789(env, C, ag, h) {
+  C.n789 = (+C.n789 || 0) + 1; const noite = cltNoite(env, h) || h >= 21;
+  if (!C.av789) { C.av789 = 1; await cltManda(env, C, noite ? CLT_TX.noite(C.nm) : CLT_TX.dp789(C.nm)); }
+  C.st = 'noite'; C.prox = (noite || C.n789 > 4) ? cltProx730(ag) : ag + 30 * CLT_MIN;
+  await cltLog(env, C, 'B789: Dataprev fora/instável (tentativa ' + C.n789 + ') → consulta de novo ' + (C.prox - ag > 3600000 ? 'às 6h05' : 'em 30 min'));
+  return cltPoe(env, C);
+}
 async function cltVolta(env, C, ag) {
   ag = ag || Date.now(); const h = env.__HORA !== undefined ? +env.__HORA : horaBR(); const prox = m => { C.prox = ag + m * CLT_MIN; };
   if (C.st === 'cons') {
@@ -5725,7 +5740,7 @@ async function cltVolta(env, C, ag) {
     /* CLT_FACTA_OFF (Stefany 17/12 14:35): FACTA recusou por 'telefone já informado para outro CPF' (nem consultou) → refaz pela base offline da FACTA (sem telefone e sem pedido ao cliente), uma vez, para saber se tem emprego e margem. 0 desliga */
     if (I.facta.term && I.facta.fone && !C.factaOff && String(env.CLT_FACTA_OFF || '1') !== '0') { const cl = cltCli(C); C.factaOff = 1; C.ex.facta = await cltSimula(env, 'facta', 'clt', { simulation_basis: 'by_full_available', client: { tax_id: cl.tax_id, name: cl.name, birth_date: cl.birth_date }, bank_options: { employment_source: 'offline' } }); await cltLog(env, C, 'FACTA: telefone já usado em outro CPF → consulta de novo pela base offline (sem telefone)'); C.prox = ag + 20000; return cltPoe(env, C); }
     for (const b of ['presencabank', 'facta', 'c6']) { if (!I[b]) continue; if (I[b].nome && !C.nomeOf) C.nomeOf = I[b].nome; if (I[b].nasc && !C.nasc) C.nasc = I[b].nasc; if (I[b].mae && !C.mae) C.mae = I[b].mae; if (I[b].sexo && !C.sexo) C.sexo = I[b].sexo; if (I[b].ok) { C.ofs = C.ofs || {}; C.ofs[b] = cltResumoOf(I[b].sims); } }
-    CLT_SEMVINC_OFF = String(env.CLT_SEMVINC || '1') === '0'; CLT_PRESMAT_OFF = String(env.CLT_PRESMAT || '1') === '0'; CLT_MARG_MIN_V = env.CLT_MARG_MIN !== undefined ? +env.CLT_MARG_MIN : 50; const D = cltDecide(I, ag); const el = ag - (+C.tCons || ag);
+    CLT_789_ENV = env || {}; CLT_SEMVINC_OFF = String(env.CLT_SEMVINC || '1') === '0'; CLT_PRESMAT_OFF = String(env.CLT_PRESMAT || '1') === '0'; CLT_MARG_MIN_V = env.CLT_MARG_MIN !== undefined ? +env.CLT_MARG_MIN : 50; const D = cltDecide(I, ag); const el = ag - (+C.tCons || ag);
     C.dec = { acao: D.acao, motivo: D.motivo, meses: D.meses, idade: D.idade, margem: D.margem, pres: (I.presencabank.code + ' ' + I.presencabank.motivo).slice(0, 120), facta: (I.facta.code + ' ' + I.facta.motivo).slice(0, 120), c6: I.c6 ? 'oferta sem selfie' : '' };
     if (D.acao !== 'oferta') {
       if ((!I.presencabank.term || !I.facta.term) && el < 4 * CLT_MIN) { prox(1); return cltPoe(env, C); }   /* banco ainda consultando */
@@ -5735,6 +5750,7 @@ async function cltVolta(env, C, ag) {
     await cltLog(env, C, 'decisão: ' + D.acao + ' — ' + D.motivo + ' · Presença: ' + C.dec.pres + ' · FACTA: ' + C.dec.facta + (C.dec.c6 ? ' · C6: ' + C.dec.c6 : ''));
     if (D.acao === 'oferta') return cltOferta(env, C, D.banco, I[D.banco].sims, 'clt');
     if (D.acao === 'c6') return cltC6(env, C, D.motivo);
+    if (D.acao === 'dataprev') return clt789(env, C, ag, h);
     return cltSemMargem(env, C, D.motivo);
   }
   if (C.st === 'c6') {
@@ -5784,7 +5800,7 @@ async function cltVolta(env, C, ag) {
     return cltAgente(env, C, 'TAREFA DA NUVEM: a nuvem mandou ' + (C.tConta ? 'a oferta e o cliente disse SIM, mas não mandou a conta' : 'a oferta') + ' (' + (D.produto === 'fgts' ? 'FGTS' : 'CLT') + ' FACTA ' + cltBrl(D.v) + (D.produto === 'fgts' ? '' : ' em ' + D.n + 'x de ' + cltBrl(D.p)) + ') e ele ficou 30 min calado. Siga a régua de toques; aceitando, digite pelo conector (simular de novo na FACTA para pegar o offer_token).');
   }
   if (C.st === 'dig') { if (C.dig && C.dig.opId) return cltConfereDig(env, C, false); if (ag - (+C.tMod || ag) > 5 * CLT_MIN) return cltDigPara(env, C, 'a digitação parou no meio (sem operação) — conferir na lista de propostas antes de refazer'); prox(1); return cltPoe(env, C); }
-  if (C.st === 'noite') { if (cltNoite(env, h)) { C.prox = cltProx730(ag); return cltPoe(env, C); } await cltConsulta(env, C); return cltPoe(env, C); }
+  if (C.st === 'noite') { CLT_789_ENV = env || {}; if (cltNoite(env, h)) { C.prox = cltProx730(ag); return cltPoe(env, C); } await cltConsulta(env, C); return cltPoe(env, C); }
   if (C.st === 'cpf') {
     if (String(env.B781 || '1') !== '0') { const fal781 = 30 * CLT_MIN - (ag - (+C.tCpf || ag)); if (fal781 <= 0) return clt781Enc(env, C, ag, h, null, null, 'não mandou o CPF em 30 min'); prox(Math.max(1, Math.ceil(fal781 / CLT_MIN))); return cltPoe(env, C); }   /* B781: sem CPF em 30 min → aviso de encerramento e fecha (antes: saía do fluxo em 2 h e ficava aberto) */
     if (ag - (+C.tCpf || ag) > 2 * 60 * CLT_MIN) { C.st = 'fim'; C.prox = 0; await cltLog(env, C, 'CPF não veio em 2 h: saí do fluxo (o zelador segue com a conversa)'); return cltPoe(env, C); }

@@ -1,0 +1,34 @@
+[
+[
+"  noite: nm => 'Recebi seu CPF' + (nm ? ', ' + nm : '') + '! 🙏 O sistema do governo que libera a consulta do crédito do trabalhador fica fechado à noite. Logo cedo eu faço a consulta e te mando o resultado aqui, combinado?',",
+"  noite: nm => (String((typeof CLT_789_ENV !== 'undefined' && CLT_789_ENV.B789) || '1') === '0') ? 'Recebi seu CPF' + (nm ? ', ' + nm : '') + '! 🙏 O sistema do governo que libera a consulta do crédito do trabalhador fica fechado à noite. Logo cedo eu faço a consulta e te mando o resultado aqui, combinado?' : 'Recebi seu CPF' + (nm ? ', ' + nm : '') + '! 🙏 A consulta do crédito do trabalhador é feita no sistema do governo (Dataprev), que só funciona até as 22h. Amanhã cedo eu faço a sua simulação e te mando aqui, combinado?',\n  dp789: nm => 'Só um instante' + (nm ? ', ' + nm : '') + '! 🙏 O sistema do governo (Dataprev) que libera a consulta do crédito do trabalhador está instável agora. Vou tentar de novo daqui a pouco e te mando a simulação aqui.',"
+],
+[
+"const cltProx730 = ag => cltProxH(ag, 7, 30);",
+"/* B789 (Stefany 22/12 22:30 'SIM 6H NA NUVEM'): a consulta da manhã sai às 6h05 (o Dataprev volta às 6h). B789 = 0 volta às 7h30 */\nlet CLT_789_ENV = {};\nconst cltProx730 = ag => String(CLT_789_ENV.B789 || '1') === '0' ? cltProxH(ag, 7, 30) : cltProxH(ag, 6, 5);"
+],
+[
+"  o.semMat = o.code === 'bank.enrollment_not_found' || /matr[íi]cula n[ãa]o encontrada/i.test(o.motivo);\n  return o;",
+"  o.semMat = o.code === 'bank.enrollment_not_found' || /matr[íi]cula n[ãa]o encontrada/i.test(o.motivo);\n  /* B789: Dataprev fora/instável (virada de competência, provedor de margem em manutenção, falha ao consultar a margem) = NÃO é resposta do banco sobre o cliente */\n  o.dpFora = /clt_margin_provider_maintenance|transient_vendor_message/.test(o.code) || /virada de compet|falha ao consultar a margem|provedor de margem|dataprev.{0,40}(indispon|instab|manuten|fora do ar)/i.test(o.motivo);\n  return o;"
+],
+[
+"  if (L.some(x => x.semVinc) && !(typeof CLT_SEMVINC_OFF !== 'undefined' && CLT_SEMVINC_OFF)) return { acao: 'sem', motivo: 'sem vínculo empregatício ativo (FACTA)', idade };",
+"  if (L.some(x => x.semVinc) && !(typeof CLT_SEMVINC_OFF !== 'undefined' && CLT_SEMVINC_OFF)) return { acao: 'sem', motivo: 'sem vínculo empregatício ativo (FACTA)', idade };\n  /* B789 (Stefany 22/12 22:30): Dataprev fora/instável e nenhum banco mostrou emprego ou margem → não é 'sem crédito': espera e consulta de novo (de dia em 30 min, à noite às 6h05). B789 = 0 desliga */\n  if (String(CLT_789_ENV.B789 || '1') !== '0' && L.some(x => x.dpFora) && !L.some(x => x.ok || (x.emp || []).some(e => e.margem !== null && !isNaN(e.margem)))) return { acao: 'dataprev', motivo: 'Dataprev fora do ar ou instável: consultar de novo', idade };"
+],
+[
+"    CLT_SEMVINC_OFF = String(env.CLT_SEMVINC || '1') === '0'; CLT_PRESMAT_OFF",
+"    CLT_789_ENV = env || {}; CLT_SEMVINC_OFF = String(env.CLT_SEMVINC || '1') === '0'; CLT_PRESMAT_OFF"
+],
+[
+"    if (D.acao === 'c6') return cltC6(env, C, D.motivo);\n    return cltSemMargem(env, C, D.motivo);",
+"    if (D.acao === 'c6') return cltC6(env, C, D.motivo);\n    if (D.acao === 'dataprev') return clt789(env, C, ag, h);\n    return cltSemMargem(env, C, D.motivo);"
+],
+[
+"  if (C.st === 'noite') { if (cltNoite(env, h)) { C.prox = cltProx730(ag); return cltPoe(env, C); } await cltConsulta(env, C); return cltPoe(env, C); }",
+"  if (C.st === 'noite') { CLT_789_ENV = env || {}; if (cltNoite(env, h)) { C.prox = cltProx730(ag); return cltPoe(env, C); } await cltConsulta(env, C); return cltPoe(env, C); }"
+],
+[
+"async function cltVolta(env, C, ag) {",
+"/* B789 (Stefany 22/12 22:30): o Dataprev só informa o CLT das 6h às 22h e às vezes cai de dia. Consulta que voltou com o Dataprev fora → avisa o cliente 1 vez e consulta de novo: de dia a cada 30 min (até 4 vezes); à noite, ou depois das 4 tentativas, às 6h05 do dia seguinte. B789 = 0 desliga (volta a tratar como sem crédito) */\nasync function clt789(env, C, ag, h) {\n  C.n789 = (+C.n789 || 0) + 1; const noite = cltNoite(env, h) || h >= 21;\n  if (!C.av789) { C.av789 = 1; await cltManda(env, C, noite ? CLT_TX.noite(C.nm) : CLT_TX.dp789(C.nm)); }\n  C.st = 'noite'; C.prox = (noite || C.n789 > 4) ? cltProx730(ag) : ag + 30 * CLT_MIN;\n  await cltLog(env, C, 'B789: Dataprev fora/instável (tentativa ' + C.n789 + ') → consulta de novo ' + (C.prox - ag > 3600000 ? 'às 6h05' : 'em 30 min'));\n  return cltPoe(env, C);\n}\nasync function cltVolta(env, C, ag) {"
+]
+]

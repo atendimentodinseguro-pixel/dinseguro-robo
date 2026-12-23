@@ -136,9 +136,9 @@ const o = (w, e) => ({ fone: e.chatId, fEnvio: e.chatId, sid: e.sessionId, conv:
 { // E9: CPF à noite (Dataprev fechado das 22h às 6h) → guarda e consulta às 7h30
   const w = mundo({ env: { __HORA: 23 }, ex: { 'presencabank-clt': presNoMargin, 'facta-clt': factaNoMargin } });
   let e = Object.assign(w.ev('52998224725'), { chatId: '5531900000999' }); await W.cltTrata(w.env, e, o(w, e));
-  T('E9 CPF às 23h → não consulta, avisa que consulta cedo', w.M.sims.length === 0 && w.est().st === 'noite' && /fechado à noite/.test(w.M.msgs.slice(-1)[0] || ''), { st: w.est().st, m: w.M.msgs });
+  T('E9 CPF às 23h → não consulta, avisa que consulta cedo', w.M.sims.length === 0 && w.est().st === 'noite' && /Dataprev/.test(w.M.msgs.slice(-1)[0] || ''), { st: w.est().st, m: w.M.msgs });
   const p = w.est().prox; const d = new Date(p - 3 * 3600000);
-  T('E9 próxima volta às 7h30', d.getUTCHours() === 7 && d.getUTCMinutes() === 30, new Date(p).toISOString());
+  T('E9 próxima volta às 6h05 (B789)', d.getUTCHours() === 6 && d.getUTCMinutes() === 5, new Date(p).toISOString());
   w.env.__HORA = 7; w.db.prepare('UPDATE clt SET t = 1').run(); await W.cltRelogio(w.env);
   T('E9 7h30 → consulta Presença e FACTA', w.M.sims.length === 2 && w.est().st === 'cons', { n: w.M.sims.length, st: w.est().st });
 }
