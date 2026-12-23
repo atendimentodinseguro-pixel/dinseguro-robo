@@ -1,0 +1,6 @@
+[
+ [
+  "const ctM = t.match(/\\b(?:conta|c\\/c|cc)\\s*(?:corrente|poupan[çc]a|sal[áa]rio)?\\s*(?:n[ºo°.]?\\s*)?[:\\-]?\\s*(\\d[\\d.\\s]*\\d(?:\\s*-\\s*[\\dxX])?)/i);",
+  "const ctM = t.match(/\\b(?:conta|c\\/c|cc)\\s*(?:corrente|poupan[çc]a|sal[áa]rio)?\\s*(?:n[ºo°.]?\\s*)?[:\\-]?\\s*(\\d[\\d.\\s]*\\d(?:\\s*-\\s*[\\dxX]|\\s*[_–—−\\/]+\\s*[\\dxX](?![\\dxX])|\\s*,?\\s*(?:d[ií]g(?:ito)?|dv)\\b\\.?\\s*[:\\-]?\\s*[\\dxX](?![\\dxX]))?)/i);   /* DIG_SEP (engenheiro 23/12, falha 3873): dígito separado por \"_\", \"/\", travessão ou a palavra dígito também conta; antes \"conta 123456 _ 7\" virava 12345-6 */"
+ ]
+]

@@ -631,7 +631,7 @@ function contaDoTexto1227(t) { t = String(t || '').replace(/\s+/g, ' '); if (t.l
   let bc = ''; for (const [re, c] of BANCOS1227) if (re.test(t)) { bc = c; break; }
   if (!bc) { const m = t.match(/\bbanco\s*(?:n[ºo°.]?\s*)?:?\s*(\d{3})\b/i); if (m) bc = m[1]; }
   const ag = (t.match(/\bag(?:[eê]ncia|\.)?\s*(?:n[ºo°.]?\s*)?[:\-]?\s*(\d{3,5})(?:\s*-\s*[\dxX])?\b/i) || [])[1];
-  const ctM = t.match(/\b(?:conta|c\/c|cc)\s*(?:corrente|poupan[çc]a|sal[áa]rio)?\s*(?:n[ºo°.]?\s*)?[:\-]?\s*(\d[\d.\s]*\d(?:\s*-\s*[\dxX])?)/i);
+  const ctM = t.match(/\b(?:conta|c\/c|cc)\s*(?:corrente|poupan[çc]a|sal[áa]rio)?\s*(?:n[ºo°.]?\s*)?[:\-]?\s*(\d[\d.\s]*\d(?:\s*-\s*[\dxX]|\s*[_–—−\/]+\s*[\dxX](?![\dxX])|\s*,?\s*(?:d[ií]g(?:ito)?|dv)\b\.?\s*[:\-]?\s*[\dxX](?![\dxX]))?)/i);   /* DIG_SEP (engenheiro 23/12, falha 3873): dígito separado por "_", "/", travessão ou a palavra dígito também conta; antes "conta 123456 _ 7" virava 12345-6 */
   const ct = ctM ? ctM[1].replace(/[^\dxX]/g, '').replace(/[xX]$/, '0') : '';
   if (!bc || !ag || ct.length < 4) return null;
   return { banco: bc, agencia: ag, conta: ct, tipo_conta: /poupan/i.test(t) ? 'POUPANCA' : 'CORRENTE' }; }
