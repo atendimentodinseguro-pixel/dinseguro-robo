@@ -44,6 +44,10 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 - Teste `nuvem/teste_b798.mjs` 22·0; B772 8·0, B771 6·0, B732 14·0, B775 10·0, B594 14/14, B797 22·0, B789 12·0. `teste_f2.mjs` quebra na linha 368 igual a antes.
 - Publicação: `tools/deploy/publicar/b798.json` (6 trechos, gerado por `tools/deploy/gera_b798.py`).
 
+## 23/12 — B811 e B813 no ar (Claude 1)
+- B811 (OK 00:57): simulação avulsa pela nuvem. Gravar no D1 kv 'simav811' = {caminho:'/integrations/<banco>/simulate-<produto>', dados:{…}}; no minuto seguinte a nuvem SÓ simula (nunca digita) e grava 'simav811_res'. Usado porque o conector do New Corban força 'esperar autorização' e o refin INSS do C6 recusa (422). Chave B811.
+- B813 (OK 08:52): vídeo do aprovado com menos de 90 dias (midia/aprovado-90-dias.mp4, jsdelivr @2299275) logo depois da mensagem automática de APROVADO com a data no Zap. Chave B813. Ainda não visto com cliente real; o agente não manda o vídeo quando é ele que avisa.
+
 ## 22/12 23:37 — B800 no ar (Claude 1, OK da Stefany "sim")
 - B800: dados completos do anúncio no contato do Zap (13 campos novos: Canal do anúncio, Link do anúncio, Tipo, Título, Texto, Mídia, Link da mídia, Capa, Código do clique (CTWA), Campanha, Conjunto de anúncios, Nome do anúncio, Chegou do anúncio em). Job anu800Cura (8/min), também nos antigos da tabela anuncio (60 dias). Chaves B800 / B800_META. Teste nuvem/teste_b800.mjs (30·0).
 - Visto com cliente real 23:40: contatos com conversa aberta gravaram tudo (canal, link, texto, mídia, clique, data).
