@@ -6,7 +6,7 @@ const tick = new Function(corta('/* 1780-TICK-INI */', '/* 1780-TICK-FIM */') + 
 let bad = 0; const T = (n, c, x) => { console.log((c ? 'ok   ' : 'ERRO ') + n, c ? '' : JSON.stringify(x)); if (!c) bad++; };
 const NUM = '900000001', NOME = 'MARIA APARECIDA DO TESTE';
 // tela de mentira do C6
-const mundo = (o = {}) => { const M = { GM: { canc_fila: [{ id: 'cq_' + NUM, num: NUM, nome: o.nomeOrdem || NOME, t: 1000 }], doc_res: {}, ...(o.GM || {}) }, ss: {}, caminho: '/WebAutorizador/MenuWeb/Esteira/AprovacaoConsulta/UI.AprovacaoConsultaAnd.aspx', idas: [], logs: [], cliques: 0, W: {}, origem: ['000001 - Cancelamento', '000003 - Decurso de Prazo'], destino: [], num: '', nome: '', semCampos: !!o.semCampos };
+const mundo = (o = {}) => { const M = { GM: { canc1785_on: 1, canc_fila: [{ id: 'cq_' + NUM, num: NUM, nome: o.nomeOrdem || NOME, t: 1000 }], doc_res: {}, ...(o.GM || {}) }, ss: {}, caminho: '/WebAutorizador/MenuWeb/Esteira/AprovacaoConsulta/UI.AprovacaoConsultaAnd.aspx', idas: [], logs: [], cliques: 0, W: {}, origem: ['000001 - Cancelamento', '000003 - Decurso de Prazo'], destino: [], num: '', nome: '', semCampos: !!o.semCampos };
   const opt = (t, lista) => ({ textContent: t, selected: false, lista });
   let O = M.origem.map(t => opt(t, 'o')), D = [];
   const iN = { get value() { return M.num; }, set value(v) { M.num = v; }, dispatchEvent() { if (o.jaCancelada) M.W.alert('Proposta já se encontra cancelada!'); else if (!o.semNome) M.nome = o.nomeTela || NOME; } };
