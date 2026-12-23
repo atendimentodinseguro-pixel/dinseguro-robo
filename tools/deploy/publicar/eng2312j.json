@@ -1,0 +1,14 @@
+[
+[
+"const aumSoTrans = falhas => !!(falhas && falhas.length) && falhas.every(m => AUM_TRANS.test(String(m)));",
+"/* AUM_RL (engenheiro 23/12, falha 3878, final 3632: FACTA 'Limite de requisições em janela curta atingido. Aguarde alguns instantes.' e o aumento ficou fora da oferta completa na 1ª tentativa): limite de requisições também é erro passageiro → espera 8 s e tenta mais uma vez; seguiu → fila AUMENTO DEPOIS, como os outros. AUM_RL = 0 desliga */\nconst AUM_LIM = /limite de requisi|too many requests|rate.?limit|\\b429\\b/i;\nconst aumLim = (env, m) => String((env && env.AUM_RL) || '1') !== '0' && AUM_LIM.test(String(m));\nconst aumSoTrans = (falhas, env) => !!(falhas && falhas.length) && falhas.every(m => AUM_TRANS.test(String(m)) || aumLim(env, m));"
+],
+[
+"String(env.AUM_RETRY || '1') !== '0' && AUM_TRANS.test(em)) { await dorme2(4000); continue; }",
+"String(env.AUM_RETRY || '1') !== '0' && (AUM_TRANS.test(em) || aumLim(env, em))) { await dorme2(aumLim(env, em) ? 8000 : 4000); continue; }"
+],
+[
+"&& aumSoTrans(B.falhas))",
+"&& aumSoTrans(B.falhas, env))"
+]
+]
