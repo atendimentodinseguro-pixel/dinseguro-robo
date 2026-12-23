@@ -37,6 +37,12 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 - Teste `nuvem/teste_b798.mjs` 22·0; B772 8·0, B771 6·0, B732 14·0, B775 10·0, B594 14/14, B797 22·0, B789 12·0. `teste_f2.mjs` quebra na linha 368 igual a antes.
 - Publicação: `tools/deploy/publicar/b798.json` (6 trechos, gerado por `tools/deploy/gera_b798.py`).
 
+## 22/12 23:37 — B800 no ar (Claude 1, OK da Stefany "sim")
+- B800: dados completos do anúncio no contato do Zap (13 campos novos: Canal do anúncio, Link do anúncio, Tipo, Título, Texto, Mídia, Link da mídia, Capa, Código do clique (CTWA), Campanha, Conjunto de anúncios, Nome do anúncio, Chegou do anúncio em). Job anu800Cura (8/min), também nos antigos da tabela anuncio (60 dias). Chaves B800 / B800_META. Teste nuvem/teste_b800.mjs (30·0).
+- Visto com cliente real 23:40: contatos com conversa aberta gravaram tudo (canal, link, texto, mídia, clique, data).
+- PROBLEMA 1: o token da nuvem (META_CAPI_TOKEN) NÃO lê anúncio na Meta ("missing permissions"). Os nomes dos 63 anúncios que já existiam foram gravados à mão no D1 (kv anmeta_<id>, 30 dias) pelo conector Meta Ads. Anúncio NOVO fica sem Campanha/Conjunto/Nome até dar permissão de leitura da conta de anúncios ao usuário do sistema desse token (ou criar token próprio).
+- PROBLEMA 2: cliente com conversa FECHADA não é achado (a busca de contato por telefone da API do Zap não funciona — mesmo problema do ANZR_EXISTE). 73 ficaram "sem contato" (tentam de novo a cada 20 min, até 12x). Correção a fazer (B801): gravar na chegada, enquanto a conversa está aberta, e guardar o id do contato.
+
 ## 22/12 11:40 — conta 1 assumiu (Claude 1)
 - Conferido: B754 publicada em 21/12 21:31 por outra sessão (log "ar igual ao enviado: true"); AG_CONTA = 1 já estava feito; Chrome do atendimento = Browser 2 (029ef019).
 - Tarefas da conta 1 religadas em 21/12 21:40 (coleta de comissões, refin puro, quem assinou, funil 8h48, vigia da verba, conversões Meta). Desligadas agora com o OK da Stefany: régua do Israel (terminou 15/12) e as 2 rondas do vigia de sábado (:07 e :12, usam o Botmaker desligado).
