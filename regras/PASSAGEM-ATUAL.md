@@ -10,6 +10,7 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 - **B835** — a Stefany pediu (23/12 15:43 "tenta baixar apenas o dele na api agora para ver"; "sim" às 15:55 para publicar) testar pela API um cliente cujo áudio e imagem não abrem no PDF do lote. A rota de leitura B768 (`bm_exp`, só GET, só /messages e /chats) estava sem chave desde 22/12; o B835 só troca o hash da chave temporária. Continua fechando sozinha em 27/12/2026 e `BM_EXP = 0` desliga na hora. Sem mensagem a cliente, sem mudança no atendimento. teste_b768 15·0.
 - Uso: poucas chamadas, uma conversa só. Terminado o teste a chave é apagada da aba (a rota volta a não responder a ninguém).
+- **Feito às 16:00 ("ar igual ao enviado: true").** 1 leitura da conversa (90 mensagens). Resultado: a API devolve os MESMOS endereços de mídia dos dados brutos; os 5 anexos sem cópia (2 imagens e 1 áudio do atendente, 2 áudios do cliente, de 12/2025) dão 403 no armazenamento do Botmaker. Um PDF do mesmo cliente que a extração de 03/12 salvou hoje também dá 403: o Botmaker vai apagando mídia antiga. A chave foi apagada da aba às 16:02; a rota não responde mais a ninguém.
 - Contexto: 25.865 anexos do lote do Botmaker ficaram só com o link e o Botmaker responde 403 para eles (detalhe em `claude/EXTRACAO-HISTORICO-BOTMAKER.md` do projeto).
 
 ## 23/12 15:25 — plantão do engenheiro (rodada agendada das 14:53): B833 NO AR; documento do C6 parado (precisa da tela)
