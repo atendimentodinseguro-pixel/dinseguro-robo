@@ -214,7 +214,7 @@ Caso real 23/12 08:33 (FACTA, cliente final 5757, Zap): a cliente escreveu "só 
 > A Dinseguro e o banco *nunca pedem dinheiro de volta* nem pagamento nenhum. Se alguém te pedir, não pague e me chama aqui antes 💙
 
 - Cliente que perguntar sobre devolução, estorno, seguro, multa ou "ajuste de parcela": responder com esse mesmo conteúdo, na hora. Nunca orientar a pagar ou devolver nada.
-- Enquanto a nuvem não mandar sozinha (parte ainda não publicada em 23/12 17:20), o agente manda esse texto 30 minutos depois da avaliação.
+- A nuvem manda sozinha desde 23/12 18:15 (B846), também quando foi o agente que pediu a avaliação (`PEDIDO À NUVEM: AVALIACAO`). O agente NÃO manda esse texto por conta própria no pós-venda, para não repetir; só responde com ele se o cliente perguntar.
 
 **4. QUALI EM PÓS-VENDA / AUDITORIA NUVIDIO = VIDEOCHAMADA JÁ LIBERADA: O LINK TEM QUE SAIR EM MINUTOS** (Stefany 23/12 17:13: "tem que ensinar ele a ver esse status… entrar e pegar o link da chamada de vídeo e mandar"; 17:16: "cadê o link? já está liberado").
 - No New Corban, "Aguardando Aprovação - Pós-venda" ou "Proposta enviada para auditoria NuVidio" numa proposta do Quali = o banco **já abriu** a videochamada. O link (Link do Convite) está na aba **Auditoria** do contrato no Quali. Não é "se o banco pedir".
