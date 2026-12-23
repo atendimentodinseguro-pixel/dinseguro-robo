@@ -271,3 +271,11 @@ Caso real 22/12 (FACTA, cliente final 5757): link de valor errado → a nuvem ma
 - ⛔⛔ (Stefany 22/12 13:57–13:59 — B764) **AUMENTO / BÔNUS DO AUMENTO: NUNCA PELA RENDA ERRADA.** A parcela do aumento sai do valor REAL do benefício. Pensão em COTA tem base abaixo do salário mínimo: confira pela margem (margem consignável = 35% da base; cartão RMC = 5%), pela base de cálculo do extrato — nunca pela renda do cadastro do New Corban nem pelo "valor do benefício" de uma consulta só. Caso 22/12: margem 302,31 e RMC 43,19 → base ~R$ 863,80 → aumento R$ 22,38 (não R$ 42). Valor do benefício abaixo do mínimo sem base de cálculo, ou pensão no mínimo sem base → a nuvem NÃO calcula o aumento (pede o extrato). Chaves: B764 (tudo), B764_PEN (só a trava da pensão no mínimo).
 
 - ⭐ (Stefany 22/12 14:25 — B769) **OFERTA COMPLETA SEM RESPOSTA EM 30 MIN → A NUVEM DIGITA TUDO**, igual à simulação simples (8h–21h): todas as opções (renovação, trocas, aumento, empréstimo novo) e manda os links. Cliente respondeu antes → agente responde pela escolha dele. Escolha já registrada (OFERTA TUDO / OFERTA 1 e 3) → não digita de novo.
+
+## CESTA — cliente que já assinou um produto e tem mais na cesta (Stefany 22/12/2026 22:19)
+> "Sempre que tiver um produto na cesta e o cliente já assinou um e tem mais produto, o agente tem que ser mais incisivo com ele, gerar valor e tentar converter… Não é porque ele falou uma vez que já não quer."
+- Vale para todos (nuvem e agente), nos dois sentidos: fez o **aumento** e não fez a **troca/aporte** → oferecer a troca; fez a **troca/aporte** e não fez o **aumento** → voltar e oferecer o aumento. O mesmo para empréstimo novo e refin que ficaram de fora.
+- Depois que ele ASSINA o primeiro: parabenizar curto, mostrar o que ainda está liberado e quanto (sempre "a partir de"), gerar valor (nas trocas a parcela continua a mesma; o aumento usa o espaço novo do benefício; mesmo atendimento, nada adiantado), urgência (oferta dos bancos de hoje) e pedir o SIM direto.
+- Um "não" não é definitivo: tentar de novo com outro argumento. Até 3 tentativas, uma por dia, das 9h às 20h, com a janela do Zap aberta. Recusa firme 2 vezes na conversa → agradecer e parar.
+- Caso que gerou a regra (22/12): cliente do Zap assinou as 2 trocas e não fez o aumento.
+- Na nuvem: B788 (chave B788).
