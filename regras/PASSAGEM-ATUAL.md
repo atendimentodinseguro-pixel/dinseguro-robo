@@ -6,6 +6,12 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 23/12 15:57 — B835 (chat do histórico do Botmaker): chave nova da rota de leitura B768
+
+- **B835** — a Stefany pediu (23/12 15:43 "tenta baixar apenas o dele na api agora para ver"; "sim" às 15:55 para publicar) testar pela API um cliente cujo áudio e imagem não abrem no PDF do lote. A rota de leitura B768 (`bm_exp`, só GET, só /messages e /chats) estava sem chave desde 22/12; o B835 só troca o hash da chave temporária. Continua fechando sozinha em 27/12/2026 e `BM_EXP = 0` desliga na hora. Sem mensagem a cliente, sem mudança no atendimento. teste_b768 15·0.
+- Uso: poucas chamadas, uma conversa só. Terminado o teste a chave é apagada da aba (a rota volta a não responder a ninguém).
+- Contexto: 25.865 anexos do lote do Botmaker ficaram só com o link e o Botmaker responde 403 para eles (detalhe em `claude/EXTRACAO-HISTORICO-BOTMAKER.md` do projeto).
+
 ## 23/12 15:25 — plantão do engenheiro (rodada agendada das 14:53): B833 NO AR; documento do C6 parado (precisa da tela)
 
 - **B833 (15:11, "ar igual ao enviado: true")** — cliente de anúncio sem os dados do anúncio no contato do Zap. A nuvem cria o contato na chegada (B622) e a B800 procurava o mesmo contato pelo telefone, mas a busca da API do Zap não acha contato recém-criado sem atendimento (cliente que não respondeu, ou "sem margem" que fecha em 5 min): 12 tentativas "sem contato" e uma linha de erro (43 de 225 clientes de anúncio em 36 h). Agora o id devolvido na criação fica em `zrcid_<telefone>` e a B800 grava na chegada. Sem texto para cliente. Chave `B833`; contadores `b833_cid`, `b833_semid`. teste_b833 70·0; suíte igual antes e depois (181 passam; as mesmas 8 já falhavam).
