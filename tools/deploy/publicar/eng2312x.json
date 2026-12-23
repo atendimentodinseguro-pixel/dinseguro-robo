@@ -1,0 +1,6 @@
+[
+[
+"      if (doc816On(env) && it.rb === 3 && !(Array.isArray(it.arqs) && it.arqs.length) && docRoboOn(env, it)",
+"      if (it.rb === 3 && it.banco === 'C6' && String(env.DOC_C6OK || '1') !== '0' && String(env.B804 || '1') !== '0') { let ok6 = ''; try { const E7 = await c6Le(env); const e7 = E7 && E7.p && E7.p[String(it.num)]; if (e7 && ag - (+E7.tl || +E7.t || 0) < 30 * 60000 && /CONCLU/i.test(String(e7.f || '')) && !/DOC|SELFIE|PENDENTE/i.test(c6Txt(e7))) ok6 = c6Txt(e7); } catch (e) {} if (ok6) { it.rb = 6; it.tRb = ag; it.t6 = ag; it.rbD = 'na esteira do C6: ' + ok6.slice(0, 80); delete it.tF; mud = true; fica.push(it); try { await cntMais(env, 'doc_c6ok'); } catch (e) {} await log(env, 'aviso', 'documento C6 ' + it.num + ': a esteira do C6 já passou do documento (' + ok6.slice(0, 80) + ') → parei as tentativas, sem aviso; se o C6 voltar a pedir, mando o robô de novo'); continue; } }   /* DOC_C6OK (engenheiro 23/12, falha 3956): o New Corban ficou em 'ANALISE DOCUMENTAL' com a esteira do C6 já em CONCLUÍDO → o robô era mandado de novo a cada 30 min e a Stefany recebia 'anexar na tela' de documento já aceito. Vai para a espera da B804 (o arquivo fica guardado). DOC_C6OK = 0 desliga */\n      if (doc816On(env) && it.rb === 3 && !(Array.isArray(it.arqs) && it.arqs.length) && docRoboOn(env, it)"
+]
+]
