@@ -50,7 +50,7 @@ function mundo(o = {}) { AGORA = T0; globalThis.__nc822 = { t: 0, n: 0 };
 const PN = (o = {}) => Object.assign({ fone: FONE, fEnvio: FONE, cpf: CPF, nm: 'Cliente', nome: 'CLIENTE DO TESTE', st: 'vig', banco: 'C6', lib: '8.504,40', parc: '203,21', prazo: '108', proposta: N1, propNc: String(+N1 - 970000000), ficha: { nome: 'CLIENTE DO TESTE', numero: '10' }, tipo: 'aceite', conv: CONV, sid: 'sid847' }, o);
 const ajusta = async (M, P, d, origem) => { M.poeF2(P); return W.f2Ajusta(M.env, P, d, origem || 'cliente mandou a conta (B503)').catch(e => 'erro: ' + e.message); };
 const redigitou = M => M.reg().some(l => /AJUSTE \(.*redigitando no /.test(l));
-const mandouCancelar = M => M.reg().some(l => /vai ser cancelada pelo agente do Chrome/.test(l)) || M.gente().some(x => /CANCELAR no Autorizador do C6/.test(String(x.motivo || '')));   /* o pedido de tela sai junto com essa linha do diário (depois, no teste, a digitação de mentira falha e o pedido de gente toma o lugar dele na fila) */
+const mandouCancelar = M => M.reg().some(l => /vai ser cancelada pelo (agente do Chrome|ROBÔ assim que a nova estiver gravada)/.test(l)) || M.gente().some(x => /CANCELAR no Autorizador do C6/.test(String(x.motivo || '')));   /* desde a B853 o cancelamento da NÃO assinada fica com o robô, quando a nova está gravada */   /* o pedido de tela sai junto com essa linha do diário (depois, no teste, a digitação de mentira falha e o pedido de gente toma o lugar dele na fila) */
 
 // ───────── A. o caso do dia: assinou de manhã, o New Corban não marca a assinatura do C6, mandou a conta certa à tarde ─────────
 let M = mundo({ lt: [[N1, ASS]] }); let r = await ajusta(M, PN(), { conta: OUTRA });

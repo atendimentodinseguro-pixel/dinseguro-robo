@@ -19,7 +19,7 @@ const conta = W.f2AjusteLe('conta=104 3576 000123456-7').conta;
 
 { const { env, kv } = mk(); const n = await W.cancOrd809(env, ['980000001', '980000002'], 'MARIA DO TESTE', FONE); const L = ords(kv);
   T('A1 grava 1 ordem por proposta, com o nome completo', n === 2 && L.length === 2 && L[0].id === 'cq_980000001' && L[0].nome === 'MARIA DO TESTE' && L[0].f4 === '0809', L);
-  T('A2 não repete a ordem da mesma proposta', (await W.cancOrd809(env, ['980000001'], 'MARIA DO TESTE', FONE)) === 0 && ords(kv).length === 2);
+  T('A2 não repete a ordem da mesma proposta (desde a B853 a ordem que ainda espera conta como pedida: devolve 1, sem criar outra)', (await W.cancOrd809(env, ['980000001'], 'MARIA DO TESTE', FONE)) === 1 && ords(kv).length === 2);
   T('A3 número estranho não vira ordem', (await W.cancOrd809(env, ['abc', '12'], 'MARIA DO TESTE', FONE)) === 0); }
 { const { env, kv } = mk(); T('B1 só o primeiro nome → não manda ordem (fica a tarefa de tela)', (await W.cancOrd809(env, ['980000001'], 'Maria', FONE)) === 0 && !ords(kv).length); }
 { const { env, kv } = mk({}, [], false); T('B2 central do robô parada → não manda ordem', (await W.cancOrd809(env, ['980000001'], 'MARIA DO TESTE', FONE)) === 0 && !ords(kv).length); }
@@ -41,6 +41,6 @@ const conta = W.f2AjusteLe('conta=104 3576 000123456-7').conta;
   T('F2 não deu → marca o erro (a Stefany é avisada para cancelar à mão)', m === 1 && L[1].r === 'erro' && /avisaNtfy\(env, 'Cancelar no C6 à mão'/.test(SRC), L);
   T('F3 resultado repetido não conta 2 vezes', (await W.cancRes809(env, [{ id: 'cq_980000001', r: 'ok', d: 'x' }])) === 0);
   T('F4 resultado de ordem que não existe é ignorado', (await W.cancRes809(env, [{ id: 'cq_999999999', r: 'ok', d: 'x' }])) === 0); }
-T('G1 a fila do robô leva só ordem sem resultado e de até 2 h', SRC.includes("filter(x => x && !x.fim && Date.now() - (+x.t || 0) < 2 * 3600000) : []; if (C809.length) FL9.canc = C809.map("));
+T('G1 a fila do robô leva só ordem sem resultado e de até 2 h (desde a B853 passa antes pela conferência de ordem viva)', SRC.includes("filter(x => x && !x.fim && Date.now() - (+x.t || 0) < 2 * 3600000) : []; if (C809.length && b853On(env)) C809 = await cancVale853(env, C809); if (C809.length) FL9.canc = C809.map("));
 T('G2 o resultado cq_ é separado dos documentos antes do docRes', /await cancRes809\(env, C809\); \} \} catch \(e809\) \{\}.*?try \{ const V = /.test(SRC));
 console.log('B809: ' + ok + ' certos · ' + er + ' errados'); process.exit(er ? 1 : 0);
