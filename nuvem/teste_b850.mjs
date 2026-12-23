@@ -71,7 +71,7 @@ const emAnu = (M, id) => M.poe('rpt:' + id, Object.assign(JSON.parse(M.kv('rpt:'
   T('B03 fica no diário', /B850: cliente SEM conversa aberta → card criado com a última conversa da troca/.test(M.reg()), M.reg());
   emAnu(M, 1000); await volta(M);
   T('B04 na fase seguinte é o mesmo card que anda (não cria outro)', M.Z.cria.length === 1 && M.Z.cards[M.Z.cria[0].id].st === ANU, { cria: M.Z.cria, z: M.Z.cards }); }
-{ const M = mundo({ fechadaNao: 1 }); M.conversa(1, 1, false); M.regua(1, 1000); await W.pfRoda(M.env);
+{ const M = mundo({ fechadaNao: 1, env: { B852: '0' } }); M.conversa(1, 1, false); M.regua(1, 1000); await W.pfRoda(M.env);   /* com a B852 ligada o título leva o telefone: coberto em teste_b852 */
   T('B05 o Zap não aceita conversa fechada: cria o card só com o nome (o cliente aparece no funil)', M.Z.cria.length === 1 && !M.Z.cria[0].conv && M.est(1).c === M.Z.cria[0].id && /só com o nome \(com a conversa fechada o Zap respondeu 422/.test(M.reg()), { cria: M.Z.cria, reg: M.reg() }); }
 { const M = mundo(); M.regua(1, 1000, { conv: '' }); await W.pfRoda(M.env);
   T('B06 troca sem conversa conhecida: card só com o nome', M.Z.cria.length === 1 && !M.Z.cria[0].conv && M.est(1).s === 'd1', M.Z.cria); }
