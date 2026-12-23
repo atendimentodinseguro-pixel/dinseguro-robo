@@ -177,9 +177,13 @@ T('esteira viva ou sem dado: não é reprovada', W.rep818({ s: 'AND', a: 'AG SAL
   await W.rptRoda(M.env); R = JSON.parse(M.kv('rpt:1001'));
   T('status recém-lido e a esteira reprovada: segura e força a releitura', R.e818 === 1 && R.stT === 0 && M.leu(1001) === 0 && M.S.envios.length === 0 && !M.fila().some(x => /^(RPT|AVN)_/.test(x.h)), { R, q: M.fila() });
   // 5f. B818 = 0: o aviso errado volta
-  M = mundo({ msgs: fechada, props: vivos, env: { B818: '0' } }); M.poe('c6_esteira', esteira({ s: 'REP', a: 'REPROVADA', f: 'CANCELADO' })); M.poe('rpt:1001', velha());
+  M = mundo({ msgs: fechada, props: vivos, env: { B818: '0', B820: '0' } }); M.poe('c6_esteira', esteira({ s: 'REP', a: 'REPROVADA', f: 'CANCELADO' })); M.poe('rpt:1001', velha());
   await W.rptRoda(M.env); R = JSON.parse(M.kv('rpt:1001'));
   T('B818 = 0 → como antes: "parada antes da CIP" sai para a Stefany com a proposta reprovada na esteira', !!R.cipAl && M.fila().some(x => /^AVN_/.test(x.h) && /parada antes da CIP/.test(x.texto)), { R, q: M.fila().map(x => x.h + ' ' + String(x.texto).slice(0, 80)) });
+  // 5f2. B818 = 0 com o B820 ligado: o mesmo aviso não vai mais na hora, entra no resumo da hora
+  M = mundo({ msgs: fechada, props: vivos, env: { B818: '0' } }); M.poe('c6_esteira', esteira({ s: 'REP', a: 'REPROVADA', f: 'CANCELADO' })); M.poe('rpt:1001', velha());
+  await W.rptRoda(M.env); R = JSON.parse(M.kv('rpt:1001'));
+  T('B820 ligado: "parada antes da CIP" não vai na hora, fica guardado para o resumo', !!R.cipAl && !M.fila().some(x => /^AVN_/.test(x.h)) && /parada antes da CIP/.test(String(M.kv('av820_fila') || '')), { q: M.fila().map(x => x.h), f: String(M.kv('av820_fila') || '').slice(0, 200) });
   // 5g. banco que não é C6: a esteira não entra na conta
   M = mundo({ msgs: aberta, props: vivos }); M.poe('c6_esteira', esteira({ s: 'REP', a: 'REPROVADA', f: 'CANCELADO' })); M.poe('rpt:1001', regua({ c6: 0 }));
   await W.rptRoda(M.env); R = JSON.parse(M.kv('rpt:1001'));
