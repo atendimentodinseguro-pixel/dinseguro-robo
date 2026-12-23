@@ -6,6 +6,13 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 23/12 17:10 — plantão do engenheiro (rodada agendada das 16:53): B840 NO AR
+
+- **B840 (17:05, "ar igual ao enviado: true")** — conserto de defeito: a varredura do bot (B623, "o CPF já veio e nada saiu → consulto de novo") consultava o mesmo CPF sem parar quando a resposta da nuvem tinha saído em OUTRA conversa do mesmo cliente. A varredura olha uma conversa só; a consulta entregue por ela marca o cliente de novo para a varredura → nova consulta a cada ~3 min, por até 3 h. Visto em 23/12: 1 cliente sem margem, já respondido, consultado 18 vezes em 1 h (FullConsig + New Corban a cada volta). A trava da mensagem repetida segurou os textos; o cliente não recebeu nada em dobro.
+- **Agora:** no máximo `B840_N` (2) novas consultas pela mesma mensagem do CPF; depois 1 linha "B840: já consultei de novo…" no `log:f2` (não vira falha), contador `b840_basta`, cliente fora da varredura (`pulado p6 B840` no `log:bot5`). CPF novo recomeça a contagem. Marca no kv do D1: `b623n_<telefone>` (4 h). Sem texto para cliente. `B840 = 0` volta ao de antes. teste_b840 22·0 (11 defeitos plantados, todos pegos); suíte igual antes e depois (190 passam; as mesmas 8 já falhavam).
+- **Ainda NÃO visto com cliente real:** o B840.
+- **Não mexi (fica o registro):** a B623 continua olhando só a conversa guardada na varredura; se a resposta saiu em outra conversa ela ainda gasta até 2 consultas à toa. Conserto de raiz possível: conferir também as mensagens que a nuvem já mandou ao telefone no dia (tabela `env`) antes de consultar de novo.
+
 ## 23/12 16:35 — chat da auditoria (conta 1): B836 e B838 NO AR; funil da portabilidade religado; achados do Zap e do C6
 
 - **B836 (16:10, "ar igual ao enviado: true")** — Stefany 15:40: "etiqueta de compra e lead tem que vir junto". Toda Compra enviada à Meta (aceite, assinatura ou pago) confere antes se o telefone já tem Lead (com e sem o 9); não tem → o Lead sai primeiro (sem valor, 1 minuto antes) e a etiqueta Meta Lead entra junto da Meta Compra. Lead recusado pela Meta não segura a Compra. Reenvio só do Lead: kv `capi_aceite_refaz` com `"lead":1` (não repete Compra). Chave `B836`; contador `b836_lead`. teste_b836 32·0. **Visto no ar:** 55 Leads completados entre 16:12 e 16:15 para quem já tinha a Compra do aceite (reenvio de 2,1 dias), nenhum erro da Meta; etiqueta "Meta Lead" conferida numa conversa real às 16:15.
