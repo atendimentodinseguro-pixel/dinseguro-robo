@@ -1,0 +1,26 @@
+[
+[
+"let CLT_789_ENV = {};",
+"let CLT_789_ENV = {};\n/* B851 (plantão do engenheiro 23/12): com o Dataprev fora para todos (virada de competência), cada nova tentativa do B789 consultava a Presença de novo e o limite diário dela acabou às 10h. Depois de uma resposta 'Dataprev fora' (marca clt_dpfora no kv do D1, vale 20 h) a consulta seguinte vai só à FACTA; quando ela responder outra coisa, a marca sai e a consulta completa é feita na hora. Nenhuma decisão sai de uma sonda. B851 = 0 volta ao de antes */\nconst b851On = env => String((env && env.B851) || '1') !== '0';\nasync function clt851Fora(env, ag) { try { if (!b851On(env) || !env.DB) return false; const r = await env.DB.prepare(\"SELECT v FROM kv WHERE k = 'clt_dpfora' AND exp > ?1\").bind(ag).first(); return !!(r && +r.v > 0 && ag - (+r.v) >= 0 && ag - (+r.v) < 20 * 3600000); } catch (e) { return false; } }\nasync function clt851Marca(env, ag, on) { try { if (!env.DB) return; if (on) await env.DB.prepare(\"INSERT OR REPLACE INTO kv (k, v, exp) VALUES ('clt_dpfora', ?1, ?2)\").bind(String(ag), ag + 20 * 3600000).run(); else await env.DB.prepare(\"DELETE FROM kv WHERE k = 'clt_dpfora'\").run(); } catch (e) {} }"
+],
+[
+"async function cltConsulta(env, C) {\n  C.ex = C.ex || {};\n  C.ex.presencabank = await cltSimula(env, 'presencabank', 'clt', { covenant_group: 'clt', simulation_basis: 'by_full_available', client: cltCli(C) });",
+"async function cltConsulta(env, C) {\n  C.ex = C.ex || {};\n  if (await clt851Fora(env, Date.now())) {   /* B851: sonda — só a FACTA diz se o Dataprev voltou; a Presença e o C6 ficam para a consulta completa */\n    C.s8 = 1; C.ex.presencabank = 'erro:sonda B851 (a Presença não foi consultada)'; delete C.ex.c6s;\n    C.ex.facta = await cltSimula(env, 'facta', 'clt', { simulation_basis: 'by_full_available', client: cltCli(C), bank_options: { authorization_channel: 'whatsapp', employment_source: 'authorization' } });\n    C.st = 'cons'; C.tCons = Date.now(); C.prox = Date.now() + 25000; await cntMais(env, 'clt_consulta'); try { await cntMais(env, 'b851_sonda'); } catch (e851) {}\n    await cltLog(env, C, 'B851: o Dataprev estava fora há pouco → consulta só a FACTA primeiro (poupa o limite diário da Presença) · FACTA ' + String(C.ex.facta).slice(0, 12)); return;\n  }\n  delete C.s8;\n  C.ex.presencabank = await cltSimula(env, 'presencabank', 'clt', { covenant_group: 'clt', simulation_basis: 'by_full_available', client: cltCli(C) });"
+],
+[
+"  C.n789 = (+C.n789 || 0) + 1; const noite = cltNoite(env, h) || h >= 21;",
+"  C.n789 = (+C.n789 || 0) + 1; const noite = cltNoite(env, h) || h >= 21; if (b851On(env)) await clt851Marca(env, ag, 1);   /* B851 */"
+],
+[
+"c6: I.c6 ? 'oferta sem selfie' : '' };\n    if (D.acao !== 'oferta') {",
+"c6: I.c6 ? 'oferta sem selfie' : '' };\n    if (C.s8 && D.acao !== 'dataprev') {   /* B851: sonda só na FACTA */\n      if (!I.facta.term && el < 4 * CLT_MIN) { prox(1); return cltPoe(env, C); }\n      delete C.s8; await clt851Marca(env, ag, 0); try { await cntMais(env, 'b851_voltou'); } catch (e851) {}\n      await cltLog(env, C, 'B851: a FACTA ' + (I.facta.term ? 'não respondeu mais \"Dataprev fora\" (' + ((I.facta.code + ' ' + I.facta.motivo).trim() || 'respondeu').slice(0, 60) + ')' : 'não respondeu em 4 min') + ' → consulta completa agora (Presença e C6 entram)');\n      await cltConsulta(env, C); return cltPoe(env, C);\n    }\n    if (D.acao !== 'oferta') {"
+],
+[
+"    if (D.acao === 'oferta') return cltOferta(env, C, D.banco, I[D.banco].sims, 'clt');",
+"    if (D.acao !== 'dataprev' && b851On(env) && !I.presencabank.dpFora && !I.facta.dpFora) await clt851Marca(env, ag, 0);   /* B851: resposta de verdade dos bancos (nenhum fala em Dataprev fora) = o Dataprev voltou → a marca sai */\n    if (D.acao === 'oferta') return cltOferta(env, C, D.banco, I[D.banco].sims, 'clt');"
+],
+[
+"const old = numL2(A.parcReal || A.parc) || +A.parc || 0;",
+"const n851 = v => typeof v === 'number' ? v : (/^\\s*\\d+\\.\\d{1,2}\\s*$/.test(String(v == null ? '' : v)) ? parseFloat(v) : numL2(v)); const old = (String(env.B851_PARC || '1') !== '0' ? (n851(A.parcReal) || n851(A.parc)) : numL2(A.parcReal || A.parc)) || +A.parc || 0;   /* B851: a parcela guardada como número (34.26) era lida como texto brasileiro e virava 3.426 → 'aumento refeito' falso */"
+]
+]

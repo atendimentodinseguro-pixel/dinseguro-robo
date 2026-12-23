@@ -1219,7 +1219,7 @@ async function ext825(env, ref, EX) { const out = { port: 0, aum: '' }; try { if
   try { await cntMais(env, 'b825_aum'); } catch (e) {}
   } catch (e) { try { await log(env, 'erro', String((ref && ref.fone) || '').slice(-4) + ' B825: ' + String((e && e.message) || e).slice(0, 120)); } catch (e2) {} } return out; }
 async function aumReconfere(env, P, EX, onde) { if (String(env.AUM_RECONF || '1') === '0' || !EX || !(+EX.base > 0) || typeof aumLe !== 'function') return 0; const A = await aumLe(env, P.fone); if (!A || /^(fim|nao|cancel)/.test(String(A.st || ''))) return 0; if (A.recId && A.recId === String(EX.id || EX.emit || EX.base)) return 0;
-  const F = A.ficha || P.ficha || {}; const r = aumCalc({ env, valorBeneficio: F.renda || F.valorBeneficio, base: +EX.base, idade: A.idade || P.idade, especie: A.esp || P.esp, ddb: F.ddb, margem: EX.disp, extrato: 1 }); const old = numL2(A.parcReal || A.parc) || +A.parc || 0;
+  const F = A.ficha || P.ficha || {}; const r = aumCalc({ env, valorBeneficio: F.renda || F.valorBeneficio, base: +EX.base, idade: A.idade || P.idade, especie: A.esp || P.esp, ddb: F.ddb, margem: EX.disp, extrato: 1 }); const n851 = v => typeof v === 'number' ? v : (/^\s*\d+\.\d{1,2}\s*$/.test(String(v == null ? '' : v)) ? parseFloat(v) : numL2(v)); const old = (String(env.B851_PARC || '1') !== '0' ? (n851(A.parcReal) || n851(A.parc)) : numL2(A.parcReal || A.parc)) || +A.parc || 0;   /* B851: a parcela guardada como número (34.26) era lida como texto brasileiro e virava 3.426 → 'aumento refeito' falso */
   A.recId = String(EX.id || EX.emit || EX.base); if (r.ok && Math.abs(+r.parc - old) <= 1) { await aumPoe(env, A); return 0; }
   const nv = r.ok ? 'parcela R$ ' + brl2(r.parc) + ' (~R$ ' + brl2(r.lib) + ')' : 'NÃO CABE (' + r.m + ')'; const tem = !!(A.proposta || A.link); A.recalc = { t: Date.now(), base: +EX.base, parc: r.ok ? +r.parc : 0, ok: r.ok ? 1 : 0, m: r.m || '' };
   await aumLog(env, A, 'EXTRATO (' + onde + '): base R$ ' + brl2(+EX.base) + ' — aumento refeito: era parcela R$ ' + brl2(old) + ', agora ' + nv + (tem ? ' · já tem proposta ' + (A.proposta || '') : '') + ' (B589)');
@@ -6088,6 +6088,10 @@ const cltNoite = (env, h) => { if (env.__HORA !== undefined) h = +env.__HORA; re
 const cltProxH = (ag, hh, mm) => { const d = new Date(ag - 3 * 3600000); const alvo = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), hh, mm) + 3 * 3600000; return alvo > ag ? alvo : alvo + 86400000; };
 /* B789 (Stefany 22/12 22:30 'SIM 6H NA NUVEM'): a consulta da manhã sai às 6h05 (o Dataprev volta às 6h). B789 = 0 volta às 7h30 */
 let CLT_789_ENV = {};
+/* B851 (plantão do engenheiro 23/12): com o Dataprev fora para todos (virada de competência), cada nova tentativa do B789 consultava a Presença de novo e o limite diário dela acabou às 10h. Depois de uma resposta 'Dataprev fora' (marca clt_dpfora no kv do D1, vale 20 h) a consulta seguinte vai só à FACTA; quando ela responder outra coisa, a marca sai e a consulta completa é feita na hora. Nenhuma decisão sai de uma sonda. B851 = 0 volta ao de antes */
+const b851On = env => String((env && env.B851) || '1') !== '0';
+async function clt851Fora(env, ag) { try { if (!b851On(env) || !env.DB) return false; const r = await env.DB.prepare("SELECT v FROM kv WHERE k = 'clt_dpfora' AND exp > ?1").bind(ag).first(); return !!(r && +r.v > 0 && ag - (+r.v) >= 0 && ag - (+r.v) < 20 * 3600000); } catch (e) { return false; } }
+async function clt851Marca(env, ag, on) { try { if (!env.DB) return; if (on) await env.DB.prepare("INSERT OR REPLACE INTO kv (k, v, exp) VALUES ('clt_dpfora', ?1, ?2)").bind(String(ag), ag + 20 * 3600000).run(); else await env.DB.prepare("DELETE FROM kv WHERE k = 'clt_dpfora'").run(); } catch (e) {} }
 const cltProx730 = ag => String(CLT_789_ENV.B789 || '1') === '0' ? cltProxH(ag, 7, 30) : cltProxH(ag, 6, 5);
 let CLT_DBOK = 0; const CLT_NAO = new Map();   /* conversa sem a etiqueta CLT: não pergunta de novo por 45 s (o bot pode pôr a etiqueta logo depois da 1ª mensagem) */
 function cltLigado(env, fone) { const v = String(env.CLT_ON || ''); if (v === '0') return false; if (v === '1') return true; return String(env.TESTE_FONES || TESTE).split(',').map(f13).includes(f13(fone)); }
@@ -6200,6 +6204,13 @@ async function cltExec(env, id) { if (!id || /^erro:/.test(id)) return { status:
 const cltCli = C => ({ tax_id: C.cpf, name: C.nomeOf || 'NAO INFORMADO', birth_date: C.nasc || CLT_NASC_PAD, phone: f13(C.fone).slice(2) });
 async function cltConsulta(env, C) {
   C.ex = C.ex || {};
+  if (await clt851Fora(env, Date.now())) {   /* B851: sonda — só a FACTA diz se o Dataprev voltou; a Presença e o C6 ficam para a consulta completa */
+    C.s8 = 1; C.ex.presencabank = 'erro:sonda B851 (a Presença não foi consultada)'; delete C.ex.c6s;
+    C.ex.facta = await cltSimula(env, 'facta', 'clt', { simulation_basis: 'by_full_available', client: cltCli(C), bank_options: { authorization_channel: 'whatsapp', employment_source: 'authorization' } });
+    C.st = 'cons'; C.tCons = Date.now(); C.prox = Date.now() + 25000; await cntMais(env, 'clt_consulta'); try { await cntMais(env, 'b851_sonda'); } catch (e851) {}
+    await cltLog(env, C, 'B851: o Dataprev estava fora há pouco → consulta só a FACTA primeiro (poupa o limite diário da Presença) · FACTA ' + String(C.ex.facta).slice(0, 12)); return;
+  }
+  delete C.s8;
   C.ex.presencabank = await cltSimula(env, 'presencabank', 'clt', { covenant_group: 'clt', simulation_basis: 'by_full_available', client: cltCli(C) });
   C.ex.facta = await cltSimula(env, 'facta', 'clt', { simulation_basis: 'by_full_available', client: cltCli(C), bank_options: { authorization_channel: 'whatsapp', employment_source: 'authorization' } });
   if (String(env.CLT_C6_SONDA || '1') !== '0') C.ex.c6s = await cltSimula(env, 'c6', 'clt', { simulation_basis: 'by_full_available', client: cltCli(C), skip_authorization: true });   /* C6 só se já autorizado, sem selfie (Stefany 13/12 12:04); CLT_C6_SONDA=0 desliga */
@@ -6334,7 +6345,7 @@ async function cltFgtsPasso(env, C) {
 async function clt781Enc(env, C, ag, h, etq, stage, motivo) { if (String(env.B781 || '1') === '0') return cltFecha(env, C, etq, stage, motivo); if (h < 8 || h >= 21) { if (!C.enc781) { C.enc781 = 1; await cltLog(env, C, motivo + ' — fora do horário: o aviso de encerramento e o fechamento ficam para as 8h'); } C.prox = cltProxH(ag, 8, 5); return cltPoe(env, C); } if (+C.tCli > 0 && ag - +C.tCli > 23 * 3600000) return cltFecha(env, C, etq, stage, motivo + ' (janela de 24 h vencida: fechado sem aviso)'); const ok = await cltManda(env, C, F2_TENC(C.nm || '', h)); await cntMais(env, 'clt_enc781'); return cltFecha(env, C, etq, stage, motivo + (ok ? ' — avisei o encerramento (portas abertas)' : ' — o aviso de encerramento NÃO saiu')); }
 /* B789 (Stefany 22/12 22:30): o Dataprev só informa o CLT das 6h às 22h e às vezes cai de dia. Consulta que voltou com o Dataprev fora → avisa o cliente 1 vez e consulta de novo: de dia a cada 30 min (até 4 vezes); à noite, ou depois das 4 tentativas, às 6h05 do dia seguinte. B789 = 0 desliga (volta a tratar como sem crédito) */
 async function clt789(env, C, ag, h) {
-  C.n789 = (+C.n789 || 0) + 1; const noite = cltNoite(env, h) || h >= 21;
+  C.n789 = (+C.n789 || 0) + 1; const noite = cltNoite(env, h) || h >= 21; if (b851On(env)) await clt851Marca(env, ag, 1);   /* B851 */
   if (!C.av789) { C.av789 = 1; await cltManda(env, C, noite ? CLT_TX.noite(C.nm) : CLT_TX.dp789(C.nm)); }
   C.st = 'noite'; C.prox = (noite || C.n789 > 4) ? cltProx730(ag) : ag + 30 * CLT_MIN;
   await cltLog(env, C, 'B789: Dataprev fora/instável (tentativa ' + C.n789 + ') → consulta de novo ' + (C.prox - ag > 3600000 ? 'às 6h05' : 'em 30 min'));
@@ -6358,12 +6369,19 @@ async function cltVolta(env, C, ag) {
     for (const b of ['presencabank', 'facta', 'c6']) { if (!I[b]) continue; if (I[b].nome && !C.nomeOf) C.nomeOf = I[b].nome; if (I[b].nasc && !C.nasc) C.nasc = I[b].nasc; if (I[b].mae && !C.mae) C.mae = I[b].mae; if (I[b].sexo && !C.sexo) C.sexo = I[b].sexo; if (I[b].ok) { C.ofs = C.ofs || {}; C.ofs[b] = cltResumoOf(I[b].sims); } }
     CLT_789_ENV = env || {}; CLT_SEMVINC_OFF = String(env.CLT_SEMVINC || '1') === '0'; CLT_PRESMAT_OFF = String(env.CLT_PRESMAT || '1') === '0'; CLT_MARG_MIN_V = env.CLT_MARG_MIN !== undefined ? +env.CLT_MARG_MIN : 50; const D = cltDecide(I, ag); const el = ag - (+C.tCons || ag);
     C.dec = { acao: D.acao, motivo: D.motivo, meses: D.meses, idade: D.idade, margem: D.margem, pres: (I.presencabank.code + ' ' + I.presencabank.motivo).slice(0, 120), facta: (I.facta.code + ' ' + I.facta.motivo).slice(0, 120), c6: I.c6 ? 'oferta sem selfie' : '' };
+    if (C.s8 && D.acao !== 'dataprev') {   /* B851: sonda só na FACTA */
+      if (!I.facta.term && el < 4 * CLT_MIN) { prox(1); return cltPoe(env, C); }
+      delete C.s8; await clt851Marca(env, ag, 0); try { await cntMais(env, 'b851_voltou'); } catch (e851) {}
+      await cltLog(env, C, 'B851: a FACTA ' + (I.facta.term ? 'não respondeu mais "Dataprev fora" (' + ((I.facta.code + ' ' + I.facta.motivo).trim() || 'respondeu').slice(0, 60) + ')' : 'não respondeu em 4 min') + ' → consulta completa agora (Presença e C6 entram)');
+      await cltConsulta(env, C); return cltPoe(env, C);
+    }
     if (D.acao !== 'oferta') {
       if ((!I.presencabank.term || !I.facta.term) && el < 4 * CLT_MIN) { prox(1); return cltPoe(env, C); }   /* banco ainda consultando */
       /* FACTA mandou o pedido de autorização no WhatsApp do cliente: com margem (ou sem informação) e 9+ meses de casa, espera até 10 min a autorização antes de ir para o C6 (pede de novo a cada 2 min: a FACTA não manda outra mensagem enquanto o pedido está aberto) */
       if (D.acao === 'c6' && I.facta.aut && el < 10 * CLT_MIN && (D.meses === null || D.meses === undefined || D.meses >= 9)) { if (ag - (+C.tFactaRe || +C.tCons || 0) > 2 * CLT_MIN) { C.ex.facta = await cltSimula(env, 'facta', 'clt', { simulation_basis: 'by_full_available', client: cltCli(C), bank_options: { authorization_channel: 'whatsapp', employment_source: 'authorization' } }); C.tFactaRe = ag; } prox(1); return cltPoe(env, C); }
     }
     await cltLog(env, C, 'decisão: ' + D.acao + ' — ' + D.motivo + ' · Presença: ' + C.dec.pres + ' · FACTA: ' + C.dec.facta + (C.dec.c6 ? ' · C6: ' + C.dec.c6 : ''));
+    if (D.acao !== 'dataprev' && b851On(env) && !I.presencabank.dpFora && !I.facta.dpFora) await clt851Marca(env, ag, 0);   /* B851: resposta de verdade dos bancos (nenhum fala em Dataprev fora) = o Dataprev voltou → a marca sai */
     if (D.acao === 'oferta') return cltOferta(env, C, D.banco, I[D.banco].sims, 'clt');
     if (D.acao === 'c6') return cltC6(env, C, D.motivo);
     if (D.acao === 'dataprev') return clt789(env, C, ag, h);
