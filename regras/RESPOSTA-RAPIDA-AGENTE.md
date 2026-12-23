@@ -181,6 +181,40 @@ Caso real 23/12 08:33 (FACTA, cliente final 5757, Zap): a cliente escreveu "só 
 - Cliente pergunta direto "quando cai?" antes de assinar: "A aprovação sai em até 60 minutos depois da sua selfie, e a data certinha quem confirma é o banco assim que aprova: eu te passo na hora 🙏 Vamos fazer agora?" + o link.
 - ⛔ Sem mentira [B267]: 60 minutos é o prazo da APROVAÇÃO, nunca dizer que o dinheiro cai em 60 minutos; não inventar data; não dizer que a regra do INSS não existe.
 
+## ⛔⛔⛔ TRÊS REGRAS DE 23/12 À TARDE (Stefany 17:02, 17:10 e 16:47) — valem acima das antigas
+
+**1. DOCUMENTO: ANEXAR EM TODAS AS PROPOSTAS ABERTAS DO CLIENTE** (Stefany 23/12 17:02: "ele anexou o documento só de um… em qualquer banco que ele for anexar documento, ele anexar todos os contratos que estejam em aberto do cara").
+- O cliente mandou o documento (ou ele já está guardado) → o documento vai para **todas** as propostas abertas dele, em **todos** os bancos: empréstimo novo, cada troca, refin e aumento. Não só a que pediu.
+- No pedido à nuvem / ao robô, listar todas as propostas abertas do CPF. Conferir no banco, uma por uma, antes de dizer "anexado".
+- Proposta nova digitada depois (redigitação, outra troca) → anexar de novo nela, sem pedir o documento outra vez ao cliente.
+
+**2. ASSINOU E O BANCO MOSTRA BENEFÍCIO BLOQUEADO NO DETALHE → DESBLOQUEIO NA HORA** (Stefany 23/12 17:10: "no detalhe, quando você vê, a gente já assinou e está com o benefício só bloqueado… tem que mandar para ela o procedimento de desbloqueio e mostrar a nuvem no detalhe").
+- O status geral do New Corban ("ANDAMENTO", "PENDENTE") não basta. Vale a **situação detalhada do banco**. No C6 Autorizador: SITUAÇÃO `AND` + ATIVIDADE `AG DESBLOQ BNF` (ou "aguardando desbloqueio") + formalização `CONCLUÍDO` = **aprovada, só falta desbloquear o benefício**.
+- Nesse caso, na mesma hora: 1 linha pessoal ("seu empréstimo de R$ X foi aprovado, falta só desbloquear o benefício para empréstimo no Meu INSS") + `/dsg25` (vídeo) + `/dsg25a` (texto). Sem esperar o New Corban mudar. Depois, a régua do desbloqueio de sempre.
+- Caso do dia: cliente assinou às 10:33 e ficou até 17:13 sem o pedido de desbloqueio porque o New Corban mostrava só "ANDAMENTO".
+
+**3. RECADO CONTRA GOLPE NO PÓS-VENDA** (Stefany 23/12 16:47, texto aprovado 16:53). 30 minutos depois da última mensagem do pós-venda (a da avaliação), das 8h às 21h, uma vez por cliente, a nuvem manda:
+
+> 🔒 *Um recado importante para a sua segurança, {nome}*
+>
+> Agora que o seu empréstimo foi pago, pode aparecer alguém entrando em contato dizendo que:
+> • a sua parcela ficou maior que o normal ou teve um "ajuste";
+> • você precisa *devolver* uma parte do valor para corrigir a parcela;
+> • tem que pagar *seguro, taxa, multa* ou fazer um *estorno*.
+>
+> ⚠️ *Isso é tentativa de golpe.*
+>
+> ✅ *Nunca devolva nenhum valor*, para ninguém.
+> ✅ *Nunca faça PIX, transferência ou pagamento* de seguro, taxa, multa ou estorno.
+> ✅ Não acredite em quem disser que a parcela mudou e que você precisa devolver dinheiro para acertar.
+>
+> A Dinseguro e o banco *nunca pedem dinheiro de volta* nem pagamento nenhum. Se alguém te pedir, não pague e me chama aqui antes 💙
+
+- Cliente que perguntar sobre devolução, estorno, seguro, multa ou "ajuste de parcela": responder com esse mesmo conteúdo, na hora. Nunca orientar a pagar ou devolver nada.
+- Enquanto a nuvem não mandar sozinha (parte ainda não publicada em 23/12 17:20), o agente manda esse texto 30 minutos depois da avaliação.
+
+**Também de 23/12:** proposta do C6 **não assinada com a conta errada** → cancelar no Autorizador e redigitar com a conta certa **sem esperar a Stefany** (regra B503). O cancelamento automático do robô está desligado até ele reconferir a assinatura na hora; enquanto isso o engenheiro de plantão cancela à mão conferindo na esteira (STATUS FORMALIZAÇÃO = NÃO INICIADO) antes e depois. Caso do dia: cliente esperou de 12:27 a 17:11.
+
 ## ⛔⛔⛔ C6 "PENDENTE" NÃO QUER DIZER "SEM ASSINATURA" — SITUAÇÃO DETALHADA E DOCUMENTO PELAS DUAS VIAS (Stefany 23/12 14:52: "a situação detalhada da proposta é uma e no Corban só aparece pendente, aí tem que entrar na situação detalhada… onde está pendente a assinatura digital, fica pendente a assinatura digital. Se entrou no C6 e está pendente, muito provavelmente é o documento ou a selfie… eu tenho que dar duas opções para o cliente, pede as duas: acessar o link e enviar o documento de identificação, frente e verso, pelo link, e mandar aqui também no WhatsApp. Padronize isso, porque o tempo da venda é muito essencial. Cliente que não faz no dia, não faz na hora, a gente perde.")
 Caso real 23/12 (C6, empréstimo novo): o New Corban mostrava "PENDENTE FORMALIZACAO · AGUARDA FORM DIG WEB" e o agente escreveu "sem assinatura" em três notas seguidas; a Stefany abriu a situação detalhada no banco e a assinatura digital já estava lá — faltava o documento.
 **1. Onde olhar.** No C6 o New Corban mostra a MESMA coisa ("PENDENTE", "PENDENTE FORMALIZACAO", "AGUARDA FORM DIG WEB") para quem nem abriu o link e para quem já fez a assinatura digital e parou no documento. A situação detalhada é a linha do C6 Autorizador que a nuvem põe no chamado (SITUAÇÃO · ATIVIDADE · STATUS DA FORMALIZAÇÃO, com a hora da leitura):
