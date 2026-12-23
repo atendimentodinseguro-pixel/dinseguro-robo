@@ -1,0 +1,22 @@
+[
+[
+"function f2TextoLink(P) { const ptm9 =",
+"function f2TextoLink(P, env) { const ptm9 ="
+],
+[
+"{ P.__pt = 1; const t = f2TextoLink(P); delete P.__pt;",
+"{ P.__pt = 1; const t = f2TextoLink(P, env); delete P.__pt;"
+],
+[
+"P.__hd = 1; const t = f2TextoLink(P); delete P.__hd;",
+"P.__hd = 1; const t = f2TextoLink(P, env); delete P.__hd;"
+],
+[
+"+ P.link + '\\n\\nDepois de concluir, o dinheiro cai em até 60 minutos 🙏';",
+"+ P.link + '\\n\\nDepois de concluir, ' + (P.ddb90 && String((env && env.B839) || '1') !== '0' ? 'a aprovação sai em até 60 minutos' : 'o dinheiro cai em até 60 minutos') + ' 🙏';   /* B839 (Stefany 23/12 16:45 'sim'): benefício com menos de 90 dias não ouve prazo de dinheiro antes de assinar — só o nosso prazo, a aprovação em até 60 minutos. B839 = 0 volta ao texto antigo */"
+],
+[
+"const r = await zrEnvia(env, P.sid, P.fEnvio, f2TextoLink(P));",
+"const r = await zrEnvia(env, P.sid, P.fEnvio, f2TextoLink(P, env));"
+]
+]
