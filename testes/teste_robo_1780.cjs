@@ -43,6 +43,6 @@ const mundo = (o = {}) => { const M = { GM: { canc_fila: [{ id: 'cq_' + NUM, num
   T('central: guarda 1 ordem (sem repetida, sem id estranho, sem a que já tem resultado)', n === 1 && G.canc_fila.length === 1 && G.canc_fila[0].num === '900000001', G);
   T('a rotina de documentos do C6 espera o cancelamento', core.includes("sessionStorage.getItem('dins_av') || sessionStorage.getItem('dins_canc')) return;"));
   T('só o motivo 000001 e só o botão Confirmar da tela de cancelamento', core.includes("/^\\s*000001\\b/") && core.includes("q('[id$=\"ConfCanVol_btnConfirmar\"] a')"));
-  T('versão 17.80', core.includes("const VERSAO = '17.80';"));
+  T('versão 17.80 ou mais nova', /const VERSAO(_1780)? = '17\.80';/.test(core));
   console.log(bad + ' errados'); process.exit(bad ? 1 : 0);
 })();

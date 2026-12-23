@@ -49,6 +49,6 @@ T('GM v1779_off = 1 desliga tudo', aj.papel('wa', L.g, L.s, ss(), 1, t0) === 0 &
 T('Daycoval fica de fora (abrir outra aba derruba a sessão)', core.includes("if (!+GM_getValue('v1779_off', 0) && s !== 'daycoval') {"));
 T('o Zap fecha a aba da reserva quando ela avisa que vai sair', core.includes("H79[s] && H79[s].close && H79[s].close()") && core.includes("GM_setValue('cede1779_' + site"));
 T('a reserva tenta se fechar e, se o Chrome não deixar, fica em branco', core.includes("W79.close()") && core.includes("W79.location.replace('about:blank')") && wa.includes("W79.close()"));
-T("WhatsApp Web: só clica em botão com o texto exato", wa.includes("/^(usar aqui|usar aquí|use here|reconectar|reconnect|tentar novamente)$/i"));
+T("WhatsApp Web: só clica em botão com o texto exato (desde a 1.21 inclui 'Usar nesta janela', o texto real visto em 23/12)", wa.includes("/^(usar nesta janela|usar aqui|usar aquí|usar en esta ventana|use here|use in this window|reconectar|reconnect|tentar novamente)$/i"));
 T('versão 17.79 ou mais nova', /const VERSAO(_1779)? = '17\.79';/.test(core));
 console.log(bad + ' errados'); process.exit(bad ? 1 : 0);
