@@ -1,0 +1,23 @@
+// Teste SEM ENVIO do B805: conta corrente lida do extrato do INSS (dados falsos). uso: TZ=UTC node --no-warnings nuvem/teste_b805.mjs
+import fs from 'node:fs';
+const SRC = fs.readFileSync(new URL('./worker.js', import.meta.url).pathname, 'utf8');
+fs.writeFileSync('/tmp/worker_b805_teste.mjs', SRC.replace('export default {', 'const WORKER8 = {') + '\nexport { contaExt805, f2ContaUso, f2AjusteLe };\n'); const W = await import('/tmp/worker_b805_teste.mjs');
+let ok = 0, er = 0; const T = (n, c, i) => { if (c) ok++; else { er++; console.log('ERRO:', n, JSON.stringify(i ?? '').slice(0, 300)); } };
+const E = o => Object.assign({ ok: 1, meio: 'Conta Corrente', pagoEm: 'CAIXA ECONOMICA FEDERAL', ag: '1234', cc: '0001234567' }, o);
+let c = W.contaExt805(E({}));
+T('A1 Caixa, conta corrente completa', c && c.banco === '104' && c.agencia === '1234' && c.conta === '0001234567' && c.tipo_conta === 'CORRENTE' && c.ext === 1, c);
+const u = W.f2ContaUso({ conta: { banco: '104', agencia: '0001', conta: '999990', completa: 1, corrente: 1 }, contaCli: Object.assign({}, c, { cli: 1 }) }, 1);
+T('A2 a conta do extrato vale mais que a do sistema e sai como conta corrente (não poupança) na Caixa', u && u.bc === '104' && u.tipo === 'CC' && u.ct + u.dv === '0001234567', u);
+T('A3 banco com o código na frente', (W.contaExt805(E({ pagoEm: '237 - BANCO BRADESCO S.A.' })) || {}).banco === '237');
+T('A4 Banco do Brasil', (W.contaExt805(E({ pagoEm: 'BANCO DO BRASIL S.A.' })) || {}).banco === '001');
+T('A5 Mercantil do Brasil não vira Banco do Brasil', (W.contaExt805(E({ pagoEm: 'BANCO MERCANTIL DO BRASIL S.A.' })) || {}).banco === '389');
+T('A6 Banco do Nordeste não vira Banco do Brasil', (W.contaExt805(E({ pagoEm: 'BANCO DO NORDESTE DO BRASIL S.A.' })) || {}).banco === '004');
+T('B1 cartão magnético → não tem conta', W.contaExt805(E({ meio: 'Cartão Magnético', cc: '' })) === null);
+T('B2 extrato antigo → não usa', W.contaExt805(E({ velho: 1 })) === null);
+T('B3 extrato com erro → não usa', W.contaExt805({ erro: 'x' }) === null && W.contaExt805(null) === null);
+T('B4 banco desconhecido → não usa', W.contaExt805(E({ pagoEm: 'BANCO QUE NAO EXISTE' })) === null);
+T('B5 conta incompleta ou com x → não usa', W.contaExt805(E({ cc: '12' })) === null && W.contaExt805(E({ cc: '12345x' })) === null);
+T('B6 sem agência → não usa', W.contaExt805(E({ ag: '' })) === null);
+T('C1 pedido "conta=extrato" é reconhecido antes do ajuste comum', /\\bconta\\s\*\[=:\]\\s\*\(\?:d\?o\\s\+\)\?extrato\\b\/i\.test\(mm\[1\]\)/.test(SRC) && !W.f2AjusteLe('conta=extrato').conta);
+T('C2 a troca usa a conta do extrato quando o cliente não mandou outra (chave B805_AUTO)', /if \(P && P\.contaCli\) return P\.contaCli; if \(P && String\(env\.B805 \|\| '1'\) !== '0' && String\(env\.B805_AUTO \|\| '1'\) !== '0'\)/.test(SRC));
+console.log('B805: ' + ok + ' certos · ' + er + ' errados'); process.exit(er ? 1 : 0);
