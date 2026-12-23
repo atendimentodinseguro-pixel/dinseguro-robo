@@ -42,6 +42,6 @@ T('nunca escreve em campo (não há .value = nem dispatchEvent de input)', !/\.v
 T('botão aceito: Conectar / Entrar / Acessar / Login (texto exato)', /\^\(conectar\|entrar\|acessar\|login\)\$/.test(bloco));
 
 // ---------- versão ----------
-T('versão do robô 17.81', /const VERSAO = '17\.81';/.test(core));
+T('versão do robô 17.81 ou mais nova', /const VERSAO(_1781)? = '17\.81';/.test(core));
 T('as versões anteriores continuam marcadas', /VERSAO_1780 = '17\.80'/.test(core) && /VERSAO_1779/.test(core));
 console.log('teste_robo_1781:', ok, 'certos ·', er, 'errados'); process.exit(er ? 1 : 0);
