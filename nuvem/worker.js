@@ -5436,7 +5436,7 @@ const CLT_ET = '6b1ddf67b537bdf6c3c5962c';   /* etiqueta do Zap (renomeada para 
 const CLT_TAG_BM = 'clt_fila_atendimento';   /* Stefany 12/12 22:22: 'a etiqueta vai se chamar esse nome'; tag que o Botmaker põe no cliente CLT (é por lá que os clientes entram primeiro) */
 const CLT_ET_A = '6b1ddf67c0a8d3a45dc7b9be', CLT_ET_I = '6b1ddf67c0a8d3a45dc7b9bf', CLT_ET_D = '6b1ddf6884c76677e198933d', CLT_ET_F = '6b1ddf68716bc8dc3e9ad0fb', CLT_ET_N = '6b1ddf692e6554c103d9fe39', CLT_ET_R = '6b1ddf692d532a3a488bc706';
 const CLT_ST = { chegou: '6b1ddf71d76f0952062d138e', cons: '6b1ddf71d76f0952062d138f', c6: '6b1ddf71d76f0952062d1390', sim: '6b1ddf71d76f0952062d1391', link: '6b1ddf71d76f0952062d1392', ass: '6b1ddf71d76f0952062d1393', fgtsOf: '6b1ddf71d76f0952062d1394', fgtsAut: '6b1ddf71d76f0952062d1395', pago: '6b1ddf71d76f0952062d1396', sem: '6b1ddf71d76f0952062d1397', fgtsSem: '6b1ddf71d76f0952062d1398', fgtsMudo: '6b1ddf71d76f0952062d1399', fgtsNaoAut: '6b1ddf71d76f0952062d139a' };
-const CLT_LOGIN = { facta: '94271_STEFANY', presencabank: '09926971660_Hajb', c6: '02267367688_005279' };
+const CLT_LOGIN = { facta: '94271_STEFANY', presencabank: '09926971660_Hajb', c6: '09926971660_005279' }; /* B788 (Stefany 22/12 21:51 'CLT TEM QUE DIGITAR NO USUARIO NOVO'): C6 do CLT no usuário novo; o antigo dava 404 depois da selfie. Volta: variável CLT_C6_LOGIN = usuário antigo */
 const CLT_ORDEM = ['c6', 'facta', 'presencabank'];   /* Stefany 12/12 20:52: "C6 - FACTA - PRESENÇA NESSA ORDEM" */
 const CLT_NOME = { c6: 'C6', facta: 'FACTA', presencabank: 'Presença' };
 const CLT_FGTS_IMG = 'https://cdn.jsdelivr.net/gh/atendimentodinseguro-pixel/dinseguro-robo@60c8a5732fad4955c14f549f394d1525485200c8/midia/fgts-autorizacao.jpg';
@@ -5572,7 +5572,7 @@ function cltFgtsInfo(ex) {
 const cltBrl = v => 'R$ ' + (+v || 0).toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 function cltResumoOf(sims) { return (sims || []).slice(0, 4).map(s => cltBrl(s.released_amount) + ' em ' + (s.term || '?') + 'x de ' + cltBrl(s.installment_amount) + (s.table_name ? ' (' + String(s.table_name).slice(0, 40) + ')' : '')).join(' · '); }
 /* ---------- chamadas ao New Corban ---------- */
-async function cltSimula(env, banco, produto, dados) { try { const r = await ncReq2(env, 'POST', '/integrations/' + banco + '/simulate-' + produto, Object.assign({ bank_username: CLT_LOGIN[banco] }, dados)); const d0 = (r && r.data) || r || {}; return String(d0.execution_id || d0.id || ''); } catch (e) { return 'erro:' + String((e && e.message) || e).slice(0, 120); } }
+async function cltSimula(env, banco, produto, dados) { try { const r = await ncReq2(env, 'POST', '/integrations/' + banco + '/simulate-' + produto, Object.assign({ bank_username: (banco === 'c6' && env && env.CLT_C6_LOGIN) ? String(env.CLT_C6_LOGIN) : CLT_LOGIN[banco] }, dados)); const d0 = (r && r.data) || r || {}; return String(d0.execution_id || d0.id || ''); } catch (e) { return 'erro:' + String((e && e.message) || e).slice(0, 120); } }
 async function cltExec(env, id) { if (!id || /^erro:/.test(id)) return { status: 'failed', error: { code: 'envio', message: String(id || 'sem id').replace(/^erro:/, '') } }; try { const j = await ncReq2(env, 'GET', '/integrations/executions/' + id); return (j && j.data) || j || null; } catch (e) { return null; } }
 const cltCli = C => ({ tax_id: C.cpf, name: C.nomeOf || 'NAO INFORMADO', birth_date: C.nasc || CLT_NASC_PAD, phone: f13(C.fone).slice(2) });
 async function cltConsulta(env, C) {

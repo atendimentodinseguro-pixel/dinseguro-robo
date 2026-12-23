@@ -1,0 +1,10 @@
+[
+[
+"const CLT_LOGIN = { facta: '94271_STEFANY', presencabank: '09926971660_Hajb', c6: '02267367688_005279' };",
+"const CLT_LOGIN = { facta: '94271_STEFANY', presencabank: '09926971660_Hajb', c6: '09926971660_005279' }; /* B788 (Stefany 22/12 21:51 'CLT TEM QUE DIGITAR NO USUARIO NOVO'): C6 do CLT no usuário novo; o antigo dava 404 depois da selfie. Volta: variável CLT_C6_LOGIN = usuário antigo */"
+],
+[
+"Object.assign({ bank_username: CLT_LOGIN[banco] }, dados)",
+"Object.assign({ bank_username: (banco === 'c6' && env && env.CLT_C6_LOGIN) ? String(env.CLT_C6_LOGIN) : CLT_LOGIN[banco] }, dados)"
+]
+]
