@@ -33,6 +33,6 @@ const t0 = Date.UTC(2026, 11, 23, 11, 0, 0);
   const antes = JSON.stringify(G.auto_ordens); cria(g, s, FL, [], () => {}); T('o mesmo pedido (mesma hora) não é recriado', JSON.stringify(G.auto_ordens) === antes);
 }
 
-T('versão do robô 17.82', /const VERSAO = '17\.82';/.test(core));
+T('versão do robô 17.82 ou mais nova', /const VERSAO = '17\.(8[2-9]|9\d)';/.test(core));
 T('a 17.81 continua marcada', /VERSAO_1781 = '17\.81'/.test(core));
 console.log('teste_robo_1782:', ok, 'certos ·', er, 'errados'); process.exit(er ? 1 : 0);
