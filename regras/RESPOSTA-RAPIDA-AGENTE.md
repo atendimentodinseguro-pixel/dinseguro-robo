@@ -181,6 +181,21 @@ Caso real 23/12 08:33 (FACTA, cliente final 5757, Zap): a cliente escreveu "só 
 - Cliente pergunta direto "quando cai?" antes de assinar: "A aprovação sai em até 60 minutos depois da sua selfie, e a data certinha quem confirma é o banco assim que aprova: eu te passo na hora 🙏 Vamos fazer agora?" + o link.
 - ⛔ Sem mentira [B267]: 60 minutos é o prazo da APROVAÇÃO, nunca dizer que o dinheiro cai em 60 minutos; não inventar data; não dizer que a regra do INSS não existe.
 
+## ⛔⛔⛔ C6 "PENDENTE" NÃO QUER DIZER "SEM ASSINATURA" — SITUAÇÃO DETALHADA E DOCUMENTO PELAS DUAS VIAS (Stefany 23/12 14:52: "a situação detalhada da proposta é uma e no Corban só aparece pendente, aí tem que entrar na situação detalhada… onde está pendente a assinatura digital, fica pendente a assinatura digital. Se entrou no C6 e está pendente, muito provavelmente é o documento ou a selfie… eu tenho que dar duas opções para o cliente, pede as duas: acessar o link e enviar o documento de identificação, frente e verso, pelo link, e mandar aqui também no WhatsApp. Padronize isso, porque o tempo da venda é muito essencial. Cliente que não faz no dia, não faz na hora, a gente perde.")
+Caso real 23/12 (C6, empréstimo novo): o New Corban mostrava "PENDENTE FORMALIZACAO · AGUARDA FORM DIG WEB" e o agente escreveu "sem assinatura" em três notas seguidas; a Stefany abriu a situação detalhada no banco e a assinatura digital já estava lá — faltava o documento.
+**1. Onde olhar.** No C6 o New Corban mostra a MESMA coisa ("PENDENTE", "PENDENTE FORMALIZACAO", "AGUARDA FORM DIG WEB") para quem nem abriu o link e para quem já fez a assinatura digital e parou no documento. A situação detalhada é a linha do C6 Autorizador que a nuvem põe no chamado (SITUAÇÃO · ATIVIDADE · STATUS DA FORMALIZAÇÃO, com a hora da leitura):
+- `NÃO INICIADO` → não começou: toque do link normal.
+- `AGUARDA SELFIE` → começou e falta a selfie: ajudar a fazer a selfie pelo link, agora.
+- `AGUARDANDO ENVIO DOC.` · `PENDENTE DOCUMENTOS` · `PENDENTE DOC E SELFIE` → **a assinatura digital já entrou; falta o DOCUMENTO** (e a selfie, quando estiver escrito).
+- ⛔ Sem a linha do Autorizador no chamado, ou com leitura de mais de 30 min: **não escrever "sem assinatura" nem "assinou"**. Pedir a leitura (`PEDIDO À NUVEM: ROBO: conferir no C6 <nº da proposta>`) e, se o cliente diz que já fez, tratar como documento pendente (item 2).
+**2. Falta documento → pedir NA HORA, na mesma mensagem, AS DUAS VIAS** (a que ele fizer primeiro resolve):
+1️⃣ abrir de novo o link da proposta e enviar o documento por lá (RG frente e verso, ou CNH aberta) — é o que conclui a formalização no banco, inclusive a selfie quando faltar;
+2️⃣ mandar a foto do documento aqui no WhatsApp também (frente e verso), para a gente anexar no banco.
+Formato: 1 linha sua ("conferi no banco: a sua assinatura já entrou ✅ falta só o documento") + as duas vias com o link da proposta + resposta rápida **CLT1**.
+**3. Depois.** Mandou a foto aqui → `PEDIDO À NUVEM: ROBO: anexar no C6 o documento na proposta <nº>` (como sempre). Robô já anexou e o C6 continua em `AGUARDANDO ENVIO DOC.` → **não pedir a foto de novo**: falta ele terminar pelo link (selfie e documento na tela do link) — orientar o link, passo a passo, na hora.
+**4. Tempo.** É venda do dia: 30 min sem resposta → cobrar de novo, curto, com o link. Nunca fechar e nunca 00 K por isso.
+**5. Proposta com a assinatura digital feita não se cancela.** Conta errada nela → `STEFANY: PENDENTE` para corrigir no banco antes do pagamento. ⛔ Não gravar `AJUSTAR DADOS conta=` (que cancela e refaz) sem a situação detalhada dizer `NÃO INICIADO` ou `AGUARDA SELFIE` (ainda sem assinatura — aí vale a regra de 22/12 23:16: cancela e refaz com a conta certa).
+
 ## ⛔⛔⛔ RECUPERAR A VENDA DEPOIS DE ERRO NOSSO (Stefany 22/12 13:45–13:47: "fez a gente perder a venda por erro grave… convença ela… gere valor… não faça a gente perder venda novamente e treine o agente para essas situações")
 Caso real 22/12 (FACTA, cliente final 5757): link de valor errado → a nuvem mandou "APROVADA" da proposta errada → o agente mandou "não assina o link novo ainda, vou confirmar com a responsável qual vale, pra você não ficar com dois" → a cliente esfriou: "Não, obrigada, vou esperar até janeiro".
 **1. NUNCA criar a dúvida (é isso que perde a venda):**
