@@ -68,6 +68,6 @@ const aba = async (o) => { const G = Object.assign({ in100_fila: o.fila }, o.gm 
   a = await aba({ path: '/loans', fila: [], t0: agora }); T('fila vazia: nada acontece', !a.href && a.reload === 0);
   T('a rotina olha a hora e o vencimento ANTES de clicar em Consultar IN100', /fim\(\{ st: 'fora'[\s\S]*fim\(\{ st: 'expirou' \}\)/.test(resto));
   T('conferência do contrato não mudou', s.includes("const contratoOk = () => new RegExp('Contrato\\\\s*\\\\n\\\\s*' + num + '\\\\b').test(document.body.innerText);"));
-  T('versão', s.includes("const VERSAO = '17.88';") && s.includes("const VERSAO_17_87 = '17.87';"));
+  T('versão', /const VERSAO(_17_88)? = '17\.88';/.test(s) && s.includes("const VERSAO_17_87 = '17.87';"));   /* 17.89: a 17.88 virou VERSAO_17_88 */
   console.log(bad + ' errados'); process.exit(bad ? 1 : 0);
 })().catch(e => { console.log('ERRO geral', e); process.exit(1); });

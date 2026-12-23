@@ -3,10 +3,11 @@ const fs = require('fs'); const core = fs.readFileSync(__dirname + '/../dinsegur
 const corta = (a, b) => { const i = core.indexOf(a), f = core.indexOf(b, i); if (i < 0 || f < 0) throw new Error('trecho não achado: ' + a); return core.slice(i, f + b.length); };
 const nomeIgual = new Function(corta('/* 1780-NOME-INI */', '/* 1780-NOME-FIM */') + '; return nome1780;')();
 const tick = new Function(corta('/* 1780-TICK-INI */', '/* 1780-TICK-FIM */') + '; return canc1780;')();
+const confEst = new Function(corta('/* 1789-CONF-INI */', '/* 1789-CONF-FIM */') + '; return conf1789;')();   /* 17.89: a conferência na hora de executar entra na rotina */
 let bad = 0; const T = (n, c, x) => { console.log((c ? 'ok   ' : 'ERRO ') + n, c ? '' : JSON.stringify(x)); if (!c) bad++; };
 const NUM = '900000001', NOME = 'MARIA APARECIDA DO TESTE';
 // tela de mentira do C6
-const mundo = (o = {}) => { const M = { GM: { canc1785_on: 1, canc_fila: [{ id: 'cq_' + NUM, num: NUM, nome: o.nomeOrdem || NOME, t: 1000 }], doc_res: {}, ...(o.GM || {}) }, ss: {}, caminho: '/WebAutorizador/MenuWeb/Esteira/AprovacaoConsulta/UI.AprovacaoConsultaAnd.aspx', idas: [], logs: [], cliques: 0, W: {}, origem: ['000001 - Cancelamento', '000003 - Decurso de Prazo'], destino: [], num: '', nome: '', semCampos: !!o.semCampos };
+const mundo = (o = {}) => { const M = { GM: { canc1785_on: 1, esteira_c62: { [NUM]: { sit: 'PEN', ativ: 'AGUARDA FORM DIG WEB', form: 'NÃO INICIADO', t: 1000 } }, canc_vivas: { t: 1000, ids: ['cq_' + NUM] }, canc_fila: [{ id: 'cq_' + NUM, num: NUM, nome: o.nomeOrdem || NOME, t: 1000 }], doc_res: {}, ...(o.GM || {}) }, ss: {}, caminho: '/WebAutorizador/MenuWeb/Esteira/AprovacaoConsulta/UI.AprovacaoConsultaAnd.aspx', idas: [], logs: [], cliques: 0, W: {}, origem: ['000001 - Cancelamento', '000003 - Decurso de Prazo'], destino: [], num: '', nome: '', semCampos: !!o.semCampos };
   const opt = (t, lista) => ({ textContent: t, selected: false, lista });
   let O = M.origem.map(t => opt(t, 'o')), D = [];
   const iN = { get value() { return M.num; }, set value(v) { M.num = v; }, dispatchEvent() { if (o.jaCancelada) M.W.alert('Proposta já se encontra cancelada!'); else if (!o.semNome) M.nome = o.nomeTela || NOME; } };
@@ -15,7 +16,7 @@ const mundo = (o = {}) => { const M = { GM: { canc1785_on: 1, canc_fila: [{ id: 
   const conf = { click() { M.cliques++; if (o.surdo && M.cliques <= o.surdo) return; M.W.alert(o.resposta || 'Proposta cancelada com sucesso!'); } };
   M.doc = { querySelector: s => M.semCampos ? null : /txtNumeroProposta/.test(s) ? iN : /txtNomeCliente/.test(s) ? iC : /btnMoverParaDestino/.test(s) ? mv : /btnConfirmar/.test(s) ? conf : null, querySelectorAll: s => /LsOrigem/.test(s) ? O : /lsDestino/.test(s) ? D : [] };
   M.SS = { getItem: k => (k in M.ss ? M.ss[k] : null), setItem: (k, v) => { M.ss[k] = String(v); }, removeItem: k => { delete M.ss[k]; } };
-  M.roda = async agora => tick({ d: M.doc, SS: M.SS, g: (k, d) => (k in M.GM ? M.GM[k] : d), s: (k, v) => { M.GM[k] = v; }, W: M.W, agora, log: m => M.logs.push(m), ocupado: () => !!o.ocupado, vai: c => { M.idas.push(c); M.caminho = c; M.W = {}; }, caminho: M.caminho, nomeIgual, Ev: function () {} });
+  M.roda = async agora => tick({ d: M.doc, SS: M.SS, g: (k, d) => (k in M.GM ? M.GM[k] : d), s: (k, v) => { M.GM[k] = v; }, W: M.W, agora, log: m => M.logs.push(m), ocupado: () => !!o.ocupado, vai: c => { M.idas.push(c); M.caminho = c; M.W = {}; }, caminho: M.caminho, nomeIgual, conf: confEst, Ev: function () {} });
   M.ate = async (n = 12) => { let r = '', t = 2000; for (let i = 0; i < n; i++) { r = await M.roda(t); t += 3000; if (r === 'ok' || r === 'erro') break; } return r; };
   return M; };
 (async () => {

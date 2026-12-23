@@ -5,6 +5,7 @@ const corta = (a, b) => { const i = core.indexOf(a), f = core.indexOf(b, i); if 
 const { cedo1785, trava1785 } = new Function(corta('/* 1785-CEDO-INI */', '/* 1785-CEDO-FIM */') + '; return { cedo1785, trava1785 };')();
 const nomeIgual = new Function(corta('/* 1780-NOME-INI */', '/* 1780-NOME-FIM */') + '; return nome1780;')();
 const tick = new Function(corta('/* 1780-TICK-INI */', '/* 1780-TICK-FIM */') + '; return canc1780;')();
+const confEst = new Function(corta('/* 1789-CONF-INI */', '/* 1789-CONF-FIM */') + '; return conf1789;')();   /* 17.89: a conferência na hora de executar entra na rotina */
 let bad = 0; const T = (n, c, x) => { console.log((c ? 'ok   ' : 'ERRO ') + n, c ? '' : JSON.stringify(x)); if (!c) bad++; };
 const NUM = '900000001', NOME = 'MARIA APARECIDA DO TESTE';
 const MIN = 60000, AG = new Date(2026, 11, 23, 12, 3, 0).getTime();
@@ -37,7 +38,7 @@ T('junta os avisos da página e os da aba, sem repetir, em ordem e só os novos'
 T('sem o script dos avisos instalado → lista vazia, sem erro', cedo1785({}, ss({}), 0).length === 0 && cedo1785({ __dinsAvC6: 'x' }, ss({ dins_av_c6: '{quebrado' }), 0).length === 0);
 
 // ───── 4. cancelamento ─────
-const mundo = (o = {}) => { const M = { GM: { canc1785_on: 1, canc_fila: [{ id: 'cq_' + NUM, num: NUM, nome: NOME, t: 1000 }], doc_res: {}, ...(o.GM || {}) }, ss: {}, caminho: '/WebAutorizador/MenuWeb/Esteira/AprovacaoConsulta/UI.AprovacaoConsultaAnd.aspx', idas: [], logs: [], cliques: 0, W: o.W || {}, num: '', nome: '', cedo: [] };
+const mundo = (o = {}) => { const M = { GM: { canc1785_on: 1, esteira_c62: { [NUM]: { sit: 'PEN', ativ: 'AGUARDA FORM DIG WEB', form: 'NÃO INICIADO', t: 1000 } }, canc_vivas: { t: 1000, ids: ['cq_' + NUM] }, canc_fila: [{ id: 'cq_' + NUM, num: NUM, nome: NOME, t: 1000 }], doc_res: {}, ...(o.GM || {}) }, ss: {}, caminho: '/WebAutorizador/MenuWeb/Esteira/AprovacaoConsulta/UI.AprovacaoConsultaAnd.aspx', idas: [], logs: [], cliques: 0, W: o.W || {}, num: '', nome: '', cedo: [] };
   const opt = t => ({ textContent: t, selected: false });
   let O = ['000001 - Cancelamento', '000003 - Decurso de Prazo'].map(opt), D = [];
   const recarrega = (limpa) => { M.W = o.W ? Object.assign({}, o.W) : {}; if (limpa) { M.num = ''; M.nome = ''; O = ['000001 - Cancelamento', '000003 - Decurso de Prazo'].map(opt); D = []; } };   // página nova: as variáveis da página somem
@@ -47,7 +48,7 @@ const mundo = (o = {}) => { const M = { GM: { canc1785_on: 1, canc_fila: [{ id: 
   const conf = { click() { M.cliques++; if (o.recarga) { recarrega(true); if (!o.semAviso) M.cedo.push({ t: M.t, m: o.resposta || 'Proposta cancelada com sucesso!' }); } else M.W.alert(o.resposta || 'Proposta cancelada com sucesso!'); } };
   M.doc = { querySelector: s => /txtNumeroProposta/.test(s) ? iN : /txtNomeCliente/.test(s) ? iC : /btnMoverParaDestino/.test(s) ? mv : /btnConfirmar/.test(s) ? conf : null, querySelectorAll: s => /LsOrigem/.test(s) ? O : /lsDestino/.test(s) ? D : [] };
   M.SS = { getItem: k => (k in M.ss ? M.ss[k] : null), setItem: (k, v) => { M.ss[k] = String(v); }, removeItem: k => { delete M.ss[k]; } };
-  M.roda = async agora => { M.t = agora; return tick({ d: M.doc, SS: M.SS, g: (k, d) => (k in M.GM ? M.GM[k] : d), s: (k, v) => { M.GM[k] = v; }, W: M.W, agora, log: m => M.logs.push(m), ocupado: () => false, vai: cm => { M.idas.push(cm); M.caminho = cm; recarrega(true); }, caminho: M.caminho, nomeIgual, Ev: function () {}, cedo: o.semScript ? undefined : desde => M.cedo.filter(x => x.t >= desde) }); };
+  M.roda = async agora => { M.t = agora; return tick({ d: M.doc, SS: M.SS, g: (k, d) => (k in M.GM ? M.GM[k] : d), s: (k, v) => { M.GM[k] = v; }, W: M.W, agora, log: m => M.logs.push(m), ocupado: () => false, vai: cm => { M.idas.push(cm); M.caminho = cm; recarrega(true); }, caminho: M.caminho, nomeIgual, conf: confEst, Ev: function () {}, cedo: o.semScript ? undefined : desde => M.cedo.filter(x => x.t >= desde) }); };
   M.ate = async (n = 14) => { let r = '', t = 2000; for (let i = 0; i < n; i++) { r = await M.roda(t); t += 3000; if (r === 'ok' || r === 'erro') break; } return r; };
   return M; };
 (async () => {
@@ -79,7 +80,7 @@ const mundo = (o = {}) => { const M = { GM: { canc1785_on: 1, canc_fila: [{ id: 
   T('abertura repetida pelo C6 (DOCUMENTAÇÃO sem pedido) renova o silêncio', /if \(nums72\.length === 1\) trava1785\.poe\(GM_getValue, GM_setValue, nums72\[0\], Date\.now\(\)\)/.test(core), 0);
   T('sair pelo Voltar e terminar o documento soltam o silêncio', (core.match(/trava1785\.solta\(/g) || []).length >= 6, (core.match(/trava1785\.solta\(/g) || []).length);
   T('o cancelamento recebe o leitor dos avisos guardados', /cedo: desde => \(\+GM_getValue\('v1785_off', 0\) \? \[\] : cedo1785\(W, sessionStorage, desde\)\)/.test(core), 0);
-  T('versão 17.85', /const VERSAO = '17\.85';/.test(core) && /const VERSAO_1784 = '17\.84';/.test(core), 0);
+  T('versão 17.85', /const VERSAO(_17_85)? = '17\.85';/.test(core) && /const VERSAO_1784 = '17\.84';/.test(core), 0);   /* a 17.85 virou VERSAO_17_85 */
 
   // ───── 6. o script dos avisos ─────
   const us = fs.readFileSync(__dirname + '/../dinseguro-c6-avisos.user.js', 'utf8');
@@ -92,17 +93,17 @@ const mundo = (o = {}) => { const M = { GM: { canc1785_on: 1, canc_fila: [{ id: 
   for (let i = 0; i < 20; i++) P.w.alert('aviso ' + i); T('script dos avisos: guarda só os 12 últimos na aba', JSON.parse(P.st.dins_av_c6).length === 12 && /aviso 19/.test(JSON.parse(P.st.dins_av_c6)[11].m));
   T('o robô lê o que o script guardou', cedo1785(P.w, P.w.sessionStorage, 0).some(x => x.m === 'Proposta cancelada com sucesso!'));
   T('script dos avisos: não lê nem manda dado, não clica', !/fetch\(|XMLHttpRequest|\.click\(|GM_|cookie|FISession/i.test(corpo), 0);
-  // cancelamento automático DESLIGADO por padrão (Stefany 23/12 13:28: publicar só a parte que impede a aba do C6 de travar)
-  M = mundo({ GM: { canc1785_on: 0 } }); r = await M.roda(5000);
-  T('cancelamento desligado por padrão: não abre a tela de cancelar nem clica', r === 'off85' && M.idas.length === 0 && M.cliques === 0, { r, idas: M.idas });
+  // cancelamento automático DESLIGADO (era o padrão na 17.85; desde a 17.89 é a chave GM canc1789_off = 1, porque a conferência na hora de executar passou a existir)
+  M = mundo({ GM: { canc1789_off: 1 } }); r = await M.roda(5000);
+  T('cancelamento desligado pela chave: não abre a tela de cancelar nem clica', r === 'off89' && M.idas.length === 0 && M.cliques === 0, { r, idas: M.idas });
   T('cancelamento desligado: a ordem volta à nuvem como erro "cancelar à mão" e sai da fila', !!M.GM.doc_res['cq_' + NUM] && M.GM.doc_res['cq_' + NUM].r === 'erro' && /DESLIGADO/.test(M.GM.doc_res['cq_' + NUM].d) && /à mão/.test(M.GM.doc_res['cq_' + NUM].d) && /NÃO assinada/.test(M.GM.doc_res['cq_' + NUM].d) && M.GM.canc_fila.length === 0, M.GM);
   r = await M.roda(8000); M.GM.canc_fila = [{ id: 'cq_' + NUM, num: NUM, nome: NOME, t: 7000 }]; r = await M.roda(11000);
   T('cancelamento desligado: a mesma ordem reenviada não gera aviso em dobro e a fila volta a ficar vazia', M.logs.filter(x => /desligado/.test(x)).length === 1 && M.GM.canc_fila.length === 0, M.logs);
-  M = mundo({ GM: { canc1785_on: 0 } }); M.ss.dins_canc = JSON.stringify({ id: 'cq_' + NUM, num: NUM, passo: 'numero', t: 1, t0: 1 }); M.ss.dins_doc_ocup = '1'; r = await M.roda(5000);
-  T('cancelamento desligado no meio de uma ordem: larga a ordem e solta a aba', r === 'off85' && !('dins_canc' in M.ss) && !('dins_doc_ocup' in M.ss), M.ss);
-  M = mundo({ GM: { canc1785_on: 0, v1780_off: 1 } }); r = await M.roda(5000);
+  M = mundo({ GM: { canc1789_off: 1 } }); M.ss.dins_canc = JSON.stringify({ id: 'cq_' + NUM, num: NUM, passo: 'numero', t: 1, t0: 1 }); M.ss.dins_doc_ocup = '1'; r = await M.roda(5000);
+  T('cancelamento desligado no meio de uma ordem: larga a ordem e solta a aba', r === 'off89' && !('dins_canc' in M.ss) && !('dins_doc_ocup' in M.ss), M.ss);
+  M = mundo({ GM: { canc1789_off: 1, v1780_off: 1 } }); r = await M.roda(5000);
   T('chave antiga do cancelamento (v1780_off) continua mandando: nem devolve a ordem', r === 'off' && !M.GM.doc_res['cq_' + NUM] && M.GM.canc_fila.length === 1, { r });
-  T('documento do C6 não espera ordem de cancelar quando o cancelamento está desligado', core.includes("if (!+GM_getValue('v1780_off', 0) && +GM_getValue('canc1785_on', 0) && (GM_getValue('canc_fila', []) || []).some("), 0);
-  T('versão 17.85 diz que o cancelamento automático está desligado por padrão', /const VERSAO = '17\.85';/.test(core) && /CANCELAMENTO AUTOMÁTICO DESLIGADO POR PADRÃO/.test(core) && /GM canc1785_on = 1/.test(core), 0);
+  T('documento do C6 não espera ordem de cancelar quando o cancelamento está desligado', core.includes("if (!+GM_getValue('v1780_off', 0) && !+GM_getValue('canc1789_off', 0) && (GM_getValue('canc_fila', []) || []).some("), 0);   /* 17.89: a chave mudou de nome e de sentido */
+  T('a nota da 17.85 continua no arquivo (desde a 17.89 o cancelamento automático é ligado, com conferência na hora)', /const VERSAO(_17_85)? = '17\.85';/.test(core) && /CANCELAMENTO AUTOMÁTICO DESLIGADO POR PADRÃO/.test(core) && /GM canc1789_off = 1 desliga/.test(core), 0);
   console.log(bad + ' errados'); process.exit(bad ? 1 : 0);
 })();
