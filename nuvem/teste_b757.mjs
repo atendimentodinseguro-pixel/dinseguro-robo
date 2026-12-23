@@ -25,5 +25,5 @@ T('radar: averbação não realizada pode cobrar', desbWaPode757(env, refin, [{ 
 T('radar: empréstimo novo em averbação NÃO cobra (regra antiga)', desbWaPode757(env, novo, [{ tx: 'EM AVERBACAO' }], ag) !== '');
 T('radar: refin com ENTRANTE no histórico NÃO cobra', desbWaPode757(env, refin, [{ tx: 'EM AVERBACAO' }, { tx: 'AGUARDA DESBLOQ ENTRANTE' }], ag) !== '');
 T('radar: B757 = 0 volta à regra antiga', desbWaPode757(off, refin, [{ tx: 'EM AVERBACAO' }], ag) !== '');
-T('evoUm e radar usam o B757', /evoFase757\(env, top\.tx, d\);   \/\* B757 \*\//.test(src) && /\(evoFase757\(env, r\.tx, p\) && !\(fase === 'desbloqueio'/.test(src) && /evoFase757\(env, diz9\.tx, p\);/.test(src) && /sit9 = desbWaPode757\(env, \(det && det\.data\) \|\| det \|\| \{\}, R9, ag\);/.test(src));
+T('evoUm e radar usam o B757', /evoFase757\(env, top\.tx, d\)( \|\| evoC6Desb844\(env, top, d, R, ag\)\))?;   \/\* B757 \*\//.test(src) && /\(evoFase757\(env, r\.tx, p\) && !\(fase === 'desbloqueio'/.test(src) && /evoFase757\(env, diz9\.tx, p\);/.test(src) && /sit9 = desbWaPode757\(env, \(det && det\.data\) \|\| det \|\| \{\}, R9, ag\);/.test(src));
 console.log(`B757: ${ok} ok, ${er} erro(s)`); process.exit(er ? 1 : 0);

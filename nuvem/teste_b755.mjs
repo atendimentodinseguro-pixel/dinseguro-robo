@@ -22,7 +22,7 @@ T('AUTORIZADO sozinho não é alternância', flip755(env, [aut], aut) === false)
 T('outro texto não é alternância', flip755(env, [{ t: t0, tx: 'AVERBADO' }, b266], { t: t0, tx: 'AVERBADO' }) === false);
 T('chave desligada: sem alternância', flip755(off, [aut, b266], aut) === false);
 // evoUm: alternância com fase desbloqueio guardada não chama o agente
-T('evoUm usa evoFase755 e para na alternância', /const f = semMarg654\(env, top\.tx\) \? null : evoFase75[57]\(env, top\.tx(, d)?\);(   \/\* B757 \*\/)? if \(f && f\[0\] === 'aprovado' && flip755\(env, R, top\)\) \{ const a755 = await kq\('evo_' \+ id\); if \(\/\^desbloqueio\\\|\/\.test\(a755\)\) return 0; \}/.test(src));
+T('evoUm usa evoFase755 e para na alternância', /const f = semMarg654\(env, top\.tx\) \? null : \(?evoFase75[57]\(env, top\.tx(, d)?\)( \|\| evoC6Desb844\(env, top, d, R, ag\)\))?;(   \/\* B757 \*\/)? if \(f && f\[0\] === 'aprovado' && flip755\(env, R, top\)\) \{ const a755 = await kq\('evo_' \+ id\); if \(\/\^desbloqueio\\\|\/\.test\(a755\)\) return 0; \}/.test(src));
 T('radar confere a situação com evoFase755 e ignora a alternância', /\(evoFase75[57]\(env, r\.tx(, p)?\) && !\(fase === 'desbloqueio' && flip755\(env, R9, r\)\)\)/.test(src) && /: evoFase75[57]\(env, diz9\.tx(, p)?\);   \/\* B755/.test(src));
 T('aviso LIGAR no WhatsApp Web e no Zap a partir do 2º dia', (src.match(/if \(nDias \+ 1 >= 2\) \{ try \{ await ligar755\(env, \{ id: p\.id, fase/g) || []).length === 2 && /canal: 'WhatsApp Web' \}/.test(src) && /canal: 'Zap' \}/.test(src));
 // ligar755: 1 aviso por proposta, chave e texto
