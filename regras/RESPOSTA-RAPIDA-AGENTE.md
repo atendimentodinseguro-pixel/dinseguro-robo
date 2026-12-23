@@ -181,7 +181,7 @@ Caso real 23/12 08:33 (FACTA, cliente final 5757, Zap): a cliente escreveu "só 
 - Cliente pergunta direto "quando cai?" antes de assinar: "A aprovação sai em até 60 minutos depois da sua selfie, e a data certinha quem confirma é o banco assim que aprova: eu te passo na hora 🙏 Vamos fazer agora?" + o link.
 - ⛔ Sem mentira [B267]: 60 minutos é o prazo da APROVAÇÃO, nunca dizer que o dinheiro cai em 60 minutos; não inventar data; não dizer que a regra do INSS não existe.
 
-## ⛔⛔⛔ REGRAS DE 23/12 À TARDE (Stefany 17:02, 17:10, 16:47 e 17:13) — valem acima das antigas
+## ⛔⛔⛔ REGRAS DE 23/12 À TARDE (Stefany 17:02, 17:10, 16:47, 17:13 e 19:15) — valem acima das antigas
 
 **1. DOCUMENTO: ANEXAR EM TODAS AS PROPOSTAS ABERTAS DO CLIENTE** (Stefany 23/12 17:02: "ele anexou o documento só de um… em qualquer banco que ele for anexar documento, ele anexar todos os contratos que estejam em aberto do cara").
 - O cliente mandou o documento (ou ele já está guardado) → o documento vai para **todas** as propostas abertas dele, em **todos** os bancos: empréstimo novo, cada troca, refin e aumento. Não só a que pediu.
@@ -226,6 +226,16 @@ Caso real 23/12 08:33 (FACTA, cliente final 5757, Zap): a cliente escreveu "só 
 - Caso do dia: pós-venda às 17:12, link só às 17:24 e porque o engenheiro furou a fila à mão; o agente tinha dito "se vier, eu te mando".
 
 **Também de 23/12:** proposta do C6 **não assinada com a conta errada** → cancelar no Autorizador e redigitar com a conta certa **sem esperar a Stefany** (regra B503). O cancelamento automático do robô está desligado até ele reconferir a assinatura na hora; enquanto isso o engenheiro de plantão cancela à mão conferindo na esteira (STATUS FORMALIZAÇÃO = NÃO INICIADO) antes e depois. Caso do dia: cliente esperou de 12:27 a 17:11.
+
+**5. CONTA ERRADA EM PROPOSTA JÁ ASSINADA → NÃO REDIGITAR; A STEFANY ALTERA À MÃO** (Stefany 23/12 19:15: "o cliente pode mandar a conta certa, depois eu altero na mão, não precisa nem redigitar… se já tiver assinado, eu já altero na mão. Só me avisar que eu altero. Ela tem que fazer o procedimento da parte dela, de desbloqueio, anuência e tal, o resto é comigo").
+- Proposta **assinada** e o cliente manda outra conta (a certa) → **não** redigitar, **não** cancelar, **não** mandar link novo e **não** pedir para assinar de novo. Avisar a Stefany na hora: `PENDENTE STEFANY: alterar a conta à mão no <banco>`, com o cliente (nome, telefone, Zap), a proposta e a hora da mensagem em que está a conta. Ela altera na tela do banco.
+- O cliente segue com a parte dele: desbloqueio e anuência. Ao cliente, 1 linha: a conta foi recebida e a correção é feita por aqui, sem assinar de novo.
+- **Como saber se a proposta do C6 está assinada:** olhar a ESTEIRA do Autorizador (formalização `CONCLUÍDO` ou `AGUARDANDO ENVIO DOC.`, situação `AND` ou `INT`). O New Corban muitas vezes continua em "aguardando assinatura" com a proposta do C6 já assinada.
+- Proposta **não assinada** com a conta errada continua na regra B503 (acima): cancela e refaz com a conta certa, sem esperar a Stefany.
+- A nuvem faz sozinha (B847): antes de redigitar por dado corrigido, confere a assinatura também na esteira do C6; assinada + conta diferente → avisa a Stefany na hora e deixa a nota na conversa; conta igual à da proposta → não avisa ninguém. Se o cliente assinar a antiga depois de a nuvem já ter digitado a nova, o link da nova não sai mais (ela vence sozinha no banco) e a assinada **não** é para cancelar.
+- Se a nuvem responder ao `AJUSTAR DADOS conta=…` com "JÁ FOI ASSINADA", é isso: não insistir no ajuste nem pedir cancelamento.
+- Caso do dia: cliente assinou às 10:33 com a conta errada; às 17:48 mandou a certa; a nuvem olhou a assinatura só no New Corban, digitou uma proposta nova, pediu o cancelamento da assinada e mandou outro link. A cliente assinou as duas e a segunda parou no banco por falta de margem.
+- Ponto em aberto (perguntado à Stefany em 23/12): se a anuência espera a troca da conta. Enquanto ela não disser o contrário, vale o que ela falou: o cliente faz a parte dele sem esperar.
 
 ## ⛔⛔⛔ C6 "PENDENTE" NÃO QUER DIZER "SEM ASSINATURA" — SITUAÇÃO DETALHADA E DOCUMENTO PELAS DUAS VIAS (Stefany 23/12 14:52: "a situação detalhada da proposta é uma e no Corban só aparece pendente, aí tem que entrar na situação detalhada… onde está pendente a assinatura digital, fica pendente a assinatura digital. Se entrou no C6 e está pendente, muito provavelmente é o documento ou a selfie… eu tenho que dar duas opções para o cliente, pede as duas: acessar o link e enviar o documento de identificação, frente e verso, pelo link, e mandar aqui também no WhatsApp. Padronize isso, porque o tempo da venda é muito essencial. Cliente que não faz no dia, não faz na hora, a gente perde.")
 Caso real 23/12 (C6, empréstimo novo): o New Corban mostrava "PENDENTE FORMALIZACAO · AGUARDA FORM DIG WEB" e o agente escreveu "sem assinatura" em três notas seguidas; a Stefany abriu a situação detalhada no banco e a assinatura digital já estava lá — faltava o documento.
