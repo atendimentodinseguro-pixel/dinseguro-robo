@@ -1,0 +1,26 @@
+[
+[
+"factaSobra: String(env.PORT_FACTA_SO_SOBRA || '1') !== '0',",
+"factaSobra: String(env.PORT_FACTA_SO_SOBRA || '1') !== '0', facta841: String(env.B841 || '1') !== '0', facta841Todos: String(env.B841_TODOS || '0') === '1', facta841Max: Math.max(1, Math.min(4, +env.B841_MAX || 2)), facta841Seg: Math.max(5, Math.min(40, +env.B841_SEG || 25)),   /* B841 */"
+],
+[
+"let NC2; for (const c0 of (f.contratos || [])) { const c = Object.assign({}, c0);",
+"let NC2; const C841 = []; for (const c0 of (f.contratos || [])) { const c = Object.assign({}, c0);"
+],
+[
+"if (p.troco > 0) R.contratos.push(p); else R.avisos.push('contrato ' + c.contrato + ' (' + (c.bancoNome || c.banco) + '): ' + (Object.entries(p.recusas).map(([b9, m9]) => (b9 === 'QUALIBANK' ? 'Quali' : b9) + ': ' + m9).join(' / ') || 'não cabe')); }",
+"if (p.troco > 0) R.contratos.push(p); else { const av841 = 'contrato ' + c.contrato + ' (' + (c.bancoNome || c.banco) + '): ' + (Object.entries(p.recusas).map(([b9, m9]) => (b9 === 'QUALIBANK' ? 'Quali' : b9) + ': ' + m9).join(' / ') || 'não cabe'); R.avisos.push(av841); if (!neg && !p.recusas.FACTA) C841.push({ c, av: av841 }); } }"
+],
+[
+"  // C6 aceita no máximo 2 propostas abertas por CPF (a 3ª é cancelada): com refin no C6, a portabilidade não vai para o C6 (regra 13, oferta completa)\n",
+"  /* B841 (Stefany 23/12 16:45 '3 sim'): contrato pequeno (saldo abaixo de R$ 2.000) que a conta rápida deixa sem banco e que a FACTA não recusa pela regra → simula NA FACTA de verdade, só na oferta ao cliente (opts.facta841). B841 = 0 desliga; B841_TODOS = 1 estende a todo contrato sem banco */\n  if (opts.facta841 && D.facta841 && D.facta === true && C841.length) { try { const B8 = PORT_BANCOS.FACTA, rg8 = portRg(RG, 'FACTA'); const seg8 = +D.facta841Seg > 0 ? +D.facta841Seg : 25;\n      const lim8 = C841.filter(x => D.facta841Todos || (+x.c.quitacao > 0 && +x.c.quitacao < 2000)).sort((a, b) => (+b.c.parcela || 0) - (+a.c.parcela || 0)).slice(0, +D.facta841Max > 0 ? +D.facta841Max : 2);\n      const um8 = x => Promise.race([Promise.resolve().then(() => (opts.factaSim841 || portFacta)(D, B8, F, [x.c], com, rg8, {})), new Promise(r9 => setTimeout(() => r9({ ofertas: [], recusa: 'a FACTA não respondeu em ' + seg8 + ' s' }), seg8 * 1000))]).catch(e => ({ ofertas: [], recusa: 'erro na simulação: ' + String((e && e.message) || e).slice(0, 60) }));\n      const rs8 = await Promise.all(lim8.map(um8)); let n8 = 0;\n      rs8.forEach((x9, i) => { const c = lim8[i].c, av = lim8[i].av; const o = ((x9 && x9.ofertas) || []).filter(o9 => o9 && +o9.troco > 0 && !(+o9.parcela > +c.parcela + 0.011)).sort((a, b) => (+b.troco || 0) - (+a.troco || 0))[0]; const ia = R.avisos.indexOf(av);\n        if (o) { const pn = portN2(+o.parcela > 0 ? +o.parcela : c.parcela); R.contratos.push(Object.assign({ contrato: String(c.contrato), bancos: { FACTA: { troco: portN2(o.troco), taxa: o.taxa != null ? portN2(o.taxa) : null } }, recusas: {}, troco: portN2(o.troco), banco: c.banco, bancoNome: c.bancoNome, parcela: pn, facta841: 1 }, +c.parcela > pn + 0.005 ? { parcOrig: portN2(c.parcela) } : {})); if (ia >= 0) R.avisos.splice(ia, 1); n8++; }\n        else if (ia >= 0) R.avisos[ia] = av + ' / FACTA (simulada no banco, B841): ' + String((x9 && x9.recusa) || 'sem oferta').slice(0, 80); });\n      if (lim8.length) { R.facta841 = n8; try { await D.log('PORT …' + R.cpfFim + ': B841 simulou na FACTA ' + lim8.length + ' contrato(s) pequeno(s) que a conta rápida deixava sem banco → ' + n8 + ' com oferta'); } catch (e) {} } } catch (e) {} }\n  // C6 aceita no máximo 2 propostas abertas por CPF (a 3ª é cancelada): com refin no C6, a portabilidade não vai para o C6 (regra 13, oferta completa)\n"
+],
+[
+"ng8, { fone: String(P.fEnvio || P.fone || '') }));",
+"ng8, { fone: String(P.fEnvio || P.fone || ''), facta841: 1 }));"
+],
+[
+"const pv = await portPrevia(portDeps(env), o.cpf, { f: f2, fone: o.fone });",
+"const pv = await portPrevia(portDeps(env), o.cpf, { f: f2, fone: o.fone, facta841: 1 });"
+]
+]
