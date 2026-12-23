@@ -1,0 +1,14 @@
+[
+ [
+  "const sid = zrSidDe(j.c); if (!sid) return { ok: false, http: 0, txt: 'conversa sem departamento', fechada: 1 };",
+  "const sid = zrSidDe(j.c); if (!sid) { try { await log(env, 'erro', String(f).slice(-4) + ' SID_RESP: conversa sem departamento; campos que vieram: ' + Object.keys(j.c || {}).join(',').slice(0, 300)); } catch (e) {} return { ok: false, http: 0, txt: 'conversa sem departamento', fechada: 1 }; }"
+ ],
+ [
+  "await zrEnvia(env, cX.sessionId || cX.departamento || cX.departmentId || cX.sid, f9, txX)",
+  "await zrEnvia(env, zrSidDe(cX), f9, txX)"
+ ],
+ [
+  "const sid = cz.sessionId || cz.departamento || cz.departmentId || cz.sid; const r = await zrEnvia(env, sid, f9, (!rep",
+  "const sid = zrSidDe(cz); const r = await zrEnvia(env, sid, f9, (!rep"
+ ]
+]
