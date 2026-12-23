@@ -6,6 +6,11 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 23/12 09:15 — conta 1: B814 NO AR (Stefany 09:08 e 09:13 "sim")
+- Troca de portabilidade parada no desbloqueio ou na anuência: dias úteis 9h–19h, de 20 em 20 min, rodízio de 15 trocas/refins da port em andamento (New Corban, observações). Fase há 2+ dias úteis → aviso diário à Stefany (cobrar o banco se o cliente já fez; ligar se não fez); anuência vencendo hoje/amanhã → "LIGAR HOJE". 1 aviso por cliente por dia. Chave B814 = 0 desliga.
+- Obs.: o número B813 já era de outro chat (vídeo do aprovado <90 dias); este ficou B814. Teste nuvem/teste_b814.mjs 19·0.
+- Publicação: run 51329585502 → "publicado: 2 trecho(s) · ar igual ao enviado: true · configurações iguais: true".
+
 ## 23/12 08:16 — conta 1: B812 NO AR (Stefany 08:08 "pode montar e publicar")
 - Caso real de 23/12 (sem dados aqui): FullConsig 1 contrato e margem; Multicorban 3 contratos e margem zerada; a nuvem ofereceu e digitou empréstimo novo na FACTA, e a própria FACTA tinha contrato do CPF (cedido).
 - Regra dela: quantidade de contratos e margem diferentes entre os dois → só o EXTRATO DE EMPRÉSTIMO confirma; o agente pede o extrato e segue com aumento/troca/refin; não oferecer empréstimo novo que provavelmente não existe; contrato em banco nosso (FACTA) a nuvem confere sozinha.
