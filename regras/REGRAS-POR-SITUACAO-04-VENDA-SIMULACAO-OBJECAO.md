@@ -278,4 +278,4 @@ Caso real 22/12 (FACTA, cliente final 5757): link de valor errado → a nuvem ma
 - Depois que ele ASSINA o primeiro: parabenizar curto, mostrar o que ainda está liberado e quanto (sempre "a partir de"), gerar valor (nas trocas a parcela continua a mesma; o aumento usa o espaço novo do benefício; mesmo atendimento, nada adiantado), urgência (oferta dos bancos de hoje) e pedir o SIM direto.
 - Um "não" não é definitivo: tentar de novo com outro argumento. Até 3 tentativas, uma por dia, das 9h às 20h, com a janela do Zap aberta. Recusa firme 2 vezes na conversa → agradecer e parar.
 - Caso que gerou a regra (22/12): cliente do Zap assinou as 2 trocas e não fez o aumento.
-- Na nuvem: B788 (chave B788).
+- Na nuvem: B797 (chave B797).
