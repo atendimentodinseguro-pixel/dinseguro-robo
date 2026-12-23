@@ -25,7 +25,7 @@ T('C0 o pedido "conta=<banco agência conta>" é lido', !!conta && String(conta.
   T('A2 conta do cliente guardada e forçada (vale mais que a do sistema)', P && P.contaCli && P.contaCli.forca === 1 && String(P.contaCli.agencia) === '3576', P && P.contaCli);
   T('A3 a conta forçada é a que vai para a digitação', (() => { const u = W.f2ContaUso(Object.assign({}, P, { conta: { banco: '104', agencia: '0001', conta: '999990', completa: 1, corrente: 1 } }), 1); return u && u.ag && String(u.ct + u.dv) === '0001234567' && u.tipo === 'CC'; })(), W.f2ContaUso(P, 1));
   T('A4 job novo esperando o cancelamento das 4 do C6, sem voltar para a conta do sistema', j.estado === 'pede_conta' && j.retrySis === 1 && (j.espCanc802 || []).length === 4 && j.semC6 === 0 && j.refaz === 1 && (j.so || []).length === 2, j);
-  T('A5 a ordem de cancelar no Autorizador vai como tarefa de tela (f2Tela), com as propostas do C6', /if \(c6\.length\) await f2Tela\(env, P, 'CANCELAR AGORA no Autorizador do C6/.test(SRC));
+  T('A5 a ordem de cancelar no Autorizador vai como tarefa de tela (f2Tela), com as propostas do C6', /if \(c6\.length(?: && !robo809)?\) await f2Tela\(env, P, 'CANCELAR AGORA no Autorizador do C6/.test(SRC));
   // motor: ainda não canceladas → continua esperando, não digita
   let dig = 0; const D = { agora: () => Date.now(), jobPoe: async x => poe('portjob:' + CPF, x), log: async () => {}, avisa: async () => {}, contaSis: true, contaCli: async () => P.contaCli, canc802: async (c, nums) => nums.filter(n => n !== 'x') };
   const jj = JSON.parse(kv('portjob:' + CPF)); await W.portJobs(D, [jj]); T('A6 antigas ainda abertas → não digita', jj.estado === 'pede_conta' && (jj.espCanc802 || []).length === 4, jj.estado);
