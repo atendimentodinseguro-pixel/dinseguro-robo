@@ -1856,7 +1856,7 @@ async function f2Digita(env, P, tipo) { P.tipo = tipo; delete P.tEnv; const para
     try { const res = await f2NcSimula(env, P); of = f2Escolhe(res.simulations, P.banco, inval, P.car); if (of) break; falha = P.banco + (P.car ? ' sem tabela COM CARÊNCIA pela API: ' : ' sem oferta pela API: ') + String((res.simulations || []).map(s => s && s.rejection_reason).filter(Boolean)[0] || res.message || 'nenhuma tabela liberada que sirva').slice(0, 120); }
     catch (e) { falha = 'simulação no New Corban não deu: ' + String((e && e.message) || e).slice(0, 120); }
     if (F2_SEMM_BCO.test(falha) && String(env.F2_SEMM_EXTR || '1') !== '0') { P.semMargBco = { b: P.banco, t: Date.now(), m: falha.slice(0, 120) }; break; }   /* banco respondeu SEM MARGEM → não tenta o banco seguinte: pede o extrato de empréstimo (f2Gente) */
-    bco = !libera ? '' : f2Prox(feitos, inval, !!(f2Np(falha) || P.npFeito), +P.idade || 0); }   /* INV_IDADE (engenheiro 23/12, falha 3894, final 4985, invalidez 51 anos): sem a idade a regra da invalidez (B442: FACTA só com 60+) não valia aqui; o C6 não simulou, foi para a FACTA e ela cancelou a proposta já assinada */
+    bco = !libera ? '' : f2Prox(feitos, inval, !!(f2Np(falha) || P.npFeito)); }
   P.tent = feitos.slice();
   if (!of && f2Np(falha) && f2NpSemBanco(P) && await f2NpCliente(env, P, true)) return true;
   if (!of) return para(oque + ' → ' + falha + (P.trocou ? ' · antes: ' + P.trocou : '') + (f2Np(falha) && inval ? ' · Não Perturbe com invalidez (' + (P.idade || '?') + ' anos): ' + ((+P.idade || 0) >= 60 ? 'fazer em outro banco (Daycoval / Qualibank)' : 'avisar o cliente do Não Perturbe, etiqueta e encerrar') : ''));
