@@ -6,6 +6,15 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 23/12 18:25 — plantão do engenheiro (rodada agendada das 17:53): B845 NO AR
+
+- **B845 (18:10, "ar igual ao enviado: true")** — conserto de defeito, só na hora do aviso interno do documento (nada vai a cliente). Nasceu B844 e foi renumerado: outro chat publicou um B844 durante o teste.
+- **Como era:** na 1ª falha do robô ao anexar documento a nuvem já avisava a Stefany ("Anexar na tela do banco") e, 10 min depois, mandava o robô de novo sozinha. Em 23/12 (17:06–17:56) 4 falhas de TELA do robô do Quali ("a tela aberta não é a do contrato"): 2 viraram aviso e foram anexadas sozinhas 14 min depois; outra ordem, na fila atrás de duas conferências, virou "o robô não fez em 8 min (aba do Quali fechada ou parada)" com a aba respondendo.
+- **Agora:** (1) Quali, 1ª falha por estado da tela (contrato errado na tela, tela carregando, aviso de versão nova): o aviso espera a nova tentativa dos 10 min. Deu certo → ninguém é avisado. Falhou de novo → aviso e agente, como sempre. Nunca segura mais de 25 min. C6 e outros motivos: nada muda. (2) Ordem sem resposta em 8 min, com a aba daquele banco tendo respondido outra ordem nos últimos 8 min (marca `doc845_<banco>` no kv do D1): espera até 20 min sem contar como falha.
+- Chaves `B845` (0 desliga) e `B845_N` (quantas falhas segura; padrão 1). Contadores `b845_segurou`, `b845_poupou`, `b845_fila`. teste_b845 39·0 (14 defeitos plantados, todos pegos); suíte igual antes e depois (as mesmas 10 já falhavam).
+- **Visto no ar:** a marca `doc845_Quali` gravada às 18:10:30 pela resposta do robô. **Ainda NÃO visto com cliente real:** o aviso guardado e a espera na fila.
+- **Aba do Quali (não resolvido daqui, precisa da tela):** desde 17:50 nenhuma ordem do Quali passou ("tela: contrato aberto", 1 conferência + 2 anexos da mesma proposta de aumento). O engenheiro da nuvem publicou o robô 17.86 (recarrega a aba antes da nova tentativa) e pediu o F5 na aba do Quali. Falta o robô dizer o nº que o PAINEL aberto mostra (o diagnóstico do 17.83 mostra os da lista).
+
 ## 23/12 18:10 — chat da auditoria (conta 1): B839, B841, B842, B843 e B844 NO AR; ACHADO: o worker.js do repositório estava sem B721–B729
 
 **LEIA ISTO ANTES DE GERAR QUALQUER TRECHO.** A publicação da B842 falhou às 17:33 ("trecho 3: aparece 0 vez(es) no ar") porque o `nuvem/worker.js` do repositório NÃO tinha as publicações **B721 a B729** (21/12, 09:30–14:02): elas foram ao ar só com o arquivo de trechos e nunca entraram no arquivo. Apliquei as nove no arquivo (commit `da3736d`, 28 trechos; o 7º da B723 já estava). Não publica nada, só iguala o arquivo ao ar.
