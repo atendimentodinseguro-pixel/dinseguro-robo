@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 const nomes = ['log', 'nvConv', 'zrAchaContato', 'zrGet', 'kvGet1438', 'kvPut1438'];
 const src = fs.readFileSync(new URL('./worker.js', import.meta.url).pathname, 'utf8').replace('export default {', 'const WORKER8 = {') +
-  '\nexport { anu800Cura, anu800Dados, anu800Meta, anu800Grava, anuncioAcha, ZR_AN_800, JOBF };\nexport function __stub(n, f) { switch (n) {' + nomes.map(n => `case '${n}': ${n} = f; break;`).join(' ') + '} }\n';
+  '\nexport { anu800Cura, anu800Um, anu800Dados, anu800Meta, anu800Grava, anuncioAcha, ZR_AN_800, JOBF };\nexport function __stub(n, f) { switch (n) {' + nomes.map(n => `case '${n}': ${n} = f; break;`).join(' ') + '} }\n';
 const tmp = new URL('./.tmp_b800.mjs', import.meta.url).pathname; fs.writeFileSync(tmp, src); const W = await import(tmp); fs.unlinkSync(tmp);
 let ok = 0, er = 0; const T = (n, c, x) => { if (c) ok++; else { er++; console.log('ERRO:', n, x !== undefined ? JSON.stringify(x) : ''); } };
 let AN = [], KV = {}, KV2 = {}, LOGS = [], CONT = {}, PUTS = [], META = {}, METAN = 0, PUT400 = false;
@@ -11,7 +11,7 @@ const DB = { prepare(sql) { let b = []; const o = {
   bind(...a) { b = a; return o; },
   async all() { if (/FROM anuncio a LEFT JOIN kv k ON k.k = 'anu800_'/.test(sql)) { const [desde, ate, esp, esp6, lote] = b; const r = AN.filter(a => a.t > desde && a.t < ate).filter(a => { const k = KV['anu800_' + a.fone]; if (!k) return true; const j = JSON.parse(k.v); return (j.ok == null && (j.n || 0) < 12 && (j.t || 0) < esp) || (j.ok === 1 && j.meta === 0 && (j.nm || 0) < 6 && (j.t || 0) < esp6); }).sort((x, y) => y.t - x.t).slice(0, lote).map(a => ({ fone: a.fone, t: a.t, v: a.v, kv: KV['anu800_' + a.fone] ? KV['anu800_' + a.fone].v : null })); return { results: r }; } return { results: [] }; },
   async run() { if (/INSERT OR REPLACE INTO kv/.test(sql)) KV[b[0]] = { v: b[1], exp: b[2] }; return { meta: { changes: 1 } }; },
-  async first() { return null; } }; return o; } };
+  async first() { if (/SELECT v FROM kv WHERE k = \?1/.test(sql) && KV[b[0]]) return { v: KV[b[0]].v }; return null; } }; return o; } };
 const env = { DB, ZR_API_KEY: 'x', META_CAPI_TOKEN: 'tk' };
 W.__stub('log', async (e, k, t) => { LOGS.push(k + ': ' + t); });
 W.__stub('kvGet1438', async (e, k) => KV2[k] || null); W.__stub('kvPut1438', async (e, k, v) => { KV2[k] = v; });
@@ -78,4 +78,12 @@ T('job registrado', typeof W.JOBF.anu800Cura === 'function');
 // 9) falha 12 vezes → 1 linha de erro
 LOGS = []; for (let i = 0; i < 14; i++) { const k = KV['anu800_5531900000004']; if (k) { const j = JSON.parse(k.v); j.t = ag - 21 * 60000; k.v = JSON.stringify(j); } await W.anu800Cura(env); }
 T('12 falhas → para e loga 1x', JSON.parse(KV['anu800_5531900000004'].v).n === 12 && LOGS.filter(l => /0004 B800: os dados do anúncio NÃO entraram/.test(l)).length === 1, LOGS);
+
+// 10) B806: id do contato guardado → acha cliente com conversa FECHADA; e anu800Um direto (chegada)
+T('B806: guardou o id do contato achado', KV['zrcid_5531900000001'] && KV['zrcid_5531900000001'].v === 'a'.repeat(24));
+CONT['5531900000009'] = { id: 'd'.repeat(24), conv: 0, af: {} }; const achaOrig = CONT['5531900000009']; delete CONT['5531900000009'];
+CONT['x9'] = achaOrig; KV['zrcid_5531900000009'] = { v: 'd'.repeat(24), exp: 0 };   // busca por telefone não acha (chave x9), mas o id está guardado
+const u = await W.anu800Um(env, '5531900000009', A, ag, {});
+T('B806: conversa fechada achada pelo id guardado', u.ok && CONT['x9'].af[F.canal] === 'Instagram' && JSON.parse(KV['anu800_5531900000009'].v).ok === 1, u);
+const u2 = await W.anu800Um(Object.assign({}, env, { B806: '0' }), '5531900000009', A, ag, {}); T('B806=0: não usa o id guardado', !u2.ok && u2.r === 'sem contato', u2);
 console.log('teste_b800', ok, '·', er); process.exit(er ? 1 : 0);
