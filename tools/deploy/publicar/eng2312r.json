@@ -1,0 +1,14 @@
+[
+ [
+  "async function b829Ve(env, fone, conv, msgs, ag, visto) {",
+  "/* B829_FP (engenheiro 23/12, falhas 3915 e 3916, finais 2672 e 6514: alarmes falsos da B829): (a) \"não precisa abrir o link DE NOVO\" para quem já concluiu não é mandar não abrir o link; (b) nota \"sem contorno\" de quem PEDIU O CANCELAMENTO e está com a 00 K (B773) não é desistência do agente. O resto do texto continua lido. B829_FP = 0 desliga */\nfunction b829Fp(env, tx, nota) { if (String(env.B829_FP || '1') === '0') return tx; const n = b829N(tx); if (nota) return /\\b00 k\\b/.test(n) && /\\b(pediu|pede|pedindo|quer|quero)( de novo)?( o| para| pra)? cancela(r|mento)\\b/.test(n) ? n.replace(/\\bsem contorno\\b/g, ' ') : tx; return /\\b(sucesso|sua parte (ja )?esta feita|(ja|voce) (assinou|concluiu|confirmou))\\b/.test(n) && !/\\bnao (assinou|concluiu|confirmou)\\b/.test(n) ? n.replace(/\\bnao precisa (abrir|clicar)( n?o| nesse| esse| este| neste)? link (de novo|novamente|outra vez)\\b/g, ' ') : tx; }\nasync function b829Ve(env, fone, conv, msgs, ag, visto) {"
+ ],
+ [
+  "const h = desac829(tx, 1); if (h) hits",
+  "const h = desac829(b829Fp(env, tx, 1), 1); if (h) hits"
+ ],
+ [
+  "const h = desac829(tx, 0); if (h) hits",
+  "const h = desac829(b829Fp(env, tx, 0), 0); if (h) hits"
+ ]
+]
