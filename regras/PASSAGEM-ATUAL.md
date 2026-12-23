@@ -6,6 +6,13 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 23/12 08:16 — conta 1: B812 NO AR (Stefany 08:08 "pode montar e publicar")
+- Caso real de 23/12 (sem dados aqui): FullConsig 1 contrato e margem; Multicorban 3 contratos e margem zerada; a nuvem ofereceu e digitou empréstimo novo na FACTA, e a própria FACTA tinha contrato do CPF (cedido).
+- Regra dela: quantidade de contratos e margem diferentes entre os dois → só o EXTRATO DE EMPRÉSTIMO confirma; o agente pede o extrato e segue com aumento/troca/refin; não oferecer empréstimo novo que provavelmente não existe; contrato em banco nosso (FACTA) a nuvem confere sozinha.
+- O que mudou: (1) MC_MARGEM liga para todos (antes só número de teste sem a variável); (2) F2: Multicorban com contrato e margem que não dá empréstimo novo, FullConsig dava → sem simulação, agente com "MARGEM NÃO CONFIRMADA (B812)"; (3) f2Digita: antes de digitar empréstimo novo confere o Multicorban de novo (extrato lido → não confere); (4) nos dois, descoberta do refin na FACTA (contrato listado, até cedido = margem ocupada). Multicorban fora → segue como antes. Sem contrato e zerado = erro conhecido (MC_ZERO_ERRO) → segue o FullConsig.
+- Chaves: B812 = 0 desliga tudo · B812_FACTA = 0 só a consulta da FACTA · MC_MARGEM = 0 desliga a comparação. Teste nuvem/teste_b812.mjs 15·0; os outros testes iguais a antes.
+- Publicação: run 51318666424 → "publicado: 5 trecho(s) · ar igual ao enviado: true · configurações iguais: true".
+
 ## 22/12 14:40 — B768: exportação do histórico do Botmaker (evidências), só leitura (conta 1, chat da extração)
 - Pedido da Stefany (22/12 11:40 'resolva agora'; 14:21 'baixa na api da botmaker e bem rapido e depois converte em pdf', em resposta ao pedido de OK para publicar): baixar as conversas do Botmaker de 02/12 em diante. O histórico até 02/12 (51.373 conversas) já está montado na pasta LOTE BOTMAKER do computador do atendimento.
 - Por que precisou da nuvem: desde o robô 17.45 o robô não roda mais no Botmaker e a leitura da API pelo navegador (`dinsBmGet`) deixou de existir; só a nuvem tem a chave.
