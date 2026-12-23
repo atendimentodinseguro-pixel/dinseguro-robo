@@ -1,0 +1,14 @@
+[
+[
+"let falha = ''; P.banco = P.banco || 'FACTA'; const feitos = [].concat(P.tent || []).filter(b => b !== P.banco);",
+"let falha = '', nf826 = ''; P.banco = P.banco || 'FACTA'; const feitos = [].concat(P.tent || []).filter(b => b !== P.banco);"
+],
+[
+"    bco = !libera ? '' : f2Prox(feitos, inval, !!(f2Np(falha) || P.npFeito)); }",
+"    { const np826 = !!(f2Np(falha) || P.npFeito), v826 = f2Prox(feitos, inval, np826), on826 = String(env.B826 || '1') !== '0'; bco = !libera ? '' : (on826 ? f2Prox(feitos, inval, np826, +P.idade || 0) : v826); if (libera && on826 && bco !== v826) { nf826 = ' · invalidez com ' + (+P.idade || 0) + ' anos: a FACTA só faz invalidez com 60 anos ou mais — NÃO digitar na FACTA (B826)'; try { await cntMais(env, 'b826_semfacta'); } catch (e826) {} try { await f2Log(env, P, 'B826: invalidez com ' + (+P.idade || 0) + ' anos → ' + feitos[feitos.length - 1] + ' não deu oferta e a FACTA não entra (só com 60 anos ou mais)' + (bco ? ' → ' + bco : ' → devolvo ao agente')); } catch (e826) {} } } }   /* B826 (plantão 23/12, cliente de invalidez com 51 anos digitado na FACTA depois de o C6 não dar oferta; assinou e a FACTA cancelou): a digitação passa a idade para a regra do próximo banco, como os outros caminhos já faziam. B826 = 0 volta ao de antes */"
+],
+[
+"  if (!of) return para(oque + ' → ' + falha + (P.trocou ? ' · antes: ' + P.trocou : '') + (f2Np(falha) && inval ?",
+"  if (!of) return para(oque + ' → ' + falha + nf826 + (P.trocou ? ' · antes: ' + P.trocou : '') + (f2Np(falha) && inval ?"
+]
+]
