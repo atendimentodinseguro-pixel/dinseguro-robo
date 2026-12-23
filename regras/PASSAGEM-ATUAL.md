@@ -6,7 +6,7 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
-## 23/12 18:25 — plantão do engenheiro (rodada agendada das 17:53): B845 NO AR
+## 23/12 18:15 — plantão do engenheiro (rodada agendada das 17:53): B845 NO AR
 
 - **B845 (18:10, "ar igual ao enviado: true")** — conserto de defeito, só na hora do aviso interno do documento (nada vai a cliente). Nasceu B844 e foi renumerado: outro chat publicou um B844 durante o teste.
 - **Como era:** na 1ª falha do robô ao anexar documento a nuvem já avisava a Stefany ("Anexar na tela do banco") e, 10 min depois, mandava o robô de novo sozinha. Em 23/12 (17:06–17:56) 4 falhas de TELA do robô do Quali ("a tela aberta não é a do contrato"): 2 viraram aviso e foram anexadas sozinhas 14 min depois; outra ordem, na fila atrás de duas conferências, virou "o robô não fez em 8 min (aba do Quali fechada ou parada)" com a aba respondendo.
