@@ -6,6 +6,29 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 23/12 13:10 — chat da auditoria (conta 1): B819, B820, B822, B823, B824 e B825 NO AR; B821 e o robô 17.85 PRONTOS, esperando o sim
+
+**Publicado depois das 10:55 (todos com "ar igual ao enviado: true"):**
+- **B819** — radar diário do desbloqueio e da anuência: no máximo 12 leituras de detalhe no New Corban por volta; leitura que falha marca só 20 min; "janela aberta" marca só 2 h. Chave `B819`. Visto com cliente real (20 cobranças no dia).
+- **B820 (11:50)** — política de avisos da Stefany (aprovada 10:12): na hora só os títulos urgentes; o resto num "Resumo da hora"; sem rodapé de cliente; documento: um aviso por proposta. Chave `B820`. Visto: 1º resumo às 12:06.
+- **B822 (11:58)** — limite de requisições do New Corban: depois de um 429 a nuvem para as LEITURAS pelo tempo que o New Corban pediu (3–30 s); o vigia do vídeo guarda a posição e continua na volta seguinte. Chave `B822`. Visto (em 18 min: 8 limites, 277 leituras poupadas).
+- **B823 (12:22)** — complemento: trabalho com cliente esperando (pedido do agente, link, troca, digitação) ESPERA a pausa do B822 em vez de falhar. Chave `B823`. Ainda NÃO visto o caminho da espera.
+- **B824 (12:32)** — conta igual não é conta errada: a troca (B802) só cancela e refaz quando a conta informada é DIFERENTE da que está nas propostas (lida no New Corban); sem leitura não cancela; a assinatura é conferida numa leitura que tem de dar certo; empréstimo novo com a mesma conta não redigita. Chave `B824`. Ainda NÃO visto com cliente real. Origem: às 11:42 o B802 criou ordem de cancelar 2 propostas do C6 cuja conta era a mesma; nada foi cancelado e as ordens foram anuladas à mão.
+- **B825 (12:57)** — extrato novo no meio do atendimento: (1) avisa a troca que esperava por ele (digita no próximo minuto, sem os 30 min); (2) refaz o aumento que ficou de fora por falta da base de cálculo (B764) → agenda do aumento → oferta padrão no minuto seguinte, com nota ao agente; (3) o pedido OFERTA AUMENTO do agente leva a base e a margem do extrato (antes ia zero: pensão no mínimo nunca passava). Sem texto novo para cliente. Chaves `B825`, `B825_PORT`, `B825_AUM`, `B825_MARG`. Visto com cliente real: o item 3 (oferta saiu às 12:59 para uma pensão no mínimo). Ainda NÃO visto: os itens 1 e 2 (o gancho automático) e a oferta pelo relógio.
+
+**Pronto na cópia local deste chat, NÃO publicado (falta o sim da Stefany):**
+- **B821** (`gera_b821.py`, `teste_b821.mjs` 28·0): recusa do banco só por DUPLICIDADE ("propostas em andamento") não conta na trava dos 30 dias quando não há outra proposta nossa aberta naquele banco. Mexe em digitação → precisa do sim.
+- **Robô 17.85** (`dinseguro-core.js` + `testes/teste_robo_1785.cjs`) e o script `dinseguro-c6-avisos.user.js`: C6 sem a caixa de aviso que congela a aba, cancelamento sem colisão de nome, silêncio de 47 min depois de abrir a DOCUMENTAÇÃO. O envio foi BARRADO pelo modo automático: só com o sim explícito dela. Antes de ir ao ar, a ordem de cancelar tem de ser reconferida (assinatura e validade) na hora de executar.
+
+**Achados que ficam:**
+- C6: "ANÁLISE DOCUMENTAL" é estado normal antes do link (pode levar 20 min); REPROVADA com "Existem propostas em andamento…" é recusa por duplicidade; abrir a DOCUMENTAÇÃO prende o registro ~43 min e o aviso nativo congela a aba até alguém apertar OK.
+- Robô 17.84: a rotina de cancelamento do C6 não passa do passo "número" (colisão de nome com a fila) → hoje o cancelamento é à mão.
+- Daycoval: "Dados já incluído" ao incluir a conta deveria valer como sucesso (o robô trata como erro).
+- Pensão no salário mínimo SEM troca nem outra oferta (sem margem puro): a consulta manda o "sem margem" de sempre e não pede o extrato; o aumento só volta se o cliente mandar o extrato e houver memória do atendimento. Proposta feita à Stefany (texto novo pedindo o extrato para calcular o aumento): esperando o sim.
+- Nota com `PEDIDO À NUVEM: …` só é executada até 20 min depois da última chamada do agente naquela conversa (tabela `ag`); fora disso, chamar o agente pela fila.
+
+**Em aberto (além da lista de 10:55):** chamado da manhã pelo WhatsApp Web para quem está com a janela do Zap fechada (pergunta feita às 11:47); quadro único "assinou e está sem documento"; contagem de quem mais consome o New Corban.
+
 ## 23/12 10:55 — chat da auditoria (conta 1): B816, B817 e B818 NO AR; plantão do engenheiro agendado; erro da repescagem e o que ele ensinou
 
 **Publicado (todos com "ar igual ao enviado: true"):**
@@ -25,7 +48,7 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 **Ainda NÃO visto com cliente real:** B818 itens 1, 2 e 3 (não houve nova falha de leitura nem esteira divergente desde a publicação); o item 4 foi visto (2 mensagens pelo WhatsApp Web com identificador novo).
 
 **Em aberto (por ordem):**
-1. Política de avisos aprovada pela Stefany (23/12 10:12, item 5): aviso na hora só para análise Corban do C6, master da FACTA, proposta paga e cliente pedindo atendente; o resto num resumo por hora; sem repetir o mesmo aviso; sem o rodapé de cliente nos avisos dela. NÃO construído.
+1. Política de avisos aprovada pela Stefany (23/12 10:12, item 5): aviso na hora só para análise Corban do C6, master da FACTA, proposta paga e cliente pedindo atendente; o resto num resumo por hora; sem repetir o mesmo aviso; sem o rodapé de cliente nos avisos dela. FEITO às 11:50 (B820, ver a seção de 13:10).
 2. Resposta do cliente no WhatsApp Web não é lida por ninguém automático (a nuvem só lê o Zap).
 3. Robô: C6 (caixa de aviso congela a aba; reabre a DOCUMENTAÇÃO em laço; não confere o efeito do Aprova; sessão cai de hora em hora), Quali (ordens seguidas), Daycoval (conta provisória; recarga depois de erro).
 4. Quadro único "assinou e está sem documento / sem selfie".
