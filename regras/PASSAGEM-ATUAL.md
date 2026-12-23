@@ -6,6 +6,16 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 23/12 19:25 — plantão do engenheiro (rodada agendada das 18:53): ROBÔ 17.88 NO AR — aba do Quali presa se recarrega sozinha
+
+- **Robô 17.88 (19:03, commit 03cb0e9)** — conserto de defeito, só no robô; nada na nuvem, nada a cliente.
+- **Como era:** das 17:50 às 19:13 nenhuma ordem de documento do Quali passou ('a tela aberta não é a do contrato', 13 seguidas). A lista na tela da aba era a mesma havia mais de 1 h → a aba nunca foi recarregada e as versões 17.86 (recarregar) e 17.87 (pista) não entraram nela: o atualizador da aba do Quali só recarrega sem documento na fila e sem 'Painel de Controle' na tela, e as duas condições eram permanentes.
+- **Agora:** a central, com 2 respostas seguidas de tela presa (25 min), põe um pedido de recarga na fila da IN100. A aba antiga obedece essa fila saindo para /inss-balances antes de ler o item → a página carrega de novo, já na versão nova; o item nasce vencido e some sem consultar IN100. Aba já na versão nova: tira o item e recarrega (espera 2 min se alguém está mexendo). Limites: 1 pedido a cada 30 min, 8 por dia. Chave: GM `v1788_off = 1`.
+- **Testes:** teste_robo_1788 32·0 (20 defeitos plantados, todos pegos); testes do robô iguais à base (os mesmos 5 já falhavam).
+- **Visto no ar:** 19:14:55 e 19:18:24 o robô anexou duas propostas paradas desde a manhã e o banco parou de pedir. **Não provado:** se quem destravou foi o pedido da 17.88 ou um F5 à mão (o diário do robô não chega à nuvem).
+- **Ainda aberto:** por que a tela do Quali ficou presa às 17:44–17:50 (não vista na tela). Se voltar: o erro agora traz a pista da 17.87 (antes / lista / menu / sep) e a aba se recarrega sozinha (17.86 + 17.88).
+- **Aprendido:** conserto que depende de a aba pegar versão nova não cura aba presa. Para a aba do Quali, a fila da IN100 é o único caminho que a versão antiga obedece com navegação.
+
 ## 23/12 18:20 — chat da auditoria (conta 1): B846 NO AR (recado contra golpe); B843 e B844 vistos com cliente real
 
 - **B846 (18:15, "ar igual ao enviado: true")** — recado contra golpe no pós-venda (Stefany 16:47, texto aprovado 16:53). Marcado quando a avaliação (/102 + /103) sai pela nuvem, pelo pedido AVALIACAO do agente ou quando a nuvem vê que ela já está na conversa; sai 30 min depois (GOLPE_MIN), das 8h às 21h, uma vez por cliente (marca `golpe_ok_<8 dígitos>` por 180 dias); se a conversa andou, espera 30 min de silêncio; não repete se já estiver na conversa; não vai a quem está na lista de não mexer nem a conversa do Botmaker; não saiu → tenta em 1 h, até 3 vezes. Fila no kv do D1: `golpe:<8 dígitos>`. Chave B846. teste_b846 37·0 (17 defeitos plantados, todos pegos). Nasceu B845 e foi renumerado: o plantão publicou outra B845 no meio. **Ainda não visto com cliente real** (precisa de um pós-venda chegar à avaliação).
