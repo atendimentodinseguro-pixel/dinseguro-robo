@@ -1,0 +1,11 @@
+# REV_PORT (engenheiro 23/12): a reanálise B759 não oferece troca que já está em andamento. uso: python3 tools/deploy/gera_eng2312v.py
+import json, pathlib
+raiz = pathlib.Path(__file__).resolve().parents[2]; W = raiz / 'nuvem/worker.js'
+A = "    const cs = ((R && R.contratos) || []).filter(x => x && +x.troco > 0); const rf ="
+B = r"""    let cs = ((R && R.contratos) || []).filter(x => x && +x.troco > 0); if (cs.length && String(env.REV_PORT || '1') !== '0') { let E = null; try { const q = await ncReq2(env, 'GET', '/proposals?search=' + cpf + '&search_type=cpf&per_page=100'); E = q && Array.isArray(q.data) ? q.data : null; } catch (e) {} if (!E) { try { await kvPut1438(env, kk, String(ag), { expirationTtl: 1500 }); } catch (e) {} await log(env, 'f2', fone.slice(-4) + ' B759: não consegui ler as propostas do cliente → não ofereço agora, tento na próxima volta (REV_PORT)'); continue; }
+      const cent = v => Math.round((+v || 0) * 100); const pa = E.filter(x => x && /^(in_progress|awaiting_formalization|paid)$/.test(String(x.stage || '')) && /^\s*port/i.test(String((((x.proposal || {}).product) || {}).name || '')) && ag - (Date.parse(String((x.dates || {}).created_at || '').replace(' ', 'T') + '-03:00') || 0) < 90 * 86400000).map(x => cent((x.proposal || {}).installment_amount)).filter(v => v > 0); const n0 = cs.length;
+      cs = cs.filter(x => { const i = pa.findIndex(v => Math.abs(v - cent(x.parcela)) <= 1); if (i < 0) return true; pa.splice(i, 1); return false; }); if (cs.length < n0) { try { await cntMais(env, 'rev_port', n0 - cs.length); } catch (e) {} await log(env, 'f2', fone.slice(-4) + ' B759: ' + (n0 - cs.length) + ' troca(s) já em andamento no New Corban → não ofereço de novo (REV_PORT)'); } }   /* REV_PORT (engenheiro 23/12, final 6304): o cliente assinou 2 trocas às 16:51, o empréstimo novo foi pago às 17:32 e a reanálise das 17:41 mandou o agente oferecer as MESMAS 2 trocas. A ficha do FullConsig ainda mostra o contrato até a troca terminar. Agora a troca viva no New Corban (mesma parcela, criada há menos de 90 dias) sai da oferta. REV_PORT = 0 desliga */
+    const rf ="""
+s = W.read_text(encoding='utf-8'); assert s.count(A) == 1, s.count(A)
+W.write_text(s.replace(A, B), encoding='utf-8')
+(raiz / 'tools/deploy/publicar/eng2312v.json').write_text(json.dumps([[A, B]], ensure_ascii=False, indent=0), encoding='utf-8')
