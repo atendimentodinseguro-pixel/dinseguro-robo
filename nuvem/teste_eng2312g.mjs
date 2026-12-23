@@ -4,7 +4,7 @@ import fs from 'node:fs';
 const src = fs.readFileSync(new URL('./worker.js', import.meta.url).pathname, 'utf8');
 let ok = 0, er = 0; const T = (n, c, i) => { if (c) ok++; else { er++; console.log('ERRO:', n, JSON.stringify(i || '').slice(0, 400)); } };
 const pega = ini => { const i = src.indexOf(ini); return src.slice(i, src.indexOf('\nasync function ', i + 10)); };
-const fns = src.match(/const CIP_DUP_RE = .*/)[0] + '\n' + pega('async function trocaMorta(') + '\n' + pega('async function troca644(');
+const fns = src.match(/const CIP_DUP_RE = .*/)[0] + '\n' + pega('function ncLeEspera(') + '\n' + pega('async function trocaMorta(') + '\n' + pega('async function troca644(');
 const ia = src.indexOf('async function portAcao('); const fAcao = src.slice(ia, src.indexOf('\nasync function ', ia + 10));
 const ic = src.indexOf('const cpfOk ='); const cpfOkL = src.slice(ic, src.indexOf('\n', src.indexOf('return dv(9)', ic)));
 const CPF = '11144477735', C = '0152000001';

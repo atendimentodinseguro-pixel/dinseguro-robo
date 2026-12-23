@@ -1,0 +1,14 @@
+[
+[
+"async function trocaMorta(env, cpf, pj, cs) { if (String(env.TROCA_MORTA || '1') === '0') return { r: 'viva' }; try {",
+"/* NC_ESPERA (engenheiro 23/12, falhas 3887/3888, final 1846): com o New Corban em pausa por limite de requisições (B822, 3 a 30 s) o pedido TROCA do agente falhava na hora. Agora a conferência espera a pausa acabar e lê mais uma vez; no máximo 20 s de espera por pedido, passou disso → devolve o motivo como antes. Só leitura. NC_ESPERA = 0 desliga */\nfunction ncLeEspera(env) { let sobra = String(env.NC_ESPERA || '1') === '0' ? 0 : 20000; return async c => { try { return await ncReq2(env, 'GET', c); } catch (e) { if (!(e && +e.status === 429)) throw e; const w = Math.max(1000, ((globalThis.__nc822 || {}).t || 0) - Date.now() + 500); if (w > sobra) throw e; sobra -= w; await dorme2(w); return await ncReq2(env, 'GET', c); } }; }\nasync function trocaMorta(env, cpf, pj, cs) { if (String(env.TROCA_MORTA || '1') === '0') return { r: 'viva' }; const ler = ncLeEspera(env); try {"
+],
+[
+"const j = await ncReq2(env, 'GET', '/proposals?search=' + cpf.replace(/^0+/, '') + '&search_type=cpf&per_page=100'); const L = (j && j.data) || []; const num = x => String((x.bank_reference || {}).proposal_number || ''); const morreu",
+"const j = await ler('/proposals?search=' + cpf.replace(/^0+/, '') + '&search_type=cpf&per_page=100'); const L = (j && j.data) || []; const num = x => String((x.bank_reference || {}).proposal_number || ''); const morreu"
+],
+[
+"let tx = ''; for (const x of m) { const o = await ncReq2(env, 'GET', '/proposals/' + x.id + '/observations?per_page=15'); tx += ' | '",
+"let tx = ''; for (const x of m) { const o = await ler('/proposals/' + x.id + '/observations?per_page=15'); tx += ' | '"
+]
+]
