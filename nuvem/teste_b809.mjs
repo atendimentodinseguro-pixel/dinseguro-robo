@@ -12,7 +12,7 @@ function mk(envX, props, viva = true) { const db = new DatabaseSync(':memory:');
   if (viva) poe('batida_viva', String(Date.now()));
   return { db, env, kv, poe }; }
 const ords = kv => { try { return JSON.parse(kv('canc_ord') || '[]'); } catch (e) { return []; } };
-const pr = (num, stage, desc) => ({ id: +num, stage, bank_reference: { proposal_number: String(num), bank_status_description: desc || '' }, dates: {}, proposal: { bank: { name: 'Banco C6' } } });
+const pr = (num, stage, desc) => ({ id: +num, stage, bank_reference: { proposal_number: String(num), bank_status_description: desc || '' }, dates: {}, proposal: { bank: { name: 'Banco C6' } }, payment: { type: 'CONTA_CORRENTE', bank_code: 104, branch: '3576', account: '99999999', account_digit: '9' } });   // B824: a proposta antiga tem OUTRA conta (a errada); a nuvem compara antes de mandar cancelar
 const jobVelho = ops => ({ cpf: CPF, t0: Date.now() - 3600000, estado: 'enviado', fone: FONE, foneP: FONE, nome: 'MARIA DO TESTE', so: ['0001'], semC6: 0, ops });
 const P0 = x => Object.assign({ fone: FONE, st: 'zelok', cpf: CPF, nome: 'MARIA DO TESTE', nm: 'Maria', conv: 'c809', sid: 's1' }, x || {});
 const conta = W.f2AjusteLe('conta=104 3576 000123456-7').conta;

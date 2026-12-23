@@ -11,7 +11,7 @@ function mk(envX, props) { const db = new DatabaseSync(':memory:'); db.exec('CRE
   const kv = k => (db.prepare('SELECT v FROM kv WHERE k = ?').get(k) || {}).v || ''; const poe = (k, v) => db.prepare('INSERT OR REPLACE INTO kv (k, v, exp) VALUES (?, ?, ?)').run(k, typeof v === 'string' ? v : JSON.stringify(v), Date.now() + 864e5);
   const f2 = () => { try { return JSON.parse(db.prepare('SELECT v FROM f2 WHERE fone = ?').get(FONE).v); } catch (e) { return null; } };
   return { db, env, kv, poe, f2 }; }
-const pr = (num, stage, desc) => ({ id: +num, stage, bank_reference: { proposal_number: String(num), bank_status_description: desc || '' }, dates: {}, proposal: { bank: { name: 'Banco C6' } } });
+const pr = (num, stage, desc) => ({ id: +num, stage, bank_reference: { proposal_number: String(num), bank_status_description: desc || '' }, dates: {}, proposal: { bank: { name: 'Banco C6' } }, payment: { type: 'CONTA_CORRENTE', bank_code: 104, branch: '3576', account: '99999999', account_digit: '9' } });   // B824: a proposta antiga tem OUTRA conta (a errada); a nuvem compara antes de mandar cancelar
 const jobVelho = (estado, ops) => ({ cpf: CPF, t0: Date.now() - 3600000, estado, fone: FONE, foneP: FONE, nome: 'MARIA DO TESTE', so: ['0001', '0002'], semC6: 0, parte: { k: 1, de: 2 }, ops });
 const P0 = () => ({ fone: FONE, st: 'zelok', cpf: CPF, nome: 'MARIA DO TESTE', nm: 'Maria', conv: 'c802', sid: 's1' });
 const conta = W.f2AjusteLe('conta=104 3576 000123456-7').conta;
