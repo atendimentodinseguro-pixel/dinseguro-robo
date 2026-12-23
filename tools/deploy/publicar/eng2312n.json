@@ -1,0 +1,6 @@
+[
+ [
+  "if (/n[ãa]o (quero|tenho interesse|preciso|vou querer|desejo)|desist|n[ãa]o me (mand|cham)|",
+  "if (String(env.RET_MENOR || '1') !== '0') { const d9 = ms.filter(m => T(m) > (+P.tSim || 0)); if (d9.some(m => m.autor === 'usuario' && /valor\\s+(bem\\s+|mais\\s+)?(menor|baixo|pequeno)|outro\\s+valor|(pegar|pedir|fazer|quero|queria)\\s+(s[oó]\\s+)?menos\\b/i.test(f2TxtMsg(m))) || d9.some(m => m.autor === 'comentario' && /⛔\\s*NUVEM[^\\n]*n[ãa]o\\s+digitar/i.test(f2TxtMsg(m)))) continue; }   /* RET_MENOR (engenheiro 23/12, falha 3907, final 6304: o cliente pediu 'um valor menor', o agente anotou '⛔ NUVEM: não digitar' e a RETOMA digitou o valor cheio). Regras B465 e B769: quem respondeu com a escolha é do agente. RET_MENOR = 0 desliga */ if (/n[ãa]o (quero|tenho interesse|preciso|vou querer|desejo)|desist|n[ãa]o me (mand|cham)|"
+ ]
+]
