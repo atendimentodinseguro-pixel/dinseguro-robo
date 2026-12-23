@@ -25,6 +25,13 @@ for (const st of ['waiting', 'pending', 'em_fila', 'queued', 'qualquer']) { cons
 { const { env } = mk({}, [...jorge, bot(0.05, 'Oi! Recebi sua mensagem 😊 Já te respondo, tá bom?' + MARCA)], 'waiting'); T('J6 a nuvem já falou (marca) → não espera', (await W.primeiro627(env, ev(F), F, 'cv')) === false); }
 { const { env } = mk({}, [cli(20), bot(20, '*Escolha uma das opções abaixo:*'), cli(0.1, 'oi')], 'waiting'); T('J7 bot falou há 20 min → não espera', (await W.primeiro627(env, ev(F), F, 'cv')) === false); }
 { globalThis.__cv = 'cv8'; const { env } = mk({}, jorge, 'bot'); T('J8 status bot continua esperando', (await W.primeiro627(env, ev(F), F, 'cv8')) === true); }
+// B803: cliente já mandou CPF ou arquivo no fluxo do bot → não segura
+{ globalThis.__cv = 'cv'; const cpfF = [cli(2, 'oi'), bot(2, '*Escolha uma das opções abaixo:*'), cli(1.5, '03145353063'), bot(1.5, '📄 Por favor, entre no aplicativo Meu INSS e tire seu extrato'), cli(0.2, 'Tem valor')];
+  globalThis.__cv = 'cv90a'; const { env } = mk({}, cpfF, 'online'); T('V1 B803: CPF já veio no fluxo do bot → não segura (a nuvem atende)', (await W.primeiro627(env, ev(F), F, 'cv90a')) === false);
+  const arqF = [cli(2, 'oi'), bot(2, '*Escolha uma das opções abaixo:*'), { autor: 'usuario', createdAt: iso(0.5), mensagem: { type: 'document', mensagem: '' } }];
+  globalThis.__cv = 'cv90b'; const r2 = mk({}, arqF, 'online'); T('V2 B803: cliente mandou arquivo (extrato) → não segura', (await W.primeiro627(r2.env, ev(F), F, 'cv90b')) === false);
+  globalThis.__cv = 'cv90c'; const r3 = mk({ B803: '0' }, cpfF, 'online'); T('V3 B803 = 0 → antigo (segura)', (await W.primeiro627(r3.env, ev(F), F, 'cv90c')) === true); }
+T('V4 B803: liberação dos 3 min entra quando o cliente falou por último sem resposta', /\(!dep\.length && !\(w627 && String\(env\.B803 \|\| '1'\) !== '0'\)\)/.test(SRC));
 // 3 minutos
 T('T1 tempo padrão 3 min com B783 ligada', /\+env\.BOT5_MIN \|\| \(String\(env\.B783 \|\| '1'\) !== '0' \? 3 : 5\)/.test(SRC));
 T('T2 BOT5_MIN continua mandando', /Math\.max\(2, Math\.min\(30, \+env\.BOT5_MIN \|\|/.test(SRC));

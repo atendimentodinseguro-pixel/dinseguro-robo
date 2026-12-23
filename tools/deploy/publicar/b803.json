@@ -1,0 +1,10 @@
+[
+[
+"if (!gente7 && u7 && Date.now() - u7 < 5 * 60000) {",
+"const fez803 = String(env.B803 || '1') !== '0' && m7.some(m => m.autor === 'usuario' && (/(^|\\D)\\d{3}\\.?\\d{3}\\.?\\d{3}-?\\d{2}(\\D|$)/.test(f2TxtMsg(m)) || !['text', 'chat', 'button', 'interactive', 'list', ''].includes(String(((m.mensagem || {}).type) || '').toLowerCase())));   /* B803 (Stefany 22/12 22:33): cliente já mandou CPF ou arquivo (extrato) no fluxo do bot → não segura, a nuvem atende na hora */ if (!gente7 && u7 && Date.now() - u7 < 5 * 60000 && !fez803) {"
+],
+[
+"if (!cpf737 && (!dep.length || dep.some(m => m.autor !== 'bot')",
+"if (!cpf737 && ((!dep.length && !(w627 && String(env.B803 || '1') !== '0')) || dep.some(m => m.autor !== 'bot')"
+]
+]

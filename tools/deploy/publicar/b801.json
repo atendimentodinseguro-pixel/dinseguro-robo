@@ -1,0 +1,30 @@
+[
+[
+"if (oX) { oX.t = hoje; oX.cedo = 1; await env.DB.prepare",
+"if (oX) { if (!oX.t0) oX.t0 = t0716;   /* B801: guarda a data real */ oX.t = hoje; oX.cedo = 1; await env.DB.prepare"
+],
+[
+"bind('d91_' + p.id, JSON.stringify({ id: p.id, fone: '', t, nm:",
+"bind('d91_' + p.id, JSON.stringify({ id: p.id, fone: '', t, ...(t !== t0716 ? { t0: t0716, cedo: 1 } : {}),   /* B801 */ nm:"
+],
+[
+"if (!o || !o.t || !o.id) continue; const kf = 'd91f_' + o.id; if (await kq(kf)) continue; if (hoje < o.t) continue;",
+"if (!o || !o.t || !o.id) continue; const kf = 'd91f_' + o.id; if (String(env.B801 || '1') !== '0' && +o.t0 > +o.t && hoje >= +o.t0 && hoje - +o.t0 <= 2 * 864e5) { o.t = +o.t0; delete o.cedo; try { await env.DB.prepare('INSERT OR REPLACE INTO kv (k, v, exp) VALUES (?1, ?2, ?3)').bind(x.k, JSON.stringify(o), o.t + 15 * 864e5).run(); await env.DB.prepare(\"DELETE FROM kv WHERE k = ?1 OR (k = ?2 AND v IN ('3 dias mandados', 'passou dos 3 dias'))\").bind('d91n_' + o.id, kf).run(); } catch (e801) {} try { await cntMais(env, 'b801_dia_real'); } catch (e801) {} await log(env, 'f2', 'DIA DA LIBERAÇÃO (B801): proposta ' + o.id + ' — chegou o dia real dos 90 dias (o aviso antecipado já tinha saído) → texto + vídeo do desbloqueio a partir das 6h'); }   /* B801 (Stefany 22/12 23:06/23:12) */ if (await kq(kf)) continue; if (hoje < o.t) continue;"
+],
+[
+"!['usuario', 'system', 'comentario'].includes(y.autor) && ag - (Date.parse(y.createdAt) || 0) < 20 * 3600000 && desbRe.test(f2TxtMsg(y))",
+"!['usuario', 'system', 'comentario'].includes(y.autor) && (String(env.B801 || '1') !== '0' ? (Date.parse(y.createdAt) || 0) >= hoje : ag - (Date.parse(y.createdAt) || 0) < 20 * 3600000)   /* B801: só as de hoje */ && desbRe.test(f2TxtMsg(y))"
+],
+[
+"if (!W.some(y => y && y.fone === f9 && /^(ANUWA|DESBWA)_/.test(String(y.h || '')))) { W.push({ h: 'DESBWA_' + o.id + '_' + dia,",
+"if (!W.some(y => y && y.fone === f9 && (String(env.B801 || '1') !== '0' ? (/^ANUWA_/.test(String(y.h || '')) || String(y.h || '') === 'DESBWA_' + o.id + '_' + dia) : /^(ANUWA|DESBWA)_/.test(String(y.h || ''))))) {   /* B801: pedido de desbloqueio de ontem não conta */ W.push({ h: 'DESBWA_' + o.id + '_' + dia,"
+],
+[
+"banco: 'C6', cada: esp763 ? 180000 : 120000, max: esp763 ? 40 : 20, fone: f, t: ag });",
+"banco: 'C6', cada: String(env.B801 || '1') !== '0' ? 60000 : (esp763 ? 180000 : 120000), max: String(env.B801 || '1') !== '0' ? 180 : (esp763 ? 40 : 20), fone: f, t: ag });   /* B801 (Stefany 22/12 23:06): de minuto em minuto, até averbar (3 h) */"
+],
+[
+"a nuvem já mandou o ROBÔ conferir no Autorizador de 3 em 3 min (até 2 h) e clicar no AVERBE JÁ assim que ele aparecer (B763).' : ' está em AVERBE JÁ → a nuvem já mandou o ROBÔ clicar no AVERBE JÁ de 2 em 2 min, até 20 vezes.')",
+"a nuvem já mandou o ROBÔ conferir no Autorizador ' + (String(env.B801 || '1') !== '0' ? 'de 1 em 1 min (até 3 h)' : 'de 3 em 3 min (até 2 h)') + ' e clicar no AVERBE JÁ assim que ele aparecer (B763).' : ' está em AVERBE JÁ → a nuvem já mandou o ROBÔ clicar no AVERBE JÁ ' + (String(env.B801 || '1') !== '0' ? 'de 1 em 1 min, até averbar (3 h).' : 'de 2 em 2 min, até 20 vezes.'))"
+]
+]

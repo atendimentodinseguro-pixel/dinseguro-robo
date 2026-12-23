@@ -22,7 +22,7 @@ globalThis.fetch = async u => { const id = String(u).match(/proposals\/(\d+)/)?.
 const env = { DB, NC_TOKEN: 'x' };
 const a1 = await W.averbVeio716(env, '5562900000001', 'já desbloqueei');
 const ord = JSON.parse(db.prepare("SELECT v FROM kv WHERE k='averb_ord'").get()?.v || '[]');
-T('C6: ordem para o robô', ord.length === 1 && ord[0].nome === 'MARIA TESTE' && ord[0].max === 20 && ord[0].cada === 120000 && ord[0].banco === 'C6', ord);
+T('C6: ordem para o robô', ord.length === 1 && ord[0].nome === 'MARIA TESTE' && ord[0].max === 180 && ord[0].cada === 60000 /* B801: de 1 em 1 min, até 3 h */ && ord[0].banco === 'C6', ord);
 T('C6: recado ao agente', /ROBÔ clicar no AVERBE JÁ/.test(a1), a1);
 T('não repete em 6 h', (await W.averbVeio716(env, '5562900000001', 'pronto')) === '');
 const a2 = await W.averbVeio716(env, '5562900000002', 'consegui, segue o print');
