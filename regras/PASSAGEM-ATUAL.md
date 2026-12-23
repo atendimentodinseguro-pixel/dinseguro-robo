@@ -36,6 +36,13 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 - 22/12 16:5x (Stefany: "não quero ficar abrindo o Botmaker"): as tarefas "Funil de vendas diário" e "Relatório quem assinou (noite)" foram reescritas SEM Botmaker (funil: nuvem f2 + New Corban; quem assinou: regra 15 + tabela anuncio da nuvem). Nenhuma tarefa da conta 1 abre mais o Botmaker.
 - Faltam na conta 1: relatórios + remarketing 8h53 (versão Botmaker congelado), foto da saúde do painel e engenheiro da nuvem — esperando o texto das tarefas da conta 2. A conta 2 precisa pausar as que já rodam aqui.
 
+## 22/12 22:35 — conta 1: B788 e B789 NO AR (Stefany 21:51 "CLT TEM QUE DIGITAR NO USUARIO NOVO", 22:30 "SIM 6H NA NUVEM")
+- Caso: de 18h a 18h30 três clientes CLT fizeram a selfie do C6 e a simulação voltou "operação não autorizada (404)" no usuário antigo 02267367688_005279 → a nuvem mandou "crédito não aprovado" + FGTS. Às 18h–19h30 o Dataprev também estava fora (FACTA "virada de competência", Presença "falha ao consultar a margem") e a nuvem tratava isso como "o C6 decide"/sem crédito.
+- **B788**: C6 do CLT no usuário novo 09926971660_005279 (o INSS continua no antigo). Variável CLT_C6_LOGIN = usuário antigo volta. teste_b788 6·0. Publicado 22:31, ar igual.
+- **B789**: Dataprev fora/instável (sem banco mostrar emprego/margem) não é sem crédito → avisa o cliente 1 vez e consulta de novo (dia 30 min, até 4 vezes; noite ou depois disso às 6h05). Consulta da manhã às 6h05 (era 7h30); o resultado continua saindo às 8h (CLT_8H). Texto da noite explica que o Dataprev só funciona até as 22h. B789 = 0 desliga. teste_b789 12·0, teste_clt 135·0 (E9 ajustado para 6h05). Publicado 22:34, ar igual.
+- Reprogramados no D1 (clt, st noite, prox 23/12 6h05, marca req789): finais 2019, 1112, 0139 (C6 404) e 6906 (Dataprev fora). O 8724 ficou em fgts_of. O 0836 é o celular de teste.
+- Tarefa marcada para 23/12 07:50 nesta conversa: conferir a volta das 6h05 e mandar aos 3 do C6 a frase aprovada antes do link novo.
+
 ## ⭐ TROCA 21/12/2026 19:40 — CONTA 2 → CONTA 1 (passagem semanal; Stefany 21/12 19:24)
 De 17/12 09:30 até 21/12 o projeto ficou na **conta 2**, com vários chats mexendo ao mesmo tempo (nuvem, robô do Chrome, radares, portabilidade, CLT, Meta, comissões, leads do FullConsig). As entradas abaixo desta seção são o registro de cada um; o git log é a fonte final (`git log --since=2026-12-17 --format='%ad %h %s' --date=format:'%d/%m %H:%M'`).
 
