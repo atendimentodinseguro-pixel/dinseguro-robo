@@ -15,7 +15,7 @@ const KV = new Map(); const kv = { get: async k => KV.get(k) ?? null, put: async
 let EV = [], ETQ = [];
 globalThis.fetch = async (u, o = {}) => { const R = (s, j) => ({ ok: s < 300, status: s, json: async () => j, text: async () => JSON.stringify(j) }); u = String(u);
   if (/\/dataset/.test(u)) return R(200, { data: [{ id: '999111' }] }); if (/\/events/.test(u)) { EV.push(JSON.parse(o.body).data[0]); return R(200, { events_received: 1 }); } if (/vincular_etiquetas/.test(u)) { ETQ.push(JSON.parse(o.body).labels_to_add[0]); return R(200, { ok: true }); } return R(200, {}); };
-const env = { META_CAPI_TOKEN: 't', DB, dinseguro_zap: kv, KV: kv, ZAP: kv, ZR_API_KEY: 'k' };
+const env = { META_CAPI_TOKEN: 't', DB, dinseguro_zap: kv, KV: kv, ZAP: kv, ZR_API_KEY: 'k', B836: '0' };   // B836 (o Lead junto da Compra) tem teste próprio (teste_b836); aqui vale o envio de cada evento sozinho
 const P = { fone: FONE, marg: 600, banco: 'C6', tabela: 'DWeb-ML', lib: '30.000,00', libReal: '30.000,00', prazo: 108, esp: 41 };
 const ultimo = () => EV[EV.length - 1] || {};
 let r = await W.capiNovo(env, P, 'simulação'); T('simulação → Lead sem valor', /ok/.test(r) && ultimo().event_name === 'LeadSubmitted' && !ultimo().custom_data, { r, e: ultimo() });
