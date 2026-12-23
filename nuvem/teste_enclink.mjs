@@ -24,7 +24,7 @@ r = await roda({ mot: M1, tEnc: t0 - 864e5 }); ok('encerramento ANTIGO (antes da
 r = await roda({ mot: M1, env: { ENC_LINK: '0' } }); ok('ENC_LINK = 0 desliga', r.env === 1);
 const RE = r.re; for (const m of ['cliente recusou depois do contorno', 'retorno combinado para o dia 5', 'pediu para sair', 'cliente prefere esperar; parar os toques do link de amanha', 'desistiu']) ok('recusa: ' + m, RE.test(m));
 for (const m of ['cliente aceitou, esperando o link do banco', 'já recebeu a resposta final', 'nada a fazer, esperar o link']) ok('não é recusa: ' + m, !RE.test(m));
-ok('5 caminhos do link olham a marca', s.split('await encLk(env,').length === 6);
+ok('6 caminhos olham a marca (5 do link + PORT_K)', s.split('await encLk(env,').length === 7);
 const T = JSON.parse(fs.readFileSync(new URL('../tools/deploy/publicar/eng2212b.json', import.meta.url), 'utf8'));
 let v = s; for (const [a, b] of [...T].reverse()) { ok('trecho novo 1 vez', v.split(b).length === 2); v = v.replace(b, () => a); } for (const [a, b] of T) { ok('trecho velho 1 vez', v.split(a).length === 2); v = v.replace(a, () => b); } ok('refeito = repositório', v === s);
 new Function(s.replace('export default {', 'const W8={')); console.log(e ? e + ' errados' : '0 errados'); process.exit(e ? 1 : 0);

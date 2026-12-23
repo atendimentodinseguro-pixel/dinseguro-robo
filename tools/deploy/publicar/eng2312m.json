@@ -1,0 +1,14 @@
+[
+[
+"if (job.estado === 'extrato' && (job.extratoOk || (!job.soExtrato && ag - (+job.tExtrato || 0) >= PORT_ESPERA_EXTRATO))) { job.estado = 'digitando';",
+"if (job.estado === 'extrato' && (job.extratoOk || (!job.soExtrato && ag - (+job.tExtrato || 0) >= PORT_ESPERA_EXTRATO)) && D.desistiu) { let q9 = ''; try { q9 = await D.desistiu(job); } catch (e) {} if (q9) { job.estado = 'recusou'; job.motRecusa = q9; await D.jobPoe(job); n++; try { await D.log('PORT …' + String(job.cpf).slice(-4) + ': PORT_K — ' + q9 + ' → a troca NÃO foi digitada'); } catch (e) {} if (D.notaFone) { try { await D.notaFone(job.foneP || job.fone, 'TROCA NÃO DIGITADA — ' + q9 + '. Se o cliente voltar atrás com palavras claras: tirar a etiqueta 00 K e pedir TROCA de novo.'); } catch (e) {} } continue; } }   /* PORT_K (engenheiro 23/12, falha 3901, final 8860: o cliente desistiu às 12:58, o agente pôs a 00 K e pediu ENCERRAR, e às 13:23 a nuvem digitou 3 trocas que esperavam a vez). Regra B773: com a 00 K nada de digitação nem link. PORT_K = 0 desliga */\n    if (job.estado === 'extrato' && (job.extratoOk || (!job.soExtrato && ag - (+job.tExtrato || 0) >= PORT_ESPERA_EXTRATO))) { job.estado = 'digitando';"
+],
+[
+"    if (job.estado === 'link' && D.manda && !job.tEnviou && D.horaOk && D.horaOk()) { let ok9 = true;",
+"    if (job.estado === 'link' && !job.tEnviou && D.querCancelar) { let k9 = false; try { k9 = await D.querCancelar(job); } catch (e) {} if (k9) { if (!job.k773) { job.k773 = ag; await D.jobPoe(job); try { await D.log('PORT …' + String(job.cpf).slice(-4) + ': PORT_K — etiqueta 00 K (quer cancelar) → o link da troca fica guardado e não sai'); } catch (e) {} } continue; } }   /* PORT_K: antes tentava de novo todo minuto e cada tentativa virava falha */\n    if (job.estado === 'link' && D.manda && !job.tEnviou && D.horaOk && D.horaOk()) { let ok9 = true;"
+],
+[
+"B774_ON = String(env.B774 || '1') !== '0'; return { b775: String(env.B775 || '1') !== '0', b772: String(env.B772 || '1') !== '0',",
+"B774_ON = String(env.B774 || '1') !== '0'; const kOn = String(env.PORT_K || '1') !== '0' && String(env.B773 || '1') !== '0'; const k00 = async job => { for (const f of new Set([job.foneP, job.fone].filter(Boolean).map(String))) if (await cancel773(env, f)) return true; return false; }; return { b775: String(env.B775 || '1') !== '0', b772: String(env.B772 || '1') !== '0', querCancelar: kOn ? k00 : null, desistiu: kOn ? async job => { if (await k00(job)) return 'cliente com a etiqueta 00 K (quer cancelar)'; const e9 = await encLk(env, job.foneP || job.fone, '', Math.max(+job.t0 || 0, +job.tExtrato || 0) || Date.now()); return e9 ? 'o agente encerrou depois do aceite: ' + e9.mot : ''; } : null,"
+]
+]
