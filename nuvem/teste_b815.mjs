@@ -47,12 +47,12 @@ const prop = (id, prodId, stage, st, desc, extra = {}) => Object.assign({ id, st
 const convSem = { _id: 'conv815', isFechado: false }; const convCom = { _id: 'conv815', isFechado: false, departamento: { _id: SID_B, nome: 'Atendimento' } };
 
 // ---------- 1. o par certo ----------
-{ const L = [{ id: 15639264 }, { id: 15639262 }, { id: 15639260 }];
-  T('par: a 1ª portabilidade fica com o refin logo depois dela', W.par815(L, 15639259).id === 15639260);
-  T('par: a 2ª', W.par815(L, 15639261).id === 15639262);
-  T('par: a 3ª', W.par815(L, 15639263).id === 15639264);
-  T('par: sem refin perto → nenhum', W.par815([{ id: 15000000 }], 15639259) === null);
-  T('par: se só houver refin antes (até 5), usa esse', W.par815([{ id: 15639257 }], 15639259).id === 15639257); }
+{ const L = [{ id: 15000064 }, { id: 15000062 }, { id: 15000060 }];
+  T('par: a 1ª portabilidade fica com o refin logo depois dela', W.par815(L, 15000059).id === 15000060);
+  T('par: a 2ª', W.par815(L, 15000061).id === 15000062);
+  T('par: a 3ª', W.par815(L, 15000063).id === 15000064);
+  T('par: sem refin perto → nenhum', W.par815([{ id: 15000000 }], 15000059) === null);
+  T('par: se só houver refin antes (até 5), usa esse', W.par815([{ id: 15000057 }], 15000059).id === 15000057); }
 
 // ---------- 2. assinou ou não (C6) ----------
 { const b = (st, desc) => ({ bank_reference: { bank_status: st, bank_status_description: desc } });
