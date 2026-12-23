@@ -9,5 +9,5 @@ d = dg('Contrato: ' + N, { menu: 1 }); T('separador mudou', d.includes('antes 0 
 d = dg('Contrato\nMaria 12\n' + N, {}); T('sem dado do cliente', d.includes('sep ↵aaaaa_##↵') && !d.includes('Maria 12\n'), d);
 T('chave desliga', !dg('x', { off: 1 }).includes('pista')); T('abriu certo: nada', dg('x', { abriu: true }) === '');
 T('conferência do contrato não mudou', s.includes("const contratoOk = () => new RegExp('Contrato\\\\s*\\\\n\\\\s*' + num + '\\\\b').test(document.body.innerText);"));
-T('versão', s.includes("const VERSAO = '17.87';"));
+T('versão', /const VERSAO(_17_87)? = '17\.87';/.test(s));   /* 17.88: a 17.87 virou VERSAO_17_87 */
 console.log(bad + ' errados'); process.exit(bad ? 1 : 0);
