@@ -75,8 +75,12 @@ r = await ajusta(M, PN(), { conta: OUTRA2 });
 T('A15 o cliente manda OUTRA conta ainda: novo aviso, com a conta nova (poupança)', M.stef().length === 2 && /banco 104, agência 0012, conta com o dígito 00445566 \(poupança\)/.test(M.stef()[1].detalhe), M.stef());
 
 // ───────── B. a chave e o que não muda ─────────
+M = mundo({ lt: [[N1, ASS]], env: { B847: '0', B848: '0' } }); r = await ajusta(M, PN(), { conta: OUTRA });
+T('B01 B847 = 0 e B848 = 0 (como era em 23/12 17:49): redigita e manda cancelar a assinada — o defeito', redigitou(M) && mandouCancelar(M) && M.stef().length === 0, { r, reg: M.reg(), g: M.gente() });
 M = mundo({ lt: [[N1, ASS]], env: { B847: '0' } }); r = await ajusta(M, PN(), { conta: OUTRA });
-T('B01 B847 = 0 (como era em 23/12 17:49): redigita e manda cancelar a assinada — o defeito', redigitou(M) && mandouCancelar(M) && M.stef().length === 0, { r, reg: M.reg(), g: M.gente() });
+T('B01b só a B847 desligada: a trava da assinatura pela esteira (B848) continua — não redigita; só o aviso à Stefany é que não sai', /JÁ FOI ASSINADA \(esteira do C6\)/.test(String(r)) && !redigitou(M) && !mandouCancelar(M) && M.stef().length === 0, { r, reg: M.reg() });
+M = mundo({ lt: [[N1, ASS]], env: { B848: '0' } }); r = await ajusta(M, PN(), { conta: OUTRA });
+T('B01c só a B848 desligada: a B847 sozinha segura e avisa', /JÁ FOI ASSINADA \(esteira do C6\)/.test(String(r)) && !redigitou(M) && M.stef().length === 1, { r, reg: M.reg() });
 M = mundo({ lt: [[N1, NAO]] }); r = await ajusta(M, PN(), { conta: OUTRA });
 T('B02 proposta NÃO assinada (esteira "não iniciado"): a regra B503 continua — cancela e refaz com a conta certa', redigitou(M) && mandouCancelar(M) && M.stef().length === 0 && M.notas().length === 0, { r, reg: M.reg() });
 M = mundo({}); r = await ajusta(M, PN(), { conta: OUTRA });
@@ -131,8 +135,10 @@ const job = M => M.poe('portjob:' + CPF, { cpf: CPF, estado: 'enviado', fone: FO
 M = mundo({ props: [prop(N1), prop(N2)], lt: [[N2, ASS]] }); job(M); r = await W.trocaConta802(M.env, P0(), FONE, OUTRA, 'AJUSTAR DADOS conta=…');
 T('D01 troca com uma proposta assinada na ESTEIRA: não cancela nem refaz', typeof r === 'string' && /nº 980000002 da troca JÁ FOI ASSINADA \(esteira do C6\)/.test(r) && M.ordens().length === 0 && M.J('portjob:' + CPF).estado === 'enviado', { r, o: M.ordens() });
 T('D02 e avisa a Stefany, dizendo todas as propostas da troca', M.stef().length === 1 && M.stef()[0].titulo.endsWith('no C6') && /A troca tem as propostas nº 980000001, 980000002: ver a conta em todas\./.test(M.stef()[0].detalhe), M.avisos());
+M = mundo({ props: [prop(N1), prop(N2)], lt: [[N2, ASS]], env: { B847: '0', B848: '0' } }); job(M); r = await W.trocaConta802(M.env, P0(), FONE, OUTRA, 'x');
+T('D03 B847 = 0 e B848 = 0 (como era): manda cancelar as duas, inclusive a assinada', r === 1 && M.J('portjob:' + CPF).estado === 'pede_conta' && M.stef().length === 0, { r });
 M = mundo({ props: [prop(N1), prop(N2)], lt: [[N2, ASS]], env: { B847: '0' } }); job(M); r = await W.trocaConta802(M.env, P0(), FONE, OUTRA, 'x');
-T('D03 B847 = 0 (como era): manda cancelar as duas, inclusive a assinada', r === 1 && M.J('portjob:' + CPF).estado === 'pede_conta' && M.stef().length === 0, { r });
+T('D03b só a B847 desligada: a troca assinada na esteira não é cancelada (B848); sem aviso', typeof r === 'string' && /JÁ FOI ASSINADA \(esteira do C6\)/.test(r) && M.ordens().length === 0 && M.J('portjob:' + CPF).estado === 'enviado' && M.stef().length === 0, { r });
 M = mundo({ props: [prop(N1), prop(N2, { stage: 'in_progress', st: 'AGUARDA AVERBACAO' })] }); job(M); r = await W.trocaConta802(M.env, P0(), FONE, OUTRA, 'x');
 T('D04 assinada pelo New Corban: não cancela (já era assim) e agora avisa a Stefany', typeof r === 'string' && /JÁ FOI ASSINADA \(New Corban/.test(r) && M.ordens().length === 0 && M.stef().length === 1, { r, a: M.avisos() });
 M = mundo({ props: [prop(N1), prop(N2)], lt: [[N1, NAO], [N2, NAO]] }); job(M); r = await W.trocaConta802(M.env, P0(), FONE, OUTRA, 'x');
