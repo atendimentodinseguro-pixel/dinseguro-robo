@@ -1,0 +1,14 @@
+[
+[
+"function contaExt805(E) {",
+"async function extCache807(env, P) { try { if (String(env.B807 || '1') === '0' || !P || !P.fone) return null; const c = JSON.parse((await kvGet1438(env, 'extr_' + String(P.fone).slice(-13))) || 'null'); if (!c || !c.r || !c.r.ok) return null; const t = +String(c.id || '').split(':')[0] || 0; if (!t || Date.now() - t > 36 * 3600000) return null; return c.r; } catch (e) { return null; } }   /* B807: a leitura do extrato que a nuvem já guardou (até 36 h), para quando o PDF saiu da página de mensagens da conversa */\nfunction contaExt805(E) {"
+],
+[
+"let E5 = null; try { E5 = await f2ExtratoVe(env, P); } catch (e) {} const c5 = contaExt805(E5);",
+"let E5 = null; try { E5 = await f2ExtratoVe(env, P); } catch (e) {} if (!contaExt805(E5)) { const E7 = await extCache807(env, P); if (E7) E5 = E7; }   /* B807 */ const c5 = contaExt805(E5);"
+],
+[
+"try { const c5 = contaExt805(await f2ExtratoVe(env, P)); if (c5) {",
+"try { let E8 = null; try { E8 = await f2ExtratoVe(env, P); } catch (e) {} const c5 = contaExt805(E8) || contaExt805(await extCache807(env, P));   /* B807 */ if (c5) {"
+]
+]

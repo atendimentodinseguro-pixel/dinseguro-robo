@@ -1,0 +1,6 @@
+[
+[
+"P.porque = porque; if (String(env.B765 || '1') !== '0' && P.ficha && (/DAYCOVAL/i.test(String(P.banco || '')) || String((P.tent || [])[0] || '') === 'DAYCOVAL')) { P.dcy765 = 1;",
+"P.porque = porque; if (String(env.B808 || '1') !== '0' && String(env.B765 || '1') !== '0' && !P.ficha && P.cpf && (/DAYCOVAL/i.test(String(P.banco || '')) || String((P.tent || [])[0] || '') === 'DAYCOVAL')) { let e808 = 'erro'; try { e808 = await f2Reficha(env, P); } catch (e) { e808 = String((e && e.message) || e).slice(0, 60); } try { await cntMais(env, e808 ? 'b808_sem_ficha' : 'b808_ficha'); } catch (e) {} await log(env, 'f2', String(P.fone).slice(-4) + ' B808: pedido do DAYCOVAL sem ficha → ' + (P.ficha ? 'busquei a ficha no FullConsig; vai pronto para o robô do portal' : 'não consegui a ficha (' + String(e808 || '?').slice(0, 70) + ') → segue pelo caminho antigo')); }   /* B808 (Stefany 22/12 23:22) */ if (String(env.B765 || '1') !== '0' && P.ficha && (/DAYCOVAL/i.test(String(P.banco || '')) || String((P.tent || [])[0] || '') === 'DAYCOVAL')) { P.dcy765 = 1;"
+]
+]
