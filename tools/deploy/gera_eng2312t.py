@@ -1,0 +1,12 @@
+# engenheiro 23/12, falha 3921 (4252)
+import json
+p='nuvem/worker.js'; s=open(p,encoding='utf8').read(); H=[]
+def t(v,n):
+    global s
+    assert s.count(v)==1,(s.count(v),v[:80]); s=s.replace(v,n); H.append([v,n])
+t("    if (AUM_SIM.test(tx)) { await aumLog(env, A, 'cliente ACEITOU: \"'","""    /* AUM_NUMDUV (engenheiro 23/12, falha 3921, final 4252): o cliente pediu OUTRA coisa depois da oferta (a portabilidade), o bot do Zap mandou o menu do extrato e o "1" dele virou aceite do aumento (proposta digitada sem aceite claro). Agora número solto até 30 min depois de um pedido diferente não digita: o agente pergunta. "Sim", "quero" etc. continuam valendo. AUM_NUMDUV = 0 desliga */
+    if (String(env.AUM_NUMDUV || '1') !== '0' && /^\\s*(1|um)[\\s.!,]*$/i.test(tx) && Date.now() - (+(A.outro || {}).t || 0) < 30 * 60000) { await aumPoe(env, A); await aumLog(env, A, 'AUM_NUMDUV: "' + tx.slice(0, 10) + '" depois de "' + String(A.outro.x || '').slice(0, 60) + '" → não é aceite claro, não digitei; agente chamado'); await aumAgente(env, A, 'O cliente respondeu "' + tx.slice(0, 10) + '", mas antes tinha escrito outra coisa: "' + String(A.outro.x || '') + '". Esse número pode ser resposta ao menu do bot: NÃO é aceite do aumento e a nuvem NÃO digitou. Atenda o que ele pediu e, se ele quiser garantir o aumento também, peça para responder SIM.'); return true; }
+    if (AUM_SIM.test(tx)) { await aumLog(env, A, 'cliente ACEITOU: \"'""")
+t("    if (A.origem !== 'sem') return false;   /* cliente com proposta normal (com margem ou bônus B509)","    A.outro = { t: Date.now(), x: tx.slice(0, 200) }; if (A.origem !== 'sem') await aumPoe(env, A);   /* AUM_NUMDUV */\n    if (A.origem !== 'sem') return false;   /* cliente com proposta normal (com margem ou bônus B509)")
+t("O resto do texto continua lido. B829_FP = 0 desliga */\nfunction b829Fp(env, tx, nota) { if (String(env.B829_FP || '1') === '0') return tx; const n = b829N(tx);","O resto do texto continua lido. (c) falha 3921, final 4252: \"o link só vale se você confirmar pelo celular\" explica a segurança, não desaconselha. B829_FP = 0 desliga */\nfunction b829Fp(env, tx, nota) { if (String(env.B829_FP || '1') === '0') return tx; let n = b829N(tx); if (!nota && /\\bso vale se (voce |o senhor |a senhora )?(confirmar|assinar)\\b/.test(n)) tx = n = n.replace(/\\bso vale se (voce |o senhor |a senhora )?(confirmar|assinar)\\b/g, ' ');")
+open(p,'w',encoding='utf8').write(s); json.dump(H,open('tools/deploy/publicar/eng2312t.json','w',encoding='utf8'),ensure_ascii=False,indent=1)
