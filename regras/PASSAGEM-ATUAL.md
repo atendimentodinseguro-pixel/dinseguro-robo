@@ -6,7 +6,35 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
-## 23/12 10:00 — chat da auditoria (conta 1): B815 NO AR, B816 PRONTO (espera o sim), achados do C6 e dos documentos
+## 23/12 10:55 — chat da auditoria (conta 1): B816, B817 e B818 NO AR; plantão do engenheiro agendado; erro da repescagem e o que ele ensinou
+
+**Publicado (todos com "ar igual ao enviado: true"):**
+- **B816 (10:15)** — documento de quem assinou: a nuvem lê a conversa inteira, acha os arquivos escolhidos pelo agente, relê sozinha o pedido parado em "não achei". Visto com cliente real às 10:14 (pedido parado desde 21/12 foi relido e virou ordem ao robô).
+- **B817 (10:18)** — reciclo: troca reprovada ou cancelada no acompanhamento chama o agente para refazer em outro banco. Visto com cliente real às 10:18 (reprovada por "não localizada no CTC").
+- **B818 (10:45)** — régua da portabilidade não manda mais nada com status velho. Chave `B818`. teste_b818 41·0; teste_b766 ajustado.
+  1. leitura do status no New Corban FALHOU (limite de requisições, erro, resposta vazia) → nada vai ao cliente nessa volta; lê de novo em 3 min; 10 falhas seguidas viram falha para o engenheiro. Contador `b818_semstatus`.
+  2. no máximo `RPT_ST_LOTE` (12) leituras de status por volta; limite atingido fecha o orçamento da volta.
+  3. C6 REPROVADA na esteira do banco com o New Corban dizendo outra coisa → a régua espera, sem mensagem e sem aviso de "parada antes da CIP". Contador `b818_esteira`.
+  4. o identificador da mensagem na fila do WhatsApp Web leva a marca do texto: dois textos diferentes do mesmo dia e passo não se anulam mais (antes o segundo era descartado calado pelo robô).
+
+**O erro da repescagem (10:17) — para ninguém repetir:** reabri 5 réguas de uma vez (tirei `fim`/`parou`, `stT = 0`) sem conferir o que a nuvem ia ler. O New Corban respondeu "Limite de requisições em janela curta atingido", a régua engoliu o erro e seguiu com o status velho: duas trocas retidas desde 22/12 receberam "Dia 0" e "Dia 5 de 5" pelo WhatsApp Web, e a Stefany recebeu 3 avisos falsos ("parada antes da CIP", "oferta/desistência" 2x). Fechei as réguas, publiquei o B818 e refiz certo, uma por vez: às 10:47 e 10:48 os dois clientes receberam o follow-up da retenção (B776) pelo WhatsApp Web, conferido na tela.
+**Regra que fica:** dado que faz a nuvem falar com cliente não se altera em lote nem no escuro. Conferir antes o que a nuvem vai ler (conector do New Corban), um cliente por vez, olhar o registro depois de cada um.
+
+**Plantão do engenheiro:** tarefa agendada "Plantão do engenheiro da nuvem Dinseguro", de hora em hora (minuto 53), 24 h, presa ao computador do atendimento, aprovação automática. Manual no Projeto: `claude/PLANTAO-ENGENHEIRO.md`. Trava `plantao_lock` e marca `plantao_ult` na tabela kv do D1. A Stefany liberou (23/12 10:12) publicar conserto de DEFEITO com teste e chave sem esperar o sim, com relato depois; o resto continua pedindo o sim dela antes.
+
+**Ainda NÃO visto com cliente real:** B818 itens 1, 2 e 3 (não houve nova falha de leitura nem esteira divergente desde a publicação); o item 4 foi visto (2 mensagens pelo WhatsApp Web com identificador novo).
+
+**Em aberto (por ordem):**
+1. Política de avisos aprovada pela Stefany (23/12 10:12, item 5): aviso na hora só para análise Corban do C6, master da FACTA, proposta paga e cliente pedindo atendente; o resto num resumo por hora; sem repetir o mesmo aviso; sem o rodapé de cliente nos avisos dela. NÃO construído.
+2. Resposta do cliente no WhatsApp Web não é lida por ninguém automático (a nuvem só lê o Zap).
+3. Robô: C6 (caixa de aviso congela a aba; reabre a DOCUMENTAÇÃO em laço; não confere o efeito do Aprova; sessão cai de hora em hora), Quali (ordens seguidas), Daycoval (conta provisória; recarga depois de erro).
+4. Quadro único "assinou e está sem documento / sem selfie".
+5. Benefício novo (< 90 dias): guarda da data de recebimento antes da assinatura e mês da 1ª parcela recalculado.
+6. `claude/ERROS-RONDA.md` (repositório ABERTO) traz números de proposta desde 14/12 — contra a regra. Decisão da Stefany pendente: mascarar e/ou mudar o registro para o repositório fechado.
+7. Limite de requisições do New Corban: falta um controle único de ritmo (o pós-venda de vídeo bateu no limite às 09:53).
+8. 8 testes da nuvem falham no main sem relação com as mudanças de hoje: aum, b613, b641, b680, b712, b774, f2, f2_hora.
+
+## 23/12 10:00 — chat da auditoria (conta 1): B815 NO AR, B816 pronto (foi ao ar às 10:15, ver acima), achados do C6 e dos documentos
 
 **B815 no ar (Stefany 09:23 "Pode publicar a régua sim"; ar igual ao enviado: true).** Régua da portabilidade: manda pelo Zap com a janela de 24 h aberta (WhatsApp Web só com a janela fechada); no C6 só começa depois da assinatura e a régua já começada espera calada (confere de 30 em 30 min); cada troca com o refin dela (o refin logo depois da portabilidade); aviso da retenção com o troco somado; conversa sem departamento usa o guardado (reforço do SID_RESP). Chave B815. Visto com cliente real às 09:32: 5 trocas do C6 sem assinatura passaram a esperar caladas (contador b815_espera). **Ainda não visto:** envio da régua pelo Zap com a janela aberta.
 
