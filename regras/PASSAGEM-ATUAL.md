@@ -6,6 +6,35 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 23/12 18:10 — chat da auditoria (conta 1): B839, B841, B842, B843 e B844 NO AR; ACHADO: o worker.js do repositório estava sem B721–B729
+
+**LEIA ISTO ANTES DE GERAR QUALQUER TRECHO.** A publicação da B842 falhou às 17:33 ("trecho 3: aparece 0 vez(es) no ar") porque o `nuvem/worker.js` do repositório NÃO tinha as publicações **B721 a B729** (21/12, 09:30–14:02): elas foram ao ar só com o arquivo de trechos e nunca entraram no arquivo. Apliquei as nove no arquivo (commit `da3736d`, 28 trechos; o 7º da B723 já estava). Não publica nada, só iguala o arquivo ao ar.
+- **Ainda há diferença pequena entre o arquivo e o ar**: logo antes da B842 o ar tinha 2.200.720 unidades e o arquivo sincronizado 2.201.782 caracteres. O publicador recusa trecho que não bate com o ar (nada sai errado), mas os testes rodam sobre o arquivo. Falta um conferidor (Action que compara arquivo × ar e mostra onde difere). Enquanto não existir: se a publicação recusar um trecho, é o arquivo que está diferente do ar naquele ponto — procurar nos json antigos de `tools/deploy/publicar`.
+- Com o arquivo igual ao ar, `teste_b621` e `teste_b669` falham 1 verificação cada (foram escritos sem a B723/B725). Base da bateria agora: 10 arquivos (os 8 antigos + esses 2).
+- Regra prática: commit de publicação SEM o `nuvem/worker.js` junto deixa o arquivo para trás. Sempre gerar com o gerador (aplica no arquivo e grava o json).
+
+**No ar por este chat desde 16:35** (todas "ar igual ao enviado: true"):
+- **B839** (16:52): texto do link do empréstimo novo para benefício com menos de 90 dias diz "a aprovação sai em até 60 minutos". Chave B839.
+- **B841** (17:10): na oferta, contrato pequeno (saldo abaixo de R$ 2.000) sem banco na conta rápida é simulado na FACTA de verdade (até 2 por cliente). Chaves B841, B841_MAX, B841_SEG; B841_TODOS desligada.
+- **B842** (17:43): vídeo do Quali sem esperar a vez. Lista com as mais novas primeiro; cada volta olha antes quem já tem o link lido (B721), as "quentes" (esperando o robô) e as 5 mais novas; link do robô libera a próxima volta; pedido ao robô repete em 10/20/40/80/120 min (era 2 h); leitura do vídeo na frente das ordens de documento na resposta ao robô; pedido novo do agente `VIDEO` (ou `VIDEO QUA…`). Chaves B842, VID_NOVOS. Visto no ar: lista refeita 17:45 com as propostas de hoje na frente. Envio automático ponta a ponta ainda não visto (o caso do dia foi furando a fila à mão: pós-venda 17:12, ordem ao robô 17:18, link lido 17:23, enviado 17:24).
+- **B843** (17:53): a nuvem não cobra link de proposta que o cliente já trocou por outra. Antes do lembrete do horário combinado e dos toques do link ela olha, na mesma leitura do New Corban, se o cliente assinou OUTRA proposta depois daquele link: empréstimo novo do mesmo benefício → antiga substituída (não manda, encerra, nota); outro produto → não cobra sozinha, nota ao agente, segue vigiando. Chave B843. Caso real que originou: lembrete com o link da proposta antiga 35 min depois de o cliente assinar a nova.
+
+- **B844** (18:06): (1) no C6, "AG/AGUARDA DESBLOQ BNF" lido na esteira vira fase desbloqueio NA EVOLUÇÃO e chama o AGENTE com a ordem de conferir o TIPO do bloqueio (o mesmo status serve para o bloqueio que o cliente resolve e para TBM, que não resolve — 2 casos reais conferidos); não abre quando os retornos do banco já falam em TBM/entrante/concessão nem com benefício de menos de 91 dias; (2) lista da evolução: com mais de 200 em andamento, as 150 mais novas entram em toda volta e as outras em rodízio; (3) proposta que aparece na esteira do C6 já em fase de ação entra com a hora da leitura e dispara a evolução na hora. Chaves B844, EVO_NOVAS.
+
+**Achado que explica muito "assinou e ninguém fez nada":** a lista da evolução (`evo_cand`) cortava em 200 na ordem do New Corban (atualização mais ANTIGA primeiro). Em 23/12 17:40 tinha 200 propostas e NENHUMA de hoje. A proposta nova só era olhada quando chegava aviso do New Corban ou mudança na esteira do C6. A do vídeo (`vid_cand`, 80) tinha o mesmo corte.
+
+**Casos do dia (para quem pegar a continuação):**
+- Proposta do C6 não assinada com conta errada: a ordem de cancelar (B503) foi ao robô às 12:23, mas o cancelamento automático está desligado desde a 17.85 (falta reconferir a assinatura na hora) e ninguém cancelou à mão. Cancelei às 17:00 conferindo a esteira antes e depois; o agente redigitou e o link novo saiu 17:16. **Pendente: robô reconferir a assinatura na hora de cancelar e religar o automático.**
+- Cliente do C6 assinada 10:33, "AG DESBLOQ BNF" na esteira e New Corban só em ANDAMENTO: ninguém foi chamado. Desbloqueio mandado à mão 17:13 (ordem da Stefany). É o caso da B844.
+- No C6 o status alterna "CONSULTA MARGEM" ↔ "AGUARDA DESBLOQ BNF" a cada ~30 min (o banco reconsulta a margem). Num cliente da troca isso chamou o agente 10 vezes no dia ("tarefa da portabilidade", todas SEM ENVIO DE PROPÓSITO). **Pendente: não chamar o agente nesse vai e volta.**
+- Documento: o agente pediu a anexação em 4 propostas, uma ordem por vez. **Pendente (regra da Stefany 17:02): a nuvem pedir sozinha o documento em TODAS as propostas abertas do cliente.**
+
+**Regras salvas hoje à tarde** (RESPOSTA-RAPIDA-AGENTE, bloco "TRÊS REGRAS DE 23/12 À TARDE", agora com 4): documento em todas as propostas abertas; assinou + bloqueio no detalhe do banco → desbloqueio na hora (conferindo o tipo); recado contra golpe 30 min depois da avaliação (texto aprovado 16:53; **código ainda não feito**); Quali em pós-venda = videochamada já liberada (`PEDIDO À NUVEM: VIDEO`).
+
+**Aprovado pela Stefany e ainda NÃO feito:** recado contra golpe no pós-venda (16:53); funil da portabilidade com um card por cliente (16:45); cadastro do contato dividido por produto (15:02, não começado).
+
+**Não visto com cliente real:** B838, B839, B841, B842 (envio automático), B843, B844. Vigiar na primeira hora depois da B844: quantos agentes a evolução chama (as propostas de hoje entraram na conferência de 5 em 5 min) e a linha 'EVOLUÇÃO: N propostas em andamento…' no registro.
+
 ## 23/12 17:10 — plantão do engenheiro (rodada agendada das 16:53): B840 NO AR
 
 - **B840 (17:05, "ar igual ao enviado: true")** — conserto de defeito: a varredura do bot (B623, "o CPF já veio e nada saiu → consulto de novo") consultava o mesmo CPF sem parar quando a resposta da nuvem tinha saído em OUTRA conversa do mesmo cliente. A varredura olha uma conversa só; a consulta entregue por ela marca o cliente de novo para a varredura → nova consulta a cada ~3 min, por até 3 h. Visto em 23/12: 1 cliente sem margem, já respondido, consultado 18 vezes em 1 h (FullConsig + New Corban a cada volta). A trava da mensagem repetida segurou os textos; o cliente não recebeu nada em dobro.

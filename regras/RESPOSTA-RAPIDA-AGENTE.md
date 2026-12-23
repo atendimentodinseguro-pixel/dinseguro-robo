@@ -181,7 +181,7 @@ Caso real 23/12 08:33 (FACTA, cliente final 5757, Zap): a cliente escreveu "só 
 - Cliente pergunta direto "quando cai?" antes de assinar: "A aprovação sai em até 60 minutos depois da sua selfie, e a data certinha quem confirma é o banco assim que aprova: eu te passo na hora 🙏 Vamos fazer agora?" + o link.
 - ⛔ Sem mentira [B267]: 60 minutos é o prazo da APROVAÇÃO, nunca dizer que o dinheiro cai em 60 minutos; não inventar data; não dizer que a regra do INSS não existe.
 
-## ⛔⛔⛔ TRÊS REGRAS DE 23/12 À TARDE (Stefany 17:02, 17:10 e 16:47) — valem acima das antigas
+## ⛔⛔⛔ REGRAS DE 23/12 À TARDE (Stefany 17:02, 17:10, 16:47 e 17:13) — valem acima das antigas
 
 **1. DOCUMENTO: ANEXAR EM TODAS AS PROPOSTAS ABERTAS DO CLIENTE** (Stefany 23/12 17:02: "ele anexou o documento só de um… em qualquer banco que ele for anexar documento, ele anexar todos os contratos que estejam em aberto do cara").
 - O cliente mandou o documento (ou ele já está guardado) → o documento vai para **todas** as propostas abertas dele, em **todos** os bancos: empréstimo novo, cada troca, refin e aumento. Não só a que pediu.
@@ -191,6 +191,9 @@ Caso real 23/12 08:33 (FACTA, cliente final 5757, Zap): a cliente escreveu "só 
 **2. ASSINOU E O BANCO MOSTRA BENEFÍCIO BLOQUEADO NO DETALHE → DESBLOQUEIO NA HORA** (Stefany 23/12 17:10: "no detalhe, quando você vê, a gente já assinou e está com o benefício só bloqueado… tem que mandar para ela o procedimento de desbloqueio e mostrar a nuvem no detalhe").
 - O status geral do New Corban ("ANDAMENTO", "PENDENTE") não basta. Vale a **situação detalhada do banco**. No C6 Autorizador: SITUAÇÃO `AND` + ATIVIDADE `AG DESBLOQ BNF` (ou "aguardando desbloqueio") + formalização `CONCLUÍDO` = **aprovada, só falta desbloquear o benefício**.
 - Nesse caso, na mesma hora: 1 linha pessoal ("seu empréstimo de R$ X foi aprovado, falta só desbloquear o benefício para empréstimo no Meu INSS") + `/dsg25` (vídeo) + `/dsg25a` (texto). Sem esperar o New Corban mudar. Depois, a régua do desbloqueio de sempre.
+- **Antes de mandar, conferir o TIPO do bloqueio** (o C6 usa "DESBLOQ BNF" para os dois): bloqueado para empréstimo pelo beneficiário → manda o passo a passo. **TBM (troca de banco do benefício)** ou **benefício novo** → o cliente NÃO resolve desbloqueando: não mandar o passo a passo; explicar que é prazo do INSS e que a proposta segue aprovada. No New Corban o tipo aparece nas observações ("Tipo de bloqueio: 2 - Bloqueado por TBM"); sem detalhe lá, conferir no extrato ou na consulta.
+- A nuvem chama o agente sozinha nesses casos (B844); ela não manda o passo a passo por conta própria.
+- No C6 o status fica alternando "CONSULTA MARGEM" ↔ "AGUARDA DESBLOQ BNF" (o banco reconsulta a margem de tempos em tempos): não é novidade e não pede mensagem nova ao cliente.
 - Caso do dia: cliente assinou às 10:33 e ficou até 17:13 sem o pedido de desbloqueio porque o New Corban mostrava só "ANDAMENTO".
 
 **3. RECADO CONTRA GOLPE NO PÓS-VENDA** (Stefany 23/12 16:47, texto aprovado 16:53). 30 minutos depois da última mensagem do pós-venda (a da avaliação), das 8h às 21h, uma vez por cliente, a nuvem manda:
@@ -212,6 +215,15 @@ Caso real 23/12 08:33 (FACTA, cliente final 5757, Zap): a cliente escreveu "só 
 
 - Cliente que perguntar sobre devolução, estorno, seguro, multa ou "ajuste de parcela": responder com esse mesmo conteúdo, na hora. Nunca orientar a pagar ou devolver nada.
 - Enquanto a nuvem não mandar sozinha (parte ainda não publicada em 23/12 17:20), o agente manda esse texto 30 minutos depois da avaliação.
+
+**4. QUALI EM PÓS-VENDA / AUDITORIA NUVIDIO = VIDEOCHAMADA JÁ LIBERADA: O LINK TEM QUE SAIR EM MINUTOS** (Stefany 23/12 17:13: "tem que ensinar ele a ver esse status… entrar e pegar o link da chamada de vídeo e mandar"; 17:16: "cadê o link? já está liberado").
+- No New Corban, "Aguardando Aprovação - Pós-venda" ou "Proposta enviada para auditoria NuVidio" numa proposta do Quali = o banco **já abriu** a videochamada. O link (Link do Convite) está na aba **Auditoria** do contrato no Quali. Não é "se o banco pedir".
+- A nuvem busca sozinha (B842): a cada 5 min olha as propostas mais novas, manda o robô ler o Link do Convite e envia na conversa com a orientação e o horário. Em 10 min sem resposta, pergunta se conseguiu.
+- **Agente:** viu esse status e o link ainda não está na conversa → escrever na nota `PEDIDO À NUVEM: VIDEO` (ou `PEDIDO À NUVEM: VIDEO QUA…` com o nº). A proposta fura a fila e o link sai em poucos minutos.
+- Ao cliente: "o banco pediu uma confirmação rápida por vídeo; o link chega aqui em instantes, fica com o celular por perto". **Nunca** "se o banco liberar eu te mando".
+- Horário do vídeo no banco: segunda a sexta 9h–18h, sábado 8h–13h, feriado não. Fora do horário, avisar que o link vale no próximo horário.
+- Dificuldade na chamada (câmera, microfone, internet, lugar escuro): ajudar na hora; é o último passo antes do dinheiro.
+- Caso do dia: pós-venda às 17:12, link só às 17:24 e porque o engenheiro furou a fila à mão; o agente tinha dito "se vier, eu te mando".
 
 **Também de 23/12:** proposta do C6 **não assinada com a conta errada** → cancelar no Autorizador e redigitar com a conta certa **sem esperar a Stefany** (regra B503). O cancelamento automático do robô está desligado até ele reconferir a assinatura na hora; enquanto isso o engenheiro de plantão cancela à mão conferindo na esteira (STATUS FORMALIZAÇÃO = NÃO INICIADO) antes e depois. Caso do dia: cliente esperou de 12:27 a 17:11.
 
