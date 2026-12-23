@@ -7,8 +7,8 @@
 #  1) a lista de propostas a olhar vinha na ordem do New Corban (as mais novas no FIM) e a nuvem lê 10 a cada 5 minutos, em
 #     rodízio: a proposta recém-assinada esperava até 40 minutos para ser olhada, e com mais de 80 na lista nem entrava;
 #  2) depois que o robô lia o link na aba Auditoria, o envio esperava a proposta voltar à vez no rodízio (até mais 40 minutos);
-#  3) a marca "já pedi ao robô" nunca vencia (era para valer 2 horas): se o banco ainda não tinha aberto a videochamada na 1ª
-#     leitura, a nuvem NUNCA pedia de novo;
+#  3) o pedido ao robô só se repetia depois de 2 horas (B721): se o banco ainda não tinha aberto a videochamada na 1ª leitura,
+#     o cliente esperava 2 horas pela 2ª;
 #  4) na fila da aba do Quali a leitura do vídeo ia atrás de até 8 ordens de documento.
 # AGORA (chave B842; B842 = 0 volta tudo ao que era):
 #  - a lista fica com as mais novas primeiro (data de assinatura ou de atualização), Quali na frente como antes;
@@ -17,6 +17,9 @@
 #  - o robô devolveu o link → a próxima volta é liberada na hora (no minuto seguinte o link sai);
 #  - o robô não achou o link → pede de novo em 10 min, depois 20, 40, 80 e 120 min;
 #  - a ordem do vídeo vai na frente das ordens de documento na resposta ao robô.
+# ATENÇÃO (achado de 23/12 17:35): este trecho da nuvem já tinha a B721 NO AR (21/12: quem tem o link lido entra primeiro; pedido ao robô
+# repete a cada 2 h; observações de 6 dias) e ela NÃO estava no worker.js do repositório (B721 a B729 foram publicadas só com o json).
+# O worker.js foi sincronizado antes desta publicação e os trechos abaixo são em cima do que está no ar.
 # Não muda texto ao cliente, horário do vídeo (seg a sex 9h–18h, sábado 8h–13h) nem quem recebe.
 import json, pathlib, sys
 raiz = pathlib.Path(__file__).resolve().parents[2]; W = raiz / 'nuvem/worker.js'
@@ -24,12 +27,12 @@ raiz = pathlib.Path(__file__).resolve().parents[2]; W = raiz / 'nuvem/worker.js'
 AJUDA = (
   "/* B842 (Stefany 23/12 17:13 e 17:16, caso real: proposta do Quali em pós-venda às 17:12 e o link da videochamada só saiu às 17:24 porque o engenheiro furou a fila à mão): o vídeo do Quali não espera a vez. "
   "(1) lista com as mais novas primeiro; (2) cada volta olha antes as quentes (esperando o robô / link recém-chegado) e as VID_NOVOS (5) mais novas; (3) link chegou do robô → a próxima volta é liberada; "
-  "(4) a marca 'já pedi ao robô' não vencia nunca (o leitor não olha a validade): agora pede de novo em 10, 20, 40, 80 e 120 min; (5) a ordem do vídeo vai na frente das de documento. B842 = 0 desliga tudo. */\n"
+  "(4) o pedido ao robô só se repetia depois de 2 h (B721): agora pede de novo em 10, 20, 40, 80 e 120 min; (5) a ordem do vídeo vai na frente das de documento. B842 = 0 desliga tudo. */\n"
   "const b842On = env => String((env && env.B842) || '1') !== '0';\n"
   "const vidT842 = p => { const d = (p && p.dates) || {}; const dt = s => Date.parse(String(s || '').replace(' ', 'T') + '-03:00') || 0; return Math.max(dt(d.updated_at), dt(d.formalization_date)); };\n"
   "const vidNovos842 = env => { const v = env && env.VID_NOVOS; const n = (v === undefined || v === null || v === '') ? 5 : +v; return Math.max(0, Math.min(15, Number.isFinite(n) ? Math.floor(n) : 5)); };\n"
   "const vidLe842 = v => { if (!v) return null; let o = null; try { o = JSON.parse(String(v)); } catch (e) { o = null; } if (o && typeof o === 'object') return { t: +o.t || 0, n: Math.max(1, +o.n || 1) }; const t = +v || 0; return t ? { t, n: 1 } : null; };\n"
-  "const vidEspera842 = (env, v, ag) => { if (!v) return false; if (!b842On(env)) return true; const o = vidLe842(v); if (!o || !o.t) return false; const min = Math.min(120, 10 * Math.pow(2, Math.min(6, o.n - 1))); return ag - o.t < min * 60000; };   /* true = ainda no prazo de espera (não pede de novo) */\n"
+  "const vidEspera842 = (env, v, ag) => { if (!b842On(env)) return !(ag - (+v || 0) > 2 * 3600000); if (!v) return false; const o = vidLe842(v); if (!o || !o.t) return false; const min = Math.min(120, 10 * Math.pow(2, Math.min(6, o.n - 1))); return ag - o.t < min * 60000; };   /* true = ainda no prazo de espera (não pede de novo) */\n"
   "const vidPonto842 = (lote, i, R) => { let m = -1; for (let k = Math.max(0, i); k < lote.length; k++) { const j = R.findIndex(y => String(y) === String(lote[k])); if (j >= 0 && (m < 0 || j < m)) m = j; } return m; };   /* limite do New Corban no meio da volta: de qual ponto do rodízio continuar (-1 = o lote do rodízio já foi todo lido) */\n"
   "const vidMarca842 = (env, v, ag) => { if (!b842On(env)) return String(ag); const o = vidLe842(v); return JSON.stringify({ t: ag, n: o && ag - o.t < 6 * 3600000 ? Math.min(9, o.n + 1) : 1 }); };\n"
   "async function vidQuente842(env, ag) { try { const r = await env.DB.prepare(\"SELECT v FROM kv WHERE k = 'vid_quente'\").first(); const L = r && r.v ? JSON.parse(r.v) : []; return (Array.isArray(L) ? L : []).filter(x => x && x.id && ag - (+x.t || 0) < 45 * 60000).map(x => x.id).slice(-10); } catch (e) { return []; } }\n"
@@ -52,15 +55,15 @@ T = [
   # 1) lista: as mais novas primeiro (Quali na frente, como antes)
   [".sort((a, b) => (vidQa(env, b) ? 1 : 0) - (vidQa(env, a) ? 1 : 0)).map(p => p.id).slice(0, 80);",
    ".sort((a, b) => ((vidQa(env, b) ? 1 : 0) - (vidQa(env, a) ? 1 : 0)) || (b842On(env) ? vidT842(b) - vidT842(a) : 0)).map(p => p.id).slice(0, 80);"],
-  # 2) cada volta: quentes + as mais novas, depois o lote do rodízio
-  ["const lote = C.slice(pos, pos + LT9); await kp('vid_pos', pos + LT9 >= C.length ? 0 : pos + LT9, 86400000);",
-   "let lote = C.slice(pos, pos + LT9); const R842 = lote; await kp('vid_pos', pos + LT9 >= C.length ? 0 : pos + LT9, 86400000); if (b842On(env)) { const S842 = new Set(); const pri842 = (await vidQuente842(env, ag)).concat(C.slice(0, vidNovos842(env))).filter(x => { const k8 = String(x); if (S842.has(k8)) return false; S842.add(k8); return true; }); lote = pri842.concat(lote.filter(x => !S842.has(String(x)))); }   /* B842: quentes e mais novas na frente do rodízio */"],
+  # 2) cada volta: quentes + as mais novas, depois o lote do rodízio (em cima da B721, que já põe na frente quem tem o link lido)
+  ["let lote = C.slice(pos, pos + LT9); if (String(env.VID_PRIOR || '1') !== '0' && vidHora719(env)) {",
+   "let lote = C.slice(pos, pos + LT9); const R842 = lote; if (b842On(env)) { const S842 = new Set(); const pri842 = (await vidQuente842(env, ag)).concat(C.slice(0, vidNovos842(env))).filter(x => { const k8 = String(x); if (S842.has(k8)) return false; S842.add(k8); return true; }); lote = pri842.concat(lote.filter(x => !S842.has(String(x)))); }   /* B842: quentes e mais novas na frente do rodízio */ if (String(env.VID_PRIOR || '1') !== '0' && vidHora719(env)) {"],
   # 3) limite do New Corban no meio da volta: o ponto do rodízio não conta as da frente
   ["await kp('vid_pos', pos + i822, 86400000);",
    "{ const j842 = b842On(env) ? vidPonto842(lote, i822, R842) : i822; if (j842 >= 0) await kp('vid_pos', pos + j842, 86400000); }"],
   # 4) "já pedi ao robô": prazo de verdade (10, 20, 40, 80, 120 min) em vez de nunca mais
-  ["else if (!(await kq('vidq_t_' + id))) { try { const dq = await ncReq2(env, 'GET', '/proposals/' + id);",
-   "else if (!vidEspera842(env, await kq('vidq_t_' + id), ag)) { try { const dq = await ncReq2(env, 'GET', '/proposals/' + id);"],
+  ["else if (ag - (+(await kq('vidq_t_' + id)) || 0) > 2 * 3600000) {",
+   "else if (!vidEspera842(env, await kq('vidq_t_' + id), ag)) {"],
   ["await kp('vidq_t_' + id, ag, 2 * 3600000);",
    "await kp('vidq_t_' + id, vidMarca842(env, await kq('vidq_t_' + id), ag), 2 * 3600000); if (b842On(env)) await vidQuentePoe842(env, id, ag);"],
   # 5) o robô devolveu o link → libera a próxima volta e mantém a proposta quente

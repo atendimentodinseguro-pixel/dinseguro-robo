@@ -55,7 +55,7 @@ T('2º pedido: espera 20 min', W.vidEspera842({}, JSON.stringify({ t: A0 - 19 * 
 T('do 5º pedido em diante: no máximo 2 h', W.vidEspera842({}, JSON.stringify({ t: A0 - 119 * MIN, n: 7 }), A0) === true && W.vidEspera842({}, JSON.stringify({ t: A0 - 121 * MIN, n: 7 }), A0) === false);
 T('marca antiga (só a hora) de 3 dias atrás → NÃO trava mais', W.vidEspera842({}, String(A0 - 3 * 24 * H), A0) === false);
 T('marca antiga (só a hora) de 5 min atrás → espera', W.vidEspera842({}, String(A0 - 5 * MIN), A0) === true);
-T('B842 = 0: qualquer marca trava, como antes', W.vidEspera842({ B842: '0' }, String(A0 - 3 * 24 * H), A0) === true && W.vidEspera842({ B842: '0' }, '', A0) === false);
+T('B842 = 0: vale a regra de antes (B721): espera 2 h', W.vidEspera842({ B842: '0' }, String(A0 - 30 * MIN), A0) === true && W.vidEspera842({ B842: '0' }, String(A0 - 121 * MIN), A0) === false && W.vidEspera842({ B842: '0' }, '', A0) === false);
 T('marca nova começa na 1ª tentativa', W.vidMarca842({}, '', A0) === JSON.stringify({ t: A0, n: 1 }));
 T('marca seguinte conta a tentativa', W.vidMarca842({}, JSON.stringify({ t: A0 - 10 * MIN, n: 1 }), A0) === JSON.stringify({ t: A0, n: 2 }));
 T('marca de mais de 6 h atrás recomeça a contagem', W.vidMarca842({}, JSON.stringify({ t: A0 - 7 * H, n: 4 }), A0) === JSON.stringify({ t: A0, n: 1 }));
@@ -103,7 +103,7 @@ M0 = novoCaso({ B842: '0' }); M0.poe('vid_cand', TRINTA().map(p => p.id).reverse
 T('B842 = 0: com a proposta no lote da vez, a ordem ao robô sai igual a antes', Q0.length === 1 && Q0[0].pid === 130 && M0.kv('vidq_t_130') === String(AGORA), { Q0, m: M0.kv('vidq_t_130') });
 await W.vidRes719(M0.env, [{ id: Q0[0].id, d: 'LINK_VIDEO https://nuvidio.me/testeB842old' }]); T('B842 = 0: a trava do vigia fica (como antes)', M0.kv('vidvig_t') !== null);
 AGORA += 1 * MIN; await W.f2VideoVigia(M0.env); T('B842 = 0: 1 minuto depois nada saiu', !(M0.J('wa_ord') || []).length);
-AGORA += 5 * MIN; await W.f2VideoVigia(M0.env); T('B842 = 0: na volta seguinte o rodízio está em outro lote e o link continua parado', !(M0.J('wa_ord') || []).length && !M0.kv('vid_quente'), M0.J('wa_ord'));
+AGORA += 5 * MIN; await W.f2VideoVigia(M0.env); T('B842 = 0: só na volta seguinte (5 min) o link sai, pela B721 (quem tem link lido entra primeiro)', (M0.J('wa_ord') || []).length === 1 && !M0.kv('vid_quente'), M0.J('wa_ord'));
 
 // ───────── E. o robô NÃO achou o link → pede de novo em 10 min (não antes, e não nunca mais) ─────────
 M = novoCaso(); await W.f2VideoVigia(M.env); Q = M.J('vidq') || []; const t0 = AGORA;
@@ -116,11 +116,13 @@ T('12 min depois: pede de novo ao robô (2ª tentativa)', Q.length === 1 && Q[0]
 await W.vidRes719(M.env, [{ id: Q[0].id, d: 'a aba Auditoria abriu sem o Link do Convite' }]);
 AGORA = t0 + 12 * MIN + 16 * MIN; await W.f2VideoVigia(M.env); T('depois da 2ª: espera 20 min (16 min ainda não)', (M.J('vidq') || []).length === 0);
 AGORA = t0 + 12 * MIN + 22 * MIN; await W.f2VideoVigia(M.env); T('22 min depois da 2ª: 3ª tentativa', (M.J('vidq') || []).length === 1 && (M.J('vidq_t_130') || {}).n === 3, M.kv('vidq_t_130'));
-// marca antiga que nunca vencia
-M = novoCaso(); M.poe('vidq_t_130', String(AGORA - 2 * 24 * H)); await W.f2VideoVigia(M.env);
-T('marca antiga de 2 dias (formato velho) não trava mais: pede ao robô', (M.J('vidq') || []).length === 1, M.J('vidq'));
-M0 = novoCaso({ B842: '0' }); M0.poe('vid_cand', TRINTA().map(p => p.id).reverse()); M0.poe('vid_pos', '0'); M0.poe('vidq_t_130', String(AGORA - 2 * 24 * H)); await W.f2VideoVigia(M0.env);
-T('B842 = 0: a marca antiga trava para sempre (o defeito de antes)', !(M0.J('vidq') || []).length);
+// marca no formato antigo (só a hora), de 30 min atrás
+M = novoCaso(); M.poe('vidq_t_130', String(AGORA - 30 * MIN)); await W.f2VideoVigia(M.env);
+T('marca antiga de 30 min (formato velho): já pede de novo ao robô', (M.J('vidq') || []).length === 1 && (M.J('vidq_t_130') || {}).n === 2, { q: M.J('vidq'), m: M.kv('vidq_t_130') });
+M0 = novoCaso({ B842: '0' }); M0.poe('vid_cand', TRINTA().map(p => p.id).reverse()); M0.poe('vid_pos', '0'); M0.poe('vidq_t_130', String(AGORA - 30 * MIN)); await W.f2VideoVigia(M0.env);
+T('B842 = 0: com 30 min ainda espera (regra de 2 h da B721)', !(M0.J('vidq') || []).length);
+M0 = novoCaso({ B842: '0' }); M0.poe('vid_cand', TRINTA().map(p => p.id).reverse()); M0.poe('vid_pos', '0'); M0.poe('vidq_t_130', String(AGORA - 125 * MIN)); await W.f2VideoVigia(M0.env);
+T('B842 = 0: depois de 2 h pede de novo e a marca volta a ser só a hora', (M0.J('vidq') || []).length === 1 && M0.kv('vidq_t_130') === String(AGORA), M0.kv('vidq_t_130'));
 
 // ───────── F. limite do New Corban no meio da volta: o rodízio continua do ponto certo ─────────
 const LIM = { s: 429, j: { message: 'Limite de requisições em janela curta atingido. Aguarde alguns instantes.', retry_after_seconds: 16 } };
@@ -135,6 +137,9 @@ T('VID_NOVOS = 0: só a quente vai na frente', M.lidas()[0] === 105 && M.lidas()
 T('a quente em pós-venda vira ordem ao robô', (M.J('vidq') || []).some(x => x.pid === 105), M.J('vidq'));
 M = novoCaso(); M.poe('vid_quente', [{ id: 105, t: AGORA - 46 * MIN }, { id: 106, t: AGORA - 10 * MIN }]); const HQ = await W.vidQuente842(M.env, AGORA);
 T('quente dura 45 min', JSON.stringify(HQ) === '[106]', HQ);
+M = novoCaso(undefined, { obs: { 130: POS, 108: POS } }); await W.vidQuentePoe842(M.env, 104, AGORA); M.poe('vidlink_108', 'https://nuvidio.me/testeB842ordem'); await W.f2VideoVigia(M.env);
+T('ordem da volta: quem já tem o link lido (B721) → quentes → as 5 mais novas → rodízio', JSON.stringify(M.lidas().slice(0, 8)) === JSON.stringify([108, 104, 130, 129, 128, 127, 126, 120]), M.lidas());
+T('quem já tinha o link lido recebe na mesma volta', (M.J('wa_ord') || []).some(x => /testeB842ordem/.test(x.texto)), M.J('wa_ord'));
 M = novoCaso(); M.poe('vid_pos', '0'); await W.f2VideoVigia(M.env);
 T('rodízio no começo: as 5 mais novas não são lidas duas vezes', M.lidas().length === 10 && new Set(M.lidas()).size === 10, M.lidas());
 
