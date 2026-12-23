@@ -208,3 +208,32 @@ A régua da portabilidade não para mais calada quando a troca é reprovada por 
 
 ## Régua: uma mensagem por passo por cliente (Stefany 22/12 15:40 'sim' — B777)
 Cliente com várias trocas recebe UMA mensagem de cada passo da régua no dia (antes saía uma por proposta: caso Veronice, 4 "Dia 0" iguais). B777 = 0 volta ao antigo.
+
+## Funil "Portabilidade INSS" no CRM do Zap (Stefany 23/12 14:19 — B832)
+Fala dela: "criar também a parte da portabilidade que não tem lá… assinou, aguardando CIP, enviado para CIP, primeiro dia… quinto dia, porque aí a gente consegue controlar o fluxo dos clientes por ali… saber quem a gente tem que abordar para não perder o saldo no dia… e ensinar certinho o agente e o robô a classificar correto o cliente."
+
+Depois que a troca é ASSINADA, o card do cliente sai do funil "Vendas INSS" e passa a andar no funil **"Portabilidade INSS"**. Quem move é a NUVEM, sozinha, a cada 10 minutos, pelo status do banco (as duas pernas: portabilidade e refin) e pela linha do tempo da proposta. Cliente com várias trocas fica na coluna da troca MAIS URGENTE.
+
+| Coluna | O que quer dizer | Quem age |
+|---|---|---|
+| Assinou - banco analisando | Assinou; o banco novo analisa crédito e documentos, ainda sem pedir o saldo | banco |
+| Falta documento | O banco pediu documento | cliente manda; nós anexamos |
+| Falta desbloqueio | Benefício bloqueado para empréstimo (antes do saldo, ou depois do saldo pago, para o troco sair) | cliente (Meu INSS / 135) |
+| Falta anuência da portabilidade | O cliente precisa confirmar a portabilidade no Meu INSS; tem data limite e, vencendo, a troca cai | cliente |
+| CIP - aguardando envio | Aprovada, o pedido do saldo ainda não saiu (ou saiu hoje) | banco |
+| CIP - 1º ao 5º dia útil | Dias ÚTEIS contados do pedido do saldo, os mesmos da régua ("Dia X de 5") | banco antigo; nós cuidamos do cliente |
+| Prazo vencido - cobrar o banco | Passaram os 5 dias úteis sem o saldo, ou a anuência venceu | nós |
+| Saldo voltou - ajustar refin | O saldo voltou diferente do previsto: ajustar o refin | nós |
+| Saldo pago - refin averbando | O banco novo quitou o contrato antigo; falta o refin averbar para o troco sair | banco |
+| Risco - banco antigo ofereceu | O cliente falou de oferta do banco antigo ou de desistir | agente, HOJE |
+| Troco pago | Troca concluída | fim |
+| Banco antigo segurou | Retenção | fim (follow-up B776) |
+| Reprovada ou cancelada | O banco reprovou ou a proposta foi cancelada | fim |
+
+Para o agente:
+- ⛔ **Não mova à mão o card que está no funil "Portabilidade INSS".** A nuvem recoloca pela situação do banco na volta seguinte. Se a coluna parecer errada, escreva na nota `ENGENHEIRO: card da portabilidade na coluna errada — <o que você viu no banco>`.
+- **Use a coluna para saber o que falar**: "Falta desbloqueio", "Falta anuência" e "Falta documento" = o cliente tem uma tarefa → mande o padrão daquela fase (dsg25a + dsg25 · /anuencia + /anuencia2 · CLT1) se ainda não saiu hoje. "CIP - 4º dia" e "5º dia" = o banco antigo costuma ligar → reforçar a regra da retenção [B551]: responder NÃO ao banco antigo.
+- **"Risco - banco antigo ofereceu" é venda em perigo**: PRIORIDADE 00 e B551 — pedir a proposta do banco antigo para comparar, mostrar o que ele perde (troco + meses sem desconto) e pedir para responder NÃO. Nunca orientar a aceitar.
+- Enquanto o card está numa coluna ativa da portabilidade, simulação nova, link ou "sem margem" NÃO tiram o card de lá: é de propósito (a troca em andamento é o que mais vale). O atendimento do outro produto segue normal na conversa.
+- Um card por cliente: quem tem empréstimo novo E troca em andamento aparece só no funil da portabilidade até o troco sair.
+- Na nuvem: B832 (chaves B832, PF_GUARDA, PF_MIN, PF_MAX; kv `pf_modo` = `ver` ou `liga`, `pf_max`).
