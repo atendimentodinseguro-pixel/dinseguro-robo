@@ -1,0 +1,6 @@
+[
+ [
+  "if (!q9 && String(env.RFF_SEMENVIO || '1') !== '0'",
+  "if (!q9 && !R.fase && String(env.RFF_SEMDESB || '1') !== '0' && NT9.some(x => x.t > (+R.cria || 0) - 24 * 3600000 && /AGENTE NUVEM/.test(x.tx) && /\\bsem (desbloqueio|anu[êe]ncia)/i.test(x.tx))) q9 = 'o agente avaliou: não é hora de desbloqueio/anuência';   /* RFF_SEMDESB (engenheiro 23/12, falhas 3913 e 3914, finais 6514 e 3193: régua ligada sem fase pelo ASSINOU; o agente já tinha anotado 'sem desbloqueio' e a régua registrou falha 3 h depois). Só muda o registro. RFF_SEMDESB = 0 desliga */ if (!q9 && String(env.RFF_SEMENVIO || '1') !== '0'"
+ ]
+]
