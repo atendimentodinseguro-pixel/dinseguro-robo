@@ -1,0 +1,10 @@
+[
+[
+"const r9 = await zrEnvia(env, sid, f13t, ret.tx); if (r9.ok) { await kp(kv9, 'zap data', 3 * 86400000); n++;",
+"const r9 = await zrEnvia(env, sid, f13t, ret.tx); if (r9.ok) { if (!r9.dup) { try { await aprov813(env, sid, f13t); } catch (e) {} }   /* B813 */ await kp(kv9, 'zap data', 3 * 86400000); n++;"
+],
+[
+"async function acRetData(env, p, det, tf) {",
+"/* B813 VÍDEO DO APROVADO COM MENOS DE 90 DIAS (Stefany 23/12 08:48: 'esse vídeo é para ser enviado assim que o cliente, que tem menos de 90 dias, foi aprovado… além daquela mensagem, vamos colocar esse vídeo também… mostra o cliente os procedimentos, o que acontece, dá mais segurança… sempre que o cliente for aprovado… no mesmo formato, só vai incluir esse vídeo'): logo depois da mensagem automática de APROVADO com a data (DDB + 91) no Zap, a nuvem manda o vídeo de acompanhamento dos 90 dias (1 tentativa extra se falhar). Mensagem repetida/barrada = sem vídeo. B813 = 0 desliga. */\nconst APROV90_VIDEO = 'https://cdn.jsdelivr.net/gh/atendimentodinseguro-pixel/dinseguro-robo@2299275/midia/aprovado-90-dias.mp4';\nasync function aprov813(env, sid, f) { if (String(env.B813 || '1') === '0' || !sid || !f) return null; await dorme2(1500); let v = await zrVideo640(env, sid, f, APROV90_VIDEO); if (!v.ok) { await dorme2(3000); v = await zrVideo640(env, sid, f, APROV90_VIDEO); } try { await log(env, 'f2', String(f).slice(-4) + ' B813: vídeo do aprovado (90 dias) ' + (v.ok ? 'enviado' : 'NÃO saiu (' + String(v.http) + ' ' + String(v.txt || '') + ')')); } catch (e) {} return v; }\nasync function acRetData(env, p, det, tf) {"
+]
+]
