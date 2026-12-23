@@ -6,6 +6,14 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 23/12 13:15 — plantão do engenheiro (rodada agendada das 12:53): B826 NO AR
+
+- **B826 (13:06, "ar igual ao enviado: true")** — invalidez com menos de 60 anos não cai na FACTA quando o banco da vez não dá oferta na hora de digitar. A regra já existia (`f2Prox`: no invalidez a FACTA só entra com 60 anos ou mais) e os outros caminhos passavam a idade; a digitação (`f2Digita`) chamava sem a idade e a FACTA entrava. Agora segue para o C6 (se ainda não tentou) ou devolve ao agente com a nota "NÃO digitar na FACTA (B826)". 60 anos ou mais, idade desconhecida e quem não é invalidez: igual a antes. Sem texto novo para cliente. Chave `B826`; contador `b826_semfacta`. teste_b826 21·0; suíte igual antes e depois (162 passam; as mesmas 16 já falhavam).
+- **Origem (visto com cliente real, 12:07–12:17):** invalidez, 51 anos; o AJUSTAR DADOS de conta redigitou, o C6 não deu oferta, a nuvem digitou na FACTA, o cliente ASSINOU e a FACTA cancelou 6 minutos depois ("fora da regra: idade ou tempo de benefício"). O agente já combinou com o cliente refazer no C6; falta sair o cancelamento da proposta antiga do C6 (conta errada, não assinada), que o robô 17.84 não consegue fazer.
+- **Ainda NÃO visto com cliente real:** o B826.
+- **A rodada agendada NÃO enxerga as abas do robô** (ficam no grupo de abas de outro chat). Sem foto de tela, os sinais são: `batida_viva` e `pecas` (tabela kv do D1) e o campo `tl` do KV `c6_esteira` (hora em que o robô leu a esteira do C6: recente = aba do C6 logada e andando). Às 12:55 estava tudo vivo.
+- **Em aberto, visto nesta rodada:** (1) pedidos de texto livre `ROBO: …` sem executor no Chrome (cancelar no C6, IN100 no Quali, nova tentativa de averbação no Quali): o robô "pega" o pedido, nada acontece e depois de ~22 min a bola volta ao agente — 3 clientes entre 12:18 e 13:00. (2) documento do C6 em proposta com atividade AGUARDA FORM DIG WEB: 2 propostas com 6 tentativas cada ("não fez em 8 min" e depois "abri 2 vezes em 1 h sem terminar"); o robô abre a DOCUMENTAÇÃO e não termina — depende do robô 17.85 (pronto no chat da auditoria, esperando o sim). (3) a leitura da esteira do C6 que chega à nuvem tinha 251 propostas e nenhuma criada depois das ~9h de 23/12: proposta nova do dia aparece como "não aparece na esteira" (B816) e fica fora da guarda do B818 item 3 — conferir na tela se a esteira corta em 250 linhas.
+
 ## 23/12 13:10 — chat da auditoria (conta 1): B819, B820, B822, B823, B824 e B825 NO AR; B821 e o robô 17.85 PRONTOS, esperando o sim
 
 **Publicado depois das 10:55 (todos com "ar igual ao enviado: true"):**
