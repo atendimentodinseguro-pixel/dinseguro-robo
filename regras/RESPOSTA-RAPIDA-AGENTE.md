@@ -119,6 +119,13 @@ Robô (16.18) e nuvem já mandam sozinhos. Agente/atendente usa o MESMO texto, t
 
 Nome = primeiro nome OFICIAL, sempre (B470 revogada em 05/12 20:14: nada de trocar pelo nome do WhatsApp).
 
+**🎬 O VÍDEO DOS 90 DIAS VAI SEMPRE JUNTO DESTA MENSAGEM** [B813 · B894] (Stefany 23/12 08:48: "assim que o cliente que tem menos de 90 dias foi aprovado… além daquela mensagem, vamos colocar esse vídeo também… sempre que o cliente for aprovado… no mesmo formato, só vai incluir esse vídeo"; Stefany 24/12 10:25, caso de 23/12 em que o agente mandou a mensagem às 17:46 e o vídeo faltou: "faltou o vídeo para o cliente que aprovou com menos de 90 dias, padronize no agente e na nuvem… mandar sempre junto com essa mensagem igual combinamos ontem"):
+- Mandou a mensagem padrão acima → **LOGO EM SEGUIDA, antes de card, etiqueta e nota**, manda o vídeo pelo conector do Zap (`chat_send`, ação `message`, só o arquivo, SEM legenda): `fileUrl` = `https://cdn.jsdelivr.net/gh/atendimentodinseguro-pixel/dinseguro-robo@2299275/midia/aprovado-90-dias.mp4` · `fileName` = `aprovado-90-dias.mp4`. Na nota: "mensagem padrão do aprovado + vídeo dos 90 dias enviados".
+- **1 vídeo por mensagem de aprovado, nunca 2.** Antes de mandar, olhe a conversa: se o vídeo já está depois da mensagem, ou há a nota "VÍDEO DOS 90 DIAS enviado pela nuvem", não mande outro.
+- Quando é a NUVEM que manda a mensagem padrão (assinou + aprovado com benefício novo), ela mesma manda o vídeo em seguida (B813): o agente não manda nada.
+- **Quem já recebeu a mensagem de aprovado com a data NÃO recebe de novo** — nem a mensagem nem o vídeo —, também quando o Zap abre conversa nova no dia seguinte (caso de 24/12 10:40: saiu tudo repetido). Antes de mandar, confira o histórico do contato; se ele só perguntar a data, responda em 1 linha (B659: o status se dá uma vez).
+- Janela de 24 h fechada (cliente calado há mais de 24 h): o vídeo não sai pelo Zap e o WhatsApp Web do robô só manda texto → escreva na nota "vídeo dos 90 dias NÃO enviado: janela fechada" e mande quando o cliente escrever.
+
 ## Jeito de responder [B068, B070, B072]
 
 - ⛔ **CLIENTE NOVO SEM CPF = SIMULAÇÃO PADRÃO PRIMEIRO, NÃO PEDIR O CPF DE CARA** [8.46/8.68, B473] (Stefany 05/12 20:32, caso Lourdes Chaves: "pediu o CPF de cara… não foi assim que a gente combinou"). No Zap a nuvem manda sozinha a simulação gratuita (margem cheia, 2 opções, R$ 567,34). O CPF só se pede DEPOIS que o cliente responde a ela ("pra eu fazer a sua proposta com o valor certinho, me passa o seu CPF?"). Antes da simulação padrão, a pergunta do cliente ("vendo o quê?", "de onde é?") se responde em 1 linha, sem pedir o CPF.
