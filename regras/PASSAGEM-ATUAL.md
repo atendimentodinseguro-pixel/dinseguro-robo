@@ -6,6 +6,29 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 24/12 05:30 — conta 1 (Claude 1, chat do relatório de assinaturas): B875 + B876 + B877 NO AR — telefone = o da proposta; as varreduras do New Corban leem até o fim; D-1 da régua pré-90 sem "amanhã" errado
+
+Pedido da Stefany (24/12 04:27–04:36): cliente que completava os 90 dias em 24/12, com proposta do C6 assinada e em AVERBE JÁ, "está recebendo a mensagem de desbloqueio acompanhando 5 dias?" → não estava. "Tem que corrigir o sistema: veja o telefone digitado na proposta, não o que possa ter em outro cadastro" · "essa rotina do acompanhamento nos 5 dias antes do cliente fazer os 90 dias tem que funcionar corretamente".
+
+**B875 (publicada 04:35, OK 04:34, commit 8514d77, "ar igual ao enviado: true").** `foneAtend`: quando a proposta diz qual telefone foi digitado (`references.phone_id`) e ele é um celular válido do cadastro, ESSE é o telefone de todas as rotinas que leem o detalhe da proposta (régua pré-90, dia da liberação, radar, evolução, acompanhamento). Antes valia a ordem do cadastro / janela aberta; com 2 telefones diferentes a régua mandou 3 mensagens (18, 19 e 22/12) para o outro número e o acompanhamento ficou "sem tel". Sem `phone_id` ou número inválido → a escolha de antes. Chave B875. teste_b875 7·0, teste_fone_atend 15·0.
+
+**B876 (publicada 05:24, OK 05:23, commit 3c1a72b, 11 trechos junto com a B877, "ar igual ao enviado: true", configurações iguais).**
+- Causa: a lista `/proposals?updated_since=` vem em ordem CRESCENTE de atualização (o cursor é "data da atualização|id") e as varreduras paravam num número fixo de páginas. Em 24/12: 1.900 propostas atualizadas em 100 dias contra 1.600 lidas (8 × 200) → as ~300 atualizadas por último (de 22/12 para cá) ficavam FORA da régua pré-90 (B786) e do dia da liberação (D91), sem nenhum aviso. A evolução (20 dias, 6 × 200 = 1.200) passou do teto em 24/12 (1.225).
+- Agora leem até o fim: `pgMax876(env, n)` = teto NC_PG_MAX (padrão 60 páginas, máx. 200) em `pre90Varre`, `d91Varre`, `f2Evolucao`, `f2VideoVigia`, `nassVarre`, `anuWaVarre` e `b814Roda`. Se um dia o teto cortar: `corte876` grava falha no registro ("parou no teto de N páginas") + contador `b876_corte`.
+- Só na régua pré-90 e no dia da liberação: a página que bate no limite de requisições espera a pausa do B822 e tenta de novo (`ncPag876`, até 2 vezes); se a leitura falhar, a rotina volta em 10 min (antes 30 min / 1 h) + contador `b876_falhou`.
+- Chave B876 (0 volta ao de antes). teste_b876 33·0 (12 de 12 defeitos plantados pegos); teste_b786 51·0, b801 18·0, b716 14·0; teste_b814 ajustado numa linha (o bloco isolado passa a receber o teto de páginas) 19·0; bateria igual à do repositório sem a mudança (os mesmos 11 arquivos falham nas duas cópias: aum, b613, b621, b641, b669, b680, b712, b774, clt, f2, f2_hora).
+- NÃO mexi nas varreduras de janela curta (não cortam hoje, com ~115 propostas atualizadas por dia): etiquetas por produto (2 dias, 800), revisão B759 (2 dias, 600), **B724 (2 dias, 400 — a mais apertada)**, documento do Quali (3 dias, 1.600), resumo do dia (2 dias, 2.000), vigia da assinatura (24 h, 800), consulta no banco (1.200), régua da port (20 dias: 60 × 100, já avisa no registro quando para no teto). Se o volume dobrar, a B724 é a primeira a cortar.
+- O arquivo publicado usa o texto do AR no trecho do radar (`anuWaVarre` tem o comentário do B723 no ar e não no repositório): `tools/deploy/publicar/b876.json` ≠ `tools/deploy/hunks-b876.json` só nesse trecho.
+
+**B877 (publicada junto, 05:24).** Régua pré-90: no D-1, quando a data NÃO é amanhã (toda sexta-feira e véspera de feriado), o texto diz o dia da semana e a data ("na *segunda-feira (28/12)* é o dia! … melhor horário para você na segunda-feira?") em vez de "amanhã é o dia". Quando é amanhã de verdade, o texto de antes. Chave B877. teste_b877 12·0 (6 de 6 defeitos plantados pegos).
+
+**Ainda não visto com cliente real (conferir):** (1) 24/12 a partir das 6h: o desbloqueio do dia da liberação do caso acima tem que sair para o telefone da proposta (registro `d91_<id>` criado pela varredura + fila do WhatsApp Web `DESBWA_<id>_<dia>`); (2) 24/12 a partir das 9h: régua pré-90 para 3 clientes aprovados (D-2, D-3 e D-5); (3) contadores `b876_corte` e `b876_falhou` em zero; (4) o texto da B877 só aparece numa sexta-feira/véspera de feriado com cliente no D-1 (em 24/12 o único cliente no D-1 ainda não assinou).
+
+**Pendências deste assunto:**
+- Telefones guardados ANTES da B875 não são corrigidos sozinhos: `rad_<id>.fone` (etiqueta 01 R/01 S — no caso de 24/12 a etiqueta foi para o contato do outro número) e `d91_<id>.fone` de quem recebeu o "aprovado com a data". Só importa para cliente com 2 celulares diferentes no cadastro. Conserto de sistema sugerido: nas rotinas que usam telefone guardado, preferir o da proposta quando `customer.foneProp` vier marcado.
+- As marcas "sem tel" antigas vencem sozinhas (acompanhamento: 3 dias; radar: 1 dia).
+- Seis clientes completam os 90 dias até 04/01 e ainda NÃO assinaram (cerca de R$ 216 mil); a régua pré-90 só fala com quem já assinou/aprovou — eles ficam na régua do "falta assinar". Avisado à Stefany em 24/12 05:10.
+
 ## 24/12 05:25 — plantão do engenheiro (rodada agendada das 04:53): B878 NO AR — a nuvem não esquece mais o extrato que ela mesma leu
 
 **B878 (publicada 05:23, commit 0d0ed3c, "ar igual ao enviado: true", configurações iguais) — vista com cliente real na parte da leitura guardada (sem mudar o desfecho); o pedido refeito pela margem do extrato ainda não foi visto.**

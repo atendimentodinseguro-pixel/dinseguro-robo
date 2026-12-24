@@ -268,3 +268,15 @@
   - D-2: deixar o acesso gov.br/Meu INSS funcionando.
   - D-1: amanhã é o dia + qual o melhor horário.
   - Nunca pedir desbloqueio antes do dia; sem link.
+
+## Telefone do cliente = o digitado na proposta — B875 (Stefany 24/12 04:31)
+- "Tem que corrigir o sistema: veja o telefone digitado na proposta, não o que possa ter em outro cadastro."
+- Cadastro do New Corban com mais de um celular: as rotinas automáticas (régua pré-90, dia da liberação/desbloqueio, radar, avisos de aprovado) usam o telefone que foi digitado NAQUELA proposta. Só quando a proposta não informa o telefone vale a escolha antiga (onde o cliente foi atendido / janela aberta).
+- Agente/atendente: antes de mandar retorno de proposta por conta própria, conferir o telefone da proposta, não o primeiro do cadastro.
+
+## Régua pré-90 e dia da liberação têm que alcançar TODOS — B876 + B877 (Stefany 24/12 04:36; OK 05:23)
+- "Essa rotina do acompanhamento nos 5 dias antes do cliente fazer os 90 dias tem que funcionar corretamente."
+- A nuvem lê todas as propostas do New Corban até o fim (antes parava em 1.600 e as atualizadas por último ficavam de fora). Se a leitura cortar ou falhar, fica registrado como falha — nunca em silêncio.
+- D-1 em sexta-feira ou véspera de feriado: a mensagem diz o dia da semana e a data ("na segunda-feira (28/12) é o dia"), nunca "amanhã".
+- A régua pré-90 só fala com quem já assinou e está aprovado esperando; quem ainda não assinou continua na régua do "falta assinar".
+
