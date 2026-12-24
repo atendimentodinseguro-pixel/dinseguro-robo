@@ -88,8 +88,8 @@ C = W.cadMonta854([PP('1', 1, { v: 9000, p: 200, cria: data(200) })], { novo: { 
 T('C08 velha sem assinatura + simulação guardada: vale a simulação', /^R\$ 2\.499,34 · 108x R\$ 56,40 · FACTA · simulação /.test(C.novo || ''), C);
 C = W.cadMonta854([PP('10', 10, { v: 0, p: 300, banco: 'Banco C6', cria: data(90) }), PP('11', 9, { v: 2000, p: 300, banco: 'Banco C6', cria: data(90) })], {}, T0, OP);
 T('C09 troca (port + refin) sem assinatura há 90 dias: também sai', !C.port && !C.total, C);
-F = novoFone(); M = mundo({ conv: [F], props: [PP('1', 1, { v: 29171.95, p: 691.06, cria: data(342) }), PP('2', 12, { v: 1518.71, p: 34.7, cria: data(2) })] }); r = await W.cad854(M.env, F, CPF, null);
-T('C10 na gravação: a linha velha do novo não é escrita e o total fica só com o aumento', /^gravou 2/.test(r) && !M.S.AF[ID.novo] && /^pode pegar R\$ 1\.518,71 \(aumento\)/.test(M.S.AF[ID.total] || ''), { r, af: M.S.AF });
+F = novoFone(); M = mundo({ conv: [F], env: { B862: '0' }, props: [PP('1', 1, { v: 29171.95, p: 691.06, cria: data(342) }), PP('2', 12, { v: 1518.71, p: 34.7, cria: data(2) })] }); r = await W.cad854(M.env, F, CPF, null);   // regra da B860 (tirar a linha); com a B862 ligada a linha fica como histórico (teste_b862)
+T('C10 (B862 = 0) na gravação: a linha velha do novo não é escrita e o total fica só com o aumento', /^gravou 2/.test(r) && !M.S.AF[ID.novo] && /^pode pegar R\$ 1\.518,71 \(aumento\)/.test(M.S.AF[ID.total] || ''), { r, af: M.S.AF });
 F = novoFone(); M = mundo({ conv: [F], env: { B860_VELHA: '0' }, props: [PP('1', 1, { v: 29171.95, p: 691.06, cria: data(342) })] }); r = await W.cad854(M.env, F, CPF, null);
 T('C11 B860_VELHA = 0: a gravação volta a escrever a linha velha', /^gravou 2/.test(r) && /esperando assinatura/.test(M.S.AF[ID.novo] || ''), { r, af: M.S.AF });
 

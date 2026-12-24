@@ -1,0 +1,38 @@
+[
+ [
+  "if (o855 && o855.velha) { const t860 = dt(D.created_at), st860 = String(x.stage || ''); if (t860 > 0 && ((st860 === 'awaiting_formalization' && ag - t860 > 60 * 864e5) || (st860 === 'in_progress' && ag - t860 > 150 * 864e5))) continue; }",
+  "let vl862 = 0; if (o855 && o855.velha) { const t860 = dt(D.created_at), st860 = String(x.stage || ''); if (t860 > 0 && ((st860 === 'awaiting_formalization' && ag - t860 > 60 * 864e5) || (st860 === 'in_progress' && ag - t860 > 150 * 864e5))) { if (!o855.velhaFica) continue; vl862 = 1; } }   /* B862: em vez de sumir, a proposta velha fica como histórico ('não assinou', 'parada desde') e fora do total; B862 = 0 volta a tirar */"
+ ],
+ [
+  "tc: dt(D.cancellation_date), tf: dt(D.formalization_date) }); }",
+  "tc: dt(D.cancellation_date), tf: dt(D.formalization_date), vl: vl862 }); }"
+ ],
+ [
+  "const melhor = A => { const viv = A.filter(a => a.st !== 'canceled'); return (viv.length ? viv : A).slice().sort((a, b) => b.t - a.t)[0] || null; };",
+  "const melhor = A => { const viv = A.filter(a => a.st !== 'canceled'), nov = viv.filter(a => !a.vl); return (nov.length ? nov : viv.length ? viv : A).slice().sort((a, b) => b.t - a.t)[0] || null; };"
+ ],
+ [
+  "const sit = a => a.st === 'paid' ? 'PAGA '",
+  "const sit = a => a.vl ? (a.st === 'awaiting_formalization' ? 'não assinou (' + dd(a.t) + ')' : 'parada desde ' + dd(a.tf || a.t)) : a.st === 'paid' ? 'PAGA '"
+ ],
+ [
+  "const conta = (k, v, p, st, t) => { E[k] = { v: +v || 0, p: +p || 0, pago: st === 'paid', fora: st === 'canceled' && ag - (+t || 0) > 90 * 864e5 }; };",
+  "const conta = (k, v, p, st, t, vl) => { E[k] = { v: +v || 0, p: +p || 0, pago: st === 'paid', fora: !!vl || (st === 'canceled' && ag - (+t || 0) > 90 * 864e5) }; };"
+ ],
+ [
+  "conta(k, a8.v, k === 'fgts' ? 0 : a8.p, a.st, a.tc || a.t); } }",
+  "conta(k, a8.v, k === 'fgts' ? 0 : a8.p, a.st, a.tc || a.t, a.vl); } }"
+ ],
+ [
+  "conta('port', troco, 0, grupo.every(a => a.st === 'paid') ? 'paid' : s0.st, s0.tc || s0.t); } }",
+  "conta('port', troco, 0, grupo.every(a => a.st === 'paid') ? 'paid' : s0.st, s0.tc || s0.t, s0.vl); } }"
+ ],
+ [
+  "+ ' (' + pg.map(k => CAD_NOME854[k]).join(' + ') + ')'; if (t) out.total = t + ' · ' + dd(ag); }",
+  "+ ' (' + pg.map(k => CAD_NOME854[k]).join(' + ') + ')'; else if (o855 && o855.velhaFica && ks.some(k => E[k].fora && E[k].v > 0)) t = 'nada em aberto · antigas sem andamento ou canceladas: ' + ks.filter(k => E[k].fora && E[k].v > 0).map(k => CAD_NOME854[k] + ' ' + brl2(E[k].v)).join(' + ');   /* B862: cliente só com proposta antiga ou cancelada — o total antigo não pode ficar valendo */ if (t) out.total = t + ' · ' + dd(ag); }"
+ ],
+ [
+  "velha: String(env.B860_VELHA || '1') !== '0' }",
+  "velha: String(env.B860_VELHA || '1') !== '0', velhaFica: String(env.B862 || '1') !== '0' }"
+ ]
+]
