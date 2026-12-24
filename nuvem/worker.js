@@ -6568,9 +6568,33 @@ async function cltSemMargem(env, C, motivo) {
   C.st = 'fgts_of'; C.tFgtsOf = Date.now(); C.prox = Date.now() + 30 * CLT_MIN; if (!ok) C.prox = Date.now() + 2 * CLT_MIN;
   await cltPoe(env, C);
 }
+/* B896 (plantão do engenheiro 24/12, rodada das 11:53; 7 clientes do CLT em 24/12, 6 entre 08:24 e 08:35 e 1 às 11:42): o C6 respondeu erro técnico ('bank_api.http_500 An internal error has occurred' — o New Corban classifica como bank_unavailable / technical, "Erro interno do banco. Tente novamente em instantes.") na pergunta da selfie e a nuvem leu como reprovação: "sem crédito CLT: C6 não aprovou (bank_api.http_500 …)" + oferta do FGTS (ou o 07) para quem tinha acabado de receber o link da selfie. A nova tentativa de erro técnico de 12/12 só conhecia system. / envio / timeout / indispon. Agora erro técnico do C6 = a nuvem pergunta de novo (B896_N = 3 vezes, a 1, 2 e 3 min; sem gerar link novo quando o cliente já tem o link); se continuar → agente, sem mandar "sem crédito" (vale também para o erro técnico antigo depois das 2 tentativas dele). Resposta de negócio do banco (código bank.…) continua igual. B896 = 0 desliga */
+const B896_ANT = /^system\.|^envio$|timeout|indispon/i;
+const b896On = env => String((env && env.B896) || '1') !== '0';
+function b896Tec(ex, I) { const E = (ex && ex.error) || {}; const cod = String((I && I.code) || ''); if (/^bank\./.test(cod)) return false; const s = cod + ' ' + String((I && I.motivo) || '') + ' ' + String(E.message || ''); return /^bank_api\.http_5\d\d/.test(cod) || String(E.category || '') === 'bank_unavailable' || /internal error|erro interno|bad gateway|service unavailable|gateway time-?out/i.test(s); }
+async function clt896(env, C, I, ex, ag) {
+  if (!b896On(env) || !C || !I || !I.term || I.ok) return false;
+  const novo = !I.aut && b896Tec(ex, I), ant = !I.aut && B896_ANT.test(I.code + ' ' + I.motivo);
+  if (!novo && !ant) { if (C.t896) delete C.t896; return false; }
+  const max = Math.max(1, Math.min(6, +(env && env.B896_N) || 3)), n = +C.t896 || 0, tx = (I.code + ' ' + I.motivo).trim().slice(0, 80);
+  if (novo && n < max) {
+    C.t896 = n + 1; const jaLink = !!(C.c6Link || C.tC6Re);
+    await cltLog(env, C, 'B896: o C6 respondeu erro técnico (' + tx + ') — NÃO é reprovação → pergunto de novo ao banco (' + C.t896 + 'ª de ' + max + '), sem mandar "sem crédito"');
+    C.ex = C.ex || {}; C.ex.c6 = await cltSimula(env, 'c6', 'clt', Object.assign({ simulation_basis: 'by_full_available', client: cltCli(C) }, jaLink ? { skip_authorization: true } : {}));
+    if (jaLink) C.tC6Re = ag; else C.tC6 = ag;
+    C.prox = ag + C.t896 * CLT_MIN; try { await cntMais(env, 'b896_denovo'); } catch (e) {}
+    await cltPoe(env, C); return true;
+  }
+  delete C.t896; C.st = 'agente'; C.prox = 0;
+  await cltLog(env, C, 'B896: não consegui resposta do C6 (erro técnico: ' + tx + ') depois de ' + (novo ? max : 2) + ' novas tentativas → agente (o cliente NÃO recebeu "sem crédito")');
+  try { await cntMais(env, 'b896_agente'); } catch (e) {}
+  await cltPoe(env, C);
+  await cltAgente(env, C, 'TAREFA DA NUVEM: o C6 respondeu ERRO TÉCNICO (' + tx + ') várias vezes seguidas na consulta do CLT deste cliente — isso NÃO é reprovação e ele NÃO recebeu resposta de crédito' + (C.c6Link ? ' (ele já recebeu o link de selfie do C6)' : '') + '. Consulte o C6 pelo conector daqui a alguns minutos e siga o fluxo.');
+  return true;
+}
 async function cltC6(env, C, motivo) {
   C.ex = C.ex || {}; C.ex.c6 = await cltSimula(env, 'c6', 'clt', { simulation_basis: 'by_full_available', client: cltCli(C) });
-  C.st = 'c6'; C.tC6 = Date.now(); C.prox = Date.now() + 15000; C.c6Link = '';
+  C.st = 'c6'; C.tC6 = Date.now(); C.prox = Date.now() + 15000; C.c6Link = ''; delete C.t896;   /* B896: consulta nova do C6 começa com a contagem zerada */
   await cltLog(env, C, 'C6: ' + motivo + ' → simulação ' + String(C.ex.c6).slice(0, 14)); await cntMais(env, 'clt_c6');
   await cltPoe(env, C);
 }
@@ -6657,6 +6681,7 @@ async function cltVolta(env, C, ag) {
     if (I.link && !C.c6Link) { C.c6Link = I.link; const ok = await cltManda(env, C, CLT_TX.c6(I.link)); await cltCard(env, C, 'c6'); await cltLog(env, C, 'link de selfie do C6 ' + (ok ? 'enviado' : 'NÃO saiu')); }
     if (I.ok) return cltOferta(env, C, 'c6', I.sims, 'clt');
     if (I.term && /^system\.|^envio$|timeout|indispon/i.test(I.code + ' ' + I.motivo) && (+C.c6Tent || 0) < 2) { C.c6Tent = (+C.c6Tent || 0) + 1; await cltLog(env, C, 'C6 deu erro técnico (' + (I.code + ' ' + I.motivo).slice(0, 80) + ') → tento de novo (' + C.c6Tent + 'ª)'); C.ex.c6 = await cltSimula(env, 'c6', 'clt', { simulation_basis: 'by_full_available', client: cltCli(C) }); C.tC6 = ag; prox(1); return cltPoe(env, C); }   /* teste da Stefany 12/12 22:44: 'Resposta do banco em formato inesperado' foi tratado como reprovação */
+    if (await clt896(env, C, I, ex, ag)) return;   /* B896: erro técnico do C6 não é reprovação */
     /* CLT_C6ESPERA (Stefany 17/12 10:25 'por que mandou FGTS antes dele autorizar no C6?'): o C6 devolve "esperando a selfie" e encerra a consulta na hora — isso NÃO é selfie vencida. Espera os 30 min do link, perguntando de novo ao C6 (sem gerar link novo) a cada 2 min. 0 volta ao antigo */
     const cad887 = (I.term && I.aut && !I.ok) ? await c6Cad887(env) : 2; const ult887 = b887On(env) && String(env.B887_CAD || '1') !== '0' && !C.ult887 && ag - (+C.tC6 || ag) >= 32 * CLT_MIN && ag - (+C.tC6Re || +C.tC6 || 0) >= 4 * CLT_MIN;   /* B887: com a pergunta espaçada, uma última pergunta ao C6 antes de dar a selfie por não feita */
     if (I.term && I.aut && !I.ok && (ag - (+C.tC6 || ag) < 32 * CLT_MIN || ult887) && String(env.CLT_C6ESPERA || '1') !== '0') { if (ult887 || ag - (+C.tC6Re || +C.tC6 || 0) >= cad887 * CLT_MIN) { if (ult887) C.ult887 = 1; C.ex.c6 = await cltSimula(env, 'c6', 'clt', { simulation_basis: 'by_full_available', client: cltCli(C), skip_authorization: true }); C.tC6Re = ag; } prox(1); return cltPoe(env, C); }
