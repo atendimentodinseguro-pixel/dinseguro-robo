@@ -6,6 +6,30 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 24/12 09:20 — plantão do engenheiro (rodada agendada das 08:53): B887 NO AR — New Corban sem cota ou no limite NÃO vira mais "sem crédito" no CLT/FGTS; achado o tamanho da cota (10.000 chamadas por hora)
+
+**O que aconteceu (08:18 → 09:01):** o New Corban recusou chamadas da nuvem por "Limite de requisições em janela curta" (desde 08:18) e, das 08:36 às ~09:00, por "Cota da API atingida para esta janela" (cota inteira esgotada: nenhuma simulação nem digitação passava, para ninguém). A nuvem lia a recusa do ENVIO como resposta do banco:
+- **CLT:** 24 clientes que esperavam a selfie do C6 receberam "crédito não foi aprovado" + oferta do FGTS ("C6 não aprovou (envio Limite…)" / "(envio Cota…)"); 3 que vieram pelo INSS receberam o 07 e a conversa fechou; 3 receberam "FGTS sem saldo" e a conversa fechou. Total 29 clientes do Zap hoje (o mesmo defeito já tinha pegado 2 em dias anteriores). A lista com nome e telefone está no relato à Stefany, não aqui.
+- **Troca:** 2 trocas gastaram as 8 novas tentativas (de 1 em 1 min) dentro do apagão e foram dadas como "sem oferta" (agente chamado para avisar o cliente).
+- **Causa da cota:** o New Corban dá **10.000 chamadas por hora** à integração (cabeçalhos da resposta 429: `x-ratelimit-limit: 10000`, zera na hora cheia). Às 8h saem de uma vez as consultas guardadas do CLT (~50), o que o FACTA lento e a Presença no limite diário empurraram TODOS para a selfie do C6 — e a espera da selfie perguntava ao C6 de 2 em 2 min por cliente (~25 simulações por minuto), junto das leituras de sempre (~100 por minuto medidas às 09:13).
+
+**B887 PUBLICADA 09:12** (b887.json, commit 3076a60, "publicado: 8 trecho(s) · ar igual ao enviado: true · configurações iguais: true"). Chave `B887 = 0` desliga tudo. Nenhum texto novo a cliente.
+1. **CLT e FGTS:** envio recusado pelo New Corban por limite ou cota (o `erro:` do `cltSimula` com "limite de requisi… / cota da api / 429") não é resposta do banco → a nuvem espera e envia de novo (etapas `cons`, `c6`, `fgts_aut`), sem mandar "sem crédito", 07 nem "FGTS sem saldo". Linha "B887: o New Corban não aceitou o envio da consulta (…) → espero e envio de novo" e, quando passa, "B887: o envio ao New Corban passou depois de N min". Passou de `B887_MAX_MIN` (120) sem conseguir → agente (o cliente não recebe não). Contadores `b887_espera`, `b887_voltou`.
+2. **Marca única da cota** (kv do D1 `nc_cota887` = até quando): cota → 4 min (`B887_COTA_MIN`), limite curto → 25 s. Com a marca viva o CLT e a troca não gastam chamada (`b887_poupou`, `b887_port`); vencida, 1 sondagem só.
+3. **Selfie do C6:** a pergunta ao banco continua de 2 em 2 min com até 10 clientes esperando; acima disso fica 1 min a mais a cada 5 clientes (teto 10 min) e há uma última pergunta antes de dar a selfie por não feita. `B887_CAD = 0` volta aos 2 min.
+4. **Troca:** "Cota da API" conta como limite (antes condenava a troca na 1ª vez); as novas tentativas ficam espaçadas (2, 4, 8, 10, 10… min: ~1 h no total, antes 8 min) e marcam a cota.
+5. **Medição:** contadores `nc887_<família>_<hora>` na tabela `cnt` (sim = simulações, exec = leitura do resultado, integ = digitação, get = leituras, grava) — só as chamadas que passam pelo `ncReq2` (as 17 leituras diretas por CPF ficam de fora); e o que o New Corban devolve no limite/cota fica em `nc887_limite` / `nc887_cota` no kv do D1 (status, espera pedida, cabeçalhos). `B887_CONTA = 0` desliga.
+- teste_b887 52·0; 18 de 18 defeitos plantados pegos; na cópia antiga o teste acusa os 3 defeitos; bateria inteira (248 arquivos, base e nova ao mesmo tempo, cada uma num /tmp só seu) igual à base — só o teste_b598 oscilou (A01, conhecido).
+
+**Ainda NÃO visto com cliente real:** nenhum caso novo de limite/cota no CLT desde a publicação (a cota voltou às 09:00). Visto no ar: os contadores `nc887_*` e o registro `nc887_limite`.
+
+**Em aberto:**
+1. **Os 29 clientes que receberam o não errado** não foram refeitos (é mensagem proativa a cliente → pergunta à Stefany).
+2. **A cota pode acabar de novo** em hora cheia (ritmo medido às 09:13: ~110 chamadas por minuto só no `ncReq2`, ~6.600 por hora, de 10.000). Caminhos: pedir ao New Corban mais limite (Stefany) e cortar leituras (ver `nc887_get_<hora>`; guardar a ficha lida por alguns minutos; item 8 do manual).
+3. Empréstimo novo e refin (`f2NcSimula`, "REFIN C6: NÃO gravou (API: simulação Cota da API…)" às 08:41) ainda leem a cota como erro do banco; o aumento está coberto pela B886.
+4. Saída das 8h do CLT de uma vez (item 53 do manual) e a leitura do resultado da selfie do C6 de 1 em 1 min por cliente (GET) continuam.
+5. Documento do C6: ordem das 09:01 "o robô não fez em 8 min" com a aba do C6 viva na 17.92 (esteira lida há 2 min, sem login) — a aba não responde ordem de documento desde 23/12 20:08 (`doc845_C6`); precisa da tela.
+
 ## 24/12 09:00 — chat da auditoria (conta 1): ROBÔ 17.92 NO AR — documento do C6 sem repetir arquivo ("Este arquivo já está adicionado para Anexação."); 1ª manhã da B868; resposta da Stefany sobre TBM
 
 **1. Robô 17.92 (commit 6e5e86f, no repositório 08:50 com o "Sim" da Stefany de 24/12 08:50; a aba do C6 pegou a versão sozinha às 08:53).** Pendência de 23/12 16:00. Só na rotina de anexar documento da aba do C6 (bloco `1792-ARQ-INI … 1792-ARQ-FIM`, função `poeArqs1792`, chamada de dentro do `parteB27`).
