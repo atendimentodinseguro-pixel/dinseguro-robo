@@ -6,6 +6,25 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 24/12 11:10 — chat principal (conta 1): B893 NO AR — régua da portabilidade: fala de oferta PAUSA (não encerra mais) e os 5 dias úteis contam do envio à CIP
+
+**Pedido (Stefany 24/12 09:00 "todo mundo com portabilidade em andamento recebeu mensagem?" · 10:15 "Sim" às mudanças).** Conferido na tabela kv (`rpt:<id>`): de 32 clientes com troca assinada, 8 estavam com a régua encerrada — 5 por "cliente falou de oferta/desistência" (bastava a palavra "proposta": "pode enviar as outras propostas?"), 2 parados à mão em 16/12 e 1 reprovada. E quem foi à CIP ANTES de a régua nascer contava do Dia 0 da régua ("Dia 2 de 5 · até 30/12" quando era o 3º dia e o prazo era 29/12).
+
+**B893 PUBLICADA 11:01** (b893.json, commit 6d19829, "publicado: 10 trecho(s) · tamanho 2373159 → 2380766 · ar igual ao enviado: true · configurações iguais: true"). `B893 = 0` desliga tudo; `B893_PAUSA = 0` só a pausa; `B893_CIP = 0` só a contagem. Nenhum texto novo a cliente.
+1. **Pausa:** oferta do banco antigo / desistência → o agente é chamado e a Stefany avisada como sempre (1 aviso por pausa), mas a régua só PAUSA (`pz893` = hora da fala, `pzT893` = início). Volta quando há mensagem NOSSA na conversa depois da fala do cliente, no mínimo 30 min depois. 24 h sem resposta nossa → chama o agente de novo (1 vez, 8h–21h); 48 h → segue assim mesmo. Pausa que acaba em fim de semana ou feriado espera o próximo dia útil às 10h. No funil o card fica em "Risco" enquanto durar. Contadores `b893_pausa`, `b893_segue`, `b893_denovo`, `b893_semresp`.
+2. **Contagem:** `rptBase893` — parte do envio à CIP mesmo anterior ao Dia 0 (antes: o maior entre os dois). No C6 o momento exato vem das observações do New Corban ("Data/Hora de Envio"; 1 leitura por troca, dentro do orçamento do B818; a data `d` da esteira é a da ÚLTIMA movimentação, não a do envio). Banco que informa a data de retorno do saldo (FACTA, Quali): o Dia 5 é essa data, e ela é atualizada a cada leitura de status. A 1ª mensagem de Dia nunca sai no dia do Dia 0. Prazo já vencido → nenhuma mensagem de Dia atrasada e a régua fecha como "régua completa (o prazo … venceu em dd/mm …)". O funil (`pfFase`) usa a mesma conta. Contadores `b893_cip`, `b893_venceu`.
+- teste_b893 79·0 (30 de 30 defeitos plantados pegos; a base acusa); teste_eng2312f ajustado (as falas de oferta agora pausam; com `B893_PAUSA = 0` encerram como antes); bateria inteira (255 arquivos) igual à base — os mesmos 15 que já falhavam.
+
+**Visto com cliente real (11:03–11:10):** duas réguas religadas à mão, uma linha por vez, com o status conferido antes no conector do New Corban (`lido` = agora, para não reprocessar fala velha; `st` = status atual, para não chamar o agente por mudança antiga; `stT = 0`). (a) Quali, Dia 0 de 22/12: saiu "Dia 2 de 5 · até 30/12" pela fila do WhatsApp Web e a 2ª troca do mesmo cliente foi segurada pelo B777. (b) C6, Dia 0 nunca enviado: saiu o Dia 0; registro "foi à CIP em 18/12 (New Corban) e a régua contava de 21/12 → contagem corrigida (B893)"; nenhuma mensagem de Dia no mesmo dia; próxima em 28/12 10h (Dia 5). **Ainda NÃO visto com cliente real:** a pausa (ninguém falou de oferta desde a publicação), as 24 h/48 h e o prazo vencido.
+
+**Não religadas de propósito (dependem da Stefany, avisada):** uma cliente com o refin do C6 em DOCUMENTOS PENDENTES (falta o "Aprova" do documento) e outra com as trocas em CLIENTE UF - ALTERAR / AJUSTAR REFIN — a régua diria "sua proposta está andando" / "o banco está enviando o pedido do saldo", o que não é verdade.
+
+**Achados que ficaram para decisão da Stefany (não publicados):**
+1. Saldo que já VOLTOU não para as mensagens de Dia (uma cliente recebeu "hoje termina o prazo" dois dias depois de o saldo voltar). A regra de 22/12 diz "até o retorno do saldo".
+2. O pedido de desbloqueio da régua (B663) só reconhece a palavra "DESBLOQ" no status; no Quali o status é um código e o bloqueio só aparece nas observações ("Benefício bloqueado pelo beneficiário") → essas clientes recebem "Dia X" em vez do pedido de desbloqueio.
+3. O New Corban mostra as observações do C6 com ~2 h de atraso (saldo que voltou 07:56 só apareceu depois das 09h).
+4. Banco de origem "BANCO ORIGINAL" (código 212) hoje é o PicPay para o cliente; falta no `RPT_BCO`.
+
 ## 24/12 11:15 — chat da auditoria (conta 1): B892 NO AR (10:20) · vídeo dos 90 dias junto da mensagem de aprovado: regra do agente gravada e B894 PRONTA, NÃO PUBLICADA (número reservado, aguarda o OK da Stefany) · o código do ar não é igual ao do repositório
 
 **1. B892 — NO AR (commit f3f63e1; publicada 10:20:15 com o "Sim" da Stefany de 10:15; 15 trechos; ar igual ao enviado).** Saiu como B892, e não B890 como estava na pergunta feita a ela: B888 a B891 foram usados pelo plantão enquanto a mudança era preparada. O conteúdo é o mesmo.
