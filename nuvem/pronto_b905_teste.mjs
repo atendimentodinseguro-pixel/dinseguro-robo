@@ -1,6 +1,6 @@
-// Teste do B905 — (1) a marca do dia do radar do desbloqueio/anuência passa a ser POR FASE: a cobrança do desbloqueio (ou um
+// Teste do B905 — a marca do dia do radar do desbloqueio/anuência passa a ser POR FASE: a cobrança do desbloqueio (ou um
 // "situação mudou" da fase do desbloqueio) não segura mais o passo a passo da anuência que o banco pede no mesmo dia;
-// (2) chave do Botmaker recusada (401) na leitura da conversa: 2 tentativas em vez de 12.
+// (A parte da chave do Botmaker saiu em 24/12 14:40: a B904 do chat da auditoria tira o Botmaker do caminho da anuência. Publicar a B904 primeiro, a B905 depois.)
 // PRONTO E NÃO PUBLICADO (24/12): por isso o arquivo não se chama teste_*.mjs — o worker.js do repositório ainda não tem a mudança.
 // Para usar: python3 tools/deploy/gera_b905.py (aplica no worker.js e gera tools/deploy/hunks-b905.json), renomear para teste_b905.mjs
 // e rodar: TZ=UTC node --no-warnings nuvem/teste_b905.mjs
@@ -12,7 +12,7 @@ let AGORA = T0;
 const DataReal = Date; class DataFixa extends DataReal { constructor(...a) { if (a.length) super(...a); else super(AGORA); } static now() { return AGORA; } } globalThis.Date = DataFixa;
 const esperaReal = globalThis.setTimeout; globalThis.setTimeout = (f, ms, ...a) => esperaReal(f, Math.min(+ms || 0, 3), ...a);   // as pausas da nuvem (5 s entre leituras do Botmaker etc.) não precisam ser de verdade no teste
 const SRC = fs.readFileSync(new URL('./worker.js', import.meta.url).pathname, 'utf8');
-fs.writeFileSync('/tmp/worker_b905_teste.mjs', SRC.replace('export default {', 'const WORKER905 = {') + '\nexport { evoUm, anuWaVarre, anuAutoBm };\n');
+fs.writeFileSync('/tmp/worker_b905_teste.mjs', SRC.replace('export default {', 'const WORKER905 = {') + '\nexport { anuWaVarre };\n');
 const W = await import('/tmp/worker_b905_teste.mjs');
 let ok = 0, er = 0; const T = (n, c, i) => { if (c) ok++; else { er++; console.log('ERRO:', n, i === undefined ? '' : JSON.stringify(i).slice(0, 900)); } };
 
@@ -127,40 +127,5 @@ const anda = min => { AGORA += min * MIN; globalThis.__nc822 = { t: 0, n: 0 }; }
 // ---------- 7. duas propostas, fases diferentes: uma não mexe na marca da outra ----------
 { const M = mundo({ ids: [77, 78] }); M.poe('evo_78', 'aprovado|' + (T0 - 2 * H), 20 * DIA); await W.anuWaVarre(M.env);
   T('proposta sem fase de cobrança não recebe marca nem mensagem', M.tipos() === 'DESBWA' && !M.marca(78, '_d') && !M.marca(78, '_a') && !M.marca(78), M.fila().map(x => x.h)); }
-
-// ---------- 8. Botmaker com a chave recusada (401): 2 tentativas em vez de 12 ----------
-const preparaBm = (o = {}) => { const M = mundo(Object.assign({ fase: 'x', status: ANU, obs: [{ t: T0 - 10 * MIN, tx: ANU }], bm: 401 }, o)); M.env.BM_TOKEN = 'x'; db.prepare('DELETE FROM kv WHERE k = ?').run('evo_77'); db.prepare('INSERT INTO ag VALUES (?,?,?,0,0)').run(M.fone(77), T0 - H, 'bm:CCCCCCCCCCCCCCCCCCC1'); return M; };
-const tent = M => M.reg().filter(l => /ANUÊNCIA AUTOMÁTICA \(Botmaker\): não li a conversa/.test(l)).length;
-const seguiu = M => M.reg().some(l => /EVOLUÇÃO .*anuencia.*→ agente chamado|BOTMAKER: ordem ao robô|B613: ordem ao robô/.test(l));
-{ const M = preparaBm(); await W.evoUm(M.env, 77);
-  T('1ª volta com a chave recusada: registra a leitura que não saiu e espera a volta seguinte', tent(M) === 1 && !seguiu(M) && !M.linha('evo_77') && M.linha('anutry_77').v === '1', { r: M.reg(), e: M.linha('evo_77') });
-  anda(5); await W.evoUm(M.env, 77);
-  T('2ª volta com a chave recusada: a nuvem SEGUE sem o Botmaker (ordem/agente), sem esperar 12 voltas', tent(M) === 2 && seguiu(M) && M.linha('anutry_77').v === '2', M.reg());
-  T('a fase fica gravada (o radar passa a enxergar a anuência)', !!M.linha('evo_77') && /^anuencia\|/.test(M.linha('evo_77').v), M.linha('evo_77'));
-  T('conta e explica 1 vez, com o motivo, sem palavra que vire chamado do engenheiro', M.cnt('b905_bm') === 1 && M.reg().filter(l => /a chave do Botmaker foi recusada 2 vez\(es\) seguidas .* → sigo sem ler o Botmaker: .*\(B905\)/.test(l)).length === 1 && !M.falhas().some(l => /B905/.test(l)), { r: M.reg(), f: M.falhas() });
-  anda(11); await W.anuWaVarre(M.env);
-  T('e na volta seguinte do radar o passo a passo da anuência entra na fila do WhatsApp Web', M.tipos() === 'ANUWA' && M.fila()[0].fone === M.fone(77), M.fila());
-  anda(16); await W.anuWaVarre(M.env); anda(5); await W.evoUm(M.env, 77);
-  T('sem repetir depois (nem mensagem nem nova leitura do Botmaker)', M.tipos() === 'ANUWA' && tent(M) === 2 && M.cnt('b905_bm') === 1, { t: M.tipos(), n: tent(M) });
-  anda(30); M.S.status = ANU + ' - Documentos enviados para Dataprev. Aguarda anuência do cliente.'; M.S.tStatus = AGORA - MIN; M.S.obs = [{ t: AGORA - MIN, tx: M.S.status }].concat(M.S.obs); const antes = M.reg().filter(l => /EVOLUÇÃO .*→ agente chamado/.test(l)).length; await W.evoUm(M.env, 77);
-  T('retorno novo do banco na mesma fase, mais tarde: a anuência automática já foi feita para esta proposta → o Botmaker não é lido de novo, nada é contado nem enviado outra vez', tent(M) === 2 && M.cnt('b905_bm') === 1 && M.reg().filter(l => /\(B905\)/.test(l) && /Botmaker/.test(l)).length === 1 && !!M.linha('evo_77') && M.tipos() === 'ANUWA', { n: tent(M), c: M.cnt('b905_bm'), antes, r: M.reg().slice(-6) }); }
-{ const M = preparaBm({ env: { B905: '0' } }); for (let i = 0; i < 11; i++) { await W.evoUm(M.env, 77); anda(5); }
-  T('B905 = 0 → como antes: 11 voltas e a nuvem ainda está tentando ler o Botmaker', tent(M) === 11 && !seguiu(M) && !M.linha('evo_77'), { n: tent(M), s: seguiu(M) });
-  await W.evoUm(M.env, 77);
-  T('B905 = 0 → só na 12ª volta ela segue', tent(M) === 12 && seguiu(M) && M.cnt('b905_bm') === 0, { n: tent(M), s: seguiu(M) }); }
-{ const M = preparaBm({ bm: 500 }); for (let i = 0; i < 3; i++) { await W.evoUm(M.env, 77); anda(5); }
-  T('outro erro do Botmaker (500, passageiro): continua tentando como antes (não é chave recusada)', tent(M) === 3 && !seguiu(M) && M.cnt('b905_bm') === 0, { n: tent(M), s: seguiu(M) }); }
-{ const M = preparaBm({ env: { B905_BM: '4' } }); for (let i = 0; i < 3; i++) { await W.evoUm(M.env, 77); anda(5); }
-  T('B905_BM = 4 → 3 voltas ainda esperando', tent(M) === 3 && !seguiu(M), tent(M)); await W.evoUm(M.env, 77);
-  T('B905_BM = 4 → segue na 4ª', tent(M) === 4 && seguiu(M) && M.cnt('b905_bm') === 1, { n: tent(M), s: seguiu(M) }); }
-{ const M = preparaBm({ bm: 200 }); await W.evoUm(M.env, 77);
-  T('Botmaker respondendo: nenhuma leitura perdida, nenhuma contagem, e a evolução segue na 1ª volta', tent(M) === 0 && M.cnt('b905_bm') === 0 && !M.linha('anutry_77') && !!M.linha('evo_77'), { r: M.reg(), e: M.S.envios }); }
-// a função sozinha: o motivo só é marcado quando pedem
-{ const M = preparaBm(); const d = {}; const r = await W.anuAutoBm(M.env, M.fone(77), 'Cliente', 'FACTA', '125010077', d);
-  T('anuAutoBm com 401: devolve -1 como antes e marca que foi chave recusada', r === -1 && d.chave === 1, { r, d });
-  const r2 = await W.anuAutoBm(M.env, M.fone(77), 'Cliente', 'FACTA', '125010077');
-  T('chamada antiga (sem o 6º argumento) continua funcionando', r2 === -1, r2);
-  M.S.bm = 500; const d3 = {}; const r3 = await W.anuAutoBm(M.env, M.fone(77), 'Cliente', 'FACTA', '125010077', d3);
-  T('erro 500: -1 sem a marca de chave recusada', r3 === -1 && !d3.chave, { r3, d3 }); }
 
 console.log(`B905: ${ok} ok, ${er} erro(s)`); process.exit(er ? 1 : 0);
