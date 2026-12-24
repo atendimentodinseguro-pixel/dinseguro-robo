@@ -1,0 +1,6 @@
+[
+ [
+  "if (acao === 'fechar' && fase === 'sem' && String(env.ZEL_SEMATIVA || '1') !== '0') { let d9 = null;",
+  "if (acao === 'fechar' && String(env.B912 || '1') !== '0') { const np912 = notas.filter(m => T(m) > Math.max(tU, tN) && ag - T(m) < 12 * 3600000 && !/^\\s*☁️ NUVEM/.test(f2TxtMsg(m)) && /\\bPENDENTE\\b(?!\\s*(DE\\s+)?(FORMALIZA|ASSINATURA|AVERBA|ANU[ÊE]NCIA|PAGAMENTO|DOCUMENT))|STEFANY:|PROMESSA EM ABERTO/.test(f2TxtMsg(m))).slice(-1)[0]; if (np912) { if (+S.p912 !== T(np912)) { S.p912 = T(np912); try { await log(env, 'zel', r.fone.slice(-4) + ' NÃO fechei: pendência nossa anotada na conversa (nota das ' + hm2(T(np912)) + ') → fica aberta; a nota vale 12 h (B912)'); await cntMais(env, 'b912_pend'); } catch (e912) {} } await grava(ag); return; } }   /* B912 (plantão 24/12, cliente final 4598): conversa reaberta pelo agente para cumprir promessa, com 'STEFANY: PENDENTE … NÃO fechar', foi fechada pelo zelador 11 min depois (fase sem, nenhuma mensagem nossa nela). Mesma regra da ZJ_PEND (B488), agora também aqui. B912 = 0 desliga */ if (acao === 'fechar' && fase === 'sem' && String(env.ZEL_SEMATIVA || '1') !== '0') { let d9 = null;"
+ ]
+]
