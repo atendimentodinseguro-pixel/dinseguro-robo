@@ -1,0 +1,10 @@
+[
+ [
+  "      if (!acao) { await grava(ag); return; }\n      if (acao === 'toqueLink') {",
+  "      if (!acao) { await grava(ag); return; }\n      if (acao === 'toque' && String(env.B917 || '1') !== '0') { const e917 = await encLk(env, r.fone, String(c._id), tU); if (e917) { delete S.prox; if (+S.e917 !== e917.t) { S.e917 = e917.t; try { await log(env, 'zel', r.fone.slice(-4) + ' toque da simulação NÃO sai: caso encerrado por recusa/adiamento às ' + hm2(e917.t) + ' e o cliente não escreveu depois (B917)'); await cntMais(env, 'b917_toque'); } catch (e) {} } await grava(ag); return; } }   /* B917 (engenheiro 24/12, falha 4122, final 3589): cliente recusou 3 vezes, o agente encerrou e o toque da simulação saiu 2 vezes. Mesma regra da ENC_LINK. B917 = 0 desliga */\n      if (acao === 'toqueLink') {"
+ ],
+ [
+  "  if (String(env.B769 || '1') !== '0' && P.oferta && Array.isArray(P.oferta.itens) && P.oferta.itens.length > 1 && !P.oferta.quer && !P.oferta.ofPend) { let ms8 = null;",
+  "  if (String(env.B917 || '1') !== '0') { let e917 = null; try { e917 = await encLk(env, P.fone, P.conv, Date.now() - 24 * 3600000); } catch (e) {} if (e917) { if (await f2Troca(env, P, 'sim', 'gente')) { try { await cntMais(env, 'b917_dig'); } catch (e) {} await f2Gente(env, P, 'o cliente disse não hoje e o caso foi encerrado às ' + hm2(e917.t) + '; a oferta voltou e está há 30 min sem resposta → NÃO digitei, silêncio aqui não é aceite. Não insistir; só seguir se ele aceitar com palavras claras (B917)'); } return 1; } }   /* B917 (engenheiro 24/12, falha 4122, final 3589): encerrado por recusa nas últimas 24 h → os 30 min sem resposta não digitam. B917 = 0 desliga */\n  if (String(env.B769 || '1') !== '0' && P.oferta && Array.isArray(P.oferta.itens) && P.oferta.itens.length > 1 && !P.oferta.quer && !P.oferta.ofPend) { let ms8 = null;"
+ ]
+]
