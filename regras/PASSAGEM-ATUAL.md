@@ -6,6 +6,20 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 24/12 00:10 — plantão do engenheiro (rodada agendada das 23:53): B864 NO AR — operação do aumento não some mais quando o cliente escreve no meio da digitação; link da troca barrado pela etiqueta não é mais contado como enviado
+
+Publicado 24/12 00:09 (b864.json, commit d85bfa1, "ar igual ao enviado: true"). Nenhum texto novo a cliente; nada muda em quem recebe mensagem. Chave `B864` (0 desliga as duas partes).
+
+**1. Aumento: operação que sumia (cliente final 8476).** O cliente aceitou o aumento e escreveu de novo 3 s depois. A resposta "Já estou terminando a sua pré-proposta…" (`aumTrata`, estado `dig`) lia o registro ANTES de a digitação gravar a operação e gravava por cima DEPOIS do envio — o registro ficava sem `opId`, `tEnv`, `prazo`. A tarefa da digitação tinha sido cortada, o relógio não tinha operação para conferir e só chamaria o agente 15 min depois ("a digitação ficou no meio (sem operação gravada)"). A proposta ficou pronta no banco em 20 s; o link saiu em 4 min porque o agente achou a proposta no New Corban. **Agora** o registro é lido de novo depois do envio: se mudou (`tMod` diferente), vale o novo e só entram a hora do cliente e os dados da conversa. Contador `b864_fresco`. **Ainda NÃO visto com cliente real.**
+
+**2. Troca: link barrado pela etiqueta contado como enviado (falha 3972, cliente final 5615).** A conversa tinha sido fechada como sem margem (defeito da B863) e ganhou 00 T. O link da troca foi barrado pela trava da etiqueta ("envio falhou na mensagem 1"), mas a marca de "já mandei hoje" ficou; 4 min depois a nova tentativa foi lida como MENSAGEM REPETIDA, que devolve "ok", e o job virou `enviado` ("1 mensagem(ns) com link enviada(s) ao cliente") sem o cliente ter recebido nada. **Agora** o envio da troca barrado pela etiqueta (00 T, avaliação sem pago ou 00 K) vira `link_manual` na 1ª tentativa, com `trava864` no job, a linha "PORT LINK …: o link NÃO saiu para o cliente — <motivo> → fica para mandar à mão (B864)" e o aviso que já existia "Portabilidade: link para mandar à mão" com o motivo. **Ainda NÃO visto com cliente real.**
+
+**O que NÃO foi mexido:** o job do cliente final 5615 continua como `enviado` (falso) — o link não chegou a ele, as etiquetas 01 I e 00 T continuam, e há a dúvida do prazo do refin contra o fim da cota da pensão (B446) que o engenheiro deixou com a Stefany. Fica para ela decidir (relato pendente: a primeira rodada depois das 7h avisa).
+
+**Sobra conhecida (não consertada):** fora da troca, qualquer envio barrado pela trava da etiqueta continua deixando a marca de "já mandei hoje" (`zrEnvia`: o `etqSombra` vem depois do `zrRepetida` e não desfaz a marca) — a 2ª tentativa do mesmo texto no mesmo dia volta "ok, repetida". Não mudei no geral porque vários fluxos tentam de novo a cada minuto quando o envio falha e passariam a repetir o dia inteiro; é para ver fluxo por fluxo.
+
+Testes: teste_b864 26·0, 19 defeitos plantados todos pegos; bateria da nuvem igual à base (os mesmos 18 arquivos que já falhavam à meia-noite: anubm, aum, b589, b613, b621, b641, b669, b680, b712, b719, b761, b774, f2, f2_hora, fila4, fupm, pagotodos, refinfacta).
+
 ## 23/12 22:30 — chat da auditoria (conta 1): o "resolva tudo" da Stefany (19:42) — B848, B849, B850, B852, ROBÔ 17.89, B853, B854, B855, B857, B858, B859 (sonda), B860 e B862 NO AR
 
 A Stefany respondeu "resolva tudo" à lista do que tinha ficado sem fazer na B847. São cinco coisas. Todas com teste, defeitos plantados e chave de desligar; todas conferidas no ar ("ar igual ao enviado: true").
