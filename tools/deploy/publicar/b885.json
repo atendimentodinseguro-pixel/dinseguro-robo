@@ -1,0 +1,22 @@
+[
+ [
+  "async function aumAceita(env, A) { A.st = 'dig'; A.tAce = Date.now();",
+  "/* B885 (engenheiro 24/12, falhas 3989–3999): banco sem resposta na simulação do aumento não é \"sem oferta\" → a nuvem tenta de novo sozinha. B885 = 0 desliga */\nconst b885On = env => String((env && env.B885) || '1') !== '0';\nconst B885_MAX = 6, B885_MIN = 10;\nasync function b885Marca(env, A, falhas) { const n = (+(A.b885 || {}).n || 0) + 1; if (!b885On(env) || !aumSoTrans(falhas, env) || n > B885_MAX) return false; const ag = Date.now(); A.b885 = { n, t0: +(A.b885 || {}).t0 || +A.tAce || ag, m: String(falhas[0] || '').slice(0, 110) }; A.st = 'dig'; A.tAce = ag; A.prox = ag + B885_MIN * 60000; await aumPoe(env, A); await aumLog(env, A, 'B885: ' + A.banco + ' ainda não respondeu a simulação → a nuvem simula de novo em ' + B885_MIN + ' min (' + n + '/' + B885_MAX + ')'); if (n === 1) await aumNota(env, A, 'o ' + A.banco + ' não respondeu a simulação agora (não é recusa). A nuvem tenta de novo sozinha a cada ' + B885_MIN + ' min, até ' + B885_MAX + ' vezes, e manda o link. Se o cliente escrever antes disso, a nuvem para e chama o agente.'); try { await cntMais(env, 'b885_espera'); } catch (e) {} return true; }\nasync function b885Roda(env, A) { const ag = Date.now(), h = aumHora(), K = A.b885; let cli = +A.tCli || 0; try { const P = await f2Pega(env, A.fone); cli = Math.max(cli, +(P && P.cliT) || 0); } catch (e) {}\n  if (cli > (+K.t0 || 0) + 5000) { delete A.b885; A.st = 'agente'; A.prox = 0; await aumPoe(env, A); await aumLog(env, A, 'B885: o cliente escreveu enquanto a nuvem esperava o banco → parei as tentativas, agente'); await aumAgente(env, A, 'B885: o ' + A.banco + ' não respondeu a simulação do aumento (não é recusa) e o cliente escreveu durante a espera; a nuvem parou de tentar. Leia a conversa: ele ainda quer o aumento → PEDIDO À NUVEM: AUMENTO; não quer → não digitar.'); return; }\n  if (!(h >= 8 && h < 21) && ag - cli > 3 * 3600000) { A.tAce = A.prox = f2Prox8(ag); await aumPoe(env, A); return; }   /* nada proativo das 21h às 8h */\n  A.tAce = ag; A.prox = ag + 15 * 60000; await aumPoe(env, A); const B = await aumBusca(env, A);\n  const N = await aumLe(env, A.fone); if (N && ((+N.tCli || 0) > (+A.tCli || 0) || N.st !== 'dig')) { if (N.st === 'dig') { N.prox = ag; await aumPoe(env, N); } return; }   /* o cliente escreveu durante a simulação: a próxima volta chama o agente */\n  if (!B.of) { if (await b885Marca(env, A, B.falhas)) return; delete A.b885; return aumSemOf885(env, A, B.falhas); }\n  delete A.b885; await aumPoe(env, A); await aumLog(env, A, 'B885: ' + A.banco + ' respondeu na tentativa ' + K.n + ' → digitando'); try { await cntMais(env, 'b885_voltou'); } catch (e) {} return aumDigita(env, A, B.of); }\nasync function aumAceita(env, A) { delete A.b885; A.st = 'dig'; A.tAce = Date.now();"
+ ],
+ [
+  "  if (!of) { A.st = 'agente'; A.prox = 0; await aumPoe(env, A); await aumLog(env, A, 'simulação do aumento sem oferta no aceite → agente · '",
+  "  if (!of) { if (await b885Marca(env, A, falhas)) return; return aumSemOf885(env, A, falhas); }\n  return aumDigita(env, A, of); }\nasync function aumSemOf885(env, A, falhas) { { A.st = 'agente'; A.prox = 0; await aumPoe(env, A); await aumLog(env, A, 'simulação do aumento sem oferta no aceite → agente · '"
+ ],
+ [
+  "'FACTA tabela Smart normal' : 'Qualibank tabela 617') + ').'); return; }\n  return aumDigita(env, A, of); }",
+  "'FACTA tabela Smart normal' : 'Qualibank tabela 617') + ').'); return; } }"
+ ],
+ [
+  "  if (A.st === 'dig') { const tM864 = +A.tMod || 0;",
+  "  if (A.st === 'dig' && A.b885 && b885On(env) && tx && !cortesia(tx) && Date.now() > (+A.b885.t0 || 0) + 5000) { await b885Roda(env, A); return true; }   /* B885: não promete o link; para e chama o agente */\n  if (A.st === 'dig') { const tM864 = +A.tMod || 0;"
+ ],
+ [
+  "if (A.st === 'dig') { if (A.opId) await aumConfere(env, A, false); else if (ag - (+A.tAce || ag) > 15 * 60000) {",
+  "if (A.st === 'dig') { if (A.opId) await aumConfere(env, A, false); else if (A.b885) await b885Roda(env, A);   /* B885 */ else if (ag - (+A.tAce || ag) > 15 * 60000) {"
+ ]
+]
