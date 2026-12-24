@@ -1,0 +1,10 @@
+[
+ [
+  "async function f2Resposta(env, P, txt, io) { const ck = contaDoTexto1227(txt);",
+  "async function velha898(env, P, txt) { try { if (String((env && env.B898) || '1') === '0' || !P || !(+P.tSim > 0) || Date.now() - P.tSim > 10 * 60000 || !/^[0-9a-f]{24}$/i.test(String(P.conv || ''))) return 0; const tx = String(txt || '').trim(); const r = f2Le(tx); if (!tx || !(r === 'aceite' || /^(quer a opção 2|pediu para simular outro valor)/.test(r) || (P.oferta && /^\\d[\\d\\s,.e]{0,11}$/i.test(tx)))) return 0; const T = m => Date.parse(m && m.createdAt) || 0; const le = async () => { const ms = await f2Conversa(env, P); if (!ms) return 0; const t = Math.max(0, ...ms.filter(m => m.autor === 'usuario' && f2TxtMsg(m).trim() === tx).map(T)); if (!t) return 0; const lib = String(P.lib || ''); const s = lib.length > 3 ? ms.filter(m => !['usuario', 'comentario', 'system'].includes(m.autor) && T(m) >= P.tSim - 1000 && f2TxtMsg(m).includes(lib)).map(T).sort((a, b) => a - b)[0] : 0; const corte = s || +P.tSim; return t < corte ? Math.max(1, Math.round((corte - t) / 1000)) : 0; }; if (!(await le())) return 0; await dorme2(2500); return await le(); } catch (e) { return 0; } }   /* B898 (engenheiro 24/12, cliente final 5036: o \"2\" do menu do bot chegou 4 s antes da simulação e valeu como aceite da opção 2): resposta escrita antes de a simulação chegar não é aceite. Lê duas vezes para não confundir com a mensagem nova que ainda não apareceu na lista. B898 = 0 desliga */\nasync function f2Resposta(env, P, txt, io) { const ck = contaDoTexto1227(txt);"
+ ],
+ [
+  "  if (f2Aberta() && !(cpfT && cpfOk(cpfT))) { if (await f2Resposta(",
+  "  if (f2Aberta() && !(cpfT && cpfOk(cpfT))) { const v898 = await velha898(env, P2, txt); if (v898) { await log(env, 'f2', String(fone).slice(-4) + ' B898: \"' + String(txt).slice(0, 20) + '\" foi escrito ' + v898 + ' s antes de a simulação chegar → não vale como resposta a ela; espero o cliente responder'); try { await cntMais(env, 'b898_antes'); } catch (e) {} await grava(); return; } }   /* B898 */\n  if (f2Aberta() && !(cpfT && cpfOk(cpfT))) { if (await f2Resposta("
+ ]
+]
