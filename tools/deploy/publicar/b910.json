@@ -1,0 +1,6 @@
+[
+ [
+  "|esta (assinad|concluid|confirmad|registrad|feit))|\\bainda nao (assinou|concluiu|confirmou|entrou|consta|apareceu|chegou|foi|esta|deu)\\b/.test(n)) return false; return /",
+  "|esta (assinad|concluid|confirmad|registrad|feit))|\\bainda nao (assinou|concluiu|confirmou|entrou|consta|apareceu|chegou|foi|esta|deu)\\b/.test(n)) return false; if (String((env && env.B910) || '1') !== '0' && /\\b(pagina|tela) (de |do |da )?[\"'*_“]*finalizad[oa]\\b/.test(n) && !/\\bnao [^.!?\\n]{0,40}\\bfinalizad[oa]\\b/.test(n)) return true;   /* B910 (24/12, falha 4112): o cliente mandou a página 'finalizado' do banco. B910 = 0 desliga */ return /"
+ ]
+]
