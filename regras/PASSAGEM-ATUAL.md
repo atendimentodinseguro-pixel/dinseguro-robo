@@ -9,7 +9,7 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 ## 24/12 09:20 — plantão do engenheiro (rodada agendada das 08:53): B887 NO AR — New Corban sem cota ou no limite NÃO vira mais "sem crédito" no CLT/FGTS; achado o tamanho da cota (10.000 chamadas por hora)
 
 **O que aconteceu (08:18 → 09:01):** o New Corban recusou chamadas da nuvem por "Limite de requisições em janela curta" (desde 08:18) e, das 08:36 às ~09:00, por "Cota da API atingida para esta janela" (cota inteira esgotada: nenhuma simulação nem digitação passava, para ninguém). A nuvem lia a recusa do ENVIO como resposta do banco:
-- **CLT:** 24 clientes que esperavam a selfie do C6 receberam "crédito não foi aprovado" + oferta do FGTS ("C6 não aprovou (envio Limite…)" / "(envio Cota…)"); 3 que vieram pelo INSS receberam o 07 e a conversa fechou; 3 receberam "FGTS sem saldo" e a conversa fechou. Total 29 clientes do Zap hoje (o mesmo defeito já tinha pegado 2 em dias anteriores). A lista com nome e telefone está no relato à Stefany, não aqui.
+- **CLT:** 20 clientes receberam "crédito não foi aprovado" + oferta do FGTS ("C6 não aprovou (envio Limite…)" / "(envio Cota…)"), quase todos com o link da selfie do C6 ainda valendo; 3 que vieram pelo INSS receberam o 07 e a conversa fechou; 3 receberam "FGTS sem saldo" e a conversa fechou. Total **26 clientes do Zap hoje** (o mesmo defeito já tinha pegado 5 em 23/12: 3 às 8h, 1 às 15h e 1 às 20h30). A lista com nome e telefone está no Projeto (`claude/CLT-NAO-ERRADO-24-12.md`), não aqui.
 - **Troca:** 2 trocas gastaram as 8 novas tentativas (de 1 em 1 min) dentro do apagão e foram dadas como "sem oferta" (agente chamado para avisar o cliente).
 - **Causa da cota:** o New Corban dá **10.000 chamadas por hora** à integração (cabeçalhos da resposta 429: `x-ratelimit-limit: 10000`, zera na hora cheia). Às 8h saem de uma vez as consultas guardadas do CLT (~50), o que o FACTA lento e a Presença no limite diário empurraram TODOS para a selfie do C6 — e a espera da selfie perguntava ao C6 de 2 em 2 min por cliente (~25 simulações por minuto), junto das leituras de sempre (~100 por minuto medidas às 09:13).
 
@@ -24,7 +24,7 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 **Ainda NÃO visto com cliente real:** nenhum caso novo de limite/cota no CLT desde a publicação (a cota voltou às 09:00). Visto no ar: os contadores `nc887_*` e o registro `nc887_limite`.
 
 **Em aberto:**
-1. **Os 29 clientes que receberam o não errado** não foram refeitos (é mensagem proativa a cliente → pergunta à Stefany).
+1. **Os 26 clientes que receberam o não errado** não foram refeitos (é mensagem proativa a cliente → pergunta à Stefany).
 2. **A cota pode acabar de novo** em hora cheia (ritmo medido às 09:13: ~110 chamadas por minuto só no `ncReq2`, ~6.600 por hora, de 10.000). Caminhos: pedir ao New Corban mais limite (Stefany) e cortar leituras (ver `nc887_get_<hora>`; guardar a ficha lida por alguns minutos; item 8 do manual).
 3. Empréstimo novo e refin (`f2NcSimula`, "REFIN C6: NÃO gravou (API: simulação Cota da API…)" às 08:41) ainda leem a cota como erro do banco; o aumento está coberto pela B886.
 4. Saída das 8h do CLT de uma vez (item 53 do manual) e a leitura do resultado da selfie do C6 de 1 em 1 min por cliente (GET) continuam.
