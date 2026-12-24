@@ -6,6 +6,31 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 24/12 02:20 — plantão do engenheiro (rodada agendada das 01:53): B867 NO AR — sem margem decidido pelo Multicorban não fica mais sem caminho
+
+Publicado 24/12 02:17 (b867.json, commit ec6f344, "ar igual ao enviado: true", configurações iguais). Nenhum texto novo a cliente; a nuvem não manda nada ao cliente sozinha nesse caso. Chave `B867` (0 volta ao de antes).
+
+**O caso (cliente final 0701, Zap, 24/12 01:07).** O FullConsig mostrou margem zerada e nenhum contrato — pela regra de quem nunca fez empréstimo a triagem dá "com margem R$ 567,35". Dentro da simulação o Multicorban mostrou contratos (B747), a regra deixou de valer e a conta virou SEM MARGEM → registro "Chrome · sem margem" e o pedido foi para a fila do robô do Chrome. Com o Zap da nuvem o robô não pega pedido de conversa do Zap; 3 min depois o agente foi chamado só com "o robô não pegou o pedido", sem os dados, e os três pedidos dele foram recusados: OFERTA AUMENTO ("não tenho este cliente na memória"), CONSULTAR CPF ("já consultou… o caso saiu dela") e ROBO de texto livre (ninguém executa). O agente avisou o cliente de que o retorno sai de manhã e escreveu para o engenheiro: "o cliente fica sem caminho de madrugada".
+
+**O que mudou.**
+1. Sem margem decidido pelo Multicorban (FullConsig sem contrato na lista × Multicorban com contrato; só no Zap da nuvem, com o agente por API) → a nuvem chama o agente NA HORA, sem passar pela fila do robô. O chamado diz o que cada sistema mostrou, a conta do aumento ("ENTRA … → peça OFERTA AUMENTO" ou "não entra (motivo)"), manda conferir troca/renovação pelo extrato de empréstimo de hoje (regra do sem margem sem empréstimo na lista) e avisa para não pedir CONSULTAR CPF de novo nem ROBO. O motivo do chamado é cortado em 400 letras: vai a versão curta; o texto inteiro (espécie, idade, benefício, DDB) vai na nota ☁️ NUVEM da conversa. Registro "B867: sem margem depois do Multicorban (…) → agente da nuvem na hora"; contador `b867_agente`.
+2. A nuvem guarda essa consulta por 24 h no kv do D1 (`mem867_<fone>`: CPF, ficha, espécie, idade, conta) e o pedido OFERTA AUMENTO do agente usa a memória quando não há pedido aberto — a oferta sai com o texto de sempre do sem margem. A memória NÃO vira pedido de simulação (nada na tabela f2). Registro "B867: OFERTA AUMENTO pedida sem pedido aberto → uso a consulta guardada"; contador `b867_mem`.
+3. CONSULTAR CPF do mesmo CPF com a consulta guardada → a recusa diz "peça OFERTA AUMENTO ou o extrato de empréstimo de hoje" em vez de "pedir ROBO".
+
+**O que NÃO muda:** FullConsig com contratos (o sem margem de sempre, que a consulta resolve sozinha), margem de verdade no FullConsig contra Multicorban menor (B812), Botmaker, Zap sem o agente por API e os outros motivos de não simular.
+
+**Ainda NÃO visto com cliente real.** Como conferir: contador `b867_agente` do dia; linha "B867:" no `log:f2`; na conversa, a nota ☁️ NUVEM com "SEM MARGEM para empréstimo novo (B867)"; depois, se o agente pedir OFERTA AUMENTO, a linha "uso a consulta guardada".
+
+**Sobras:**
+- Cliente final 0701: a consulta dele foi antes do conserto (nada guardado). Há nota interna do engenheiro na conversa: no retorno da manhã (a partir das 8h) o agente pede a consulta do CPF de novo e a nuvem devolve o caso com os dados. Está com a etiqueta "Precisa de gente".
+- Os outros motivos de "Chrome · …" em conversa do Zap (mais de 1 benefício, idade sem leitura, etc.) continuam esperando 3 min na fila do robô antes de ir ao agente.
+- **Para a Stefany decidir:** nesse caso (sem margem confirmado nos dois sistemas) a própria nuvem poderia fazer o fluxo do sem margem de sempre — oferta do aumento, troca, ou o sem margem e fechar — sem passar pelo agente. Muda quem recebe mensagem automática → só com o sim dela.
+- **Relato pendente (das 21h às 7h o plantão não notifica):** a primeira rodada depois das 7h avisa a Stefany de B864, B866 e B867, dos 5 clientes sem resposta da B866, do link da troca do final 5615 e do retorno da manhã do final 0701.
+
+Olhado nesta rodada e sem defeito: 2 ordens de documento do Quali da 00:56 paradas com o robô (a aba do Quali só anexa das 6h às 23h; a fila de documentos da nuvem só confere das 8h às 21h).
+
+Testes: teste_b867 37·0, 24 defeitos plantados todos pegos; bateria da nuvem igual à base (os mesmos 14 arquivos que já falhavam às 2h: aum, b613, b621, b641, b669, b680, b712, b761, b774, clt, f2, f2_hora, testes/teste_nuvem_b737 e tools/teste_nuvem_bm_repete).
+
 ## 24/12 01:30 — plantão do engenheiro (rodada agendada das 00:53): B866 NO AR — cliente que volta com o CPF guardado não fica mais sem resposta quando a consulta é cortada; LOAS sem margem só é marcado depois que o desfecho saiu
 
 Publicado 24/12 01:25 (b866.json, commit b94fa11, "ar igual ao enviado: true", configurações iguais). Nenhum texto novo a cliente; as mensagens que passam a sair são as de sempre da consulta (oferta, sem margem, pedido de extrato). Chave `B866` (0 desliga as quatro partes).
