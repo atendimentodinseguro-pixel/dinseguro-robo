@@ -6,6 +6,11 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 24/12 19:53 — engenheiro da nuvem: B917 NO AR (19:51) · 2 propostas digitadas sem aceite esperando a decisão da Stefany (final 3589)
+
+- **B917:** caso encerrado pelo agente por recusa/adiamento → o toque da SIMULAÇÃO do zelador não sai (se o cliente não escreveu depois) e os 30 min sem resposta não digitam (marca das últimas 24 h → agente). Aceite do cliente digita como sempre. Chave `B917 = 0`; contadores `b917_toque`, `b917_dig`. Ainda não vista com caso real. Detalhe em `claude/ERROS-RONDA.md` (falha 4122).
+- **Pendente da Stefany:** cancelar ou não a FACTA e o refin do C6 do final 3589 (sem assinatura; o cliente recusou 4 vezes; não mandar nada a ele).
+
 ## 24/12 19:47 — chat da auditoria (conta 1): B908 NO AR (19:35) · VISTA COM CLIENTE REAL às 19:39 · B916 RESERVADA (nota "REFAZER em <banco que já recusou>")
 
 - **B908** — OK da Stefany às 19:33 ("Sim"). "publicado: 3 trecho(s) · tamanho 2434471 → 2441047 · ar igual ao enviado: true · configurações iguais: true" (19:35; commit 1ef391e). Conferido no ar: `posFim908`, a chamada na `f2Evolucao` e o trecho da B592. Nenhuma linha nova de erro. Chave `B908 = 0`; contador `b908_fim`.
