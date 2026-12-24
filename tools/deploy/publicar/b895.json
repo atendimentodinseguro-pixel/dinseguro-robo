@@ -1,0 +1,10 @@
+[
+ [
+  "const prox2 = libera2 && P.ficha && F2_RECUSA.test(msg) ? f2Prox(",
+  "const prox2 = libera2 && P.ficha && (F2_RECUSA.test(msg) || (String(env.B895 || '1') !== '0' && !inval2 && /fora das pol[íi]ticas/i.test(msg))) /* B895 (engenheiro 24/12, falha 4054): a FACTA escreve no plural; não invalidez → próximo banco (B234). B895 = 0 desliga */ ? f2Prox("
+ ],
+ [
+  "P.banco === 'FACTA' ? 'C6' : P.banco === 'C6' ? 'FACTA' : 'outro banco pela regra';",
+  "P.banco === 'FACTA' ? 'C6' : P.banco === 'C6' ? ((String(env.B895 || '1') !== '0' && F2_INVAL.includes(String(P.esp || '').padStart(2, '0')) && +P.idade > 0 && +P.idade < 60) ? 'outro banco da régua pela idade (invalidez com menos de 60 anos NÃO vai para a FACTA)' : 'FACTA') : 'outro banco pela regra';   /* B895 */"
+ ]
+]
