@@ -9,7 +9,7 @@ async function roda({ fase = '', nota = '', autor = 'comentario', haH = 1, env0 
   const logs = []; const ag = Date.now(); const R = { fone: '5511999990000', conv: 'c', sid: 's', fase, cria: ag - 30 * 3600000, prox: 0 };
   const msgs = nota ? [{ autor, createdAt: new Date(R.cria + haH * 3600000).toISOString(), mensagem: { text: nota } }] : [];
   const linhas = { results: [{ k: 'rff:1', v: JSON.stringify(R) }] };
-  const env = { DB: { prepare: () => ({ bind: () => ({ run: async () => ({}), first: async () => null, all: async () => ({ results: [] }) }), all: async () => linhas, first: async () => null }) }, ...env0 };
+  const env = { DB: { prepare: sql => ({ bind: () => ({ run: async () => ({}), first: async () => null, all: async () => ({ results: [] }) }), all: async () => linhas, first: async () => (/rff\w+_ini/.test(String(sql)) ? { v: '1' } : null) /* a régua já voltou a ler há muito tempo: a linha deste teste não é das que ficaram paradas */ }) }, ...env0 };
   const fn = new Function('horaBR', 'naoMexe', 'mfrustTem700', 'tbmTem892', 'bmMsgs', 'zrGet', 'f2TxtMsg', 'RFF_RE', 'RFF_NOVO_RE', 'RFF_PASSOS', 'RFF_TX', 'log', 'f2Prox8', pz + '\n' + corpo + '\nreturn rffRoda;')(
     () => 12, async () => false, async () => false, async () => false, null, async () => ({ http: 200, j: { messages: msgs } }), m => m.mensagem.text, { anuencia: /ZZ/, desbloqueio: /ZZ/ }, /ZZ/, {}, {}, async (e, c, l) => logs.push(l), x => x + 6 * 3600000);
   await fn(env); return logs.join('|'); }
