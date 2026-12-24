@@ -66,7 +66,7 @@ function mundo(o = {}) {
   const fase = id => { const r = linha('evo_' + (id || 77)); return r ? String(r.v).split('|')[0] : ''; };
   const chave = id => { const r = linha('evo_' + (id || 77)); return r ? String(r.v) : ''; };
   const fila = () => { try { return JSON.parse((linha('wa_ord') || { v: '[]' }).v || '[]'); } catch (e) { return []; } };
-  const marca = id => linha('anuwa_' + (id || 77) + '_' + new DataReal(AGORA - 3 * H).toISOString().slice(0, 10));
+  const marca = id => { const k = 'anuwa_' + (id || 77) + '_' + new DataReal(AGORA - 3 * H).toISOString().slice(0, 10); return linha(k) || linha(k + '_d') || linha(k + '_a'); };   // B905 (pronta, ainda não publicada): a marca do dia passa a ser por fase (_d desbloqueio, _a anuência)
   const regua = () => db.prepare("SELECT k, v FROM kv WHERE k LIKE 'rff:%'").all().map(x => { try { return JSON.parse(x.v); } catch (e) { return null; } }).filter(Boolean);
   const poeLt = (id, tx, t, de) => db.prepare('INSERT OR REPLACE INTO lt (k, t, cpf, f8, fone, prop, banco, tipo, de, tx) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)').run('c6|' + NUM(id) + '|' + t, t, '', '', '', NUM(id), 'C6', 'banco', de || 'C6 Autorizador (mudou)', tx);
   const falhas = () => db.prepare('SELECT linha FROM falhas').all().map(x => x.linha);

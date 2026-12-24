@@ -49,7 +49,7 @@ function mundo(o = {}) {
   const reg = () => { try { return JSON.parse(KVM.get('log:f2') || '[]').join('\n'); } catch (e) { return ''; } };
   const fila = () => { try { return JSON.parse((linha('wa_ord') || { v: '[]' }).v || '[]'); } catch (e) { return []; } };
   const leu = id => S.pedidos.filter(p => new RegExp('/proposals/' + id + '$').test(p)).length;
-  const marca = id => linha('anuwa_' + id + '_2026-12-23');
+  const marca = id => linha('anuwa_' + id + '_2026-12-23') || linha('anuwa_' + id + '_2026-12-23_d') || linha('anuwa_' + id + '_2026-12-23_a');   // B905 (pronta, ainda não publicada): a marca do dia passa a ser por fase (_d desbloqueio, _a anuência)
   return { env, S, linha, poe, cnt, reg, fila, leu, marca, fone };
 }
 const anda = min => { AGORA += min * MIN; };

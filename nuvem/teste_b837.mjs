@@ -51,7 +51,7 @@ function mundo(o = {}) {
   const fase = id => { const r = linha('evo_' + id); return r ? String(r.v).split('|')[0] : ''; };
   const falhas = () => db.prepare('SELECT linha FROM falhas').all().map(x => x.linha);
   const fila = () => { try { return JSON.parse((linha('wa_ord') || { v: '[]' }).v || '[]'); } catch (e) { return []; } };
-  const marca = id => linha('anuwa_' + id + '_2026-12-23');
+  const marca = id => linha('anuwa_' + id + '_2026-12-23') || linha('anuwa_' + id + '_2026-12-23_d') || linha('anuwa_' + id + '_2026-12-23_a');   // B905 (pronta, ainda não publicada): a marca do dia passa a ser por fase (_d desbloqueio, _a anuência)
   return { env, S, linha, poe, cnt, reg, evos, fase, falhas, fila, marca, fone };
 }
 const anda = min => { AGORA += min * MIN; globalThis.__nc822 = { t: 0, n: 0 }; };   // cada volta do cron começa sem pausa herdada
