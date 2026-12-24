@@ -1,0 +1,10 @@
+[
+[
+"function pre90Util(x) {",
+"/* B877 (24/12): na régua pré-90 a mensagem do D-1 dizia \"amanhã é o dia\" mesmo quando o próximo dia útil NÃO é amanhã (toda sexta-feira e toda véspera de feriado: em 24/12 sairia \"amanhã é o dia\" para quem completa o prazo na segunda, 28/12). Agora, quando a data não é amanhã, o texto diz o dia da semana e a data. B877 = 0 volta ao de antes */\nconst PRE90_TX1 = (nm, vl, dt, ds) => { const D = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'][ds] || ''; if (!D) return ''; const V = vl ? ' de *R$ ' + brl2(vl) + '*' : ''; const em = /^(s[áa]bado|domingo)$/.test(D) ? 'no ' : 'na '; return (nm ? nm + ', ' + em : em[0].toUpperCase() + em.slice(1)) + '*' + D + ' (' + dt + ')* é o dia! 🎉 O seu benefício completa o prazo do INSS e o seu empréstimo' + V + ' já pode ser liberado.\\n\\nLogo cedo eu te chamo aqui para a gente fazer juntos o último passo no *Meu INSS*. Qual o melhor horário para você ' + em + D + '? ⏰'; };\nfunction pre90Util(x) {"
+],
+[
+"const tx = PRE90_TX(fal, nm, vl, dt); if (!tx) continue;",
+"let tx = PRE90_TX(fal, nm, vl, dt); if (fal === 1 && t - hoje > 864e5 && String(env.B877 || '1') !== '0') tx = PRE90_TX1(nm, vl, dt, new Date(t + 15 * 3600000).getUTCDay()) || tx;   /* B877: a data não é amanhã (fim de semana ou feriado no meio) */ if (!tx) continue;"
+]
+]

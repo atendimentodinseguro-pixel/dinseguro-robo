@@ -1,0 +1,38 @@
+[
+[
+"async function ncFrente823(fn) {",
+"/* B876 (24/12 04:36, Stefany: \"essa rotina do acompanhamento nos 5 dias antes do cliente fazer os 90 dias tem que funcionar corretamente\"): as varreduras que leem as propostas do New Corban pelo updated_since recebem a lista da MAIS ANTIGA para a MAIS NOVA e paravam num número fixo de páginas (6 a 12). Com mais propostas que o teto (24/12: 1.900 atualizadas em 100 dias contra 1.600 lidas), as atualizadas por ÚLTIMO ficavam de fora, sem aviso — caso real de 24/12: proposta aprovada em 22/12 fora da régua dos 5 dias e do dia da liberação. Agora leem até o fim (teto NC_PG_MAX, padrão 60 páginas) e, se um dia o teto cortar, sai falha no registro (nunca mais em silêncio). Na régua pré-90 e no dia da liberação, a página que bate no limite de requisições espera a pausa e tenta de novo (até 2 vezes) e, se a leitura falhar, a rotina volta em 10 min. B876 = 0 volta ao de antes */\nconst pgMax876 = (env, n) => String((env && env.B876) || '1') !== '0' ? Math.max(n, Math.min(200, +(env && env.NC_PG_MAX) || 60)) : n;\nasync function ncPag876(env, caminho) { if (String((env && env.B876) || '1') === '0') return ncReq2(env, 'GET', caminho); for (let i876 = 0; ; i876++) { try { return await ncFrente823(() => ncReq2(env, 'GET', caminho)); } catch (e) { if (i876 >= 2 || !(e && e.status === 429)) throw e; } } }\nasync function corte876(env, quem, cur, pg) { if (!cur || String((env && env.B876) || '1') === '0') return; try { await cntMais(env, 'b876_corte'); } catch (e) {} try { await log(env, 'erro', 'B876 ' + quem + ': a leitura das propostas do New Corban parou no teto de ' + pg + ' páginas e ainda havia propostas mais novas sem ler → aumentar NC_PG_MAX'); } catch (e) {} }\nasync function ncFrente823(fn) {"
+],
+[
+"const r = await ncReq2(env, 'GET', '/proposals' + q); ((r && r.data) || []).forEach(x => { if (x && ['in_progress', 'awaiting_formalization'].includes(String(x.stage || '')) && !x.is_duplicate) L.push(x); }); cur = (r && r.meta && r.meta.next_cursor) || ''; pg++; } while (cur && pg < 8); } catch (e) { return 0; }",
+"const r = await ncPag876(env, '/proposals' + q); ((r && r.data) || []).forEach(x => { if (x && ['in_progress', 'awaiting_formalization'].includes(String(x.stage || '')) && !x.is_duplicate) L.push(x); }); cur = (r && r.meta && r.meta.next_cursor) || ''; pg++; } while (cur && pg < pgMax876(env, 8)); await corte876(env, 'régua pré-90', cur, pg); } catch (e) { if (String(env.B876 || '1') !== '0') { await kp('pre90_t', ag - 20 * 60000, 864e5); try { await cntMais(env, 'b876_falhou'); } catch (e876) {} }   /* B876: a leitura falhou → volta em 10 min, não em 30 */ return 0; }"
+],
+[
+"const r = await ncReq2(env, 'GET', '/proposals' + q);\n      for (const p of ((r && r.data) || [])) { if (!p || !['in_progress', 'awaiting_formalization'].includes(String(p.stage || ''))) continue; const t0716",
+"const r = await ncPag876(env, '/proposals' + q);   /* B876 */\n      for (const p of ((r && r.data) || [])) { if (!p || !['in_progress', 'awaiting_formalization'].includes(String(p.stage || ''))) continue; const t0716"
+],
+[
+"cur = (r && r.meta && r.meta.next_cursor) || ''; pg++; } while (cur && pg < 8); } catch (e) { await log(env, 'erro', 'd91 varre ' + String((e && e.message) || e).slice(0, 80)); }",
+"cur = (r && r.meta && r.meta.next_cursor) || ''; pg++; } while (cur && pg < pgMax876(env, 8)); await corte876(env, 'dia da liberação', cur, pg); } catch (e) { await log(env, 'erro', 'd91 varre ' + String((e && e.message) || e).slice(0, 80)); if (String(env.B876 || '1') !== '0') { await kp('d91scan_t', ag - 50 * 60000, 864e5); try { await cntMais(env, 'b876_falhou'); } catch (e876) {} }   /* B876: a leitura falhou → volta em 10 min, não em 1 h */ }"
+],
+[
+"cur = (r && r.meta && r.meta.next_cursor) || ''; pag++; } while (cur && pag < 6); const hoje9",
+"cur = (r && r.meta && r.meta.next_cursor) || ''; pag++; } while (cur && pag < pgMax876(env, 6)); await corte876(env, 'evolução das propostas', cur, pag);   /* B876 */ const hoje9"
+],
+[
+"if (x && x.stage === 'awaiting_formalization' && !ncEhAum(x)) L.push(x); }); cur = (r && r.meta && r.meta.next_cursor) || ''; pg++; } while (cur && pg < 8); } catch (e) { return 0; }",
+"if (x && x.stage === 'awaiting_formalization' && !ncEhAum(x)) L.push(x); }); cur = (r && r.meta && r.meta.next_cursor) || ''; pg++; } while (cur && pg < pgMax876(env, 8)); await corte876(env, 'régua do falta assinar', cur, pg);   /* B876 */ } catch (e) { return 0; }"
+],
+[
+"/* B756 */ cur = (r && r.meta && r.meta.next_cursor) || ''; pg++; } while (cur && pg < 8); } catch (e) { return 0; }",
+"/* B756 */ cur = (r && r.meta && r.meta.next_cursor) || ''; pg++; } while (cur && pg < pgMax876(env, 8)); await corte876(env, 'radar do desbloqueio/anuência', cur, pg);   /* B876 */ } catch (e) { return 0; }"
+],
+[
+"((r && r.data) || []).forEach(x => L.push(x)); cur = (r && r.meta && r.meta.next_cursor) || ''; pag++; } while (cur && pag < 12);",
+"((r && r.data) || []).forEach(x => L.push(x)); cur = (r && r.meta && r.meta.next_cursor) || ''; pag++; } while (cur && pag < pgMax876(env, 12)); await corte876(env, 'trocas paradas (B814)', cur, pag);   /* B876 */"
+],
+[
+"pag++; } while (cur && pag < 6);\n      C = L.filter(p => String(p.stage || '') === 'in_progress' && ((/PENDENTE/i.test(vidBs(p))",
+"pag++; } while (cur && pag < pgMax876(env, 6)); await corte876(env, 'vídeo do pós-venda', cur, pag);   /* B876 */\n      C = L.filter(p => String(p.stage || '') === 'in_progress' && ((/PENDENTE/i.test(vidBs(p))"
+]
+]

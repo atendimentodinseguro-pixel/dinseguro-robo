@@ -10,7 +10,8 @@ const KV = {}; const DB = { prepare: q => ({ bind: (...a) => ({ first: async () 
 const avisos = [], logs = []; let OBS = {}, LISTA = [];
 const ncReq2 = async (env, m, c) => { if (c.startsWith('/proposals?')) return { data: LISTA, meta: {} }; const mo = /^\/proposals\/(\d+)\/observations$/.exec(c); if (mo) return { data: OBS[mo[1]] || [] }; const mp = /^\/proposals\/(\d+)$/.exec(c); if (mp) return { data: { customer: { phones: [{ area_code: 11, number: '900000000' }] } } }; return {}; };
 const avisaNtfy = async (env, t, d) => { avisos.push([t, d]); return true; }; const log = async (e, k, m) => logs.push(m); const cntMais = async () => {};
-const R = new Function('rptFer', 'horaBR', 'ncReq2', 'avisaNtfy', 'log', 'cntMais', 'Date', bloco + '\n; return { b814Fase, b814Uteis, b814Roda };')(rptFer, horaBR, ncReq2, avisaNtfy, (e, k, m) => log(e, k, m), cntMais, class extends Date { static now() { return AGORA; } });
+const pgMax876 = (env, n) => Math.max(n, 60), corte876 = async () => {};   // B876: o teto de páginas da leitura (testado no teste_b876)
+const R = new Function('rptFer', 'horaBR', 'ncReq2', 'avisaNtfy', 'log', 'cntMais', 'Date', 'pgMax876', 'corte876', bloco + '\n; return { b814Fase, b814Uteis, b814Roda };')(rptFer, horaBR, ncReq2, avisaNtfy, (e, k, m) => log(e, k, m), cntMais, class extends Date { static now() { return AGORA; } }, pgMax876, corte876);
 const o = (t, tx, src = 'API') => ({ created_at: t, text: tx, source: src });
 // desbloqueio FACTA parado desde 17/12 (o caso real, com textos iguais e dados trocados)
 const desb = [o('2026-12-17T07:40:00-03:00', '264 - PORTABILIDADE AGUARDANDO DESBLOQUEIO'), o('2026-12-17T07:40:00-03:00', '264 - PORTABILIDADE AGUARDANDO DESBLOQUEIO - Benefício bloqueado. Aguardando desbloqueio de benefício.'), o('2026-12-17T07:36:00-03:00', '168 - AGUARDA CADASTRO CIP - TERMO DE PORTABILIDADE ACEITO PELA CTC.'), o('2026-12-17T07:33:00-03:00', '<strong>Alteração</strong>', 'Alteracao')];
