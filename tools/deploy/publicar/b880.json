@@ -1,0 +1,14 @@
+[
+ [
+  "function b829Fp(env, tx, nota) { if (String(env.B829_FP || '1') === '0') return tx; let n = b829N(tx);",
+  "/* B880 (plantão 24/12, falha 3981): a mensagem do agente diz que a assinatura JÁ aconteceu → \"não precisa abrir o link de novo\" não é desaconselhar. B880 = 0 desliga */\nfunction b880Fez(env, n) { if (String((env && env.B880) || '1') === '0') return false; n = String(n || ''); if (/\\bnao (deu certo|entrou|consta|apareceu|chegou|foi (assinad|concluid|confirmad|registrad|feit)|esta (assinad|concluid|confirmad|registrad|feit))|\\bainda nao (assinou|concluiu|confirmou|entrou|consta|apareceu|chegou|foi|esta|deu)\\b/.test(n)) return false; return /\\bdeu certo\\b|\\bassinatura (ja )?(entrou|consta|chegou|apareceu|confirmada|concluida|registrada|feita|foi (feita|concluida|confirmada|registrada|recebida)|esta (feita|concluida|confirmada|registrada))\\b|\\b(proposta|pre-proposta|contrato) (ja )?(esta |foi )?(assinad[oa]|concluid[oa])\\b|\\bja esta (assinad[oa]|concluid[oa])\\b/.test(n); }\nfunction b829Fp(env, tx, nota) { if (String(env.B829_FP || '1') === '0') return tx; let n = b829N(tx);"
+ ],
+ [
+  "return /\\b(sucesso|sua parte (ja )?esta feita|(ja|voce) (assinou|concluiu|confirmou))\\b/.test(n) && !/\\bnao (assinou|concluiu|confirmou)\\b/.test(n) ? n.replace(",
+  "return (/\\b(sucesso|sua parte (ja )?esta feita|(ja|voce) (assinou|concluiu|confirmou))\\b/.test(n) || b880Fez(env, n)) && !/\\bnao (assinou|concluiu|confirmou)\\b/.test(n) ? n.replace("
+ ],
+ [
+  "labels_to_add: add || [], labels_to_remove: [] }, aumQuem(A)); return r && r.http >= 200 && r.http < 300 ? 'ok' : 'não'; } catch (e) { return 'erro'; } }",
+  "labels_to_add: add || [], labels_to_remove: [] }, aumQuem(A)); if (String(env.B880 || '1') !== '0') return r === 'ok' || (r && r.http >= 200 && r.http < 300) ? 'ok' : 'não (' + String((r && r.http) || r || '').slice(0, 40) + ')';   /* B880: a zrApi devolve o texto 'ok' (ou o erro), não um objeto — o registro dizia 'etiqueta 05 D não' com a etiqueta posta */ return r && r.http >= 200 && r.http < 300 ? 'ok' : 'não'; } catch (e) { return 'erro'; } }"
+ ]
+]
