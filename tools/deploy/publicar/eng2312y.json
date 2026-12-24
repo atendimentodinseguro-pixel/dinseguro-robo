@@ -1,0 +1,6 @@
+[
+[
+"const falhaTxt = (env, linha) => { const t = String(linha); if (",
+"/* FALHA_ENC (engenheiro 23/12, falha 3959): 'agente ENCERROU o caso: cliente recusou…' é encerramento certo; a palavra 'recusou' do motivo virava falha e chamava o engenheiro à toa. Caso que JÁ estava encerrado (AG_QUEM) e motivo com outra palavra do FALHA_RE continuam falha. FALHA_ENC = 0 desliga */\nconst falhaTxt = (env, linha) => { const t = String(linha); if (String((env && env.FALHA_ENC) || '1') !== '0' && /^\\S{1,8} agente ENCERROU o caso: /.test(t) && !/JÁ estava encerrado/.test(t)) return t.replace(/\\bcliente recusou/gi, 'cliente disse não'); if ("
+]
+]
