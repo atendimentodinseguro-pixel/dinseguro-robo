@@ -1,0 +1,26 @@
+[
+ [
+  "if (!x.depois && String(env.AUM_RETRY || '1') !== '0' && aumSoTrans(B.falhas, env)) await aumDepoisPoe(env, x.fone, 'erro do banco na simulação do aumento ('",
+  "if (x.depois && String(env.AUM_RETRY || '1') !== '0' && aumSoTrans(B.falhas, env)) x.trans884 = String(B.falhas[0] || '').slice(0, 80);   /* B884: a fila AUMENTO DEPOIS fica sabendo que foi só o banco que não respondeu */ if (!x.depois && String(env.AUM_RETRY || '1') !== '0' && aumSoTrans(B.falhas, env)) await aumDepoisPoe(env, x.fone, 'erro do banco na simulação do aumento ('"
+ ],
+ [
+  "if (!noHor && !ativo) continue;   /* B543: ordem AGORA da Stefany (V.agora) sai na hora, a qualquer hora */",
+  "if (!noHor && !ativo) continue;   /* B543: ordem AGORA da Stefany (V.agora) sai na hora, a qualquer hora */ if (String(env.B884 || '1') !== '0' && +V.de > Date.now()) continue;   /* B884: nova tentativa marcada para mais tarde (o banco não respondeu na anterior) */"
+ ],
+ [
+  "let ok = false, dig9 = false; const A09 = V.aceito",
+  "let ok = false, dig9 = false, volta884 = ''; const A09 = V.aceito"
+ ],
+ [
+  "else ok = await aumOfereceSem(env, x, f);   /* B543 (Stefany 14/12 21:41)",
+  "else ok = await aumOfereceSem(env, x, f); if (!ok && x.trans884 && String(env.B884 || '1') !== '0' && (+V.n || 0) < 6) { try { const n884 = (+V.n || 0) + 1, esp884 = Math.min(60, 10 * n884); await env.DB.prepare(\"INSERT OR REPLACE INTO kv (k, v, exp) VALUES (?1, ?2, ?3)\").bind(r.k, JSON.stringify(Object.assign({}, V, { n: n884, de: Date.now() + esp884 * 60000 })), Date.now() + 2 * 864e5).run(); volta884 = 'banco sem resposta na simulação (' + x.trans884 + ') → fica na fila: nova tentativa em ' + esp884 + ' min (' + n884 + ' de 6) (B884)'; try { await cntMais(env, 'b884_volta'); } catch (e) {} } catch (e) {} }   /* B884 (plantão 24/12, finais 4677 e 7627): a FACTA ficou lenta (simulação 'running'), a fila tentou 1 vez e o cliente saiu dela sem a oferta do aumento. Motivo SÓ passageiro do banco → volta para a fila com os mesmos dados (10, 20, 30… min; no máximo 6). B884 = 0 desliga */   /* B543 (Stefany 14/12 21:41)"
+ ],
+ [
+  "m = dig9 ? 'ORDEM DA STEFANY: AUMENTO SENDO DIGITADO' : ok ? 'OFERTA DO AUMENTO ENVIADA'",
+  "m = volta884 ? volta884 : dig9 ? 'ORDEM DA STEFANY: AUMENTO SENDO DIGITADO' : ok ? 'OFERTA DO AUMENTO ENVIADA'"
+ ],
+ [
+  "if (!ok && troca && String(env.AUM_DEPOIS_AG || '1') !== '0' && agenteApiOn(env)) {",
+  "if (!ok && troca && String(env.AUM_DEPOIS_AG || '1') !== '0' && agenteApiOn(env) && !volta884) {"
+ ]
+]
