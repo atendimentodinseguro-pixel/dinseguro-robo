@@ -1,9 +1,8 @@
 // Teste do B905 — a marca do dia do radar do desbloqueio/anuência passa a ser POR FASE: a cobrança do desbloqueio (ou um
 // "situação mudou" da fase do desbloqueio) não segura mais o passo a passo da anuência que o banco pede no mesmo dia;
 // (A parte da chave do Botmaker saiu em 24/12 14:40: a B904 do chat da auditoria tira o Botmaker do caminho da anuência. Publicar a B904 primeiro, a B905 depois.)
-// PRONTO E NÃO PUBLICADO (24/12): por isso o arquivo não se chama teste_*.mjs — o worker.js do repositório ainda não tem a mudança.
-// Para usar: python3 tools/deploy/gera_b905.py (aplica no worker.js e gera tools/deploy/hunks-b905.json), renomear para teste_b905.mjs
-// e rodar: TZ=UTC node --no-warnings nuvem/teste_b905.mjs
+// Preparado pelo plantão do engenheiro em 24/12; publicado depois da B904, com o OK da Stefany das 14:52.
+// uso: TZ=UTC node --no-warnings nuvem/teste_b905.mjs
 // Roda o código REAL da nuvem (o worker inteiro, importado) com banco de mentira (node:sqlite) e internet de mentira (fetch).
 // Sem cliente real: nomes, telefones e números inventados.
 import { DatabaseSync } from 'node:sqlite'; import fs from 'node:fs';
