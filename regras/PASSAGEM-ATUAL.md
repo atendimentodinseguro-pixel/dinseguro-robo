@@ -6,6 +6,13 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 24/12 19:23 — chat da auditoria (conta 1): B908 CONTINUA PRONTA E NÃO PUBLICADA (reconferida sobre a B915) · a cliente do caso de origem segue sem proposta · a Stefany perguntou "O que falta?" às 19:16
+
+- **B908 reconferida às 19:20 sobre a origem com B910–B915:** os 3 trechos de `tools/deploy/hunks-b908.json` aplicam iguais (origem + 3 trechos == local); `pronto_b908_teste` 94 certos · 0 errados; bateria de 275 arquivos = as mesmas 10 falhas antigas; as 3 âncoras 1 vez cada no código do ar (2.434.471 caracteres, já com a B915; `posFim908` ainda não está no ar). **Segue esperando o OK da Stefany** (pedido às 15:42 e de novo às 19:23). Ninguém publique a B908 sem o sim dela neste chat.
+- **Caso de origem (empréstimo novo, invalidez, FACTA cancelou depois da assinatura das 10:13):** às 19:25 a cliente continua sem proposta nova (no New Corban só a FACTA cancelada; pedido da nuvem em `fim`; última mensagem dela 12:49; nenhuma nota nova na conversa desde 12:53). A janela de 24 h dela vai até 25/12 11:49. Com a B908 no ar antes das 21h a nuvem refaz hoje; senão, na primeira lista depois das 8h.
+- **Contadores de hoje às 19:25:** `b904_top` 124 · `b904_wa` 1 · nenhum `b894_*`, `b899_*`, `b905_*`. Observação: o `b904_top` conta CADA passada da evolução em que o retorno neutro está por cima do pedido de anuência (a mesma proposta conta de 5 em 5 min); mensagem saiu 1 só. Não é defeito de envio; o contador é que não serve para contar clientes.
+- **Do plantão, para a Stefany responder (não são deste chat):** B914, os 8 clientes do CLT com "não" errado e a etiqueta 00 T — citei na resposta dela das 19:23 para ela ver tudo num lugar só.
+
 ## 24/12 19:15 — plantão do engenheiro (rodada das 18:53): B915 NO AR (19:10) · 8 clientes do CLT com "não" errado esperando o sim da Stefany para refazer
 
 - **O que aconteceu (CLT, 8 clientes de 22 a 24/12; o último hoje às 18:34, final 0893, Zap):** depois de mandar o link da selfie do C6, a nuvem pergunta ao banco "já autorizou?" de 2 em 2 min. Às vezes o C6 responde `bank.operation_not_authorized Response status was 404 Not Found` no lugar de "esperando a selfie". A nuvem lia como reprovação e mandava "crédito não foi aprovado" + oferta do FGTS 5 a 20 min depois do link. O banco não tinha analisado nada: numa conversa a cliente nem tinha lido a mensagem do link; noutra o cliente tinha acabado de escrever "autorizado".
