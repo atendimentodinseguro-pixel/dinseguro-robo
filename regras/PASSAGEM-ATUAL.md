@@ -6,6 +6,18 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 24/12 13:30 — plantão do engenheiro (rodada agendada das 12:53): B901, B902 e B903 NO AR — Multicorban com lista de benefícios e CEP padrão do Amapá
+
+**Nada disto manda texto novo a cliente.** Publicadas pelo GitHub, as três com "ar igual ao enviado: true · configurações iguais: true".
+
+1. **B901 (13:06, b901.json, commit 4da8f063) — só medição.** A B897 mostrou que a flash "NÃO lida" recebe a LISTA de benefícios do CPF no lugar da ficha. A B901 guarda o esqueleto da 1ª linha da lista no `log:flash` (1 linha a cada 30 min por modo, sem dado de cliente) e o esqueleto da tela de consulta no KV `mc901_form` (1 vez a cada 6 h). Contadores `b901_lista_n` / `b901_lista_f`. `B901 = 0` desliga.
+2. **B903 (13:24, b903.json, commit 80921c78) — o conserto.** Cada linha da lista tem um botão `consultMatricula(<matrícula>,'<órgão>')`, que envia o mesmo formulário com `methodConsult = matricula`. A nuvem agora escolhe a linha como o robô do Chrome (só ATIVO; o benefício do pedido — flash, B812, margem menor, conta do Multicorban — ou, sem ele, a única matrícula ativa), pede a ficha pela matrícula e só aceita se o benefício da ficha for o da linha. Dúvida → nada lido, como antes. Vale para a flash e para a consulta normal (a lista vinha 8 vezes em 12 min: era o "B812: o Multicorban não respondeu antes de digitar"). Contadores `b903_ficha_n/_f`, `b903_duvida_n/_f`, `b903_semficha_n/_f`. `B903 = 0` volta ao que era. teste_b903 38·0; 12 de 12 defeitos plantados pegos; bateria (263 arquivos) igual à base.
+   - **O que muda no dia a dia:** mais flashes lidas (a nuvem digita com a conta da flash, regra de 02/12) e mais conferências do Multicorban antes de digitar (B812 pode segurar a digitação quando a margem do Multicorban é menor que a parcela — é a regra de sempre, que estava cega para esses CPFs).
+   - **Visto no ar às 13:30:** 1 ficha lida pela lista na consulta normal (`b903_ficha_n` = 1), sem falha. **Ainda NÃO visto com cliente real:** a flash lida pela lista (`b903_ficha_f`) e a digitação com a conta da flash.
+3. **B902 (13:15, b902.json, commit 084dd681) — CEP padrão do Amapá.** Uma troca de cliente com DDD 96 voltou do C6 "CEP não Encontrado": o CEP geral de Macapá saiu da base dos Correios e era o CEP padrão do Amapá (tabela `F2_CEP_CAP`). Padrão novo: Avenida FAB, Central; na troca, ficha com o CEP geral vale como sem endereço. `B902 = 0` volta ao que era. teste_b902 22·0; bateria (262) igual à base. **Ainda NÃO vista com cliente real** (a cliente do caso já tinha as trocas no banco, feitas por outra sessão).
+
+**Ficou para depois (manual do plantão, itens 67 a 69):** CPF com duas matrículas ativas sem benefício do pedido; saber se a flash da lista gasta crédito; CEPs gerais de AC, PI e RR; regra do CEP para a troca.
+
 ## 24/12 12:40 — chat principal (conta 1): B898 NO AR — a régua da portabilidade olha o status a cada 2 h; saldo que voltou é avisado no mesmo dia e a régua para
 
 **Pedido (Stefany 24/12 11:39 "Sim" a: "a régua olhar o status a cada 2 horas, avisar a volta do saldo no mesmo dia e parar o 'Dia X' depois disso").** Era o achado 5 da entrada das 11:25: depois de cada mensagem de Dia a linha dormia até as 10h do dia útil seguinte (`ag < R.prox`) e nada era lido até lá — no feriado, 44 linhas dormindo 4 dias.
