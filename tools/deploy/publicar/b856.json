@@ -1,0 +1,22 @@
+[
+[
+"async function f2Segue(env, P, tipo) { if (tipo === 'aceite') { try { if (String(env.META_COMISSAO",
+"async function f2Segue(env, P, tipo) { if (P && P.st === 'digitando' && String(env.B856 || '1') !== '0') { try { await f2Poe(env, P); } catch (e856) {} }   /* B856 (plantão do engenheiro 23/12): a escolha feita na hora do aceite (opção 2 com carência, só o 2º benefício, segundo banco) ficava só na memória da tarefa; se a tarefa era cortada antes de chegar ao banco, o relógio retomava com o pedido gravado ANTES da escolha e a proposta saía sem a carência. O pedido em 'digitando' é gravado aqui, antes de qualquer espera. B856 = 0 volta ao de antes */ if (tipo === 'aceite') { try { if (String(env.META_COMISSAO"
+],
+[
+"await f2Log(env, P, 'a digitação foi cortada antes de chegar ao banco → o relógio retomou (' + P.retoma + 'ª vez)');",
+"await f2Log(env, P, 'a digitação foi cortada antes de chegar ao banco → o relógio retomou (' + P.retoma + 'ª vez)' + (P.car ? ' · opção COM CARÊNCIA mantida' : ''));"
+],
+[
+"const AG_RE = /^[ \\t]*(?:☁️?[ \\t]*)?PEDIDO[ \\t]+[ÀA][ \\t]+NUVEM[ \\t]*:[ \\t]*([^\\n]{2,200})$/gim; const agPedido = t => { const ms = [...String(t || '').matchAll(AG_RE)]; return ms.length ? ms[ms.length - 1][1].trim() : ''; };",
+"const AG_RE = /^[ \\t]*(?:☁️?[ \\t]*)?PEDIDO[ \\t]+[ÀA][ \\t]+NUVEM[ \\t]*:[ \\t]*([^\\n]{2,200})$/gim; const AG_RE856 = /^[ \\t]*(?:☁️?[ \\t]*)?PEDIDO[ \\t]+[ÀA][ \\t]+NUVEM[ \\t]*:[ \\t]*(?=[^\\n]{201})(ROB[OÔ]\\b[^\\n]{2,900})$/gim; const agPedido = (t, env) => { const s = String(t || ''); let ms = [...s.matchAll(AG_RE)]; if (env && String(env.B856_ROBO || '1') !== '0') ms = ms.concat([...s.matchAll(AG_RE856)]).sort((a, b) => a.index - b.index); return ms.length ? ms[ms.length - 1][1].trim() : ''; };   /* B856 (plantão do engenheiro 23/12): a linha do pedido só valia com até 200 caracteres; um pedido ROBO maior (texto livre para quem tem tela) era ignorado em silêncio e a nuvem seguia como se o agente não tivesse pedido nada. Linha longa agora vale quando começa com ROBO (até 900 caracteres); os outros pedidos continuam com 200. B856_ROBO = 0 volta ao de antes */"
+],
+[
+"c: agPedido(f2TxtMsg(m)) || (String(env.B751",
+"c: agPedido(f2TxtMsg(m), env) || (String(env.B751"
+],
+[
+"async function agFaz(env, fone, conv, cmd) { const f4 = fone.slice(-4); if (await naoMexe(env, fone))",
+"async function agFaz(env, fone, conv, cmd) { const f4 = fone.slice(-4); if (String(cmd || '').length > 200) { try { await cntMais(env, 'b856_longo'); } catch (e856) {} }   /* B856 */ if (await naoMexe(env, fone))"
+]
+]
