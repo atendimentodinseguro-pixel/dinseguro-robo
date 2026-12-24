@@ -1,0 +1,30 @@
+[
+ [
+  "async function mcFicha(env, cpf, modo, diag) { const op = modo || 'dataBase'; const c11 = String(cpf || '').replace(/\\D/g, '').padStart(11, '0'); for (let i = 0; i < 2; i++) {",
+  "async function mcFicha(env, cpf, modo, diag) { const op = modo || 'dataBase'; const c11 = String(cpf || '').replace(/\\D/g, '').padStart(11, '0'); const b906 = String((env && env.B906) || '1') !== '0'; const m906 = b906 && op !== 'dataBase' && diag && diag.mat906 ? String(diag.mat906).replace(/\\D/g, '').replace(/^0+/, '') : '';   /* B906 (plantão 24/12): flash pedida pela MATRÍCULA do benefício, como o robô faz — pelo CPF o Multicorban respondia 'Não foram encontrado dados para essa solicitação' (code 1) em cliente que a consulta normal acha. Só na consulta paga e só quando quem chama manda a matrícula */ for (let i = 0; i < 2; i++) {"
+ ],
+ [
+  "{ methodOperation: op, methodConsult: 'cpf', versaoTela: 'v2', dataOrgao: 'inss', dataConsult: c11, CPF: c11, _token: tk }, { 'X-CSRF-TOKEN': tk }, op === 'dataBase' ? 0 : 15000);",
+  "{ methodOperation: op, methodConsult: m906 ? 'matricula' : 'cpf', versaoTela: 'v2', dataOrgao: 'inss', dataConsult: m906 || c11, CPF: c11, _token: tk }, { 'X-CSRF-TOKEN': tk }, op === 'dataBase' ? 0 : 15000);"
+ ],
+ [
+  "(j && (j.message || j.msg || j.error) ? mcLimpa(env, String(j.message || j.msg || j.error)).slice(0, 200) : '') });",
+  "(j && ((b906 && j.mensagem) || j.message || j.msg || j.error) ? mcLimpa(env, String((b906 && j.mensagem) || j.message || j.msg || j.error)).slice(0, 200) : '') });   /* B906: o Multicorban responde no campo 'mensagem' */"
+ ],
+ [
+  "if (diag && diag.querHash) diag.hash = j.hash;   /* a portabilidade lê a tabela de empréstimos da mesma ficha (portMcLe) */ if (Object.keys(R).length > 5) return R; let l903 = null;",
+  "if (diag && diag.querHash) diag.hash = j.hash;   /* a portabilidade lê a tabela de empréstimos da mesma ficha (portMcLe) */ if (Object.keys(R).length > 5) { if (!m906) return R; const nb906 = String(R['Número Benefício'] || '').replace(/\\D/g, '').replace(/^0+/, ''); if (!nb906 || nb906 === m906) return R; if (diag) diag.msg = 'a ficha veio de outro benefício'; return null;   /* B906: pedida pela matrícula, só vale a ficha do benefício pedido; consulta paga não repete */ } let l903 = null;"
+ ],
+ [
+  "async function f2FlashNuvem(env, P) { const d = String((env && env.B903) || '1') !== '0' ? { nb: String((P && ((P.ficha || {}).beneficio || P.nb)) || '') } : {}; let R = null; const t0 = Date.now();",
+  "async function f2FlashNuvem(env, P) { const d = String((env && env.B903) || '1') !== '0' ? { nb: String((P && ((P.ficha || {}).beneficio || P.nb)) || '') } : {}; const b906 = String((env && env.B906) || '1') !== '0'; const nb906 = String((P && ((P.ficha || {}).beneficio || P.nb)) || '').replace(/\\D/g, '').replace(/^0+/, ''); const m906 = b906 && P && P.flash2 && nb906.length >= 6 ? nb906 : ''; if (m906) d.mat906 = m906;   /* B906 (plantão 24/12): a 2ª tentativa da flash (FLASH_FALHA) vai pela MATRÍCULA do benefício do pedido, como o robô; a 1ª continua pelo CPF. Continuam no máximo 2 consultas pagas por pedido. B906 = 0 desliga */ let R = null; const t0 = Date.now();"
+ ],
+ [
+  "' · code ' + d.code + ' · ' + String(d.msg || d.erro || '').slice(0, 90)));\n",
+  "' · code ' + d.code + ' · ' + String(d.msg || d.erro || '').slice(0, 90)) + (m906 ? ' · pela matrícula' : '')); if (b906) { try { await cntMais(env, 'b906_' + (m906 ? 'mat' : 'cpf') + (R ? '_ok' : '_nao')); } catch (e906) {} }   /* B906: qual caminho lê a flash */\n"
+ ],
+ [
+  "' flash sem ficha · http ' + d.http + ' · code ' + d.code +",
+  "' flash sem ficha' + (d.mat906 ? ' (pela matrícula)' : '') + ' · http ' + d.http + ' · code ' + d.code +"
+ ]
+]
