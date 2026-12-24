@@ -6,6 +6,18 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 24/12 11:25 — chat principal (conta 1): fecho da religação das réguas (B893) + 4 achados novos para o plantão
+
+**Religadas à mão (uma linha por vez, status conferido antes no conector do New Corban; todas com `fimAnt893` e `obs893` na linha):** 2 trocas Quali de um cliente (saiu o "Dia 2 de 5" pela fila do WhatsApp Web e o robô entregou; a 2ª troca foi segurada pelo B777) e 3 trocas C6 de uma cliente (saiu o Dia 0, entregue pelo robô; envio à CIP corrigido pelas observações; próxima mensagem só no dia útil seguinte). **Não religadas de propósito:** as duas que estão paradas do NOSSO lado (documento pendente no C6; UF/ajustar refin) — avisadas à Stefany.
+
+**Cliente C6 com o saldo de uma troca devolvido hoje cedo:** a linha foi religada só para a nuvem ver a mudança de status e chamar o agente, sem mensagem de Dia (`passo = 5`, `d0` antigo, `st` com o status anterior) → a nuvem viu a mudança, registrou a chamada (`agquem`) e fechou a linha; o `fim` foi reescrito à mão para dizer o que aconteceu (começa por "régua completa", para o funil não mudar). **A sessão do agente pegou o cliente e soltou em 29 s, sem nota nem mensagem** (conferido 12 min depois: nada na conversa, nada na fila do WhatsApp Web, nada na linha do tempo). A mensagem com a notícia ficou para a Stefany aprovar.
+
+**Achados (nenhum publicado — decisão da Stefany):**
+5. **A régua só lê o status (e as falas do cliente) quando a linha acorda.** Depois de cada mensagem de Dia o `prox` vai para as 10h do dia útil seguinte e a linha inteira é pulada até lá (`ag < R.prox`) — o "status a cada 30 min" só vale para linha acordada. Saldo que volta à tarde só é visto no dia útil seguinte (neste feriado: 4 dias depois), e aí ainda sai o "Dia X". Proposto: acordar a cada 2 h só para ler o status, avisar a volta do saldo no mesmo dia e parar os "Dia X".
+6. **Chamado do agente para cliente com a conversa FECHADA e a janela de 24 h fechada termina mudo** (caso acima). O motivo da régua não começa por "JANELA FECHADA", então o agente não é levado ao caminho do WhatsApp Web; e sem conversa aberta não há onde gravar a nota (hipótese — não vi a sessão do agente).
+7. **"RETORNO COMBINADO" para a manhã seguinte não foi cumprido:** a janela de 24 h venceu antes do horário combinado, a conversa foi fechada e ninguém voltou ao cliente (caso de 22/12 → 23/12).
+8. **Linha encerrada por "oferta/desistência" (antes do B893) fica fora do B817:** um par do C6 reprovado hoje na esteira (08:57) é de cliente com a régua encerrada desde a semana passada → ninguém foi chamado para refazer. O New Corban ainda mostrava "AG SALDO" às 11:20 (atraso de sincronismo maior que 2 h).
+
 ## 24/12 11:10 — chat principal (conta 1): B893 NO AR — régua da portabilidade: fala de oferta PAUSA (não encerra mais) e os 5 dias úteis contam do envio à CIP
 
 **Pedido (Stefany 24/12 09:00 "todo mundo com portabilidade em andamento recebeu mensagem?" · 10:15 "Sim" às mudanças).** Conferido na tabela kv (`rpt:<id>`): de 32 clientes com troca assinada, 8 estavam com a régua encerrada — 5 por "cliente falou de oferta/desistência" (bastava a palavra "proposta": "pode enviar as outras propostas?"), 2 parados à mão em 16/12 e 1 reprovada. E quem foi à CIP ANTES de a régua nascer contava do Dia 0 da régua ("Dia 2 de 5 · até 30/12" quando era o 3º dia e o prazo era 29/12).
