@@ -6,6 +6,21 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 24/12 07:10 — plantão do engenheiro (rodada agendada das 06:53): B881 NO AR — a reserva do KV não escreve mais por cima com cópia velha (o registro `log:f2` perdeu 42 min)
+
+**B881 (publicada 07:05, commit 5e20929, "ar igual ao enviado: true", configurações iguais; conserto de defeito, relatado à Stefany nesta rodada).**
+- O que aconteceu: o registro `log:f2` pulava de 06:12:18 para 06:54:14 — 42 minutos de linhas sumiram, entre elas a da falha 3982 (06:31). Os outros registros estavam inteiros.
+- Causa: quando a gravação no KV falha (o KV aceita 1 gravação por segundo na mesma chave; a rajada das 06:12 pôs 15 linhas em 3 s), `kvPut1438` guarda o valor na memória da instância por 6 h e no D1. `kvGet1438` preferia a memória ao D1 e ao KV. As outras instâncias leram a reserva do D1, gravaram certo no KV e apagaram a reserva; 42 min depois a primeira instância escreveu a partir da sua cópia velha e apagou o que as outras tinham gravado. Vale para toda chave que passa por `kvPut1438` (160 pontos: registros e estado, como `est:<telefone>`), então a mesma coisa pode ter dado estado velho de cliente numa instância por até 6 h.
+- Agora: (1) cópia na memória com reserva no D1 → a leitura confere o D1: linha viva = vale a do D1; linha apagada (alguém já gravou no KV) = a memória só vale 90 s, depois é jogada fora e vale o KV (contador `b881_velha`); (2) a reserva respeita o prazo de validade pedido quando é menor que 6 h (uma memória de 2 min ficava 6 h); (3) sem reserva no D1, ou com a leitura do D1 falhando, vale a memória, como antes.
+- Só muda leitura e gravação de dado interno: nenhum texto a cliente, nada muda em quem recebe mensagem. Chave **B881** (0 volta ao de antes).
+- Testes: `nuvem/teste_b881.mjs` 46 certos · 0 errados, com o código real importado duas vezes (duas instâncias, cada uma com a sua memória) sobre o mesmo KV e D1 de mentira; A04, B01 e C04 provam o defeito no código de antes; 16 de 16 defeitos plantados pegos; bateria inteira igual à base (as duas ao mesmo tempo): os mesmos 20 arquivos falham nas duas (anubm, aum, b589, b613, b621, b641, b669, b680, b712, b719, b774, clt, f2, f2_hora, fila4, fupm, pagotodos, teste_nuvem_bm_repete e, por tempo esgotado, b866 e refinfacta; teste_b598 oscila).
+- **Ainda não visto com caso real:** o contador `b881_velha` começa em zero; a prova é o `log:f2` seguir sem buraco depois de uma rajada (a das 6h05 do CLT é a maior do dia).
+- Ficou, não mexi: `kvDel1438` não apaga a reserva do D1; instância nova cuja 1ª operação é uma gravação aceita não apaga a reserva; gravação recusada nunca é tentada de novo no KV (passado o prazo da reserva volta o valor antigo do KV).
+
+**Falha 3982 (final 5944, Zap):** conhecida — o agente pediu a IN100 no Quali por texto livre ao robô, que não tem executor para isso; a bola voltou ao agente. Cliente atendida (proposta do Quali assinada, documentos anexados pelo robô às 06:11 e 06:19, banco em "Aguardando Averbação"). O agente deixou pendência para a Stefany: conferir o tipo da conta no Quali antes do pagamento.
+
+**Relato à Stefany enviado às 07:10** com tudo o que foi publicado de madrugada (B871, B872, B878, B879, B880, B881) e a pergunta do item 39 do manual (troca oferecida que depois nenhum banco aceita).
+
 ## 24/12 06:05 — plantão do engenheiro (rodada agendada das 05:53): B880 NO AR — fim do alarme falso da B829 quando o agente confirma a assinatura; e a B879 do engenheiro da nuvem ESTÁ no ar desde 05:29
 
 **B880 (publicada 06:03, commit b19f576, "ar igual ao enviado: true", configurações iguais; conserto de defeito, relato à Stefany pendente para depois das 7h).** Falha 3981 (final 0139, Zap).
