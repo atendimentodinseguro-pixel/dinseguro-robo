@@ -44,7 +44,7 @@ const job = () => ({ fone: FONE, t0: Date.now() - 3600000 });
 /* 3. falhas falsas */
 const f = (l, env = {}) => W.FALHA_RE.test(W.falhaTxt(env, l));
 const L1 = '1111 AUMENTO: FACTA recusou 108x (Prazo de 108 meses não disponível. Prazos ofertados: 60, 96. · Pr) → simulo de novo em 96x', L2 = '1111 FC_RETENTA: alguém já respondeu o cliente depois da consulta que falhou → a nuvem não consulta de novo', L3 = '1111 AUMENTO: pedido do agente (B676): entra pela conta, mas a simulação do banco não deu oferta → sem margem de sempre · QUALIBANK: simulação recusada: CPF impedido de operar | POLITICA INTERNA - CPF IMPEDIDO DE OPERAR';
-for (const [n, l] of [['prazo', L1], ['retenta', L2], ['impedido', L3]]) { T(n + ': não é falha', !f(l)); T(n + ': B863=0 volta', f(l, { B863: '0' })); }
+for (const [n, l] of [['prazo', L1], ['retenta', L2], ['impedido', L3]]) { T(n + ': não é falha', !f(l)); T(n + ': B863=0 volta', f(l, { B863: '0', B872: '0' })); }   /* B872 (24/12): a recusa do banco por política também deixou de ser falha pela B872; para voltar ao de antes desligam-se as duas */
 T('banco sem oferta de verdade segue falha', f('1111 AUMENTO: x: entra pela conta, mas a simulação do banco não deu oferta → sem margem de sempre · FACTA: HTTP 500'));
 T('FC_RETENTA erro segue falha', f('1111 FC_RETENTA trata falhou')); T('não ler notas segue falha', f('1111 PORT_NOTA: não consegui ler as notas'));
 T('pedido devolvido por passageiro segue falha', f('1111 agente pediu "OFERTA AUMENTO" → a nuvem NÃO fez: o aumento não saiu — a simulação do banco falhou: HTTP 500 — ver log:aum'));
