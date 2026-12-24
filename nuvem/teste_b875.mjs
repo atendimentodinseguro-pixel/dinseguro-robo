@@ -1,0 +1,22 @@
+// Teste do B875 (telefone digitado na proposta). uso: node --no-warnings nuvem/teste_b875.mjs
+import fs from 'node:fs';
+const nomes = ['kvGet1438', 'kvPut1438', 'janela640', 'log', 'avisaNtfy']; globalThis.setTimeout = (f) => { f(); return 0; };
+const W0 = fs.readFileSync(new URL('./worker.js', import.meta.url).pathname, 'utf8');
+const src = W0.replace('export default {', 'const WORKER8 = {') + '\nexport { foneAtend };\nexport function __stub(n, f) { switch (n) {' + nomes.map(n => `case '${n}': ${n} = f; break;`).join(' ') + '} }\n';
+const tmp = new URL('./.tmp_b875.mjs', import.meta.url).pathname; fs.writeFileSync(tmp, src); const W = await import(tmp); fs.unlinkSync(tmp);
+let ok = 0, er = 0; const T = (n, c, x) => { if (c) ok++; else { er++; console.log('ERRO:', n, x !== undefined ? JSON.stringify(x) : ''); } };
+const AV = []; let janela = {};
+W.__stub('kvGet1438', async () => null); W.__stub('kvPut1438', async () => {}); W.__stub('log', async () => {}); W.__stub('avisaNtfy', async (e, t, m) => AV.push(t));
+W.__stub('janela640', async (e, f) => janela[f] || null);
+const DB = { prepare: () => ({ bind: () => ({ first: async () => null, run: async () => ({}) }) }) };
+const env = { DB };
+const mk = (pid) => ({ id: 900001, references: pid ? { phone_id: pid } : {}, customer: { cpf: '12345678909', name: 'CLIENTE', phones: [{ id: 1001, area_code: 35, number: '999990001' }, { id: 1002, area_code: 75, number: '988880002' }] }, proposal: { bank: { name: 'Banco C6' } }, bank_reference: { proposal_number: '900000001' } });
+let d = mk(1002); janela = { '5535999990001': { t: 9 } }; await W.foneAtend(env, d);
+T('usa o telefone da proposta (75) mesmo com janela aberta no outro', d.customer.phones[0].area_code === 75 && d.customer.foneAtend === '5575988880002' && d.customer.foneProp === 1, d.customer);
+T('não esvazia nem marca ambíguo', d.customer.phones.length === 2 && !d.customer.foneAmb);
+d = mk(1001); await W.foneAtend(env, d); T('se a proposta digitou o 35, usa o 35', d.customer.phones[0].area_code === 35);
+d = mk(null); janela = { '5535999990001': { t: 9 } }; await W.foneAtend(env, d); T('sem phone_id: segue a escolha de antes (janela)', d.customer.phones[0].area_code === 35 && !d.customer.foneProp);
+d = mk(999); janela = {}; AV.length = 0; await W.foneAtend(env, d); T('phone_id que não está no cadastro: segue como antes (ambíguo, avisa)', d.customer.phones.length === 0 && d.customer.foneAmb === 1 && AV.length === 1);
+const d2 = mk(1002); d2.customer.phones[1].number = '12'; janela = {}; AV.length = 0; await W.foneAtend(env, d2); T('telefone da proposta inválido: segue como antes', !d2.customer.foneProp);
+d = mk(1002); janela = { '5535999990001': { t: 9 } }; await W.foneAtend({ DB, B875: '0' }, d); T('B875=0 volta ao de antes (pega o da janela)', d.customer.phones[0].area_code === 35 && !d.customer.foneProp);
+console.log('teste_b875', ok, '·', er); process.exit(er ? 1 : 0);

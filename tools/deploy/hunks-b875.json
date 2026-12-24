@@ -1,0 +1,6 @@
+[
+[
+"const kc = 'atfc_' + cpf; let at = '', cache = false;",
+"if (String(env.B875 || '1') !== '0') { const pid875 = String(((d.references || {}).phone_id) || ''); const xp875 = pid875 ? L.find(ph => String(ph.id) === pid875) : null; if (xp875) { C.phones = [xp875].concat(C.phones.filter(ph => ph !== xp875)); C.foneAtend = tel(xp875); C.foneProp = 1; return; } }   /* B875 (24/12, Stefany: \"veja o telefone digitado na proposta, não o que possa ter em outro cadastro\"): quando a proposta diz qual telefone foi digitado (references.phone_id) e ele é válido, ESSE é o telefone de todas as rotinas (régua de 5 dias, pré-90, dia 91, avisos). Caso de 24/12: cadastro com 2 telefones, a régua mandava para o outro número e o acompanhamento ficava 'sem tel'. Sem phone_id ou número inválido → segue a escolha de antes. B875 = 0 volta ao de antes */ const kc = 'atfc_' + cpf; let at = '', cache = false;"
+]
+]
