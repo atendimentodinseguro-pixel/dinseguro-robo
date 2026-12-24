@@ -1,0 +1,14 @@
+[
+ [
+  "const DOC_CONF816 = /^\\s*(confer|verifi|consult|olh[ae]|ver\\b|chec)/i;",
+  "const DOC_CONF816 = /^\\s*(confer|verifi|consult|olh[ae]|ver\\b|chec)/i;\n/* B887 (engenheiro 24/12, falhas 4011 e 4013, final 0764): 'Fulano (CPF …): conferir no C6… se o RG anexado entrou' também é pedido de CONFERIR (o nome antes dos dois-pontos é ignorado). Pedido que manda anexar continua sendo de anexar. B887 = 0 desliga */\nconst docConf887 = (env, tx) => { const t = String(tx || ''); if (DOC_CONF816.test(t)) return true; if (String((env && env.B887) || '1') === '0' || /\\banex(ar|a|e|em)\\b/i.test(t)) return false; const m = t.match(/^[^:\\n]{2,120}:\\s*([\\s\\S]*)$/); return !!m && DOC_CONF816.test(m[1]); };"
+ ],
+ [
+  "if (doc816On(env) && DOC_CONF816.test(String(mm[1] || '')) &&",
+  "if (doc816On(env) && docConf887(env, mm[1]) &&"
+ ],
+ [
+  "if (doc816On(env) && DOC_CONF816.test(String((o && o.tx) || ''))) return false;",
+  "if (doc816On(env) && docConf887(env, o && o.tx)) return false;"
+ ]
+]
