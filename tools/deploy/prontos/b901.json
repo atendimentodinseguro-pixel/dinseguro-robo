@@ -1,0 +1,14 @@
+[
+ [
+  "AC: '69900000', AP: '68900000', RR: '69301000' };",
+  "AC: '69900000', AP: '68900073', RR: '69301000' };   /* B901: AP era 68900000, que o C6 não acha */"
+ ],
+ [
+  "|CADASTRO DE PROPOSTA|Proposta inclu[ií]da/i.test(t)); const P = [",
+  "|CADASTRO DE PROPOSTA|Proposta inclu[ií]da|CPF do benefici[áa]rio|N[úu]mero do benef[ií]cio|Quantidade de empr[ée]stimos|[ÚU]ltima Consulta Lista Benef[ií]cio/i.test(t)); /* B901: a ficha do Dataprev não é motivo */ const P = ["
+ ],
+ [
+  "return (forte || T[0] || '').slice(0, 140); };",
+  "return (forte || T[0] || '').replace(/\\d{3}\\.\\d{3}\\.\\d{3}-\\d{2}|\\d{10,}/g, '•••').slice(0, 140); };"
+ ]
+]
