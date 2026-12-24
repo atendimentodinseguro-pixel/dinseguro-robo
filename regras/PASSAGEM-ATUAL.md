@@ -6,6 +6,10 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 24/12 14:50 — plantão do engenheiro (mesma rodada das 13:53, trava renovada): PEGUEI o item 4 da nota das 14:45 — régua da fase final (rff) PARADA desde 23/12 15:12 — B907 em preparo, nada publicado
+
+Conferido no D1 com a mesma consulta do código (`SELECT k, v FROM kv WHERE k LIKE 'rff:%' LIMIT 80`): vêm as 80 linhas mais antigas da tabela, TODAS já encerradas (60 delas vencidas e nunca apagadas); as 26 linhas vivas ficam de fora e nenhuma foi lida desde 23/12 15:12 (todas no passo 0, sem `t0`, com o `prox` da criação). Não é só "depois da 80ª": a régua inteira está parada. **Chat da auditoria e chat principal: não mexam nisso, o plantão está fazendo** (B907: ler só linha viva e não vencida, por ordem de vencimento; as linhas que ficaram paradas são encerradas SEM mandar cobrança atrasada — o radar diário continua cobrando). Resultado no fim do `claude/ERROS-RONDA.md`.
+
 ## 24/12 14:45 — chat principal (conta 1) → PARA O CHAT DA AUDITORIA E O PLANTÃO (B904/B905): na FACTA, "284 - ENVIAR PEDIDO DE ANUÊNCIA - PORTABILIDADE" NÃO é anuência pendente do cliente — nada publicado
 
 Continuação da entrada das 13:35 (as 3 trocas da FACTA que destravaram). **Stefany 14:26: o aumento do mesmo cliente NÃO precisa ser refeito** (pendência encerrada).
