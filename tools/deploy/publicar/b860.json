@@ -1,0 +1,30 @@
+[
+ [
+  "const CADQ854 = new Map();",
+  "/* B860 (sonda B859 de 23/12 22:09): o único caminho da API do Zap que devolve o contato de quem está com a conversa FECHADA é GET /api/v2/conversations/chatId/<telefone>?includeClosed=true. Usado no cadastro por produto (cadCid858) e na busca de contato do anúncio (zrAchaContato; B860_ACHA = 0 desliga só essa). B860 = 0 volta ao de antes */\nconst b860On = env => String((env && env.B860) || '1') !== '0';\nasync function zrContatoFechada860(env, fone) { const f = String(fone || '').replace(/\\D/g, ''); const ok = x => /^[0-9a-f]{24}$/.test(String(x || '')); const o8 = f.slice(-8);\n  for (const v of [f, f.length === 13 ? f.slice(0, 4) + f.slice(5) : f.slice(0, 4) + '9' + f.slice(4)]) { if (!/^55\\d{10,11}$/.test(v)) continue; try { const r = await zrGet(env, '/api/v2/conversations/chatId/' + v + '?includeClosed=true'); const c = r && r.http === 200 && r.j && (r.j.conversation || (Array.isArray(r.j.conversations) && r.j.conversations[0])); if (!c) continue; const ch = String(c.chatId || '').replace(/\\D/g, ''); if (ch.length >= 10 && !ch.endsWith(o8)) continue; const ct = c.contato; const cid = String((ct && (ct._id || ct.id)) || ct || ''); if (ok(cid)) return cid; } catch (e) {} } return ''; }   /* id do contato pela conversa do telefone, aberta OU fechada (com e sem o 9); conversa de outro telefone não vale */\nconst CADQ854 = new Map();"
+ ],
+ [
+  "  if (!cid) { try { const x = await zrAchaContato(env, f); if (ok(x)) { cid = String(x); de = 'busca'; } } catch (e) {} }\n",
+  "  if (!cid && b860On(env)) { try { const x = await zrContatoFechada860(env, f); if (ok(x)) { cid = String(x); de = 'fechada'; } } catch (e) {} }   /* B860: a conversa fechada do telefone traz o contato */\n  if (!cid) { try { const x = await zrAchaContato(env, f, { ja860: b860On(env) }); if (ok(x)) { cid = String(x); de = 'busca'; } } catch (e) {} }\n"
+ ],
+ [
+  "async function zrAchaContato(env, fone) { const f = String(fone || '').replace(/\\D/g, ''); if (f.length < 10) return '';",
+  "async function zrAchaContato(env, fone, o860) { const f = String(fone || '').replace(/\\D/g, ''); if (f.length < 10) return ''; if (b860On(env) && String(env.B860_ACHA || '1') !== '0' && !(o860 && o860.ja860)) { try { const x860 = await zrContatoFechada860(env, f); if (x860) { try { await cntMais(env, 'b860_acha'); } catch (e) {} return x860; } } catch (e) {} }   /* B860: primeiro a conversa (aberta ou fechada) do telefone — os filtros da lista de contatos são ignorados pela API */"
+ ],
+ [
+  "const dd = t => { const d = new Date((+t || ag) - 3 * 3600000).toISOString(); return d.slice(8, 10) + '/' + d.slice(5, 7); };",
+  "const dd = t => { const d = new Date((+t || ag) - 3 * 3600000).toISOString(); return d.slice(8, 10) + '/' + d.slice(5, 7) + (o855 && o855.velha && ag - (+t || ag) > 300 * 864e5 ? '/' + d.slice(2, 4) : ''); };   /* B860: data com mais de 300 dias sai com o ano */"
+ ],
+ [
+  "for (const x of (L || [])) { const k = cadProd854(x); if (!k) continue; const pp = x.proposal || {}, D = x.dates || {};",
+  "for (const x of (L || [])) { const k = cadProd854(x); if (!k) continue; const pp = x.proposal || {}, D = x.dates || {}; if (o855 && o855.velha) { const t860 = dt(D.created_at), st860 = String(x.stage || ''); if (t860 > 0 && ((st860 === 'awaiting_formalization' && ag - t860 > 60 * 864e5) || (st860 === 'in_progress' && ag - t860 > 150 * 864e5))) continue; }   /* B860: proposta sem assinatura há mais de 60 dias, ou em andamento há mais de 150, o banco já venceu — o New Corban é que não atualizou */"
+ ],
+ [
+  "{ ordem: String(env.B855 || '1') !== '0', valor: b857On(env) }",
+  "{ ordem: String(env.B855 || '1') !== '0', valor: b857On(env), velha: String(env.B860_VELHA || '1') !== '0' }"
+ ],
+ [
+  " if (String(env.B859 || '1') !== '0') ctx.waitUntil(jobQ(env, 'sonda859').catch(() => {}));   /* B859: sonda de uma vez só */",
+  "   /* B859: a sonda rodou em 23/12 22:09 (resultado em kv sonda859) e saiu do relógio na B860; a função fica na tabela de rotinas */"
+ ]
+]

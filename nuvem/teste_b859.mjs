@@ -66,7 +66,7 @@ T('B07 sem a chave da API: não roda', n === 0 && M.S.pedidos.length === 0 && M.
 
 // ───────── C. encaixe ─────────
 T('C01 está na tabela de rotinas', typeof W.JOBF.sonda859 === 'function');
-T('C02 é chamada pelo relógio, e só com a chave ligada', /if \(String\(env\.B859 \|\| '1'\) !== '0'\) ctx\.waitUntil\(jobQ\(env, 'sonda859'\)/.test(SRC));
+T('C02 depois de responder (B860), a sonda saiu do relógio: só roda à mão pela fila', !/ctx\.waitUntil\(jobQ\(env, 'sonda859'\)/.test(SRC));
 T('C03 a lista de caminhos não tem caminho que grave (só leitura por GET) e começa pela lista sem filtro', W.ROTAS859[0] === '/v2/contacts' && W.ROTAS859.length >= 40 && W.ROTAS859.every(r => /^\/(api\/)?v2\/(contacts|conversations)/.test(r)));
 
 console.log('B859: ' + ok + ' certos · ' + er + ' errados'); if (er) process.exit(1);
