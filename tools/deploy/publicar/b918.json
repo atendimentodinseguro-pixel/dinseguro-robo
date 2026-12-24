@@ -1,0 +1,18 @@
+[
+ [
+  "async function f2RobDigSemPedido(env, fone, conv, tx) {",
+  "/* B918 (engenheiro 24/12, falha 4123): prazo escrito no pedido do agente ('em 72x de R$ …') vale no lugar do 108 fixo. B918 = 0 desliga */\nconst prz918 = (env, mp, pad) => { const n = mp ? +mp[1] : 0; return String(env.B918 || '1') !== '0' && n >= 6 && n <= 108 ? String(n) : pad; };\nasync function f2RobDigSemPedido(env, fone, conv, tx) {"
+ ],
+ [
+  "prazo: '108', inval: F2_INVAL.includes(esp) ? 1 : 0, tent: ['DAYCOVAL'], altBanco: 'C6', tSim: ag, cliT: ag, robDig: ag,",
+  "prazo: prz918(env, mp9, '108'), inval: F2_INVAL.includes(esp) ? 1 : 0, tent: ['DAYCOVAL'], altBanco: 'C6', tSim: ag, cliT: ag, robDig: ag,"
+ ],
+ [
+  "digitar no Daycoval o que o cliente aceitou (R$ ' + P.lib + ', 108x de R$ ' + P.parc + ') — cliente sem pedido guardado",
+  "digitar no Daycoval o que o cliente aceitou (R$ ' + P.lib + ', ' + P.prazo + 'x de R$ ' + P.parc + ') — cliente sem pedido guardado"
+ ],
+ [
+  "if (pc9 > 0) { P.parc = brl2(pc9); if (vl9 > 0) P.lib = brl2(vl9); } P.robDig = Date.now();",
+  "if (pc9 > 0) { P.parc = brl2(pc9); if (vl9 > 0) P.lib = brl2(vl9); const z918 = prz918(env, mp9, P.prazo); if (String(z918 || 108) !== String(P.prazo || 108)) { P.prazo = z918; try { await cntMais(env, 'b918_prazo'); } catch (e) {} } } P.robDig = Date.now();"
+ ]
+]
