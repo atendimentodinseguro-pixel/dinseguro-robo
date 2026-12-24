@@ -1,0 +1,20 @@
+// B865 (engenheiro 24/12, falha 3973): encerramento gravado duas vezes em seguida não vira falha.
+import fs from 'fs';
+const s = fs.readFileSync(new URL('./worker.js', import.meta.url), 'utf8');
+let e = 0; const ok = (n, c) => { if (!c) e++; console.log((c ? 'ok   ' : 'ERRO ') + n); };
+const FALHA_RE = eval(s.match(/FALHA_RE = (\/.*?\/i)/)[1]);
+const falhaTxt = eval(s.match(/const falhaTxt = (.*?);\n/)[1]);
+const src = s.slice(s.indexOf('async function agQuemLinha('), s.indexOf('async function agEncerra('));
+const hm2 = t => new Date(t - 3 * 3600e3).toISOString().slice(11, 16);
+const agQuemLinha = new Function('hm2', src + '; return agQuemLinha;')(hm2);
+const M = 60000, K = 'enc:5500000002174'.replace('enc:', 'enc:');
+const roda = async (enc, cham, x = {}) => { const ag = Date.now(); const kv = {}; if (enc != null) kv[K] = JSON.stringify({ t: ag - enc, mot: 'x' }); if (cham != null) kv['agquem:' + K.slice(4)] = JSON.stringify({ t: ag - cham, m: 'escreveu depois do pedido — a NUVEM parou este pedido' });
+  const env = { ...x, DB: { prepare: () => ({ bind: k => ({ first: async () => kv[k] ? { v: kv[k] } : null }) }) } };
+  const l = '2174 agente ENCERROU o caso: cliente disse que não tem interesse na troca e se despediu → pedido em andamento (fim) — NÃO fechei; só parei os chamados de pedido parado' + await agQuemLinha(env, K); return { l, f: FALHA_RE.test(falhaTxt(env, l)) }; };
+let r = await roda(5000, 20000); ok('mesmo encerramento 5 s depois, chamado antes dele → sem sufixo e sem falha', !r.f && !/JÁ estava/.test(r.l));
+r = await roda(5000, 20000, { B865: '0' }); ok('B865 = 0 volta ao antigo (reproduz a falha 3973)', r.f && /JÁ estava/.test(r.l));
+r = await roda(60000, 20000); ok('agente chamado DEPOIS do encerramento continua falha', r.f && /JÁ estava/.test(r.l));
+r = await roda(10 * M, 11 * M); ok('encerrado de novo 10 min depois continua com o aviso', r.f && /JÁ estava/.test(r.l));
+r = await roda(5000, null); ok('sem registro do chamado continua com o aviso', /não registrado/.test(r.l));
+r = await roda(null, 20000); ok('primeiro encerramento: sem sufixo, sem falha', !r.f && !/JÁ estava/.test(r.l));
+console.log(e ? e + ' errados' : '0 errados'); process.exit(e ? 1 : 0);
