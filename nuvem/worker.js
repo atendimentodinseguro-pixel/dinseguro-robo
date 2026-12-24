@@ -6649,6 +6649,26 @@ async function clt896(env, C, I, ex, ag) {
   await cltAgente(env, C, 'TAREFA DA NUVEM: o C6 respondeu ERRO TÉCNICO (' + tx + ') várias vezes seguidas na consulta do CLT deste cliente — isso NÃO é reprovação e ele NÃO recebeu resposta de crédito' + (C.c6Link ? ' (ele já recebeu o link de selfie do C6)' : '') + '. Consulte o C6 pelo conector daqui a alguns minutos e siga o fluxo.');
   return true;
 }
+/* B915 (plantão do engenheiro 24/12, rodada das 18:53; 7 clientes de 22 a 24/12): na espera da selfie do C6 a pergunta "já autorizou?" às vezes volta 'bank.operation_not_authorized Response status was 404 Not Found' no lugar de "esperando a selfie" — o banco não analisou nada (num caso o cliente nem tinha lido o link) e a nuvem mandava "crédito não aprovado" + FGTS. Com o link já enviado e dentro dos 32 min, vale como "ainda sem decisão": continua esperando e pergunta de novo na cadência de sempre, sem link novo e sem mensagem; se a última resposta do prazo ainda for essa → agente, sem "sem crédito". Antes do link e na consulta sem selfie fica como era. B915 = 0 desliga */
+const b915On = env => String((env && env.B915) || '1') !== '0';
+function b915Nf(I) { return !!I && !!I.term && !I.ok && !I.aut && String(I.code || '') === 'bank.operation_not_authorized' && /\b404\b|not found/i.test(String(I.motivo || '')); }
+async function clt915(env, C, I, ag) {
+  if (!b915On(env) || !C || !b915Nf(I) || !(C.c6Link || C.tC6Re)) return false;
+  const tx = (I.code + ' ' + I.motivo).trim().slice(0, 80);
+  if (ag - (+C.tC6 || ag) < 32 * CLT_MIN) {
+    if (!C.n915) await cltLog(env, C, 'B915: na espera da selfie o C6 respondeu "' + tx + '" — resposta sem decisão do banco, NÃO é reprovação → continuo esperando a selfie e pergunto de novo, sem mandar "sem crédito"');
+    C.n915 = (+C.n915 || 0) + 1;
+    const cad = await c6Cad887(env);
+    if (ag - (+C.tC6Re || +C.tC6 || 0) >= cad * CLT_MIN) { C.ex = C.ex || {}; C.ex.c6 = await cltSimula(env, 'c6', 'clt', { simulation_basis: 'by_full_available', client: cltCli(C), skip_authorization: true }); C.tC6Re = ag; try { await cntMais(env, 'b915_espera'); } catch (e) {} }
+    C.prox = ag + CLT_MIN; await cltPoe(env, C); return true;
+  }
+  C.st = 'agente'; C.prox = 0;
+  await cltLog(env, C, 'B915: não consegui uma decisão do C6 até o fim do prazo da selfie (última resposta: ' + tx + ') → agente (o cliente NÃO recebeu "sem crédito")');
+  try { await cntMais(env, 'b915_agente'); } catch (e) {}
+  await cltPoe(env, C);
+  await cltAgente(env, C, 'TAREFA DA NUVEM: na espera da selfie do CLT o C6 respondeu "' + tx + '" até o fim do prazo do link — isso NÃO é reprovação e o cliente NÃO recebeu resposta de crédito (ele já recebeu o link de selfie do C6). Veja na conversa se ele fez a selfie, consulte o C6 pelo conector e siga o fluxo.');
+  return true;
+}
 async function cltC6(env, C, motivo) {
   C.ex = C.ex || {}; C.ex.c6 = await cltSimula(env, 'c6', 'clt', { simulation_basis: 'by_full_available', client: cltCli(C) });
   C.st = 'c6'; C.tC6 = Date.now(); C.prox = Date.now() + 15000; C.c6Link = ''; delete C.t896;   /* B896: consulta nova do C6 começa com a contagem zerada */
@@ -6738,6 +6758,7 @@ async function cltVolta(env, C, ag) {
     if (I.link && !C.c6Link) { C.c6Link = I.link; const ok = await cltManda(env, C, CLT_TX.c6(I.link)); await cltCard(env, C, 'c6'); await cltLog(env, C, 'link de selfie do C6 ' + (ok ? 'enviado' : 'NÃO saiu')); }
     if (I.ok) return cltOferta(env, C, 'c6', I.sims, 'clt');
     if (I.term && /^system\.|^envio$|timeout|indispon/i.test(I.code + ' ' + I.motivo) && (+C.c6Tent || 0) < 2) { C.c6Tent = (+C.c6Tent || 0) + 1; await cltLog(env, C, 'C6 deu erro técnico (' + (I.code + ' ' + I.motivo).slice(0, 80) + ') → tento de novo (' + C.c6Tent + 'ª)'); C.ex.c6 = await cltSimula(env, 'c6', 'clt', { simulation_basis: 'by_full_available', client: cltCli(C) }); C.tC6 = ag; prox(1); return cltPoe(env, C); }   /* teste da Stefany 12/12 22:44: 'Resposta do banco em formato inesperado' foi tratado como reprovação */
+    if (await clt915(env, C, I, ag)) return;   /* B915: 404 na espera da selfie não é reprovação */
     if (await clt896(env, C, I, ex, ag)) return;   /* B896: erro técnico do C6 não é reprovação */
     /* CLT_C6ESPERA (Stefany 17/12 10:25 'por que mandou FGTS antes dele autorizar no C6?'): o C6 devolve "esperando a selfie" e encerra a consulta na hora — isso NÃO é selfie vencida. Espera os 30 min do link, perguntando de novo ao C6 (sem gerar link novo) a cada 2 min. 0 volta ao antigo */
     const cad887 = (I.term && I.aut && !I.ok) ? await c6Cad887(env) : 2; const ult887 = b887On(env) && String(env.B887_CAD || '1') !== '0' && !C.ult887 && ag - (+C.tC6 || ag) >= 32 * CLT_MIN && ag - (+C.tC6Re || +C.tC6 || 0) >= 4 * CLT_MIN;   /* B887: com a pergunta espaçada, uma última pergunta ao C6 antes de dar a selfie por não feita */

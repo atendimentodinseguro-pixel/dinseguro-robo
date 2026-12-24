@@ -100,8 +100,8 @@ for (const liga of [true, false]) { const E = liga ? {} : { B896: '0' }; const q
     await ateLink(w); passa(2.1); await roda(w); passa(1); await roda(w);
     T('C01 [' + q + '] política de crédito do banco → "sem crédito" como sempre', tem(w, RE_SEM) === 1 && w.est().st === 'fgts_of' && !RE_896.test(w.hist()) && c6s(w).length === 2 && /C6 não aprovou \(bank\.credit_policy_denied/.test(w.hist()), { st: w.est().st, h: w.hist().slice(-200) });
   }
-  { // D: resposta de negócio com cara de erro (404 do banco em código bank.…) continua igual
-    const w = mundo({ env: E, ex: { 'presencabank-clt': presLimite, 'facta-clt': factaTempo, 'c6-clt': seq(selfie, naoAut404) } });
+  { // D: resposta com código de negócio (404 do banco em código bank.…) não é da B896; com a B915 desligada continua igual (ligada, a B915 espera a selfie — ver teste_b915)
+    const w = mundo({ env: Object.assign({ B915: '0' }, E), ex: { 'presencabank-clt': presLimite, 'facta-clt': factaTempo, 'c6-clt': seq(selfie, naoAut404) } });
     await ateLink(w); passa(2.1); await roda(w); passa(1); await roda(w);
     T('D01 [' + q + '] bank.operation_not_authorized (404) → "sem crédito" como sempre', tem(w, RE_SEM) === 1 && !RE_896.test(w.hist()) && c6s(w).length === 2, { st: w.est().st, h: w.hist().slice(-200) });
   }
