@@ -1,0 +1,14 @@
+[
+ [
+  "const DOC_CONF816 = /^\\s*(confer|verifi|consult|olh[ae]|ver\\b|chec)/i;",
+  "const DOC_CONF816 = /^\\s*(confer|verifi|consult|olh[ae]|ver\\b|chec)/i;\n/* B888 (engenheiro 24/12): o agente escreveu 'ROBO: <nome> (CPF …): conferir no C6 … se o RG anexado … entrou'; com o nome na frente a B816 não via o 'conferir' e o pedido virava ordem de ANEXAR o último arquivo do cliente (era um print, não o RG). Agora o nome antes dos dois-pontos não atrapalha; se o começo ou o resto do pedido manda anexar/colocar/enviar, continua sendo pedido de anexar. B888 = 0 volta ao de antes */\nconst docConf888 = (env, tx) => { const t = String(tx || ''); if (DOC_CONF816.test(t)) return true; if (String((env && env.B888) || '1') === '0') return false; const m = t.match(/^\\s*([^:\\n]{1,120}):\\s*([\\s\\S]+)$/); return !!m && !/\\b(anex|coloc|envi|mand|sub)/i.test(m[1]) && DOC_CONF816.test(m[2]) && !/\\b(anexar|anexe|colocar|coloque|enviar|envie|subir|suba)\\b/i.test(m[2]); };"
+ ],
+ [
+  "if (doc816On(env) && DOC_CONF816.test(String(mm[1] || '')) &&",
+  "if (doc816On(env) && docConf888(env, mm[1]) &&"
+ ],
+ [
+  "if (doc816On(env) && DOC_CONF816.test(String((o && o.tx) || ''))) return false;",
+  "if (doc816On(env) && docConf888(env, o && o.tx)) return false;"
+ ]
+]
