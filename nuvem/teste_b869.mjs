@@ -10,4 +10,6 @@ T('dois bancos por política', !f(B + M + ' · QUALIBANK: simulação recusada: 
 T('B869=0 volta', f(B + M, { B869: '0' }));
 T('HTTP 500 segue falha', f(B + 'FACTA: HTTP 500')); T('política + HTTP 500 segue falha', f(B + M + ' · QUALIBANK: HTTP 500')); T('HTTP 500 + política segue falha', f(B + 'QUALIBANK: HTTP 500 · ' + M));
 T('outra recusa segue falha', f(B + 'FACTA: simulação recusada: erro interno')); T('sem motivo segue falha', f(B)); T('outra linha segue falha', f('1111 PORT falhou · ' + M));
+const C = '1111 AUMENTO: entra pela conta (FACTA parcela R$ 28,83), mas a simulação do banco não deu oferta → sem margem de sempre · ';
+T('depois da troca: política não é falha', !f(C + M)); T('depois da troca: B869=0 volta', f(C + M, { B869: '0' })); T('depois da troca: HTTP 500 segue falha', f(C + 'FACTA: HTTP 500')); T('depois da troca: misto segue falha', f(C + M + ' · QUALIBANK: HTTP 500'));
 console.log(`${ok} certos, ${er} errados`); process.exit(er ? 1 : 0);
