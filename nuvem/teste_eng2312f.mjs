@@ -45,11 +45,12 @@ const convSem = { _id: 'conv815', isFechado: false }; const convCom = { _id: 'co
 
 
 const roda = async (tx, env = {}) => { const M = mundo({ conv: { ...convCom }, msgs: [msg('empresa', 60, 'Bom dia'), msg('usuario', 5, tx)], props: [], env }); M.poe('rpt:77', { id: 77, refin: 78, fone: FONE, nm: 'Teste', bco: 'Facta', conv: 'conv815', sid: SID_B, h: '', cria: AGORA - 864e5, prox: AGORA - 1000, passo: 1, st: {}, stT: AGORA, ass: AGORA - 864e5, ret: 0, num: '977', c6: 0, par815: 1, d0: AGORA - 864e5, lido: AGORA - 40 * 60000 }); await W.rptRoda(M.env); return { R: JSON.parse(M.kv('rpt:77') || '{}'), reg: M.reg(), env: M.S.envios }; };
-const parou = x => /oferta\/desist/.test(String(x.R.fim || ''));
+const parou = x => /oferta\/desist/.test(String(x.R.fim || '')) || !!x.R.pz893;   // B893 (24/12): fala de oferta/desistência agora PAUSA a régua (pz893) em vez de encerrar; aqui interessa só se a fala foi TRATADA como oferta/desistência
 const nossa = W.RPT_TX.d0('Teste', 'Facta', 521.1);
 let x = await roda(nossa); T('nossa mensagem encaminhada → a régua não para', !parou(x) && x.R.lido === AGORA - 5 * 60000, x); T('e não vira COMBINADO', !x.R.comb, x.R); T('registra', /encaminhou de volta/.test(x.reg), x.reg);
 x = await roda(nossa, { RPT_COPIA: '0' }); T('RPT_COPIA = 0 → como antes (para)', parou(x), x.R);
 for (const t of ['Proposta 01', 'proposta 2', 'Feito a proposta 03', 'Proposta 1 assinada']) { x = await roda(t); T('rótulo não para: ' + t, !parou(x), x.R); }
 for (const t of ['O banco me fez uma proposta', 'proposta melhor de 2000', 'Quero cancelar', 'cancelar a proposta 01', 'desisti da proposta 1', 'Me ofereceram 500 reais', 'não quero mais']) { x = await roda(t); T('continua parando: ' + t, parou(x), x.R); }
+x = await roda('Quero cancelar'); T('B893: oferta/desistência pausa (não encerra)', !x.R.fim && !!x.R.pz893, x.R); x = await roda('Quero cancelar', { B893_PAUSA: '0' }); T('B893_PAUSA = 0 → encerra como antes', /oferta\/desist/.test(String(x.R.fim || '')) && !x.R.pz893, x.R);
 x = await roda('COMBINADO'); T('COMBINADO continua valendo', !parou(x) && !W.rptCopia({}, 'COMBINADO'), x.R);
 console.log('ENG2312F: ' + ok + ' ok, ' + er + ' erro(s)'); process.exit(er ? 1 : 0);
