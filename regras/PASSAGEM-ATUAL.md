@@ -6,6 +6,29 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 24/12 13:35 — chat principal (conta 1): trocas da FACTA paradas em "264 - aguardando desbloqueio" DESTRAVAM quando o contrato é digitado de novo — nada publicado
+
+**Pedido (Stefany 24/12 12:59):** redigitar as 3 trocas da FACTA (portabilidade comum + refin, um contrato por proposta) de um cliente, paradas desde 17/12 em "264 - PORTABILIDADE AGUARDANDO DESBLOQUEIO", mandar os links e explicar ao cliente. O cliente tinha desbloqueado no próprio dia 17 (logo depois da leitura do banco) e a FACTA nunca releu; ele já tinha recebido 4 pedidos de desbloqueio e reclamou.
+
+**O que aconteceu (13:12–13:28), tudo pelo conector do New Corban (simular + digitar, um contrato por vez, mesmos dados e mesmas tabelas de refin da 1ª digitação):**
+1. **1 a 2 minutos depois de cada digitação nova, a proposta ANTIGA do mesmo contrato saiu do 264**: observação "168 - AGUARDA CADASTRO CIP - Proposta apta a ser enviada para a CIP" e, 6 minutos depois, "120 - AGUARDA RETORNO CIP - SF - Envio liberado". A consulta nova ao INSS que a digitação faz destrava a antiga. As três foram à CIP no mesmo minuto.
+2. O cliente assinou as novas em 5 minutos. **A FACTA cancelou as novas 4 minutos depois da assinatura**: "CONTRATO … JÁ DIGITADO NA AF … DO MESMO CLIENTE (PROPOSTA DUPLICADA). A CIP NÃO GERA PEDIDO DE SALDO COM CONTRATO DE ORIGEM DUPLICADO". Ficaram valendo as antigas.
+3. **Para os outros casos antigos de 264 na FACTA** (cliente que já desbloqueou e o banco não releu): digitar de novo o mesmo contrato destrava a antiga; **o cliente não precisa assinar de novo e o link novo não deve ser mandado** (a nova é cancelada como duplicada). Talvez só a simulação já destrave — não testado. Isso é decisão da Stefany caso a caso; não virou regra da nuvem.
+4. **A "data do status" do New Corban não muda quando a FACTA anda** (ficou em 17/12 com a descrição nova). Quem lê só status + data conclui "sem atualização desde 17/12" — o agente errou assim hoje, dizendo ao cliente que faltava um acerto com o banco, e corrigiu na nota seguinte. Ler sempre as observações do banco.
+5. A perna da portabilidade saiu hoje na tabela "INSS PORT CIP FLEX 4 SB" (55808), que não estava cadastrada no New Corban → cadastrada no produto 3 (comissão 0% igual à da FLEX 2 que já estava; regra 51). O refin ficou nas mesmas tabelas "Refin Normal" por faixa.
+
+**O que a nuvem faz sozinha com proposta digitada fora dela (lido no código; vale para quem digitar pelo conector):**
+- **B536 (agLink):** 8 minutos depois da digitação, CPF com mais de um link esperando assinatura → chama o agente ("LINKS PRONTOS … mandar os que faltam"). Para não sair link em dobro marquei `aglk_<nº no banco>` das 6 propostas (a mesma marca que a nuvem grava quando o link já está na conversa).
+- **Radar de quem não assinou (B692):** não manda lembrete quando o CPF tem outra proposta assinada em andamento (B708) — nesse caso ninguém cobra a assinatura sozinho.
+- **Pedido de desbloqueio** sai por 4 caminhos: tarefa do agente (evolução), régua da fase final (rff), radar diário (`anuWaVarre`, 1 por dia até 10 por proposta, contador `desbwr_<id>`) e B663 da régua da portabilidade. **O radar diário não olha feriado nem fim de semana** (9h–19h todos os dias): ia cobrar este cliente de novo em 25/12 por um aumento da FACTA parado em "145 - AJUSTE DE MARGEM · benefício bloqueado" desde 17/12, depois de o agente ter prometido não pedir mais.
+
+**Feito à mão para este cliente (um cliente só; nada em lote):**
+- `desbwr_<id>` = 99 nas 4 propostas antigas dele com fase de desbloqueio e nas 3 portabilidades novas → o radar diário não cobra desbloqueio dessas propostas. Os refins não foram marcados: o pedido de desbloqueio de depois do saldo pago continua valendo.
+- `rptna_<id>` até 28/12 8h nas 3 portabilidades novas (a 3ª ainda não tinha sido cancelada pela FACTA) → a régua não começa para proposta que vai ser cancelada como duplicada.
+- As 3 linhas `rpt:` antigas (encerradas em 17/12 por "oferta/desistência", antes da B893) religadas: `cip` = 24/12 13:20, `d0` = hora do aviso manual ao cliente (boa notícia + não aceitar oferta do banco antigo), `lido` = agora, status atual gravado, `dbqAv`/`dbqLe` marcados. Primeiro "Dia 1 de 5" em 28/12 10h; prazo pelo calendário da nuvem: 04/01.
+- Notas na conversa com tudo (propostas, valores, o que vale).
+
+**Pendências:** B900 (régua não chamar o agente por fala já vista) pronta e NÃO publicada, aguardando o OK da Stefany · o aumento da FACTA do mesmo cliente segue parado no banco (perguntei à Stefany se refaço) · 2 das 3 propostas novas canceladas pelo banco; a 3ª ainda em validação às 13:30.
 ## 24/12 13:30 — plantão do engenheiro (rodada agendada das 12:53): B901, B902 e B903 NO AR — Multicorban com lista de benefícios e CEP padrão do Amapá
 
 **Nada disto manda texto novo a cliente.** Publicadas pelo GitHub, as três com "ar igual ao enviado: true · configurações iguais: true".
