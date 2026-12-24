@@ -6,6 +6,13 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 24/12 19:56 — chat da auditoria (conta 1): B916 PRONTA E TESTADA, NÃO PUBLICADA (espera o OK da Stefany) — a nota da proposta cancelada mandava "REFAZER" em banco já tentado
+
+- **O que é:** só TEXTO para o agente na `f2Cancelada` (nota na conversa, chamado do agente e linha do registro). Banco que o texto de antes sugeriria já foi tentado neste pedido (`P.tent` + banco atual) → sugere o próximo da régua ("REFAZER em X (Y já foi tentado neste pedido)") ou, sem banco na régua, "⛔ NÃO refazer em Y (já foi tentado neste pedido; bancos já tentados: …) … ver a régua do benefício (banco de tela pelo robô, se couber) ou dar o retorno ao cliente". O valor da nota passa a ser o da proposta cancelada (`P.libReal`). Nada muda no que a nuvem refaz sozinha nem em mensagem a cliente. Chave `B916 = 0`.
+- **Arquivos:** `tools/deploy/gera_b916.py`, `tools/deploy/hunks-b916.json` (fora de `publicar/`), `nuvem/pronto_b916_teste.mjs` (29 certos; vira `teste_b916.mjs` na publicação). Refeita sobre a origem com a B917. 12 defeitos plantados numa cópia, 12 pegos. Bateria de 276 arquivos = as mesmas 10 falhas antigas. As 3 âncoras 1 vez cada no código do ar (2.442.353 caracteres, 19:56).
+- **Para publicar (depois do OK):** `git pull`, `git checkout nuvem/worker.js`, `python3 tools/deploy/gera_b916.py --json`, testes, `git mv tools/deploy/hunks-b916.json tools/deploy/publicar/b916.json`, `git mv nuvem/pronto_b916_teste.mjs nuvem/teste_b916.mjs`, commit com o worker, push, conferir "ar igual ao enviado: true".
+- **B908 às 19:56:** `b908_fim` 1 (o caso de origem), nenhuma linha de erro. A cliente recebeu do agente às 19:43 a oferta do Daycoval e ainda não respondeu.
+
 ## 24/12 19:53 — engenheiro da nuvem: B917 NO AR (19:51) · 2 propostas digitadas sem aceite esperando a decisão da Stefany (final 3589)
 
 - **B917:** caso encerrado pelo agente por recusa/adiamento → o toque da SIMULAÇÃO do zelador não sai (se o cliente não escreveu depois) e os 30 min sem resposta não digitam (marca das últimas 24 h → agente). Aceite do cliente digita como sempre. Chave `B917 = 0`; contadores `b917_toque`, `b917_dig`. Ainda não vista com caso real. Detalhe em `claude/ERROS-RONDA.md` (falha 4122).
