@@ -6,6 +6,14 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 24/12 12:20 — plantão do engenheiro (rodada das 11:53): B896 e B897 NO AR
+
+**B896 PUBLICADA 12:06** (b896.json, commit 3ffd5dac, "publicado: 3 trecho(s) · ar igual ao enviado: true · configurações iguais: true"). CLT: o C6 respondia erro técnico ("bank_api.http_500 An internal error has occurred") na pergunta da selfie e a nuvem mandava "crédito não foi aprovado" + oferta do FGTS (7 clientes em 24/12; os novos estão na lista do Projeto, não refeitos — esperando a Stefany). Agora pergunta de novo ao banco (3 vezes, a 1, 2 e 3 min, sem link novo quando o cliente já tem o link) e, se continuar, chama o agente sem mandar o não. Resposta de negócio do banco continua igual. Nenhum texto novo a cliente. `B896 = 0` desliga; `B896_N` = tentativas. Contadores `b896_denovo`, `b896_agente`. teste_b896 45·0. **Ainda NÃO visto com cliente real.**
+
+**B897 PUBLICADA 12:17** (b897.json, commit b71437c3, "publicado: 2 trecho(s) · ar igual ao enviado: true · configurações iguais: true"). Só medição: a consulta FLASH pela nuvem quase não é lida desde 21/12 (0 de 7 em 24/12) e a causa não aparece no registro. Cada flash sem ficha deixa 1 linha no registro novo `log:flash` com o que o Multicorban respondeu (sem números). Nada muda no fluxo. `B897 = 0` desliga. **A fazer: ler o `log:flash` e consertar a causa.**
+
+**Para quem publicar depois:** o `nuvem/worker.js` do repositório já tem as duas. Próximo número livre: B898.
+
 ## 24/12 11:25 — chat principal (conta 1): fecho da religação das réguas (B893) + 4 achados novos para o plantão
 
 **Religadas à mão (uma linha por vez, status conferido antes no conector do New Corban; todas com `fimAnt893` e `obs893` na linha):** 2 trocas Quali de um cliente (saiu o "Dia 2 de 5" pela fila do WhatsApp Web e o robô entregou; a 2ª troca foi segurada pelo B777) e 3 trocas C6 de uma cliente (saiu o Dia 0, entregue pelo robô; envio à CIP corrigido pelas observações; próxima mensagem só no dia útil seguinte). **Não religadas de propósito:** as duas que estão paradas do NOSSO lado (documento pendente no C6; UF/ajustar refin) — avisadas à Stefany.
