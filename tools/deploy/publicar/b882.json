@@ -1,0 +1,6 @@
+[
+ [
+  "if (typeof b872Nao === 'function' && b872Nao(env, t)) return '';   /* B872 */",
+  "if (typeof b872Nao === 'function' && b872Nao(env, t)) return '';   /* B872 */ if (String((env && env.B882) || '1') !== '0' && /^\\S{1,8} AUMENTO: agente chamado: /.test(t)) return t.replace(/((?:cliente|e) (?:escreveu|respondeu)|tinha escrito outra coisa): ?\"[\\s\\S]*$|(cliente respondeu) \"[\\s\\S]*$/, '$1$2');   /* B882: a fala do cliente não é falha da nuvem */"
+ ]
+]
