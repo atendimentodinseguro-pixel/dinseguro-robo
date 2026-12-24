@@ -237,3 +237,17 @@ Para o agente:
 - Enquanto o card está numa coluna ativa da portabilidade, simulação nova, link ou "sem margem" NÃO tiram o card de lá: é de propósito (a troca em andamento é o que mais vale). O atendimento do outro produto segue normal na conversa.
 - Um card por cliente: quem tem empréstimo novo E troca em andamento aparece só no funil da portabilidade até o troco sair.
 - Na nuvem: B832 (chaves B832, PF_GUARDA, PF_MIN, PF_MAX; kv `pf_modo` = `ver` ou `liga`, `pf_max`).
+
+## Régua olha o status a cada 2 h; saldo que voltou é avisado no mesmo dia e a régua para (Stefany 24/12 11:39 "Sim" — B898)
+Antes a régua só lia o status quando mandava a mensagem do dia (uma vez por dia útil): saldo devolvido de manhã, reprovação ou fala do cliente depois das 10h só eram vistos no dia útil seguinte (no feriado, 4 dias depois), e o cliente ainda recebia "Dia X" / "hoje termina o prazo" com o saldo já de volta.
+
+- **A cada 2 horas (8h–21h, todos os dias)** a nuvem acorda cada troca em andamento e olha: status no New Corban, esteira do C6, falas do cliente, desbloqueio. As mensagens de Dia continuam só no dia útil e na hora delas.
+- **O saldo voltou e a troca seguiu** (a portabilidade saiu de "esperando o saldo" para averbação/pagamento; no C6 também vale o refin sair de AGUARDA SLDO PORT para averbação): a NUVEM manda ao cliente, uma vez, no mesmo dia — *"{Nome}, boa notícia 🙏 {O banco antigo} liberou o saldo da sua portabilidade e ela já está na fase final no {C6 / banco novo}. Assim que concluir, eu te aviso aqui."* — pelo Zap com a janela aberta ou, sem janela, pela fila do WhatsApp Web (8h–20h). Depois disso a régua encerra: nenhuma mensagem de Dia depois do saldo. Cliente com duas trocas do mesmo banco de origem recebe um aviso só no dia.
+- **O saldo voltou pedindo AJUSTAR REFIN:** a nuvem NÃO fala com o cliente (o valor pode mudar). O agente é chamado como sempre ("o status mudou…") e a régua encerra.
+- **Portabilidade que já está depois do saldo sem a nuvem ter visto a passagem:** a régua encerra sem mandar mensagem de Dia.
+
+Para o agente:
+- Não repita o aviso do saldo: quando ele sai, você não é chamado para isso.
+- ⛔ Nessa hora **nunca diga que foi pago nem que o valor caiu ou vai cair na conta**: saldo pago ao banco antigo não é dinheiro do cliente (regra de 15/12) — o troco é o refin. Quando a portabilidade constar PAGA, a nuvem manda o padrão de sempre (comemoração + pedido de desbloqueio com o vídeo, B561).
+- Status que pede ação (desbloqueio, documento, anuência, ajuste) continua chamando você.
+- Na nuvem: B898 (chaves B898, B898_ACORDA, B898_SALDO, B898_AVISO; B898_H = horas entre as leituras; B898_LOTE = trocas acordadas por volta).
