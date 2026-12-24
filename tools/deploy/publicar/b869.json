@@ -1,0 +1,6 @@
+[
+[
+"const falhaTxt = (env, linha) => { const t = String(linha); if (",
+"const falhaTxt = (env, linha) => { const t = String(linha); if (String((env && env.B869) || '1') !== '0' && /^\\S{1,8} AUMENTO: junto da troca: entra pela conta, mas o banco não deu oferta(?: · [^:·]{2,20}: simulação recusada: [^·]*(?:valor m[ií]nimo|impedido de operar)[^·]*)+$/i.test(t)) return '';   /* B869: aumento junto da troca recusado por política do banco (valor mínimo, CPF impedido) não é falha; a oferta da troca segue. B869 = 0 desliga */ if ("
+]
+]
