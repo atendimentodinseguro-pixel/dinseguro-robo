@@ -37,8 +37,8 @@ T('A06 contador e diário', M.cnt('b868_aviso') === 1 && (await M.logs()).some(x
 r = await M.passa(5, 60); T('A07 continua parada: não repete a cada conferência', r === 'já avisei' && M.lista('av_web').length === 1, r);
 // a nuvem confere de 5 em 5 min sem parar: anda o relógio assim (um salto grande seria 'buraco' e recomeçaria a contagem)
 const anda = async (M, passos, c6e) => { const R = []; for (let i = 0; i < passos; i++) { c6e += 5; R.push(await M.passa(5, c6e)); } return R; };
-let RR = await anda(M, 22, 60); T('A08 …até 1 h 55 depois do aviso: nenhum outro', RR.every(x => x === 'já avisei') && M.lista('av_web').length === 1, RR.join());
-r = await M.passa(5, 175); T('A09 …2 h depois: avisa de novo', r === 'avisou' && M.lista('av_web').length === 2 && /há 175 min/.test(M.lista('av_web')[1].titulo), { r, a: M.lista('av_web') });
+let RR = await anda(M, 46, 60); T('A08 …até 3 h 55 depois do aviso: nenhum outro (B870: repete de 4 em 4 h)', RR.every(x => x === 'já avisei') && M.lista('av_web').length === 1, RR.join());
+r = await M.passa(5, 295); T('A09 …4 h depois: avisa de novo', r === 'avisou' && M.lista('av_web').length === 2 && /há 295 min/.test(M.lista('av_web')[1].titulo), { r, a: M.lista('av_web') });
 
 // ───────── B. de quanto em quanto a nuvem olha ─────────
 M = mundo(); M.bate(45); await W.c6eConfere868(M.env); AGORA += 4 * MIN; M.bate(49); r = await W.c6eConfere868(M.env);

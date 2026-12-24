@@ -1,0 +1,6 @@
+[
+ [
+  "const rep = Math.max(1, Math.min(24, +env.B868_REP || 2)) * 3600000; if (ag - (+(await kq('c6e868_av')) || 0) < rep) return 'já avisei';",
+  "const n870 = String(env.B870 || '1') !== '0'; const rep = Math.max(1, Math.min(24, +env.B868_REP || (n870 ? 4 : 2))) * 3600000; if (ag - (+(await kq('c6e868_av')) || 0) < rep) return 'já avisei';   /* B870: repete de 4 em 4 h (eram 2) */\n  if (n870) { const tb870 = +(await kq('batida_viva')) || 0; if (!tb870 || ag - tb870 > 150000) return 'sem web'; }   /* B870: aviso da Stefany só pelo WhatsApp Web — batida atrasada (o caminho do Web exige robô vivo há até 3 min) cairia no modelo pago; espera a conferência seguinte, sem marcar como avisado */"
+ ]
+]
