@@ -1,0 +1,14 @@
+[
+ [
+  "function c6eTexto868(P, min) { const a = (P && P.ab && P.ab.c6) || null;",
+  "function c6eTexto868(P, min, n869) { const a = (P && P.ab && P.ab.c6) || null;"
+ ],
+ [
+  "else if (a.pw) onde = 'A aba do C6 está na tela de login. Clicar em Entrar.';",
+  "else if (a.pw) onde = n869 === false ? 'A aba do C6 está na tela de login. Clicar em Entrar.' : 'A aba do C6 está na tela de login e o robô não conseguiu entrar sozinho com os dados salvos. O que destrava: 1 clique no Entrar dessa aba.';   /* B869: não manda a Stefany clicar — diz o que aconteceu e o que destrava */"
+ ],
+ [
+  "const TX = c6eTexto868(P, min); await avisaNtfy(env, TX[0], TX[1]);",
+  "const TX = c6eTexto868(P, min, String(env.B869 || '1') !== '0'); await avisaNtfy(env, TX[0], TX[1]);"
+ ]
+]

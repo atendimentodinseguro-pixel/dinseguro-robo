@@ -93,7 +93,7 @@ T('F04 B868_REP = 1: repete de hora em hora', RR.every(x => x === 'já avisei') 
 // ───────── G. o texto do aviso ─────────
 const tx = (aba, min = 40) => W.c6eTexto868({ ab: aba === null ? undefined : { c6: aba } }, min);
 T('G01 aba sem sinal: fechada ou travada', /não dá sinal há 12 min: está fechada ou travada. Abrir de novo/.test(tx({ m: 12, p: TELA, c: 80 })[1]));
-T('G02 tela de login: clicar em Entrar', /está na tela de login. Clicar em Entrar\./.test(tx({ m: 0, p: '/WebAutorizador/Login/AC.UI.LOGIN.aspx', pw: 1, c: 3 })[1]));
+T('G02 tela de login: diz que o robô não conseguiu entrar e o que destrava (texto do B869)', /está na tela de login e o robô não conseguiu entrar sozinho com os dados salvos\. O que destrava: 1 clique no Entrar dessa aba\./.test(tx({ m: 0, p: '/WebAutorizador/Login/AC.UI.LOGIN.aspx', pw: 1, c: 3 })[1]));
 T('G03 na esteira sem ler: recarregar', /está na esteira, mas a grade não está sendo lida/.test(tx({ m: 1, p: ESTEIRA, c: 200 })[1]));
 T('G04 na página inicial: recarregar', /está na página inicial do Autorizador e não foi para a esteira/.test(tx({ m: 0, p: '/WebAutorizador', c: 9 })[1]) && /página inicial/.test(tx({ m: 0, c: 9 })[1]));
 T('G05 outra tela: diz qual', /parada em outra tela \(CancProp\), aberta há 33 min/.test(tx({ m: 0, p: '/WebAutorizador/MenuWeb/Esteira/CancelamentoProposta/UI.CancProp.aspx', c: 33 })[1]));
