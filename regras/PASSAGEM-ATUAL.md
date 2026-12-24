@@ -124,8 +124,10 @@ Pedido da Stefany (24/12 04:27–04:36): cliente que completava os 90 dias em 24
 
 **Ainda não visto com cliente real (conferir):** (2) 24/12 a partir das 9h: régua pré-90 para 3 clientes aprovados (D-2, D-3 e D-5); (3) contadores `b876_corte` e `b876_falhou` em zero; (4) o texto da B877 só aparece numa sexta-feira/véspera de feriado com cliente no D-1 (em 24/12 o único cliente no D-1 ainda não assinou).
 
-**Pendências deste assunto:**
-- Telefones guardados ANTES da B875 não são corrigidos sozinhos: `rad_<id>.fone` (etiqueta 01 R/01 S — no caso de 24/12 a etiqueta foi para o contato do outro número) e `d91_<id>.fone` de quem recebeu o "aprovado com a data". Só importa para cliente com 2 celulares diferentes no cadastro. Conserto de sistema sugerido: nas rotinas que usam telefone guardado, preferir o da proposta quando `customer.foneProp` vier marcado.
+**B889 (publicada 24/12 10:01, OK 10:00, "ar igual ao enviado: true"):** os registros que guardaram o telefone antes da B875 passam para o telefone da proposta — `radVarre` confere cada etiqueta 01 R/01 S uma vez logo (marca `v889`) e depois a cada 6 h; se o telefone da proposta (`foneProp`) for outro, põe a etiqueta no contato certo e só então tira do antigo (contador `b889_troca`); `dia91Vigia` troca o `d91_<id>.fone` guardado pelo da proposta antes de mandar (contador `b889_d91`). Chave B889. teste_b889 16·0 (5 de 5 defeitos plantados pegos). A pendência abaixo fica resolvida por ela.
+
+**Pendências deste assunto (antes da B889):**
+- Telefones guardados ANTES da B875 não eram corrigidos sozinhos: `rad_<id>.fone` (etiqueta 01 R/01 S — no caso de 24/12 a etiqueta foi para o contato do outro número) e `d91_<id>.fone` de quem recebeu o "aprovado com a data". Só importa para cliente com 2 celulares diferentes no cadastro. Conserto de sistema sugerido: nas rotinas que usam telefone guardado, preferir o da proposta quando `customer.foneProp` vier marcado.
 - As marcas "sem tel" antigas vencem sozinhas (acompanhamento: 3 dias; radar: 1 dia).
 - Seis clientes completam os 90 dias até 04/01 e ainda NÃO assinaram (cerca de R$ 216 mil); a régua pré-90 só fala com quem já assinou/aprovou — eles ficam na régua do "falta assinar". Avisado à Stefany em 24/12 05:10.
 
