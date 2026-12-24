@@ -132,9 +132,9 @@ T('C10b a simulação fica guardada para as próximas atualizações', /"v":1200
 AGORA += 6 * MIN; await W.cadPoe854(Wd.env, F, CPF, null); Wd.S.props = [P('980000003', 12, { v: 1200, p: 30, n: 84 })]; AGORA += 2 * MIN; await W.cadRoda854(Wd.env);
 T('C11 atualização seguinte, sem simulação nova: a simulação guardada continua na linha do novo e entra no total', Wd.S.AF[ID.novo] === 'R$ 12.000,00 · 96x R$ 290,50 · FACTA · simulação 23/12' && !!Wd.S.AF[ID.aumento] && /^pode pegar R\$ 13\.200,00 \(novo 12\.000,00 \+ aumento 1\.200,00\)/.test(Wd.S.AF[ID.total]), Wd.S.AF);
 // sem contato, New Corban fora, sem CPF
-Wd = mundo({ semContato: 1 }); F = novoFone(); await W.cadPoe854(Wd.env, F, CPF, null); AGORA = T0 + 2 * MIN; await W.cadRoda854(Wd.env);
-T('C12 cliente sem contato no Zap: volta para a fila, para daqui a 10 min', Wd.fila().length === 1 && Wd.fila()[0].n === 1 && Wd.fila()[0].t === AGORA + 10 * MIN && Wd.S.puts.length === 0, Wd.fila());
-for (let i = 0; i < 4; i++) { AGORA += 11 * MIN; await W.cadRoda854(Wd.env); } T('C13 depois de 3 tentativas a fila desiste', Wd.fila().length === 0 && Wd.S.buscas.length === 4, { f: Wd.fila(), b: Wd.S.buscas.length });
+Wd = mundo({ semContato: 1, env: { B858: '0' } }); F = novoFone(); await W.cadPoe854(Wd.env, F, CPF, null); AGORA = T0 + 2 * MIN; await W.cadRoda854(Wd.env);   // regra da B854; com a B858 ligada sem contato não lê o New Corban nem repete (teste_b858, bloco D)
+T('C12 (B858 = 0) cliente sem contato no Zap: volta para a fila, para daqui a 10 min', Wd.fila().length === 1 && Wd.fila()[0].n === 1 && Wd.fila()[0].t === AGORA + 10 * MIN && Wd.S.puts.length === 0, Wd.fila());
+for (let i = 0; i < 4; i++) { AGORA += 11 * MIN; await W.cadRoda854(Wd.env); } T('C13 (B858 = 0) depois de 3 tentativas a fila desiste', Wd.fila().length === 0 && Wd.S.buscas.length === 4, { f: Wd.fila(), b: Wd.S.buscas.length });
 Wd = mundo({ semNc: 1 }); F = novoFone(); await W.cadPoe854(Wd.env, F, CPF, null); AGORA = T0 + 2 * MIN; await W.cadRoda854(Wd.env);
 T('C14 New Corban sem resposta: não grava nada e tenta de novo depois', Wd.fila().length === 1 && Wd.fila()[0].n === 1 && Wd.S.puts.length === 0 && Wd.S.pedidos.every(p => !/contacts/.test(p)), Wd.fila());
 Wd = mundo({ ncVazio: 1 }); F = novoFone(); await W.cadPoe854(Wd.env, F, CPF, null); AGORA = T0 + 2 * MIN; await W.cadRoda854(Wd.env);
