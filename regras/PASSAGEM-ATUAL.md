@@ -25,9 +25,11 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Em aberto:**
 1. **Os 26 clientes que receberam o não errado** não foram refeitos (é mensagem proativa a cliente → pergunta à Stefany).
-2. **A cota pode acabar de novo** em hora cheia (ritmo medido das 09:12 às 09:16: ~140 chamadas por minuto só no `ncReq2`, ~8.400 por hora, de 10.000; 87% são leituras). Caminhos: pedir ao New Corban mais limite (Stefany) e cortar leituras (ver `nc887_get_<hora>`; guardar a ficha lida por alguns minutos; item 8 do manual).
+2. **A cota pode acabar de novo** em hora cheia (1ª leitura da B888, 09:24: restavam 7.153 de 10.000 → 2.847 gastas em 24 min, ~7.100 por hora numa hora calma; pelo `ncReq2` passaram ~1.120 em 11 min, 86% leituras — o resto são as leituras diretas por CPF e os conectores dos agentes, que dividem a mesma cota). Caminhos: pedir ao New Corban mais limite (Stefany) e cortar leituras (ver `nc887_get_<hora>`; guardar a ficha lida por alguns minutos; item 8 do manual).
 3. Empréstimo novo e refin (`f2NcSimula`, "REFIN C6: NÃO gravou (API: simulação Cota da API…)" às 08:41) ainda leem a cota como erro do banco; o aumento está coberto pela B886.
 4. Saída das 8h do CLT de uma vez (item 53 do manual) e a leitura do resultado da selfie do C6 de 1 em 1 min por cliente (GET) continuam.
+6. **Aba do Daycoval na tela de login** desde ~09:09 (`pecas` → `ab.daycoval`: página /login, campo de senha, 17.92): precisa de 1 clique real em ENTRAR (a rodada agendada não enxerga as abas do robô). Avisado à Stefany.
+7. Falhas 4014 (pedido ROBO de texto livre sem executor: a bola voltou ao agente) e 4015 (final 4677 saiu da fila AUMENTO DEPOIS às 09:23 com "não entra no aumento ou o banco não deu oferta", sem a linha do motivo no registro — conferir na próxima rodada se foi recusa de verdade da FACTA; o outro da fila, final 7627, seguia nela).
 5. Documento do C6: ordem das 09:01 "o robô não fez em 8 min" com a aba do C6 viva na 17.92 (esteira lida há 2 min, sem login) — a aba não responde ordem de documento desde 23/12 20:08 (`doc845_C6`); precisa da tela.
 
 ## 24/12 09:00 — chat da auditoria (conta 1): ROBÔ 17.92 NO AR — documento do C6 sem repetir arquivo ("Este arquivo já está adicionado para Anexação."); 1ª manhã da B868; resposta da Stefany sobre TBM
