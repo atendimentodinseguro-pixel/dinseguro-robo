@@ -6,6 +6,14 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 24/12 15:18 — chat da auditoria (conta 1): B908 RESERVADA (recusa do banco depois da assinatura com o pedido da nuvem ENCERRADO) · regra nova da Stefany de 14:53 gravada
+
+- **Pedido da Stefany 14:53:** "se o FACTA falar que deve é melhor passar para outro banco. Se a FACTA cancelou era só passar para outro banco e travou". Regras gravadas: `RESPOSTA-RAPIDA-AGENTE.md` (seção "BANCO CANCELOU OU RECUSOU"), arquivo 05 (seção de 24/12) e índice.
+- **Caso de origem** (empréstimo novo, invalidez, FACTA): assinou 10:13 → "171 - FORA DA POLITICA DE CREDITO" → 10:15 "29 - CANCELADO - POLITICA INTERNA". Pedido da nuvem em `fim` desde 20/12 (toques do link acabaram); a cliente assinou o mesmo link 4 dias depois. Ninguém refez; às 12:50 o agente simulou no C6, pediu o CEP e parou. **Cliente ainda sem proposta nova às 15:18** — perguntei à Stefany se chamo o agente; aguardando.
+- **Buracos conferidos no código:** (1) `f2PosRecusa` (B565) só olha `st = 'ass'`; `f2PosAssNc` (B592) não olha `fim`; (2) a B592 só testa o retorno mais novo (`L[0]`) contra `F2_POSREC_RE`, e o "29 - CANCELADO - POLITICA INTERNA" que a FACTA escreve 2 min depois do "171" não casa; (3) `f2Evolucao` só põe na lista proposta em andamento → a que vai de assinada a cancelada em minutos não é conferida; (4) em pedido `fim` o `cliT` é velho → a `f2Cancelada` leria "janela fechada".
+- **B908 (reservada por este chat; em preparo, NÃO publicada):** na lista de propostas que a `f2Evolucao` já baixa a cada 10 min, achar empréstimo novo com etapa cancelada, assinatura nos últimos 3 dias e cancelamento depois da assinatura; conferir nas observações do banco que foi recusa; achar o pedido da nuvem em `fim` com o MESMO número de proposta; hora da última mensagem do cliente pela tabela `zj`; chamar a `f2Cancelada` (mesma rotina do B565). 1 vez por proposta (marca `posrecnc_<nº>`, a mesma da B592). Chave `B908 = 0`. Sem leitura nova de lista no New Corban; 1 leitura de observações por proposta candidata.
+- **Não mexer:** os outros chats, por favor, não usem o número B908.
+
 ## 24/12 15:05 — chat da auditoria (conta 1): B904 NO AR (14:57) · B905 NO AR (15:01) · 1º caso real da B904 às 14:58
 
 - **B904** (OK da Stefany 14:52 "sim"): refeita sobre a origem com a B907 antes de publicar (mesmos 6 trechos; teste_b904 83·0; bateria de 267 arquivos com as mesmas 10 falhas conhecidas; as 6 âncoras 1 vez cada no código do ar). "publicado: 6 trecho(s) · tamanho 2418262 → 2425490 · ar igual ao enviado: true · configurações iguais: true" às 14:57:10. Chave `B904 = 0`; contadores `b904_top`, `b904_wa`, `b904_zap`, `b904_ainda`.
