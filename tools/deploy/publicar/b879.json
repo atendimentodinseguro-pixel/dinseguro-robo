@@ -1,0 +1,6 @@
+[
+ [
+  "if (typeof b872Nao === 'function' && b872Nao(env, t)) return '';   /* B872 */ ",
+  "if (typeof b872Nao === 'function' && b872Nao(env, t)) return '';   /* B872 */ if (String((env && env.B879) || '1') !== '0' && /^PORT …\\S{1,8}: \\d+ contrato\\(s\\) · sem oferta \\(/.test(t)) return t.replace(/o banco só ofereceu refin Flex e não deu/g, 'o banco só ofereceu refin Flex');   /* B879: motivo de regra do C6 não é falha */ "
+ ]
+]
