@@ -1,0 +1,22 @@
+[
+ [
+  "AC: '69900000', AP: '68900000', RR: '69301000' };\n",
+  "AC: '69900000', AP: '68900073', RR: '69301000' };\nconst F2_CEP_ANT902 = { AP: '68900000' }; const F2_CEP_GERAL902 = { '68900000': 'AP' }; const f2CepCap902 = (env, uf) => (String((env && env.B902) || '1') === '0' && F2_CEP_ANT902[uf]) || F2_CEP_CAP[uf];   /* B902 (plantão 24/12, caso real: o C6 recusou a troca com 'Cep 68900-000 não Encontrado'): o CEP geral de Macapá saiu da base dos Correios — o padrão do Amapá passa a ser 68900-073 (Avenida FAB, Central) e, na troca, ficha com o CEP geral vale como sem endereço. B902 = 0 volta ao que era */\n"
+ ],
+ [
+  "const uf = F2_UF_DDD[tel.slice(0, 2)] || 'SP'; const cep = F2_CEP_CAP[uf] || F2_CEP_CAP.SP;",
+  "const uf = F2_UF_DDD[tel.slice(0, 2)] || 'SP'; const cep = f2CepCap902(env, uf) || F2_CEP_CAP.SP;"
+ ],
+ [
+  "const temEnd = String(Fd.cep || '').length === 8 && Fd.uf;\n",
+  "const b902 = !(D && D.b902 === false); const temEnd = String(Fd.cep || '').length === 8 && Fd.uf && !(b902 && typeof F2_CEP_GERAL902 !== 'undefined' && F2_CEP_GERAL902[String(Fd.cep)]);   /* B902: CEP geral que não existe mais = sem endereço → padrão da capital pelo DDD */\n"
+ ],
+ [
+  "const endDdd = { zip_code: (typeof F2_CEP_CAP !== 'undefined' && F2_CEP_CAP[ufDdd]) || '01001000',",
+  "const endDdd = { zip_code: (typeof F2_CEP_CAP !== 'undefined' && ((!b902 && typeof F2_CEP_ANT902 !== 'undefined' && F2_CEP_ANT902[ufDdd]) || F2_CEP_CAP[ufDdd])) || '01001000',"
+ ],
+ [
+  "    fichaDig: f => f2FichaDe(env, f), contaDe: (f, cc) =>",
+  "    b902: String(env.B902 || '1') !== '0', fichaDig: f => f2FichaDe(env, f), contaDe: (f, cc) =>"
+ ]
+]
