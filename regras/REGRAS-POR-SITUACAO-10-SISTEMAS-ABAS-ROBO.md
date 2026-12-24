@@ -61,7 +61,7 @@
 
 ## (origem) ⭐⭐ REGRAS ANTIGAS — 2ª PARTE (auditoria 29/11 11:15; origem entre parênteses)
 
-[B129] - ⛔⛔ **NUNCA mandar o cliente ligar no 135** (Stefany 04/12 16:37: "não adianta o cliente ligar para o 135 do INSS, eles não fazem desbloqueio — ninguém pode falar"; antes esta regra mandava ligar e o agente repetia ao cliente). Desbloqueio travado no gov.br/Meu INSS → recuperação da senha passo a passo + pedir *print da tela* onde travou e guiar na hora; se continuar difícil, oferecer agendar um horário com um profissional nosso para fazer o desbloqueio junto (robô 10.76). Assinatura é SEMPRE pelo celular.
+[B129] - ⛔⛔ **NUNCA mandar o cliente ligar no 135** (Stefany 04/12 16:37: "não adianta o cliente ligar para o 135 do INSS, eles não fazem desbloqueio — ninguém pode falar"; antes esta regra mandava ligar e o agente repetia ao cliente). Desbloqueio travado no gov.br/Meu INSS → recuperação da senha passo a passo + pedir *print da tela* onde travou e guiar na hora; se continuar difícil, oferecer agendar um horário com um profissional nosso para fazer o desbloqueio junto (robô 10.76). Assinatura é SEMPRE pelo celular. **EXCEÇÃO (Stefany 24/12 08:51, confirmada 09:01): bloqueio por TBM (troca de banco do benefício) → aí o cliente liga no 135, SÓ para perguntar quando termina o prazo do bloqueio ("Tem que ligar no 135 e perguntar quando dá o prazo"). Para desbloqueio, senha, biometria e anuência o 135 continua proibido. Ver "Bloqueio por TBM" no arquivo 07.**
 
 
 ## (origem) ⭐⭐ REGRAS ANTIGAS — 3ª PARTE (auditoria 29/11, documentos de 7 a 19/11 e guias, lidos um a um; origem entre parênteses)

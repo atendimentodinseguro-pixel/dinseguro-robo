@@ -193,7 +193,7 @@
 | B126 | - **C6 pedindo documento** ("AGUARDANDO ENVIO DOC."/"PENDENTE DOCUMENTOS") → pedir NA HORA… | 05, 06 |
 | B127 | - **Qualibank (quali.joinbank.com.br):** desbloqueou → Comandos → Averbar; anuência feita … | 05 |
 | B128 | - **IN100** (DDB entre ~90 e 120 dias): consultar na Quali depois do aceite e antes do lin… | 04, 05, 06, 07, 11 |
-| B129 | - ⛔⛔ **NUNCA mandar o cliente ligar no 135** (o INSS não faz desbloqueio por lá) → print guiado + profis… | 07, 10 |
+| B129 | - ⛔⛔ **NUNCA mandar o cliente ligar no 135** (o INSS não faz desbloqueio por lá) → print guiado + profis… — exceção de 24/12: bloqueio por TBM, só para perguntar o prazo (arquivo 07) | 07, 10 |
 | B130 | - **C6 pago** → /22N (só ela) e o robô segue o pós-venda; anuência feita (print "ativo" no… | 05, 07, 08 |
 | B131 | - **Multicorban à mão:** antes de consultar, clicar "Inss" (nunca deixar em flash — flash … | 00 |
 | B133 | - **Qual número é o CPF:** vale o CPF que o bot guardou. Número junto com "PIX", "chave", … | 02 |
@@ -499,7 +499,7 @@
 | B446 | 175. ⭐ **PENSÃO POR MORTE COM FIM DATADO — FACTA "PRAZO DA OPERAÇÃO MAIOR QUE A DATA DE EX… | 03, 04, 05, 11 |
 | B447 | 176. ⛔⛔ **MULTICORBAN DESLOGADO TAMBÉM PARA A DIGITAÇÃO (02/12 21:17, caso Valderez … | 05, 10 |
 | B448 | 177. ⛔ **ROBÔ 15.70 — RETORNO NEGATIVO BARRADO NÃO CONTA COMO ENVIADO (02/12):** sem marge… | 05, 12 |
-| B453 | 182. ⛔⛔ **135 DO INSS: NUNCA sugerir ao cliente (agente, robô e nuvem)** — não faz desbloqueio… | 01, 07 |
+| B453 | 182. ⛔⛔ **135 DO INSS: NUNCA sugerir ao cliente (agente, robô e nuvem)** — não faz desbloqueio… — exceção de 24/12: bloqueio por TBM, só para perguntar o prazo (arquivo 07) | 01, 07 |
 | B454 | 183. ⛔⛔ **PRAZO: o dinheiro cai em até 60 minutos depois de terminar pelo celular** — nunca "não entra hoje"… | 01, 06 |
 | B455 | 184. ⛔⛔ **SEM CPF NÃO EXISTE TETO** — simulação do disparo é por alto; objeção de valor/outro banco → pedir o CPF antes de falar valor… | 01, 04 |
 | B456 | 185. ⭐ **LINK DA FACTA NÃO ABRE NO CELULAR** — não invalidez: segunda opção no C6 na hora (PEDIDO À NUVEM: SEGUNDO BANCO C6) + dica Edge/Android; invalidez fica na FACTA… | 05, 06 |
@@ -563,3 +563,4 @@
 - B859 (23/12 22:08, sonda de uma vez, só leitura) e B860 (22:16): API DO ZAP — o único caminho que devolve o contato de quem está com a conversa FECHADA é GET /api/v2/conversations/chatId/<telefone>?includeClosed=true; os filtros da lista de contatos são ignorados. Entrou no cadastro por produto e na busca de contato do anúncio (zrAchaContato). Chaves B860, B860_ACHA.
 - Robô 17.91 (24/12 03:03) + B868 (03:07), B869 (03:15) e B870 (03:23), publicados com o "sim" da Stefany de 24/12 02:49: ABA DO C6 PARADA FORA DA ESTEIRA — a aba do Autorizador que fica 15 min numa tela que não é a esteira, a página inicial nem o login, sem rotina do robô, sem ninguém mexer e sem nada digitado, sai sozinha pelo botão Voltar da própria tela (sem gravar; no máximo 3 saídas por hora; com campo digitado ou sem botão Voltar não sai); e a nuvem avisa a Stefany NA HORA, só pelo WhatsApp Web, "ESTEIRA DO C6 SEM LEITURA há N min" quando, das 8h às 23h e com o robô vivo, a esteira passa de 30 min sem leitura (10 min de conferência seguida; repete de 4 em 4 h; diz onde a aba está). Só avisa a Stefany: não chama agente nem fala com cliente. Chaves: robô `v1791_off`, `fora91_min`; nuvem B868, B868_MIN, B868_REP, B869, B870.
 - Robô 17.92 (24/12 08:50, com o "Sim" da Stefany): DOCUMENTO DO C6 SEM REPETIR ARQUIVO — quando o cliente manda um arquivo só, o robô não põe mais o mesmo arquivo duas vezes na janela de upload (o C6 recusava o 2º com a caixa "Este arquivo já está adicionado para Anexação.", que com a aba na frente parava a aba inteira); arquivo que já está Pendente na lista não é adicionado de novo; o aviso do C6 é guardado antes de cada Adicionar; sem nada adicionado e nada Pendente, não clica em Anexar; nunca clica em Excluir. Chave do robô `v1792_off`.
+- Regra da Stefany de 24/12 08:51 (confirmada 09:01; sem código na nuvem): BLOQUEIO POR TBM (troca de banco do benefício) com proposta aprovada → quem diz quando o bloqueio termina é o INSS: o cliente liga no 135 SÓ para perguntar o prazo e conta a data na conversa ("Tem que ligar no 135 e perguntar quando dá o prazo"). Única exceção ao "135 nunca" (B453/B129), que continua valendo para desbloqueio, senha, biometria e anuência. Não mandar o passo a passo do desbloqueio nem afirmar prazo nosso. Arquivo 07, seção "Bloqueio por TBM"; resposta rápida do agente, itens do 135 e do tipo do bloqueio.
