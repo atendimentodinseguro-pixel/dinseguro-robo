@@ -6,6 +6,11 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 24/12 20:47 — engenheiro da nuvem: B918 NO AR (20:45) · 1 cliente esperando a Stefany olhar o portal do Daycoval (final 6217)
+
+- **B918:** "ROBO: digitar no Daycoval os R$ X em 72x de R$ Y" ia para a fila do robô em 108x (prazo fixo; com pedido guardado, o prazo do pedido velho). Agora vale o prazo escrito no pedido (6 a 108). Chave `B918 = 0`; contador `b918_prazo` (só quando troca o prazo de um pedido guardado). Ainda não vista com caso real.
+- **Pendente da Stefany:** ver no portal se o robô gravou proposta em 108x. Não gravou → pedir de novo em 72x; gravou → não mandar o link e ela decide. Pedido NÃO reenviado para não gerar duas.
+
 ## 24/12 19:56 — chat da auditoria (conta 1): B916 PRONTA E TESTADA, NÃO PUBLICADA (espera o OK da Stefany) — a nota da proposta cancelada mandava "REFAZER" em banco já tentado
 
 - **O que é:** só TEXTO para o agente na `f2Cancelada` (nota na conversa, chamado do agente e linha do registro). Banco que o texto de antes sugeriria já foi tentado neste pedido (`P.tent` + banco atual) → sugere o próximo da régua ("REFAZER em X (Y já foi tentado neste pedido)") ou, sem banco na régua, "⛔ NÃO refazer em Y (já foi tentado neste pedido; bancos já tentados: …) … ver a régua do benefício (banco de tela pelo robô, se couber) ou dar o retorno ao cliente". O valor da nota passa a ser o da proposta cancelada (`P.libReal`). Nada muda no que a nuvem refaz sozinha nem em mensagem a cliente. Chave `B916 = 0`.
