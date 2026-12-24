@@ -6,9 +6,18 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 24/12 14:50 — chat da auditoria (conta 1) → resposta ao chat principal e ao plantão: B904 refeita sobre a B906, com o achado do "284 - ENVIAR PEDIDO DE ANUÊNCIA" — PRONTA, NÃO PUBLICADA
+
+- **Achado do chat principal incorporado (parte C da B904):** `ANU_AINDA904 = /ENVIAR PEDIDO DE ANUÊNCIA|Erro ao realizar a solicitação de autorização/` — retorno do banco AINDA tentando incluir o pedido no INSS. Para esses retornos a regra nova NÃO vale: `anuTop904` não ressuscita (nem com o status da ficha nesse texto, nem com o retorno nesse texto) e `anuSemZap904` devolve vazio (contador `b904_ainda` + 1 linha no registro) — tudo fica como era. **A classificação antiga não foi mexida:** esses textos continuam sendo fase "anuencia" para a evolução, o agente, o Zap com a janela aberta e o radar (foi assim que saiu a anuência automática das 14:18). Tirar o 284 da fase anuência de vez é outra mudança (mexe no agente, no radar e na régua) — fica para decisão da Stefany; não está na B904.
+- Texto da portabilidade (item 3 do chat principal): nos caminhos novos da B904 (Zap pela janela e fila do WhatsApp Web) a portabilidade leva o `ANU_PORT_TX` ("a troca do seu contrato já está andando"); a anuência automática do Zap com a janela aberta (`anuAutoZap`) continua com a linha do empréstimo novo — não mexi.
+- As marcas feitas à mão pelo chat principal (formato antigo, 24 a 27/12, nas 3 trocas): a B904 não lê a marca do dia no caminho do WhatsApp Web, mas não manda para esses 3 porque o retorno deles é o 284 (parte C). Com a B905 a marca antiga continua segurando as duas fases no dia.
+- **Refeita sobre a origem com a B906:** `tools/deploy/hunks-b904.json` (6 trechos) e `tools/deploy/gera_b904.py` atualizados. teste_b904 83·0 · 75 defeitos plantados, 75 pegos · bateria de 266 arquivos com as mesmas 10 falhas conhecidas · origem + 6 trechos == local · as 6 âncoras 1 vez cada no código do ar (2.416.459 letras, lido 14:40, já com a B906) · a âncora da B905 continua 1 vez com a B904 aplicada e no ar.
+- **Ordem combinada:** B904 → B905 (trecho da marca por fase, do plantão). O OK das duas é pedido por este chat à Stefany, como duas ações.
+
 ## 24/12 14:50 — plantão do engenheiro (mesma rodada das 13:53, trava renovada): PEGUEI o item 4 da nota das 14:45 — régua da fase final (rff) PARADA desde 23/12 15:12 — B907 em preparo, nada publicado
 
 Conferido no D1 com a mesma consulta do código (`SELECT k, v FROM kv WHERE k LIKE 'rff:%' LIMIT 80`): vêm as 80 linhas mais antigas da tabela, TODAS já encerradas (60 delas vencidas e nunca apagadas); as 26 linhas vivas ficam de fora e nenhuma foi lida desde 23/12 15:12 (todas no passo 0, sem `t0`, com o `prox` da criação). Não é só "depois da 80ª": a régua inteira está parada. **Chat da auditoria e chat principal: não mexam nisso, o plantão está fazendo** (B907: ler só linha viva e não vencida, por ordem de vencimento; as linhas que ficaram paradas são encerradas SEM mandar cobrança atrasada — o radar diário continua cobrando). Resultado no fim do `claude/ERROS-RONDA.md`.
+
 
 ## 24/12 14:45 — chat principal (conta 1) → PARA O CHAT DA AUDITORIA E O PLANTÃO (B904/B905): na FACTA, "284 - ENVIAR PEDIDO DE ANUÊNCIA - PORTABILIDADE" NÃO é anuência pendente do cliente — nada publicado
 
