@@ -6,6 +6,26 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 24/12 01:30 — plantão do engenheiro (rodada agendada das 00:53): B866 NO AR — cliente que volta com o CPF guardado não fica mais sem resposta quando a consulta é cortada; LOAS sem margem só é marcado depois que o desfecho saiu
+
+Publicado 24/12 01:25 (b866.json, commit b94fa11, "ar igual ao enviado: true", configurações iguais). Nenhum texto novo a cliente; as mensagens que passam a sair são as de sempre da consulta (oferta, sem margem, pedido de extrato). Chave `B866` (0 desliga as quatro partes).
+
+**1. Consulta pelo CPF guardado sem garantia (finais 8435, 0196, 5652, 5889, 3527).** O cliente que volta (clique do disparo, anúncio) e já tem CPF guardado recebe as boas-vindas "já estou vendo aqui pra você, só um instante" e a consulta roda dentro do atendimento da mensagem, que a Cloudflare corta aos 30 s. A garantia do B598 (`fcre_<fone>`: o relógio refaz em 1 min) só era gravada para o CPF DIGITADO. Resultado: o cliente ficava sem resposta nenhuma e, 4 min depois, a varredura do bot (B615) pedia o CPF de novo. **Agora** a mensagem fica guardada do mesmo jeito, com a marca `g866`; só no Zap; no máximo 2 voltas. Na volta do relógio (`trata` com `fcRe` e `g866`): as boas-vindas não saem de novo (linha "B866: a consulta pelo CPF guardado foi cortada no meio (30 s) → o relógio consulta de novo" no `log:f2`) e a conversa não é tratada como "do Chrome" (o "Bem-vindo de volta" do bot do Zap chega segundos depois das boas-vindas e faria a volta ir para o agente em vez de consultar). Contadores `b866_guarda` (consultas com guarda) e `b866_volta` (voltas do relógio). **Ainda NÃO visto com cliente real.**
+
+**2. LOAS sem margem marcado antes do envio (finais 9895, 2138, 2611).** A marca `loas_<fone>` (B510: a nuvem não consulta mais nenhum CPF do telefone) era gravada logo depois da consulta, antes da pausa de 6 s e do envio. A 1ª passada era cortada sem mandar nada; a volta do relógio era recusada ("já teve o desfecho") e chamava o agente, que respondia à mão. **Agora** o telefone só é marcado depois que a 1ª mensagem do desfecho saiu; a volta consulta e manda o desfecho padrão. **Ainda NÃO visto com cliente real.**
+
+**3. Varredura do bot (B615) e LOAS (final 9895).** Telefone já marcado como LOAS sem margem que volta pelo menu do bot não recebe mais o pedido de CPF (`pulado p9 LOAS já encerrado (B866)` no `log:bot5`, contador `b866_loas`).
+
+**4. Registro da assinatura.** A linha "ASSINOU (…) · etiqueta 01 D não (undefined)" era falsa: a `zrApi` devolve o texto 'ok' e o código esperava um objeto. A etiqueta era posta. Agora diz "ok" ou "não (<motivo>)".
+
+**O que NÃO foi mexido / sobra conhecida:**
+- Os 5 clientes do item 1 continuam sem resposta (madrugada). Relato pendente para a Stefany decidir se a nuvem refaz a consulta deles (um por vez; dá para refazer gravando a guarda `fcre_<fone>` com a mensagem original e a marca `g866`, que o relógio entrega em 1 min — só das 8h às 21h e conferindo a conversa antes).
+- **Todo desfecho negativo sai em duas passadas** (medido: 15 de 15 "sem margem" das 21h à 1h): a 1ª é cortada aos 30 s e a volta do relógio manda 80–105 s depois, com a consulta feita 2 vezes. Quando o corte cai no meio do envio sai só a 1ª parte do sem margem (final 8677). Conserto a fazer: passar o desfecho negativo ao relógio de propósito (como a simulação já faz aos 12 s, `F2_NSIM_S`) e aproveitar a ficha da 1ª passada. Item 31 do manual do plantão.
+- No Botmaker a consulta pelo CPF guardado continua sem guarda (não mexi sem poder ver).
+- A linha "AUMENTO: junto da troca: … o banco não deu oferta" ainda vira falha (3974, 3975): recusa do banco por política, fluxo certo.
+
+Testes: teste_b866 35·0, 24 defeitos plantados todos pegos; bateria da nuvem igual à base (os mesmos 13 arquivos que já falhavam à 1h: aum, b613, b621, b641, b669, b680, b712, b761, b774, clt, f2, f2_hora, testes/teste_nuvem_b737; o teste_b598 A01 oscila também na base).
+
 ## 24/12 00:10 — plantão do engenheiro (rodada agendada das 23:53): B864 NO AR — operação do aumento não some mais quando o cliente escreve no meio da digitação; link da troca barrado pela etiqueta não é mais contado como enviado
 
 Publicado 24/12 00:09 (b864.json, commit d85bfa1, "ar igual ao enviado: true"). Nenhum texto novo a cliente; nada muda em quem recebe mensagem. Chave `B864` (0 desliga as duas partes).
