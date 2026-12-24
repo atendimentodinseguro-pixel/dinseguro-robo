@@ -74,7 +74,9 @@ T('retorno antigo (30 h) de proposta que a nuvem nunca tinha visto: não chama o
 M = mundo(); M.poeLt(NUM(77), MARG, T0 - 5 * MIN, 'C6 Autorizador (antes: ' + BNF + ')'); M.poeLt(NUM(77), BNF, T0 - 6 * H); await W.evoUm(M.env, 77);
 T('o C6 já saiu do desbloqueio (consulta de margem é o mais novo): não pede', M.fase(77) !== 'desbloqueio' && M.evos().length === 0, { f: M.fase(77), e: M.evos() });
 M = mundo({ obs: [{ t: T0 - 5 * H, tx: 'Proposta assinada' }, { t: T0 - 4 * H, tx: 'Tipo de bloqueio: 2 - Bloqueado por TBM desde 03/12/2026' }] }); M.poeLt(NUM(77), BNF2, T0 - 20 * MIN); await W.evoUm(M.env, 77);
-T('caso real de TBM: o C6 diz DESBLOQ BNF mas o banco já avisou TBM → a nuvem NÃO abre desbloqueio por esse status', M.fase(77) !== 'desbloqueio' && M.evos().length === 0, { f: M.fase(77), e: M.evos() });
+T('caso real de TBM: o C6 diz DESBLOQ BNF mas o banco já avisou TBM → a nuvem NÃO abre desbloqueio por esse status (B892: a fase é "tbm" e o agente recebe a tarefa do TBM, 1 vez)', M.fase(77) === 'tbm' && M.evos().length === 1 && /: tbm \(/.test(M.evos()[0]), { f: M.fase(77), e: M.evos() });
+M = mundo({ env: { B892: '0' }, obs: [{ t: T0 - 5 * H, tx: 'Proposta assinada' }, { t: T0 - 4 * H, tx: 'Tipo de bloqueio: 2 - Bloqueado por TBM desde 03/12/2026' }] }); M.poeLt(NUM(77), BNF2, T0 - 20 * MIN); await W.evoUm(M.env, 77);
+T('o mesmo caso com B892 = 0 (como a B844 saiu): não abre desbloqueio e ninguém é chamado', M.fase(77) !== 'desbloqueio' && M.fase(77) !== 'tbm' && M.evos().length === 0, { f: M.fase(77), e: M.evos() });
 M = mundo({ obs: [{ t: T0 - 10 * MIN, tx: 'Proposta Aprovada com Benefício Bloqueado ou Inelegível para Empréstimo.' }] }); await W.evoUm(M.env, 77);
 T('o que já funcionava continua: "Benefício Bloqueado" nas observações → desbloqueio', M.fase(77) === 'desbloqueio' && M.evos().length === 1, { f: M.fase(77), e: M.evos() });
 

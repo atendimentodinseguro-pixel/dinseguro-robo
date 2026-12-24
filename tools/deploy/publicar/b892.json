@@ -1,0 +1,62 @@
+[
+ [
+  "const EVO_NEUTRO714 = ",
+  "/* B892 (engenheiro 24/12; regra da Stefany 24/12 08:51 'Tem que ligar no 135 e perguntar quando dá o prazo'): (A) 'averbadora' não é 'averbado' — o aviso noturno do C6 'Não é possível acionar a averbadora … fora da grade horária' virava fase APROVADO (72 avisos em 31 propostas em 20 dias; 46 viradas falsas): agora é retorno neutro. (B) bloqueio por TBM (troca do banco de recebimento do benefício) não é desbloqueio do cliente: fase 'tbm', tarefa própria para o agente (135 só para saber o prazo), fora da cobrança diária, da régua, da etiqueta 01 R e do aviso de troca parada. Vale o retorno MAIS NOVO que diz o tipo do bloqueio. B892 = 0 desliga tudo. */ let ENV892 = null;   /* ambiente da última entrada (relógio, fila, pedido, evolução, radar): as funções sem 'env' leem a chave B892 por aqui */ const b892On = env => String((((env || ENV892) || {}).B892) || '1') !== '0'; const EVO_APROV892 = /ENTRANTE|DESBLOQ\\W*ENTR|AVERBAD(?!OR)|INTEGRAD|APROVAD|DATAPREV\\W+AUTORIZ/i;   /* a mesma lista da fase 'aprovado', com AVERBAD que não seja AVERBADOR(A) */ const TBM892_RE = /\\bTBM\\b|TRANSFER[EÊ]NCIA\\s+D[EO]\\s+BENEF/i; const TIPOBLOQ892_RE = /TIPO\\s+DE\\s+BLOQUEIO\\s*:/i; function tbm892(R) { try { const L = (R || []).filter(r => r && r.tx).slice().sort((a, b) => (+b.t || 0) - (+a.t || 0)); const r = L.find(x => TBM892_RE.test(String(x.tx)) || TIPOBLOQ892_RE.test(String(x.tx))); return !!(r && TBM892_RE.test(String(r.tx))); } catch (e) { return false; } }   /* o retorno MAIS NOVO que diz o tipo do bloqueio fala em TBM? ('Tipo de bloqueio: 1 - Bloqueado pelo segurado' ou '0 - Sem bloqueio' mais novo → não) */ const EVO_TBM892 = ['tbm', TBM892_RE, 'TBM (troca de banco do benefício): NÃO mandar desbloqueio; orientar a ligar no 135 só para saber quando o bloqueio termina e avisar aqui (regra Bloqueio por TBM, situação 07). A proposta segue aprovada; não afirmar prazo nosso; se o passo a passo já foi mandado, avisar que agora não adianta fazer'];   /* o motivo do agente é cortado em 400 letras (B883): o essencial fica nas primeiras 136 da ação */ function evoTbm892(env, f0, top, R) { try { if (!b892On(env) || !top || !tbm892(R)) return null; if (f0 && f0[0] === 'desbloqueio') return EVO_TBM892; if (!f0) { const tx = c6Tres844(top.tx); if (C6_DESB844.test(tx) && !/ENTR/i.test(tx)) return EVO_TBM892; } return null; } catch (e) { return null; } }   /* fase 'desbloqueio' (ou o 'AG DESBLOQ BNF' do C6) com o banco dizendo TBM → fase 'tbm' */ const soAvb892 = tx => { const s = String(tx || ''); return /AVERBADOR/i.test(s) && !EVO_APROV892.test(s) && !evoFase(s); };   /* retorno que só parecia 'aprovado' por causa da palavra 'averbadora' */ async function tbmMarca892(env, fone, ag) { try { if (!env.DB) return; const f = f13(fone); if (!/^55\\d{11}$/.test(f)) return; await env.DB.prepare('INSERT OR REPLACE INTO kv (k, v, exp) VALUES (?1, ?2, ?3)').bind('tbm892:' + f, String(ag), ag + 7 * 864e5).run(); } catch (e) {} } async function tbmTem892(env, fone) { try { if (!b892On(env) || !env.DB) return false; const r = await env.DB.prepare('SELECT v FROM kv WHERE k = ?1 AND exp > ?2').bind('tbm892:' + f13(fone), Date.now()).first(); return !!(r && r.v); } catch (e) { return false; } }   /* marca por telefone (7 dias) para a régua da fase final não cobrar desbloqueio de TBM */ const EVO_NEUTRO714 = "
+ ],
+ [
+  "for (const f of EVO_FASES) if (f[1].test(s) && !(f[0] === 'aprovado' && /REPROVAD|N[AÃ]O\\s+APROVAD/i.test(s))) return f; return null; };",
+  "for (const f of EVO_FASES) if (f[1].test(s) && !(f[0] === 'aprovado' && (/REPROVAD|N[AÃ]O\\s+APROVAD/i.test(s) || (b892On() && !EVO_APROV892.test(s))))) return f; return null; };   /* B892: 'averbadora' (aviso de fora da grade horária) não é 'averbado' */"
+ ],
+ [
+  "async function evoUm(env, id) { const ag = Date.now();",
+  "async function evoUm(env, id) { ENV892 = env; const ag = Date.now();"
+ ],
+ [
+  "const f = semMarg654(env, top.tx) ? null : (evoFase757(env, top.tx, d) || evoC6Desb844(env, top, d, R, ag));   /* B757 */",
+  "const f0892 = semMarg654(env, top.tx) ? null : (evoFase757(env, top.tx, d) || evoC6Desb844(env, top, d, R, ag));   /* B757 */ const f = evoTbm892(env, f0892, top, R) || f0892;   /* B892: bloqueio por TBM não é desbloqueio do cliente */"
+ ],
+ [
+  "const memo717 = String(env.EVO_NEUTRO_MEMO || '1') !== '0'; const fAnt717 = ant ? ant.split('|')[0] : '';",
+  "const memo717 = String(env.EVO_NEUTRO_MEMO || '1') !== '0'; let fAnt717 = ant ? ant.split('|')[0] : ''; let cura892 = ''; if (!f && fAnt717 === 'aprovado' && b892On(env)) { try { const tA892 = +ant.split('|')[1] || 0; const L892 = R.filter(r => (+r.t || 0) <= tA892); const v892 = L892.find(r => evoFase757(env, r.tx, d) || soAvb892(r.tx)); if (v892 && soAvb892(v892.tx)) { const p892 = L892.find(r => evoFase757(env, r.tx, d)); const a892 = p892 ? evoFase757(env, p892.tx, d) : null; const c892 = ((p892 && (evoTbm892(env, a892, p892, R) || a892)) || [])[0] || 'outra'; if (c892 !== 'aprovado') { cura892 = c892; fAnt717 = c892; } } } catch (e892) {} }   /* B892: a fase 'aprovado' guardada vinha do aviso da averbadora (o retorno com fase mais novo, até a hora guardada, é ele) → vale a fase do retorno anterior ao aviso */"
+ ],
+ [
+  "await kp(kE, chave, 20 * 86400000); if (!f) { if (semMarg654(env, top.tx))",
+  "await kp(kE, chave, 20 * 86400000); if (!f) { if (cura892) { try { await cntMais(env, 'b892_cura'); } catch (e) {} await log(env, 'f2', 'EVOLUÇÃO ' + String(br.proposal_number || id) + ': B892 a fase \"aprovado\" guardada vinha do aviso \"averbadora fora da grade horária\" (não é aprovação) → corrigida para \"' + cura892 + '\", sem chamar o agente'); } else if (b892On(env) && soAvb892(top.tx)) { try { await cntMais(env, 'b892_avb'); } catch (e) {} } if (semMarg654(env, top.tx))"
+ ],
+ [
+  "f9 = await foneAtivo640(env, d, f9);   /* B640 */ if (f[0] === 'aprovado')",
+  "f9 = await foneAtivo640(env, d, f9);   /* B640 */ if (f[0] === 'tbm') { try { await tbmMarca892(env, f9, ag); await cntMais(env, 'b892_tbm'); } catch (e) {} }   /* B892 */ if (f[0] === 'aprovado')"
+ ],
+ [
+  "aprovado: /aprovad/i }[f[0]];",
+  "aprovado: /aprovad/i, tbm: /\\blig[^\\n.!?]{0,40}\\b135\\b|\\b(central|telefone|n[úu]mero)\\s+(do\\s+INSS\\s+)?\\*?135\\b/i }[f[0]];   /* B892: só a ORIENTAÇÃO do 135 conta como já mandada (não um '135' solto, como um valor) */"
+ ],
+ [
+  "function desbWaPode757(env, d9, R9, ag) { if (",
+  "function desbWaPode757(env, d9, R9, ag) { if (b892On(env) && tbm892(R9)) return 'o banco informou bloqueio por TBM (troca do banco de recebimento do benefício): o cliente não resolve desbloqueando — sem cobrança de desbloqueio (B892)'; if ("
+ ],
+ [
+  "if (R.fone && R.fase !== 'anuencia' && await mfrustTem700(env, R.fone)) { await fim('margem frustrada (B700): o cliente não tem margem, não cobrar o desbloqueio'); continue; }",
+  "if (R.fone && R.fase !== 'anuencia' && await mfrustTem700(env, R.fone)) { await fim('margem frustrada (B700): o cliente não tem margem, não cobrar o desbloqueio'); continue; } if (R.fone && R.fase !== 'anuencia' && await tbmTem892(env, R.fone)) { await fimOk('bloqueio por TBM (B892): o cliente não resolve desbloqueando, sem cobrança de desbloqueio'); continue; }"
+ ],
+ [
+  "const f = ob ? b814Fase(ob) : null; if (!f) continue;",
+  "const f = ob ? b814Fase(ob) : null; if (!f) continue; if (f.fase === 'desbloqueio' && b892On(env) && tbm892((ob || []).filter(x => x && x.text && String(x.source || '') === 'API').map(x => ({ t: Date.parse(x.created_at) || 0, tx: String(x.text) })))) { try { await cntMais(env, 'b892_b814'); } catch (e) {} continue; }   /* B892: troca bloqueada por TBM — 'ligar e fazer junto' não resolve */"
+ ],
+ [
+  "async scheduled(ev, env, ctx) { try { await reguaLe(env); } catch (e) {}",
+  "async scheduled(ev, env, ctx) { ENV892 = env; try { await reguaLe(env); } catch (e) {}"
+ ],
+ [
+  "async queue(batch, env, ctx) { await filaConsome(batch, env); },",
+  "async queue(batch, env, ctx) { ENV892 = env; await filaConsome(batch, env); },"
+ ],
+ [
+  "async fetch(req, env, ctx) { try { await reguaLe(env); } catch (e) {}",
+  "async fetch(req, env, ctx) { ENV892 = env; try { await reguaLe(env); } catch (e) {}"
+ ],
+ [
+  "async function anuWaVarre(env) { if (String(env.ANU_WA || '1') === '0'",
+  "async function anuWaVarre(env) { ENV892 = env; if (String(env.ANU_WA || '1') === '0'"
+ ]
+]

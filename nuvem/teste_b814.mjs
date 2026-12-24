@@ -9,9 +9,11 @@ let AGORA = Date.parse('2026-12-23T12:10:00Z'); const horaBR = () => (new Date(A
 const KV = {}; const DB = { prepare: q => ({ bind: (...a) => ({ first: async () => (q.startsWith('SELECT') && KV[a[0]] != null ? { v: KV[a[0]] } : null), run: async () => { if (q.startsWith('INSERT')) KV[a[0]] = a[1]; } }) }) };
 const avisos = [], logs = []; let OBS = {}, LISTA = [];
 const ncReq2 = async (env, m, c) => { if (c.startsWith('/proposals?')) return { data: LISTA, meta: {} }; const mo = /^\/proposals\/(\d+)\/observations$/.exec(c); if (mo) return { data: OBS[mo[1]] || [] }; const mp = /^\/proposals\/(\d+)$/.exec(c); if (mp) return { data: { customer: { phones: [{ area_code: 11, number: '900000000' }] } } }; return {}; };
-const avisaNtfy = async (env, t, d) => { avisos.push([t, d]); return true; }; const log = async (e, k, m) => logs.push(m); const cntMais = async () => {};
+const avisaNtfy = async (env, t, d) => { avisos.push([t, d]); return true; }; const log = async (e, k, m) => logs.push(m); const CNT = {}; const cntMais = async (e, k) => { CNT[k] = (CNT[k] || 0) + 1; };
 const pgMax876 = (env, n) => Math.max(n, 60), corte876 = async () => {};   // B876: o teto de páginas da leitura (testado no teste_b876)
-const R = new Function('rptFer', 'horaBR', 'ncReq2', 'avisaNtfy', 'log', 'cntMais', 'Date', 'pgMax876', 'corte876', bloco + '\n; return { b814Fase, b814Uteis, b814Roda };')(rptFer, horaBR, ncReq2, avisaNtfy, (e, k, m) => log(e, k, m), cntMais, class extends Date { static now() { return AGORA; } }, pgMax876, corte876);
+const tbmSrc = corta('const TBM892_RE =', 'catch (e) { return false; } }');   // B892: TBM892_RE, TIPOBLOQ892_RE e tbm892 (o código real)
+const b892On = env => String((env || {}).B892 || '1') !== '0';
+const R = new Function('rptFer', 'horaBR', 'ncReq2', 'avisaNtfy', 'log', 'cntMais', 'Date', 'pgMax876', 'corte876', 'b892On', tbmSrc + '\n' + bloco + '\n; return { b814Fase, b814Uteis, b814Roda };')(rptFer, horaBR, ncReq2, avisaNtfy, (e, k, m) => log(e, k, m), cntMais, class extends Date { static now() { return AGORA; } }, pgMax876, corte876, b892On);
 const o = (t, tx, src = 'API') => ({ created_at: t, text: tx, source: src });
 // desbloqueio FACTA parado desde 17/12 (o caso real, com textos iguais e dados trocados)
 const desb = [o('2026-12-17T07:40:00-03:00', '264 - PORTABILIDADE AGUARDANDO DESBLOQUEIO'), o('2026-12-17T07:40:00-03:00', '264 - PORTABILIDADE AGUARDANDO DESBLOQUEIO - Benefício bloqueado. Aguardando desbloqueio de benefício.'), o('2026-12-17T07:36:00-03:00', '168 - AGUARDA CADASTRO CIP - TERMO DE PORTABILIDADE ACEITO PELA CTC.'), o('2026-12-17T07:33:00-03:00', '<strong>Alteração</strong>', 'Alteracao')];
@@ -50,4 +52,22 @@ AGORA = Date.parse('2026-12-28T13:00:00Z'); KV.b814_t = '0'; KV.b814_pos = '0'; 
 T('dia útil seguinte: avisa de novo o que continua parado (anuência vencida não é mais LIGAR HOJE)', avisos.length >= 1 && avisos.some(a => a[0].includes('TROCA PARADA')) && !avisos.some(a => a[0].startsWith('📞')));
 T('desligado com B814 = 0', (await R.b814Roda({ DB, B814: '0' })) === 0);
 T('chamada no cron', src.includes('try { await rffRoda(env); } catch (e) {} try { await b814Roda(env); } catch (e) {}'));
+// ───── B892 (24/12): troca bloqueada por TBM não recebe o aviso "ligar e fazer junto" ─────
+{ const TXB = tipo => 'Proposta Aprovada com Benefício Bloqueado ou Inelegível para Empréstimo. Quantidade de empréstimos ativos: 0 Data do bloqueio do benefício: 03/12/2026 Tipo de bloqueio: ' + tipo + ' Número do benefício: 0000000000 Benefício bloqueado para empréstimo: Sim';
+  const c6 = (id, num, nm, cpf) => ({ id, stage: 'in_progress', proposal: { product: { name: 'Port com Refin' }, bank: { name: 'Banco C6' } }, bank_reference: { proposal_number: num }, customer: { name: nm, cpf } });
+  const roda = async (obs, env) => { AGORA = Date.parse('2026-12-28T13:00:00Z'); for (const k of Object.keys(KV)) delete KV[k]; for (const k of Object.keys(CNT)) delete CNT[k]; avisos.length = 0; LISTA = [c6(11, 'T1', 'TEREZA DE TAL', '00000000434')]; OBS = { 11: obs }; return R.b814Roda(Object.assign({ DB }, env || {})); };
+  const parada = tipo => [o('2026-12-22T12:05:00-03:00', 'AGUARDA DESBLOQ BNF'), o('2026-12-22T12:03:00-03:00', TXB(tipo))];
+  let n8 = await roda(parada('1 - Bloqueado pelo segurado'));
+  T('B892: bloqueado pelo segurado (o cliente resolve) → aviso de troca parada como sempre', n8 === 1 && avisos.length === 1 && avisos[0][0].includes('TROCA PARADA (desbloqueio)') && avisos[0][1].includes('C6 nº T1') && !CNT.b892_b814);
+  n8 = await roda(parada('2 - Bloqueado por TBM'));
+  T('B892: bloqueado por TBM → SEM aviso ("ligar e fazer junto" não resolve)', n8 === 0 && avisos.length === 0);
+  T('B892: conta o que ficou de fora', CNT.b892_b814 === 1);
+  n8 = await roda(parada('2 - Bloqueado por TBM'), { B892: '0' });
+  T('B892 = 0 (como era): o aviso sai mesmo com TBM', n8 === 1 && avisos.length === 1 && !CNT.b892_b814);
+  n8 = await roda([o('2026-12-24T07:02:00-03:00', TXB('1 - Bloqueado pelo segurado')), o('2026-12-22T12:05:00-03:00', 'AGUARDA DESBLOQ BNF'), o('2026-12-22T12:03:00-03:00', TXB('2 - Bloqueado por TBM'))]);
+  T('B892: o TBM acabou (o retorno mais novo diz "bloqueado pelo segurado") → volta a avisar', n8 === 1 && avisos.length === 1);
+  n8 = await roda([o('2026-12-22T12:05:00-03:00', '264 - PORTABILIDADE AGUARDANDO DESBLOQUEIO'), o('2026-12-22T12:03:00-03:00', 'Benefício bloqueado devido à transferência de benefício')]);
+  T('B892: outro banco escrevendo "transferência de benefício" → também sem aviso', n8 === 0 && avisos.length === 0 && CNT.b892_b814 === 1);
+  n8 = await roda([o('2026-12-22T12:05:00-03:00', 'AGUARDA DESBLOQ BNF'), o('2026-12-22T12:03:00-03:00', TXB('2 - Bloqueado por TBM'), 'sistema')]);
+  T('B892: só vale o que o BANCO escreveu (observação que não é da API não conta)', n8 === 1 && avisos.length === 1); }
 console.log('B814:', ok, 'ok ·', er, 'erro(s)'); if (er) process.exit(1);
