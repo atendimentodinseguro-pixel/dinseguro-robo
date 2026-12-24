@@ -1,0 +1,10 @@
+[
+[
+"async function falhaGrava(env, cat, linha) {",
+"/* FALHA_ORDEM (engenheiro 19/12, falha 3437 Botmaker 9UM6F3): a linha 'BOTMAKER: ordem ao robô (…) · <texto do pedido>' só é escrita quando o pedido FOI gravado para o robô; a palavra PENDENTE (ou outra do FALHA_RE) vinha do texto que o agente escreveu e virava falha falsa. Agora o FALHA_RE olha só o começo da linha, antes do ' · '. FALHA_ORDEM = 0 desliga */\n/* FALHA_ENC (engenheiro 23/12, falha 3959): 'agente ENCERROU o caso: cliente recusou…' é encerramento certo; a palavra 'recusou' do motivo virava falha e chamava o engenheiro à toa. Caso que JÁ estava encerrado (AG_QUEM) e motivo com outra palavra do FALHA_RE continuam falha. FALHA_ENC = 0 desliga */\nconst falhaTxt = (env, linha) => { const t = String(linha); if (String((env && env.FALHA_ENC) || '1') !== '0' && /^\\S{1,8} agente ENCERROU o caso: /.test(t) && !/JÁ estava encerrado/.test(t)) return t.replace(/\\bcliente recusou/gi, 'cliente disse não'); if (String((env && env.FALHA_ORDEM) || '1') === '0') return t; const i = t.indexOf(' BOTMAKER: ordem ao robô ('); if (i < 0 || i > 8) return t; const j = t.indexOf(' · ', i); return j > 0 ? t.slice(0, j) : t; };\nasync function falhaGrava(env, cat, linha) {"
+],
+[
+"!FALHA_RE.test(String(linha))",
+"!FALHA_RE.test(falhaTxt(env, linha))"
+]
+]
