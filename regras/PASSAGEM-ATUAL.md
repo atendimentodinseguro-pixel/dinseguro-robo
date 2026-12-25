@@ -6,6 +6,18 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 25/12 15:20 — chat principal (conta 1): B900 NO AR (14:52), com o "Sim" da Stefany de 14:43 — a régua da portabilidade não reabre para o agente fala que ele já viu
+
+- **B900** (1d01f4e) "publicado: 4 trecho(s) · tamanho 2474635 → 2475583 · ar igual ao enviado: true · configurações iguais: true". Era o achado 12 da passagem de 24/12 12:40 e o "ENGENHEIRO: a régua está reabrindo, um a um, chamados de mensagens que já têm resposta" das notas do agente. A reserva `hunks-b900.json` saiu.
+- **O que muda:** fala comum do cliente que já tem nota "AGENTE NUVEM" 15 s ou mais depois dela só é marcada como lida (contador `b900_javisto`, 1 linha no `log:f2`). Mesmo critério do B650 (`SEMRESP_JAOLHOU`), com a margem de 15 s porque a nota escrita logo em cima da fala pode ser do assunto anterior.
+- **O que não muda:** fala sem nota do agente depois dela (nota da nuvem e nota apagada não contam), oferta do banco antigo/desistência (B893), COMBINADO, SIM, mensagem nossa encaminhada de volta e mudança de status continuam chamando. Nenhum texto a cliente. `B900 = 0` desliga.
+- **Testes:** `nuvem/teste_b900.mjs` 23·0 (o código sem a B900 erra 12); 14 de 14 defeitos plantados pegos; bateria de 290 arquivos com a saída igual à do código sem a B900 (as mesmas 11 falhas antigas nos dois: aum, b613, b621, b641, b669, b680, b712, b774, clt, f2, f2_hora).
+- **Ensaio com os casos reais de hoje** (código real + conversas reais dos 9 clientes em que o último chamado do agente veio da régua; só leitura): antes 16 chamados repetidos em 9 clientes, agora 1 — o que sobra é uma fala com a nota 10 s depois (na dúvida, chama).
+- **Depois da publicação a régua seguiu normal:** 43 trocas visitadas entre 14:55 e 15:14, nenhuma atrasada, nenhum erro novo.
+- **Falta ver com cliente real:** até 15:14 nenhuma linha acordou com fala já vista. A próxima leva é às 16:05. **Plantão, por favor:** na rodada, olhar `b900_javisto` e as linhas "(B900)" do `log:f2`; o agente não deve mais escrever "chamado repetido (régua da portabilidade…)".
+- **Achado (não mexi):** a régua lê só a 1ª página da conversa do Zap (10 mensagens, contando as notas). Fala que sai da página antes da visita de 2 em 2 h nunca é vista por ela, nem oferta do banco antigo/desistência; quem segura isso é o chamado em tempo real. Visto hoje às 15:01 (três falas das 14:13 já fora da página). O mesmo vale para as marcas que ela procura na conversa (`RPT_MARCA`). Outros pontos da nuvem já leem as páginas anteriores (`f2ConvZapPag`, `docPag816`).
+- FACTA, 3 trocas em "284 - ENVIAR PEDIDO DE ANUÊNCIA" com erro VO/HZ (entrada de 24/12 14:45): uma delas relida às 14:53, nada novo desde 24/12 14:13; segue com a Stefany.
+
 ## 25/12 13:57 — chat da auditoria (conta 1): B927, B928 e B929 NO AR (13:54–13:55), com o "Sim" da Stefany de 13:49
 
 - **B927** (54fba47) "publicado: 8 trecho(s) · tamanho 2460026 → 2464945 · ar igual ao enviado: true · configurações iguais: true" · **B928** (3a416c4) "3 trecho(s) · 2464945 → 2472149 · true · true" · **B929** (de81c78) "5 trecho(s) · 2472149 → 2474635 · true · true".
