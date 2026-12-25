@@ -6,6 +6,15 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 25/12 16:00 — engenheiro da nuvem: B935 NO AR (15:57) — alarme falso da B829 no link refeito · falhas 4182–4199 lidas
+
+- **B935:** "pode desconsiderar o link ANTERIOR" na mensagem que já traz o link novo não é mais desaconselhar (falha 4185, final 2086). "publicado: 1 trecho(s) · 2486240 → 2486799 · ar igual ao enviado: true · configurações iguais: true". Chave `B935 = 0`. teste_b935: 8·0. Ainda não vista com cliente real.
+- **1ª tentativa não entrou** (4bc441c, "trecho 2: aparece 0 vez(es) no ar"): o arquivo levava também a parte do zelador, presa ao `ZEL_OUTRACONV`, que não está no ar.
+- **Esperando o OK da Stefany:** zelador — toque que saiu na OUTRA conversa aberta do cliente vira falha falsa (4183, final 9998). O conserto de 19/12 (`ZEL_OUTRACONV`) nunca foi ao ar. Complemento pronto em `tools/deploy/hunks-b935-zelador.json`; os trechos são sobre o repositório, então para publicar é preciso refazê-los sobre o código do ar, com o `ZEL_OUTRACONV` junto.
+- **Precisa da tela (C6 Autorizador):** das 15:47 às 15:54 o robô falhou em 7 propostas com documento pendente: 980686721, 980686088, 980712373, 980712375, 980730615, 980730707, 980730717. O agente foi chamado em todas e anotou, no caso do final 3088, "aba deslogada ou parada" (não conferido na tela). A 980545844 teve ordem nova às 15:38, sem resultado visto.
+- **Final 8606:** aceitou a renovação do C6; 3 pedidos ao robô sem resultado. Falta o número do contrato (ou fazer pela tela) e a ligação combinada para sábado 26/12 de manhã.
+- **Próximo número livre:** B936 (B934 reservada pelo chat principal).
+
 ## 25/12 15:30 — Claude 1 (relatórios e documentos): B930 e robô 17.95 NO AR (OK da Stefany 15:19)
 
 - **B930** (5e4cc57) "publicado: 12 trecho(s) · 2475583 → 2479090 · ar igual ao enviado: true · configurações iguais: true". Contrato suspenso no INSS aparece na leitura do extrato; a margem frustrada (B700) vale também com o benefício liberado. Contador `b930_livre`. Falta ver com cliente real.
