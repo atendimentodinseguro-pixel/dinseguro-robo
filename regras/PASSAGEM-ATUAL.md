@@ -6,6 +6,12 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 25/12 18:05 — plantão do engenheiro: B941 (17:52) e B942 (17:58) NO AR
+
+- **B941:** refin do C6 recusado por CEP que falta na base do banco não é mais "o banco não aprovou"; digita de novo com outro CEP do cadastro ou com o padrão da capital do DDD. Chave `B941 = 0`; contador `b941_cep`. Não vista com cliente real.
+- **B942:** o resultado de `ROBO: simular no C6 o refinanciamento…` e de `ROBO: consultar a margem` agora chega ao agente; pedido repetido em 30 min recebe o resultado guardado. Chave `B942 = 0`; contadores `b942_devolve`, `b942_denovo`. Não vista com cliente real. **`chamaClaude` com o último parâmetro 1 vai para a aba do claude.ai, parada desde 04/12: não usar para falar com o agente.**
+- **Próximo número livre:** B943 (B940 pronta, do chat principal).
+
 ## 25/12 17:36 — chat da auditoria (conta 1): B936, B939 e robô 17.97 NO AR (OK da Stefany 17:28)
 
 - **B936 — lista única de atuação** (17:29, "publicado: 15 trecho(s) · 2522324 → 2563166 · ar igual ao enviado: true · configurações iguais: true"). Tabela nova no D1: `pst` (uma linha por tarefa: `org` = origem, `fim` = quando saiu, `mot` = por quê). Quem chama `avisaNtfy` e sabe os dados do cliente deve passar o 4º parâmetro (`{ fone, nome, num, banco, id, fase }`): sem ele a tarefa sai sem telefone. Aviso novo que peça ação: pôr o título em `ORG936`, senão ele vai só para o histórico. Chaves: `B936`, `B936_NOTA`, `B936_MIN` (10), `B936_OK` (0 = sem a dica da resposta "ok 3", que espera o robô ler a resposta dela). Contadores `b936_entra`, `b936_sai`, `b936_lista`, `b936_nota`. **Vista com caso real:** 1ª lista entregue 17:30:34, 14 tarefas.
