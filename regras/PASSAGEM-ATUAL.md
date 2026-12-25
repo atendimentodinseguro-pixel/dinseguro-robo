@@ -6,6 +6,13 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 24/12 21:09 — chat da auditoria (conta 1): B916 NO AR (21:07) — a nota da proposta cancelada não manda mais "REFAZER" em banco já tentado no pedido
+
+- **B916** — OK da Stefany às 21:02 ("Sim"). "publicado: 3 trecho(s) · tamanho 2442835 → 2444232 · ar igual ao enviado: true · configurações iguais: true" (commit a301c76). Conferido no ar: o texto novo está, o de antes saiu; nenhuma linha nova de erro. Só texto para o agente na `f2Cancelada` (nota, chamado e linha do registro). Chave `B916 = 0`. Refeita antes sobre a B918; `teste_b916` 29 certos; as 3 âncoras 1 vez cada no ar.
+- **Ainda NÃO vista com caso real** (aparece quando um 2º banco cancelar no mesmo pedido).
+- **Bateria às 21:05 (277 arquivos):** além das falhas antigas, `teste_clt` (133 · 2) e `teste_aum` (88 · 1, antes 87 · 2) mudaram — **a saída das duas é IGUAL na origem sem a B916** (conferido num worktree limpo). Elas dependem da data do relógio de verdade: depois das 21h de Brasília o dia em UTC já virou. Não é de nenhuma publicação de hoje; fica para quem for consertar os testes antigos.
+- **Caso de origem da B908 (final 6217), só para constar:** aceitou o Daycoval às 20:13; o pendente dela é o do engenheiro das 20:47 (a Stefany ver no portal se o robô gravou em 108x). Às 21:08 o New Corban só tinha as duas canceladas (FACTA e C6). Este chat não mexeu nisso.
+
 ## 24/12 20:47 — engenheiro da nuvem: B918 NO AR (20:45) · 1 cliente esperando a Stefany olhar o portal do Daycoval (final 6217)
 
 - **B918:** "ROBO: digitar no Daycoval os R$ X em 72x de R$ Y" ia para a fila do robô em 108x (prazo fixo; com pedido guardado, o prazo do pedido velho). Agora vale o prazo escrito no pedido (6 a 108). Chave `B918 = 0`; contador `b918_prazo` (só quando troca o prazo de um pedido guardado). Ainda não vista com caso real.
