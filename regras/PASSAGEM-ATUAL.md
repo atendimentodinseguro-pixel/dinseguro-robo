@@ -6,6 +6,13 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 25/12 17:15 — chat da auditoria (conta 1): ACHADA A CAUSA DOS DOCUMENTOS DO C6 PRESOS — dois robôs na mesma aba (robô 17.97 + carregador 3.59 prontos, NÃO publicados: esperam o OK da Stefany)
+
+- **Causa, vista ao vivo na aba do C6 (16:58–17:08):** além da cópia baixada (17.96) roda a cópia que o Tampermonkey guardou pelo `@require` em 23/12 (17.86). A trava do 7.07 (`__dinsViaEvalLocal`) só protege a função grande do `dinseguro-core.js`; o vigia das abas (topo do arquivo) e o bloco do C6 (fim do arquivo) ficam fora dela e rodam nas DUAS cópias. Prova: a pilha de chamadas mostra as rotinas do C6 vindas de `eval at rodar` e, ao mesmo tempo, de `userscript.html` (linhas da 17.86), com passos dobrados a 0,3 s um do outro.
+- **O que isso causa:** "abri a proposta 2 vezes em 1 h sem terminar" sem ter aberto (a 17.86 não tem a 17.93); um robô volta para a esteira enquanto o outro abre a proposta → 47 min de silêncio à toa; documento recusado só reaprovado com a foto velha (a 17.86 não tem a 17.95); e o **cancelamento automático (17.89) nunca rodou**: a 17.86 devolve toda ordem em 3 s como "cancelar à mão".
+- **Não mexer em** `dinseguro-core.js` nem `dinseguro.user.js` até publicar (ou avisar aqui). O que está pronto fica em `tools/deploy/robo-1797/` (encaixe e testes).
+- **Versão do robô reservada:** 17.97 · carregador 3.59.
+
 ## 25/12 16:50 — chat da auditoria (conta 1): B936 e B939 RESERVADAS (em teste)
 
 - **B936** — lista única de atuação no WhatsApp da Stefany: mexe em `avisaNtfy`, `av820Varre`, no aviso de análise Corban/LIGAR/troca parada, em `docAvLote698` e no laço do `agRelogio`. Tabela nova no D1: `pst`.
