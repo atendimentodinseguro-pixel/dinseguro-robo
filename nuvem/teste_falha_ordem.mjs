@@ -16,6 +16,12 @@ ok('FALHA_ENC: encerramento por recusa do cliente → não é falha', !grava(E1)
 ok('FALHA_ENC = 0 volta ao antigo', grava(E1, { FALHA_ENC: '0' }));
 ok('caso que JÁ estava encerrado continua falha', grava(E1 + ' · JÁ estava encerrado desde 10:00; último chamado do agente: 10:05 "x"'));
 ok('encerrado com outro problema no motivo continua falha', grava('5571 agente ENCERROU o caso: cliente recusou, mas o link falhou → x'));
+const E2 = '0084 agente ENCERROU o caso: recusou o aumento e a portabilidade depois dos contornos; só quer boleto ou carnê → a nuvem não tinha pedido parado deste cliente';
+ok('B927: motivo que começa em "recusou" → não é falha', !grava(E2));
+ok('B927 = 0 volta ao antigo', grava(E2, { B927: '0' }));
+ok('B927: já estava encerrado continua falha', grava(E2 + ' · JÁ estava encerrado desde 10:00; último chamado do agente: 10:05 "x"'));
+ok('B927: outro problema no motivo continua falha', grava('0084 agente ENCERROU o caso: recusou o aumento, mas o link falhou → x'));
+ok('B927: banco recusou no motivo continua falha', grava('0084 agente ENCERROU o caso: o banco recusou → x'));
 ok('banco recusou continua falha', grava('5571 FACTA recusou a proposta'));
 ok('falhaGrava usa falhaTxt', /!FALHA_RE\.test\(falhaTxt\(env, linha\)\)/.test(s));
 console.log(e ? e + ' errados' : '0 errados'); process.exit(e ? 1 : 0);

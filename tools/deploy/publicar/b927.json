@@ -1,0 +1,6 @@
+[
+ [
+  "return t.replace(/\\bcliente recusou/gi, 'cliente disse não'); if (String((env && env.FALHA_ORDEM)",
+  "return (String((env && env.B927) || '1') !== '0' ? t.replace(/^(\\S{1,8} agente ENCERROU o caso: )recusou\\b/i, '$1disse não') : t).replace(/\\bcliente recusou/gi, 'cliente disse não');   /* B927 (engenheiro da nuvem 25/12, falhas 4164 e 4165): o motivo pode começar direto em 'recusou…', sem a palavra cliente; é o mesmo encerramento certo da FALHA_ENC. B927 = 0 desliga */ if (String((env && env.FALHA_ORDEM)"
+ ]
+]
