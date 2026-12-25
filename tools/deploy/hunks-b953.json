@@ -1,0 +1,46 @@
+[
+ [
+  "async function agSemNada(env, conv, motivo) { try {",
+  "/* B953 (Stefany 25/12/2026 19:33; caso real de 24/12 21:05): a saudação do bot do Zap (\"Olá! Bem-vindo de volta…\") sai sozinha quando o cliente volta; não é resposta nossa. B953 = 0 volta ao de antes */ const SAUD953 = /bem[- ]?vind[oa]s?\\s+de\\s+volta/i, saud953 = (env, m) => String((env && env.B953) || '1') !== '0' && !!m && m.autor === 'bot' && SAUD953.test(f2TxtMsg(m)) && !f2TxtMsg(m).includes(MARCA), figu953 = (env, m) => String((env && env.B953) || '1') !== '0' && !!m && (/sticker/i.test(String((m.mensagem || {}).type || '')) || /^\\s*https?:\\/\\/\\S+\\.webp\\s*$/i.test(f2TxtMsg(m))); async function agSemNada(env, conv, motivo) { try {"
+ ],
+ [
+  "const real = m => m.autor !== 'usuario' && m.autor !== 'system' && ((m.autor === 'comentario'",
+  "const real = m => !saud953(env, m) && m.autor !== 'usuario' && m.autor !== 'system' && ((m.autor === 'comentario'"
+ ],
+ [
+  "if (ms.some(m => T(m) > tU && real(m))) return 'já respondido depois da última mensagem do cliente';",
+  "if (ms.some(m => T(m) > tU && real(m))) return 'já respondido depois da última mensagem do cliente'; if (ms.some(m => T(m) > tU && saud953(env, m))) { try { await cntMais(env, 'b953_salvou'); } catch (e) {} }"
+ ],
+ [
+  "(m.autor === 'comentario' || (!['usuario', 'system', 'comentario'].includes(m.autor) && !f2TxtMsg(m).includes(MARCA))));\n      let ninguemEspera",
+  "(m.autor === 'comentario' || (!['usuario', 'system', 'comentario'].includes(m.autor) && !saud953(env, m) && !f2TxtMsg(m).includes(MARCA))));\n      let ninguemEspera"
+ ],
+ [
+  "const tN8 = Math.max(0, ...ms8.filter(m => !['usuario', 'system', 'comentario'].includes(m.autor) && !f2TxtMsg(m)",
+  "const tN8 = Math.max(0, ...ms8.filter(m => !['usuario', 'system', 'comentario'].includes(m.autor) && !saud953(env, m) && !f2TxtMsg(m)"
+ ],
+ [
+  "const tN7 = Math.max(0, ...ms7.filter(m => !['usuario', 'system', 'comentario'].includes(m.autor) && !f2TxtMsg(m)",
+  "const tN7 = Math.max(0, ...ms7.filter(m => !['usuario', 'system', 'comentario'].includes(m.autor) && !saud953(env, m) && !f2TxtMsg(m)"
+ ],
+ [
+  "const us = ms.filter(m => m.autor === 'usuario'); const nos = ms.filter(m => !['usuario', 'system', 'comentario'].includes(m.autor));\n      const tU = us.length",
+  "const us = ms.filter(m => m.autor === 'usuario'); const nos = ms.filter(m => !['usuario', 'system', 'comentario'].includes(m.autor) && !saud953(env, m));   /* B953 */\n      const tU = us.length"
+ ],
+ [
+  "const ack9 = ag - tU >= 2 * 3600000 && /^",
+  "const ack9 = ag - tU >= 2 * 3600000 && figu953(env, us[us.length - 1]) || ag - tU >= 2 * 3600000 && /^"
+ ],
+ [
+  "&& tNotaAg < tU && !et.includes(ZEL_ET.sair) && !et.includes(ZEL_ET.sair2) && !(String((us[us.length - 1].mensagem || {}).type",
+  "&& tNotaAg < tU && !et.includes(ZEL_ET.sair) && !et.includes(ZEL_ET.sair2) && !figu953(env, us[us.length - 1]) && !(String((us[us.length - 1].mensagem || {}).type"
+ ],
+ [
+  "      const ms = (g.j.messages || []).filter(m => m && !m.isRemoved && !['system', 'comentario'].includes(m.autor)).sort((a, b) => T(a) - T(b));\n      const u = ms[ms.length - 1];",
+  "      const ms = (g.j.messages || []).filter(m => m && !m.isRemoved && !['system', 'comentario'].includes(m.autor) && !saud953(env, m)).sort((a, b) => T(a) - T(b));   /* B953 */\n      const u = ms[ms.length - 1];"
+ ],
+ [
+  "filter(m => m && !m.isRemoved && !['usuario', 'comentario', 'system'].includes(m.autor)).map(m => Date.parse(m.createdAt) || 0)); return nos > +x.t1 + 30000 ? 'já respondemos' : ''; }",
+  "filter(m => m && !m.isRemoved && !['usuario', 'comentario', 'system'].includes(m.autor) && !saud953(env, m)).map(m => Date.parse(m.createdAt) || 0)); return nos > +x.t1 + 30000 ? 'já respondemos' : ''; }"
+ ]
+]

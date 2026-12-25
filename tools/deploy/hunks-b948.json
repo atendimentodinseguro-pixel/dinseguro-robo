@@ -1,0 +1,38 @@
+[
+ [
+  "function portCorpo(D, banco, L, X, idem) {",
+  "/* B948 (25/12/2026, Stefany 19:33 'mandar para mim resolver coisa de dígito, verificador obrigatório… já deveria estar sendo resolvido'; trocas de 23/12 e 25/12 paradas em 'O conteúdo do campo Dv: é de preenchimento obrigatório'): o C6 exige o dígito da AGÊNCIA quando a conta é do BRB (070), a agência do BRB não tem dígito e a nuvem nunca mandava o campo (agency_digit). Agora vai 0 no BRB, desde a 1ª vez, na troca, na renovação e no empréstimo novo do C6. Outro banco com a mesma resposta → a nuvem repete a troca uma vez com o 0 (simula de novo: a oferta é de uso único). Troca parada nesse erro há menos de 36 h e sem proposta gravada → refaz uma vez. B948 = 0 desliga */\nconst b948On = env => String((env && env.B948) || '1') !== '0', DV948 = /\\bcampo\\s+Dv\\b/i;\nconst dvPrecisa948 = c => !!c && !String(c.agency_digit || '').trim() && /^0*70$/.test(String(c.bank_code || '').replace(/\\D/g, ''));\nconst dvAg948 = (c, forca) => c && !String(c.agency_digit || '').trim() && (forca || dvPrecisa948(c)) ? Object.assign({}, c, { agency_digit: '0' }) : c;\nconst dvPoe948 = (env, c) => { if (b948On(env) && dvPrecisa948(c)) c.agency_digit = '0'; return c; };\n/* a troca que só parou no campo Dv volta para a fila, uma vez, com o dígito 0; 1 = voltou */\nfunction dvRefaz948(job, ag) { if (!job || job.dvAg948 || job.estado !== 'erro' || !Array.isArray(job.ops) || !job.ops.length || !job.ops.every(o => o && o.erro && !(o.propostas || []).length && !o.pendente) || !job.ops.some(o => /C6/i.test(String(o.banco || '')) && DV948.test(String(o.erro)))) return 0; job.dvAg948 = 1; job.estado = 'extrato'; job.extratoOk = 1; job.soExtrato = 0; job.tExtrato = ag; job.ops = []; delete job.erro; return 1; }\nasync function dvVolta948(env) { if (!b948On(env) || !env.DB) return 0; const ag = Date.now(); const r = await env.DB.prepare(\"SELECT k, v FROM kv WHERE k LIKE 'portjob:%' AND (exp = 0 OR exp > ?1) AND v LIKE '%campo Dv%' AND json_extract(v, '$.estado') = 'erro' AND json_extract(v, '$.dvAg948') IS NULL LIMIT 3\").bind(ag).all(); let n = 0; for (const x of (r && r.results) || []) { let j = null; try { j = JSON.parse(x.v); } catch (e) { continue; } if (ag - (+j.tDig || 0) > 36 * 3600000 || !dvRefaz948(j, ag)) continue; const w = await env.DB.prepare('UPDATE kv SET v = ?2, exp = ?3 WHERE k = ?1 AND v = ?4').bind(x.k, JSON.stringify(j).slice(0, 60000), ag + 3 * 864e5, x.v).run(); if (!(w && w.meta && +w.meta.changes)) continue; n++; try { await cntMais(env, 'b948_refaz'); } catch (e) {} try { await log(env, 'f2', String(j.foneP || j.fone || '').slice(-4) + ' B948: a troca tinha parado no campo Dv do C6 → refaço com o dígito da agência = 0'); } catch (e) {} } return n; }\nfunction portCorpo(D, banco, L, X, idem) {"
+ ],
+ [
+  "benefit: { species: String(X.esp), state: end.state }, address: end, phone, bank_account: X.conta } };",
+  "benefit: { species: String(X.esp), state: end.state }, address: end, phone, bank_account: D.dvAg ? D.dvAg(X.conta, X.dvAg948) : X.conta } };   /* B948 */"
+ ],
+ [
+  "(job && job.refaz && X.conta ? '-r' + String(X.conta.bank_code) + String(X.conta.account_number || '').slice(-4) : '');",
+  "(job && job.refaz && X.conta ? '-r' + String(X.conta.bank_code) + String(X.conta.account_number || '').slice(-4) : '') + (banco === 'C6' && D.dvAg && (D.dvAg(X.conta, X.dvAg948) || {}).agency_digit ? '-d0' : '');   /* B948: chave própria, senão volta a resposta do envio que falhou */"
+ ],
+ [
+  "const X = portDadosCli(D, R, job.fone); if (X.erro) {",
+  "const X = portDadosCli(D, R, job.fone); X.dvAg948 = job.dvAg948 ? 1 : 0; if (X.erro) {"
+ ],
+ [
+  "if (job.estado === 'erro') job.erro = job.ops.map(o => o.banco + ': ' + o.erro).join(' | ').slice(0, 300); job.tDig = D.agora(); return job; }",
+  "if (job.estado === 'erro') job.erro = job.ops.map(o => o.banco + ': ' + o.erro).join(' | ').slice(0, 300); job.tDig = D.agora(); if (D.dvAg && dvRefaz948(job, D.agora())) { try { await D.log('PORT …' + String(job.cpf).slice(-4) + ': B948 o C6 pediu o dígito da agência → repete no próximo minuto com o 0'); } catch (e) {} if (D.conta948) { try { await D.conta948('b948_refaz'); } catch (e) {} } } return job; }"
+ ],
+ [
+  "    log: l => log(env, 'port', l), avisa: (t, x) => avisaNtfy(env, t, x),",
+  "    dvAg: b948On(env) ? dvAg948 : null, conta948: k => cntMais(env, k), log: l => log(env, 'port', l), avisa: (t, x) => avisaNtfy(env, t, x),"
+ ],
+ [
+  "account_digit: U.dv };\n  const corpo = { bank_username: F2_LOGINS.c6, idempotency_key: 'dins-refc6-' + cpf",
+  "account_digit: U.dv }; dvPoe948(env, conta);   /* B948 */\n  const corpo = { bank_username: F2_LOGINS.c6, idempotency_key: 'dins-refc6-' + cpf"
+ ],
+ [
+  "const conta = { account_type: U.tipo, bank_code: bc, agency_number: ag, account_number: String(ct).replace(/^0+(?=\\d)/, ''), account_digit: dv };",
+  "const conta = { account_type: U.tipo, bank_code: bc, agency_number: ag, account_number: String(ct).replace(/^0+(?=\\d)/, ''), account_digit: dv }; if (c6) dvPoe948(env, conta);   /* B948 */"
+ ],
+ [
+  "  { const D = portDeps(env); if (D.digita !== false) { const rs = String(env.PORT_FILA_SQL",
+  "  try { n += await dvVolta948(env); } catch (e) {}   /* B948 */\n  { const D = portDeps(env); if (D.digita !== false) { const rs = String(env.PORT_FILA_SQL"
+ ]
+]

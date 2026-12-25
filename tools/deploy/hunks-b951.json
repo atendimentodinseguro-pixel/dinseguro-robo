@@ -1,0 +1,14 @@
+[
+ [
+  "async function trocaMorta(env, cpf, pj, cs) {",
+  "/* B951 (Stefany 25/12/2026 15:23 'Já tem que refazer nem precisa perguntar refaz e manda o link'; caso real de 23 a 25/12): 'cancelada por solicitação do cliente durante o aceite da proposta' = o cliente tocou em recusar na tela do link; não é reprovação do C6. A nuvem marcava a troca como fora do C6 e todo pedido novo voltava 'nenhum banco deu oferta'. Agora refaz com o C6, e o pedido antigo com a marca errada perde a marca. B951 = 0 desliga */\nconst b951On = env => String((env && env.B951) || '1') !== '0', RECUSOU951 = /SOLICITA[CÇ][AÃ]O\\s+DO\\s+CLIENTE\\s+(?:DURANTE|NO|NA)\\s+(?:O\\s+|A\\s+)?(?:ACEITE|TELA)|CLIENTE\\s+RECUSOU\\s+(?:NO|O|NA|DURANTE)\\s/i;\n/* o pedido parado fora do C6: as propostas que ele refazia foram recusadas pelo cliente? 1 = tirei a marca */\nasync function volta951(env, cpf, pj) { try { if (!b951On(env) || !pj || !+pj.foraC6 || !/^(erro|sem_previa|cancelado|recusou|sem_link)$/.test(String(pj.estado || ''))) return 0; const ns = [...new Set([].concat(pj.refazDe || [], ...(pj.ops || []).filter(o => o && /C6/i.test(String(o.banco || ''))).map(o => o.propostas || [])).map(String).filter(Boolean))]; if (!ns.length) return 0; const ler = ncLeEspera(env), j = await ler('/proposals?search=' + String(cpf).replace(/^0+/, '') + '&search_type=cpf&per_page=100'); const L = ((j && j.data) || []).filter(x => ns.includes(String((x.bank_reference || {}).proposal_number || ''))); if (!L.length) return 0;\n  let sim = 0; for (const x of L) { const o = await ler('/proposals/' + x.id + '/observations?per_page=15'); if (RECUSOU951.test(((o && o.data) || []).map(y => String((y && y.text) || '')).join(' | '))) sim++; } if (!sim) return 0; delete pj.foraC6; delete pj.erro; pj.semC6 = 0; delete pj.r799; await portDeps(env).jobPoe(pj); try { await cntMais(env, 'b951_volta'); } catch (e) {} await log(env, 'f2', String(pj.foneP || pj.fone || '').slice(-4) + ' B951: quem recusou foi o cliente, na tela do link (' + ns.join('/') + '), não o C6 → o C6 volta a valer para esta troca'); return 1; } catch (e) { return 0; } }\nasync function trocaMorta(env, cpf, pj, cs) {"
+ ],
+ [
+  "    if (mn.every(o => /C6/i.test(String(o.banco || '')))) return { r: 'morta', por: 'reprovada pelo C6', viv, foraC6: 1, ns };",
+  "    if (b951On(env) && RECUSOU951.test(tx) && mn.every(o => /C6/i.test(String(o.banco || '')))) { try { await cntMais(env, 'b951_volta'); } catch (e) {} return { r: 'morta', por: 'recusada pelo cliente na tela do link', viv, foraC6: 0, ns }; }   /* B951 */\n    if (mn.every(o => /C6/i.test(String(o.banco || '')))) return { r: 'morta', por: 'reprovada pelo C6', viv, foraC6: 1, ns };"
+ ],
+ [
+  "const est = String((pj && pj.estado) || ''); const cs = pts.map(y => String(y.contrato));",
+  "if (pj && +pj.foraC6) await volta951(env, cpf, pj);   /* B951 */ const est = String((pj && pj.estado) || ''); const cs = pts.map(y => String(y.contrato));"
+ ]
+]
