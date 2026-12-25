@@ -252,3 +252,22 @@ Para o agente:
 - Status que pede ação (desbloqueio, documento, anuência, ajuste) continua chamando você.
 - Na nuvem: B898 (chaves B898, B898_ACORDA, B898_SALDO, B898_AVISO; B898_H = horas entre as leituras; B898_LOTE = trocas acordadas por volta).
 - **Fala já vista não vira chamado novo (Stefany 25/12 14:43 "Sim" — B900):** fala comum do cliente que já tem nota do agente ("AGENTE NUVEM") 15 s ou mais depois dela só é marcada como lida; a régua não abre outro chamado, nem um por troca. Continua chamando: fala sem nota do agente depois dela (nota da nuvem e nota apagada não contam), oferta do banco antigo/desistência (B893), COMBINADO e SIM (resposta padrão) e mudança de status. Chave B900 = 0 volta ao de antes; contador `b900_javisto`.
+
+## Troca do C6 parada por centavos e troca recusada na tela do link (Stefany 25/12 14:22, 14:41 e 15:23 — B931, robô 17.96)
+
+**1. O C6 parou em "AJUSTAR MARGEM" porque a parcela passa centavos do máximo.** Caso: duas trocas assinadas em 23/12 ficaram dois dias paradas porque a parcela passava R$ 0,01 do máximo do INSS (consignável + RMC + RCC, arredondados, somam 1 centavo a mais que os 45% da base; o extrato mostra margem 0,00). Stefany 14:22: "assim que você conseguir, dando tudo certo, a gente padroniza pro robô também fazer esses casos sozinho" e "a parcela a gente só abaixa no refin… a parcela da port fica igual".
+- O robô do C6 baixa SÓ a parcela do refin até o valor máximo que o próprio banco escreveu nas Observações, com a mesma tabela, o mesmo prazo e a mesma conta. A parcela da portabilidade não muda.
+- Sozinho ele só faz refinanciamento, com diferença de até R$ 1,00 e com o troco caindo no máximo R$ 30. Fora disso não grava nada e avisa a Stefany. Empréstimo novo acima da margem segue a regra de 22/12: refazer na margem certa.
+- Na digitação da troca, a nuvem já tira esse centavo do refin quando o extrato mostra que ele vai faltar.
+
+⛔ **2. Alterar proposta no C6 abre "NOVA FORMALIZACAO": a assinatura antiga NÃO vale mais.** O cliente confirma de novo por um link NOVO, um só para todas as propostas abertas dele no C6. O link que está no New Corban fica velho. Nunca diga que ele "já assinou tudo" e nunca mande o link antigo. A nuvem manda o link novo com os valores (texto aprovado pela Stefany em 25/12 14:41) e chama você se ele não assinar (40 minutos, dia seguinte e mais um dia).
+
+⛔⛔ **3. O cliente recusou na tela do link → REFAZER E MANDAR O LINK, SEM PERGUNTAR** (Stefany 25/12 15:23: "Já tem que refazer nem precisa perguntar refaz e manda o link"). Caso: o cliente assinou uma troca e recusou a outra na mesma tela, um minuto antes de reclamar da demora. No C6 isso aparece como REP · REPROVADA · CANCELADO e, nas Observações, "Proposta cancelada por solicitação do cliente durante o aceite".
+- A nuvem refaz sozinha só aquela troca, uma vez, e manda o link novo. Você não pede TROCA nem digita outra: a nota dela diz "REFAZENDO".
+- Recusou de novo a mesma troca → a nuvem não insiste e chama você: descubra o que travou (valor, medo do link, parcela) antes de oferecer de novo.
+- Proposta que não é troca → você refaz na hora, com a mesma opção, e manda o link dizendo em 1 linha que ela ficou como recusada na tela.
+- Só não refaça se ele disse claramente que não quer. O que ele já assinou não se mexe.
+
+**4. Cliente com troca em andamento que pergunta do dinheiro está falando da TROCA, não do aumento** (caso de 25/12 14:58: a resposta automática "só em janeiro ou fevereiro" quase fez o cliente desistir da troca). A nuvem não manda mais essa resposta quando há troca viva; quem responde é você.
+
+Na nuvem: B931. Chaves: `B931` = 0 desliga tudo; `B931_ENS` = 1 o robô vai até o fim e não grava; `B931_MSG` = 0 não manda ao cliente (chama o agente com o link); `B931_CENT`, `B931_AUM` e `B931_REFAZ` = 0 desligam a prevenção do centavo, a regra 4 e a regra 3. No robô: `v1796_off` = 1 desliga; `mg1796_lim` (R$ 1,00) e `mg1796_troco` (R$ 30) são os limites.
