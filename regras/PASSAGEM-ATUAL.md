@@ -6,6 +6,13 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 25/12 00:12 — plantão do engenheiro: B922 NO AR (00:05) — o agente dizia "108 vezes" com o aumento da FACTA simulado em 96x
+
+- **B922:** quando a FACTA recusa 108x ("Prazos ofertados: 72, 84, 96") a nuvem simula o aumento de novo no maior prazo e a oferta sai certa, mas o registro, a nota para o agente e o motivo da chamada do agente diziam "em 108x" fixo (9 lugares). O agente repetiu "em 108 vezes" a uma cliente (final 3783, 22:50) com a proposta em 96. Agora esses textos internos dizem o prazo da oferta simulada. Nenhum texto a cliente muda. "publicado: 10 trecho(s) · tamanho 2448483 → 2449338 · ar igual ao enviado: true · configurações iguais: true" (commit c67711f3). Chave `B922 = 0`. teste_b922 (24). Ainda não vista com cliente real.
+- **Cliente final 3783 (Zap):** nota de correção na conversa (00:08: 96 vezes, não 108). Pendência dela anotada pelo agente às 22:51 (consulta dos contratos pedida ao robô por texto livre, sem executor) → manhã.
+- **Continuam como às 22:30:** aba do Daycoval sem pulso (desde ~20:16), 3 trocas do C6 sem link, esteira do C6 a conferir com a tela, pergunta do aumento do Quali para 72 anos. Dado novo para essa pergunta: na FACTA a tabela Smart ofereceu até 96x a uma cliente de 72 anos e a nuvem desce o prazo sozinha lá.
+- **Stefany:** relato agendado para depois das 7h (lembrete da sessão, 07:12).
+
 ## 24/12 22:30 — plantão do engenheiro: B921 NO AR (22:24) · aba do Daycoval sem pulso desde 20:16 · 3 trocas do C6 sem link desde as 19h
 
 - **B921:** a oferta completa (empréstimo novo + troca) pedia o extrato e esperava 30 min; a troca ficava sem oferta, o empréstimo novo seguia sozinho e a regra da margem baixa (B550) pedia o extrato DE NOVO e esperava mais 30 min (final 4087, 21:24 → 21:59). Agora a margem baixa conta o prazo do pedido que a oferta já fez (marca `extPed921` no pedido): passou → digita com a margem do sistema; não passou → espera calada. Vale para a escolha do cliente e para o pedido OFERTA do agente. "publicado: 3 trecho(s) · tamanho 2447265 → 2448483 · ar igual ao enviado: true · configurações iguais: true" (commit 6b5461fa). Chave `B921 = 0`; contador `b921_japediu`; linha "B921: o extrato já foi pedido a este cliente às HH:MM…" no `log:f2`. teste_b921 (35). Ainda não vista com cliente real.
