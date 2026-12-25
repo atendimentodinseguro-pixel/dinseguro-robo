@@ -1,0 +1,6 @@
+[
+ [
+  "const vistos = new Set(); let tot = 0; for (const o of porId.values()) { if (!o || o.fim || String(o.fone || '') !== String(R.fone)",
+  "const vistos = new Set(); let tot = 0; const l938 = String(env.B938 || '1') !== '0'; let E938 = null; if (l938) { try { E938 = await c6Le(env); } catch (e) {} } for (const o of porId.values()) { if (l938 && o && o !== R && o.c6 && !o.pago && ((+o.e818 || 0) > 0 || (o.num && rep818(((E938 && E938.p) || {})[String(o.num)])))) { try { await cntMais(env, 'b938_fora'); } catch (e) {} continue; }   /* B938 (engenheiro 25/12, final 6185): troca reprovada na esteira do C6 não entra no valor dito ao cliente. B938 = 0 desliga */ if (!o || o.fim || String(o.fone || '') !== String(R.fone)"
+ ]
+]
