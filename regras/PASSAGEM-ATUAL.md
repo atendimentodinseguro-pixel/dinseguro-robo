@@ -6,6 +6,12 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 25/12 10:45 — engenheiro da nuvem: falhas 4146–4152 lidas, nada publicado
+
+- **Pergunta à Stefany (falta regra):** cliente que já mostrou o benefício liberado (print/extrato), mas o banco ainda diz bloqueado → o radar do desbloqueio (B669/B693) para de cobrar? Hoje ele cobra todo dia (caso final 1683). Sem o sim dela, não mexer.
+- **Precisa da tela:** (1) documento do C6 dos finais 3088 e 0764 (na do 0764, ver se entrou print no lugar do RG); (2) final 1683: ver na fila do WhatsApp Web a cobrança de desbloqueio das 09:31 e, se ainda estiver lá, tirar.
+- **Próximo número livre:** B927.
+
 ## 25/12 10:25 — plantão do engenheiro: B926 NO AR (10:18) — pedido AUMENTO do agente era digitado depois de o cliente pedir para cancelar (etiqueta 00 K)
 
 - **B926:** o agente escreveu `PEDIDO À NUVEM: AUMENTO` (09:53:00), o cliente pediu para cancelar (09:53:37), o agente pôs a 00 K (09:54:03) e a nuvem leu o pedido de antes às 09:54:43 e digitou o aumento (final 2746; as mensagens ficaram barradas pela B773, o link não saiu). Agora o pedido AUMENTO do agente lê a etiqueta na hora: com a 00 K a nuvem NÃO digita e devolve o pedido ("tire a 00 K e escreva o pedido AUMENTO de novo"). E quando o link do aumento é barrado pela 00 K, o chamado do agente diz que foi a etiqueta (antes: "janela fechada ou erro de envio"). "publicado: 3 trecho(s) · tamanho 2457548 → 2460026 · ar igual ao enviado: true · configurações iguais: true" (commit 5dd17669). Chaves `B926 = 0` e `B926_MOT = 0`; contadores `b926_k`, `b926_mot`. teste_b926 (33). Nenhum texto a cliente. **Ainda NÃO vista com cliente real.**
