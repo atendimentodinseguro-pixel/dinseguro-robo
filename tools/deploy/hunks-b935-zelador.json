@@ -1,9 +1,5 @@
 [
  [
-  "function b829Fp(env, tx, nota) { if (String(env.B829_FP || '1') === '0') return tx; let n = b829N(tx);",
-  "function b829Fp(env, tx, nota) { if (String(env.B829_FP || '1') === '0') return tx; let n = b829N(tx); if (!nota && String(env.B935 || '1') !== '0' && (String(tx || '').match(/https?:\\/\\/\\S+/g) || []).some(u => !/youtu|gov\\.br|wa\\.me|whatsapp/i.test(u)) && /\\bpode desconsiderar (o|esse|este|aquele) link (anterior|antigo|velho|de antes)\\b/.test(n)) tx = n = n.replace(/\\bpode desconsiderar (o|esse|este|aquele) link (anterior|antigo|velho|de antes)\\b/g, ' ');   /* B935 (engenheiro 25/12, falha 4185): link refeito — a mesma mensagem traz o link NOVO e manda desconsiderar o ANTERIOR (regra de 22/12 13:14). O resto do texto continua lido. B935 = 0 desliga */\n"
- ],
- [
   "viu2 = String(c2._id); } } catch (e) {} }   /* ZEL_OUTRACONV",
   "viu2 = String(c2._id); } if (!viu2 && String(env.B935 || '1') !== '0') viu2 = await zelOutra935(env, r.fone, String(c._id), ag); } catch (e) {} }   /* ZEL_OUTRACONV"
  ],
