@@ -6,6 +6,14 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 25/12 16:18 — plantão do engenheiro: B937 NO AR (16:14) — o mesmo link da troca saía 2 vezes
+
+- **B937** (9dc922a9) "publicado: 1 trecho(s) · 2516930 → 2518071 · ar igual ao enviado: true · configurações iguais: true". Cliente que já tinha feito troca e fez outra dias depois recebia o link pela troca e de novo pela AG_LINK (3 clientes em 24 e 25/12, o último final 6185). Agora a AG_LINK reconhece a proposta pelo número. Chave `B937 = 0`; contador `b937_segurou`. Nenhum texto novo a cliente. Ainda não vista com cliente real.
+- **Robô 17.95 (documento recusado do C6) visto com cliente real:** 2 de 3 documentos trocados foram aceitos (esteira CONCLUÍDO), 1 voltou a pedir. **Para o chat com a tela do C6:** 7 propostas deram "abri 2 vezes em 1 h sem terminar" entre 15:59 e 16:08, com as abas recarregando para a 17.96 no meio; olhar `dinsC6DocEstado()`.
+- **C6 não grava conta do BRB** ("campo Dv obrigatório", 2 clientes em 2; não é conta sem dígito): falta saber com o C6 ou o New Corban como a conta tem de ir. Final 9750 com nota interna.
+- **Precisa de pessoa:** aba do New Corban do robô na tela de login (1 clique em Entrar).
+- **Próximo número livre:** B938 (B934 e B936 reservadas).
+
 ## 25/12 16:05 — chat da auditoria (conta 1): ROBÔ 17.96 + B931 NO AR (OK da Stefany 16:02) — troca do C6 parada por centavos, nova formalização e troca recusada na tela do link
 
 - **Origem:** duas trocas assinadas paradas dois dias em AJUSTAR MARGEM por R$ 0,01 (Stefany 14:22: "a gente padroniza pro robô também fazer esses casos sozinho" · "a parcela a gente só abaixa no refin… a parcela da port fica igual") e o mesmo cliente recusando uma das duas na tela do link (Stefany 15:23: "Já tem que refazer nem precisa perguntar refaz e manda o link"). As duas foram ajustadas à mão no Autorizador às 14:31 e 14:36; a recusada foi refeita pela nuvem às 15:40 (pedido gravado no `portjob` com o "Sim" dela de 15:37, `margNeg` 0,01 → refin 1 centavo menor, port igual). É a primeira vez que a digitação do C6 com o refin menor que a port foi vista com cliente real: entrou.
