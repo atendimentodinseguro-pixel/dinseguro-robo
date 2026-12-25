@@ -1,0 +1,22 @@
+[
+ [
+  "function fcEscolhe(todos) { const ativos = todos.filter(b => !b.situacao || b.situacao === 'ATIVO'); const melhor =",
+  "/* B939 DOIS BENEFÍCIOS DO MESMO CÓDIGO (Stefany 24/11, cobrada em 25/12/2026 16:34 \"quando tem 2 benefícios do mesmo código, qual que ele deve levar em consideração?\"): entre os ATIVOS da mesma espécie vale só um — com margem, o de DDB mais recente (sem data ou igual: o número maior). Códigos diferentes continuam indo os dois. Devolve os mais antigos, que ficam de fora. B939 = 0 desliga */\nlet ENV939 = null;\nfunction antigos939(todos) { if (String((ENV939 && ENV939.B939) || '1') === '0') return []; const G = {}; for (const b of todos || []) { const e = String((b && b.especie) || '').replace(/\\D/g, '').padStart(2, '0'); if (!b || (b.situacao && b.situacao !== 'ATIVO') || !/^[1-9]\\d$|^0[1-9]$/.test(e)) continue; (G[e] = G[e] || []).push(b); }\n  const d = b => { const q = String(b.ddb || '').match(/(\\d{2})\\/(\\d{2})\\/(\\d{4})/); return q && +q[3] > 1970 ? Date.UTC(+q[3], +q[2] - 1, +q[1]) : 0; }, n = b => +String(b.beneficio || '').replace(/\\D/g, '') || 0, novo = (a, b) => d(b) - d(a) || n(b) - n(a), fora = [];\n  for (const L of Object.values(G)) { if (L.length < 2) continue; const com = L.filter(b => +b.margem >= 25), fica = (com.length ? com : L).slice().sort(novo)[0]; fora.push(...L.filter(b => b !== fica)); } return fora; }\nfunction fcEscolhe(todos) { const antigos = typeof antigos939 === 'function' ? antigos939(todos) : [], ativos = todos.filter(b => (!b.situacao || b.situacao === 'ATIVO') && !antigos.includes(b)); if (antigos.length && ENV939) cntMais(ENV939, 'b939_antigo').catch(() => {}); /* B939 */ const melhor ="
+ ],
+ [
+  "outros: todos.filter(x => x !== melhor).map(x => ({ beneficio: x.beneficio, especie: x.especie, situacao: x.situacao, margem: x.margem, ddb: x.ddb, renda: x.valorBeneficio })), outrosF: todos.filter(x => x !== melhor).map(",
+  "outros: todos.filter(x => x !== melhor && !antigos.includes(x)).map(x => ({ beneficio: x.beneficio, especie: x.especie, situacao: x.situacao, margem: x.margem, ddb: x.ddb, renda: x.valorBeneficio })), antigos939: antigos.map(x => ({ beneficio: x.beneficio, especie: x.especie, situacao: x.situacao, margem: x.margem, ddb: x.ddb })), outrosF: todos.filter(x => x !== melhor && !antigos.includes(x)).map("
+ ],
+ [
+  "async function fcPost(env, corpo) { for (let i = 0; i < 2; i++) {",
+  "async function fcPost(env, corpo) { ENV939 = env; for (let i = 0; i < 2; i++) {"
+ ],
+ [
+  "const o = (f.outros || []).find(q => q && nb1687(q.beneficio) === b); if (o) {",
+  "const o = (f.outros || []).concat(f.antigos939 || []).find(q => q && nb1687(q.beneficio) === b); if (o) {"
+ ],
+ [
+  "+ (f.bloqueado ? ' · bloqueado: ' + f.bloqueado : '') + '. Responder o cliente AGORA pela regra: margem",
+  "+ (f.bloqueado ? ' · bloqueado: ' + f.bloqueado : '') + ((f.antigos939 || []).length ? ' · ⛔ não usar: ' + f.antigos939.map(b => 'benefício final ' + String(b.beneficio || '').slice(-4)).join(', ') + ' (mesmo código, mais antigo: vale só o mais recente)' : '') + '. Responder o cliente AGORA pela regra: margem"
+ ]
+]
