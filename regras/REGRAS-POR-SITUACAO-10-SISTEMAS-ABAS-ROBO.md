@@ -358,3 +358,11 @@ Chaves de desligar (nuvem): `ZEL_PAG=0`, `ZEL_D01CONF=0`, `ZEL_LINKNC=0`. Contad
   - Sai sozinho da lista: o banco andou, o documento entrou, o cliente foi respondido ou a conversa foi encerrada por uma pessoa.
   - **A nota do agente `STEFANY: PENDENTE — …` entra nessa lista em até 1 hora** (antes só chegava 24 h depois). Por isso: escrever o que ELA tem de fazer, em uma linha, com banco e número da proposta; não repetir a mesma nota a cada passada; quando se resolver, escrever `STEFANY: RESOLVIDO`. O recado para o engenheiro vai em outra linha, com `ENGENHEIRO:`.
   - Desligar: `B936 = 0` (volta um aviso por vez). `B936_NOTA = 0` tira só as notas do agente.
+
+- ⭐ [B943] (25/12/2026 18:43, publicada com o "Sim" da Stefany de 18:41) **CLIENTE QUE SÓ RESPONDEU "OK, OBRIGADA" CONTINUA SENDO AVISADO QUANDO O BANCO ANDA.** A trava da despedida (B659) existe para o agente não responder a um "obrigada". Ela segurava também a chamada que traz fato novo do banco (aprovou, pediu desbloqueio, recusou) ou dívida nossa (link prometido). Agora essa chamada passa. Se você foi chamado com fato novo, avise o cliente, mesmo que a última fala dele tenha sido uma despedida. `B943 = 0` desliga.
+
+## C6 — documento, leitura da esteira e uma aba só (robô 17.98, 25/12)
+- A esteira é lida inteira, página por página. A data da atividade vem com hora.
+- O robô só diz "anexado" se a proposta saiu de DOCUMENTOS PENDENTES. Depois do Aprova o C6 passa por ANALISE CREDITO e ANALISE DOCUMENTAL e responde em 7 a 12 min: aceito = CONSULTA MARGEM, ANALISE SELFIE, ANALISE CORBAN ou AGUARDA DESBLOQ BNF; recusado = volta a DOCUMENTOS PENDENTES.
+- **ANALISE SELFIE e ANALISE DOCUMENTAL não são pendência do cliente:** é o banco analisando. Não peça foto nem selfie de novo.
+- Desligar: GM `v1798_off = 1`. Teste: `testes/teste_robo_1798.cjs`.

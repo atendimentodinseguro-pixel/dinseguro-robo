@@ -1,0 +1,14 @@
+[
+ [
+  "async function docResolvido(env, it) { try { if (!it || !it.num || !env.NC_TOKEN) return null; ",
+  "/* B945 (25/12/2026 19:21, visto ao vivo): o C6 aceitou o documento e a nuvem pôs na lista 'o banco continua pedindo', porque perguntava ao New Corban (demora a atualizar) e lia 'ANALISE SELFIE' como pendência. No C6, depois de o robô anexar, vale primeiro a esteira lida por ele (até 30 min). true = não pede mais · false = ainda pede · null = o banco está analisando · undefined = a esteira não responde (vale o New Corban). B945 = 0 desliga */\nconst b945On = env => String((env && env.B945) || '1') !== '0', PEDE945 = /DOCUMENTOS?\\s+PEND|PENDENTE\\s+(?:DE\\s+)?DOC|ENVIO\\s+(?:DE\\s+)?DOC|AGUARDA(?:NDO)?\\s+(?:A\\s+)?SELFIE|SELFIE\\s+PEND/i;\nasync function esteira945(env, it) { try { if (!b945On(env) || !it || it.banco !== 'C6' || +it.rb !== 2 || !it.num) return undefined; const E = await c6Le(env), e = E && E.p && E.p[String(it.num)]; if (!e || Date.now() - (+E.tl || +E.t || 0) > 30 * 60000) return undefined; const tx = c6Txt(e); if (/^\\s*(REP|CAN|INT)\\b/i.test(String(e.s || ''))) return true; if (PEDE945.test(tx)) return false; if (/AN[ÁA]LISE\\s+(?:DOCUMENTAL|CR[ÉE]DITO)/i.test(String(e.a || ''))) { try { await cntMais(env, 'b945_espera'); } catch (e2) {} return null; } if (/^\\s*(AND|PEN)\\b/i.test(String(e.s || '')) && /CONCLU/i.test(String(e.f || ''))) { try { await cntMais(env, 'b945_ok'); } catch (e2) {} return true; } return undefined; } catch (e) { return undefined; } }\nasync function docResolvido(env, it) { try { if (!it || !it.num || !env.NC_TOKEN) return null; { const e945 = await esteira945(env, it); if (e945 !== undefined) return e945; } "
+ ],
+ [
+  "': o banco não pede mais → parei de avisar'); continue; } }\n",
+  "': o banco não pede mais → parei de avisar'); continue; } if (res === null && (await esteira945(env, it)) === null) { fica.push(it); continue; } }   /* B945: o banco está analisando → não repete o aviso */\n"
+ ],
+ [
+  "return 'documento entrou'; return sit && sit.c6 && !/DOC|SELFIE/i.test(sit.tx) ? agora : ''; }",
+  "return 'documento entrou'; return sit && sit.c6 && !(b945On(env) ? PEDE945 : /DOC|SELFIE/i).test(sit.tx) ? agora : ''; }"
+ ]
+]
