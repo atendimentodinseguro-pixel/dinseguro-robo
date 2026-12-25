@@ -12,7 +12,8 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 - **B923 PUBLICADA 09:19** (b923.json, commit c78c1ea8, "publicado: 7 trecho(s) · ar igual ao enviado: true · configurações iguais: true"). (a) `B923_FP`: a B829 não acusa mais "desaconselhou" quando o agente manda desconsiderar o link de uma proposta que não cabe na margem do extrato lido pela nuvem (falha 4133). (b) `B923`: pedido TROCA de contrato que não está na consulta do FullConsig → o registro e o chamado do agente dizem isso (antes iam as recusas dos bancos para OUTRO contrato). Nenhum texto a cliente. teste_b923 44·0; bateria igual à origem. **Ainda NÃO vista com cliente real.**
 - **Sem conserto (precisa da tela ou do sim da Stefany):** (1) a flash pela nuvem não lê nada desde 24/12 (CPF, matrícula e lista→ficha: "Não foram encontrado dados"); (2) cliente cujo contrato grande não aparece no FullConsig nem na consulta normal do Multicorban recebe oferta de empréstimo novo por margem que não existe quando a flash falha (caso final 6771 de hoje; mesma família da B914, que continua pronta e NÃO publicada); (3) troca de contrato que só existe no extrato: a nuvem não simula nem digita — fazer a nuvem montar o contrato pelo extrato é mudança no que é digitado → sim da Stefany.
 - **CLT:** Presença com "Usuário bloqueado no banco" desde as 8h de 25/12 (segue pelo C6).
-- **Próximo número livre:** B924.
+- **B924 PUBLICADA 09:29 (engenheiro da nuvem)**: "Sim" a outra pergunta do agente não é mais aceite do aumento (caso final 6771: respondeu à troca e recebeu o link do aumento). Só no Zap. Chave `B924 = 0`; contador `b924_outra`. Ainda não vista com cliente real.
+- **Próximo número livre:** B925.
 
 ## 25/12 00:12 — plantão do engenheiro: B922 NO AR (00:05) — o agente dizia "108 vezes" com o aumento da FACTA simulado em 96x
 
