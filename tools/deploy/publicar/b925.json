@@ -1,0 +1,10 @@
+[
+ [
+  "R.sort((a, b) => b.t - a.t); try { await ltNc(env, id, d, R); } catch (e) {} try { if (await portCipDup(env, id, d, R)) return 1; } catch (e) {}   /* B597 */",
+  "R.sort((a, b) => b.t - a.t); try { await ltNc(env, id, d, R); } catch (e) {} try { if (await portCipDup(env, id, d, R)) return 1; } catch (e) {}   /* B597 */ if (tiraCred925(env, d, R)) { try { await cntMais(env, 'b925_credito'); } catch (e925) {} }   /* B925 */"
+ ],
+ [
+  "async function evoUm(env, id) {",
+  "/* B925 (engenheiro 25/12, final 4182): na digitação o C6 escreve só \"Aprovado\" (é a análise de CRÉDITO, minutos antes do link) e a evolução lia como APROVAÇÃO da proposta → etiqueta 01 D, card \"Assinou\" e cliente fora da régua do link sem ter assinado; e a aprovação de verdade, depois, parecia \"mesma fase\" e era engolida. No C6 aprovado é só AGUARDA DESBLOQ / ENTRANTE / AVERBE (regra de 06/12 18:40). A linha seca \"Aprovado\" das observações do C6 não decide fase; os outros textos e os outros bancos seguem iguais. B925 = 0 desliga */\nconst tiraCred925 = (env, d, R) => { try { if (String((env && env.B925) || '1') === '0' || !/c6/i.test(String((((d || {}).proposal || {}).bank || {}).name || ''))) return 0; let n = 0; for (let i = R.length - 1; i >= 0; i--) if (R[i] && R[i].de === 'observação' && /^\\s*aprovad[oa]\\s*[.!]?\\s*$/i.test(String(R[i].tx || ''))) { R.splice(i, 1); n++; } return n; } catch (e) { return 0; } };\nasync function evoUm(env, id) {"
+ ]
+]
