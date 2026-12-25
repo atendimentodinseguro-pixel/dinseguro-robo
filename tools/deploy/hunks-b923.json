@@ -1,0 +1,14 @@
+[
+ [
+  "async function aumTrata(env, fone, tx, o) {",
+  "/* B923 (engenheiro 25/12, falha 4133, final 6771): bônus do aumento oferecido às 08:38; às 09:03 o agente ofereceu a TROCA (\"responder SIM\") e o \"Sim\" do cliente digitou o AUMENTO. Agora, se a última mensagem nossa antes do SIM é do agente (sem a marca da nuvem), saiu depois da oferta e não fala do aumento/bônus → não digita, chama o agente. Leitura falhou → como antes. B923 = 0 desliga */\nasync function aumSimDeOutra923(env, A) { try { if (String(env.B923 || '1') === '0' || !/^[0-9a-f]{24}$/.test(String(A.conv || ''))) return ''; const g = await zrGet(env, '/api/v2/conversations/' + A.conv + '/messages'); if (!g || g.http !== 200 || !g.j) return ''; const L = (g.j.messages || []).filter(m => m && !m.isRemoved && !['usuario', 'system', 'comentario'].includes(m.autor) && f2TxtMsg(m)).sort((a, b) => (Date.parse(a.createdAt) || 0) - (Date.parse(b.createdAt) || 0)); const u = L[L.length - 1]; if (!u) return ''; const t = f2TxtMsg(u); if (t.includes(MARCA) || (Date.parse(u.createdAt) || 0) <= (+A.tNos || 0) || /aument|b[ôo]nus/i.test(t)) return ''; return t.replace(/\\s+/g, ' ').trim().slice(-110); } catch (e) { return ''; } }\nasync function aumTrata(env, fone, tx, o) {"
+ ],
+ [
+  "    if (AUM_SIM.test(tx)) { await aumLog(env, A, 'cliente ACEITOU: \"'",
+  "    if (AUM_SIM.test(tx)) { const p923 = await aumSimDeOutra923(env, A); if (p923) { await aumPoe(env, A); await aumLog(env, A, 'B923: \"' + tx.slice(0, 20) + '\" responde à pergunta do agente, não à oferta do aumento → não digitei; agente chamado'); try { await cntMais(env, 'b923_outra'); } catch (e) {} await aumAgente(env, A, 'O cliente respondeu \"' + tx.slice(0, 20) + '\" à SUA última mensagem (\"…' + p923 + '\"), não à oferta do aumento: a nuvem NÃO digitou o aumento. Siga o que você perguntou.'); return true; } }   /* B923 */\n    if (AUM_SIM.test(tx)) { await aumLog(env, A, 'cliente ACEITOU: \"'"
+ ],
+ [
+  "if (nota) return /\\b00 k\\b/.test(n)",
+  "if (!nota && String(env.B923 || '1') !== '0' && /\\b(nao vai sair|nao cabe|ja ocupa)\\b/.test(n) && /\\b(posso|vamos|quer que eu)\\b[^?]*\\?/.test(n)) tx = n = n.replace(/\\bpode desconsiderar (o|esse|este|aquele) link\\b/g, ' ');   /* B923 */ if (nota) return /\\b00 k\\b/.test(n)"
+ ]
+]
