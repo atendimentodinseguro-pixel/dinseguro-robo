@@ -6,6 +6,15 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 25/12 18:16 — chat da auditoria (conta 1): B943 e robô 17.98 PRONTOS, NÃO publicados (esperam o OK da Stefany) · ⚠️ leitura da esteira do C6
+
+- ⚠️ **Efeito colateral da 17.97, visto ao vivo (17:54 e 18:01): com um robô só, a leitura da esteira do C6 para na 2ª página.** O C6 troca de página sem recarregar a aba, e a marca "já li" era a hora da carga, igual para todas as páginas; quem fazia a leitura andar era a segunda cópia do robô. Sem ela, só as 50 propostas mais antigas são atualizadas e as novas, que ficam no fim da lista, ficam com o status velho em `c6_esteira`, mesmo com `tl` novo. **Até a 17.98 entrar, não confie no `tl` para proposta recente.** Paliativo ligado na aba às 18:15 (some quando a aba recarrega).
+- **Robô 17.98 (pronto):** marca por página; carimbo novo a cada página, para a nuvem receber as do fim na mesma volta; hora da atividade (a coluna se chama "HORA ATIVIDADE", o robô procurava "HORA"), que vai em `d`; documento que era o único da fila agora termina (antes ficava preso na própria pausa e a nuvem ouvia "o robô não fez em 8 min"); solta a aba no fim do documento; e só responde "anexado" se a proposta saiu de DOCUMENTOS PENDENTES. Chave no robô `v1798_off = 1`. Teste 35·0; 21 de 21 defeitos plantados pegos; bateria do robô igual à base.
+- **B943 (pronta):** a trava da despedida (B659) segurava também a chamada que traz FATO NOVO. Caso: 25/12 17:59, o C6 aceitou o documento, a proposta foi para "aguarda desbloqueio" e a cliente não foi avisada, porque a última fala dela era "Ok obrigada" e ela já tinha a linha de status. Das 16h36 às 18h10 foram 10 chamadas de 4 clientes. Agora passa quando o motivo é fato novo do banco ou dívida nossa (`FATO943`). Chave `B943 = 0`; contador `b943_passa`. Teste 43·0; 27 de 27 defeitos. Reserva: `tools/deploy/hunks-b943.json`.
+- **Prova da 17.97 com cliente real:** das 17:44 às 17:50 o robô refez o documento de 3 propostas em sequência (antes eram 47 min de silêncio entre uma e outra) e o C6 aceitou as 3 (17:54, 17:55 e 18:03); uma foi para ANÁLISE CORBAN e duas para AGUARDA DESBLOQUEIO. Outras 4, refeitas às 17:00–17:09 ainda com dois robôs, voltaram recusadas.
+- **Alarme falso:** `pecas.ab.nc.pw = 1` na batida. O New Corban tem campos de senha escondidos; a aba está logada.
+- **Próximo número livre:** B944 (B940 pronta, do chat principal) · robô 17.99 · carregador 3.60.
+
 ## 25/12 18:05 — plantão do engenheiro: B941 (17:52) e B942 (17:58) NO AR
 
 - **B941:** refin do C6 recusado por CEP que falta na base do banco não é mais "o banco não aprovou"; digita de novo com outro CEP do cadastro ou com o padrão da capital do DDD. Chave `B941 = 0`; contador `b941_cep`. Não vista com cliente real.

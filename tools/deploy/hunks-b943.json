@@ -1,0 +1,10 @@
+[
+ [
+  "async function agDesp659(env, fone, conv, motivo) { const R = {};",
+  "/* B943 (visto ao vivo 25/12/2026 17:59: o C6 aceitou o documento, a proposta foi para 'aguarda desbloqueio' e a cliente não foi avisada, porque a última fala dela era 'Ok obrigada'): a trava da despedida (B659) não segura chamada que traz FATO NOVO do banco ou dívida nossa. B943 = 0 desliga; contador b943_passa */\nconst b943On = env => String((env && env.B943) || '1') !== '0'; const FATO943 = /STATUS NOVO NO BANCO|DOCUMENTO N[ÃA]O ACEITO|DOCUMENTO PARA ANEXAR|C6 PEDE DOCUMENTO|LINKS? PRONTOS?|LINK NOVO DO C6|ANU[ÊE]NCIA [^\\n]{0,40}n[ºo] |DESBLOQUEIO CONFIRMADO|AINDA EST[ÁA] BLOQUEADO|TROCA PROMETIDA|PROMESSA N[ÃA]O CUMPRIDA|PROMETEMOS O VALOR|RECUSOU (?:NA TELA|DE NOVO)|NUVEM: C6 n[ºo] |NUVEM (?:SIMULOU A RENOVA|CONSULTOU A MARGEM)|REAN[ÁA]LISE DE OPORTUNIDADES|TAREFA DA NUVEM — PORTABILIDADE [^\\n]{0,120}: (?:a portabilidade foi|a troca foi|o status mudou|O SALDO VOLTOU)/;\nasync function agDesp659(env, fone, conv, motivo) { const R = {};"
+ ],
+ [
+  "const ult = tx(novas[novas.length - 1]).slice(0, 25); const pend = await agPend659(env, fone); if (pend) {",
+  "const ult = tx(novas[novas.length - 1]).slice(0, 25); if (b943On(env) && FATO943.test(String(motivo || ''))) { try { await cntMais(env, 'b943_passa'); } catch (e) {} return R; } /* B943 */ const pend = await agPend659(env, fone); if (pend) {"
+ ]
+]
