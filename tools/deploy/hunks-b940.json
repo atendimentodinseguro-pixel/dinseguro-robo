@@ -1,1 +1,18 @@
-{"reserva":"B940","quem":"chat principal (Claude 1)","quando":"25/12 17:40","assunto":"(1) Quali: 'Anuencia da Portabilidade - Beneficio bloqueado pelo beneficiario' e fase de DESBLOQUEIO, nao de anuencia (regra do arquivo 13, linha do Quali); (2) o radar do desbloqueio/anuencia perde a volta inteira de 15 min quando o New Corban esta em pausa por limite de requisicoes. Em preparo, NAO publicado (espera o OK)."}
+[
+[
+"/* 08/12 15:00 (FACTA 77 'Cliente concedeu a anuência ao contrato'): anuência JÁ DADA não é pedido de anuência */ for (const f of EVO_FASES) if (f[1].test(s) && !(f[0] === 'aprovado'",
+"/* 08/12 15:00 (FACTA 77 'Cliente concedeu a anuência ao contrato'): anuência JÁ DADA não é pedido de anuência */ if (/ANU[EÊ]NCIA/i.test(s) && /BENEF[IÍ]CIO\\s+BLOQUEADO/i.test(s) && String((((typeof ENV892 === 'undefined' ? null : ENV892) || {}).B940) || '1') !== '0') return EVO_FASES.find(f => f[0] === 'desbloqueio') || null;   /* B940: Quali 'Anuência da Portabilidade - Benefício bloqueado pelo beneficiário' = primeiro o DESBLOQUEIO, depois a anuência (arquivo 13); a palavra anuência vinha antes na lista e a nuvem pedia a confirmação no Meu INSS sem o pedido existir */ for (const f of EVO_FASES) if (f[1].test(s) && !(f[0] === 'aprovado'"
+],
+[
+"if (ant === chave && !anuNova) return 0; await kp(kE, chave, 20 * 86400000); if (!f) {",
+"if (ant === chave && !anuNova) return 0; await kp(kE, chave, 20 * 86400000); if (f && f[0] === 'desbloqueio' && ant === 'anuencia|' + top.t && /ANU[EÊ]NCIA/i.test(String(top.tx || ''))) { try { await cntMais(env, 'b940_cura'); await log(env, 'f2', 'EVOLUÇÃO ' + String(br.proposal_number || id) + ': B940 a fase guardada \"anuência\" era o retorno de benefício bloqueado → corrigida para desbloqueio, sem chamar o agente (o retorno é o mesmo)'); } catch (e) {} return 0; }   /* B940 */ if (!f) {"
+],
+[
+"await corte876(env, 'radar do desbloqueio/anuência', cur, pg);   /* B876 */ } catch (e) { return 0; }",
+"await corte876(env, 'radar do desbloqueio/anuência', cur, pg);   /* B876 */ } catch (e) { if (String(env.B940 || '1') !== '0' && /429|Limite|Too Many/i.test([e && e.status, e && e.message].join(' '))) { await kp('anuwa_t', ag - 12 * 60000, 864e5); try { await cntMais(env, 'b940_volta'); } catch (e9) {} }   /* B940: New Corban em pausa por limite na leitura da lista → a volta inteira se perdia; tenta de novo em 3 min */ return 0; }"
+],
+[
+"if (/429|Limite|Too Many/i.test(er819)) nc819 = max819;",
+"if (/429|Limite|Too Many/i.test(er819)) { nc819 = max819; if (String(env.B940 || '1') !== '0') await kp('anuwa_t', ag - 11 * 60000, 864e5); }   /* B940: volta cortada no meio → a próxima vem em 4 min */"
+]
+]
