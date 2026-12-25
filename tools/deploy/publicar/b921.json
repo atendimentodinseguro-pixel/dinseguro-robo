@@ -1,0 +1,14 @@
+[
+ [
+  "  if (+P.mbxT) { const min0 = Math.max(5, +env.F2_MBX_MIN || 30); if (Date.now() - (+P.mbxT) >= min0 * 60000 || (+P.agDigT || 0) > (+P.mbxT)) { P.mbxOk = 1; await f2Poe(env, P); return false; }",
+  "  if (!+P.mbxT && String(env.B921 || '1') !== '0' && +P.extPed921 > 0 && Date.now() - (+P.extPed921) < 6 * 3600000) { P.mbxT = +P.extPed921; P.mbxTipo = tipo; P.mbx921 = 1; try { await f2Poe(env, P); } catch (e921) {} try { await cntMais(env, 'b921_japediu'); } catch (e921) {} try { await f2Log(env, P, 'B921: o extrato já foi pedido a este cliente às ' + hm2(+P.extPed921) + ' (junto da troca) → não peço de novo; o prazo da margem baixa conta daquele pedido'); } catch (e921) {} }   /* B921 (plantão do engenheiro 24/12): a oferta completa (empréstimo novo + troca) já tinha pedido o extrato e esperado os 30 min; a troca ficou sem oferta, o empréstimo novo seguiu sozinho e a margem baixa pedia o extrato de novo e esperava mais 30 min. O extrato se pede uma vez só (B550b). B921 = 0 volta ao que era */\n  if (+P.mbxT) { const min0 = Math.max(5, +env.F2_MBX_MIN || 30); if (Date.now() - (+P.mbxT) >= min0 * 60000 || (+P.agDigT || 0) > (+P.mbxT)) { P.mbxOk = 1; await f2Poe(env, P); return false; }"
+ ],
+ [
+  "if (r9 && r9.ok && r9.texto) await f2PedeExtratoSeFalta(env, P, io, r9.texto, 'F2: oferta — pediu o extrato (portabilidade)'); else await f2Log(env, P, 'oferta: portabilidade aceita, mas o job não começou ('",
+  "if (r9 && r9.ok && r9.texto) { const x921 = await f2PedeExtratoSeFalta(env, P, io, r9.texto, 'F2: oferta — pediu o extrato (portabilidade)'); if (x921 && String(env.B921 || '1') !== '0') P.extPed921 = Date.now();   /* B921: a margem baixa (B550) não pede o extrato de novo */ } else await f2Log(env, P, 'oferta: portabilidade aceita, mas o job não começou ('"
+ ],
+ [
+  "if (r9 && r9.ok && r9.texto) await f2PedeExtratoSeFalta(env, P, io, r9.texto, 'F2: oferta (agente) — pediu o extrato'); }",
+  "if (r9 && r9.ok && r9.texto) { const x921 = await f2PedeExtratoSeFalta(env, P, io, r9.texto, 'F2: oferta (agente) — pediu o extrato'); if (x921 && String(env.B921 || '1') !== '0') { P.extPed921 = Date.now(); try { await env.DB.prepare(\"UPDATE f2 SET v = json_set(v, '$.extPed921', ?2) WHERE fone = ?1\").bind(String(P.fone), P.extPed921).run(); } catch (e921) {} }   /* B921 */ } }"
+ ]
+]
