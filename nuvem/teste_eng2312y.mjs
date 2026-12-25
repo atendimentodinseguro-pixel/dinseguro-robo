@@ -17,7 +17,7 @@ T('corpo certo, sem await_authorization', d.installment_amount === 857.87 && d.c
 T('agente chamado na conversa certa', g.ag[0][2] === '5511900005571' && g.ag[0][4] === 'c1', g.ag);
 T('CPF inteiro não vai no recado nem no log', !/52998224725/.test(g.m + g.log.join()), g);
 g = await roda(PED, { P: null }); T('sem pedido na memória usa o CPF do texto', g.r === 1, g);
-const K = new Map(); await roda(PED, { kv: K }); g = await roda(PED, { kv: K }); T('repetido em 30 min → tela', g.r === 0 && !g.post.length, g);
+const K = new Map(); await roda(PED, { kv: K }); g = await roda(PED, { kv: K }); T('repetido em 30 min → não simula de novo e devolve o resultado guardado (B942)', g.r === 1 && !g.post.length && /APROVADO/.test(g.m), g);
 g = await roda(PED, { http: 1 }); T('erro técnico → tela', g.r === 0 && !g.ag.length && /tela/.test(g.log[0]), g);
 g = await roda(PED, { exec: { status: 'failed', error: { category: 'bank_business', message: 'sem margem' } } }); T('recusa do banco → agente avisado', g.r === 1 && /NÃO aprovou/.test(g.m), g);
 g = await roda(PED, { sim: { released_amount: 120 } }); T('troco abaixo do mínimo → não oferecer', g.r === 1 && /não oferecer/.test(g.m) && !/APROVADO/.test(g.m), g);
