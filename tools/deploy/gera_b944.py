@@ -12,6 +12,8 @@
 #     para o fim da fila (a nuvem escolhia a Flex 4/5 mesmo quando cabia a 3, a 2 ou a 1). A divisão passa a vir no arquivo (repositório fechado);
 #     aqui, se um dia faltar de novo, vale o MÍNIMO garantido (% total sobre o menor entre saldo e troco), nunca o fim da fila.
 #  3. INVALIDEZ no C6: a lista de tabelas de refin ia cortada em 8 pelo código, e a Flex 5 ficava de fora. As "Web" vão primeiro.
+#  4. MEDIDA (não muda a conta): mais da metade das trocas sai sem o extrato e aí continua a taxa padrão. A nuvem passa a guardar, por contrato da troca,
+#     a taxa que cada fonte dizia (kv med944:<contrato>), para comparar com o saldo que volta da CIP. B944_MEDE = 0 desliga só isto.
 #  Chave B944 = 0 desliga. Contador b944_ext (contratos que só a leitura completa trouxe). Nenhum texto novo a cliente.
 import json, pathlib, sys
 raiz = pathlib.Path(__file__).resolve().parents[2]
@@ -63,6 +65,14 @@ P.append((V6, N6))
 V7 = "/^(FLEX|NORMAL)/.test(portFam(Rf[k].n))); if (pi) dados.table_id = +pi;"
 N7 = "/^(FLEX|NORMAL)/.test(portFam(Rf[k].n))); if (b944On()) fx.sort((a, b) => (/PLUS/.test(portNorm(Rf[a].n)) ? 1 : 0) - (/PLUS/.test(portNorm(Rf[b].n)) ? 1 : 0));   /* B944: Web antes de Web Plus — cortando em 8 a Flex 5 ficava de fora */ if (pi) dados.table_id = +pi;"
 P.append((V7, N7))
+
+# ---- 4. guarda a taxa de cada fonte por contrato da troca (só medida, para resolver depois as trocas sem extrato) ----
+V8 = "ext: e1, agora: t0 }); const i = R.contratos.findIndex(x => String(x.contrato) === String(c.contrato));"
+N8 = "ext: e1, agora: t0 }); if (D.med944 && opts.fone) { try { await D.med944(c.contrato, { b: String(c.banco || ''), p: +c.parcela || 0, tot: +c.total || 0, n: S.n, f: String(S.fonte || S.motivo || '').slice(0, 40), t: S.taxa, s: S.saldo, fc: [+c.taxa || 0, +c.valor || 0, +c.quitacao || 0, +c.restantes || 0], mc: m1 ? [+m1.taxa || 0, +m1.valor || 0, +m1.saldoMc || 0, +m1.restantes || 0] : null, nc: nc1 ? [+nc1.taxa || 0, nc1.padrao ? 1 : 0, +nc1.saldoNc || 0, +nc1.restantes || 0] : null, ex: e1 ? [+e1.emprestado || 0, e1.cetM, e1.jurM, e1.ini, e1.fim] : null }); } catch (e) {} }   /* B944: taxa de cada fonte (só guarda, não muda a conta) */ const i = R.contratos.findIndex(x => String(x.contrato) === String(c.contrato));"
+P.append((V8, N8))
+V9 = "extCtr: String(env.PORT_SALDO_EXT || '1') === '0' ? null : async fone =>"
+N9 = "med944: !b944On(env) || String(env.B944_MEDE || '1') === '0' || !env.DB ? null : async (ct, x) => { await env.DB.prepare('INSERT OR REPLACE INTO kv (k, v, exp) VALUES (?1, ?2, ?3)').bind('med944:' + portCtK(ct), JSON.stringify(Object.assign({ q: Date.now() }, x)), Date.now() + 30 * 864e5).run(); },   /* B944: mais da metade das trocas sai sem o extrato, com a taxa padrão de 1,50% do New Corban; guardando a taxa que cada fonte dizia dá para comparar com o saldo que volta da CIP e escolher a melhor. B944_MEDE = 0 desliga */ " + V9
+P.append((V9, N9))
 
 if "/* B944: Web antes" in s:
     print('worker.js já tem a B944: só gero o arquivo de trechos')
