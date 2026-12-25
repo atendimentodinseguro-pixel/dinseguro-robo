@@ -6,6 +6,24 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 25/12 10:05 — chat da auditoria (conta 1): B899 — 1ª MANHÃ COM CLIENTE REAL (conferência só de leitura; nada gravado, nada publicado)
+
+**Visto (lista `fupm:` do dia, contador `b899_cedo`, registro zel, tabelas `zj`, `env`, `zel`, `etq`):** 293 conversas de ontem na lista, todas do Zap. Das 8h15 às 8h34 entraram 70 antes das 9h35 (`b899_cedo` = 70; janelas fechando das 08:47 às 11:29; nenhuma contada 2 vezes). Resultado das 70: 17 receberam o toque pelo Zap (16 simulação, 1 link) · 16 "já falou hoje" (15 tinham recebido às 8h01–8h02 o fechamento ou o toque do link do zelador) · 11 encerradas · 7 com o agente · 6 sem cliente · 4 "já tinha recebido hoje" (mesmo texto 2 min antes; a trava de repetida segurou) · 1 link não mandado (B581, cliente já fechou outra proposta) · 6 que desistiram depois de 5 tentativas (3 "envio falhou 404", 2 "não li a conversa", 1 segurada pela etiqueta) · 1 janela fechada e 1 pelo WhatsApp Web (o registro `zj` dizia janela aberta, a conversa lida não). Dos 17 pelo Zap, 7 clientes responderam em até 1 h.
+- **A medida da B899:** das 60 conversas com a última fala do cliente ontem entre 08h45 e 11h30, 58 foram tratadas com a janela aberta (antes: 8, 10 e 9 por dia chegavam à vez com a janela fechada).
+- **Esperou o zelador (caminho novo):** 1 conversa — sem nada do zelador até 1 h antes de a janela fechar, o agente foi chamado às 09:03 e decidiu não mandar nada (cliente com troca assinada em andamento). Caminho visto de ponta a ponta.
+- **Em dobro (zelador + follow-up do mesmo toque):** nenhum. 1 cliente recebeu o follow-up às 08:20 e, 70 min depois, o encerramento do zelador perto do fim da janela (régua normal do zelador).
+- **Ainda não visto:** zelador agindo DURANTE a espera; a lista até o fim (10:02: 183 de 293); os resumos das 10h30 e 12h.
+
+**Defeitos achados na conferência (todos de antes da B899; nada corrigido ainda):**
+1. **"envio falhou 404" → desiste depois de 5 tentativas** (hoje 3; 24/12: 9; 23/12: 12). Causa lida no código e nos dados: cliente sem pedido na nuvem e que o zelador não acompanha fica sem departamento (`sid` vazio) e o envio vai para um endereço sem departamento. Há 5 departamentos em uso: o conserto é tirar o departamento da própria conversa.
+2. **"não li a conversa" → desiste depois de 5 tentativas** (hoje 3): o pedido guarda OUTRA conversa, diferente da que está na lista; a da lista não é tentada.
+3. **Follow-up pelo WhatsApp Web (B828) não passa pela trava da etiqueta 00 T** (no Zap passa): 6 dos 25 de hoje foram para contato com 00 T; 1 foi para contato fora do público, fechado de propósito pelo agente na véspera, e 2 min depois o zelador mandou o encerramento pelo Zap. O teto de 25 por dia acabou às ~10h.
+4. **Follow-up da manhã chama o agente para cliente com troca assinada em andamento** (a conferência de "já assinou" só olha o pedido do empréstimo novo). Nota do agente com "ENGENHEIRO:" na conversa.
+5. **Radar do desbloqueio cobrando troca do C6 em AGUARDA SLDO PORT com benefício sem bloqueio** (nota do agente 09:53: "5º dia"; ele avisou a cliente para desconsiderar o vídeo). NÃO investigado por este chat — fica para o plantão; não mexi na fila do WhatsApp Web.
+6. **Fora do alcance da B899:** quem falou ontem entre 08h15 e 08h45 (hoje 8 conversas: 4 sem mensagem, 4 pelo WhatsApp Web).
+
+**Contadores pedidos:** 25/12 — `b904_top` 55 (conta cada volta da evolução, não clientes); `b904_wa`, `b904_zap`, `b904_ainda` e `b905_fase` sem registro hoje (nenhum caso de anuência no feriado). 24/12 — `b904_top` 178, `b904_wa` 1.
+
 ## 25/12 09:46 — chat da auditoria (conta 1): ABAS DO ROBÔ REABERTAS às 09:10 (pedido da Stefany 09:01 "abra as abas") · portal do DAYCOVAL fora do ar
 
 - **O que foi feito:** com o robô sem bater desde 01:38 e nenhuma aba dele à vista, abri de uma vez, num grupo de abas deste chat (Chrome do atendimento), as 8 abas: Zap Responder, WhatsApp Web, Multicorban, New Corban (`?p=propostas`), FullConsig, Quali, C6 Autorizador e Daycoval. Zap, WhatsApp Web, New Corban, Quali e C6 entraram sozinhos; Multicorban (Conectar) e FullConsig (Login) com 1 clique nos dados salvos, e voltei cada uma para a tela de consulta. Nenhuma senha digitada. Botmaker não foi aberto. Antes de abrir conferi que nada do robô estava vivo (última batida 01:38:42, última leitura da esteira do C6 01:34) — as abas voltaram por isto, não sozinhas.
