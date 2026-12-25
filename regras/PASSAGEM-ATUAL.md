@@ -18,7 +18,8 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 - **Testes:** `teste_b944` 51·0; 27 de 27 defeitos plantados pegos; bateria inteira igual à base (as mesmas 11 falhas antigas; `teste_b598` oscila sozinho). O `teste_eng2312c` precisou aceitar o trecho novo (vai junto na publicação).
 - **Para publicar (só com o OK dela):** `git pull`, gerar de novo em cima do código do ar, `teste_b944` e `teste_eng2312c` do ramo `b944`, json em `publicar/`; depois juntar o ramo `b944-divisao` no dinseguro-docs, copiar o `processa_coleta.py` para a pasta TechApi-Comissoes do computador e mandar o `com_port.json` novo (passo 6 do COMO-COLETAR-AUTOMATICO).
 - **Achado (não mexi):** contrato com taxa de portabilidade de 1,68% ou mais e ponderada abaixo de 1,78% não cabe em par nenhum do C6 pela regra "mesma família nas duas pontas"; o simulador do C6 oferece port Normal + refin Flex. Pergunta para a Stefany (já há um caso na lista dela).
-- **Próximo número livre:** B947 · robô 18.00 · carregador 3.60.
+- **B947 reservada (25/12 20:05, em montagem):** pedido da Stefany de 25/12 19:29 — o extrato manda na troca, chegue quando chegar: a simulação ao cliente passa a usar o extrato quando ele já está na conversa, e o extrato que chega depois do link, sem assinatura, refaz a troca com a taxa real e manda o link novo.
+- **Próximo número livre:** B948 · robô 18.00 · carregador 3.60.
 
 ## 25/12 19:30 — chat da auditoria (conta 1): robô 17.98 e B943 NO AR (OK da Stefany 18:41) · B945, B946 e robô 17.99 PRONTOS, NÃO publicados (esperam o OK dela)
 
