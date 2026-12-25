@@ -16,7 +16,7 @@ if (!BLOCO || !GUARDA) { console.log('\n17.93: ' + bons + ' certos · ' + (bad +
 const tira = new Function(BLOCO + '; return tiraPasso1793;')();
 
 // ───── o laço de mentira: um passo = a trava do 17.64 + o resultado da rotina do documento ─────
-const mundo = (gm0) => { const gm = Object.assign({}, gm0 || {}); const S = { relogio: 1700000000000, fins: [], gm };
+const mundo = (gm0) => { const gm = Object.assign({ v1797_off: 1 }, gm0 || {});   /* desde a 17.97 a conta é feita no clique que abre; aqui se prova o caminho antigo, que a chave traz de volta */ const S = { relogio: 1700000000000, fins: [], gm };
   const G = (k, d) => (k in gm ? JSON.parse(JSON.stringify(gm[k])) : d), P = (k, v) => { gm[k] = JSON.parse(JSON.stringify(v)); };
   const passoF = new Function('GM_getValue', 'GM_setValue', 'fim', 'it', 'res', 'Date', 'tiraPasso1793',
     (GUARDA.startsWith('let p93') ? '' : 'let p93 = 0; ') + GUARDA + "\n if (res.r === 'espera') { " + USO + " return 'espera'; } return 'seguiu';");

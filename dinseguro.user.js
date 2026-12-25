@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Dinseguro - Digitação automática (Multicorban -> New Corban FACTA/C6/Qualibank, Quero Mais, Daycoval e BMG)
 // @namespace    dinseguro
-// @version      3.58
+// @version      3.59
 // @description  Carregador: busca sempre a versão mais nova do robô no GitHub (sem precisar atualizar o Tampermonkey).
 // @updateURL    https://raw.githubusercontent.com/atendimentodinseguro-pixel/dinseguro-robo/main/dinseguro.user.js
 // @downloadURL  https://raw.githubusercontent.com/atendimentodinseguro-pixel/dinseguro-robo/main/dinseguro.user.js
@@ -25,7 +25,7 @@
 // @grant        GM_registerMenuCommand
 // @grant        GM_openInTab
 // @grant        unsafeWindow
-// @require      https://raw.githubusercontent.com/atendimentodinseguro-pixel/dinseguro-robo/main/dinseguro-core.js?v=7.25
+// @require      https://raw.githubusercontent.com/atendimentodinseguro-pixel/dinseguro-robo/main/dinseguro-core.js?v=17.97
 // @connect      raw.githubusercontent.com
 // @connect      api.github.com
 // @connect      developers.newcorban.com.br
@@ -62,6 +62,7 @@
   // (web.whatsapp.com/send?phone=…) e confere os 8 últimos dígitos do cabeçalho antes de escrever.
   // Fila: GM 'wa_fila' (quem põe é a varredura do Botmaker). Depois de enviado, o Botmaker fecha a conversa vencida.
   if (location.host === 'web.whatsapp.com') {
+    // 3.59 (25/12, Stefany 17:28 'Sim'): o endereço do @require mudou (?v=17.97) só para o Tampermonkey baixar de novo a cópia do robô que ele guarda: a de 23/12 (17.86) rodava junto com a nova na aba do C6. Módulo do WhatsApp igual (1.21).
     // 3.58 (23/12): cópia embutida = WA 1.21. Achado de 23/12: a cópia embutida tinha parado na 1.16 e, como o WhatsApp Web não roda o módulo baixado, o pulso da aba (1.17–1.19) e o papel da aba (1.20) nunca rodaram — por isso o vigia dizia 'WhatsApp Web: sem sinal' com a aba viva e o 17.79 abriu um WhatsApp repetido. O teste testes/teste_wa_embutido.cjs falha se a cópia embutida ficar diferente do dinseguro-wa.js.
     // 3.55 (10/12 12:30): cópia embutida = WA 1.15 (aviso sai pelo ENVIO DIRETO, sem depender da tela — funciona com a aba do WhatsApp atrás das outras; a aba segura um Web Lock para o Chrome não pôr para dormir).
     // 3.54 (09/12 20:40): cópia embutida = WA 1.14 (contato salvo pelo nome; conferência do envio pelo último balão novo).
@@ -70,7 +71,7 @@
     // 3.28 (Stefany 16/11 12:41): o envio mora no módulo dinseguro-wa.js do GitHub (abre a conversa pelo + "Nova conversa",
     // sem recarregar o WhatsApp). O carregador baixa a versão mais nova a cada abertura do WhatsApp; se o site não deixar
     // rodar o código baixado, usa a cópia embutida abaixo (mesmo código, versão WA 1.0).
-    try { localStorage.setItem('dins_loader', JSON.stringify({ v: '3.58', t: Date.now() })); } catch (e) {}
+    try { localStorage.setItem('dins_loader', JSON.stringify({ v: '3.59', t: Date.now() })); } catch (e) {}
     const UW = typeof unsafeWindow !== 'undefined' ? unsafeWindow : window;
     const embutido = () => {
       // Dinseguro — envio da varredura pelo WhatsApp Web (módulo baixado do GitHub pelo carregador 3.28+). Versão WA: 1.21
