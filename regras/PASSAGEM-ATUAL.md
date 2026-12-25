@@ -6,6 +6,12 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 25/12 10:08 — engenheiro da nuvem: B925 NO AR (10:06) — "Aprovado" de crédito do C6 punha 01 D sem assinatura
+
+- **B925:** a linha seca "Aprovado" que o C6 escreve na digitação não é mais lida como aprovação da proposta (punha 01 D e card "Assinou", e escondia a aprovação de verdade). Chave `B925 = 0`; contador `b925_credito`. Ainda não vista com cliente real; propostas que já tinham a fase errada guardada não são corrigidas.
+- **Esperando a Stefany:** (1) sim ou não para a nuvem pôr na fila do WhatsApp Web a mensagem LIVRE do agente (janela fechada; pergunta de 24/12); (2) cliente final 4182: conferir/mandar à mão a mensagem do link; (3) cliente do Zap final 3088: documento do C6 que o robô não anexou — ver a aba do C6 ou anexar à mão.
+- **Próximo número livre:** B926.
+
 ## 25/12 10:05 — chat da auditoria (conta 1): B899 — 1ª MANHÃ COM CLIENTE REAL (conferência só de leitura; nada gravado, nada publicado)
 
 **Visto (lista `fupm:` do dia, contador `b899_cedo`, registro zel, tabelas `zj`, `env`, `zel`, `etq`):** 293 conversas de ontem na lista, todas do Zap. Das 8h15 às 8h34 entraram 70 antes das 9h35 (`b899_cedo` = 70; janelas fechando das 08:47 às 11:29; nenhuma contada 2 vezes). Resultado das 70: 17 receberam o toque pelo Zap (16 simulação, 1 link) · 16 "já falou hoje" (15 tinham recebido às 8h01–8h02 o fechamento ou o toque do link do zelador) · 11 encerradas · 7 com o agente · 6 sem cliente · 4 "já tinha recebido hoje" (mesmo texto 2 min antes; a trava de repetida segurou) · 1 link não mandado (B581, cliente já fechou outra proposta) · 6 que desistiram depois de 5 tentativas (3 "envio falhou 404", 2 "não li a conversa", 1 segurada pela etiqueta) · 1 janela fechada e 1 pelo WhatsApp Web (o registro `zj` dizia janela aberta, a conversa lida não). Dos 17 pelo Zap, 7 clientes responderam em até 1 h.
@@ -40,7 +46,6 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 - **Sem conserto (precisa da tela ou do sim da Stefany):** (1) a flash pela nuvem não lê nada desde 24/12 (CPF, matrícula e lista→ficha: "Não foram encontrado dados"); (2) cliente cujo contrato grande não aparece no FullConsig nem na consulta normal do Multicorban recebe oferta de empréstimo novo por margem que não existe quando a flash falha (caso final 6771 de hoje; mesma família da B914, que continua pronta e NÃO publicada); (3) troca de contrato que só existe no extrato: a nuvem não simula nem digita — fazer a nuvem montar o contrato pelo extrato é mudança no que é digitado → sim da Stefany.
 - **CLT:** Presença com "Usuário bloqueado no banco" desde as 8h de 25/12 (segue pelo C6).
 - **B924 PUBLICADA 09:29 (engenheiro da nuvem)**: "Sim" a outra pergunta do agente não é mais aceite do aumento (caso final 6771: respondeu à troca e recebeu o link do aumento). Só no Zap. Chave `B924 = 0`; contador `b924_outra`. Ainda não vista com cliente real.
-- **Próximo número livre:** B925.
 
 ## 25/12 00:12 — plantão do engenheiro: B922 NO AR (00:05) — o agente dizia "108 vezes" com o aumento da FACTA simulado em 96x
 
