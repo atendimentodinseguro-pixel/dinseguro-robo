@@ -6,6 +6,13 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 24/12 21:12 — plantão do engenheiro: B919 NO AR (21:10) · 1 cliente com a 2ª proposta por fazer (final 2679)
+
+- **B919:** cliente aceita, a digitação sai e ele escreve de novo ("Ok") enquanto a proposta é feita → com o estado da conversa sem a marca da consulta, a nuvem recomeçava do zero e a simulação nova gravava por cima do pedido em digitação (link não saía; a escolha sumia). Agora, pedido em `digitando`/`dig`/`link` há menos de 10 min: a mensagem nova não recomeça o atendimento e nenhuma simulação do mesmo CPF grava por cima (menos pedido do agente). "publicado: 2 trecho(s) · tamanho 2444232 → 2446526 · ar igual ao enviado: true · configurações iguais: true" (commit 7dbe1bf6). Chave `B919 = 0`; contadores `b919_segurou`, `b919_sim`; linhas "B919: o cliente escreveu com a proposta dele sendo feita…" e "B919: consulta nova com a proposta deste cliente sendo feita…" no `log:f2`. teste_b919 (38). Ainda não vista com cliente real. Detalhe em `claude/ERROS-RONDA.md` (25/12 00:12 UTC).
+- **Cliente final 2679 (Zap):** escolheu OS 2 BENEFÍCIOS às 20:48; só a 1ª proposta saiu (link às 20:58, pelo AG_LINK). **Falta a 2ª (aposentadoria)** — nota ao agente na conversa (21:07); a nuvem não digita sozinha. As notas da nuvem das 20:49 ("simulação enviada") e 20:58 ("digitada pelo agente") dessa conversa estão erradas.
+- **Para o próximo plantão de dia:** (1) aumento do Quali oferecido em 108x a cliente de 72 anos e recusado na digitação pela idade (final 4300, 20:56) — conferir o prazo pela idade na conta do aumento; (2) achar por que o estado da conversa (`est:`) perde `acolheu`/`ordem` em rajada de mensagens (cliente respondendo o bot do Zap enquanto a nuvem consulta: 2 consultas em 34 s às 20:46).
+- **Stefany:** aviso desta rodada fica para depois das 7h (regra das 21h–7h).
+
 ## 24/12 21:09 — chat da auditoria (conta 1): B916 NO AR (21:07) — a nota da proposta cancelada não manda mais "REFAZER" em banco já tentado no pedido
 
 - **B916** — OK da Stefany às 21:02 ("Sim"). "publicado: 3 trecho(s) · tamanho 2442835 → 2444232 · ar igual ao enviado: true · configurações iguais: true" (commit a301c76). Conferido no ar: o texto novo está, o de antes saiu; nenhuma linha nova de erro. Só texto para o agente na `f2Cancelada` (nota, chamado e linha do registro). Chave `B916 = 0`. Refeita antes sobre a B918; `teste_b916` 29 certos; as 3 âncoras 1 vez cada no ar.
