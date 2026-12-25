@@ -1,0 +1,20 @@
+// B933: "não anexar na <nº>" da nota vale para a proposta. Funções reais, dados falsos.
+import fs from 'node:fs'; const src = fs.readFileSync(process.env.W8SRC || new URL('./worker.js', import.meta.url).pathname, 'utf8');
+let ok = 0, er = 0; const T = (n, c, i) => { if (c) ok++; else { er++; console.log('ERRO:', n, i === undefined ? '' : JSON.stringify(i).slice(0, 500)); } };
+const i = src.indexOf('/* B933 (25/12'), f = src.indexOf('async function docAviso(', i); const BL = src.slice(i, f);
+const kv = new Map(), logs = []; const DB = { prepare: q => ({ bind: (...a) => ({ first: async () => (kv.has(a[0]) ? { v: kv.get(a[0]) } : null), run: async () => { kv.set(a[0], a[1]); } }) }) }; const env = { DB };
+const F = new Function('f2TxtMsg', 'log', BL + '; return { notas933, le933, nao933 };')(m => m.tx, async (e, c, l) => { logs.push(l); });
+const N = (tx, min, autor) => ({ autor: autor || 'comentario', tx, createdAt: new Date(1.8e12 + min * 60000).toISOString() }); const A = '980000001', B = '980000002';
+await F.le933(env, [N('⛔ NUVEM: NÃO anexar documento na ' + A + ' (repetida, conta aleatória). Anexar SÓ na ' + B + '.', 1)]);
+T('1 proíbe a citada e não a certa', await F.nao933(env, A) && !(await F.nao933(env, B)), [...kv]);
+await F.le933(env, [N('⛔ NUVEM: NÃO anexar documento na ' + A + ' (repetida, conta aleatória). Anexar SÓ na ' + B + '.', 1)]); T('2 mesma nota não repete o registro', logs.length === 1, logs);
+kv.clear(); await F.le933(env, [N('⛔ Não anexar nada na ' + A + ' (repetida).\n⛔ Não mexer na ' + B, 1)]); T('3 "não mexer" não é "não anexar"', await F.nao933(env, A) && !(await F.nao933(env, B)));
+await F.le933(env, [N('PEDIDO À NUVEM: ROBO: anexar no C6 o documento na proposta ' + A, 5)]); T('4 pedido comum depois não libera', await F.nao933(env, A));
+await F.le933(env, [N('Conta acertada, pode anexar na ' + A, 9)]); T('5 "pode anexar" libera', !(await F.nao933(env, A)));
+await F.le933(env, [N('⛔ Não anexar na ' + A, 1)]); T('6 nota velha não volta a proibir', !(await F.nao933(env, A)));
+kv.clear(); await F.le933(env, [N('não anexar na ' + A, 1, 'usuario')]); T('7 texto do cliente não proíbe', !(await F.nao933(env, A)));
+await F.le933(env, [N('não anexar na QUA0000000001', 1)]); T('8 vale para o Quali', await F.nao933(env, 'QUA0000000001'));
+T('9 B933 = 0 desliga', !(await F.nao933({ DB, B933: '0' }, 'QUA0000000001')) && (await F.le933({ DB, B933: '0' }, [N('não anexar na ' + A, 1)])) === 0);
+kv.clear(); await F.le933(env, [N('O pedido de anexar na ' + B + ' foi aceito. Não anexar documento nela', 1)]); T('10 sem número na proibição → não adivinha', kv.size === 0, [...kv]);
+T('11 os 4 pontos usam a trava', (src.match(/nao933\(env, /g) || []).length === 4 && src.includes('await le933(env, g9.j.messages'), (src.match(/nao933\(env, /g) || []).length);
+console.log('B933: ' + ok + ' certos · ' + er + ' errados'); process.exit(er ? 1 : 0);
