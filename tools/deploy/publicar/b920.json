@@ -1,0 +1,6 @@
+[
+ [
+  "      else { it.rb = 3; it.rbD = d || 'erro sem motivo'; if (it.banco === 'C6' && String(env.DOC_C6_REENSAIO || '0') === '1'",
+  "      else if (it.rb === 6 && String(env.B920 || '1') !== '0') { it.rbTarde = d.slice(0, 160); it.tTarde = ag; await log(env, 'aviso', 'documento ' + (it.banco || '') + ' ' + it.num + ': chegou tarde a resposta do robô a uma ordem de antes — o banco já tinha saído do documento → fica como está, sem aviso (B920)'); try { await cntMais(env, 'b920_tarde'); } catch (e920) {} }   /* B920 (plantão do engenheiro 24/12, falha 4124): com o item em rb 6 (a esteira do C6 já passou do documento, ou o robô disse que não é documento pendente) a resposta de erro que chega é da ordem de ANTES do fechamento — reabria o item e saía 'o robô NÃO conseguiu anexar → aviso à Stefany' de documento que o banco não pede mais. B920 = 0 volta ao que era */\n      else { it.rb = 3; it.rbD = d || 'erro sem motivo'; if (it.banco === 'C6' && String(env.DOC_C6_REENSAIO || '0') === '1'"
+ ]
+]
