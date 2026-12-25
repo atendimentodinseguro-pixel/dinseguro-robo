@@ -1,0 +1,6 @@
+[
+ [
+  "const falhaTxt = (env, linha) => { const t = String(linha); if (typeof b872Nao === 'function' && b872Nao(env, t)) return '';   /* B872 */",
+  "/* B923 (engenheiro, falha 4126): bônus do aumento recusado pelo BANCO por política não é falha; mesmo critério da B872. B923 = 0 desliga */\nconst b923Nao = (env, t) => { if (String((env && env.B923) || '1') === '0') return false; const m = /^\\S{1,8} AUMENTO bônus \\d: a simulação do aumento não deu oferta → sem bônus · ([\\s\\S]+)$/.exec(t); return !!(m && fal872(env, m[1])); };\nconst falhaTxt = (env, linha) => { const t = String(linha); if (typeof b872Nao === 'function' && b872Nao(env, t)) return '';   /* B872 */ if (b923Nao(env, t)) return '';   /* B923 */"
+ ]
+]
