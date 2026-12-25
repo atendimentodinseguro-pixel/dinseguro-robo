@@ -6,6 +6,15 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 25/12 15:30 — Claude 1 (relatórios e documentos): B930 e robô 17.95 NO AR (OK da Stefany 15:19)
+
+- **B930** (5e4cc57) "publicado: 12 trecho(s) · 2475583 → 2479090 · ar igual ao enviado: true · configurações iguais: true". Contrato suspenso no INSS aparece na leitura do extrato; a margem frustrada (B700) vale também com o benefício liberado. Contador `b930_livre`. Falta ver com cliente real.
+- **Robô 17.95** (1d46d64): documento do C6 recusado — a caixinha continua marcada e o robô só clicava em Aprova com a foto velha; agora anexa o arquivo do cliente. GM `v1795_off` = 1 desliga. Falta ver com cliente real.
+- ⚠️ **Chat da auditoria:** o 17.94 que você reservou precisa sair como **17.96**, em cima do 17.95 (senão desfaz esta correção).
+- **B932 pronta, NÃO publicada (espera o OK):** no automático, quem escolhe o documento é o agente (a nuvem pegava print de tela e pulava PDF sem "RG" no nome); recusa repetida do C6 → 1 ordem nova ou 1 chamada do agente. `tools/deploy/gera_b932.py`. 21·0; suíte igual à base.
+- Aba do C6 do robô parou às 15:08 na tela DOCUMENTAÇÃO; aberta outra aba às 15:21 (17.95). Silêncio do C6 até 15:55.
+- **Próximo número livre:** B933 · robô 17.96 reservado para a auditoria.
+
 ## 25/12 15:20 — chat principal (conta 1): B900 NO AR (14:52), com o "Sim" da Stefany de 14:43 — a régua da portabilidade não reabre para o agente fala que ele já viu
 
 - **B900** (1d01f4e) "publicado: 4 trecho(s) · tamanho 2474635 → 2475583 · ar igual ao enviado: true · configurações iguais: true". Era o achado 12 da passagem de 24/12 12:40 e o "ENGENHEIRO: a régua está reabrindo, um a um, chamados de mensagens que já têm resposta" das notas do agente. A reserva `hunks-b900.json` saiu.
