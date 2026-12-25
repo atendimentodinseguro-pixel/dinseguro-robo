@@ -1,0 +1,14 @@
+[
+ [
+  "async function docVarre(env) { try {",
+  "/* B930 (engenheiro 25/12, falha 4175, C6): o cliente só tinha mandado um PRINT de tela e o automático (DOC_AUTO) guardou o print como documento; o agente abriu a imagem e escreveu na nota \"NÃO ANEXAR A IMAGEM … (id)\", mas a nuvem não lia e mandaria o print ao robô de novo quando o C6 pedisse o documento (B804 / nova tentativa). Agora, antes de mandar de novo, lê as notas do agente: arquivo vetado → o pedido sai da fila e a nuvem espera a foto nova do cliente. Conversa não lida → segue como antes. B930 = 0 desliga */\nconst VETO930_RE = /N[ÃA]O ANEXAR[^\\n;]{0,90}?\\b([0-9a-f]{24})\\b/;\nasync function docVeto930(env, it) { try { if (String(env.B930 || '1') === '0' || it.canal === 'Botmaker' || !/^[0-9a-f]{24}$/.test(String(it.conv || '')) || !Array.isArray(it.arqs) || !it.arqs.length) return 0; const ag = Date.now(); const g = await zrGet(env, '/api/v2/conversations/' + it.conv + '/messages'); if (!g || g.http !== 200 || !g.j) return 0; const M = await docPag816(env, String(it.conv), g, (+it.t0 || ag) - 48 * 3600000, 8, []); let tN = 0; for (const m of M) { if (!m || m.isRemoved || m.autor !== 'comentario') continue; const tx = f2TxtMsg(m); if (!/AGENTE NUVEM/.test(tx)) continue; const id = (tx.match(VETO930_RE) || [])[1]; if (!id) continue; const f = M.find(x => x && x.autor === 'usuario' && String(x._id || x.id || '') === id); const u = f ? zrArqUrl(f, env) : ''; if (u && it.arqs.some(a => a && a.u === u)) tN = Math.max(tN, Date.parse(m.createdAt) || 0); } if (!tN) return 0;\n    const Q = (await docQuerLe(env)).filter(x => x && x.num !== it.num); Q.push({ canal: it.canal, ref: it.ref, conv: it.conv, nome: it.nome, banco: it.banco, num: it.num, t: tN + 5 * 60000, tv: 0, releia: 0 }); await docQuerPoe(env, Q); try { await cntMais(env, 'b930_veto'); } catch (e) {} await log(env, 'aviso', 'documento ' + (it.banco || '') + ' ' + it.num + ': a nota do agente das ' + hm2(tN) + ' manda não usar esse arquivo → sai da fila; espero a foto nova do cliente (B930)'); return 1; } catch (e) { return 0; } }\nasync function docVarre(env) { try {"
+ ],
+ [
+  "|| !docRoboOn(env, it) || !(await docCentralViva(env))) { fica.push(it); continue; } it.rbR = (+it.rbR || 0) + 1;",
+  "|| !docRoboOn(env, it) || !(await docCentralViva(env))) { fica.push(it); continue; } if (await docVeto930(env, it)) continue; it.rbR = (+it.rbR || 0) + 1;"
+ ],
+ [
+  "        const r0 = await docResolvido(env, it);",
+  "        if (await docVeto930(env, it)) { mud = true; continue; }\n        const r0 = await docResolvido(env, it);"
+ ]
+]
