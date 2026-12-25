@@ -1,0 +1,6 @@
+[
+ [
+  "/ENVIO DOC|PENDENTE DOC|DOCUMENTOS? PEND/i.test(c6Txt(e6))) pede804 = c6Txt(e6);",
+  "/ENVIO DOC|PENDENTE DOC|DOCUMENTOS? PEND/i.test(c6Txt(e6)) && (String(env.B932 || '1') === '0' || !String(e6.a || '').trim() || /FORM\\W*DIG|DOC/i.test(String(e6.a)))) pede804 = c6Txt(e6);   /* B932 (falhas 4177-4179 de 25/12): a portabilidade em AGUARDA REFIN traz PENDENTE DOCUMENTOS na formalização, mas o robô só anexa com a ATIVIDADE em documento ou FORM DIG (17.39) → a ordem voltava sempre 'não mexi' e era repetida. B932 = 0 desliga */"
+ ]
+]
