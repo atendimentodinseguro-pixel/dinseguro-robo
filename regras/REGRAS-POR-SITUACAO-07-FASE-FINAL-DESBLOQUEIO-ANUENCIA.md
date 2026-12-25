@@ -204,6 +204,7 @@
 - A proposta saiu da fase (desbloqueou, averbou, pagou ou foi cancelada) → a nuvem tira a 01 R sozinha.
 - A cada 6 h a nuvem confere no New Corban se a proposta etiquetada ainda está em andamento; pagou ou cancelou → tira a 01 R (B669b).
 - Quem faz é a nuvem, não o agente. Chaves: RAD (etiqueta), RAD_ZAP (cobrança pelo Zap), RAD_DIAS (padrão 10), RAD_H (padrão 12).
+- **[B929] O INSS RESPONDEU "SEM BLOQUEIO" → PARA DE COBRAR (Stefany 25/12 11:50 "Resolva"; "Sim" às 13:49).** Caso de 25/12 (troca no C6): o INSS respondeu "Benefício bloqueado para empréstimo: Não" em 21/12 e a nuvem continuou pedindo o desbloqueio até 25/12. Retorno do banco com "Benefício bloqueado para empréstimo: **Não**" ou "Tipo de bloqueio: **0 - Sem bloqueio**" = já está liberado: não pedir desbloqueio, nem a nuvem nem o agente. Vale o retorno MAIS NOVO que fala de bloqueio: se depois dele vier "Sim", AG DESBLOQ BNF, AVERBE JÁ, 266, "Averbação não realizada… bloqueado" ou, na renovação da troca, EM AVERBAÇÃO (B757), o benefício bloqueou de novo → pedir outra vez. Na nuvem: B929, no ar desde 25/12 13:55 (`B929 = 0` desliga).
 
 ## Largada 18/12 e anuência do novo — B693 (Stefany 18/12 17:28)
 - Quem já estava na fase de desbloqueio (ou sem assinar) **até 15 dias antes de 18/12** entra no radar e conta os 10 dias **a partir de 18/12**, junto com a primeira turma. Chave RADAR_INI (padrão 2026-12-18).
