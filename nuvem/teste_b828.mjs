@@ -26,7 +26,7 @@ function mundo(o = {}) { AGORA = T0; globalThis.__nc822 = { t: 0, n: 0 };
     const R = (j, s = 200) => new Response(JSON.stringify(j), { status: s, headers: { 'content-type': 'application/json' } });
     let b = {}; try { b = JSON.parse((op && op.body) || '{}'); } catch (e) {}
     if (/zapresponder/.test(u)) { let mm;
-      if ((mm = u.match(/\/api\/v2\/conversations\/chatId\/(\d+)/))) { const i = Object.keys(S.C).find(k => S.C[k].fone.slice(-8) === mm[1].slice(-8)); return i !== undefined ? R({ conversations: [{ _id: conv(+i), isFechado: false, pushName: 'Cliente ' + i }] }) : R({}, 404); }
+      if ((mm = u.match(/\/api\/v2\/conversations\/chatId\/(\d+)/))) { const i = Object.keys(S.C).find(k => S.C[k].fone.slice(-8) === mm[1].slice(-8)); return i !== undefined ? R({ conversations: [{ _id: conv(+i), isFechado: false, pushName: 'Cliente ' + i, sessionId: 'sid' + i /* B927: conversa aberta do Zap tem departamento (sem ele o envio de verdade dá 404) */ }] }) : R({}, 404); }
       if ((mm = u.match(/\/api\/v2\/conversations\/([0-9a-f]{24})\/messages/))) { const i = Object.keys(S.C).find(k => conv(+k) === mm[1]); S.lidas++; return R({ messages: i !== undefined ? (typeof S.C[i].ms === 'function' ? S.C[i].ms() : S.C[i].ms) : [] }); }
       if (m === 'POST') { if (b.message !== undefined || b.number !== undefined) S.zap.push({ para: String(b.number || b.chatId || ''), texto: String(b.message || '') }); return R({ ok: true }); }
       return R({}, 404); }

@@ -1,0 +1,22 @@
+[
+ [
+  "const evoFase = tx => { const s = String(tx || ''); if (EVO_NEUTRO714.test(s)) return null;",
+  "/* B929 (Stefany 25/12 11:50 'Resolva'; caso real: o INSS respondeu 'bloqueado para empréstimo: Não' em 21/12 e o radar pediu o desbloqueio todos os dias até 25/12 — 5 propostas do C6 assim): a resposta do INSS que diz NÃO tem as mesmas palavras do bloqueio e virava fase 'desbloqueio'. Agora 'Benefício bloqueado para empréstimo: Não' / 'Tipo de bloqueio: 0 - Sem bloqueio' não é fase nenhuma e, sendo o retorno mais novo que fala de bloqueio, encerra a fase guardada (evolução e radar). Bloqueio mais novo que ela — inclusive o EM AVERBAÇÃO da renovação da troca (B757) — continua pedindo o desbloqueio. B929 = 0 desliga. Contadores b929_fim, b929_radar. */ const b929On = env => String((((env || ENV892) || {}).B929) || '1') !== '0'; const LIVRE929_RE = /TIPO\\s+DE\\s+BLOQUEIO\\s*:\\s*0\\b|BLOQUEADO\\s+PARA\\s+EMPR[EÉ]STIMO\\s*:\\s*N[ÃA]O(?![A-ZÀ-Ü])/i, PRESO929_RE = /TIPO\\s+DE\\s+BLOQUEIO\\s*:\\s*[1-9]|BLOQUEADO\\s+PARA\\s+EMPR[EÉ]STIMO\\s*:\\s*SIM|BLOQUEADO\\s+OU\\s+INELEG/i; const livre929 = (env, tx) => { const s = String(tx || ''); return b929On(env) && LIVRE929_RE.test(s) && !PRESO929_RE.test(s); }; function livreTop929(env, R, d) { try { if (!b929On(env)) return null; for (const r of (R || []).filter(x => x && x.tx).slice().sort((a, b) => (+b.t || 0) - (+a.t || 0))) { if (livre929(env, r.tx)) return r; if ((evoFase757(env, r.tx, d) || [])[0] === 'desbloqueio' || /DESBLOQ|BLOQUEAD|INELEG/i.test(String(r.tx))) return null; } return null; } catch (e) { return null; } }   /* o retorno mais novo que fala de bloqueio é a resposta 'sem bloqueio'? devolve ele; senão null */ const evoFase = tx => { const s = String(tx || ''); if (EVO_NEUTRO714.test(s) || livre929(null, s)) return null;"
+ ],
+ [
+  "const f = evoTbm892(env, f0892, top, R) || f0892;",
+  "const l929 = livreTop929(env, R, d); const f = l929 && (f0892 || [])[0] === 'desbloqueio' ? null : (evoTbm892(env, f0892, top, R) || f0892);"
+ ],
+ [
+  "const chave = (f ? f[0] : (memo717 && fAnt717 && fAnt717 !== 'outra' ? fAnt717 : 'outra')) + '|' + top.t;",
+  "if (!f && l929 && fAnt717 === 'desbloqueio') { fAnt717 = 'outra'; try { await cntMais(env, 'b929_fim'); await log(env, 'f2', 'EVOLUÇÃO ' + String(br.proposal_number || id) + ': o INSS respondeu SEM BLOQUEIO (' + diaCnt(l929.t).split('-').reverse().slice(0, 2).join('/') + ' ' + hm2(l929.t) + ') → a fase de desbloqueio terminou, sem cobrança (B929)'); } catch (e) {} }   /* B929 */ const chave = (f ? f[0] : (memo717 && fAnt717 && fAnt717 !== 'outra' ? fAnt717 : 'outra')) + '|' + top.t;"
+ ],
+ [
+  "if (!sit9 && fase === 'desbloqueio' && String(env.DESB_WA_ESTRITO || '1') !== '0') sit9 = desbWaPode757(",
+  "if (!sit9 && fase === 'desbloqueio') { const l929 = livreTop929(env, R9, p); if (l929) { sit9 = 'o INSS já respondeu SEM BLOQUEIO em ' + diaCnt(l929.t).split('-').reverse().slice(0, 2).join('/') + ' às ' + hm2(l929.t) + ' → não cobra mais o desbloqueio (B929)'; try { await kp('evo_' + p.id, 'outra|' + l929.t, 20 * 864e5); await cntMais(env, 'b929_radar'); } catch (e) {} } }   /* B929 */ if (!sit9 && fase === 'desbloqueio' && String(env.DESB_WA_ESTRITO || '1') !== '0') sit9 = desbWaPode757("
+ ],
+ [
+  "const fase = B814_DESB.test(top.tx) ? 'desbloqueio' :",
+  "const fase = B814_DESB.test(top.tx) && !livre929(null, top.tx) ? 'desbloqueio' :"
+ ]
+]

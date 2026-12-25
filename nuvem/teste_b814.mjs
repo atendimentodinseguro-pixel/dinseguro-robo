@@ -13,7 +13,8 @@ const avisaNtfy = async (env, t, d) => { avisos.push([t, d]); return true; }; co
 const pgMax876 = (env, n) => Math.max(n, 60), corte876 = async () => {};   // B876: o teto de páginas da leitura (testado no teste_b876)
 const tbmSrc = corta('const TBM892_RE =', 'catch (e) { return false; } }');   // B892: TBM892_RE, TIPOBLOQ892_RE e tbm892 (o código real)
 const b892On = env => String((env || {}).B892 || '1') !== '0';
-const R = new Function('rptFer', 'horaBR', 'ncReq2', 'avisaNtfy', 'log', 'cntMais', 'Date', 'pgMax876', 'corte876', 'b892On', tbmSrc + '\n' + bloco + '\n; return { b814Fase, b814Uteis, b814Roda };')(rptFer, horaBR, ncReq2, avisaNtfy, (e, k, m) => log(e, k, m), cntMais, class extends Date { static now() { return AGORA; } }, pgMax876, corte876, b892On);
+const livreSrc = src.includes('const b929On =') ? 'let ENV892 = null; ' + corta('const b929On =', 'LIVRE929_RE.test(s) && !PRESO929_RE.test(s); };') : '';   // B929: livre929 (o código real)
+const R = new Function('rptFer', 'horaBR', 'ncReq2', 'avisaNtfy', 'log', 'cntMais', 'Date', 'pgMax876', 'corte876', 'b892On', tbmSrc + '\n' + livreSrc + '\n' + bloco + '\n; return { b814Fase, b814Uteis, b814Roda };')(rptFer, horaBR, ncReq2, avisaNtfy, (e, k, m) => log(e, k, m), cntMais, class extends Date { static now() { return AGORA; } }, pgMax876, corte876, b892On);
 const o = (t, tx, src = 'API') => ({ created_at: t, text: tx, source: src });
 // desbloqueio FACTA parado desde 17/12 (o caso real, com textos iguais e dados trocados)
 const desb = [o('2026-12-17T07:40:00-03:00', '264 - PORTABILIDADE AGUARDANDO DESBLOQUEIO'), o('2026-12-17T07:40:00-03:00', '264 - PORTABILIDADE AGUARDANDO DESBLOQUEIO - Benefício bloqueado. Aguardando desbloqueio de benefício.'), o('2026-12-17T07:36:00-03:00', '168 - AGUARDA CADASTRO CIP - TERMO DE PORTABILIDADE ACEITO PELA CTC.'), o('2026-12-17T07:33:00-03:00', '<strong>Alteração</strong>', 'Alteracao')];
