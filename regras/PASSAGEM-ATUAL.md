@@ -6,6 +6,15 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 25/12 09:46 — chat da auditoria (conta 1): ABAS DO ROBÔ REABERTAS às 09:10 (pedido da Stefany 09:01 "abra as abas") · portal do DAYCOVAL fora do ar
+
+- **O que foi feito:** com o robô sem bater desde 01:38 e nenhuma aba dele à vista, abri de uma vez, num grupo de abas deste chat (Chrome do atendimento), as 8 abas: Zap Responder, WhatsApp Web, Multicorban, New Corban (`?p=propostas`), FullConsig, Quali, C6 Autorizador e Daycoval. Zap, WhatsApp Web, New Corban, Quali e C6 entraram sozinhos; Multicorban (Conectar) e FullConsig (Login) com 1 clique nos dados salvos, e voltei cada uma para a tela de consulta. Nenhuma senha digitada. Botmaker não foi aberto. Antes de abrir conferi que nada do robô estava vivo (última batida 01:38:42, última leitura da esteira do C6 01:34) — as abas voltaram por isto, não sozinhas.
+- **Como ficou (09:40–09:45):** `batida_viva` em dia; `pecas` → `ab`: zap, wa, quali, c6, nc e mc com pulso; esteira do C6 lida de novo; WhatsApp Web é aba única (sem aviso de "usar aqui") e está mandando ("direto: ok" às 09:39); o aviso vermelho do vigia na tela do Zap só aponta o Daycoval.
+- ⚠ **A aba do New Corban NÃO está na tela de login.** Ela está na lista de propostas (`?p=propostas`, a tela que o robô usa), logada, com a lista carregada. O `pw` = 1 do `pecas` vem de 7 campos de senha ESCONDIDOS que essa tela tem (nenhum visível, nenhum botão de entrar). Não precisa de ninguém na tela. Vale para quem lê o `pecas`: nesta tela o `pw` não quer dizer login.
+- ⚠ **Daycoval: o portal de crédito não responde.** 3 navegações → página de erro do Chrome. Teste das 09:42 de dentro do Chrome do atendimento: o portal não respondeu em 15 s (imagem e pedido direto), e o site público do banco respondeu em 0,3 s. A aba ficou aberta na página de erro; o robô não roda em página de erro, então quando o portal voltar ela precisa de F5 e do clique em ENTRAR (token = só a Stefany). O último pulso da aba antiga foi ~20:14 de 24/12: pode ser o portal fora desde então (hipótese, não provada) — hoje é feriado.
+- **Não sei** por que tudo parou às 01:38 (computador desligado, suspenso ou Chrome fechado); o Chrome reconectou às 08:54.
+- As abas estão no grupo deste chat; os outros chats não as enxergam. Não naveguem nelas.
+
 ## 25/12 09:25 — plantão do engenheiro: ROBÔ DO CHROME PARADO de 01:38 a 09:09 · B923 NO AR (09:19)
 
 - **Robô parado 7 h 31 (01:38 → 09:09):** todas as abas pararam juntas (Chrome ou computador); as rodadas do plantão de 01:53 a 07:53 também não rodaram. A nuvem atendeu o Zap sozinha. Voltou às 09:09 com as abas recarregadas; documentos do C6 e fila do WhatsApp Web andando de novo. **Ficaram:** aba do New Corban na tela de login (`pecas` → `ab.nc.pw` = 1) e aba do Daycoval sem pulso desde 20:16 de 24/12 — as duas precisam de alguém na tela.
