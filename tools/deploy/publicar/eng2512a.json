@@ -1,0 +1,6 @@
+[
+ [
+  "return t.replace(/\\bcliente recusou/gi, 'cliente disse não');",
+  "return t.replace(/\\bcliente recusou/gi, 'cliente disse não').replace(/(^|\\s)n[ãa]o recusou(?=[\\s,;.]|$)/gi, '$1sem recusa');   /* engenheiro 25/12, falha 4160: 'não recusou' no motivo do encerramento também virava falha */"
+ ]
+]
