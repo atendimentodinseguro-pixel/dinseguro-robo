@@ -1,0 +1,18 @@
+[
+[
+"let n898 = 0;   /* B898 */",
+"let n898 = 0;   /* B898 */ const b900 = String(env.B900 || '1') !== '0';   /* B900 */"
+],
+[
+"let L = []; if (R.h) { const m = await bmMsgs(env, R.h, 120); if (m.erro) { R.prox = ag + 10 * 60000; await grava(); continue; }",
+"let nota900 = 0, j900 = 0;   /* B900 */ let L = []; if (R.h) { const m = await bmMsgs(env, R.h, 120); if (m.erro) { R.prox = ag + 10 * 60000; await grava(); continue; }"
+],
+[
+"L = (g.j.messages || []).filter(m => m && !m.isRemoved && m.autor !== 'system' && m.autor !== 'comentario').map(m => ({ t: Date.parse(m.createdAt) || 0, u: m.autor === 'usuario', tx: f2TxtMsg(m) })); }\n      L.sort((a, b) => a.t - b.t); const nos = re => L.some(x => !x.u && re.test(x.tx)); const ult = L[L.length - 1];",
+"L = (g.j.messages || []).filter(m => m && !m.isRemoved && m.autor !== 'system' && m.autor !== 'comentario').map(m => ({ t: Date.parse(m.createdAt) || 0, u: m.autor === 'usuario', tx: f2TxtMsg(m) })); if (b900) { for (const m9 of (g.j.messages || [])) { if (m9 && !m9.isRemoved && m9.autor === 'comentario' && /AGENTE NUVEM/.test(f2TxtMsg(m9))) nota900 = Math.max(nota900, Date.parse(m9.createdAt) || 0); } }   /* B900: a nota mais nova do AGENTE nesta conversa (as notas da nuvem, '☁️ NUVEM', não contam) */ }\n      L.sort((a, b) => a.t - b.t); const nos = re => L.some(x => !x.u && re.test(x.tx)); const ult = L[L.length - 1];"
+],
+[
+"if (!cortesia(t) && t) await agente('o cliente respondeu à régua: \"' + t.slice(0, 160) + '\". Responder.'); }\n      if (R.parou) continue;",
+"if (!cortesia(t) && t) { if (b900 && nota900 - x.t >= 15000) j900++; else await agente('o cliente respondeu à régua: \"' + t.slice(0, 160) + '\". Responder.'); } }   /* B900 (OK da Stefany 25/12 14:43): fala que já tem nota do agente 15 s ou mais depois dela foi vista em tempo real — a régua não abre outro chamado para a mesma fala. B900 = 0 volta ao de antes */\n      if (j900) { try { await cntMais(env, 'b900_javisto'); } catch (eC) {} await log(env, 'f2', String(R.fone).slice(-4) + ' RÉGUA DA PORT: ' + j900 + ' fala(s) do cliente já vista(s) pelo agente (nota dele depois da fala) → só marquei como lida(s), sem abrir outro chamado (B900)'); }\n      if (R.parou) continue;"
+]
+]
