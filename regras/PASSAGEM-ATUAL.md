@@ -10,6 +10,10 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 - **B927** (54fba47) "publicado: 8 trecho(s) · tamanho 2460026 → 2464945 · ar igual ao enviado: true · configurações iguais: true" · **B928** (3a416c4) "3 trecho(s) · 2464945 → 2472149 · true · true" · **B929** (de81c78) "5 trecho(s) · 2472149 → 2474635 · true · true".
 - Conferido no ar: tabela `zsid` criada e já guardando departamento; `log:erro` sem erro novo depois das 13:54.
+- **B929 já agiu com cliente real:** `b929_fim` = 2 às 13:59 (duas propostas do C6 com "sem bloqueio" saíram da fase, sem chamar o agente). As outras paradas saem pelo radar de 26/12 (o de hoje já tinha a marca do dia).
+- **Ensaio a seco da B928 com os dados reais de hoje** (função real + propostas do New Corban + esteira do C6; só leitura): dos 77 que receberam toque ou chamada do agente de manhã, **17 teriam ficado de fora** (8 pelo Zap, 5 pelo WhatsApp Web, 4 chamadas do agente), todos com proposta assinada ou paga antes do toque; 3 seguem porque ainda falta assinar outra; 28 sem CPF na nuvem seguem como sempre. Nenhum cliente em negociação seria cortado.
+- **Daycoval:** 3ª tentativa às 14:00 — o portal de crédito continua sem responder (15 s) do Chrome do atendimento. Próxima (e última deste chat): segunda 28/12 07:30.
+- **Precisa da tela do C6 (Stefany avisada neste chat):** cliente do Zap final 6185, duas trocas assinadas paradas em AJUSTAR MARGEM desde 23/12 por 1 centavo na parcela. O robô não tem rotina para isso (o pedido do agente ao robô em 24/12 não teve resultado) e o aviso da hora dizia só "parado". Achado para depois: `EVO_FASES` não tem AJUSTAR MARGEM — quando o C6 pede o ajuste, ninguém é chamado pela evolução.
 - Regras: situação 06 (quem já fechou), 12 (00 T no WhatsApp Web), 07 (INSS "sem bloqueio"), índice e 2 linhas na RESPOSTA-RAPIDA.
 - **Falta ver com cliente real:** o follow-up de 26/12 a partir das 8h15 (contadores `b927_sid`, `b927_semsid`, `b927_bm`, `b927_hoje`, `b928_ass`, `b928_oferta`, `b928_pend`, `b928_ncfalha`, `b928_t`) e o radar (`b929_fim`, `b929_radar`). Este chat confere amanhã de manhã.
 - **Próximo número livre:** B930.
