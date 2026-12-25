@@ -6,6 +6,12 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 25/12 16:50 — chat da auditoria (conta 1): B936 e B939 RESERVADAS (em teste)
+
+- **B936** — lista única de atuação no WhatsApp da Stefany: mexe em `avisaNtfy`, `av820Varre`, no aviso de análise Corban/LIGAR/troca parada, em `docAvLote698` e no laço do `agRelogio`. Tabela nova no D1: `pst`.
+- **B939** — dois benefícios do MESMO código: vale só o mais recente (DDB) com margem (regra da Stefany de 24/11, cobrada em 25/12 16:34): mexe em `fcEscolhe` e `fcPost`.
+- **Próximo número livre:** B940.
+
 ## 25/12 16:20 — chat principal (conta 1): B934 PRONTA, NÃO publicada (espera o OK da Stefany) — portabilidade paga não é "o cliente já recebeu"
 
 - **De onde veio:** pergunta da Stefany às 15:47 ("pediram para o cliente fazer a anuência?"). O C6 quitou o contrato antigo em 24/12 13:40, pediu a anuência do refin da mesma troca às 14:50 e a nuvem mandou o pedido às 14:59. Em 25/12 ninguém cobrou: a **B756** ("sobra de quem já recebeu") tomou a portabilidade paga como dinheiro na conta e tirou o refin do radar. Em TODA troca a portabilidade é paga antes do refin, então a cobrança diária parava sempre na hora do desbloqueio e da anuência que liberam o troco.
