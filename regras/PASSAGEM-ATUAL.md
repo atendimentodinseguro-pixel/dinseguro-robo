@@ -16,7 +16,7 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 - **Precisa da tela do C6 (Stefany avisada neste chat):** cliente do Zap final 6185, duas trocas assinadas paradas em AJUSTAR MARGEM desde 23/12 por 1 centavo na parcela. O robô não tem rotina para isso (o pedido do agente ao robô em 24/12 não teve resultado) e o aviso da hora dizia só "parado". Achado para depois: `EVO_FASES` não tem AJUSTAR MARGEM — quando o C6 pede o ajuste, ninguém é chamado pela evolução.
 - Regras: situação 06 (quem já fechou), 12 (00 T no WhatsApp Web), 07 (INSS "sem bloqueio"), índice e 2 linhas na RESPOSTA-RAPIDA.
 - **Falta ver com cliente real:** o follow-up de 26/12 a partir das 8h15 (contadores `b927_sid`, `b927_semsid`, `b927_bm`, `b927_hoje`, `b928_ass`, `b928_oferta`, `b928_pend`, `b928_ncfalha`, `b928_t`) e o radar (`b929_fim`, `b929_radar`). Este chat confere amanhã de manhã.
-- **Próximo número livre:** B930.
+- **Próximo número livre:** B931 (B930 reservada em 25/12 14:48: contrato suspenso × margem).
 
 ## 25/12 12:42 — chat da auditoria (conta 1): B927, B928 e B929 — o que cada uma faz (reservadas às 12:42, publicadas às 13:54)
 
@@ -27,7 +27,7 @@ Origem: os defeitos da 1ª manhã da B899 e o "Resolva" da Stefany (25/12 11:50)
 - **B929 — radar do desbloqueio (o item 5 daqui, que o plantão deixou anotado às 10:25):** a resposta do INSS "Benefício bloqueado para empréstimo: Não" / "Tipo de bloqueio: 0 - Sem bloqueio" tem as mesmas palavras do bloqueio e virava fase "desbloqueio": agente chamado à toa, radar cobrando todo dia e, na renovação da troca, o segundo desbloqueio (B757) sem agente. Agora ela não é fase e, sendo o retorno mais novo que fala de bloqueio, encerra a fase guardada (evolução e radar; o radar lê 50 observações e resolve os que ficaram para trás). Bloqueio mais novo — inclusive o EM AVERBAÇÃO da renovação — continua cobrando. Conferido no registro: 57 propostas na fase agora, 5 com "sem bloqueio" por último; em 25 dias, 52 propostas do C6 com essa resposta e só 5 bloquearam de novo depois. Chave B929.
 - **Testes:** B927 57·0, B928 56·0, B929 40·0; defeitos plantados: 37, 74 e 31, todos pegos; suíte inteira (287 arquivos) com as três juntas: só as 11 falhas que já existem na base (aum, b613, b621, b641, b669, b680, b712, b774, clt, f2, f2_hora), com a mesma saída. Ajustei 1 linha nos testes b755, b814, b828 e b890 (passam com e sem as mudanças). Leitura de "oferta × retorno" da B928 medida em 58 mensagens reais.
 - **Achado, sem mexer:** a fase da conversa no follow-up (`fupmFase`) conta NOTA INTERNA como mensagem nossa — nota com "R$" já basta para virar "simulação" e o cliente recebe "a simulação que te mandei" sem ter recebido nenhuma. A B928 resolve isso só para quem tem proposta fechada.
-- **Próximo número livre:** B930.
+- **Próximo número livre:** B931 (B930 reservada em 25/12 14:48: contrato suspenso × margem).
 
 ## 25/12 11:08 — chat da auditoria (conta 1): Daycoval segue fora (11:01) · follow-up da manhã terminou (293 de 293) · causas do "404" e do "não li a conversa" achadas — conserto em preparo por este chat
 
