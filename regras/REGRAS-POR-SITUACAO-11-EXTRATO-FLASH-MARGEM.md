@@ -21,7 +21,7 @@
 
 [B112] - **Extrato** que o cliente manda → ABRIR o PDF e conferir a margem antes de liberar link; vale o extrato (PADRAO-EXTRATO-DE-EMPRESTIMO-CONFERIR-MARGEM).
 
-[B113] - **Dois benefícios da mesma espécie** → usar o mais recente (DDB). Espécies diferentes → simular os dois.
+[B113] - **Dois benefícios da mesma espécie** → usar o mais recente (DDB). Espécies diferentes → simular os dois. (Stefany 24/11; cobrada de novo em 25/12/2026 16:34.) Só conta benefício ATIVO. Mesmo código e os dois ativos: vale o mais recente **que tem margem**; o mais antigo não entra na simulação, na oferta nem na digitação, mesmo com margem maior. DDB em branco (31/12/1969) ou igual nos dois → vale o de número maior. A nuvem faz isso sozinha desde 25/12 17:29 (B939; `B939 = 0` desliga) e, quando consulta a margem para o agente, diz qual não usar.
 
 
 ## (origem) ⭐⭐ REGRAS ANTIGAS — 2ª PARTE (auditoria 29/11 11:15; origem entre parênteses)

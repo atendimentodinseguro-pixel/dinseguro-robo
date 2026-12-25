@@ -35,7 +35,7 @@
 
 [B106] - **Bancos:** BMG fora (nem citar o nome). Presença não, por enquanto. 74–76 anos não invalidez → C6. Nunca tabelas "Flex". Banco para o cliente sempre pelo NOME (Caixa, Itaú, Sicoob — 756 é Sicoob), nunca código.
 
-[B113] - **Dois benefícios da mesma espécie** → usar o mais recente (DDB). Espécies diferentes → simular os dois.
+[B113] - **Dois benefícios da mesma espécie** → usar o mais recente (DDB). Espécies diferentes → simular os dois. (Stefany 24/11; cobrada de novo em 25/12/2026 16:34.) Só conta benefício ATIVO. Mesmo código e os dois ativos: vale o mais recente **que tem margem**; o mais antigo não entra na simulação, na oferta nem na digitação, mesmo com margem maior. DDB em branco (31/12/1969) ou igual nos dois → vale o de número maior. A nuvem faz isso sozinha desde 25/12 17:29 (B939; `B939 = 0` desliga) e, quando consulta a margem para o agente, diz qual não usar.
 
 [B114] - **Portabilidade de consignado CLT** → não fazemos: informar, mandar o link do privado e fechar.
 

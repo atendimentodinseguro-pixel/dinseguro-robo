@@ -6,18 +6,12 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
-## 25/12 17:15 — chat da auditoria (conta 1): ACHADA A CAUSA DOS DOCUMENTOS DO C6 PRESOS — dois robôs na mesma aba (robô 17.97 + carregador 3.59 prontos, NÃO publicados: esperam o OK da Stefany)
+## 25/12 17:36 — chat da auditoria (conta 1): B936, B939 e robô 17.97 NO AR (OK da Stefany 17:28)
 
-- **Causa, vista ao vivo na aba do C6 (16:58–17:08):** além da cópia baixada (17.96) roda a cópia que o Tampermonkey guardou pelo `@require` em 23/12 (17.86). A trava do 7.07 (`__dinsViaEvalLocal`) só protege a função grande do `dinseguro-core.js`; o vigia das abas (topo do arquivo) e o bloco do C6 (fim do arquivo) ficam fora dela e rodam nas DUAS cópias. Prova: a pilha de chamadas mostra as rotinas do C6 vindas de `eval at rodar` e, ao mesmo tempo, de `userscript.html` (linhas da 17.86), com passos dobrados a 0,3 s um do outro.
-- **O que isso causa:** "abri a proposta 2 vezes em 1 h sem terminar" sem ter aberto (a 17.86 não tem a 17.93); um robô volta para a esteira enquanto o outro abre a proposta → 47 min de silêncio à toa; documento recusado só reaprovado com a foto velha (a 17.86 não tem a 17.95); e o **cancelamento automático (17.89) nunca rodou**: a 17.86 devolve toda ordem em 3 s como "cancelar à mão".
-- **Não mexer em** `dinseguro-core.js` nem `dinseguro.user.js` até publicar (ou avisar aqui). O que está pronto fica em `tools/deploy/robo-1797/` (encaixe e testes).
-- **Versão do robô reservada:** 17.97 · carregador 3.59.
-
-## 25/12 16:50 — chat da auditoria (conta 1): B936 e B939 RESERVADAS (em teste)
-
-- **B936** — lista única de atuação no WhatsApp da Stefany: mexe em `avisaNtfy`, `av820Varre`, no aviso de análise Corban/LIGAR/troca parada, em `docAvLote698` e no laço do `agRelogio`. Tabela nova no D1: `pst`.
-- **B939** — dois benefícios do MESMO código: vale só o mais recente (DDB) com margem (regra da Stefany de 24/11, cobrada em 25/12 16:34): mexe em `fcEscolhe` e `fcPost`.
-- **Próximo número livre:** B940.
+- **B936 — lista única de atuação** (17:29, "publicado: 15 trecho(s) · 2522324 → 2563166 · ar igual ao enviado: true · configurações iguais: true"). Tabela nova no D1: `pst` (uma linha por tarefa: `org` = origem, `fim` = quando saiu, `mot` = por quê). Quem chama `avisaNtfy` e sabe os dados do cliente deve passar o 4º parâmetro (`{ fone, nome, num, banco, id, fase }`): sem ele a tarefa sai sem telefone. Aviso novo que peça ação: pôr o título em `ORG936`, senão ele vai só para o histórico. Chaves: `B936`, `B936_NOTA`, `B936_MIN` (10), `B936_OK` (0 = sem a dica da resposta "ok 3", que espera o robô ler a resposta dela). Contadores `b936_entra`, `b936_sai`, `b936_lista`, `b936_nota`. **Vista com caso real:** 1ª lista entregue 17:30:34, 14 tarefas.
+- **B939 — dois benefícios do mesmo código** (17:29, "publicado: 5 trecho(s) · 2563166 → 2565022 · ar igual ao enviado: true"). `fcEscolhe` tira o mais antigo; ele continua servindo para completar conta e endereço (`contaOutro`, `cadOutro`) e aparece em `f.antigos939`. `B939 = 0` desliga; contador `b939_antigo`. **Ainda não vista com cliente real.**
+- **Robô 17.97 + carregador 3.59 — dois robôs na aba do C6.** Causa vista ao vivo (16:58–17:08): além da cópia baixada rodava a que o Tampermonkey guardou pelo `@require` em 23/12 (17.86). A trava do 7.07 só protege a função grande do `dinseguro-core.js`; o vigia das abas (topo) e o bloco do C6 (fim) ficam FORA dela. Efeitos: "2 vezes em 1 h sem terminar" sem ter aberto; 47 min de silêncio à toa; documento recusado reaprovado com a foto velha; e o cancelamento automático (17.89) nunca rodou, porque a cópia velha devolvia a ordem em 3 s. Agora: a cópia do `@require` não roda os blocos soltos (`copia1797`); enquanto o Tampermonkey não se atualiza, a nova desliga os 19 relógios da velha no C6 (`tira1797`; `GM v1797d_off = 1` desliga); a conta das aberturas é no clique (`conta1797`; `v1797_off`). **Quem escrever bloco novo fora da função grande tem de pôr `!copia1797` na condição.** Testes: `teste_robo_1797.cjs` e `teste_robo_1797_dupla.cjs` (num Chrome de verdade, com o carregador de verdade).
+- **Próximo número livre:** B940 · robô 17.98 · carregador 3.60.
 
 ## 25/12 16:20 — chat principal (conta 1): B934 PRONTA, NÃO publicada (espera o OK da Stefany) — portabilidade paga não é "o cliente já recebeu"
 
