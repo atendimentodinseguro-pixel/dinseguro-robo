@@ -1,0 +1,44 @@
+// Teste da B941 — refin do C6 recusado por CEP que falta na base do banco: digita de novo com outro CEP, sem dizer ao cliente que não aprovou. Dados inventados. Sem envio.
+// uso: node --no-warnings nuvem/teste_b941.mjs   (W8SRC=arquivo para testar outra cópia do worker)
+process.env.TZ = 'America/Sao_Paulo';
+import { DatabaseSync } from 'node:sqlite'; import fs from 'node:fs'; import os from 'node:os';
+const src = fs.readFileSync(process.env.W8SRC || new URL('./worker.js', import.meta.url).pathname, 'utf8').replace('export default {', 'const WORKER8 = {')
+  .replace('async function fcFicha(', 'async function fcFicha_orig(').replace(/const dorme2 = [^;]+;/, 'const dorme2 = async () => {};') + '\nasync function fcFicha() { return JSON.parse(JSON.stringify(globalThis.FICHA9)); }\nexport { refinApiPasso, refinOk };\n';
+const tmp = os.tmpdir() + '/worker_b941_teste_' + process.pid + '.mjs'; fs.writeFileSync(tmp, src); const W = await import(tmp);
+let ok = 0, er = 0; const T = (n, c, i) => { if (c) ok++; else { er++; console.log('ERRO:', n, i === undefined ? '' : JSON.stringify(i).slice(0, 600)); } };
+const FONE = '5518900000941', CPF = '12345678909';
+globalThis.FICHA9 = { nome: 'MARIA TESTE', nascimento: '10/01/1960', especie: '41', beneficio: '1234567890', margem: 0, conta: { banco: '104', agencia: '0379', conta: '81951587-9', tipo: 'CONTA CORRENTE', completa: 1, corrente: 1 },
+  cadastro: { nome: 'MARIA TESTE', nascimento: '10/01/1960', beneficio: '1234567890', sexo: 'F', mae: 'MAE TESTE', cep: '19999000', endereco: 'RUA A', numero: '10', bairro: 'CENTRO', cidade: 'CIDADE TESTE', uf: 'SP', renda: 1800, ddb: '10/06/2015' } };
+function mundo(o = {}) { const db = new DatabaseSync(':memory:'); db.exec('CREATE TABLE kv (k TEXT PRIMARY KEY, v TEXT, exp INTEGER); CREATE TABLE f2 (fone TEXT PRIMARY KEY, st TEXT, t INTEGER, v TEXT); CREATE TABLE cnt (d TEXT, k TEXT, n INTEGER, PRIMARY KEY (d, k))');
+  db.prepare('INSERT INTO f2 VALUES (?,?,?,?)').run(FONE, 'ofer', Date.now(), JSON.stringify({ st: 'ofer', fone: FONE, fEnvio: o.fEnvio || FONE, sid: 's', conv: 'c'.repeat(24), nm: 'Maria', cpf: CPF }));
+  const M = { msgs: [], send: [], log: [] }, kv = new Map(); const ruins = o.ruins || ['19999000'];
+  const env = Object.assign({ ZR_API_KEY: 'x', NC_TOKEN: 'y', KV: { async get(k) { return kv.has(k) ? kv.get(k) : null; }, async put(k, v) { kv.set(k, v); }, async delete(k) { kv.delete(k); } },
+    DB: { prepare(sql) { let a = []; const q = { bind(...x) { a = x; return q; }, async first() { return db.prepare(sql).get(...a) ?? null; }, async run() { return { meta: { changes: Number(db.prepare(sql).run(...a).changes) } }; }, async all() { return { results: db.prepare(sql).all(...a) }; } }; return q; } } }, o.env || {});
+  globalThis.fetch = async (u, init = {}) => { u = String(u); let b = null; try { b = init.body ? JSON.parse(init.body) : null; } catch (e) {} const R = (x, st = 200) => new Response(JSON.stringify(x), { status: st, headers: { 'content-type': 'application/json' } });
+    if (/simulate-refin$/.test(u)) return R({ data: { execution_id: 'EX' } });
+    if (/executions\/EX$/.test(u)) return R({ data: { status: 'completed', result: { simulations: [{ status: 'success', released_amount: 900, installment: 80, term: 108, table_id: 1, table_name: 'REFIN', eligibility: 'enabled_eligible', offer_token: 'T' + M.send.length }] } } });
+    if (/send-refin$/.test(u)) { M.send.push(b); return R({ data: { operation_id: M.send.length } }); }
+    if (/operations\/\d+$/.test(u)) { const s = M.send[+u.match(/(\d+)$/)[1] - 1]; if (o.falha) return R({ data: Object.assign({ status: 'failed', proposal_id: null }, o.falha) }); const c = s.address.zip_code;
+      return ruins.includes(c) ? R({ data: { status: 'failed', proposal_id: null, bank_external_id: null, error: { category: 'bank_business', outcome: 'no_offer', message: 'Cep ' + c + ' não Encontrado' } } }) : R({ data: { status: 'completed', proposal_id: 7, bank_external_id: '980000941', result: { formalization_link: 'https://c6.teste/abc' } } }); }
+    if (/\/customers\?search=/.test(u)) return R({ data: o.ncCep ? [{ id: 5 }] : [] }); if (/\/customers\/5\/addresses/.test(u)) return R({ data: [{ postal_code: '19999000' }, { postal_code: o.ncCep }] });
+    if (/viacep/.test(u)) { const c = u.match(/ws\/(\d+)/)[1]; return R({ '01001000': { logradouro: 'Praça da Sé', bairro: 'Sé', localidade: 'São Paulo', uf: 'SP' }, '16200100': { logradouro: 'Rua B', bairro: 'Centro', localidade: 'Birigui', uf: 'SP' } }[c] || { erro: true }); }
+    if (/whatsapp\/message\//.test(u)) { if (b) M.msgs.push(String(b.message || '')); return R({ ok: 1 }); } return R({}); };
+  const job = Object.assign({ api: 1, estado: 'fila', t: 1700000000000, cpf: CPF, fone: FONE, nome: 'Maria', contratos: ['0101', '0102'], valor: 800, parcela: 80, parcelaTot: 80, prazo: 108 }, o.job || {});
+  const le = () => JSON.parse((db.prepare("SELECT v FROM kv WHERE k = 'refinjob:" + CPF + "'").get() || {}).v || 'null'); db.prepare('INSERT INTO kv VALUES (?,?,?)').run('refinjob:' + CPF, JSON.stringify(job), Date.now() + 1e9);
+  const passo = async () => { const j = le(); if (/^(fila|api_dig)$/.test(j.estado)) await W.refinApiPasso(env, j); return le(); };
+  const cnt = k => (db.prepare('SELECT sum(n) n FROM cnt WHERE k = ?').get(k) || {}).n || 0; return { M, le, passo, cnt }; }
+const RECUSA = /nenhuma tabela|não gravei|recus|não aprov|reprov|fora da pol|sem oferta/i;
+{ const w = mundo(); let j = await w.passo(); T('1ª digitação com o CEP do cadastro', j.estado === 'api_dig' && w.M.send[0].address.zip_code === '19999000', [j, w.M.send]);
+  j = await w.passo(); T('CEP não encontrado → volta à fila, sem erro e sem mensagem', j.estado === 'fila' && !j.erro && j.cep941 === '01001000' && !j.opId && !w.M.msgs.length, j); T('contador', w.cnt('b941_cep') === 1);
+  j = await w.passo(); const a = (w.M.send[1] || {}).address || {}; T('2ª digitação com o CEP padrão do DDD e endereço dele', j.estado === 'api_dig' && a.zip_code === '01001000' && /S[AÃ]O PAULO/i.test(a.city) && a.state === 'SP' && a.number === '10' && /PRA[CÇ]A DA S[EÉ]/i.test(a.street), a);
+  T('chave de repetição diferente da 1ª', w.M.send[0].idempotency_key !== w.M.send[1].idempotency_key && !/k\d$/.test(w.M.send[0].idempotency_key), w.M.send.map(x => x.idempotency_key));
+  j = await w.passo(); T('gravou → link ao cliente com o texto de sempre', w.M.msgs.length <= 1 && ['enviado', 'link'].includes(j.estado) && !w.M.msgs.some(m => /não aprovou/.test(m)), [j.estado, w.M.msgs]); }
+{ const w = mundo({ ncCep: '16200100' }); await w.passo(); let j = await w.passo(); T('outro CEP do cadastro do New Corban vem antes do padrão', j.cep941 === '16200100', j); j = await w.passo(); T('digita com ele', w.M.send[1].address.zip_code === '16200100' && /BIRIGUI/i.test(w.M.send[1].address.city), w.M.send[1].address); }
+{ const w = mundo({ ncCep: '16200100', ruins: ['19999000', '16200100'] }); for (let i = 0; i < 6; i++) await w.passo(); const j = w.le(); T('o outro também falhou → padrão do DDD', w.M.send.length === 3 && w.M.send[2].address.zip_code === '01001000' && ['enviado', 'link'].includes(j.estado), [j, w.M.send.map(x => x.address.zip_code)]); T('3 chaves diferentes', new Set(w.M.send.map(x => x.idempotency_key)).size === 3); }
+{ const w = mundo({ ruins: ['19999000', '01001000'] }); for (let i = 0; i < 8; i++) await w.passo(); const j = w.le(); T('acabaram os CEPs → erro que não é recusa, sem laço', j.estado === 'erro' && !RECUSA.test(j.erro) && w.M.send.length === 2, j); }
+{ const w = mundo({ ncCep: '16200100', ruins: ['19999000', '16200100', '01001000'] }); for (let i = 0; i < 9; i++) await w.passo(); const j = w.le(); T('3 CEPs recusados → erro, 3 digitações no máximo', j.estado === 'erro' && !RECUSA.test(j.erro) && w.M.send.length === 3, j); }
+{ const w = mundo({ falha: { error: { category: 'bank_business', message: 'Operação 1 Refinanciada ou Renegociada' } } }); await w.passo(); const j = await w.passo(); T('recusa de verdade continua recusa', j.estado === 'erro' && /recusado pelo banco: Operação 1/.test(j.erro) && w.cnt('b941_cep') === 0, j); }
+{ const w = mundo({ falha: { proposal_id: 9, error: { category: 'bank_business', message: 'Cep 19999000 não Encontrado' } } }); await w.passo(); const j = await w.passo(); T('operação que já tem proposta não é digitada de novo', j.estado === 'erro' && w.M.send.length === 1, j); }
+{ const w = mundo({ env: { B941: '0' } }); await w.passo(); const j = await w.passo(); T('B941 = 0 volta ao de antes', j.estado === 'erro' && /recusado pelo banco: Cep/.test(j.erro) && w.M.send.length === 1, j); }
+{ const w = mundo({ fEnvio: '5531900000941' }); await w.passo(); const j = await w.passo(); T('padrão pelo DDD do celular (31 → MG)', j.cep941 === '30110000', j); }
+console.log('B941: ' + ok + ' certos · ' + er + ' errados'); process.exit(er ? 1 : 0);
