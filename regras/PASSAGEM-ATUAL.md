@@ -13,7 +13,9 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 - ⚠️ **Chat da auditoria:** o 17.94 que você reservou precisa sair como **17.96**, em cima do 17.95 (senão desfaz esta correção).
 - **B932 pronta, NÃO publicada (espera o OK):** no automático, quem escolhe o documento é o agente (a nuvem pegava print de tela e pulava PDF sem "RG" no nome); recusa repetida do C6 → 1 ordem nova ou 1 chamada do agente. `tools/deploy/gera_b932.py`. 21·0; suíte igual à base.
 - Aba do C6 do robô parou às 15:08 na tela DOCUMENTAÇÃO; aberta outra aba às 15:21 (17.95). Silêncio do C6 até 15:55.
-- **Próximo número livre:** B933 · robô 17.96 reservado para a auditoria.
+- **B932 NO AR** 25/12 15:37 (4ecc13e): "publicado: 5 trecho(s) · 2479090 → 2483994 · ar igual ao enviado: true · configurações iguais: true". Falta ver com cliente real.
+- **B933 pronta, NÃO publicada (espera o OK):** nota "não anexar na <nº>" passa a barrar o documento naquela proposta (a B816/B849 repetia nela mesmo com a proibição). `tools/deploy/gera_b933.py`. 11·0.
+- **Próximo número livre:** B934 · robô 17.96 reservado para a auditoria.
 
 ## 25/12 15:20 — chat principal (conta 1): B900 NO AR (14:52), com o "Sim" da Stefany de 14:43 — a régua da portabilidade não reabre para o agente fala que ele já viu
 
