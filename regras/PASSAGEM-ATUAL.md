@@ -6,11 +6,19 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 25/12 10:25 — plantão do engenheiro: B926 NO AR (10:18) — pedido AUMENTO do agente era digitado depois de o cliente pedir para cancelar (etiqueta 00 K)
+
+- **B926:** o agente escreveu `PEDIDO À NUVEM: AUMENTO` (09:53:00), o cliente pediu para cancelar (09:53:37), o agente pôs a 00 K (09:54:03) e a nuvem leu o pedido de antes às 09:54:43 e digitou o aumento (final 2746; as mensagens ficaram barradas pela B773, o link não saiu). Agora o pedido AUMENTO do agente lê a etiqueta na hora: com a 00 K a nuvem NÃO digita e devolve o pedido ("tire a 00 K e escreva o pedido AUMENTO de novo"). E quando o link do aumento é barrado pela 00 K, o chamado do agente diz que foi a etiqueta (antes: "janela fechada ou erro de envio"). "publicado: 3 trecho(s) · tamanho 2457548 → 2460026 · ar igual ao enviado: true · configurações iguais: true" (commit 5dd17669). Chaves `B926 = 0` e `B926_MOT = 0`; contadores `b926_k`, `b926_mot`. teste_b926 (33). Nenhum texto a cliente. **Ainda NÃO vista com cliente real.**
+- **Para o agente (vale desde já):** cliente com a 00 K que voltou a querer → tirar a 00 K ANTES de pedir AUMENTO (regra B773 de sempre); com a etiqueta o pedido volta sem digitar.
+- **Documento do C6 (precisa da tela):** 2 propostas com atividade DOCUMENTOS PENDENTES devolvem "abri a proposta 2 vezes em 1 h sem terminar" (finais de telefone 0764 e 3088, Zap) e cada tentativa deixa TODOS os documentos do C6 parados por 47 min (silêncio do robô 17.85, medido hoje: 09:21 → 10:11). As 3 anexadas hoje estavam em AGUARDA FORM DIG WEB. Quem tiver a tela: `dinsC6DocEstado()` na aba do C6 e anexar as duas à mão. Não mexi na fila.
+- **Para a próxima rodada de dia:** (1) troca enviada à FACTA sem o código do banco de origem → "{banco_compra} inválido" (1 caso em 24/12); (2) item 5 do chat da auditoria (radar do desbloqueio em troca do C6 em AGUARDA SLDO PORT) não foi investigado; (3) a etiqueta "05 A - link enviado" do aumento entra mesmo quando o link não saiu.
+- **Próximo número livre:** B927.
+
 ## 25/12 10:08 — engenheiro da nuvem: B925 NO AR (10:06) — "Aprovado" de crédito do C6 punha 01 D sem assinatura
 
 - **B925:** a linha seca "Aprovado" que o C6 escreve na digitação não é mais lida como aprovação da proposta (punha 01 D e card "Assinou", e escondia a aprovação de verdade). Chave `B925 = 0`; contador `b925_credito`. Ainda não vista com cliente real; propostas que já tinham a fase errada guardada não são corrigidas.
 - **Esperando a Stefany:** (1) sim ou não para a nuvem pôr na fila do WhatsApp Web a mensagem LIVRE do agente (janela fechada; pergunta de 24/12); (2) cliente final 4182: conferir/mandar à mão a mensagem do link; (3) cliente do Zap final 3088: documento do C6 que o robô não anexou — ver a aba do C6 ou anexar à mão.
-- **Próximo número livre:** B926.
+- (número seguinte: ver a seção de cima)
 
 ## 25/12 10:05 — chat da auditoria (conta 1): B899 — 1ª MANHÃ COM CLIENTE REAL (conferência só de leitura; nada gravado, nada publicado)
 
