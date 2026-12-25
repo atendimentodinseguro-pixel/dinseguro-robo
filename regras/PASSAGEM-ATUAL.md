@@ -6,6 +6,12 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 25/12 16:20 — engenheiro da nuvem: B938 NO AR (16:19) — troca reprovada não entra mais no valor do aviso da retenção
+
+- **B938** "publicado: 1 trecho(s) · 2518071 → 2518523 · ar igual ao enviado: true · configurações iguais: true". O aviso "o banco pode te ligar" somava o troco da troca reprovada no C6 (final 6185 leu R$ 4.876,60). Chave `B938 = 0`; contador `b938_fora`. Nenhum texto novo. Ainda não vista com cliente real.
+- **Documentos do C6 seguem presos (precisa da tela):** hipótese e detalhes no fim do `claude/ERROS-RONDA.md`.
+- **Próximo número livre:** B939 (B934 e B936 reservadas).
+
 ## 25/12 16:18 — plantão do engenheiro: B937 NO AR (16:14) — o mesmo link da troca saía 2 vezes
 
 - **B937** (9dc922a9) "publicado: 1 trecho(s) · 2516930 → 2518071 · ar igual ao enviado: true · configurações iguais: true". Cliente que já tinha feito troca e fez outra dias depois recebia o link pela troca e de novo pela AG_LINK (3 clientes em 24 e 25/12, o último final 6185). Agora a AG_LINK reconhece a proposta pelo número. Chave `B937 = 0`; contador `b937_segurou`. Nenhum texto novo a cliente. Ainda não vista com cliente real.
