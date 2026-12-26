@@ -4,7 +4,7 @@ const src = fs.readFileSync(process.env.W || new URL('./worker.js', import.meta.
 let ok = 0, er = 0; const T = (n, c, i) => { if (c) ok++; else { er++; console.log('ERRO:', n, JSON.stringify(i)); } };
 const i = src.indexOf('async function f2Chrome(env, P)'), corpo = src.slice(i, src.indexOf('/* o link está dentro da conversa?', i));
 async function roda(p, env = {}, nc = '') { const g = { gente: [], aviso: 0, dig: 0 };
-  const ctx = { ncTem1559: async () => nc, f2Troca: async () => true, f2Poe: async () => {}, f2Limpa: x => x, f2Log: async () => {}, horaBR: () => 19, kvGet1438: async () => null, kvPut1438: async () => {}, roboSemSinal: async () => 0, cntMais: async () => {}, f2DcyAviso: async () => { g.aviso++; }, f2Gente: async (e, P, m) => { g.gente.push(m); }, f2FlashFalha: async () => '', f2Digita: async () => { g.dig++; } };
+  const ctx = { segura985: async () => '', ncTem1559: async () => nc, f2Troca: async () => true, f2Poe: async () => {}, f2Limpa: x => x, f2Log: async () => {}, horaBR: () => 19, kvGet1438: async () => null, kvPut1438: async () => {}, roboSemSinal: async () => 0, cntMais: async () => {}, f2DcyAviso: async () => { g.aviso++; }, f2Gente: async (e, P, m) => { g.gente.push(m); }, f2FlashFalha: async () => '', f2Digita: async () => { g.dig++; } };
   g.P = { fone: '5531999990000', cpf: '1', tipo: 'aceite', tRep: Date.now() - 120000, lib: '1.000,00', parc: '22,00', tent: ['DAYCOVAL'], dcy765: 1, robDig: 1, ...p };
   g.r = await new Function(...Object.keys(ctx), corpo + '; return f2Chrome;')(...Object.values(ctx))({ F3_DIGITA: '1', ...env }, g.P); return g; }
 const pend = 'Daycoval: CPF pendente de aprovação e nenhum outro banco da régua faz este cliente (13.15) → Stefany decide';
