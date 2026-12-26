@@ -39,6 +39,11 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 - Nada publicado por este chat. Nenhuma mensagem escrita por este chat a cliente (o lembrete é o texto padrão do radar). Clientes: `PASSAGEM-CHAT-PRINCIPAL-CLIENTES-26-12.md`, seção 2, no repositório fechado.
 - **Próximo número livre: B1003** (o mesmo da entrada do engenheiro das 16:14; a B999 foi enviada para publicar pelo chat da auditoria às 16:41, e a conferência dela é dele).
 
+## 26/12 18:38 — engenheiro da nuvem: B1005 (18:34) e B1006 (18:37) NO AR
+
+- B1005: a nota do agente "⛔ NUVEM: não mandar régua" encerra a régua da portabilidade; com o C6 pedindo documento, a mensagem do pedido do saldo espera. B1006: "Cliente com 60 anos ou mais - aprovado" no AJUSTE DE MARGEM da FACTA não é proposta aprovada. Desligar: `B1005 = 0` e `B1006 = 0`. NÃO vistas com caso real. Detalhe e pendências em `claude/ERROS-RONDA.md`.
+- **Próximo número livre: B1007** · robô 18.01.
+
 ## 26/12 18:20 — engenheiro da nuvem: B1004 NO AR (18:18)
 
 - RETORNO COMBINADO do agente vale mesmo com um "STEFANY: PENDENTE — LIGAR" na mesma nota (o das 17:30 do final 1500 tinha se perdido). C6 assinado sem documento, com o cliente sem janela no Zap, chama o agente para pedir pelo WhatsApp Web. Desligar: `B1004 = 0`. O retorno foi visto com caso real às 18:18; o pedido do documento, ainda não. Detalhe e pendências em `claude/ERROS-RONDA.md`.
