@@ -41,7 +41,7 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 ## 26/12 18:20 — engenheiro da nuvem: B1004 NO AR (18:18)
 
-- RETORNO COMBINADO do agente vale mesmo com um "STEFANY: PENDENTE — LIGAR" na mesma nota (o das 17:30 do final 1500 tinha se perdido). C6 assinado sem documento, com o cliente sem janela no Zap, chama o agente para pedir pelo WhatsApp Web. Desligar: `B1004 = 0`. NÃO vista com caso real. Detalhe e pendências em `claude/ERROS-RONDA.md`.
+- RETORNO COMBINADO do agente vale mesmo com um "STEFANY: PENDENTE — LIGAR" na mesma nota (o das 17:30 do final 1500 tinha se perdido). C6 assinado sem documento, com o cliente sem janela no Zap, chama o agente para pedir pelo WhatsApp Web. Desligar: `B1004 = 0`. O retorno foi visto com caso real às 18:18; o pedido do documento, ainda não. Detalhe e pendências em `claude/ERROS-RONDA.md`.
 - **Próximo número livre: B1005** · robô 18.01.
 
 ## 26/12 18:00 — engenheiro da nuvem: B1003 NO AR (17:58)
