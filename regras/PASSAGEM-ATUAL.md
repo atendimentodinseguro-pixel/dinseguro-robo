@@ -12,7 +12,7 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 - **Ordem de publicação, um json por envio:** B962, B958, B961, B960, B959. A B960 leva junto o `teste_b945.mjs` novo (`reserva/teste_b945_com_b960.mjs`). Depois das cinco, rodar `docs_depois.py HH:MM` (manual do agente, resumo e índice).
 - **Já mudou agora, sem publicar código:** a regra B952 do agente ganhou "cancelar proposta já assinada", "login, senha e acesso a banco" (Stefany) e "tela de banco" (engenheiro), no manual, na RESPOSTA-RAPIDA, nas essenciais e no arquivo 10.
 - **Achado de operação (Stefany avisada neste chat):** o login do Presença está bloqueado no New Corban desde 25/12 06:05 e o C6 não autoriza CLT no login novo desde 22/12 (`bank.operation_not_authorized`). CLT só está saindo pela FACTA.
-- **Próximo número livre:** B963 · robô 18.00 · carregador 3.60.
+- **Próximo número livre:** B964 (B963 no ar desde 26/12 02:12, engenheiro) · robô 18.00 · carregador 3.60.
 
 ## 25/12 23:21 — chat da auditoria (conta 1): RESERVA B961 e B962 (nada publicado; publicar só com o OK da Stefany)
 
