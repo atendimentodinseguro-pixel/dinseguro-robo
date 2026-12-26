@@ -6,6 +6,12 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 26/12 09:15 — chat da auditoria (conta 1): conferência do follow-up (B927, B928, B929) PARADA por falta do computador
+
+- Os resultados do dia (`fupm:2026-12-26`), os contadores e as amostras só se leem no D1, pelo Chrome, que segue fora às 09:11. A conferência está agendada para rodar sozinha quando o computador voltar.
+- **O que já se sabe sem o D1:** o follow-up saiu a partir das 8h; o engenheiro achou toques errados em quem já tinha aceitado, tinha troca em andamento, tinha a 00 K ou já tinha o desfecho, e corrigiu na B971 (08:47). A B928 não cobre esses casos: ela só olha proposta fechada no banco.
+- **Ainda NÃO visto com cliente real:** B927 (departamento do último contato, chamada do agente sem departamento, conversa da época do Botmaker) e B928 (já assinou, 00 T no WhatsApp Web).
+
 ## 26/12 08:15 — chat da auditoria (conta 1): B961 RETIRADA; conferência das 8h (nada publicado)
 
 - **B961 não publicar.** A causa que ela consertava estava errada. A mensagem de 25/12 22:53 existia: a API do Zap abriu outra conversa para ela e eu só tinha olhado a antiga. O cliente leu, e a troca do C6 saiu de "espera assinatura" às 06:50 de 26/12. Mandar o link para a fila do WhatsApp Web teria atrasado o cliente. Quem for conferir envio com a conversa encerrada: buscar todas as conversas do telefone, não só a última conhecida.
