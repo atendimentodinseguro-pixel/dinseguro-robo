@@ -49,4 +49,8 @@ T('C0 o pedido "conta=<banco agência conta>" é lido', !!conta && String(conta.
   const { env } = mk({}, []); globalThis.fetch = async () => new Response('x', { status: 500 }); const src = SRC; T('E1 sem resposta do New Corban = ainda espera', /if \(!L\) return nums;/.test(src)); }
 { // 7) chave desligada
   T('F1 chave B802 no comando do agente', /String\(env\.B802 \|\| '1'\) !== '0' && P && P\.cpf\) \{ const d802/.test(SRC)); }
+{ // 8) B979 (26/12, falha 4387): o saldo real do pedido anterior segue na troca refeita
+  const SR = { '0110000001': 1000.5 }, um = async (envX, t0) => { const { env, kv, poe } = mk(envX, [pr(980000001, 'awaiting_formalization')]); poe('portjob:' + CPF, Object.assign(jobVelho('enviado', [{ banco: 'C6', propostas: ['980000001'] }]), { saldoReal: SR, t0 })); const r = await W.trocaConta802(env, P0(), FONE, conta, 'x'); return [r, JSON.parse(kv('portjob:' + CPF))]; };
+  let [r, j] = await um({}, Date.now() - 3600000); T('G1 leva o saldo real', r === 1 && JSON.stringify(j.saldoReal) === JSON.stringify(SR), j);
+  [r, j] = await um({}, Date.now() - 8 * 864e5); T('G2 saldo de mais de 7 dias não vai', r === 1 && !j.saldoReal, j); [r, j] = await um({ B979: '0' }, Date.now() - 3600000); T('G3 B979 = 0: como era', r === 1 && !j.saldoReal, j); }
 console.log('B802: ' + ok + ' certos · ' + er + ' errados'); process.exit(er ? 1 : 0);
