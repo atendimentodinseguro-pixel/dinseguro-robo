@@ -1,0 +1,18 @@
+[
+ [
+  "function acAprovado(p, det) {",
+  "/* B1006 (engenheiro 26/12, falha 4511, final 9035): a FACTA escreve '145 - AJUSTE DE MARGEM - Cliente com 60 anos ou mais - aprovado.'; esse 'aprovado' é da conferência de idade, a proposta segue em ajuste de margem (no aumento, a espera do salário novo), e a nuvem mandava o agente dar o aviso de APROVADO (regra de 06/12 18:40: aprovado só com status de aprovado no banco). Só essa frase, só no AJUSTE DE MARGEM, deixa de contar; o resto do texto decide como antes. B1006 = 0 desliga */\nconst idade1006 = tx => { const s = String(tx || ''); return String((((typeof ENV892 === 'undefined' ? null : ENV892) || {}).B1006) || '1') === '0' ? s : s.replace(/(AJUSTE\\s+DE\\s+MARGEM[^|·]{0,20}?)Cliente\\s+com\\s+60\\s+anos\\s+ou\\s+mais\\s*-\\s*aprovad[oa]/gi, '$1'); };\nfunction acAprovado(p, det) {"
+ ],
+ [
+  "const st = String(br.bank_status_description || '') + ' ' + String(br.bank_status || ''); return AC_APROV.test(st)",
+  "const st = idade1006(br.bank_status_description) + ' ' + String(br.bank_status || ''); return AC_APROV.test(st)"
+ ],
+ [
+  "(AC_APROV.test(u) && !AC_NAO_APROV.test(u.replace(",
+  "(AC_APROV.test(idade1006(u)) && !AC_NAO_APROV.test(u.replace("
+ ],
+ [
+  "const evoFase = tx => { const s = String(tx || '');",
+  "const evoFase = tx => { const s = typeof idade1006 === 'function' ? idade1006(tx) : String(tx || '');"
+ ]
+]
