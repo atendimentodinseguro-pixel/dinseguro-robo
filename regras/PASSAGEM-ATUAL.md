@@ -1,23 +1,10 @@
-# PASSAGEM DE ATENDIMENTO — CONTA 2 → CONTA 1 (21/12/2026, 19:40)
+# PASSAGEM DE ATENDIMENTO — CONTA 1 → CONTA 2 (26/12/2026, 10:10)
 
-> ⭐ **TROCA 21/12/2026 ~19:45 — CONTA 2 → CONTA 1 (Claude 1).** Comece por `regras/PASSAGEM-SEMANAL-21-12.md`: resumo da semana, como publicar, pendências e o complemento do chat principal (seção 5). Este arquivo continua sendo o diário detalhado. Os clientes em aberto, com nome e CPF, vão no texto que a Stefany cola no chat novo.
+> ⭐ **TROCA 26/12/2026 ~10:10 — CONTA 1 → CONTA 2 (Claude 2).** A conta 1 bateu o limite de uso (o plantão das 09:53 falhou com USAGE_LIMIT_REACHED). Comece por `regras/PASSAGEM-SEMANAL-26-12.md`: primeiros passos (AG_CONTA = 2 com o OK da Stefany; tarefas agendadas da conta 1), o que entrou de 21/12 a 26/12, pendências (B976 e B977 reservadas, próximo livre B978) e onde olhar. Este arquivo continua sendo o diário detalhado. A troca anterior (conta 2 → conta 1, 21/12) está em `regras/PASSAGEM-SEMANAL-21-12.md`. Os clientes em aberto, com nome e CPF, vão no texto que a Stefany cola no chat novo.
 
 Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de conta de cliente: este repositório é aberto. Os clientes em aberto, com nome e CPF, vão no texto que a Stefany cola no chat novo.
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
-
-
-## 26/12 10:00 — chat de COMISSÕES (conta 1 → conta 2): passagem para o Claude 2
-
-- **Quem assume:** o Claude 2 continua o chat de comissões (coleta do TechApi, análise no chat, comissão da nuvem). Tudo está no repositório FECHADO `dinseguro-docs`, arquivo `comissoes/PASSAGEM-CHAT-COMISSOES-26-12.md` (comissão e % só lá, nunca aqui).
-- **Mudanças da semana:**
-  - coleta banco por banco pela API desde 19/12;
-  - roteiro único das duas contas em `comissoes/COMO-COLETAR-AUTOMATICO.md` (22/12);
-  - FGTS entra como 7º produto (23/12);
-  - análise no chat é uma mensagem por produto com todas as tabelas, sem resumir;
-  - gravar `com_port_novo` no D1 pelo painel só com o cabeçalho `x-atok` (com `x-cross-site-security` o POST volta 403).
-- ⚠️ **Coleta automática parada:** nenhuma coleta saiu depois de 23/12 19:26. A tarefa da conta 1 termina em menos de 1 min sem coletar, e a da conta 2 também não gravou nada. É a primeira coisa a resolver.
-- **Os outros chats:** continuam lendo a comissão em `dinseguro-docs/comissoes/COMISSOES-*-ATUAL*.md` e no kv `com_port` (versão em vigor: coleta de 23/12/2026 19:20).
 
 ## 26/12 09:49 — chat da auditoria (conta 1): B976 é do chat principal · B977 RESERVADA (cancelamento no C6)
 
@@ -40,7 +27,7 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 - **Computador do atendimento voltou às 09:20.** Sem batida do robô desde 03:33 e sem aba dele à vista, abri de uma vez, no grupo deste chat: Zap, WhatsApp Web, Multicorban, New Corban, FullConsig, Quali, C6 e Daycoval. Multicorban e FullConsig entraram com 1 clique nos dados salvos. Batida de volta às 09:25:32. O portal do Daycoval segue em página de erro. ⚠️ Já havia outra aba do C6 trabalhando desde 09:21 (não é deste grupo): a minha ficou parada pela trava do 17.99 e assume sozinha se a outra fechar. **Os outros chats não abrem aba do robô.**
 - **B949 vista com cliente real:** a primeira mensagem guardada saiu às 09:25 e a fila das 8h está andando. A mensagem que levava o link de uma troca já assinada foi tirada da fila antes de o robô voltar (OK da Stefany).
 - **Troca com link vencido desde 24/12:** refeita pelo agente às 09:32 e o link novo saiu pelo WhatsApp Web às 09:33.
-- **Próximo número livre:** B979 (B978 do engenheiro, notas do agente no radar e nos toques) (B976 reservada pelo chat principal: fila do WhatsApp Web; B977 reservada pelo chat da auditoria: cancelamento no C6) · robô 18.00 · carregador 3.60.
+- **Próximo número livre:** B978 (B976 reservada pelo chat principal: fila do WhatsApp Web; B977 reservada pelo chat da auditoria: cancelamento no C6) · robô 18.00 · carregador 3.60.
 
 ## 26/12 09:15 — chat da auditoria (conta 1): conferência do follow-up (B927, B928, B929) PARADA por falta do computador
 
