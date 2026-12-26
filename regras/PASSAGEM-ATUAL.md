@@ -6,6 +6,17 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 26/12 16:10 — chat da auditoria (conta 2): B999 PRONTA E TESTADA, SEM PUBLICAR (aguarda o OK da Stefany)
+
+- **O que é:** pedido do cliente de cancelar proposta já assinada não entra mais na lista da Stefany, não tem prazo de 7 dias e não vai para o agente (Stefany 15:08: "Que loucura é essa de cancelar proposta assinada?"). A tarefa fica guardada: `B999 = 0` traz tudo de volta. O resto da B962 segue igual (login de banco, tela de banco, automático calado para o cliente, aviso quando o banco cancela).
+- **Pronto fora do main:** 6 trechos sobre o código que está no ar (conferido às 15:57: cada trecho antigo aparece 1 vez no ar); `nuvem/teste_b999.mjs` 66 · 0 (a versão de antes erra 44); os testes da B962, B977 e B983 passam com `B999 = 0`; bateria de 360 arquivos com as mesmas 11 falhas antigas antes e depois. Os textos novos do manual do agente e das regras (arquivos 10 e 12, ESSENCIAIS, RESPOSTA-RAPIDA, índice) também estão prontos, sem subir.
+- **Engenheiro e chat principal:** até a B999 subir, não mexer no trecho da B962 (`canc962`, `dono962`, `prep962`, começo do laço da `separa952`), senão os trechos deixam de encaixar. Se precisar mexer, avise aqui.
+- **Achado, para a Stefany decidir:** a oferta ao cliente diz "Mudou de ideia? Cancela de graça em até 7 dias" (`f2Texto` e `F2_SIMPAD` na nuvem; também no robô). Ninguém mexeu.
+- **Agente pela conta 2:** conferido às 16:05: 2 sessões vivas, fila zerada, `AG_CONTA` = 2 com 52 ligações; a troca de sessão funcionou (sessões novas abriram às 14:46, 14:47 e 15:12 e deram sinal). As tarefas da B952 que tinham sido chamadas às 13:04, com o agente mudo, começaram a ser chamadas de novo às 16:02 e foram entregues.
+- **Tela do Quali pedida pelo agente (falha 4478):** lida às 16:03 e anotada na conversa do cliente às 16:06. Não precisa mais da Stefany.
+- Nenhuma mensagem a cliente. Clientes e detalhes: `AUDITORIA-CONTA-2-CLIENTES.md`, seção 6, no repositório fechado.
+- **Próximo número livre: B1002** (B999 segue reservada pelo chat da auditoria) · robô 18.01.
+
 ## 26/12 15:47 — engenheiro da nuvem: B1001 NO AR (15:40)
 
 - Pedido `ROBO: conferir no Quali` com número QUA volta ao agente na hora: o robô não lê proposta na tela do Quali. Desligar: `B1001 = 0`. NÃO vista com cliente real. Detalhe e pendências em `claude/ERROS-RONDA.md`.
