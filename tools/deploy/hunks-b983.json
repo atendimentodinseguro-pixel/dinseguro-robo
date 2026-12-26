@@ -1,0 +1,26 @@
+[
+ [
+  "const canc962 = x => {",
+  "/* B983 (26/12/2026 10:06, visto na lista): 'Ele não pediu para cancelar a proposta' era lido como pedido de cancelamento e saía da lista; com a B977, por ter 'link' no texto, o agente receberia a ordem de cancelar uma proposta boa. B983 = 0 volta ao que era */\nlet B983_ON = true; const b983On = env => String((env && env.B983) || '1') !== '0', NEG983 = /\\b(?:NAO|NUNCA|NEM)\\s+(?:PEDIU|PEDIRAM|PEDE|QUER|QUIS|QUERIA|DESEJA|PRETENDE|MANDOU|FALOU|E|ERA|FOI|HOUVE|TEM|HA)\\s+(?:(?:PARA|PRA|EM|O|A|DE|DO|DA|UM|NENHUM|PEDIDO|CASO|MAIS)\\s+){0,4}(?:CANCEL|ENCERR|ANUL)\\w*|\\bSEM\\s+(?:PEDIDO|INTENCAO|VONTADE)\\s+(?:DE\\s+)?(?:CANCEL|ENCERR|ANUL)\\w*/g, neg983 = t => B983_ON ? t.replace(NEG983, ' ') : t, CONTA983 = /\\bCONTA\\b[^.;]{0,40}\\b(?:ERRAD|TROCAD|CERTA|DIFERENTE|ALEATORIA|DEL[EA]\\b)|\\b(?:OUTRA|NOVA) CONTA\\b|\\b(?:TROCAR|MUDAR|CORRIGIR|ACERTAR|ALTERAR)\\b[^.;]{0,30}\\bCONTA\\b|\\bPOUPANCA\\b/;\nconst canc962 = x => {"
+ ],
+ [
+  "const t = sa936(x.tx).replace(NEG962, ' ').replace(/(^|[.;?]\\s*)SE (?!CANCELA)[^.;]*/g, '$1');",
+  "const t = neg983(sa936(x.tx).replace(NEG962, ' ')).replace(/(^|[.;?]\\s*)SE (?!CANCELA)[^.;]*/g, '$1');"
+ ],
+ [
+  ".test(sa936(s).replace(NEG962, ' '))).map(R));",
+  ".test(neg983(sa936(s).replace(NEG962, ' ')))).map(R));"
+ ],
+ [
+  "{ B962_ON = b962On(env); if (!B962_ON) return A;",
+  "{ B962_ON = b962On(env); B983_ON = b983On(env); if (!B962_ON) return A;"
+ ],
+ [
+  "return L.length && /\\bCONTA\\b|\\bPOUPANCA\\b|\\bREFAZER\\b|\\bREDIGIT|\\bLINK\\b/.test(sa936(x.tx)) ? L : null; };",
+  "return L.length && (B983_ON ? CONTA983 : /\\bCONTA\\b|\\bPOUPANCA\\b|\\bREFAZER\\b|\\bREDIGIT|\\bLINK\\b/).test(sa936(x.tx)) ? L : null; };"
+ ],
+ [
+  "x.tx = 'cancelar no C6 a proposta SEM assinatura e com a conta errada: PEDIDO À NUVEM: CANCELAR C6 ' + v977.join(' ') + ' CONTA ERRADA (se for da troca: AJUSTAR DADOS conta=…). Depois, o link da certa';",
+  "x.tx = B983_ON ? 'C6 SEM assinatura. O motivo não é a conta → não cancele, vence sozinha. CONTA ERRADA → PEDIDO À NUVEM: CANCELAR C6 ' + v977.join(' ') + ' CONTA ERRADA (da troca: AJUSTAR DADOS conta=…) e, depois, o link da certa' : 'cancelar no C6 a proposta SEM assinatura e com a conta errada: PEDIDO À NUVEM: CANCELAR C6 ' + v977.join(' ') + ' CONTA ERRADA (se for da troca: AJUSTAR DADOS conta=…). Depois, o link da certa';"
+ ]
+]
