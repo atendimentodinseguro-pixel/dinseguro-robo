@@ -22,8 +22,9 @@ const pedeExt = p => p.filter(t => t === 'VIDEO' || /extrato/i.test(t));
 
 /* ---------- 0. o código mudou e a chave existe ---------- */
 T('0.1 a margem baixa lê a marca do pedido de extrato, com a chave B921', SRC.includes("if (!+P.mbxT && String(env.B921 || '1') !== '0' && +P.extPed921 > 0 && Date.now() - (+P.extPed921) < 6 * 3600000) { P.mbxT = +P.extPed921;"));
-T('0.2 a escolha do cliente na oferta completa marca o pedido de extrato', SRC.includes("const x921 = await f2PedeExtratoSeFalta(env, P, io, r9.texto, 'F2: oferta — pediu o extrato (portabilidade)'); if (x921 && String(env.B921 || '1') !== '0') P.extPed921 = Date.now();"));
-T('0.3 o pedido OFERTA do agente marca gravando só o campo (sem mexer no estado)', SRC.includes("const x921 = await f2PedeExtratoSeFalta(env, P, io, r9.texto, 'F2: oferta (agente) — pediu o extrato');") && SRC.includes("UPDATE f2 SET v = json_set(v, '$.extPed921', ?2) WHERE fone = ?1"));
+const SRC968 = SRC.replace(/, null, qs9\.some\(y => y\.tipo === 'margem'\) \? null : pt9\.map\(y => y\.contrato\)\.filter\(Boolean\)\)/g, ')');   /* a B968 passou a dizer de quais contratos é a troca */
+T('0.2 a escolha do cliente na oferta completa marca o pedido de extrato', SRC968.includes("const x921 = await f2PedeExtratoSeFalta(env, P, io, r9.texto, 'F2: oferta — pediu o extrato (portabilidade)'); if (x921 && String(env.B921 || '1') !== '0') P.extPed921 = Date.now();"));
+T('0.3 o pedido OFERTA do agente marca gravando só o campo (sem mexer no estado)', SRC968.includes("const x921 = await f2PedeExtratoSeFalta(env, P, io, r9.texto, 'F2: oferta (agente) — pediu o extrato');") && SRC.includes("UPDATE f2 SET v = json_set(v, '$.extPed921', ?2) WHERE fone = ?1"));
 T('0.4 a regra B550b (extrato já pedido → não pede de novo) continua igual, logo depois', /B921 = 0 volta ao que era \*\/\n  if \(\+P\.mbxT\) \{ const min0 = Math\.max\(5, \+env\.F2_MBX_MIN \|\| 30\); if \(Date\.now\(\) - \(\+P\.mbxT\) >= min0 \* 60000/.test(SRC));
 
 /* ---------- 1. o caso de 24/12: extrato pedido pela troca há 35 min → digita, sem pedir de novo ---------- */
