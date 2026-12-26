@@ -6,6 +6,17 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 26/12 09:36 — chat da auditoria (conta 1): B962, B958, B960 e B959 NO AR (OK da Stefany 09:16) · abas do robô reabertas às 09:24
+
+- **Publicadas uma por vez, sobre a B975, cada uma com "ar igual ao enviado: true · configurações iguais: true":** B962 09:32 (13 trechos, 2706500 → 2722431) · B958 09:32 (5, → 2728945) · B960 09:33 (3, → 2729820) · B959 09:34 (5, → 2737894). Testes sobre o código de hoje: 81·0, 46·0, 10·0 e 84·0; bateria inteira com as quatro juntas (332 arquivos, sobre a B974): só as 11 falhas antigas. Chaves `B962`, `B958`, `B960`, `B959` = 0 desligam.
+- **Regras gravadas:** manual do agente, RESPOSTA-RAPIDA e índice (link vencido, retorno combinado, cancelar proposta assinada).
+- **Já visto com cliente real:** B962 às 09:32: 7 pedidos de cancelamento de proposta assinada marcados, e as tarefas de tela de banco passaram para o engenheiro (viraram falhas novas às 09:32: são tarefas antigas que mudaram de dono, não defeito). A varredura única das notas de 2 a 10 dias está andando (6 conversas a cada 5 min).
+- **Ainda NÃO visto com cliente real:** B958, B959, a confirmação ao cliente depois que o banco cancela (B962) e a B960.
+- **Computador do atendimento voltou às 09:20.** Sem batida do robô desde 03:33 e sem aba dele à vista, abri de uma vez, no grupo deste chat: Zap, WhatsApp Web, Multicorban, New Corban, FullConsig, Quali, C6 e Daycoval. Multicorban e FullConsig entraram com 1 clique nos dados salvos. Batida de volta às 09:25:32. O portal do Daycoval segue em página de erro. ⚠️ Já havia outra aba do C6 trabalhando desde 09:21 (não é deste grupo): a minha ficou parada pela trava do 17.99 e assume sozinha se a outra fechar. **Os outros chats não abrem aba do robô.**
+- **B949 vista com cliente real:** a primeira mensagem guardada saiu às 09:25 e a fila das 8h está andando. A mensagem que levava o link de uma troca já assinada foi tirada da fila antes de o robô voltar (OK da Stefany).
+- **Troca com link vencido desde 24/12:** refeita pelo agente às 09:32 e o link novo saiu pelo WhatsApp Web às 09:33.
+- **Próximo número livre:** B976 · robô 18.00 · carregador 3.60.
+
 ## 26/12 09:15 — chat da auditoria (conta 1): conferência do follow-up (B927, B928, B929) PARADA por falta do computador
 
 - Os resultados do dia (`fupm:2026-12-26`), os contadores e as amostras só se leem no D1, pelo Chrome, que segue fora às 09:11. A conferência está agendada para rodar sozinha quando o computador voltar.
