@@ -6,6 +6,14 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 26/12 08:15 — chat da auditoria (conta 1): B961 RETIRADA; conferência das 8h (nada publicado)
+
+- **B961 não publicar.** A causa que ela consertava estava errada. A mensagem de 25/12 22:53 existia: a API do Zap abriu outra conversa para ela e eu só tinha olhado a antiga. O cliente leu, e a troca do C6 saiu de "espera assinatura" às 06:50 de 26/12. Mandar o link para a fila do WhatsApp Web teria atrasado o cliente. Quem for conferir envio com a conversa encerrada: buscar todas as conversas do telefone, não só a última conhecida.
+- **B962, B958, B960 e B959** conferidas de novo por cima da B963 a B966: encaixam e passam (81·0, 46·0, 10·0, 84·0). Continuam esperando o OK da Stefany.
+- **B948 vista com cliente real:** o C6 aceitou a conta do BRB com o dígito da agência 0 (01:34 de 26/12) e o link saiu às 01:59.
+- **Computador do atendimento fora desde perto das 03:30** (não aparece nenhum Chrome ligado às 08:12): não andam WhatsApp Web, documento no C6 e no Quali, esteira do C6 e Daycoval. As mensagens que os agentes guardaram para as 8h (B949) esperam o robô voltar; uma delas leva o link de uma troca que o cliente já assinou de madrugada.
+- **A consertar:** mensagem guardada (B949) só confere "link de proposta já assinada" na hora do pedido; falta conferir de novo na hora de sair.
+
 ## 25/12 23:35 — chat da auditoria (conta 1): B958 a B962 PRONTAS E TESTADAS, nada publicado (esperam o OK da Stefany)
 
 - **Testes, com as cinco juntas:** B958 46·0 · B959 84·0 · B960 10·0 · B961 35·0 · B962 81·0; 54 defeitos plantados, todos pegos; bateria inteira só com as 11 falhas antigas. Trechos em `tools/deploy/hunks-b958.json` a `hunks-b962.json`; geradores, testes e o texto do manual em `tools/deploy/reserva/` (para gerar de novo, copie o `gera_bNNN.py` para `tools/deploy/`).
