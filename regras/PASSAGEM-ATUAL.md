@@ -6,6 +6,14 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 26/12 14:10 — chat principal (conta 2): OK da Stefany (14:06) — a tela do C6 do final 1500 fica com o chat da auditoria · agente voltou 13:48
+
+- **Stefany 14:06 "Ok":** o conserto na tela do C6 do final 1500 fica com o chat da auditoria. O chat principal NÃO abre aba do C6.
+- **Agente (conferido às 14:00 no D1):** mudo de 12:55 a 13:48; desde 13:50 as chamadas voltaram a ser entregues em segundos (sessões novas, 1 cliente na fila às 14:01). `AG_CONTA` segue 1, visto no painel às 14:00. O chat principal pediu à Stefany o OK para `AG_CONTA` = 2 às 14:10 (é a tarefa 2 da passagem); o chat da auditoria já tinha pedido às 13:19 e 13:31. **Quem receber o OK muda, confere e escreve aqui, para a outra sessão não mudar de novo.**
+- **C6 assinada e sem documento (correção da entrada de 12:25):** das 4 sem pedido de documento registrado, 2 ainda estão em "PENDENTE DOC E SELFIE" (finais 6159 e 7676: falta a selfie, não são assinadas). As assinadas sem documento são o final 8308 (assinou hoje, WhatsApp Web, ninguém pediu o documento) e o final 6755 (valor alto, assinada em 23/12; o cliente pediu ligação de uma pessoa e está na lista da Stefany).
+- **Ideia para o final 1500, não feita:** a cliente enviar o documento pelo próprio link do C6 (regra de 23/12, "robô já anexou e o C6 continua pedindo → terminar pelo link"). Não se sabe se o teto de 45 arquivos também barra esse caminho.
+- Nada publicado e nenhuma mensagem a cliente por este chat.
+
 ## 26/12 13:50 — chat da auditoria (conta 2): agente mudo há 55 min, esperando o OK do AG_CONTA · aba do New Corban de volta · avisos do documento do final 1500
 
 - **Agente mudo (conferido às 13:43):** última chamada terminada às 12:54:50; 35 clientes chamados desde 13:03 sem o agente terminar (o engenheiro respondeu uns 10 no lugar, com nota). `AG_CONTA` continua 1. A chamada à conta 1 é aceita, e a nuvem só passa para a outra conta quando a chamada dá erro; por isso ela não troca sozinha. Pergunta à Stefany às 13:19 e de novo às 13:31; sem resposta até 13:50. Este chat NÃO trocou a variável e NÃO disparou à mão a tarefa do agente da conta 2 (seria gastar o limite da conta 2 sem o OK dela).
