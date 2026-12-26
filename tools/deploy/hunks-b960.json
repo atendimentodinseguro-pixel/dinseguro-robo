@@ -1,0 +1,14 @@
+[
+ [
+  "async function saiu936(env, x, E, z) {",
+  "/* B960 (25/12/2026 22:45, primeira hora da B952): tarefa de documento que não é documento sai da lista: no C6 em AGUARDA FORM DIG WEB ele só entra pelo link do cliente; no Quali com o arquivo já anexado e o banco em 'Aguardando Formalização' só falta o cliente assinar. B960 = 0 desliga */\nconst b960On = env => String((env && env.B960) || '1') !== '0';\nconst doc960 = (env, it, sit) => !b960On(env) ? '' : sit && sit.c6 && /AGUARDA FORM DIG WEB/i.test(String(sit.tx || '')) ? 'só entra pelo link do cliente' : it && it.banco === 'Quali' && +it.rb === 2 && /Aguardando Formaliza/i.test(String(it.rbD || '')) ? 'anexado; falta o cliente assinar' : '';\nasync function saiu936(env, x, E, z) {"
+ ],
+ [
+  "const it = z.doc.find(y => y && String(y.num) === x.num); if (!it || +it.rb === 6) return 'documento entrou';",
+  "const it = z.doc.find(y => y && String(y.num) === x.num); if (!it || +it.rb === 6) return 'documento entrou'; { const m960 = doc960(env, it, sit); if (m960) return m960; }   /* B960 */"
+ ],
+ [
+  "if (d === 'eng') { if (e9 < 5 && !M.has('b952e:' + c) && (await marca952(env, 'b952e:' + c, ag))) {",
+  "if (d === 'eng') { if (b960On(env) && !M.has('b952e:' + c) && (await confere936(env, [x], ag))) continue;   /* B960: confere antes de virar falha para o engenheiro */ if (e9 < 5 && !M.has('b952e:' + c) && (await marca952(env, 'b952e:' + c, ag))) {"
+ ]
+]

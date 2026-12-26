@@ -6,12 +6,19 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 25/12 23:35 — chat da auditoria (conta 1): B958 a B962 PRONTAS E TESTADAS, nada publicado (esperam o OK da Stefany)
+
+- **Testes, com as cinco juntas:** B958 46·0 · B959 84·0 · B960 10·0 · B961 35·0 · B962 81·0; 54 defeitos plantados, todos pegos; bateria inteira só com as 11 falhas antigas. Trechos em `tools/deploy/hunks-b958.json` a `hunks-b962.json`; geradores, testes e o texto do manual em `tools/deploy/reserva/` (para gerar de novo, copie o `gera_bNNN.py` para `tools/deploy/`).
+- **Ordem de publicação, um json por envio:** B962, B958, B961, B960, B959. A B960 leva junto o `teste_b945.mjs` novo (`reserva/teste_b945_com_b960.mjs`). Depois das cinco, rodar `docs_depois.py HH:MM` (manual do agente, resumo e índice).
+- **Já mudou agora, sem publicar código:** a regra B952 do agente ganhou "cancelar proposta já assinada", "login, senha e acesso a banco" (Stefany) e "tela de banco" (engenheiro), no manual, na RESPOSTA-RAPIDA, nas essenciais e no arquivo 10.
+- **Achado de operação (Stefany avisada neste chat):** o login do Presença está bloqueado no New Corban desde 25/12 06:05 e o C6 não autoriza CLT no login novo desde 22/12 (`bank.operation_not_authorized`). CLT só está saindo pela FACTA.
+- **Próximo número livre:** B963 · robô 18.00 · carregador 3.60.
+
 ## 25/12 23:21 — chat da auditoria (conta 1): RESERVA B961 e B962 (nada publicado; publicar só com o OK da Stefany)
 
 - **B961 — link da troca com a janela do Zap fechada:** a API responde "ok" e a mensagem não existe na conversa (visto às 22:53). O link passa a sair pelo WhatsApp Web, das 8h às 21h.
 - **B962 — cancelamento de proposta assinada:** 7 clientes tinham pedido para cancelar e o pedido não chegou à Stefany (avisada às 23:11). A B952 mandava quatro deles para o agente. O pedido passa a abrir a lista dela, com o prazo dos 7 dias; só sai quando o banco cancela; depois o agente confirma ao cliente. Login de banco bloqueado, conta de proposta assinada e "temos acesso ao banco X?" também voltam a ser dela; tela de banco (Autorizador, portal do Daycoval, clicar em Aprova) fica com o engenheiro. **A nuvem não cancela nada.**
 - **Engenheiro:** quem mexer na repartição da lista (`dono952`, `separa952`, `saiu936`) fala antes neste arquivo, para não sair em dobro.
-- **Próximo número livre:** B963 · robô 18.00 · carregador 3.60.
 
 ## 25/12 22:55 — chat da auditoria (conta 1): RESERVA B958, B959 e B960 (em construção, nada publicado; publicar só com o OK da Stefany, já perguntado às 22:50)
 
