@@ -20,7 +20,7 @@ A semana teve 555 commits e cerca de 250 números B, da B755 à B975. Este repos
    - Confira também que a tarefa "Agente do Zap por API 3" (ou o nome atual dela) está ligada na conta 2.
 2. **Tarefas agendadas da conta 1 que precisam continuar** (lista na seção 4). Uma tarefa agendada pertence à conta que a criou. Pergunte à Stefany quais passam para a conta 2 e só depois ligue ou crie na conta 2, nunca as duas contas ao mesmo tempo. A mais importante é o **Plantão do engenheiro** (de hora em hora, 24 h).
 3. Ler o topo do `PASSAGEM-ATUAL.md`, as entradas de 26/12, e o fim do `claude/ERROS-RONDA.md` (registro do engenheiro).
-4. **Número B:** o próximo livre é a **B980**.
+4. **Número B:** o próximo livre é a **B983** (B980 a B982 no ar, engenheiro).
    - A **B976** (chat principal, fila do WhatsApp Web), a **B978** e a **B979** (engenheiro) já estão no ar.
    - A **B977** está reservada pelo chat da auditoria: cancelamento no C6.
    - Esses dois chats eram da conta 1 e pararam junto com ela. Se a Stefany pedir, o Claude 2 assume os dois. As anotações estão no topo do diário.
