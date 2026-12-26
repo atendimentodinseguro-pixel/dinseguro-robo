@@ -1,0 +1,14 @@
+// gera a B1000: aplica os trechos em nuvem/worker.js e salva tools/deploy/publicar/b1000.json · uso: node tools/deploy/gera_b1000.mjs
+import fs from 'node:fs';
+const W = new URL('../../nuvem/worker.js', import.meta.url).pathname; let s = fs.readFileSync(W, 'utf8'); const H = [];
+const t = (v, n) => { const k = s.split(v).length - 1; if (k !== 1) throw new Error('trecho aparece ' + k + ' vez(es): ' + v.slice(0, 80)); s = s.replace(v, () => n); H.push([v, n]); };
+const A = "async function agDesp659(env, fone, conv, motivo) {";
+t(A, `/* B1000 (engenheiro 26/12): (a) falha 4473, final 4299: o toque da oferta do CLT ('conseguiu ver a simulação?') saiu 22 s depois da resposta do atendente; agora espera 1 h dela, como no INSS; (b) falha 4481: a FASE FINAL não chama o agente enquanto o RETORNO COMBINADO por ele, depois da última fala do cliente, ainda não chegou (a B959 chama na hora marcada). Leitura falhou = como antes. B1000 = 0 desliga; contadores b1000_clt, b1000_fase */
+const b1000On = env => String((env && env.B1000) || '1') !== '0';
+async function fase1000(env, P, ag, ms, tCli) { try { if (!b1000On(env)) return ''; const N = (ms || []).filter(m => m && !m.isRemoved && m.autor === 'comentario' && /AGENTE NUVEM/.test(f2TxtMsg(m)) && (Date.parse(m.createdAt) || 0) > tCli); return N.length && (await ret987(env, P.fEnvio || P.fone, N, ag)) > ag ? 'retorno combinado para depois (B1000)' : ''; } catch (e) { return ''; } }
+async function clt1000(env, C, ag) { try { if (!b1000On(env) || !/^[0-9a-f]{24}$/.test(String(C.conv || ''))) return 0; const g = await zrGet(env, '/api/v2/conversations/' + C.conv + '/messages'); if (!g || g.http !== 200 || !g.j) return 0; const u = Math.max(0, ...(g.j.messages || []).filter(m => m && !m.isRemoved && !['usuario', 'system', 'comentario', 'bot'].includes(m.autor)).map(m => Date.parse(m.createdAt) || 0)); return u && ag - u < 3600000 ? u + 3600000 : 0; } catch (e) { return 0; } }
+${A}`);
+t("return pl998; } if (tCli && ag - tCli > 24 * 3600000) {", "return pl998; } { const m1000 = await fase1000(env, P, ag, ms, tCli); if (m1000) { try { await cntMais(env, 'b1000_fase'); } catch (e) {} return m1000; } } if (tCli && ag - tCli > 24 * 3600000) {");
+t("    if (passo === 'enc') { const ok = await cltManda(env, C, F2_TENC(C.nm || '', h)); Q.enc = ok ? ag : -1; return cltFecha(env, C, null, null, 'oferta sem resposta (toques do INSS novo)'",
+  "    { const u1000 = await clt1000(env, C, ag); if (u1000) { C.prox = u1000; try { await cntMais(env, 'b1000_clt'); } catch (e) {} return cltPoe(env, C); } }   /* B1000 */\n    if (passo === 'enc') { const ok = await cltManda(env, C, F2_TENC(C.nm || '', h)); Q.enc = ok ? ag : -1; return cltFecha(env, C, null, null, 'oferta sem resposta (toques do INSS novo)'");
+fs.writeFileSync(W, s); fs.writeFileSync(new URL('./publicar/b1000.json', import.meta.url).pathname, JSON.stringify(H, null, 1)); console.log(H.length + ' trechos');
