@@ -63,7 +63,8 @@ await M.robo(N1, 'erro', R_NOME); r = await W.cancOrd809(M.env, [N1], NOME, FONE
 T('A04 ordem que o robô já devolveu não é refeita (6 h)', r === 0 && M.ordens().length === 1, { r });
 M = mundo(); r = await W.cancOrd809(M.env, [N1, N2], NOME, FONE, { par: { [N1]: N2, [N2]: N1 }, de: 'troca com a conta errada' });
 T('A05 troca: cada ordem leva o número do par', r === 2 && M.ord(N1).par === N2 && M.ord(N2).par === N1, M.ordens());
-M = mundo(); r = await W.cancOrd809(M.env, [N1], 'CLIENTE', FONE, { de: 'x' }); T('A06 sem nome completo não há ordem (o robô confere o nome na tela)', r === 0 && M.ordens().length === 0, r);
+M = mundo({ env: { B977: '0' } }); r = await W.cancOrd809(M.env, [N1], 'CLIENTE', FONE, { de: 'x' }); T('A06 sem nome completo não há ordem (o robô confere o nome na tela)', r === 0 && M.ordens().length === 0, r);
+M = mundo(); r = await W.cancOrd809(M.env, [N1], 'CLIENTE', FONE, { de: 'x' }); T('A06b com a B977 o nome completo vem do New Corban e a ordem sai', r === 1 && M.ord(N1).nome === NOME, M.ordens());
 M = mundo({ centralParada: 1 }); r = await W.cancOrd809(M.env, [N1], NOME, FONE, { de: 'x' }); T('A07 central do robô parada: não há ordem', r === 0 && M.ordens().length === 0, r);
 M = mundo({ env: { B853: '0' } }); r = await W.cancOrd809(M.env, [N1], NOME, FONE, { de: 'cliente corrigiu conta', par: { [N1]: N2 } }); const r0 = await W.cancOrd809(M.env, [N1], NOME, FONE);
 T('A08 B853 = 0: ordem como era (sem telefone, par nem motivo; repetida não conta)', r === 1 && r0 === 0 && !('fone' in M.ord(N1)) && !('par' in M.ord(N1)) && !('de' in M.ord(N1)) && logTem(M, /B809: ordem ao robô para CANCELAR no C6 1 proposta\(s\) NÃO assinada\(s\) da troca que saiu com a conta errada/), M.ordens());
@@ -118,6 +119,12 @@ T('C11 e a Stefany é avisada NA HORA para alterar a conta à mão (regra de 23/
 M = mundo({ lt: [[N1, NAO], [N2, NAO]] }); job(M); P = P0(); M.poeF2(P); await W.trocaConta802(M.env, P, FONE, OUTRA, 'x'); await M.robo(N1, 'ok', R_OK); await M.robo(N2, 'ok', R_OK);
 T('C12 o robô cancelou as duas da troca: ficam como canceladas para a redigitação não esperar o New Corban', JSON.stringify(await W.cancRobo853(M.env, [N1, N2])) === JSON.stringify({ [N1]: 'ok', [N2]: 'ok' }) && /R853\[String\(n\)\] === 'ok'\) return false;/.test(SRC), M.ordens());
 
+// B977 (e): a troca refeita com a conta certa vai para o mesmo benefício, com a mesma margem negativa e fora do C6 se ele já reprovou
+{ const JA = { cpf: CPF, estado: 'enviado', fone: FONE, nome: 'Cliente', ops: [{ banco: 'C6', propostas: [N1, N2] }], so: ['1100001'], t0: AGORA - 600000, saldoReal: { 1100001: 9876.54 }, nb: '1234567890', margNeg: 12.5, negExtr: 1, foraC6: 1, dvAg948: 1, erro: 'velho', tEnviou: 5, textos: ['velho'] }; const faz = async (j, o = {}) => { const M = mundo(Object.assign({ lt: [[N1, NAO], [N2, NAO]] }, o)); M.poe('portjob:' + CPF, j); const P = P0(); M.poeF2(P); const r = await W.trocaConta802(M.env, P, FONE, OUTRA, 'AJUSTAR DADOS conta=…'); return { r, j: M.J('portjob:' + CPF) }; };
+  let x = await faz(JA); T('C13 a troca refeita leva o contrato, o benefício, a margem negativa e o "fora do C6"', x.r === 1 && x.j.estado === 'pede_conta' && x.j.so[0] === '1100001' && x.j.nb === '1234567890' && x.j.margNeg === 12.5 && x.j.negExtr === 1 && x.j.foraC6 === 1 && x.j.dvAg948 === 1, x.j); T('C14 e o saldo conferido (B979)', (x.j.saldoReal || {})['1100001'] === 9876.54, x.j); T('C15 o que era da troca velha não vai (link, erro, textos)', !x.j.erro && !x.j.tEnviou && !x.j.textos && !x.j.ops, x.j);
+  const S = Object.assign({}, JA); for (const k of ['nb', 'margNeg', 'negExtr', 'foraC6', 'dvAg948']) delete S[k]; x = await faz(S); T('C16 o que o pedido anterior não tinha não aparece', x.r === 1 && !('nb' in x.j) && !('margNeg' in x.j) && !('foraC6' in x.j), x.j);
+  x = await faz(JA, { env: { B977: '0' } }); T('C17 B977 = 0: como era', x.r === 1 && !x.j.nb && x.j.margNeg === undefined && !x.j.foraC6, x.j); }
+
 // ───────── D. o link novo esperando (f2C6Hold) ─────────
 const PH = (o = {}) => Object.assign({ fone: FONE, fEnvio: FONE, nm: 'Cliente', nome: NOME, cpf: CPF, banco: 'C6', st: 'feito', proposta: N2, libReal: '8.504,40', link: 'https://exemplo.invalid/novo', contaCli: OUTRA, conv: CONV, sid: 'sid853', ant: [{ proposta: N1, banco: 'C6', lib: '8.504,40', t: T0 - 600e3, subst: 1, aj: 'conta' }] }, o);
 const segura = async (M, P) => { M.poeF2(P); const x = await W.f2C6Hold(M.env, P); M.poeF2(P); return x; };
@@ -126,9 +133,9 @@ T('D01 nova gravada e a antiga aberta: a ordem vai para o ROBÔ nessa hora, com 
 T('D02 o agente de tela NÃO é chamado e o diário diz quem cancela', !M.tela() && logTem(M, /B853: proposta nova nº 980000002 gravada → pedi ao ROBÔ o cancelamento no C6 da antiga nº 980000001/) && logTem(M, /link SEGURO até o ROBÔ cancelar a antiga/), { g: M.gente(), reg: M.reg() });
 AGORA += MIN; r = await segura(M, P);
 T('D03 minuto seguinte, robô ainda não respondeu: segura, sem ordem nova e sem chamar o agente', r === 'segura' && M.ordens().length === 1 && !M.tela() && M.cnt('b853_ordem') === 1, { r, o: M.ordens() });
-await M.robo(N1, 'ok', R_OK); AGORA += MIN; r = await segura(M, P);
+await M.robo(N1, 'ok', R_OK); AGORA += MIN; const l0 = M.S.listas; r = await segura(M, P);
 T('D04 robô cancelou: o link novo é liberado NA HORA, com o New Corban ainda mostrando a antiga aberta', r === 'solto' && P.c6Solto > 0 && M.cnt('b853_soltou') === 1 && logTem(M, /C6: o ROBÔ cancelou no Autorizador a proposta antiga nº 980000001 → link novo liberado depois de 2 min \(B853: não espera o New Corban/), { r, reg: M.reg() });
-T('D05 e o New Corban nem foi consultado nessa volta', M.S.listas === 2, M.S.listas);
+T('D05 e o New Corban nem foi consultado nessa volta', l0 > 0 && M.S.listas === l0, [l0, M.S.listas]);
 // robô viu que a antiga não está parada na assinatura
 M = mundo({ lt: [[N1, NAO]] }); P = PH(); await segura(M, P); await M.robo(N1, 'erro', R_ASS); AGORA += MIN; r = await segura(M, P);
 T('D06 conta errada e o robô viu a antiga ASSINADA: o link novo NÃO sai, para e a Stefany é avisada para alterar à mão', r === 'parou' && !P.c6Solto && M.avisosJa().some(a => a.titulo === 'PENDENTE STEFANY: alterar a conta à mão no C6' && /lida pelo robô na hora de cancelar/.test(a.detalhe)) && !M.tela(/CANCELAR/), { r, a: M.todosAvisos(), g: M.gente() });
@@ -148,8 +155,9 @@ AGORA += MIN; r = await segura(M, P); T('D11b e não chama de novo a cada minuto
 M = mundo({ lt: [[N1, NAO]], centralParada: 1 }); P = PH(); r = await segura(M, P);
 T('D11c central parada e o agente já tinha sido chamado na hora do pedido (como antes): não chama de novo agora', r === 'segura' && M.ordens().length === 0 && !M.tela() && !P.c853, { r, g: M.gente() });
 M.poe('batida_viva', String(AGORA + MIN)); AGORA += MIN; r = await segura(M, P); T('D11d …e quando a central volta, a ordem vai para o robô', M.ordens().length === 1 && P.c853 > 0, M.ordens());
-M = mundo({ lt: [[N1, NAO]] }); P = PH({ nome: 'CLIENTE', nm: 'Cliente' }); r = await segura(M, P);
+M = mundo({ lt: [[N1, NAO]], env: { B977: '0' } }); P = PH({ nome: 'CLIENTE', nm: 'Cliente' }); r = await segura(M, P);
 T('D12 cadastro sem nome completo: sem ordem ao robô (o agente foi chamado na hora do pedido, como antes)', r === 'segura' && M.ordens().length === 0 && !M.tela(), { r, g: M.gente() });
+M = mundo({ lt: [[N1, NAO]] }); P = PH({ nome: 'CLIENTE', nm: 'Cliente' }); r = await segura(M, P); T('D12b com a B977 a ordem sai, com o nome do New Corban', r === 'segura' && M.ordens().length === 1 && M.ord(N1).nome === NOME && !M.tela(), { r, o: M.ordens() });
 M = mundo({ lt: [[N1, NAO]], env: { B853: '0' } }); P = PH(); r = await segura(M, P);
 T('D13 B853 = 0: como era — sem ordem ao robô, link seguro "até o agente do Chrome cancelar", agente só aos 15 min', r === 'segura' && M.ordens().length === 0 && !M.tela() && !P.c853 && logTem(M, /link SEGURO até o agente do Chrome cancelar/), { r, reg: M.reg() });
 AGORA += 16 * MIN; r = await segura(M, P); T('D13b …e aos 15 min o agente de tela é chamado (rede de antes, com o texto de antes)', r === 'segura' && M.tela(/está pronta há 15 min e a ANTIGA nº 980000001 ainda aparece aberta/) && M.tela(/assim que a antiga sair$/), M.gente());
@@ -192,7 +200,7 @@ M = mundo({ props: [prop(N1)], lt: [[N1, NAO]], env: { B809: '0' } }); r = await
 T('E05 B809 = 0 (robô de cancelamento desligado na nuvem): como antes', logTem(M, /vai ser cancelada pelo agente do Chrome → redigitando no C6/) && !(await W.cancPode853(M.env, PN())), M.reg());
 M = mundo({ props: [prop(N1, { banco: 'FACTA' })] }); r = await ajusta(M, PN({ banco: 'FACTA' }), { conta: OUTRA });
 T('E06 FACTA não muda: "cancela sozinha"', logTem(M, /\(sem assinar\) cancela sozinha → redigitando no FACTA/), M.reg());
-T('E07 dá para mandar ao robô? só com a chave ligada, central viva e nome completo', (await W.cancPode853(mundo().env, PN())) === true && (await W.cancPode853(mundo({ centralParada: 1 }).env, PN())) === false && (await W.cancPode853(mundo().env, PN({ nome: 'CLIENTE', ficha: { nome: 'CLIENTE' } }))) === false && (await W.cancPode853(mundo({ env: { B853: '0' } }).env, PN())) === false && (await W.cancPode853(mundo().env, null)) === false);
+T('E07 dá para mandar ao robô? só com a chave ligada, central viva e nome completo', (await W.cancPode853(mundo().env, PN())) === true && (await W.cancPode853(mundo({ centralParada: 1 }).env, PN())) === false && (await W.cancPode853(mundo({ env: { B977: '0' } }).env, PN({ nome: 'CLIENTE', ficha: { nome: 'CLIENTE' } }))) === false && (await W.cancPode853(mundo().env, PN({ nome: 'CLIENTE', ficha: { nome: 'CLIENTE' } }))) === true && (await W.cancPode853(mundo({ env: { B853: '0' } }).env, PN())) === false && (await W.cancPode853(mundo().env, null)) === false);
 // outro valor e carência (comandos do agente): o pedido de tela só sai sem robô
 const valor = async (o = {}) => { const M = mundo(Object.assign({ props: [prop(N1)], lt: [[N1, NAO]] }, o)); const P = PN({ st: 'vig', libMax: '20.000,00', parcMax: '480,00', libReal: '8.504,40', parcReal: '203,21', ddb: '2015-01-01', idade: 60 }); M.poeF2(P); const x = await W.agFaz(M.env, FONE, CONV, 'SIMULAR VALOR 12000 CONFERIDO').catch(e => 'erro: ' + e.message); return { M, x }; };
 let V = await valor();
