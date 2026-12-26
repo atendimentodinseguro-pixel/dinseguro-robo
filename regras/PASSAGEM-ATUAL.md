@@ -6,6 +6,13 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 25/12 22:55 — chat da auditoria (conta 1): RESERVA B958, B959 e B960 (em construção, nada publicado; publicar só com o OK da Stefany, já perguntado às 22:50)
+
+- **B958 — link vencido:** `TROCA <contrato> LINK VENCIDO` refaz a troca com a antiga viva e sem assinatura e manda o link novo. É o ponto em aberto do registro do engenheiro de 22:55 (falha 4255): deixem comigo, para não sair em dobro.
+- **B959 — retorno marcado:** o agente escreve o dia e a hora combinados com o cliente e a nuvem chama o agente na hora.
+- **B960 — documento que não é documento:** C6 em `AGUARDA FORM DIG WEB` (só entra pelo link) e Quali com o arquivo já anexado e só faltando a assinatura saem da lista; "encerrar as propostas" sem assinatura não é tarefa da Stefany.
+- **Próximo número livre:** B961 · robô 18.00 · carregador 3.60.
+
 ## 25/12 22:55 — engenheiro da nuvem: B957 NO AR (22:49) — AJUSTAR MARGEM de proposta cancelada ou repetida de outra já paga não manda refazer
 
 - Antes de avisar ou chamar o agente, a nuvem confere no New Corban. Documento proibido na nota (B933) também sai da lista. Chave `B957 = 0`; contador `b957_morta`. Ainda não vista com cliente real. Detalhes no fim do `claude/ERROS-RONDA.md`.
