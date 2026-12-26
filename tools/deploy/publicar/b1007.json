@@ -1,0 +1,34 @@
+[
+ [
+  "async function agEspera(env, b) {",
+  "/* B1007 (engenheiro 26/12, falhas 4512, 4513 e 4515) — (a) 4515, final 0258: duas chamadas do mesmo cliente quase juntas passavam as duas pela trava da chamaClaude, e a 2ª ia para outra sessão com a 1ª ainda atendendo: a cliente recebeu a mesma resposta 2 vezes. Agora a trava também vale na ENTREGA: cliente com outra sessão (até 6 min, a mesma conta da chamaClaude) → a chamada fica guardada em agpend e volta quando a sessão terminar (agSolta) ou pelo relógio. (b) 4513, final 1817: o pedido do documento do Quali lia só 10 mensagens da conversa e pediu o RG de novo a quem já tinha mandado. (c) 4512, final 2314: o pedido do extrato por margem negativa (B524) não segurava o toque 'dúvida sobre a simulação?… SIM' da B964. B1007 = 0 desliga; contadores b1007_entrega, b1007_doc */\nconst b1007On = env => String((env && env.B1007) || '1') !== '0';\nasync function guarda1007(env, id, it) { try { if (!b1007On(env) || !it || !it.fone || !(await agpDb(env))) return false; const f = String(it.fone), ag = Date.now(); const oc = await env.DB.prepare('SELECT id FROM agp WHERE id <> ?1 AND tc > ?2 AND instr(cli, ?3) > 0').bind(String(id || ''), ag - 6 * 60000, '\"' + f + '\"').first(); if (!oc) return false;\n  const pj = JSON.stringify({ t: ag, nome: it.nome || '', conv: it.conv || '', motivo: String(it.motivo || ''), txt: String(it.txt || '').slice(0, 200), plat: it.plat || '' }); await env.DB.prepare('INSERT OR IGNORE INTO agpend (fone, t, v) VALUES (?1, ?2, ?3)').bind(f, ag, pj).run(); if (!(await env.DB.prepare('SELECT 1 AS x FROM agpend WHERE fone = ?1').bind(f).first())) return false;   /* não guardou → entrega como antes, para não perder a chamada */\n  try { await cntMais(env, 'b1007_entrega'); } catch (e) {} await log(env, 'fire', f.slice(-4) + ' B1007: outra sessão (…' + String(oc.id).slice(-4) + ') ainda atende este cliente → esta chamada fica guardada até ela terminar'); return true; } catch (e) { return false; } }\nasync function agEspera(env, b) {"
+ ],
+ [
+  "if (it && it.fone) { await env.DB.prepare('UPDATE agp SET tc = ?2, n = n + 1, cli = ?3 WHERE id = ?1')",
+  "if (await guarda1007(env, id, it)) continue; if (it && it.fone) { await env.DB.prepare('UPDATE agp SET tc = ?2, n = n + 1, cli = ?3 WHERE id = ?1')"
+ ],
+ [
+  "if (it && it.fone) { it.t = +r.t; L.push(it); }",
+  "if (it && it.fone && !(await guarda1007(env, '', it))) { it.t = +r.t; L.push(it); }"
+ ],
+ [
+  "pede documento → ordem para o agente no Botmaker'); } continue; }\n      const g = await zrGet(env, '/api/v2/conversations/' + c._id + '/messages'); const ms = (g.j && g.j.messages) || [];",
+  "pede documento → ordem para o agente no Botmaker'); } continue; }\n      const g = await zrGet(env, '/api/v2/conversations/' + c._id + '/messages'); const ms = b1007On(env) ? await docPag816(env, String(c._id), g, ag - 24 * 3600000, 8, []) : (g.j && g.j.messages) || [];"
+ ],
+ [
+  "if (!tC || ag - tC > 23 * 3600000) { await kp(k9, 'janela fechada', 864e5);",
+  "if (b1007On(env)) { const T7 = m => Date.parse(m && m.createdAt) || 0, ped7 = Math.max(0, ...ms.filter(m => nosso(m) && ag - T7(m) < 24 * 3600000 && /(foto|imagem|frente e verso|tirar).{0,80}(documento|\\bRG\\b|\\bCNH\\b|identidade)|(documento|\\bRG\\b|\\bCNH\\b|identidade).{0,80}(frente e verso|foto)/i.test(f2TxtMsg(m))).map(T7)); const arq7 = ped7 && ms.some(m => m && !m.isRemoved && m.autor === 'usuario' && T7(m) > ped7 && DOC_MIME((m.mensagem || {}).mimetype || (m.mensagem || {}).mimeType, zrArqNome(m), zrArqUrl(m, env)));\n        if (arq7) { await kp(k9, 'arquivo já na conversa (B1007)', 3 * 864e5); await kvPut1438(env, 'qdocf_' + f9.slice(-8), JSON.stringify({ num, id: p.id, t: ag }), { expirationTtl: 3 * 86400 }); let jaOrd = false; try { jaOrd = (await docLe(env)).some(y => y && String(y.id) === num && (y.rb === 1 || y.rb === 2)); } catch (e7) {} try { await cntMais(env, 'b1007_doc'); } catch (e7) {} await log(env, 'f2', f9.slice(-4) + ' QUALI ' + num + ' pede documento, mas o cliente já mandou arquivo depois do nosso pedido → não pedi de novo' + (jaOrd ? '; a ordem já está com o robô' : '; agente chamado para conferir e anexar') + ' (B1007)'); if (!jaOrd) await chamaClaude(env, ag, f9, nm, String(c._id), 'QUALI ' + num + ' ASSINADA, FALTA O DOCUMENTO (B1007): o cliente já mandou arquivo nesta conversa depois do nosso pedido do RG/CNH. NÃO pedir de novo antes de olhar. É o RG ou a CNH dele, legível, frente e verso → PEDIDO À NUVEM: ROBO: anexar no Quali o documento na proposta ' + num + ' — arquivos <id da frente> <id do verso>. Não é documento ou não dá para ler → pedir a foto certa. Nota com \"não anexar\" nesta proposta → respeitar.', '', 'Zap Responder'); continue; } }   /* B1007 */\n      if (!tC || ag - tC > 23 * 3600000) { await kp(k9, 'janela fechada', 864e5);"
+ ],
+ [
+  "if (!ok) return false; try { await kvPut1438(env, k, String(Date.now()), { expirationTtl: 7 * 86400 }); } catch (e) {}",
+  "if (!ok) return false; try { await kvPut1438(env, k, String(Date.now()), { expirationTtl: 7 * 86400 }); } catch (e) {} if (b1007On(env)) try { await kvPut1438(env, 'ext964_' + f13(A.fone), String(Date.now()), { expirationTtl: 3 * 86400 }); } catch (e) {}"
+ ],
+ [
+  "await chamaClaude(env, ag, r.fone, nmC9, String(c._id), 'FALTA O EXTRATO (B964): ",
+  "await chamaClaude(env, ag, r.fone, nmC9, String(c._id), await extrVeio1007(env, r.fone) ? 'EXTRATO JÁ RECEBIDO, FALTA O RETORNO (B1007): a nuvem pediu o EXTRATO DE EMPRÉSTIMO, o cliente mandou e ainda não teve resposta. Ele NÃO recebeu simulação: não falar em simulação nem pedir SIM. Conferir o extrato e dar o retorno pela regra (B524): negativo confirmado e o aumento não cobre → sem margem; cobre → oferecer só o que sobra; não está negativo → aumento normal. Não mandar nada se já foi atendido, recusou ou adiou.' : 'FALTA O EXTRATO (B964): "
+ ],
+ [
+  "async function ext964(env, fone, ms, P) {",
+  "async function extrVeio1007(env, fone) { try { if (!b1007On(env)) return false; const t = +((await kvGet1438(env, 'ext964_' + f13(fone))) || 0) || 0; const c = JSON.parse((await kvGet1438(env, 'extr_' + String(fone).slice(-13))) || 'null'); return !!(t && c && c.r && c.r.ok && (+String(c.id || '').split(':')[0] || 0) > t); } catch (e) { return false; } }   /* B1007 */\nasync function ext964(env, fone, ms, P) {"
+ ]
+]
