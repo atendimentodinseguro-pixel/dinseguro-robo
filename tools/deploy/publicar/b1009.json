@@ -1,0 +1,26 @@
+[
+ [
+  "const b933On = env =>",
+  "/* B1009 (engenheiro 26/12, falha 4517, final 3346): 'não anexar nenhuma dessas 4 fotos no C6 (<nº>)' proíbe AQUELAS fotos, não a proposta; a B933 trancava a proposta por 30 dias e o RG bom, pedido depois pelo agente, era recusado sem ninguém saber. Agora só conta a proibição da proposta, e pedido recusado por nota volta escrito ao agente. A resposta automática do aumento ('entre janeiro e fevereiro') também não sai para quem tem troca na nuvem. B1009 = 0 desliga; contadores b1009_recusa, b1009_aum */ let B1009_ON = true; const FOTOS1009 = /^n[ãa]o\\s+anex\\w*\\s+(?:mais\\s+)?(?:(?:nenhum[ao]?|qualquer)\\s+)?(?:(?:uma?\\s+)?d?(?:ess|est)[ae]s?|d?aquel[ae]s?)\\s+(?:\\d+\\s+|duas\\s+|dois\\s+|tr[êe]s\\s+|quatro\\s+)?(?:fotos?|arquivos?|imagens?|imagem|pdfs?|prints?)\\b/i;\nconst b933On = env =>"
+ ],
+ [
+  "for (const n of (x[0].match(/\\b98\\d{7,8}\\b|\\bQUA\\d{6,}\\b/gi) || []))",
+  "if (!(B1009_ON && FOTOS1009.test(x[0]))) for (const n of (x[0].match(/\\b98\\d{7,8}\\b|\\bQUA\\d{6,}\\b/gi) || []))"
+ ],
+ [
+  "B988_ON = String((env && env.B988) || '1') !== '0'; let c = 0;",
+  "B988_ON = String((env && env.B988) || '1') !== '0'; B1009_ON = String((env && env.B1009) || '1') !== '0'; let c = 0;"
+ ],
+ [
+  "'NUVEM: ' + (rD9 === 'rb' ? DOC_AG_RB : rD9 === 'rep' ? DOC_AG_REP : DOC_AG)); } catch (e) {} return 1; } }",
+  "'NUVEM: ' + (rD9 === 'rb' ? DOC_AG_RB : rD9 === 'rep' ? DOC_AG_REP : DOC_AG)); } catch (e) {} return 1; } const n1009 = String(env.B1009 || '1') !== '0' ? docNum(docTx816(env, tx9d)) : null; if (n1009 && n1009.num && await nao933(env, n1009.num)) { try { await cntMais(env, 'b1009_recusa'); } catch (e) {} try { await nvNota(env, { conv, fone, fEnvio: (P && P.fEnvio) || fone, sid: P && P.sid }, 'NUVEM: ⚠ o pedido de anexar NÃO foi feito: uma nota dos últimos 30 dias proíbe documento na proposta ' + n1009.num + ' (B933). Confira o motivo nas notas. Se a proibição não vale mais, escreva \"PODE ANEXAR na ' + n1009.num + '\" e repita o pedido com os arquivos. Não diga ao cliente que o documento já foi para o banco.'); } catch (e) {} return 1; } }"
+ ],
+ [
+  "if (AUM_QUANDO.test(tx) && !/aumento/i.test(tx) && (await trocaViva931(env, A.fone)))",
+  "if (AUM_QUANDO.test(tx) && !/aumento/i.test(tx) && ((await trocaViva931(env, A.fone)) || (await troca1009(env, A.cpf))))"
+ ],
+ [
+  "async function trocaViva931(env, fone) {",
+  "async function troca1009(env, cpf) { try { if (String(env.B1009 || '1') === '0' || !env.DB) return false; const c = String(cpf || '').replace(/\\D/g, ''); if (!c) return false; const r = await env.DB.prepare(\"SELECT 1 AS x FROM kv WHERE k = ?1 AND (exp = 0 OR exp > ?2) AND json_extract(v, '$.estado') IN ('digitado', 'api_dig', 'sem_link', 'link', 'link_manual', 'enviado')\").bind('portjob:' + c.padStart(11, '0'), Date.now()).first(); if (r) try { await cntMais(env, 'b1009_aum'); } catch (e) {} return !!r; } catch (e) { return false; } }   /* B1009: troca do C6 esperando documento ainda não tem régua (rpt:) */\nasync function trocaViva931(env, fone) {"
+ ]
+]
