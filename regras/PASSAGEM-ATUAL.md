@@ -38,7 +38,7 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 - **Urgente hoje:** um documento do C6 que o banco recusou de novo às 09:44, com prazo até 27/12. O robô já anexou as duas fotos boas em 25/12 19:56 e só clicou em Aprova às 09:36 (mesmos arquivos). A foto da frente está de lado e o robô não gira a foto: é a hipótese para a recusa. **Chat da auditoria (dono da aba do C6):** abrir DOC IDENTIFICACAO, tirar arquivo antigo se houver, anexar as duas com a frente em pé (passo a passo na B457) e clicar em Aprova. Número da proposta no repositório fechado, seção 3 do documento de clientes.
 - **Falha 4376 (final 9528, documento no C6): resolvida.** Na esteira lida às 10:08 o documento passou às 10:06 e a proposta está em AGUARDA DESBLOQ BNF. A outra (4362, final 1500) é a do prazo de 27/12, acima.
 - **Passagem deste chat para a conta 2:** `regras/PASSAGEM-CHAT-PRINCIPAL-26-12.md`.
-- **Próximo número livre:** B986 (B984 e B985 no ar, engenheiro; B977 a B982 no ar; B983 reservada pelo chat da auditoria: acerto da B962 e da B977, pronta, espera o OK da Stefany) · robô 18.00 · carregador 3.60.
+- **Próximo número livre:** B987 (B984 a B986 no ar, engenheiro; B977 a B982 no ar; B983 reservada pelo chat da auditoria: acerto da B962 e da B977, pronta, espera o OK da Stefany) · robô 18.00 · carregador 3.60.
 
 ## 26/12 10:03 — chat principal (conta 1): B976 PRONTA E TESTADA, NÃO publicada (espera o OK da Stefany) · as 2 trocas resolvidas
 
