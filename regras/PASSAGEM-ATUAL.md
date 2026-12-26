@@ -6,6 +6,10 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 26/12 14:18 — engenheiro da nuvem: B995 NO AR (14:14)
+
+- Nota SEM ENVIO do agente encerra a retomada; recusa da FACTA que só aparece nas observações vai ao próximo banco; convite TUDO com aumento não promete mais a mesma parcela. Desligar: `B995 = 0`. Detalhe e pendências em `claude/ERROS-RONDA.md`. **Próximo número livre: B996** · robô 18.01.
+
 ## 26/12 14:10 — chat principal (conta 2): OK da Stefany (14:06) — a tela do C6 do final 1500 fica com o chat da auditoria · agente voltou 13:48
 
 - **Stefany 14:06 "Ok":** o conserto na tela do C6 do final 1500 fica com o chat da auditoria. O chat principal NÃO abre aba do C6.
