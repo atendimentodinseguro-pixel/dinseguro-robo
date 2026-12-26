@@ -6,6 +6,11 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 26/12 16:14 — engenheiro da nuvem: B1002 NO AR (16:10)
+
+- Retorno marcado e mensagem na fila do WhatsApp Web não viram mais falha por causa de uma palavra do texto do agente. Desligar: `B1002 = 0`. NÃO vista com caso real. Detalhe e pendências em `claude/ERROS-RONDA.md`.
+- **Próximo número livre: B1003** (B999 segue reservada pelo chat da auditoria) · robô 18.01.
+
 ## 26/12 16:10 — chat da auditoria (conta 2): B999 PRONTA E TESTADA, SEM PUBLICAR (aguarda o OK da Stefany)
 
 - **O que é:** pedido do cliente de cancelar proposta já assinada não entra mais na lista da Stefany, não tem prazo de 7 dias e não vai para o agente (Stefany 15:08: "Que loucura é essa de cancelar proposta assinada?"). A tarefa fica guardada: `B999 = 0` traz tudo de volta. O resto da B962 segue igual (login de banco, tela de banco, automático calado para o cliente, aviso quando o banco cancela).
