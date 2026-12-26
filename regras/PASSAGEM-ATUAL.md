@@ -6,6 +6,12 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 26/12 15:18 — engenheiro da nuvem: B997 (15:12) e B998 (15:17) NO AR
+
+- **B997:** conta do agente que aceita a chamada e não começa a sessão passa a vez à outra por 4 h, e os clientes voltam à fila; o aviso automático "já estou olhando a sua proposta" não vale como resposta. Desligar: `B997 = 0`.
+- **B998:** a fase final não chama o agente com a janela fechada, com a 00 K ou com o aprovado já avisado e a data por vir. Desligar: `B998 = 0`.
+- Nenhuma das duas vista com cliente real. Detalhe e pendências em `claude/ERROS-RONDA.md`. **Próximo número livre: B999** · robô 18.01.
+
 ## 26/12 14:55 — chat principal (conta 2): final 1500 — a cliente foi orientada a enviar o RG pelo link do C6 (OK da Stefany 14:40)
 
 - **OK da Stefany às 14:40** para deixar a orientação ao agente: guiar a cliente do final 1500, passo a passo, a enviar o RG pelo próprio link do C6 (regra de 23/12: o robô não resolveu e o C6 continua pedindo → terminar pelo link). Nota 🧭 na conversa às 14:44. A cobrança ao banco para liberar os 45 arquivos continua com a Stefany; os dois caminhos andam juntos.
