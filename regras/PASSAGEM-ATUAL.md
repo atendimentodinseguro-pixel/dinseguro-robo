@@ -20,7 +20,7 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 - **A próxima publicação não desfaz a troca:** o `publicar.mjs` envia só o código (`PUT /content`) e confere as ligações antes e depois.
 - **Defeito de fundo, NÃO consertado:** conta escolhida que aceita a chamada e não trabalha → a nuvem não troca de conta sozinha. A rede de segurança chama de novo 1 vez só, e também na conta parada. Quem foi chamado entre 13:04 e 13:35 e não escreveu de novo não tem mais nenhuma chamada marcada. **Este chat está conferindo esses clientes um a um.**
 - **Documento do final 1500:** a proibição já vale (`docnao` = 1 desde 14:01, lida da nota do agente; a B993 parou o pedido às 14:04: sem nova tentativa, sem aviso e sem chamar o agente). **B993 vista com cliente de verdade.** O agente da conta 2 fez o retorno combinado das 14:00 (resposta às 14:01, com a frase padrão) e deixou o recado: depende da Stefany com o banco.
-- Este chat não publicou código e não mandou mensagem a cliente. Próximo número livre: B995 · robô 18.01 · carregador 3.60.
+- Este chat não publicou código e não mandou mensagem a cliente. **Depois da troca o engenheiro publicou a B995 (14:14): `AG_CONTA` continuou 2 e as 52 ligações também (conferido às 14:17).** Próximo número livre: B996 · robô 18.01 · carregador 3.60.
 
 ## 26/12 14:18 — engenheiro da nuvem: B995 NO AR (14:14)
 
