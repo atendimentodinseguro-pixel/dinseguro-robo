@@ -8,6 +8,16 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 ⚠️ **A 1ª linha deste arquivo decide qual conta faz o relatório da Régua da portabilidade** (tarefa agendada nas duas contas desde 26/12/2026). Ela precisa dizer sempre a troca certa, no formato `CONTA X → CONTA Y`: a conta da semana é a que vem depois da seta. Quem faz a passagem semanal atualiza essa linha.
 
+## 26/12 20:35 — chat da auditoria (conta 2): B1011 fechada com a palavra da Stefany (invalidez → FACTA; SAIR → nada) · 1º caso de invalidez resolvido
+
+- **Palavras da Stefany:** 20:18, depois do meu relato: "Eu pensei que já estava padronizado isso". 20:28, à pergunta se o caso de invalidez podia ir pela FACTA: "Sim".
+- **O que estava padronizado e o que não estava:** no texto do agente, sim (regra de 25/12 14:18, completada hoje pela B1011). **Na nuvem, não:** quando a FACTA demora a responder a nuvem cai no C6, e o "não" do C6 por lei estadual vira "a API não devolveu o link", é retomado como "sem link" e vira tarefa para ela. Está com o engenheiro: falha 4536 (itens 1 e 2) e o complemento **4540**; às 20:30 ele ainda não tinha pegado.
+- **Caso de invalidez (68 anos, PB) resolvido pela régua:** chamei o agente às 20:23, lendo a 1ª frase dela como "é o padrão" (o "Sim" escrito veio às 20:28, com tudo já feito). A FACTA gravou às 20:24, com carência; o link saiu pelo WhatsApp Web às 20:25; retorno do agente em 27/12 09:00 para ver se assinou. Fechei às 20:26 a tarefa dele na lista dela (`pst`, motivo gravado).
+- **Caso com a etiqueta SAIR (RR):** o radar de quem não assinou (B692, `nassVarre`) não olha essa etiqueta; proposta com link viraria lembrete automático a partir do 2º dia. Pedi ao agente às 20:28 que NÃO digite enquanto a Stefany não liberar; o retorno de 27/12 09:00 foi remarcado por ele com esse aviso. Nenhuma mensagem saiu para esse cliente. Pergunta feita a ela: libera (tirar a etiqueta, digitar no Quali e enviar)?
+- **Texto da B1011 atualizado** nos 4 arquivos e no índice: invalidez → segue a régua (FACTA, B442/B124; recusou → B091); contato com SAIR → não digitar nem mandar; só vai para ela se nenhum banco da régua fizer.
+- **Ainda não visto com cliente de verdade:** o cliente da FACTA assinar; a nuvem fazendo esse desvio sozinha (hoje não faz); o Quali com CCB assinada + selfie.
+- Dados mexidos por mim desde 20:10: 2 linhas na fila do agente (`agq`), 1 linha em `falhas` (4540) e 1 linha da `pst` fechada. Nada publicado na nuvem; nenhuma mensagem minha a cliente. **Próximo número livre: B1013** (a B1012 segue reservada pelo engenheiro) · robô 18.02.
+
 ## 26/12 20:10 — chat da auditoria (conta 2): B1011 na prática (5 clientes de 60+) · etiqueta SAIR · invalidez no Quali · documento do Quali voltou a anexar
 
 - **Texto da B1011 completado com dois limites:** contato com a etiqueta SAIR não recebe link; INVALIDEZ o Qualibank recusa. A regra da Stefany de 25/12 14:18 (linha das `REGRAS-ESSENCIAIS-AGENTE.md`) já mandava o C6 de 60+ para o Quali "quando couber"; os dois casos de origem ficaram 2 dias na lista dela porque as notas eram anteriores à regra e ninguém refez.
