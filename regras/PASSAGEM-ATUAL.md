@@ -6,6 +6,18 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+⚠️ **A 1ª linha deste arquivo decide qual conta faz o relatório da Régua da portabilidade** (tarefa agendada nas duas contas desde 26/12/2026). Ela precisa dizer sempre a troca certa, no formato `CONTA X → CONTA Y`: a conta da semana é a que vem depois da seta. Quem faz a passagem semanal atualiza essa linha.
+
+## 26/12 19:15 — chat principal (conta 2): relatório da Régua da portabilidade agora existe nas duas contas, com trava (OK da Stefany 19:02)
+
+- **Pedido:** a Stefany deu o "Sim" (19:02) para criar o relatório nesta conta e disse (19:03): "Pensei que o relatório era dos dois juntos e só mudava a conta". Ficou assim, como as bases de remarketing e as comissões: a tarefa existe nas duas contas e só uma trabalha.
+- **Tarefa nova na conta 2:** "Régua da portabilidade (relatório diário 5h39, conta 2)", todo dia às 5h39, só na nuvem (não precisa do computador), só leitura, com aviso no celular. Primeira rodada: 27/12 às 5h39.
+- **Trava (Passo 0 do roteiro, no repositório fechado):** só a conta da semana faz o relatório; a outra encerra calada. A conta da semana é a que vem depois da seta na **1ª linha deste arquivo** (`CONTA X → CONTA Y`). Sem conseguir ler ou entender a linha, a tarefa FAZ o relatório (melhor sair repetido do que faltar). A tarefa que não diz "CONTA 2" no próprio texto se trata como conta 1.
+- **Quem faz a passagem semanal:** manter a 1ª linha deste arquivo com a troca certa. Não precisa mais ligar nem desligar essa tarefa na troca de conta.
+- **NÃO visto:** a primeira rodada da tarefa da conta 2 (confiro em 27/12 às 6h10) e se a tarefa da conta 1 lê o roteiro e fica calada (daqui não se enxerga a conta 1). Se a da conta 1 não seguir o Passo 0, ela continua fazendo o relatório no chat de lá: repetido, sem efeito em cliente.
+- **Outras tarefas da conta 1** (funil de vendas, vigia da verba, conversões da Meta, quem assinou, stories, lance em feriado, Daycoval): continuam só na conta 1. O texto delas não está nos repositórios; para ficarem do mesmo jeito, a conta 1 precisa guardar o texto de cada uma no repositório fechado.
+- Nada publicado na nuvem; nenhuma mensagem a cliente. **Próximo número livre: B1010** (entrada do engenheiro das 19:10).
+
 ## 26/12 19:10 — engenheiro da nuvem: B1007 (18:54), B1008 (19:01) e B1009 (19:06) NO AR
 
 - B1007: cliente em atendimento numa sessão do agente não é entregue a outra; o pedido do documento do Quali lê a conversa do dia antes de pedir; extrato pedido por margem negativa segura o toque da simulação. B1008: a nota da oferta só de troca não diz mais "simulação R$ 0,00". B1009: "não anexar nenhuma dessas fotos" não tranca mais a proposta, e pedido de anexar recusado por nota volta escrito ao agente. NÃO vistas com caso real. Desligar: `B1007`, `B1008` ou `B1009` = 0. Detalhe em `claude/ERROS-RONDA.md`.

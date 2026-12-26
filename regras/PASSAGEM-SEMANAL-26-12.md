@@ -195,7 +195,7 @@ Precisa do SIM dela ANTES:
 | Plantão do engenheiro da nuvem | :53 de toda hora, 24 h | Manual: `claude/PLANTAO-ENGENHEIRO.md` (projeto). Trava `plantao_lock` no D1. **A mais importante.** |
 | Agente da nuvem (API) — conta Claude 1 | chamado pela nuvem | Segue o AG_CONTA. Com AG_CONTA = 2, a conta 2 atende. |
 | Ronda imediata | chamado pela nuvem | |
-| Régua da portabilidade (relatório) | todo dia 5h39 | Só leitura. Roteiro: `dinseguro-docs/relatorios/regua-portabilidade/README.md`. |
+| Régua da portabilidade (relatório) | todo dia 5h39 | Só leitura. Roteiro: `dinseguro-docs/relatorios/regua-portabilidade/README.md`. **Desde 26/12 19:10 existe também na conta 2 (5h39), com trava:** só a conta da semana faz o relatório (Passo 0 do roteiro, que lê a 1ª linha do `PASSAGEM-ATUAL.md`). Não precisa ligar nem desligar na troca de conta. |
 | Funil de vendas diário | todo dia 8h48 | Sem Botmaker. Sheet "Funil de vendas Dinseguro". |
 | Bases de remarketing — conta 1 | todo dia 9h23 | Existe também na conta 2 (8h53), com trava `rodando.txt`. A conta 2 já cobre. |
 | Coleta de comissões TechApi | seg–sex 7h50, 11h50, 17h50 | Roteiro único: `dinseguro-docs/comissoes/COMO-COLETAR-AUTOMATICO.md`. Tem trava de 2 h. Conferir se a da conta 2 está ligada. |
