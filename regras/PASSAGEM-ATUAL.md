@@ -6,6 +6,16 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 26/12 18:45 — chat principal (conta 2): conferência das 18:25 · leitura do D1 pelo painel da Cloudflare falhando desde 18:28 (a nuvem segue normal)
+
+- **Painel/API da Cloudflare:** a partir de 18:28 as leituras do D1 pelo painel (`…/d1/database/…/query`) passaram a dar tempo esgotado, 522 e 529 ("Service temporarily unavailable", código 10529). `SELECT 1` responde; tabela de verdade não. Às 18:41 a API de gráficos também deu 522. **Não é a nuvem:** pelos gráficos, o D1 seguiu com 5 a 7 mil leituras e cerca de 1 mil gravações a cada 5 min de 17:50 a 18:40, sem pico; a nuvem anotou conversa às 18:36, o engenheiro publicou às 18:34 e 18:37 e o bot respondeu cliente até 18:42. Causa NÃO apurada (parece do lado do painel/API da Cloudflare). Quem lê o D1 pelo painel: tentar mais tarde, sem insistir em laço. Este chat fez só leituras; nada mudado no D1.
+- **Final 1500 (C6, prazo do banco 27/12):** sem resposta da cliente desde 12:48 (3 mensagens com o link do C6: 14:48, 15:31 e 18:16). Esteira lida às 18:25: DOCUMENTOS PENDENTES, último movimento 13:14. Retorno do agente: 27/12 9h (remarcado pelo engenheiro, B1004). Na lista da Stefany: ligar para a cliente e cobrar do C6 a liberação dos 45 arquivos.
+- **Final 8308 (C6):** o C6 confirmou o desbloqueio às 16:46; a proposta está em ANÁLISE CORBAN desde 16:52, com a formalização concluída. O aviso de análise Corban saiu para a Stefany às 16:56. Falta a aprovação dela no C6. Retorno do agente: 27/12 10h. A falha 4472 foi vista pelo engenheiro (B1004; a parte do pedido do documento ainda não foi vista com caso real).
+- **Final 1162:** o lembrete das 16:38 foi entregue 1 vez; às 18:27 a proposta seguia sem assinatura. Não repor.
+- **Tarefas agendadas:** perguntei à Stefany às 16:50 quais da conta 1 passam para a conta 2; sem resposta até 18:45. Na conta 2 estão ligadas: engenheiro por API, bases de remarketing (8h53), coleta de comissões e foto do painel. Nada criado.
+- **A conferir amanhã com caso real:** B1005 (nota do agente encerra a régua da portabilidade), que mexe na régua deste chat.
+- Nada publicado e nenhuma mensagem a cliente por este chat. **Próximo número livre: B1007** (entrada do engenheiro das 18:38).
+
 ## 26/12 17:30 — chat da auditoria (conta 2): B999 conferida com a lista de verdade
 
 - **Lista das 16:58 (a 1ª depois da B999):** 72 em aberto; a das 16:16 tinha 82, com 13 em "Cancelar no banco". Agora sem a seção "Cancelar no banco" e sem "7 dias". Pelo mapa da lista (`pst936_mapa`), dos 13 pedidos só 1 está nela, por causa do LIGAR. `b999_fora` segue em 12 (não repetiu); as 13 tarefas seguem abertas na `pst` e as 13 marcas `c962_` seguem "aberto"; nenhum erro da lista no registro desde 16:41.
