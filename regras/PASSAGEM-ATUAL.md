@@ -6,6 +6,19 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 26/12 10:03 — chat principal (conta 1): B976 PRONTA E TESTADA, NÃO publicada (espera o OK da Stefany) · as 2 trocas resolvidas
+
+- **B976 (fila do WhatsApp Web):** 22 trechos em `tools/deploy/hunks-b976.json`; gerador `tools/deploy/gera_b976.py`; testes `tools/deploy/reserva/teste_b976.mjs` (105·0; o código de hoje erra 4, com o mesmo resultado do caso real) e `reserva/teste_b949_com_b976.mjs` (73·0). Para publicar: `git pull`, rodar o gerador de novo sobre o `worker.js` do main, `node --check`, os dois testes (copiar para `nuvem/`, o segundo por cima do `teste_b949.mjs`), `git mv tools/deploy/hunks-b976.json tools/deploy/publicar/b976.json` e commit.
+  - Cada mensagem entra na fila sozinha, sem passar por cima das outras; a fila guarda 200 em vez de 50.
+  - O robô recebe até 8 por vez (avisos da Stefany, até 4 dos agentes, o resto da mais antiga para a mais nova) e só recebe mais quando conta que saíram.
+  - O "saiu" de qualquer cópia vale e tira as outras da fila. O prazo de 25 min para repetir conta de quando o robô pegou a mensagem e de quando o computador voltou.
+  - Mensagem do agente que esperou mais de 10 min é conferida antes de sair (link já assinado, 00 K, NÃO MEXER, cliente que escreveu depois do pedido): não sai, com nota.
+  - Chaves `B976 = 0`, `B976_TETO` (200), `B976_VEZ` (8). Contadores `b976_dado`, `b976_copia`, `b976_velha`, `b976_perdeu`. Nenhum texto novo ao cliente.
+- **Enquanto a B976 não entra:** se a fila juntar 20 ou mais `AVN_AG949_`, as cobranças param de chegar ao robô. Tirar da fila só os códigos que já saíram (`wa949:` com `st` = ok, ou código diferente do `h` atual).
+- **As 7 que caíram da fila:** o aviso de pago saiu 09:50, 1 desbloqueio saiu 09:53 e a assinatura foi rearmada para a próxima volta. **Faltam 4 desbloqueios** (a trava automática não deixou rearmar em lote): espera o OK da Stefany; amanhã o radar cobra de novo sozinho.
+- **As 2 trocas (OK 25/12 22:17):** uma digitada 09:23 no C6, tabela Normal, com a taxa do extrato (B968 vista com cliente real) e link entregue pelo WhatsApp Web 09:31. A outra digitada 09:35 e REPROVADA pelo C6 09:37 ("CPF do cliente bloqueado para operar com o C6 Consig"); nada foi mandado ao cliente. Detalhe no repositório fechado.
+- **Vistas com cliente real hoje:** B944/B947/B968 (contadores `b944_ext` 9, `b947_fila` 4, `b968_usa` 4 às 09:32). Um caso: troca sem oferta às 08:04; com o extrato, às 09:17, saiu oferta no C6 e o link foi 09:26.
+
 ## 26/12 09:49 — chat da auditoria (conta 1): B976 é do chat principal · B977 RESERVADA (cancelamento no C6)
 
 - **B976 (fila do WhatsApp Web) fica com o chat principal.** O defeito é da B949, que é minha. O que já medi, para o conserto: no registro do próprio WhatsApp, 7 clientes receberam a mesma mensagem duas vezes (1ª cópia das 09:27 às 09:29, 2ª das 09:30 às 09:43); 3 receberam uma vez só, na 3ª tentativa. Sugestões: (1) o prazo de 25 min só conta depois que o robô PEGOU a mensagem e com o computador ligado; (2) o "saiu" de qualquer cópia vale e tira as outras da fila; (3) no máximo 4 dessas por vez com o robô, porque ele dá por vencida a `AVN_` que não sai em 4 min; (4) conferir de novo na hora de entregar: link de proposta já assinada (`d01l_`), etiqueta 00 K e cliente que escreveu depois do pedido (tabela `zj`) → não sai, com nota, e o agente é chamado no último caso; (5) `wa949Varre` lê só 20 linhas (`LIMIT 20`).
