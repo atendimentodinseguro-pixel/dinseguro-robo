@@ -8,6 +8,16 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 ⚠️ **A 1ª linha deste arquivo decide qual conta faz o relatório da Régua da portabilidade** (tarefa agendada nas duas contas desde 26/12/2026). Ela precisa dizer sempre a troca certa, no formato `CONTA X → CONTA Y`: a conta da semana é a que vem depois da seta. Quem faz a passagem semanal atualiza essa linha.
 
+## 26/12 21:00 — chat da auditoria (conta 2): cliente com a etiqueta SAIR liberado pela Stefany (20:41) · proposta no Quali e link enviados
+
+- **Palavra da Stefany, 20:41:** "Sim" à pergunta "Posso mandar o agente tirar a etiqueta Sair do [cliente], fazer a proposta dele no Quali (…) e enviar o link pelo WhatsApp Web?".
+- **Como andou:** chamado ao agente às 20:44 → ele ficou 42 s com o cliente e não fez nada nem deixou registro (conversa encerrada não aceita nota). Tirei eu mesmo a etiqueta Sair do contato às 20:48, pelo conector (foi o que ela aprovou; conferido), e chamei de novo às 20:49. Sessão nova do agente: Quali gravada às 20:52 (tabela 631, 108x, sem carência; a digitação pelo conector, que tinha dado erro 2 vezes às 19:56 e 19:58, passou) e link pelo WhatsApp Web às 20:53. Retorno do agente em 27/12 10:00. Fechei às 20:55 a tarefa dele na lista dela (`pst`, motivo gravado).
+- **Com isso os dois casos de origem da B1011 saíram da lista dela:** um pela FACTA (invalidez), outro pelo Quali.
+- **Recado ao engenheiro: falha 4544** — chamado de cliente com conversa encerrada pode terminar sem ação e sem registro nenhum (o das 20:44); segue valendo o que está nas falhas 4536 e 4540 (FACTA com tempo esgotado; "não" do C6 por lei estadual; etiqueta SAIR fora do radar de quem não assinou e da rota do WhatsApp Web).
+- Às 20:52–20:54 a API da Cloudflare no painel ficou lenta (até 28 s por consulta, um erro 522); às 20:55 voltou ao normal. Não vi efeito na nuvem (o link saiu às 20:53).
+- **Ainda não visto com cliente de verdade:** esse cliente abrir e assinar; a CCB assinada + selfie que o Quali pede de quem tem 60+ nesse estado; os lembretes de quem não assinou para ele (entra no radar a partir do 2º dia, agora sem a etiqueta).
+- Dados mexidos por mim desde 20:35: etiqueta Sair tirada de 1 contato do Zap; 2 linhas na fila do agente (`agq`); 1 linha em `falhas` (4544); 1 linha da `pst` fechada. Nada publicado na nuvem; nenhuma mensagem minha a cliente. A minha aba da Cloudflare está fechada. **Próximo número livre: B1013** (a B1012 segue reservada pelo engenheiro) · robô 18.02.
+
 ## 26/12 20:35 — chat da auditoria (conta 2): B1011 fechada com a palavra da Stefany (invalidez → FACTA; SAIR → nada) · 1º caso de invalidez resolvido
 
 - **Palavras da Stefany:** 20:18, depois do meu relato: "Eu pensei que já estava padronizado isso". 20:28, à pergunta se o caso de invalidez podia ir pela FACTA: "Sim".
