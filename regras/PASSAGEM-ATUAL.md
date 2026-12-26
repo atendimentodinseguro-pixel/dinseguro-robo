@@ -19,6 +19,15 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 - **As 2 trocas (OK 25/12 22:17):** uma digitada 09:23 no C6, tabela Normal, com a taxa do extrato (B968 vista com cliente real) e link entregue pelo WhatsApp Web 09:31. A outra digitada 09:35 e REPROVADA pelo C6 09:37 ("CPF do cliente bloqueado para operar com o C6 Consig"); nada foi mandado ao cliente. Detalhe no repositório fechado.
 - **Vistas com cliente real hoje:** B944/B947/B968 (contadores `b944_ext` 9, `b947_fila` 4, `b968_usa` 4 às 09:32). Um caso: troca sem oferta às 08:04; com o extrato, às 09:17, saiu oferta no C6 e o link foi 09:26.
 
+## 26/12 10:15 — chat "relatórios e documentos" (conta 1) → CONTA 2 (Stefany 26/12 09:56)
+
+- **O que passa:** o relatório de quem assinou (regra 15, com o complemento de 23 a 26/12) e o acompanhamento de documento e aprovação depois da assinatura. O texto de abertura, os clientes em aberto e o pacote (gerador + arquivos) vão pela Stefany, no chat. Não confundir com o chat "relatórios e disparo", que tem passagem própria no projeto.
+- **O que este chat fez de 21 a 26/12:** B800 e B806 (dados do anúncio no contato do Zap) · B811 (simulação avulsa pela nuvem) · B876 e B877 (varreduras do New Corban lidas até o fim; texto do pré-90 dias) · B889 (etiqueta e data do radar no telefone da proposta) · B930 com o robô 17.95 · B932 e B933 (documento do C6) · causa do documento parado no C6 (duas cópias do robô), consertada no robô 17.97 pelo chat da auditoria · planilha de retorno por campanha e anúncio.
+- **Chaves:** `B800`, `B806`, `B811`, `B876`, `B877`, `B889`, `B930`, `B932`, `B933` = 0 desligam; `v1795_off` = 1 no robô.
+- **Pouco ou nada visto com cliente real:** B877, B889, B930, B932 e B933.
+- **Aprendido:** ninguém pede foto nova ao cliente enquanto o documento estiver na fila do robô (17.99). C6 em AGUARDA FORM DIG WEB é documento que só o cliente manda, pelo link.
+- **Este chat não tem número B reservado nem tarefa agendada própria.** A tarefa "Relatório quem assinou (noite)" é da conta 1 e está na lista da `PASSAGEM-SEMANAL-26-12.md`: ligar na conta 2 só com o OK da Stefany.
+
 ## 26/12 09:49 — chat da auditoria (conta 1): B976 é do chat principal · B977 RESERVADA (cancelamento no C6)
 
 - **B976 (fila do WhatsApp Web) fica com o chat principal.** O defeito é da B949, que é minha. O que já medi, para o conserto: no registro do próprio WhatsApp, 7 clientes receberam a mesma mensagem duas vezes (1ª cópia das 09:27 às 09:29, 2ª das 09:30 às 09:43); 3 receberam uma vez só, na 3ª tentativa. Sugestões: (1) o prazo de 25 min só conta depois que o robô PEGOU a mensagem e com o computador ligado; (2) o "saiu" de qualquer cópia vale e tira as outras da fila; (3) no máximo 4 dessas por vez com o robô, porque ele dá por vencida a `AVN_` que não sai em 4 min; (4) conferir de novo na hora de entregar: link de proposta já assinada (`d01l_`), etiqueta 00 K e cliente que escreveu depois do pedido (tabela `zj`) → não sai, com nota, e o agente é chamado no último caso; (5) `wa949Varre` lê só 20 linhas (`LIMIT 20`).

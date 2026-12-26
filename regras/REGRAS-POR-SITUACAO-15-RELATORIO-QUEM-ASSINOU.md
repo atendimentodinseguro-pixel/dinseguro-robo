@@ -55,3 +55,12 @@ A nuvem só grava o anúncio do Zap desde **17/12/2026 00:43**. Clientes do Zap 
 ## Quali — portabilidade + refin da port (Stefany 19/12/2026 10:38)
 - A Quali paga a comissão **sobre as duas operações**, com o **mesmo %** da tabela do combo (ex.: 676 PORT + REFIN): a linha da **Portabilidade** leva o % sobre o **saldo portado**, e a linha do **Refin da port** leva o mesmo % sobre o **bruto do refin**. Nenhuma das duas pode sair sem comissão.
 - O gerador sempre baixa a coleta mais nova do TechApi (dinseguro-docs) antes de montar o relatório (caso de 19/12: tabela FACTA 73792 entrou às 17:52 de 18/12 e o relatório saiu sem comissão).
+
+## Complemento de 23 a 26/12/2026 (chat relatórios e documentos)
+- **FACTA e Quali, portabilidade + refin da port com comissão no bruto** (Stefany 23 e 24/12): a portabilidade recebe a mesma % do refin, sobre o saldo dela. O C6 continua como está acima (refin da port sobre o troco).
+- **C6, o que conta como assinada:** formalização CONCLUÍDO, ou PENDENTE DOCUMENTOS (assinou e falta o banco aceitar o documento). **Não conta:** NÃO INICIADO, AGUARDA SELFIE, AGUARDANDO ENVIO DOC., PENDENTE DOC E SELFIE e atividade AGUARDA FORM DIG WEB (o documento só entra pelo link do cliente).
+- **C6, onde confirmar:** na tela do Autorizador. O status guardado na tabela `lt` atrasa e já veio diferente da tela (25/12): serve para achar mudança, não para afirmar.
+- **ANALISE CORBAN no C6** depois da assinatura = precisa da aprovação da Stefany. Avisar no alto da resposta.
+- **Período que ela pede agora:** de 18/12 até hoje, num arquivo completo, mais o arquivo do dia. "E agora" e "Atualiza" = conferir de novo e mandar só se mudou.
+- **No chat, para cada um que entrou:** banco, serviço, valor, **anúncio e campanha**. Sem anúncio gravado, escrever isso.
+- **Cliente com várias propostas:** conferir uma a uma pelo número. A cancelada, a repetida e a travada por margem ficam fora; a que vale fica.
