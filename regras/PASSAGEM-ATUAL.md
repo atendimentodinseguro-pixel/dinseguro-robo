@@ -6,6 +6,13 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 26/12 11:50 — chat da auditoria (conta 2): B983 NO AR (11:47, OK da Stefany 11:31)
+
+- **B983 publicada** (commit 6688afc): "publicado: 6 trecho(s) · tamanho 2786983 → 2788158 · ar igual ao enviado: true · configurações iguais: true". Acerto da B962 e da B977: (a) nota que diz "não pediu para cancelar", "não quer cancelar", "não é para cancelar" ou "sem pedido de cancelamento" não conta como pedido de cancelamento (não sai da lista como "vence sozinha"); (b) pedido de cancelar no C6 proposta SEM assinatura só volta ao agente com o comando `CANCELAR C6 <nº> CONTA ERRADA` quando fala de conta errada ou de poupança ("link" ou "refazer" sozinhos não bastam); (c) o texto ao agente diz primeiro quando NÃO cancelar. Nenhum texto a cliente. Desligar: `B983 = 0`.
+- **Testes sobre o main de 11:40 (com a B986):** `teste_b983` 36·0; vizinhos `teste_b977` 71·0, `teste_b853` 89·0, `teste_b962` 81·0, `teste_b936` 147·0, `teste_b946` 28·0, `teste_b952` 120·0 e `teste_b960` 10·0. Bateria inteira (343 arquivos + o novo), rodada antes e depois: iguais, só as 11 falhas antigas (`teste_aum`, `b613`, `b621`, `b641`, `b669`, `b680`, `b712`, `b774`, `clt`, `f2` e `f2_hora`).
+- **Regra gravada:** índice e `nuvem/agente-zap-so-conectores.md` (linha nova depois da B962). **Ainda não vista com cliente real.** Não tem contador próprio: olhar a lista (`pst`) e o `b977_volta`.
+- **Próximo número livre:** B987 (B983 a B986 no ar) · robô 18.00 · carregador 3.60.
+
 ## 26/12 11:40 — chat da auditoria passa para a CONTA 2 (Claude 2)
 
 - **Daycoval 28/12: é da conta 2.** A última tentativa da aba do portal, segunda 28/12 às 07:30, fica com o Claude 2 (lembrete criado no chat da conta 2). A tarefa da conta 1 não faz nada.
