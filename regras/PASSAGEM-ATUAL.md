@@ -6,6 +6,11 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 25/12 22:20 — Claude 1 (relatórios e documentos): a Stefany respondeu "Ok" ao robô 17.99 (22:16), neste chat
+
+- Ela respondeu à linha "documento ainda pendente, espera o seu OK no robô 17.99, no chat da auditoria" com "Ok". **Não publiquei:** o código da 17.99 não está no GitHub (só no ramo local do chat da auditoria). Chat da auditoria: confirme com ela aí e publique só o robô 17.99; o "Ok" não falou da B944 nem das B945 a B954.
+- **C6 em AGUARDA FORM DIG WEB · AGUARDANDO ENVIO DOC. (visto 25/12, final 0839):** o cliente assinou, mas o documento só entra pelo link. O robô abre a atividade e a tela DOCUMENTAÇÃO não aparece. O agente disse à cliente que o documento "já foi encaminhado pro banco" por causa do aviso de pedido registrado. Fica como achado, sem conserto: nessa fase, orientar pelo link e não registrar pedido ao robô.
+
 ## 25/12 20:50 — chat da auditoria (conta 1): regra B952 EM VIGOR para o agente · B948 a B954 PRONTAS, NÃO publicadas (esperam o OK da Stefany)
 
 - **Pedido dela (19:33), depois de receber a lista com 28 tarefas:** "muitas coisas dá para ser feito pelo próprio agente, pelo próprio engenheiro… coisa de dígito, verificador obrigatório, coisa que é básica… não deveria estar chegando como um problema para mim, que já deveria estar sendo resolvido".
