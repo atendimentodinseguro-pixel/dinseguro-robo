@@ -1,0 +1,12 @@
+// gera a B998: aplica os trechos em nuvem/worker.js e salva tools/deploy/publicar/b998.json · uso: node tools/deploy/gera_b998.mjs
+import fs from 'node:fs';
+const W = new URL('../../nuvem/worker.js', import.meta.url).pathname; let s = fs.readFileSync(W, 'utf8'); const H = [];
+const t = (v, n) => { const k = s.split(v).length - 1; if (k !== 1) throw new Error('trecho aparece ' + k + ' vez(es): ' + v.slice(0, 80)); s = s.replace(v, () => n); H.push([v, n]); };
+t("/* B974 */ if (tCli && ag - tCli > 24 * 3600000) {", `/* B974 */ const pl998 = await pula998(env, P, ag, ms, tCli); if (pl998) { try { await cntMais(env, 'b998_fase'); } catch (e) {} return pl998; } if (tCli && ag - tCli > 24 * 3600000) {`);
+t("async function f2DepoisResposta(env, P, txt, o) {", `/* B998 (engenheiro 26/12, falhas 4481 a 4483): a FASE FINAL chamava o agente à toa. (a) a fala do cliente saiu da página de mensagens (só notas nela) → a janela de 24 h fechada não era vista; (b) cliente com a 00 K ou cancelamento da assinada aberto (B773/B962): a fase final não é para ele, e tirar a 00 K a traz de volta; (c) a nota do agente, depois da última fala do cliente, diz que ele já recebeu o aprovado com a data, e a data não chegou. Pago e cancelado são vistos antes. Leitura falhou = como antes. B998 = 0 desliga; contador b998_fase */
+async function pula998(env, P, ag, ms, tCli) { try { if (String((env && env.B998) || '1') === '0') return ''; const T = m => Date.parse(m && m.createdAt) || 0, V = (ms || []).filter(m => m && !m.isRemoved && T(m));
+  if (await cancel773(env, P.fEnvio || P.fone)) return 'cliente pediu cancelamento (00 K)';
+  if (!tCli && V.length && ag - Math.min(...V.map(T)) > 24 * 3600000) return 'janela de 24 h fechada (a fala do cliente é mais antiga que a página lida)';
+  for (const m of V) { if (m.autor !== 'comentario' || T(m) <= tCli) continue; const x = f2TxtMsg(m); if (!/AGENTE NUVEM/.test(x)) continue; const k = x.match(/j[áa] recebeu[^\\n]{0,80}aprovado[^\\n]{0,40}?(\\d{2})\\/(\\d{2})\\/(\\d{4})/i); if (!k) continue; const dd = Date.parse(k[3] + '-' + k[2] + '-' + k[1] + 'T08:00:00-03:00') || 0; if (dd && ag < dd) return 'aprovado já avisado, esperando a data ' + k[1] + '/' + k[2]; } } catch (e) {} return ''; }
+async function f2DepoisResposta(env, P, txt, o) {`);
+fs.writeFileSync(W, s); fs.writeFileSync(new URL('./publicar/b998.json', import.meta.url).pathname, JSON.stringify(H, null, 1)); console.log(H.length + ' trechos');

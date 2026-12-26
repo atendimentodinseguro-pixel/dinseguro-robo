@@ -1,0 +1,18 @@
+// Teste SEM ENVIO da B998 (engenheiro 26/12, falhas 4481 a 4483). Dados inventados. uso: node --no-warnings nuvem/teste_b998.mjs (W8SRC=outra cópia)
+process.env.TZ = 'America/Sao_Paulo'; import fs from 'node:fs'; import os from 'node:os';
+const src = fs.readFileSync(process.env.W8SRC || new URL('./worker.js', import.meta.url).pathname, 'utf8').replace('export default {', 'const WORKER8 = {').replace('async function cancel773(', 'async function cancel773(env, f) { if (globalThis.K === "erro") throw new Error("x"); return globalThis.K === f; }\nasync function cancel773_orig(') + '\nexport { f2FasePula };\n';
+const tmp = os.tmpdir() + '/worker_b998_' + process.pid + '.mjs'; fs.writeFileSync(tmp, src); const W = await import(tmp);
+let ok = 0, er = 0; const T = (n, c, i) => { if (c) ok++; else { er++; console.log('ERRO:', n, JSON.stringify(i ?? '').slice(0, 300)); } };
+let msgs = []; globalThis.fetch = async u => new Response(JSON.stringify(/messages/.test(String(u)) ? { messages: msgs } : {}), { status: 200, headers: { 'content-type': 'application/json' } });
+const ag = Date.now(), m = (a, h, t) => ({ autor: a, createdAt: new Date(ag - h * 3600000).toISOString(), mensagem: { type: 'text', mensagem: t } }), FONE = '5511900000998'; const d = n => { const x = new Date(ag + n * 864e5 - 3 * 3600000).toISOString(); return x.slice(8, 10) + '/' + x.slice(5, 7) + '/' + x.slice(0, 4); };
+const roda = async (L, k, env) => { msgs = L; globalThis.K = k || ''; return W.f2FasePula(Object.assign({ ZR_API_KEY: 'k', KV: { async get() { return null; }, async put() {}, async delete() {} } }, env || {}), { conv: 'a'.repeat(24), fone: FONE, fEnvio: FONE, proposta: '1', banco: 'FACTA', faseGente: 1 }, ag); };
+const NT = '🧑‍💻 AGENTE NUVEM 09:49 — SEM ENVIO (acompanhamento do dia)', velha = [m('comentario', 29, NT), m('bot', 28, 'Bom dia, seu empréstimo continua aprovado'), m('comentario', 5, NT)], AP = n => '🧑‍💻 AGENTE NUVEM 11:16 — SEM ENVIO\nEle JÁ recebeu hoje às 09:10 a mensagem padrão do aprovado (data ' + d(n) + ') e o vídeo dos 90 dias. Não repetir.';
+let r = await roda(velha); T('fala do cliente fora da página → janela fechada', /janela de 24 h/.test(r), r); r = await roda(velha, '', { B998: '0' }); T('B998 = 0: como antes', r === '', r);
+r = await roda([m('comentario', 5, NT), m('comentario', 1, NT)]); T('página só com notas de hoje → não dá para saber → chama', r === '', r);
+r = await roda([m('usuario', 2, 'oi')], FONE); T('00 K → não chama', /00 K/.test(r), r); r = await roda([m('usuario', 2, 'oi')]); T('sem 00 K, cliente recente → chama', r === '', r); r = await roda([m('usuario', 2, 'oi')], 'erro'); T('leitura da etiqueta falhou → chama', r === '', r);
+r = await roda([m('usuario', 6, 'obrigado'), m('comentario', 4, AP(31))]); T('já recebeu o aprovado com a data → não chama', /esperando a data/.test(r), r);
+r = await roda([m('usuario', 6, 'obrigado'), m('comentario', 4, '🧑‍💻 AGENTE NUVEM 15:04 — repetido. Ele já recebeu às 09:10 a mensagem do aprovado com a data (' + d(31) + ') e o vídeo.')]); T('outra redação da nota', /esperando a data/.test(r), r);
+r = await roda([m('comentario', 6, AP(31)), m('usuario', 2, 'e aí?')]); T('cliente escreveu depois da nota → chama', r === '', r); r = await roda([m('usuario', 6, 'ok'), m('comentario', 4, AP(-1))]); T('a data já chegou → chama', r === '', r);
+r = await roda([m('usuario', 6, 'ok'), m('comentario', 4, AP(31).replace('AGENTE NUVEM', 'NUVEM'))]); T('nota que não é do agente não vale', r === '', r);
+r = await roda([m('usuario', 30, 'ok')]); T('janela fechada com a fala na página: igual a antes', r === 'janela de 24 h fechada', r);
+console.log('B998: ' + ok + ' certos · ' + er + ' errados'); process.exit(er ? 1 : 0);
