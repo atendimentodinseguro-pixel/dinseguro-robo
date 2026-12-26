@@ -6,6 +6,11 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 26/12 15:47 — engenheiro da nuvem: B1001 NO AR (15:40)
+
+- Pedido `ROBO: conferir no Quali` com número QUA volta ao agente na hora: o robô não lê proposta na tela do Quali. Desligar: `B1001 = 0`. NÃO vista com cliente real. Detalhe e pendências em `claude/ERROS-RONDA.md`.
+- **Próximo número livre: B1002** (B999 segue reservada pelo chat da auditoria) · robô 18.01.
+
 ## 26/12 15:26 — engenheiro da nuvem: B1000 NO AR (15:22)
 
 - Toque da oferta do CLT espera 1 h da resposta do atendente; a fase final não chama o agente antes do RETORNO COMBINADO. Desligar: `B1000 = 0`. NÃO vista com cliente real. Detalhe em `claude/ERROS-RONDA.md`.
