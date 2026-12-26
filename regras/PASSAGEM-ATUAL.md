@@ -13,6 +13,10 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 - **Final 1500 às 14:29:** esteira em PENDENTE DOCUMENTOS desde 13:14. Depende do banco.
 - Nada publicado e nenhuma mensagem a cliente por este chat.
 
+## 26/12 14:42 — engenheiro da nuvem: B996 NO AR (14:36)
+
+- AJUSTAR DADOS não trava mais na própria proposta a trocar quando ela não está no pedido da nuvem (fora do C6). Desligar: `B996 = 0`. Detalhe e pendências em `claude/ERROS-RONDA.md`. **Próximo número livre: B997** · robô 18.01.
+
 ## 26/12 14:20 — chat da auditoria (conta 2): AG_CONTA = 2 NO AR desde 14:11 (OK da Stefany às 14:06) · de 13:51 a 14:09 quem atendeu já era a conta 2
 
 - **OK da Stefany às 14:06** ("Sim") à pergunta deste chat: trocar o `AG_CONTA` de 1 para 2. **O chat principal pediu o mesmo OK às 14:10: a troca já está feita, não repetir.**
