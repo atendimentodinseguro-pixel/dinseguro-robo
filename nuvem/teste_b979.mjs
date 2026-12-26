@@ -40,7 +40,7 @@ const R8 = '⛔ NUVEM: não mandar mais toque, cobrança nem oferta a ela.'; T('
 T('radar: cobrança do link não segura', !W.notaRadar978('⛔ NUVEM: não mandar cobrança do link.', 'desbloqueio', false, true)); T('radar: com condição não segura', !W.notaRadar978('⛔ NUVEM: não mandar cobrança antes das 14h.', 'desbloqueio', false, true)); T('radar: só toque não segura', !W.notaRadar978('⛔ NUVEM: não mandar toque.', 'desbloqueio', false, true));
 let w = await roda({ msgs: M }); T('sem nota: o toque sai', w.enviou, w.reg('zel'));
 w = await roda({ msgs: [...M, nota(N1, 185)] }); T('com a nota: não sai', !w.enviou && w.cnt('b979_toque') === 1 && !w.S().prox, w.reg('zel'));
-w = await roda({ msgs: [...M, nota(N1, 185)], env: { B979: '0' } }); T('B979 = 0: sai', w.enviou, w.reg('zel'));
+w = await roda({ msgs: [...M, nota(N1, 185)], env: { B979: '0', B994: '0' } }); T('B979 = 0 (e B994 = 0, que segura a mesma nota): sai', w.enviou, w.reg('zel'));
 w = await roda({ msgs: [SIMU, nota(N1, 250), ...M.slice(1)] }); T('cliente escreveu depois da nota: sai', w.enviou, w.reg('zel'));
 const C = [m('usuario', 'Hello! Can I get more info on this?', 200), m('bot', 'Olá! 😊 Para eu consultar agora o valor liberado para você, me manda o seu CPF, por favor?', 196)];
 w = await roda({ msgs: C }); T('só o pedido do CPF, card em Simulação: sem toque', !w.enviou && w.cnt('b979_cpf') === 1, w.reg('zel'));
