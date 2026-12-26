@@ -6,6 +6,24 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 26/12 14:45 — chat da auditoria (conta 2): 7 clientes que ficaram sem resposta no agente mudo foram repostos na fila e atendidos (14:26 a 14:36) · defeitos passados ao engenheiro (falha 4473)
+
+- **Depois da troca (`AG_CONTA` = 2, 14:11) o agente atende pela conta 2:** às 14:35 havia 2 sessões vivas, 19 clientes terminados e a fila zerada. A B995 do engenheiro (14:14) não desfez a troca.
+- **Quem ficou para trás.** A rede de segurança chama de novo 1 vez só, e essa 2ª chamada também caiu na conta parada. Cliente que não escreveu de novo ficou sem nenhuma chamada marcada. Como este chat procurou:
+  1. tabela `ag`: 34 linhas chamadas desde 13:04 com `livre` menor que `t`; conversa de cada uma lida pelo conector do Zap;
+  2. lista das 60 conversas mais recentes do Zap: as que terminam em fala do cliente ou em aviso automático nosso ("já estou olhando a sua proposta", "bem-vindo de volta").
+- **Resultado:** a maior parte das 34 não era cliente esperando (pendências que a própria nuvem repassa de 2 em 2 h, e 10 clientes que o engenheiro respondeu no lugar do agente). **Esperando de verdade: 7** (finais 6208, 4474, 6514, 4299, 2292, 0343 e 6851), de 50 min a 2 h 08 sem resposta.
+- **Como foram repostos (dado que faz a nuvem falar com cliente: um por vez, conversa lida antes, registro olhado depois):** 1 linha por cliente na fila `agq`, no formato que a própria nuvem usa (`{t, fone, nome, conv, motivo, txt, plat, cpfN}`), com o motivo padrão ("NINGUÉM RESPONDEU…", "cliente que VOLTOU…" ou "CLIENTE SEM RESPOSTA…") e 1 frase dizendo o que aconteceu. Só entra se o cliente não está na fila, não tem sessão em cima dele e há sessão viva. A sessão parada pega em 4 a 5 s ("entregue ao agente PARADO") e a nuvem volta a acompanhar a conversa (a entrega marca a linha `ag`). Nada foi escrito a cliente por este chat: quem respondeu foi o agente, pela regra.
+- **Conferido depois, conversa por conversa:** os 7 receberam resposta do agente entre 14:26 e 14:36. Em 1 deles a nuvem consultou o CPF de novo e mandou a oferta; em outro o agente pediu o documento pelas duas vias (assinatura já feita no C6, esteira em AGUARDANDO ENVIO DOC.).
+- **Defeitos passados ao engenheiro (falha 4473), NÃO consertados:**
+  1. conta escolhida aceita a chamada e a sessão não começa (`agp.t` vazio) → a nuvem não troca de conta e a rede de segurança repete 1 vez na mesma conta;
+  2. final 0343: o chamado "cliente que VOLTOU" das 13:15 não mexeu na linha `ag` (ficou com a hora e a conversa antigas); a rede não chamou de novo; conversa que termina no nosso aviso automático não entra em `semresp`;
+  3. B659: "Ok" depois de aviso automático é lido como "só agradeceu e já recebeu a linha de status" → agente não chamado (finais 6514 e 6851);
+  4. final 4299 (CLT): o toque "conseguiu ver a simulação?" saiu 22 s depois da resposta do agente;
+  5. final 2292: "em instantes te mando o link" do aumento e, 3 s depois, o banco recusou o prazo pela idade; o cliente ficou 1 h 15 sem saber.
+- **Não visto com cliente de verdade:** B983, B994, B995, robô 18.00. **Vistos hoje:** B976, B993, `AG_CONTA` = 2.
+- Este chat não publicou código. Próximo número livre: B996 · robô 18.01 · carregador 3.60.
+
 ## 26/12 14:38 — chat principal (conta 2): `AG_CONTA` já estava em 2 (este chat não mexeu) · falha 4472 aberta para o engenheiro
 
 - **Stefany respondeu "Sim" às 14:32** ao pedido deste chat das 14:10. A troca já tinha sido feita pelo chat da auditoria às 14:11; este chat NÃO mudou nada. Conferido às 14:34: `AG_CONTA` = 2 no painel, 2 sessões vivas abertas às 14:11 e 14:12 (31 entregas), fila dos agentes zerada.
