@@ -1,0 +1,21 @@
+// Teste SEM ENVIO da B970 (engenheiro 26/12): refin do C6 com os dados do extrato escritos no pedido. uso: node nuvem/teste_b970.mjs (W8SRC=outra cópia). Dados inventados.
+import fs from 'node:fs';
+const src = fs.readFileSync(process.env.W8SRC || new URL('./worker.js', import.meta.url).pathname, 'utf8');
+let ok = 0, er = 0; const T = (n, c, i) => { if (c) ok++; else { er++; console.log('ERRO:', n, JSON.stringify(i ?? '').slice(0, 700)); } };
+const pega = (a, b) => { const i = src.indexOf(a), f = src.indexOf(b, i + a.length); if (i < 0 || f < 0) throw new Error('sem ' + a); return src.slice(i, f); };
+{ const corpo = pega('function roboRefinLe', 'async function roboMargem(') + pega('const PORT_REFIN_MIN = 300;', '/* REFIN DO C6 PELA API') + pega('async function portC6RefinApi(', 'function portRefinPrevia(');
+  const PED = 'Fulano de Teste (CPF 52998224725): simular no C6 Autorizador, sem gravar, o refinanciamento do contrato 90100000001 (parcela R$ 857,87) e dizer aqui quanto cai na conta dele';
+  const sim = (o = {}) => ({ status: 'success', released_amount: 1750, rate: 1.8, installment: 857.87, term: 108, table_name: 'INVALIDEZ', ...o });
+  async function roda(txt, o = {}) { const g = { notas: [], post: [], ag: [], log: [], kv: o.kv || new Map(), ttl: o.ttl || new Map() };
+    const D = { login: () => 'L', dorme: async () => {}, nc: async (m, c, d) => { if (m === 'POST') { g.post.push([c, d]); if (o.http) throw new Error('HTTP 429 Limite de requisições'); return { data: { execution_id: 'e1' } }; } return { data: o.exec || { status: 'completed', result: { simulations: [sim(o.sim)] } } }; } };
+    const ctx = { portDeps: () => D, cntMais: async () => {}, nvNota: async (e, p, t) => { g.notas.push(t); }, log: async (e, c, l) => { g.log.push(l); }, chamaClaude: async (...a) => { g.ag.push(a); }, kvGet1438: async (e, k) => g.kv.get(k) || null, kvPut1438: async (e, k, v, op) => { g.kv.set(k, v); g.ttl.set(k, op && op.expirationTtl); }, cpfOk: c => c === '52998224725', fcPost: async () => ({}), fcFicha: async () => o.ficha === undefined ? { beneficios: 1, nome: 'FULANO', nascimento: '24/09/1966', especie: '32', beneficio: '1234562150', renda: 2668.12, contratos: [] } : o.ficha, portN2: v => Math.round(v * 100) / 100, PORT_N: 108, PORT_INVAL: [32, 92, 4, 5, 6], portIdade: n => 2026 - +n.slice(0, 4), portNeg: () => o.neg || 0, refinEscolhe: () => null };
+    g.r = await new Function(...Object.keys(ctx), corpo + '; return roboRefin;')(...Object.values(ctx))(o.env || {}, '5511900005571', 'c1', { cpf: '52998224725', nome: 'Fulano' }, txt); g.m = (g.ag[0] || [])[5] || ''; return g; }
+  const KR = 'robor_5511900005571_90100000001';
+  const D9 = 'simular no C6 a renovação do contrato 90100000001 (parcela R$ 350,25) CPF 52998224725 nascimento 02/03/1970 benefício 1234567890 espécie 32 renda R$ 1.621,00'; const inv = { sim: { table_name: 'REFIN INVALIDEZ' } };
+  let g = await roda(D9, { ficha: { erro: 'fora' }, ...inv }); let c = ((g.post[0] || [])[1] || {}); T('FullConsig fora: simula com os dados do pedido', g.r === 1 && c.client.enrollment === '1234567890' && c.client.birth_date === '1970-03-02' && c.client.income_amount === 1621 && c.installment_amount === 350.25 && /APROVADO/.test(g.m) && !g.notas.length, { r: g.r, c, l: g.log });
+  g = await roda(D9, { ficha: { beneficios: 1, nome: 'FULANO', contratos: [] }, ...inv }); T('ficha vazia: idem', g.r === 1 && g.post.length === 1, g.log);
+  g = await roda(D9.replace(' espécie 32', ''), { ficha: { erro: 'fora' } }); T('sem a espécie: não simula, nota com o motivo', g.r === 0 && !g.post.length && /falta a espécie/.test(g.notas[0] || ''), g.notas);
+  g = await roda(PED, { ficha: { erro: 'fora' } }); T('pedido sem os dados: tela e nota', g.r === 0 && !g.post.length && g.notas.length === 1 && /FullConsig sem resposta/.test(g.notas[0]), g.notas);
+  g = await roda(PED, inv); T('pedido comum com a ficha boa: como sempre', g.r === 1 && g.post[0][1].client.enrollment === '1234562150' && !g.notas.length, g.log);
+  g = await roda(D9, { ficha: { erro: 'fora' }, env: { B970: '0' } }); T('B970 = 0: como era', g.r === 0 && !g.notas.length && !g.post.length, g.log); }
+console.log('teste_b970: ' + ok + ' certos · ' + er + ' errados'); process.exit(er ? 1 : 0);
