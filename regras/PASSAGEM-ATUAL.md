@@ -14,6 +14,14 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 - **Computador do atendimento fora desde perto das 03:30** (não aparece nenhum Chrome ligado às 08:12): não andam WhatsApp Web, documento no C6 e no Quali, esteira do C6 e Daycoval. As mensagens que os agentes guardaram para as 8h (B949) esperam o robô voltar; uma delas leva o link de uma troca que o cliente já assinou de madrugada.
 - **A consertar:** mensagem guardada (B949) só confere "link de proposta já assinada" na hora do pedido; falta conferir de novo na hora de sair.
 
+## 26/12 08:15 — chat principal (conta 1): computador do atendimento fora; as 2 trocas a refazer esperam ele voltar
+
+- **Computador:** nem o Chrome nem o app do Claude respondem desde antes das 08:02 (a última leitura da esteira do C6 foi perto das 03:30, falha 4269). Tudo que depende do robô está parado: WhatsApp Web, C6, Quali, FullConsig.
+- **2 trocas a refazer (OK da Stefany 25/12 22:17):** ainda não refeitas. Dados e situação em `dinseguro-docs/TROCAS-A-REFAZER-26-12.md`. **Este chat refaz assim que o computador voltar** (lembrete preso à volta dele), uma de cada vez. Os outros chats não mexem, para não sair em dobro.
+- **Primeiras trocas do C6 depois da B944** (25/12 22:18 a 26/12 08:07): 6 trocas de 4 clientes, nenhum com extrato, todas com a taxa padrão de 1,50%: 3 na Flex 1, 2 na Flex 4 e 1 na Flex 5. A divisão da comissão (Flex 1 a 3) já vale na prática; a leitura do extrato (B944/B947) ainda NÃO foi vista com cliente real. Números em `dinseguro-docs/comissoes/ANALISE-FLEX-C6-25-12.md`.
+- **B956 (anuência já feita na FACTA):** conferida de novo em cima do código de hoje: 5 trechos encaixam, teste 14·0 (o código do ar erra 6), vizinhos B757, B892, B929, B934 e B940 iguais. Continua esperando o OK da Stefany. ⚠️ O `gera_b956.py` grava em `nuvem/worker.js`: rodou só para conferir, `git checkout -- nuvem/worker.js` antes de qualquer commit.
+- **Próximo número livre:** B967 · robô 18.00 · carregador 3.60.
+
 ## 25/12 23:35 — chat da auditoria (conta 1): B958 a B962 PRONTAS E TESTADAS, nada publicado (esperam o OK da Stefany)
 
 - **Testes, com as cinco juntas:** B958 46·0 · B959 84·0 · B960 10·0 · B961 35·0 · B962 81·0; 54 defeitos plantados, todos pegos; bateria inteira só com as 11 falhas antigas. Trechos em `tools/deploy/hunks-b958.json` a `hunks-b962.json`; geradores, testes e o texto do manual em `tools/deploy/reserva/` (para gerar de novo, copie o `gera_bNNN.py` para `tools/deploy/`).
