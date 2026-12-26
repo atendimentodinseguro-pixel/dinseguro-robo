@@ -6,6 +6,15 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 26/12 15:30 — chat da auditoria (conta 2): B999 RESERVADA — tirar da lista da Stefany a seção "Cancelar no banco" e o prazo dos 7 dias (nada publicado; espera o OK dela)
+
+- **Stefany 15:08 e 15:09, ao receber a lista das 15:04:** "Que loucura é essa de cancelar proposta assinada?" · "Quem falou que temos que cancelar se o cliente não assinar?"
+- **De onde veio (conferido no histórico):** a linha "cancelar proposta já assinada que o cliente pediu para cancelar… os 7 dias contam da assinatura" entrou na regra B952 em 25/12 às 23:29 (chat da auditoria da conta 1) e a B962 foi ao ar em 26/12 às 09:32. Não é fala dela. Contraria as regras dela: B102 (28/11: nunca cancelar proposta aprovada; quem quer cancelar depois fica como pré-aprovação / carta de crédito e a proposta cai sozinha se ele não aprovar no Meu INSS), B590 (16/12: a que não averba o banco cancela sozinho) e B773 (22/12: cliente com a 00 K → o agente tenta converter).
+- **Este chat levou adiante sem conferir:** lembretes dos "prazos" e a B983 (acerto da B962). Dito à Stefany às 15:22.
+- **Conferido às 15:15:** as 14 propostas dos 13 clientes da seção estão assinadas (New Corban e esteira do C6), nenhuma averbada, nenhuma paga, nenhuma cancelada por nós.
+- **B999 (reservada, em preparo):** pedido de cancelamento de proposta assinada deixa de ser tarefa dela e de ganhar prazo; o manual do agente volta para a regra dela. A parte da B962 que cuida de login de banco e de tela de banco fica como está.
+- Próximo número livre: **B1000** (B997 e B998 do engenheiro no ar; B999 reservada por este chat) · robô 18.01 · carregador 3.60.
+
 ## 26/12 15:18 — engenheiro da nuvem: B997 (15:12) e B998 (15:17) NO AR
 
 - **B997:** conta do agente que aceita a chamada e não começa a sessão passa a vez à outra por 4 h, e os clientes voltam à fila; o aviso automático "já estou olhando a sua proposta" não vale como resposta. Desligar: `B997 = 0`.
