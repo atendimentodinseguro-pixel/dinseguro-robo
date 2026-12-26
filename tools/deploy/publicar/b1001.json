@@ -1,0 +1,10 @@
+[
+ [
+  "async function canc977(env, P, fone, conv, q) {",
+  "/* B1001 (engenheiro 26/12, falhas 4478 e 4485, final 0854): 'ROBO: conferir no Quali se a proposta QUA… foi assinada' não tem quem faça (o robô só anexa documento e faz a IN100 no Quali): ele \"pegava\" o pedido e o agente esperava de 20 a 55 min por nada. Agora a nuvem devolve na hora e diz onde olhar. Só para LER proposta do Quali: anexar, digitar, simular, cancelar, link e IN100 seguem como antes. B1001 = 0 desliga; contador b1001_quali */\nconst b1001On = env => String((env && env.B1001) || '1') !== '0';\nfunction quali1001(cmd) { const s = String(cmd || ''); return /^ROB[OÔ]\\b/i.test(s) && /\\bquali(?:bank|banking)?\\b/i.test(s) && /\\bQUA\\d{6,}/i.test(s) && /^ROB[OÔ]\\b\\s*:?\\s*(?:conferir|confira|confere|ler|leia|verificar|verifique|olhar|olhe|ver|consultar)\\b/i.test(s) && !/\\b(?:anex\\w*|digit(?:ar|e|a)|simul\\w*|cancel(?:ar|e)|exclu\\w*|refaz\\w*|reenvi\\w*|mand(?:ar|e)|envi(?:ar|e)|peg(?:ar|ue)|in\\s*-?100|nova tentativa)\\b/i.test(s); }\nasync function canc977(env, P, fone, conv, q) {"
+ ],
+ [
+  "  { const q977 = b977On(env) ? le977(cmd) : null;",
+  "  if (b1001On(env) && quali1001(cmd)) { try { await cntMais(env, 'b1001_quali'); } catch (e) {} return nao('o robô NÃO sabe ler proposta na tela do Quali (só anexa documento): esta leitura não vai chegar, não espere e não repita o pedido. Confira no New Corban o status e as observações de cada QUA. Se ainda faltar a tela do Quali, escreva na nota STEFANY: PENDENTE com os números e o que olhar, e não diga ao cliente que assinou nem que não assinou'); }   /* B1001 */\n  { const q977 = b977On(env) ? le977(cmd) : null;"
+ ]
+]
