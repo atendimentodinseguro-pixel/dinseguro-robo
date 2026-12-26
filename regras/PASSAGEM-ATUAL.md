@@ -6,6 +6,22 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 26/12 14:20 — chat da auditoria (conta 2): AG_CONTA = 2 NO AR desde 14:11 (OK da Stefany às 14:06) · de 13:51 a 14:09 quem atendeu já era a conta 2
+
+- **OK da Stefany às 14:06** ("Sim") à pergunta deste chat: trocar o `AG_CONTA` de 1 para 2. **O chat principal pediu o mesmo OK às 14:10: a troca já está feita, não repetir.**
+- **Troca feita no painel da Cloudflare** (Configurações → Variáveis → `AG_CONTA` → valor 2 → Implantar). Implantação nova às 14:11:02, origem "dash", versão `ab713519` (a de antes era a `1200c740`, da B994, 13:25).
+- **Conferido pela API do painel, antes e depois:** `AG_CONTA` "2" · 52 ligações nos dois momentos (17 segredos, 32 variáveis, D1, fila, KV) · código no ar igual ao de antes (mesmo resumo SHA-256 e mesmo tamanho).
+- **Visto com cliente de verdade:** a 1ª chamada depois da troca (14:11:20) abriu uma sessão que deu sinal de vida em menos de 90 s e terminou o 1º cliente às 14:12:37. Às 14:15 havia 2 sessões vivas, 4 clientes terminados e a fila dos agentes zerada.
+- **O que aconteceu de 12:56 a 14:11:**
+  - 12:56 — as 3 sessões da conta 1 pararam juntas. As chamadas seguintes à conta 1 foram ACEITAS, mas a sessão nunca começou (linha na tabela `agp` com o `t` vazio). A nuvem só passa para a outra conta quando a chamada dá ERRO; por isso continuou chamando a conta 1: 30 chamadas de 12:58 a 13:50.
+  - 13:51 — com 30 chamadas na hora, a tarefa da conta 1 passou a recusar (é o teto de 30 por hora de cada tarefa; deduzido da contagem). Só aí a nuvem caiu na conta 2: as sessões de 13:51 e 13:52 atenderam 47 entregas até 14:09 (uma fechou com 25 clientes, o teto por sessão). Prova de que era a conta 2: a tarefa dela mostra a última rodada de 13:52:46 a 14:09:26.
+  - 14:09 a 14:10 — com a contagem da hora abaixo de 30, 3 chamadas voltaram a ir para a conta 1 (8 clientes) e não começaram.
+- **Qual é a tarefa da conta 2:** o `AG_URL` chama a "Agente do Zap por API (só conectores)", a mais antiga das três e a única com chave de API. A "API 2" e a "API 3" estão ligadas, mas a nuvem não usa (não há `AG_URL2` nem `AG_URL3`). A passagem semanal manda conferir a "API 3": o certo é conferir a do `AG_URL`.
+- **A próxima publicação não desfaz a troca:** o `publicar.mjs` envia só o código (`PUT /content`) e confere as ligações antes e depois.
+- **Defeito de fundo, NÃO consertado:** conta escolhida que aceita a chamada e não trabalha → a nuvem não troca de conta sozinha. A rede de segurança chama de novo 1 vez só, e também na conta parada. Quem foi chamado entre 13:04 e 13:35 e não escreveu de novo não tem mais nenhuma chamada marcada. **Este chat está conferindo esses clientes um a um.**
+- **Documento do final 1500:** a proibição já vale (`docnao` = 1 desde 14:01, lida da nota do agente; a B993 parou o pedido às 14:04: sem nova tentativa, sem aviso e sem chamar o agente). **B993 vista com cliente de verdade.** O agente da conta 2 fez o retorno combinado das 14:00 (resposta às 14:01, com a frase padrão) e deixou o recado: depende da Stefany com o banco.
+- Este chat não publicou código e não mandou mensagem a cliente. Próximo número livre: B995 · robô 18.01 · carregador 3.60.
+
 ## 26/12 14:18 — engenheiro da nuvem: B995 NO AR (14:14)
 
 - Nota SEM ENVIO do agente encerra a retomada; recusa da FACTA que só aparece nas observações vai ao próximo banco; convite TUDO com aumento não promete mais a mesma parcela. Desligar: `B995 = 0`. Detalhe e pendências em `claude/ERROS-RONDA.md`. **Próximo número livre: B996** · robô 18.01.
