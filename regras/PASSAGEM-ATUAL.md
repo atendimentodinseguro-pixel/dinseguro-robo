@@ -15,7 +15,7 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 - **Conferido às 12:15:** `AG_CONTA` = 1 e o agente atende (chamadas entregues em segundos) · fila do WhatsApp Web com 35 itens, 34 já saídos; 1 aparece aberto (final 2549, follow-up das 10:05), mas a linha do tempo mostra que saiu às 10:05 e não repetiu · `b976_copia`, `b976_velha` e `b976_perdeu` não existem hoje · o lembrete de assinatura que caiu da fila (final 1162) NÃO foi reposto: `dia` = hoje e `ult10` = 1, última saída em 25/12 09:09. Espera o OK da Stefany.
 - **C6 assinada e sem documento, esteira das 12:17:** 8 propostas. 4 não têm pedido de documento registrado na nuvem (`doc_pend` e `doc_quer`); uma delas foi assinada hoje por cliente do WhatsApp Web (final 8308) e ninguém pediu o documento ainda. A conferir uma por uma.
 - **Contadores de hoje:** `b944_ext` 14 · `b947_fila` 5, `b947_igual` 3, `b947_semoferta` 1, `b947_fora` 1 (nenhum `b947_refaz` nem `b947_ok`: troca refeita com cancelamento pelo robô ainda NÃO vista) · `b968_usa` 4 e `b968_guarda` 4 · `b956_fim` 8 · `b986_nova` 2 · `b989_conv` 1.
-- **Este chat não publicou nada e não mandou mensagem a cliente.** Escreveu 4 notas na conversa do final 1500. Próximo número livre: B991 (B987 a B990 do engenheiro).
+- **Este chat não publicou nada e não mandou mensagem a cliente.** Escreveu 4 notas na conversa do final 1500. Próximo número livre: B992 (B987 a B991 do engenheiro).
 
 ## 26/12 11:50 — chat da auditoria (conta 2): B983 NO AR (11:47, OK da Stefany 11:31)
 
