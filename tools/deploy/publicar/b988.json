@@ -1,0 +1,18 @@
+[
+ [
+  "      if (acao === 'fechar' && janela) { const q987 = await ret987(env, r.fone, notas, ag);",
+  "      /* B988 (engenheiro 26/12, falha 4423, final 4485): o toque 'ficou alguma dúvida sobre a simulação?' saía para quem tinha RETORNO COMBINADO marcado; agora espera, como o encerramento da B987. O toque do link não muda. B988 = 0 desliga; contador b988_toque */\n      const tq988 = acao === 'toque' && String(env.B988 || '1') !== '0'; if ((acao === 'fechar' && janela) || tq988) { const q987 = await ret987(env, r.fone, notas, ag);"
+ ],
+ [
+  "' NÃO fechei: retorno combinado para ' + ate959(q987) + ' (B987)'); await cntMais(env, 'b987_ret');",
+  "(tq988 ? ' toque da simulação NÃO sai' : ' NÃO fechei') + ': retorno combinado para ' + ate959(q987) + (tq988 ? ' (B988)' : ' (B987)')); await cntMais(env, tq988 ? 'b988_toque' : 'b987_ret');"
+ ],
+ [
+  "for (const x of String(tx(m) || '').matchAll(/(n[ãa]o|pode)\\s+anex(?:ar|e|a)\\b[^.\\n;:⛔]{0,90}/gi)) for (const n of",
+  "for (const x of String(tx(m) || '').matchAll(/(n[ãa]o|pode)\\s+anex(?:ar|e|a)\\b[^.\\n;:⛔]{0,90}/gi)) if (!(B988_ON && /^n/i.test(x[1]) && /\\b(?:se|caso)\\s+(?:(?:o\\s+)?rob[ôo]\\s+|a\\s+nuvem\\s+|el[ea]\\s+|voc[êe]\\s+|ningu[ée]m\\s+)?$/i.test(String(tx(m)).slice(0, x.index)))) for (const n of"
+ ],
+ [
+  "async function le933(env, msgs) { if (!b933On(env) || !env.DB) return 0;",
+  "let B988_ON = true; /* B988 (falha 4362, final 1500): 'se o robô não anexar hoje, abrir a <nº>' era lido como proibição de anexar e os pedidos eram recusados sem aviso */ async function le933(env, msgs) { if (!b933On(env) || !env.DB) return 0; B988_ON = String((env && env.B988) || '1') !== '0';"
+ ]
+]
