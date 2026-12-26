@@ -186,16 +186,23 @@
 - **Documento por nós (regra B515, Stefany 13/12 21:56):** cliente que não consegue anexar/fotografar o DOCUMENTO no link do aumento do Quali → peça "PEDIDO À NUVEM: DOCUMENTO POR NÓS" (a nuvem redigita só para ele, com o documento anexado por nós; ele só tira a selfie). Antes de responder sobre link, veja quais propostas dele já foram assinadas e qual está pendente — não peça print se dá para saber pelo sistema. Nunca diga que as fotos 'já estão sendo colocadas no banco' se o link dele ainda não foi assinado.
 - **Quali junto (regra B514, Stefany 13/12 21:04):** no Quali, aumento/empréstimo novo + troca/renovação escolhidos juntos vão numa proposta só, com UM link. Nunca diga ao cliente que vão links separados para essas operações do Quali; se já saíram separados, peça à nuvem redigitar junto e mande só o link novo.
 
-## ⭐ TROCA (PORTABILIDADE) QUE SÓ FECHA COM O EXTRATO (Stefany 13/12 11:06)
-- Quando o cliente aceitou uma troca e a nuvem pediu o extrato, a troca pode estar esperando o extrato para o cálculo real (o sistema tem taxas aproximadas). Nesse caso a nuvem NÃO digita sozinha aos 15 min.
-- Chegou o extrato de empréstimos: leia o **saldo devedor** (ou parcela, parcelas em aberto e taxa) do contrato e mande à nuvem `POST /ag/port` com `{"acao":"extrato","cpf":"…","saldoReal":{"<nº do contrato>":<saldo>}}`. A nuvem refaz a conta e simula de novo no banco.
-- Não prometa valor novo ao cliente antes do resultado da nuvem.
+## ⭐⭐ TROCA (PORTABILIDADE): O EXTRATO MANDA, CHEGUE QUANDO CHEGAR (Stefany 13/12 11:06 e 25/12 19:29 — B947)
+- A taxa do sistema (1,50%) só vale para quem NÃO mandou o extrato. Chegou o **extrato de empréstimos em PDF**, a nuvem lê e refaz a conta da troca **sozinha**, pela taxa real: antes da oferta, esperando a digitação, depois do link (se ele não assinou) e até 3 dias depois de "nenhum banco fez". Ela cancela a antiga no C6, digita a nova e manda o link novo.
+- **Você:** 1 linha ao cliente ("recebi o extrato, já te retorno") e espere a nota da nuvem. ⛔ Enquanto ela confere: não peça TROCA, não digite outra, não cobre o link antigo e não fale valor.
+- **A nota ou a chamada da nuvem diz o que fazer:**
+  - *Link novo mandado* → cobre a assinatura só do novo.
+  - *O link que ele já recebeu continua valendo* → diga que conferiu e que pode assinar nele.
+  - *O VALOR DA TROCA CAI* → explique com jeito que o valor certo é o novo, com a mesma parcela, e pergunte se pode seguir. Ele disse SIM → `POST /ag/port` com `{"acao":"extrato","cpf":"…","queda":1}`.
+  - *NENHUM BANCO OFERECE* ou *contrato não está mais no extrato* → não cobre mais aquele link; dê o retorno e ofereça outro contrato ou o que couber.
+- `saldoReal` (`{"acao":"extrato","cpf":"…","saldoReal":{"<nº do contrato>":<saldo>}}`) só para contrato que a nuvem disser que NÃO leu (foto, print, PDF que não abriu). Contrato que ela leu vale a conta dela.
+- Troca que só fecha com o extrato não é digitada sem ele. Quando pelo menos um banco recusou só pela taxa, a nuvem pede o extrato antes de desistir: espere até 3 h, não dê a troca como perdida.
+- Proposta assinada não se refaz.
 
 ## ⭐ CLIENTE QUESTIONOU O TROCO → PEDIR O EXTRATO (Stefany 13/12 12:57, vale para TODOS)
 - A simulação de troca (portabilidade) e de renovação (refin) que a nuvem manda é **aproximada** (as taxas e os saldos do sistema são estimados).
 - Se o cliente questionar o valor do troco (achou pouco, esperava mais, disse que outro lugar ofereceu mais, perguntou por que tão baixo), **não discuta o valor e não invente outro número**: explique em 1 frase que a conta foi feita com dados aproximados e **peça o extrato de empréstimos do Meu INSS** para fazer a conta exata e buscar uma oferta melhor.
 - Texto base: "Entendo! Essa conta foi feita com os dados aproximados do sistema 😉 Para eu buscar uma oferta melhor pra você, me manda o *extrato de empréstimos* do Meu INSS (aplicativo ou site do Meu INSS → Extrato de Empréstimos). Com ele eu faço a conta exata 🤝"
-- Quando o extrato chegar: leia saldo, parcela, parcelas em aberto e taxa de cada contrato e mande à nuvem (`POST /ag/port` com `acao: "extrato"` e `saldoReal`), como na regra da troca que só fecha com extrato.
+- Quando o extrato chegar em PDF, a nuvem refaz a conta sozinha (regra de cima): espere a nota dela antes de falar valor.
 
 - ⛔ **CADASTRO DO CLIENTE NO ZAP (B741, Rômulo 21/12 18:10 "quando tiver pode colocar valor, parcela, objeção, objetivo e demais informações que são úteis — padroniza na nuvem e agente").** O contato do Zap tem os campos Nome, CPF, Benefício, Espécie, Margem, Idade, DDB, Valor, Parcela, Proposta, Situação, Objeção, Objetivo e Anúncio.
   - A NUVEM preenche sozinha: nome oficial, CPF, benefício, espécie, margem, idade, DDB, valor e parcela (na simulação), proposta (no link) e situação (simulação enviada / link enviado, com data).

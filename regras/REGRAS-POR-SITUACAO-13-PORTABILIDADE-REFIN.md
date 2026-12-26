@@ -276,3 +276,28 @@ Para o agente:
 **4. Cliente com troca em andamento que pergunta do dinheiro está falando da TROCA, não do aumento** (caso de 25/12 14:58: a resposta automática "só em janeiro ou fevereiro" quase fez o cliente desistir da troca). A nuvem não manda mais essa resposta quando há troca viva; quem responde é você.
 
 Na nuvem: B931. Chaves: `B931` = 0 desliga tudo; `B931_ENS` = 1 o robô vai até o fim e não grava; `B931_MSG` = 0 não manda ao cliente (chama o agente com o link); `B931_CENT`, `B931_AUM` e `B931_REFAZ` = 0 desligam a prevenção do centavo, a regra 4 e a regra 3. No robô: `v1796_off` = 1 desliga; `mg1796_lim` (R$ 1,00) e `mg1796_troco` (R$ 30) são os limites.
+
+## ⭐⭐ O EXTRATO MANDA NA TROCA, CHEGUE QUANDO CHEGAR (Stefany 25/12 19:29 — B944 e B947)
+
+Palavras dela: *"quando o cliente manda o extrato, essa simulação deve ser refeita considerando o extrato do cliente, a taxa real… mandar para ele a nova simulação já com o link das propostas… e ajustar para a gente também a melhor condição comercial, desde que cabe na ponderada… o extrato de empréstimo é prioridade comparado ao que está no sistema"*.
+
+**O que estava errado.** A nuvem não lia todos os contratos do extrato (Mercantil, PAN, QI, Banrisul, Banco Seguro e os suspensos). Sem o contrato, usava a taxa padrão do sistema (1,50%), a ponderada ficava baixa e o C6 só dava Flex 4 ou 5, ou recusava a troca que o cliente já tinha aceitado. E o extrato que chegava depois do link não mudava nada.
+
+**Como fica (a nuvem faz sozinha):**
+- **Extrato antes da oferta:** o valor já sai pela taxa dele.
+- **Extrato depois do link, sem assinatura:** refaz a conta. Melhorou → o robô cancela a antiga no C6, a nuvem digita a nova na melhor tabela e manda o link novo com o texto aprovado por ela em 25/12 22:17 ("refiz a sua troca com o extrato que você me mandou… O link anterior não vale mais"). Não melhorou → o link antigo continua.
+- **Extrato até 3 dias depois de "nenhum banco fez":** refaz a conta; coube → digita e manda o link.
+- **Recusa só pela taxa em pelo menos um banco e sem extrato:** pede o extrato e espera até 3 h antes de desistir (vale para invalidez, em que Quali e FACTA recusam por regra).
+- **Contrato que o extrato não mostra mais:** não vai para a oferta nem é digitado.
+
+**O que não mexe:** proposta assinada, troca digitada junto com empréstimo novo, cliente com 00 K e conversa com a nota `⛔ NUVEM: não digitar a troca`.
+
+**O que é com você (agente):**
+- Chegou o PDF → 1 linha ("recebi o extrato, já te retorno") e espere a nota da nuvem. ⛔ Não peça TROCA, não digite outra, não cobre o link antigo e não fale valor enquanto ela confere.
+- *"O link que ele já recebeu continua valendo"* → diga que conferiu e que pode assinar.
+- *"O VALOR DA TROCA CAI"* (mais de 10%) → explique com jeito o valor certo, com a mesma parcela, e pergunte se pode seguir. SIM → `POST /ag/port` com `{"acao":"extrato","cpf":"…","queda":1}`.
+- *"NENHUM BANCO OFERECE"* ou *"O CONTRATO DA TROCA NÃO ESTÁ MAIS NO EXTRATO"* → não cobre mais aquele link; dê o retorno sem falar de comissão e ofereça outro contrato ou o que couber.
+- `saldoReal` só para contrato que a nuvem disser que não leu (foto, print, PDF que não abriu).
+
+Chaves: `B944` = 0 (leitura completa) · `B947` = 0 (tudo) · `B947_REFAZ` = 0 (só o refazer) · `B947_PEDE` = 0 (só o pedido do extrato antes de desistir) · `B947_COM`, `B947_TROCO`, `B947_QUEDA` (R$ 20, R$ 50 e 10%).
+

@@ -27,7 +27,16 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 - **Achado, sem conserto ainda:** `SIMULAR VALOR 10000` com proposta aberta de outro banco (nem FACTA nem C6) devolve o máximo ao cliente em vez do valor pedido (trecho `F2_MAXJA`).
 - **Próximo número livre:** B956 (B955 publicada 25/12 21:19 pelo engenheiro da nuvem, ver claude/ERROS-RONDA.md) · robô 18.00 · carregador 3.60.
 
-## 25/12 20:35 — chat principal (conta 1): B947 PRONTA, NÃO publicada (espera o OK da Stefany, junto com a B944)
+## 25/12 22:25 — chat principal (conta 1): B944 (22:18) e B947 (22:21) NO AR, com o "Sim" da Stefany de 22:17
+
+- **B944** (publicada sobre a B955): "9 trecho(s) · 2571557 → 2577909 · ar igual ao enviado: true · configurações iguais: true". Arquivo de comissão com a divisão das Flex 1 a 3 gravado e aceito pela nuvem às 22:20 (`com_res` ok, 100 tabelas).
+- **B947**: "19 trecho(s) · 2577909 → 2622598 · ar igual ao enviado: true · configurações iguais: true". Testes sobre o código do dia: `teste_b944` 51·0, `teste_b947` 110·0, bateria inteira igual à base (as mesmas 11 falhas antigas).
+- **Falta ver com cliente real:** `b944_ext`, `b947_fila`, `b947_refaz`, `b947_ok`, `b947_semof` e o robô cancelando no C6 (se falhar, a troca antiga volta a valer sozinha).
+- **Combinado com a Stefany (mesmo "Sim"):** refazer com link novo a troca de dois clientes que tinham aceitado e ficaram sem oferta (quem são: `dinseguro-docs`, `TROCAS-A-REFAZER-26-12.md`). **Só a partir das 8h de 26/12.** É tarefa deste chat: outros chats não digitam para eles.
+- **Regra no agente:** essenciais (seção da troca com extrato), arquivo 13 (última seção), PORTABILIDADE-REGRAS-BANCOS (item 9.3) e índice.
+- Os detalhes do que cada uma faz estão nas duas seções de baixo.
+
+## 25/12 20:35 — chat principal (conta 1): B947 (NO AR desde 22:21; ver a seção de cima)
 
 - **B947 — o extrato manda na troca, chegue quando chegar** (Stefany 25/12 19:29: "quando o cliente manda o extrato, essa simulação deve ser refeita considerando … a taxa real … e mandar para ele a nova simulação já com o link … e a melhor condição comercial para a gente, desde que cabe na ponderada"). Reserva: `tools/deploy/gera_b947.py` · `tools/deploy/hunks-b947.json`, 19 trechos; código aplicado (B944 + B947) e testes no ramo `b947`. O que muda:
   1. **A oferta** (prévia da nuvem e `acao: previa` do agente) sai pela taxa do extrato quando ele já está na conversa. Antes só a digitação usava.
@@ -44,7 +53,7 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 - **Para publicar (só com o OK dela):** `git pull`; B944 primeiro (passos na seção de baixo), depois B947: gerar as duas de novo em cima do código do ar, testes do ramo `b947`, um commit de publicação para cada. Depois: regra no agente (essenciais, linhas "TROCA QUE SÓ FECHA COM O EXTRATO" e "CLIENTE QUESTIONOU O TROCO": a nuvem lê o extrato e refaz sozinha; `saldoReal` só para contrato que a nuvem disser que não leu), arquivo 13 e índice.
 - **Próximo número livre:** B953 · robô 18.00 · carregador 3.60.
 
-## 25/12 19:40 — chat principal (conta 1): B940 NO AR (18:47, OK da Stefany 18:41) · B944 PRONTA, NÃO publicada (espera o OK dela)
+## 25/12 19:40 — chat principal (conta 1): B940 NO AR (18:47, OK da Stefany 18:41) · B944 (NO AR desde 22:18)
 
 - **B940** (7f49895) "ar igual ao enviado: true · configurações iguais: true". **Vista com cliente real às 18:54:** a fase guardada errada de uma cliente do Quali foi corrigida para desbloqueio (`b940_cura` = 1), a etiqueta 01 R entrou e nada foi mandado a ela. Falta ver o `b940_volta` (o radar tentando de novo em 3 min quando o New Corban está em pausa).
 - **B944 — por que quase toda troca do C6 cai na Flex 4/5 (pergunta da Stefany às 18:42).** O erro é nosso, não é regra do banco. Reserva: `tools/deploy/gera_b944.py` · `tools/deploy/hunks-b944.json`, 9 trechos, chave `B944 = 0`, contador `b944_ext`. O código aplicado e o teste estão no ramo `b944`. Três causas:
