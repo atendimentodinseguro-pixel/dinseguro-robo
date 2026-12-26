@@ -27,7 +27,7 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 - **Computador do atendimento voltou às 09:20.** Sem batida do robô desde 03:33 e sem aba dele à vista, abri de uma vez, no grupo deste chat: Zap, WhatsApp Web, Multicorban, New Corban, FullConsig, Quali, C6 e Daycoval. Multicorban e FullConsig entraram com 1 clique nos dados salvos. Batida de volta às 09:25:32. O portal do Daycoval segue em página de erro. ⚠️ Já havia outra aba do C6 trabalhando desde 09:21 (não é deste grupo): a minha ficou parada pela trava do 17.99 e assume sozinha se a outra fechar. **Os outros chats não abrem aba do robô.**
 - **B949 vista com cliente real:** a primeira mensagem guardada saiu às 09:25 e a fila das 8h está andando. A mensagem que levava o link de uma troca já assinada foi tirada da fila antes de o robô voltar (OK da Stefany).
 - **Troca com link vencido desde 24/12:** refeita pelo agente às 09:32 e o link novo saiu pelo WhatsApp Web às 09:33.
-- **Próximo número livre:** B978 (B976 reservada pelo chat principal: fila do WhatsApp Web; B977 reservada pelo chat da auditoria: cancelamento no C6) · robô 18.00 · carregador 3.60.
+- **Próximo número livre:** B979 (B978 do engenheiro, notas do agente no radar e nos toques) (B976 reservada pelo chat principal: fila do WhatsApp Web; B977 reservada pelo chat da auditoria: cancelamento no C6) · robô 18.00 · carregador 3.60.
 
 ## 26/12 09:15 — chat da auditoria (conta 1): conferência do follow-up (B927, B928, B929) PARADA por falta do computador
 
