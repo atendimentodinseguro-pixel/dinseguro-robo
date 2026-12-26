@@ -6,6 +6,12 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 26/12 09:47 — chat principal (conta 1): ⚠️ FILA DO WHATSAPP WEB ENTUPIDA hoje (B976 reservada para o conserto)
+
+- **O que acontece:** o robô só lê os 20 primeiros da fila (`waParaRobo697`), com os `AVN_` na frente. As mensagens dos agentes (B949, `AVN_AG949_`) ficam na fila 12 h mesmo depois de sair. Às 09:43 eram 32 delas: nenhuma cobrança de desbloqueio, anuência, assinatura, pago ou follow-up chegava ao robô. E a fila guarda só 50: as 7 mais antigas caíram (1 aviso de pago, 1 assinatura, 5 desbloqueios).
+- **Mensagem repetida:** quando o robô volta depois de muito tempo parado, a nuvem cria um 2º código da mesma mensagem com o 1º ainda na fila, e não reconhece o "saiu" do 1º. Hoje isso pegou 10 clientes (códigos 1 a 3 entre 09:25 e 09:42): parte deles recebeu a mesma mensagem mais de uma vez.
+- **Já feito (09:44):** tirei da fila só os códigos `AVN_AG949_` que já saíram ou foram trocados por outro (31); as 18 cobranças voltaram a chegar ao robô. **Não mexam na fila `wa_ord` nem no `wa949:`**: este chat repõe as 7 que caíram, uma de cada vez, e prepara a B976.
+
 ## 26/12 09:36 — chat da auditoria (conta 1): B962, B958, B960 e B959 NO AR (OK da Stefany 09:16) · abas do robô reabertas às 09:24
 
 - **Publicadas uma por vez, sobre a B975, cada uma com "ar igual ao enviado: true · configurações iguais: true":** B962 09:32 (13 trechos, 2706500 → 2722431) · B958 09:32 (5, → 2728945) · B960 09:33 (3, → 2729820) · B959 09:34 (5, → 2737894). Testes sobre o código de hoje: 81·0, 46·0, 10·0 e 84·0; bateria inteira com as quatro juntas (332 arquivos, sobre a B974): só as 11 falhas antigas. Chaves `B962`, `B958`, `B960`, `B959` = 0 desligam.
@@ -15,7 +21,7 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 - **Computador do atendimento voltou às 09:20.** Sem batida do robô desde 03:33 e sem aba dele à vista, abri de uma vez, no grupo deste chat: Zap, WhatsApp Web, Multicorban, New Corban, FullConsig, Quali, C6 e Daycoval. Multicorban e FullConsig entraram com 1 clique nos dados salvos. Batida de volta às 09:25:32. O portal do Daycoval segue em página de erro. ⚠️ Já havia outra aba do C6 trabalhando desde 09:21 (não é deste grupo): a minha ficou parada pela trava do 17.99 e assume sozinha se a outra fechar. **Os outros chats não abrem aba do robô.**
 - **B949 vista com cliente real:** a primeira mensagem guardada saiu às 09:25 e a fila das 8h está andando. A mensagem que levava o link de uma troca já assinada foi tirada da fila antes de o robô voltar (OK da Stefany).
 - **Troca com link vencido desde 24/12:** refeita pelo agente às 09:32 e o link novo saiu pelo WhatsApp Web às 09:33.
-- **Próximo número livre:** B976 · robô 18.00 · carregador 3.60.
+- **Próximo número livre:** B977 (B976 reservada pelo chat principal: fila do WhatsApp Web) · robô 18.00 · carregador 3.60.
 
 ## 26/12 09:15 — chat da auditoria (conta 1): conferência do follow-up (B927, B928, B929) PARADA por falta do computador
 
