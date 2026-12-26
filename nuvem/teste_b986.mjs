@@ -11,5 +11,5 @@ const foi = o => o.it && o.it.rb === 1 && /foto5\.jpg/.test(o.it.arqs[0].u);
 let o = await roda(5, ' — arquivos ' + NOVO); T('foto nova depois de 5 rodadas: ordem ao robô', foi(o) && (o.r === 'rb' || o.r === 'rep') && o.it.rbT === 6 && o.it.us986.includes(NOVO) && o.it.us986.includes(VELHO), o);
 const parado = o => o.it && o.it.rb === 2 && o.it.rbT >= 5;
 o = await roda(5, ' — arquivos ' + VELHO); T('o mesmo arquivo: continua no limite', parado(o), o); o = await roda(5, ''); T('sem arquivo escolhido: continua no limite', parado(o), o); o = await roda(12, ' — arquivos ' + NOVO); T('12 rodadas: para', parado(o), o);
-o = await roda(6, ' — arquivos ' + NOVO, {}, { us986: [NOVO] }); T('foto já usada numa rodada extra: para', parado(o), o); o = await roda(5, ' — arquivos ' + NOVO, { B986: '0' }); T('desligada: para', parado(o), o); o = await roda(2, ' — arquivos ' + NOVO); T('antes do limite: como era', foi(o), o);
+o = await roda(6, ' — arquivos ' + NOVO, {}, { us986: [NOVO], us989: [NOVO] }); T('foto já usada numa rodada extra: para', parado(o), o); o = await roda(5, ' — arquivos ' + NOVO, { B986: '0' }); T('desligada: para', parado(o), o); o = await roda(2, ' — arquivos ' + NOVO); T('antes do limite: como era', foi(o), o);
 console.log('teste_b986: ' + ok + ' certos · ' + er + ' errados'); process.exit(er ? 1 : 0);
