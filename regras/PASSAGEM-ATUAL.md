@@ -37,7 +37,7 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 - **Defeitos do robô achados, NÃO consertados** (nota ENGENHEIRO na conversa, 12:40): (a) depois de 2 anexos sem confirmação responde "já estava anexado, não anexei de novo"; (b) a passagem que termina sem resultado não deixa o motivo (o `console.warn` some quando a página troca); (c) o mesmo arquivo recebe 2 cliques em Anexar; (d) a pausa de 60 min depois do Aprova segura a foto seguinte mesmo com o banco já tendo recusado; (e) o motivo da recusa segue só na tela. Na nuvem: a nota diz "o robô anexou" quando a resposta é só o Aprova.
 - **Como ler o registro da nuvem (novo):** no painel da Cloudflare, na aba própria do D1: `POST /api/v4/accounts/<conta>/workers/observability/telemetry/query`, com `view: events`, `datasets: [cloudflare-workers]` e os filtros `$metadata.service` = `dinseguro-zap` e `$metadata.message` contendo o nome da rota. Devolve hora, status e tempo de cada chamada. Nunca imprimir o endereço inteiro (leva o caminho secreto).
 - **Vistas com cliente real:** B988 e B989 (o pedido das 12:02 virou ordem) e B932 chamando o agente depois da recusa.
-- **Este chat não publicou nada depois da B983 e não mandou mensagem a cliente.** Escreveu 2 notas na conversa do final 1500 (12:27 e 12:40). Próximo número livre: B994 (B992 e B993 no ar, engenheiro) · robô 18.01 · carregador 3.60.
+- **Este chat não publicou nada depois da B983 e não mandou mensagem a cliente.** Escreveu 2 notas na conversa do final 1500 (12:27 e 12:40). Próximo número livre: B995 (B994 no ar às 13:25; B992 e B993 no ar, engenheiro) · robô 18.01 · carregador 3.60.
 
 ## 26/12 12:25 — chat principal (conta 2): assumiu · documento do C6 com prazo 27/12 (final 1500) continua fora do banco
 
@@ -48,7 +48,7 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 - **Conferido às 12:15:** `AG_CONTA` = 1 e o agente atende (chamadas entregues em segundos) · fila do WhatsApp Web com 35 itens, 34 já saídos; 1 aparece aberto (final 2549, follow-up das 10:05), mas a linha do tempo mostra que saiu às 10:05 e não repetiu · `b976_copia`, `b976_velha` e `b976_perdeu` não existem hoje · o lembrete de assinatura que caiu da fila (final 1162) NÃO foi reposto: `dia` = hoje e `ult10` = 1, última saída em 25/12 09:09. Espera o OK da Stefany.
 - **C6 assinada e sem documento, esteira das 12:17:** 8 propostas. 4 não têm pedido de documento registrado na nuvem (`doc_pend` e `doc_quer`); uma delas foi assinada hoje por cliente do WhatsApp Web (final 8308) e ninguém pediu o documento ainda. A conferir uma por uma.
 - **Contadores de hoje:** `b944_ext` 14 · `b947_fila` 5, `b947_igual` 3, `b947_semoferta` 1, `b947_fora` 1 (nenhum `b947_refaz` nem `b947_ok`: troca refeita com cancelamento pelo robô ainda NÃO vista) · `b968_usa` 4 e `b968_guarda` 4 · `b956_fim` 8 · `b986_nova` 2 · `b989_conv` 1.
-- **Este chat não publicou nada e não mandou mensagem a cliente.** Escreveu 4 notas na conversa do final 1500. Próximo número livre: B994 (B987 a B993 do engenheiro; B992 e B993 no ar às 12:49 e 12:53 de 26/12, detalhe em `claude/ERROS-RONDA.md`).
+- **Este chat não publicou nada e não mandou mensagem a cliente.** Escreveu 4 notas na conversa do final 1500. Próximo número livre: B995 (B994 no ar às 13:25; B987 a B993 do engenheiro; B992 e B993 no ar às 12:49 e 12:53 de 26/12, detalhe em `claude/ERROS-RONDA.md`).
 
 ## 26/12 11:50 — chat da auditoria (conta 2): B983 NO AR (11:47, OK da Stefany 11:31)
 
