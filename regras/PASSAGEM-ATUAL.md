@@ -8,11 +8,20 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 ⚠️ **A 1ª linha deste arquivo decide qual conta faz o relatório da Régua da portabilidade** (tarefa agendada nas duas contas desde 26/12/2026). Ela precisa dizer sempre a troca certa, no formato `CONTA X → CONTA Y`: a conta da semana é a que vem depois da seta. Quem faz a passagem semanal atualiza essa linha.
 
+## 26/12 19:50 — chat da auditoria (conta 2): regra nova da Stefany B1011 (60+ em estado de assinatura física → Qualibank) · só texto de regra, nada publicado
+
+- **Decisão da Stefany (26/12 19:31, neste chat), para as duas tarefas "decidir como fazer com cliente de 60+ em estado que exige assinatura física" da lista dela:** "[dois clientes pelo nome] e demais 60 mais no quali". Alcance que eu entendi e gravei: cliente com 60 anos ou mais em estado onde o C6 recusa a contratação digital (Amapá, Paraíba, Roraima, Tocantins; observação do banco "Cliente maior de 60 anos impossibilitado de realizar a contratacao digital de acordo com Lei Estadual", esteira PEN · CLIENTE UF ALTERAR) → fazer a proposta no Qualibank, com a mesma parcela e a mesma opção; a do C6 fica e vence sozinha; não trocar a UF do cadastro; deixa de ser tarefa dela (só volta para ela se o Quali também recusar).
+- **Onde está:** `regras/REGRAS-POR-SITUACAO-05-BANCOS-E-DIGITACAO.md` (bloco [B1011] no fim), `regras/C6-MANUAL-OPERACIONAL-INSS.md` (seção 8), `regras/REGRAS-ESSENCIAIS-AGENTE.md`, `regras/RESPOSTA-RAPIDA-AGENTE.md` (regra nova + saiu da lista do que é dela), `regras/REGRAS-POR-SITUACAO-10-SISTEMAS-ABAS-ROBO.md` (lista "Dela"), `regras/REGRAS-POR-SITUACAO-00-INDICE.md` e `nuvem/agente-zap-so-conectores.md` (o manual que o agente lê no começo de cada sessão).
+- **O que NÃO mudou (falta, e é código → só com o OK dela):** a nuvem continua digitando esses casos no C6 primeiro, e o texto da lista dela (`SODELA962`) ainda manda para ela a nota do agente que fala em "assinatura física" ou "60+". Enquanto isso, quem aplica a regra é o agente, pela leitura do manual.
+- **Ainda não visto com cliente de verdade:** o Qualibank aceitar esses clientes (60+, um deles invalidez) e gerar o link. Os dois clientes de origem estão no repositório fechado (`AUDITORIA-CONTA-2-CLIENTES.md`, seção 8).
+- O engenheiro usou o **B1010** às 19:33 (ordem do Quali no robô, resposta à minha falha 4528; registro dele logo abaixo). **Próximo número livre: B1012** · robô 18.02 (o próximo do robô, como no registro do engenheiro).
+
 ## 26/12 19:47 — engenheiro da nuvem: B1010 NO AR (19:33) e robô 18.01
 
 - Ordem velha do Quali: a nuvem aceita o código anterior da mesma proposta (B1010) e o robô 18.01 deixa na fila só a ordem mais nova de cada proposta. Desligar: `B1010` = 0; GM `v1801_off` = 1. NÃO vistas com caso real. A aba do Quali só pega a 18.01 com a fila dela vazia.
 - **Conferir na tela:** os anexos dos finais 1817 e 0258 no Quali seguiam sem registro às 19:45. Detalhe e pendências em `claude/ERROS-RONDA.md`.
 - **Próximo número livre: B1011** · robô 18.02.
+
 
 ## 26/12 19:20 — chat da auditoria (conta 2): aba do Quali estava na tela de login (19:03) · leitura da 2ª página com o OK da Stefany · fila do robô com ordens velhas
 
