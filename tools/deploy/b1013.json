@@ -1,0 +1,34 @@
+[
+ [
+  "function b829Fp(env, tx, nota) { if (String(env.B829_FP || '1') === '0') return tx; let n = b829N(tx);",
+  "/* B1013 (engenheiro 26/12, falhas 4535 a 4540): (a) final 3088: \"pode bloquear o número dela\" (golpista de fora) é proteção do cliente, não desaconselha a venda; (b) nota de cliente de 60+ em estado de assinatura física é do agente (regra B1011), salvo se o Quali também recusou; (c) texto com link pelo WhatsApp Web e lembrete de quem não assinou não saem para contato com a etiqueta SAIR (Stefany 25/12 14:18); (d) C6 gravado com \"Lei Estadual\" não terá link: para de esperar e chama o agente (B1011); (e) simulação que não terminou a tempo (\"running\") não é recusa: repete 1 vez no mesmo banco. B1013 = 0 desliga; contadores b1013_sair, b1013_lei, b1013_rep */\nlet B1013_ON = true; const b1013On = env => String((env && env.B1013) || '1') !== '0';\nconst BLOQ1013 = /\\bpode bloquear (?:o |esse |este |aquele )?(?:numero|contato|telefone|whatsapp) (?:del[ea]s?|dess[ea]s? (?:pessoa|mulher|homem|golpistas?)|d[ao]s? golpistas?)\\b/g;\nconst LEI1013 = /impossibilitad[oa] de realizar a contrata[çc][ãa]o digital|contrata[çc][ãa]o digital[^.\\n]{0,60}lei estadual/i;\nconst temSair1013 = c => { const ids = v => (Array.isArray(v) ? v : []).map(e => String((e && (e._id || e.id)) || e)), ct = c && c.contato, L = c ? ids(c.etiquetas || c.labels).concat(ct && typeof ct === 'object' ? ids(ct.etiquetas || ct.labels) : []) : []; return L.includes(ZEL_ET.sair) || L.includes(ZEL_ET.sair2); };\nasync function sair1013(env, fone) { const L = await etqs980(env, fone); return L.includes(ZEL_ET.sair) || L.includes(ZEL_ET.sair2); }\nasync function lei1013(env, P) { try { if (!b1013On(env) || String(P.banco || '') !== 'C6' || !P.propNc) return ''; const L = await obs974(env, P.propNc); const x = (L || []).find(o => LEI1013.test(o.tx)); return x ? x.tx.replace(/<[^>]+>/g, ' ').replace(/\\s+/g, ' ').trim().slice(0, 160) : ''; } catch (e) { return ''; } }\nfunction b829Fp(env, tx, nota) { if (String(env.B829_FP || '1') === '0') return tx; let n = b829N(tx); if (!nota && b1013On(env)) { const n1013 = n.replace(BLOQ1013, ' '); if (n1013 !== n) tx = n = n1013; }"
+ ],
+ [
+  "if (SODELA962.test(t)) return 'ela';",
+  "if (SODELA962.test(B1013_ON && !/\\bQUALI\\w*\\b[^.;]{0,40}\\b(?:RECUS|REPROV|NAO (?:FAZ|ATENDE|ACEIT))|\\b(?:RECUS|REPROV)\\w*\\b[^.;]{0,30}\\bQUALI/.test(t) ? t.replace(/ASSINATURA FISICA|\\b60\\+/g, ' ') : t)) return 'ela';"
+ ],
+ [
+  "B962_ON = b962On(env); B983_ON = b983On(env);",
+  "B962_ON = b962On(env); B983_ON = b983On(env); B1013_ON = b1013On(env);"
+ ],
+ [
+  "if (/https?:\\/\\//.test(tx)) { try { const L9 = JSON.parse(",
+  "if (b1013On(env) && /https?:\\/\\//.test(tx) && (await sair1013(env, f))) { try { await cntMais(env, 'b1013_sair'); } catch (e) {} return nao('contato com a etiqueta SAIR não recebe link (Stefany 25/12 14:18): só ela libera'); }\n  if (/https?:\\/\\//.test(tx)) { try { const L9 = JSON.parse("
+ ],
+ [
+  "  if (stage === 'canceled') { await f2Cancelada(env, P); return 1; }\n  if (dt > 2 * 3600000) { if (await f2Troca(env, P, 'slink', 'gente'))",
+  "  if (stage === 'canceled') { await f2Cancelada(env, P); return 1; }\n  { const l13 = await lei1013(env, P); if (l13) { if (await f2Troca(env, P, 'slink', 'gente')) { const inv13 = F2_INVAL.includes(String(P.esp || '').padStart(2, '0')); const mot = 'C6 nº ' + P.proposta + ' NÃO terá link (60+ neste estado, Lei Estadual): não esperar nem retomar. ' + (inv13 ? 'É INVALIDEZ: o Qualibank não atende → fazer na FACTA (60+), com a opção que o cliente aceitou; FACTA recusou → B091 (regra B1011).' : 'Fazer no QUALIBANK com a mesma parcela e a mesma opção (regra B1011).') + ' A do C6 fica, sem cancelar. Contato com a etiqueta SAIR: NÃO digitar nem mandar nada, só a Stefany libera. O banco escreveu: \"' + l13 + '\"'; P.parou = mot.slice(0, 200); await f2Poe(env, f2Limpa(P)); try { await cntMais(env, 'b1013_lei'); } catch (e) {} try { await nvNota(env, P, mot); } catch (e) {} await f2Chama(env, P, mot); await f2Log(env, P, 'B1013: C6 sem contratação digital para 60+ neste estado → parei de esperar o link, agente chamado'); } return 1; } }\n  if (dt > 2 * 3600000) { if (await f2Troca(env, P, 'slink', 'gente'))"
+ ],
+ [
+  "    if (F2_SEMM_BCO.test(falha) && String(env.F2_SEMM_EXTR || '1') !== '0') { P.semMargBco =",
+  "    if (String(env.B1013 || '1') !== '0' && /simulação recusada: (?:running|pending|processing|queued)\\b/i.test(falha) && !rep1013.has(bco)) { rep1013.add(bco); feitos.pop(); try { await cntMais(env, 'b1013_rep'); } catch (e) {} await f2Log(env, P, 'B1013: a simulação do ' + bco + ' não terminou a tempo (não é recusa) → repito 1 vez no mesmo banco'); continue; }\n    if (F2_SEMM_BCO.test(falha) && String(env.F2_SEMM_EXTR || '1') !== '0') { P.semMargBco ="
+ ],
+ [
+  "  for (let bco = P.banco; bco && feitos.length < 4;) { feitos.push(bco);",
+  "  const rep1013 = new Set(); for (let bco = P.banco; bco && feitos.length < 4;) { feitos.push(bco);"
+ ],
+ [
+  "/* B731 */ if (b708) { R.sem = 'B708: ' + b708;",
+  "/* B731 */ if (!b708 && b1013On(env) && temSair1013(c708)) { b708 = 'contato com a etiqueta SAIR'; try { await cntMais(env, 'b1013_sair'); } catch (e) {} } if (b708) { R.sem = 'B708: ' + b708;"
+ ]
+]
