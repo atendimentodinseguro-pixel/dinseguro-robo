@@ -6,6 +6,14 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 26/12 17:30 — chat da auditoria (conta 2): B999 conferida com a lista de verdade
+
+- **Lista das 16:58 (a 1ª depois da B999):** 72 em aberto; a das 16:16 tinha 82, com 13 em "Cancelar no banco". Agora sem a seção "Cancelar no banco" e sem "7 dias". Pelo mapa da lista (`pst936_mapa`), dos 13 pedidos só 1 está nela, por causa do LIGAR. `b999_fora` segue em 12 (não repetiu); as 13 tarefas seguem abertas na `pst` e as 13 marcas `c962_` seguem "aberto"; nenhum erro da lista no registro desde 16:41.
+- **Agente:** às 17:25 as 2 sessões vivas tinham aberto às 17:14 e 17:15, depois da B999, então já leram a regra nova. Fila zerada, `AG_CONTA` = 2, 52 ligações, robô batendo.
+- **Ainda NÃO visto com cliente real:** o agente respondendo um pedido de cancelamento pela regra nova (nenhum pedido novo desde 16:41); nota nova pedindo cancelamento (deve ficar de fora); lista refeita depois de um "ok" dela.
+- **Tela do Quali (falha 4494, pedida à Stefany pelo engenheiro):** as duas propostas não estão na 1ª página da lista que li às 16:03. Para ler é preciso passar de página na aba do robô: pedi o OK a ela; sem o OK não mexo.
+- Minha aba da Cloudflare no Chrome do atendimento foi fechada às 17:30. As 8 abas do robô não foram tocadas (só leitura da tela do Quali às 16:03).
+
 ## 26/12 16:50 — chat da auditoria (conta 2): B999 NO AR (16:41), com o "Sim" da Stefany das 16:33
 
 - **O que mudou:** pedido do cliente de cancelar proposta já assinada **não entra mais na lista da Stefany, não tem prazo de 7 dias e não vai para o agente nem para o engenheiro** (Stefany 15:08: "Que loucura é essa de cancelar proposta assinada?"). A regra dela é a B102 (28/11): proposta não se cancela; cancela sozinha se o cliente não aprovar no Meu INSS. Vale no lugar da parte do cancelamento da B962 e da linha "cancelar proposta já assinada" da B952.
