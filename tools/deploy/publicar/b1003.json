@@ -1,0 +1,14 @@
+[
+ [
+  "let c0 = null; try { c0 = await nvConv(env, fone); } catch (e) {} const bm95 = ",
+  "let c0 = null; try { c0 = await nvConv(env, fone); } catch (e) {} if (String(env.B1003 || '1') !== '0' && !(P && P.sid) && !E9.sid && /^[0-9a-f]{24}$/.test(String(conv || ''))) { try { const c3 = { _id: String(conv) }; let s3 = zrSidDe(c0); const de3 = s3 ? '' : 'x'; if (!s3) { const g3 = await zrGet(env, '/api/v2/conversations/' + conv); s3 = zrSidDe(g3 && g3.j && (g3.j.conversation || g3.j.data || g3.j)); } if (!s3) s3 = zrSidDe(await sid815(env, c3, fone)); if (s3) { c0 = Object.assign({}, c0 || c3, { sessionId: s3, sid: s3 }); if (de3) await cntMais(env, 'b1003_sid'); if (de3) await log(env, 'f2', f4 + ' B1003: a busca pelo telefone não trouxe a conversa com departamento → usei a conversa do próprio pedido'); } } catch (e) {} }   /* B1003 (engenheiro 26/12, falhas 4503, 4505 e 4506, final 9035): o CONSULTAR CPF do agente era devolvido com 'não achei a conversa deste telefone' com a conversa aberta e o id dela no próprio pedido. Agora lê a conversa pelo id e, sem departamento, usa o guardado (sid815). B1003 = 0 desliga */ const bm95 = "
+ ],
+ [
+  "async function sid815(env, c, f) { try { if (!c ||",
+  "async function sid815(env, c, f) { try { if (c && !c.sid && !c.sessionId && !c.departamento && !c.departmentId && !c.department && String(env.B1003 || '1') !== '0') { const z3 = zrSidDe(c); if (z3) c.sid = z3; }   /* B1003: a conversa que vem só com 'departamento_responsavel_atendimento' (caso SID_RESP) sai da nvConv com o departamento em c.sid, que é o campo que os outros lugares leem */ if (!c ||"
+ ],
+ [
+  "if (!g || g.http !== 200 || !g.j) continue; const ms = g.j.messages || []; const nossa992 = ",
+  "if (!g || g.http !== 200 || !g.j) { if (String(env.B1003 || '1') !== '0' && ag - (+j.t || 0) < 60 * 60000) { await env.DB.prepare('INSERT OR IGNORE INTO kv (k, v, exp) VALUES (?1, ?2, ?3)').bind(r.k, r.v, (+j.t || ag) + 3 * 3600000).run(); await cntMais(env, 'b1003_prom'); } continue; }   /* B1003: a leitura da conversa falhou → a promessa volta para a próxima volta (até 1 h); antes era apagada e ninguém era chamado */ const ms = g.j.messages || []; const nossa992 = "
+ ]
+]
