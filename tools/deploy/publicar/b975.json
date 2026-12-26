@@ -1,0 +1,10 @@
+[
+ [
+  "const b965On = env =>",
+  "/* B975 (engenheiro 26/12, falha 4348): cliente com a oferta do CLT disse que não ia seguir, o agente ofereceu o FGTS e o \"Sim\" dele foi lido como aceite do CLT (a nuvem pediu endereço e conta). Agora, com a oferta do CLT aberta, se a NOSSA última mensagem antes da resposta é do agente e fala do FGTS, o \"Sim\" é do FGTS: sai o passo a passo. Sem conseguir ler a conversa = como era. B975 = 0 desliga; contador b975_fgts */\nasync function fgts975(env, C, tx) { try { if (String((env && env.B975) || '1') === '0' || C.bm || (C.dig || {}).produto === 'fgts' || !/^[0-9a-f]{24}$/.test(String(C.conv || ''))) return false; if (!(AUM_SIM.test(tx) || /\\bfgts\\b/i.test(tx)) || /\\bn[ãa]o\\b/i.test(tx)) return false; const g = await zrGet(env, '/api/v2/conversations/' + C.conv + '/messages'); if (!g || g.http !== 200 || !g.j) return false; const T = m => Date.parse(m && m.createdAt) || 0;\n  const u = (g.j.messages || []).filter(m => m && !m.isRemoved && !['usuario', 'system', 'comentario'].includes(m.autor)).sort((a, b) => T(b) - T(a)).find(m => String(f2TxtMsg(m) || '').trim()); if (!u || T(u) <= (+C.tOf || 0)) return false; const x = String(f2TxtMsg(u)); if (x.includes(MARCA) || !/\\bFGTS\\b/i.test(x)) return false;\n  try { await cntMais(env, 'b975_fgts'); } catch (e) {} await cltLog(env, C, 'B975: o agente ofereceu o FGTS depois da oferta do CLT e o cliente aceitou → passo a passo do FGTS, sem pedir os dados do CLT'); return true; } catch (e) { return false; } }\nconst b965On = env =>"
+ ],
+ [
+  "  if (C.st === 'of') {   /* oferta no modelo CLT: o cliente responde com os dados (endereço + conta), SIM, outra coisa ou foto */\n",
+  "  if (C.st === 'of' && await fgts975(env, C, tx)) { C.inss = 0; await cltFgtsPasso(env, C); return true; }   /* B975 */\n  if (C.st === 'of') {   /* oferta no modelo CLT: o cliente responde com os dados (endereço + conta), SIM, outra coisa ou foto */\n"
+ ]
+]
