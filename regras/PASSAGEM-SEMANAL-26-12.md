@@ -1,6 +1,6 @@
 # PASSAGEM SEMANAL — CONTA 1 (Claude 1) → CONTA 2 (Claude 2) · 26/12/2026 10:10
 
-**Passagens de cada chat (leia a do trabalho que você vai assumir):** chat principal (trocas, régua da portabilidade, comissão da troca) em `regras/PASSAGEM-CHAT-PRINCIPAL-26-12.md`; comissões em `dinseguro-docs/comissoes/PASSAGEM-CHAT-COMISSOES-26-12.md`.
+**Passagens de cada chat (leia a do trabalho que você vai assumir):** chat principal (trocas, régua da portabilidade, comissão da troca) em `regras/PASSAGEM-CHAT-PRINCIPAL-26-12.md`; chat da auditoria (robô do Chrome e abas, defeitos com cliente real, lista da Stefany, telas de banco) em `regras/PASSAGEM-CHAT-AUDITORIA-26-12.md`; comissões em `dinseguro-docs/comissoes/PASSAGEM-CHAT-COMISSOES-26-12.md`.
 
 Leia este arquivo inteiro antes de agir. O diário detalhado, com cada mudança, chave e teste, está em `regras/PASSAGEM-ATUAL.md`: as entradas de 21/12 19:45 até hoje estão ACIMA da seção "⭐ TROCA 21/12/2026 19:40". O git log é a fonte final:
 
@@ -22,7 +22,7 @@ A semana teve 555 commits e cerca de 250 números B, da B755 à B975. Este repos
 3. Ler o topo do `PASSAGEM-ATUAL.md`, as entradas de 26/12, e o fim do `claude/ERROS-RONDA.md` (registro do engenheiro).
 4. **Número B:** o próximo livre é a **B983** (B980 a B982 no ar, engenheiro).
    - A **B976** (chat principal, fila do WhatsApp Web), a **B978** e a **B979** (engenheiro) já estão no ar.
-   - A **B977** está reservada pelo chat da auditoria: cancelamento no C6.
+   - A **B977** (chat da auditoria, cancelamento no C6) está no ar desde 26/12 11:05.
    - Esses dois chats eram da conta 1 e pararam junto com ela. Se a Stefany pedir, o Claude 2 assume os dois. As anotações estão no topo do diário.
    - Robô: a próxima versão é a 18.00. Carregador: a próxima é a 3.60.
    - Antes de numerar, rode `git log --format=%s | grep -o 'B[0-9]\{3\}' | sort -u | tail -3` e `ls tools/deploy/publicar | sort -V | tail`.
@@ -173,12 +173,9 @@ Precisa do SIM dela ANTES:
    - Falta ver a próxima vez que o computador do atendimento cair e voltar.
    - Já vista com cliente real: 8 mensagens saíram entre 10:14 e 10:32, sem repetir. Das 7 que tinham caído da fila, 6 já saíram. Falta 1 lembrete de assinatura, que espera o OK dela.
    - **Não gravar a lista `wa_ord` inteira por cima:** mensagem nova entra por `waOrd976`.
-3. **B977 — cancelamento no C6** (chat da auditoria).
-   - A ordem sai com o nome do contato do WhatsApp e o robô recusa: tem de usar o nome do New Corban.
-   - Pedido de cancelar proposta SEM assinatura e com a conta errada não tem quem faça.
-   - A B962 tirou da lista um pedido desses.
+3. **B977 — cancelamento no C6: FEITA** (no ar desde 26/12 11:05, OK da Stefany 11:02). O agente pede `CANCELAR C6 <nº> CONTA ERRADA` e o robô cancela a proposta SEM assinatura. Falta ver com cliente real.
 4. **2 trocas a refazer: FEITAS em 26/12.** Uma saiu no C6 com a taxa real (link entregue 09:31, espera a assinatura); a outra o C6 reprovou por CPF bloqueado e está encerrada. Detalhe em `dinseguro-docs/TROCAS-A-REFAZER-26-12.md`.
-5. **Ainda NÃO vistas com cliente real:** B958, B959, B960, a confirmação ao cliente depois que o banco cancela (B962), o robô cancelando a troca antiga no C6 (B947; B944, B956 e B968 já vistas em 26/12), B945, B950, B953, B954, B927 e B928.
+5. **Ainda NÃO vistas com cliente real** (conferido em 26/12 11:10): B958, B977, B954, B939, B916, a confirmação ao cliente depois que o banco cancela (B962) e o robô cancelando a troca antiga no C6 (B947). Já vistas em 26/12: B927, B928, B944, B945, B950, B953, B956, B959, B960 e B968.
 6. **Esperando a Stefany:**
    - B914 (pronta, não publicada): oferta de empréstimo novo quando o benefício do FullConsig não é linha ativa no Multicorban.
    - Complemento do zelador `tools/deploy/hunks-b935-zelador.json`: toque que saiu na OUTRA conversa vira falha falsa.

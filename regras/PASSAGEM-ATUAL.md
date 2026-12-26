@@ -1,10 +1,23 @@
 # PASSAGEM DE ATENDIMENTO — CONTA 1 → CONTA 2 (26/12/2026, 10:10)
 
-> ⭐ **TROCA 26/12/2026 ~10:10 — CONTA 1 → CONTA 2 (Claude 2).** O plantão da conta 1 parou por limite de uso (09:53, USAGE_LIMIT_REACHED); o agente e as outras tarefas da conta 1 seguiam rodando às 10:20. Comece por `regras/PASSAGEM-SEMANAL-26-12.md`: primeiros passos (AG_CONTA = 2 com o OK da Stefany; tarefas agendadas da conta 1), o que entrou de 21/12 a 26/12, pendências (B977 reservada, próximo livre B983) e onde olhar. Este arquivo continua sendo o diário detalhado. A troca anterior (conta 2 → conta 1, 21/12) está em `regras/PASSAGEM-SEMANAL-21-12.md`. Os clientes em aberto, com nome e CPF, vão no texto que a Stefany cola no chat novo.
+> ⭐ **TROCA 26/12/2026 ~10:10 — CONTA 1 → CONTA 2 (Claude 2).** O plantão da conta 1 parou por limite de uso (09:53, USAGE_LIMIT_REACHED); o agente e as outras tarefas da conta 1 seguiam rodando às 10:20. Comece por `regras/PASSAGEM-SEMANAL-26-12.md`: primeiros passos (AG_CONTA = 2 com o OK da Stefany; tarefas agendadas da conta 1), o que entrou de 21/12 a 26/12, pendências (próximo livre B983) e onde olhar. Este arquivo continua sendo o diário detalhado. A troca anterior (conta 2 → conta 1, 21/12) está em `regras/PASSAGEM-SEMANAL-21-12.md`. Os clientes em aberto, com nome e CPF, vão no texto que a Stefany cola no chat novo.
 
 Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de conta de cliente: este repositório é aberto. Os clientes em aberto, com nome e CPF, vão no texto que a Stefany cola no chat novo.
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
+
+## 26/12 11:15 — chat da auditoria (conta 1): B977 NO AR (11:05, OK da Stefany 11:02) · este chat passa para a conta 2
+
+- **Passagem deste chat (Stefany 26/12 09:57):** `regras/PASSAGEM-CHAT-AUDITORIA-26-12.md` (o que mudou em 7 dias, por assunto, com o que foi e o que não foi visto com cliente real; pendências, cuidados e as abas do robô). Clientes, prazos e atalhos do D1 no repositório fechado.
+- **B977 publicada** (commit 2c37889): "publicado: 12 trecho(s) · tamanho 2766428 → 2778314 · ar igual ao enviado: true · configurações iguais: true". O agente pede `PEDIDO À NUVEM: CANCELAR C6 <nº> CONTA ERRADA`; a nuvem confere que é do C6, do mesmo cliente e sem assinatura, manda ao robô com o nome do New Corban e chama o agente quando termina. Assinada nunca. Testes `teste_b977` 71·0 e `teste_b853` 89·0; 36 defeitos plantados, todos pegos; bateria inteira só com as 11 falhas antigas. Regra gravada: manual do agente, RESPOSTA-RAPIDA, essenciais, arquivo 10 e índice. **Ainda não vista com cliente real.**
+- **Caso de origem (final 1090):** as 4 propostas da conta errada foram canceladas de 09:45 a 09:54 (uma pelo robô, três na tela), a troca foi refeita às 10:10, o link certo saiu às 10:25 e o cliente assinou tudo às 10:45. Às 10:54 o C6 reprovou tudo: "Benefício do tipo Invalidez sem perícia identificada, conforme roteiro operacional". É regra do banco (abaixo de 55 anos, só com perícia registrada), sem relação com a conta. Próximo banco pela régua da invalidez: Daycoval, com o portal fora.
+- **Follow-up da manhã de 26/12 (B927, B928 e B929 conferidas):** 196 de 196 feitos, nenhum 404 e nenhum "não li a conversa" (em 25/12 foram 7 e 4). Pelo departamento do último contato: 20. Já fechou e ficou de fora: 17.
+- **B959 vista com cliente real:** 1º retorno combinado chamado às 10:45, na hora marcada (final 5270); mais 19 marcados.
+- **B960 vista:** 2 itens saíram da lista (um "só entra pelo link do cliente", um "já anexado, falta assinar"). **B945 e B950:** 1 vez cada.
+- **Cobrança automática de desbloqueio segurada em 26, 27 e 28/12 para 3 clientes** (OK da Stefany 10:11): marca `anuwa_<id>_<dia>_d` com o texto "segurada (OK Stefany 26/12)". Não tirar.
+- **Documento do C6 recusado 5 vezes (final 1500):** visto na tela às 11:12: "DOC. IDENTIDADE AUSENTE/ ILEGÍVEL", sempre com as mesmas 2 fotos, a frente de lado. O New Corban não mostra essas recusas. O agente pediu foto nova às 11:14; o prazo do banco é 27/12. Regra gravada nos essenciais e no arquivo 06: C6 recusou → foto nova na hora. Como ver o motivo: na esteira, clicar na SITUAÇÃO da linha (abre as observações, só consulta).
+- **Mensagem repetida por causa da B949 (deste chat):** 7 clientes receberam a mesma mensagem duas vezes entre 09:27 e 09:43. O conserto é a B976.
+- **Aba do C6 deste grupo:** fica parada pela trava do 17.99, porque outra aba do C6 trabalha desde 09:21. É a que serve para consultar a tela sem atrapalhar o robô.
 
 ## 26/12 10:30 — chat principal (conta 1): B976 NO AR (10:11, OK da Stefany 10:10) · este chat passa para a conta 2
 
@@ -17,7 +30,7 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 - **Urgente hoje:** um documento do C6 que o banco recusou de novo às 09:44, com prazo até 27/12. O robô já anexou as duas fotos boas em 25/12 19:56 e só clicou em Aprova às 09:36 (mesmos arquivos). A foto da frente está de lado e o robô não gira a foto: é a hipótese para a recusa. **Chat da auditoria (dono da aba do C6):** abrir DOC IDENTIFICACAO, tirar arquivo antigo se houver, anexar as duas com a frente em pé (passo a passo na B457) e clicar em Aprova. Número da proposta no repositório fechado, seção 3 do documento de clientes.
 - **Falha 4376 (final 9528, documento no C6): resolvida.** Na esteira lida às 10:08 o documento passou às 10:06 e a proposta está em AGUARDA DESBLOQ BNF. A outra (4362, final 1500) é a do prazo de 27/12, acima.
 - **Passagem deste chat para a conta 2:** `regras/PASSAGEM-CHAT-PRINCIPAL-26-12.md`.
-- **Próximo número livre:** B983 (B978 a B982 no ar, engenheiro; B977 reservada pelo chat da auditoria: cancelamento no C6) · robô 18.00 · carregador 3.60.
+- **Próximo número livre:** B983 (B977 a B982 no ar) · robô 18.00 · carregador 3.60.
 
 ## 26/12 10:03 — chat principal (conta 1): B976 PRONTA E TESTADA, NÃO publicada (espera o OK da Stefany) · as 2 trocas resolvidas
 
