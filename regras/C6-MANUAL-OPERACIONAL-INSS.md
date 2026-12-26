@@ -57,7 +57,7 @@ Quem já completou a idade máxima na data da contratação não entra.
 - Formalização Digital Web Plus (figital): só banco de rede, nunca banco digital.
 
 ## 8. Formalização, anuência e esteira
-- **Cliente com mais de 60 anos do Amapá, Paraíba, Roraima ou Tocantins → Formalização Plus** (assinatura física + documentos + selfie pelo link da observação).
+- **Cliente com mais de 60 anos do Amapá, Paraíba, Roraima ou Tocantins → Formalização Plus** (assinatura física + documentos + selfie pelo link da observação). ⭐ **Decisão da Stefany em 26/12/2026 19:31 (B1011): esses clientes vão para o Qualibank**, em vez da Formalização Plus do C6.
 - Documento ilegível, rasurado, cortado ou com código errado não é aceito.
 - **Anuência no Meu INSS** (conta prata ou ouro), obrigatória desde 19/05/26 para margem livre, refin e refin da port: **até 5 dias corridos**; sem ela a margem volta e a proposta expira. Na esteira: "Aguarda Anuência", retorno BZ e código 18 (pendente). 0 ou 5 = confirmada; 19 (não confirmada) ou 20 (expirada) = cancelada.
 - **Proposta com 10 dias sem atuação é cancelada pelo banco.** Pendências de ajuste (dados, margem, documentos) cancelam sozinhas em 10 dias.
