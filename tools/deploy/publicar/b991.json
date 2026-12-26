@@ -1,0 +1,22 @@
+[
+ [
+  "const est = String((pj && pj.estado) || ''); const cs = pts.map(y => String(y.contrato));\n",
+  "const est = String((pj && pj.estado) || ''); let f991 = 0; if (String(env.B991 || '1') !== '0' && pj && nums.length && /^(enviado|link_manual)$/.test(est)) { const tem = c => [].concat(pj.ops || [], pj.opsAnt || []).some(o => o && !o.erro && (o.contratos || []).map(String).includes(c)), fo = (pj.foraSo || []).map(x => String((x && x.contrato) || '')); const L991 = pts.filter(y => fo.includes(String(y.contrato)) && !tem(String(y.contrato))); if (L991.length) { pts = L991; f991 = 1; try { await cntMais(env, 'b991_fora'); } catch (e) {} } }   /* B991 (engenheiro 26/12, falha 4433, final 9146): o cliente aceitou 3 trocas e uma ficou de fora do pacote (comissão abaixo do mínimo, sem tabela); o pedido TROCA <contrato> dela respondia 'já está gravada' com o nº das outras duas. Agora só o contrato que ficou de fora é simulado de novo (com o extrato, se já lido), pelas mesmas regras de comissão e de banco; as já digitadas não mudam. Sem oferta de novo: não manda oferta de aumento por isso. B991 = 0 desliga; contador b991_fora */ const cs = pts.map(y => String(y.contrato));\n"
+ ],
+ [
+  "const cob = !!pj && cs.every(c =>",
+  "const cob = !!pj && !f991 && cs.every(c =>"
+ ],
+ [
+  "const r9 = await portAcao(D, Object.assign({ acao: amp ? 'amplia' : 'aceitou', cpf,",
+  "const r9 = await portAcao(D, Object.assign({ fora991: f991, acao: amp ? 'amplia' : 'aceitou', cpf,"
+ ],
+ [
+  "else delete job.parte; if (b.foneP) job.foneP = String(b.foneP); await D.jobPoe(job); return { ok: true }; }",
+  "else delete job.parte; if (b.foneP) job.foneP = String(b.foneP); if (b.fora991) job.fora991 = 1; else delete job.fora991; /* B991 */ await D.jobPoe(job); return { ok: true }; }"
+ ],
+ [
+  "async function portSemOferta(env, job) { try { if (typeof aumDepoisPoe === 'function')",
+  "async function portSemOferta(env, job) { try { if (typeof aumDepoisPoe === 'function' && !(job && job.fora991))"
+ ]
+]
