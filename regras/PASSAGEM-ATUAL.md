@@ -6,6 +6,14 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 26/12 13:28 — chat principal (conta 2): 7ª recusa do C6 (final 1500) às 13:14 · quem mexe na tela do C6
+
+- **Esteira lida às 13:18:** a proposta do final 1500 voltou para PENDENTE DOCUMENTOS às 13:14, 7 min depois do Aprova das 13:07. É a recusa das fotos antigas (upload com Erro, visto ao vivo pelo chat da auditoria).
+- **OK da Stefany às 13:07** à pergunta deste chat das 12:25: a aba do C6 passar para o chat principal, para trocar a foto à mão. O chat da auditoria pediu depois o mesmo OK.
+- **Uma sessão só no C6 (robô 17.99):** duas abas mexendo misturam a proposta aberta. Enquanto a aba do C6 estiver com o chat da auditoria, o chat principal NÃO abre outra aba do C6 e NÃO mexe nessa proposta. O conserto à mão fica com quem está com a aba; nota na conversa às 13:27 e aviso à Stefany. Se a aba passar para o chat principal, o chat da auditoria fecha a dele antes e escreve na conversa.
+- **Antes das 13:52** o C6 não deixa abrir a proposta (pausa do robô).
+- Sem mudança às 13:17: lembrete de assinatura do final 1162 não reposto; cliente do final 8308 (assinou o C6 hoje, WhatsApp Web) segue sem pedido de documento.
+
 ## 26/12 13:20 — chat da auditoria (conta 2): documento do C6 (final 1500) visto AO VIVO — o C6 responde "Erro" no upload · WhatsApp Web voltou 13:03 · correção da entrada de 12:45
 
 - **Correção.** Na entrada de 12:45 escrevi que não estava provado que a foto nova ficou fora do banco. Está provado: NENHUMA foto nova entrou. A baixa pela nuvem funciona (3 pedidos com resposta 200 às 12:03–12:04); o que falha é o upload no C6.
