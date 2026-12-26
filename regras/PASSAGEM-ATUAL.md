@@ -21,8 +21,8 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
   3. B659: "Ok" depois de aviso automático é lido como "só agradeceu e já recebeu a linha de status" → agente não chamado (finais 6514 e 6851);
   4. final 4299 (CLT): o toque "conseguiu ver a simulação?" saiu 22 s depois da resposta do agente;
   5. final 2292: "em instantes te mando o link" do aumento e, 3 s depois, o banco recusou o prazo pela idade; o cliente ficou 1 h 15 sem saber.
-- **Não visto com cliente de verdade:** B983, B994, B995, robô 18.00. **Vistos hoje:** B976, B993, `AG_CONTA` = 2.
-- Este chat não publicou código. Próximo número livre: B996 · robô 18.01 · carregador 3.60.
+- **Não visto com cliente de verdade:** B983, B994, B995, B996, robô 18.00. **Vistos hoje:** B976, B993, `AG_CONTA` = 2.
+- Este chat não publicou código. Próximo número livre: **B997** (o engenheiro pôs a B996 no ar às 14:37, enquanto esta entrada era escrita) · robô 18.01 · carregador 3.60.
 
 ## 26/12 14:38 — chat principal (conta 2): `AG_CONTA` já estava em 2 (este chat não mexeu) · falha 4472 aberta para o engenheiro
 
