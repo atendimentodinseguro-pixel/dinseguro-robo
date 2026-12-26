@@ -46,7 +46,7 @@ Não é deste chat: trocas, régua da portabilidade e comissão da troca (chat p
 | 23/12 | B848 | A assinatura do C6 é lida pela esteira do Autorizador | sim, 6 vezes |
 | 23/12 | Robô 17.89 + B853 | Cancelamento automático no C6 de proposta SEM assinatura, com a assinatura e o nome conferidos na hora | sim, 1 vez certa (26/12 09:45). Outras não saíram: em 23/12 pela tela do C6; em 26/12 porque o nome era o do contato (a B977 conserta) |
 | 25/12 | B948 | O C6 pede o dígito da AGÊNCIA na conta do BRB: vai `0` | 1 troca voltou; falta ver o C6 aceitar |
-| 26/12 | B962 | Cliente que pede para cancelar proposta assinada abre a lista dela, com o prazo dos 7 dias; o banco cancelou → o agente confirma ao cliente | sim, 10 marcados; a confirmação ao cliente ainda não |
+| 26/12 | B962 | Cliente que pede para cancelar proposta assinada abre a lista dela, com o prazo dos 7 dias; o banco cancelou → o agente confirma ao cliente | sim, 11 marcados; a confirmação ao cliente ainda não |
 | 26/12 | **B977** | Pedido do agente para cancelar no C6 a proposta SEM assinatura e com a conta errada chega ao robô (seção 4) | não |
 
 ### 3.2 Documento e abas (robô 17.74 → 17.99, carregador 3.59, WhatsApp 1.21)
@@ -139,7 +139,7 @@ Não é deste chat: trocas, régua da portabilidade e comissão da troca (chat p
 
 ## 5. Pendências, em ordem
 
-1. **Cancelamentos que os clientes pediram** (10, proposta assinada): são da Stefany, nos bancos. Prazos de 28 a 31/12; quatro já venceram. A nuvem confere a cada 5 min; quando o banco cancela, chama o agente para confirmar ao cliente (`b962_conf`, ainda não visto). Lista no repositório fechado.
+1. **Cancelamentos que os clientes pediram** (11, proposta assinada): são da Stefany, nos bancos. Prazos de 28 a 31/12; cinco já venceram. A nuvem confere a cada 5 min; quando o banco cancela, chama o agente para confirmar ao cliente (`b962_conf`, ainda não visto). Lista no repositório fechado.
 2. **RETORNO COMBINADO** (B959): conferir se quem foi chamado na hora recebeu a mensagem do agente. Os próximos estão em `ret959:` (campo `t`).
 3. **Cobrança errada de desbloqueio:** 3 clientes seguradas em 26, 27 e 28/12 com o OK dela (marca `anuwa_<id>_<dia>_d` = "segurada…"). Depois de 28/12 quem segura é a nota do agente (B978 e B979). Conferir em 29/12 se as notas valem.
 4. **28/12 às 07:30: Daycoval.** Última tentativa da aba do portal, fora desde 25/12. Só se responder: 1 clique em ENTRAR com os dados salvos e conferir a proposta de uma cliente (final 6217, 108x). Se pedir token, parar e avisar. O lembrete está no chat da conta 1: crie o seu e escreva no diário "Daycoval 28/12: é da conta 2"; o da conta 1 lê o diário antes e não faz nada.
