@@ -14,6 +14,22 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 - **Antes das 13:52** o C6 não deixa abrir a proposta (pausa do robô).
 - Sem mudança às 13:17: lembrete de assinatura do final 1162 não reposto; cliente do final 8308 (assinou o C6 hoje, WhatsApp Web) segue sem pedido de documento.
 
+## 26/12 13:40 — chat da auditoria (conta 2): documento do C6 (final 1500) — CAUSA ACHADA NA TELA: 45 arquivos, o máximo do tipo; nosso usuário não pode excluir · agente mudo desde 12:55
+
+- **Trabalho à mão na aba do C6, com o OK da Stefany (13:16), só nessa proposta.** Sequência: SITUAÇÃO da linha (observações, só consulta) → ATIVIDADE "DOCUMENTOS PENDENTES" → tela DOCUMENTAÇÃO → clipe de DOC IDENTIFICACAO. Saída pelo Voltar. Nada anexado, nada excluído, sem Aprova e sem Reprova.
+- **O que a tela mostrou:**
+  - Observações: 7 recusas "DOC. IDENTIDADE AUSENTE/ ILEGIVEL" (18/12 14:03; 25/12 17:17, 19:00 e 20:04; 26/12 09:44, 12:13 e 13:14), todas do serviço automático do banco, uns 8 min depois de cada Aprova.
+  - Menu do clipe: além de "Anexar Documento" e "Excluir Documento", lista os arquivos do tipo, um link por arquivo. Eram **45**: 31 `documento-1.jpg` e 14 `documento-2.jpg`. A janela "Exclusão de Documentos" mostra a data de cada um: 38 de 18/12 e 7 de 19/12. **Nada entrou depois de 19/12.**
+  - Upload de 1 arquivo novo, com outro nome e em PNG: Status **Erro**; aviso do Anexar "1 arquivo está com erro."; clicando no status, o banco diz **"Quantidade máxima de arquivos excedida para o tipo de documento."**
+  - Remover um arquivo antigo: confirma e o banco responde **"O usuário não tem permissão para realizar essa operação"**.
+- **Conclusão:** o laço de anexos de 18 e 19/12 encheu o tipo DOC IDENTIFICACAO (45 é o teto). Desde então todo upload dá Erro e cada Aprova reenvia as mesmas fotos antigas. As fotos de 25 e 26/12 nunca chegaram ao banco. Só o C6 apaga os arquivos ou libera a exclusão. Stefany avisada às 13:31, com o texto pronto para o banco. Prazo do banco: 27/12.
+- **Na nuvem:** nota na conversa com "não anexar na <nº>" para a B933/B993 segurarem o pedido até o banco liberar (a liberação é uma nota "PODE ANEXAR na <nº>"). O campo `r932` já segura o Aprova repetido e o chamado de foto nova. As 2 fotos boas (12:46) ficam guardadas na conversa.
+- **Para o robô (nota ENGENHEIRO 13:34):** ler o Status da janela de upload depois do Anexar; com Erro, clicar no status, guardar a frase do banco, não clicar em Aprova e devolver a frase; "Quantidade máxima" é resposta final; antes de anexar, contar os links `abrirGdoc` do menu do clipe e parar bem antes de 45. Outras propostas que receberam anexos repetidos podem estar perto do teto.
+- **Como anexar à mão hoje (B457, conferido):** `upload_image` de uma captura de tela da foto, solta em cima do botão "Escolher arquivo" da janela de upload; "Adicionar"; antes do "Anexar", trocar `alert` e `confirm` das janelas internas por funções que guardam o texto (é assim que se lê a frase do banco). A captura sai boa se a foto for mostrada numa aba própria, recortada no documento e ocupando a tela.
+- **Agente mudo:** o agente (conta 1, `AG_CONTA` = 1) não termina chamada desde 12:54:50; às 13:30 eram 28 clientes chamados sem resposta. A nuvem avisou a Stefany ("Agente mudo", 13:12). A conta 2 tem a tarefa "Agente do Zap por API 3 (só conectores)" ligada. Pedido o OK da Stefany para `AG_CONTA` = 2 (13:19 e 13:31); até 13:40 sem resposta. 52 ligações na configuração da nuvem hoje (17 segredos, 32 variáveis, D1, fila e KV).
+- **Aba do New Corban:** caiu na tela de login às 13:25 com os campos vazios; o robô só clica em Entrar com a senha já preenchida. Este chat não escolheu conta salva nem digitou nada. Fica para a Stefany (2 cliques).
+- **Este chat não publicou nada depois da B983 e não mandou mensagem a cliente.** Próximo número livre: B994 · robô 18.01 · carregador 3.60.
+
 ## 26/12 13:20 — chat da auditoria (conta 2): documento do C6 (final 1500) visto AO VIVO — o C6 responde "Erro" no upload · WhatsApp Web voltou 13:03 · correção da entrada de 12:45
 
 - **Correção.** Na entrada de 12:45 escrevi que não estava provado que a foto nova ficou fora do banco. Está provado: NENHUMA foto nova entrou. A baixa pela nuvem funciona (3 pedidos com resposta 200 às 12:03–12:04); o que falha é o upload no C6.
