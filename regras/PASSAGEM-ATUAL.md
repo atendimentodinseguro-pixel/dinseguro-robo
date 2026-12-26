@@ -6,12 +6,18 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 25/12 23:30 — chat da auditoria (conta 1): RESERVA B961 e B962 (nada publicado; publicar só com o OK da Stefany)
+
+- **B961 — link da troca com a janela do Zap fechada:** a API responde "ok" e a mensagem não existe na conversa (visto às 22:53). O link passa a sair pelo WhatsApp Web, das 8h às 21h.
+- **B962 — cancelamento de proposta assinada:** 7 clientes tinham pedido para cancelar e o pedido não chegou à Stefany (avisada às 23:11). A B952 mandava quatro deles para o agente. O pedido passa a abrir a lista dela, com o prazo dos 7 dias; só sai quando o banco cancela; depois o agente confirma ao cliente. Login de banco bloqueado, conta de proposta assinada e "temos acesso ao banco X?" também voltam a ser dela; tela de banco (Autorizador, portal do Daycoval, clicar em Aprova) fica com o engenheiro. **A nuvem não cancela nada.**
+- **Engenheiro:** quem mexer na repartição da lista (`dono952`, `separa952`, `saiu936`) fala antes neste arquivo, para não sair em dobro.
+- **Próximo número livre:** B963 · robô 18.00 · carregador 3.60.
+
 ## 25/12 22:55 — chat da auditoria (conta 1): RESERVA B958, B959 e B960 (em construção, nada publicado; publicar só com o OK da Stefany, já perguntado às 22:50)
 
 - **B958 — link vencido:** `TROCA <contrato> LINK VENCIDO` refaz a troca com a antiga viva e sem assinatura e manda o link novo. É o ponto em aberto do registro do engenheiro de 22:55 (falha 4255): deixem comigo, para não sair em dobro.
 - **B959 — retorno marcado:** o agente escreve o dia e a hora combinados com o cliente e a nuvem chama o agente na hora.
 - **B960 — documento que não é documento:** C6 em `AGUARDA FORM DIG WEB` (só entra pelo link) e Quali com o arquivo já anexado e só faltando a assinatura saem da lista; "encerrar as propostas" sem assinatura não é tarefa da Stefany.
-- **Próximo número livre:** B961 · robô 18.00 · carregador 3.60.
 
 ## 25/12 22:55 — engenheiro da nuvem: B957 NO AR (22:49) — AJUSTAR MARGEM de proposta cancelada ou repetida de outra já paga não manda refazer
 
