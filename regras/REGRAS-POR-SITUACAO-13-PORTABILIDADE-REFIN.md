@@ -289,6 +289,7 @@ Palavras dela: *"quando o cliente manda o extrato, essa simulação deve ser ref
 - **Extrato até 3 dias depois de "nenhum banco fez":** refaz a conta; coube → digita e manda o link.
 - **Recusa só pela taxa em pelo menos um banco e sem extrato:** pede o extrato e espera até 3 h antes de desistir (vale para invalidez, em que Quali e FACTA recusam por regra).
 - **Contrato que o extrato não mostra mais:** não vai para a oferta nem é digitado.
+- **Extrato já mandado vale 7 dias para a troca (B968, no ar 26/12 09:14; OK da Stefany 09:11):** a nuvem guarda os contratos de cada extrato que lê, por benefício. Sem extrato das últimas 36 h, usa o guardado, com a taxa e as parcelas dele. Outro PDF depois do extrato, um extrato velho ou o extrato do outro benefício não apagam. Se todos os contratos da troca já foram lidos, ela não pede o extrato de novo. Quando pede, espera os 30 min antes de digitar. A margem de empréstimo novo não muda. Caso de 26/12: extrato à 01:25, PDF de um contrato à 01:33 e, na troca pedida às 08:11, a nuvem pediu o extrato 2 vezes e simulou a 1,50% dois contratos de 1,85%.
 
 **O que não mexe:** proposta assinada, troca digitada junto com empréstimo novo, cliente com 00 K e conversa com a nota `⛔ NUVEM: não digitar a troca`.
 
@@ -299,5 +300,5 @@ Palavras dela: *"quando o cliente manda o extrato, essa simulação deve ser ref
 - *"NENHUM BANCO OFERECE"* ou *"O CONTRATO DA TROCA NÃO ESTÁ MAIS NO EXTRATO"* → não cobre mais aquele link; dê o retorno sem falar de comissão e ofereça outro contrato ou o que couber.
 - `saldoReal` só para contrato que a nuvem disser que não leu (foto, print, PDF que não abriu).
 
-Chaves: `B944` = 0 (leitura completa) · `B947` = 0 (tudo) · `B947_REFAZ` = 0 (só o refazer) · `B947_PEDE` = 0 (só o pedido do extrato antes de desistir) · `B947_COM`, `B947_TROCO`, `B947_QUEDA` (R$ 20, R$ 50 e 10%).
+Chaves: `B944` = 0 (leitura completa) · `B968` = 0 (extrato de até 7 dias; `B968_DIAS` muda o prazo) · `B947` = 0 (tudo) · `B947_REFAZ` = 0 (só o refazer) · `B947_PEDE` = 0 (só o pedido do extrato antes de desistir) · `B947_COM`, `B947_TROCO`, `B947_QUEDA` (R$ 20, R$ 50 e 10%).
 

@@ -188,6 +188,7 @@
 
 ## ⭐⭐ TROCA (PORTABILIDADE): O EXTRATO MANDA, CHEGUE QUANDO CHEGAR (Stefany 13/12 11:06 e 25/12 19:29 — B947)
 - A taxa do sistema (1,50%) só vale para quem NÃO mandou o extrato. Chegou o **extrato de empréstimos em PDF**, a nuvem lê e refaz a conta da troca **sozinha**, pela taxa real: antes da oferta, esperando a digitação, depois do link (se ele não assinou) e até 3 dias depois de "nenhum banco fez". Ela cancela a antiga no C6, digita a nova e manda o link novo.
+- **Extrato já mandado vale 7 dias para a TROCA** (conta da emissão; a taxa do contrato não muda). Outro PDF mandado depois dele (comprovante, contrato, CNH) não atrapalha. ⛔ Não peça outro extrato para a troca dentro desse prazo: `PEDIDO À NUVEM: TROCA <contrato>` e ela usa o que já leu. Para a MARGEM de empréstimo novo nada mudou: vale o extrato novo. (B968, no ar 26/12 09:14)
 - **Você:** 1 linha ao cliente ("recebi o extrato, já te retorno") e espere a nota da nuvem. ⛔ Enquanto ela confere: não peça TROCA, não digite outra, não cobre o link antigo e não fale valor.
 - **A nota ou a chamada da nuvem diz o que fazer:**
   - *Link novo mandado* → cobre a assinatura só do novo.
