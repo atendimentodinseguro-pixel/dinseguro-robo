@@ -6,6 +6,19 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+
+## 26/12 10:00 — chat de COMISSÕES (conta 1 → conta 2): passagem para o Claude 2
+
+- **Quem assume:** o Claude 2 continua o chat de comissões (coleta do TechApi, análise no chat, comissão da nuvem). Tudo está no repositório FECHADO `dinseguro-docs`, arquivo `comissoes/PASSAGEM-CHAT-COMISSOES-26-12.md` (comissão e % só lá, nunca aqui).
+- **Mudanças da semana:**
+  - coleta banco por banco pela API desde 19/12;
+  - roteiro único das duas contas em `comissoes/COMO-COLETAR-AUTOMATICO.md` (22/12);
+  - FGTS entra como 7º produto (23/12);
+  - análise no chat é uma mensagem por produto com todas as tabelas, sem resumir;
+  - gravar `com_port_novo` no D1 pelo painel só com o cabeçalho `x-atok` (com `x-cross-site-security` o POST volta 403).
+- ⚠️ **Coleta automática parada:** nenhuma coleta saiu depois de 23/12 19:26. A tarefa da conta 1 termina em menos de 1 min sem coletar, e a da conta 2 também não gravou nada. É a primeira coisa a resolver.
+- **Os outros chats:** continuam lendo a comissão em `dinseguro-docs/comissoes/COMISSOES-*-ATUAL*.md` e no kv `com_port` (versão em vigor: coleta de 23/12/2026 19:20).
+
 ## 26/12 09:49 — chat da auditoria (conta 1): B976 é do chat principal · B977 RESERVADA (cancelamento no C6)
 
 - **B976 (fila do WhatsApp Web) fica com o chat principal.** O defeito é da B949, que é minha. O que já medi, para o conserto: no registro do próprio WhatsApp, 7 clientes receberam a mesma mensagem duas vezes (1ª cópia das 09:27 às 09:29, 2ª das 09:30 às 09:43); 3 receberam uma vez só, na 3ª tentativa. Sugestões: (1) o prazo de 25 min só conta depois que o robô PEGOU a mensagem e com o computador ligado; (2) o "saiu" de qualquer cópia vale e tira as outras da fila; (3) no máximo 4 dessas por vez com o robô, porque ele dá por vencida a `AVN_` que não sai em 4 min; (4) conferir de novo na hora de entregar: link de proposta já assinada (`d01l_`), etiqueta 00 K e cliente que escreveu depois do pedido (tabela `zj`) → não sai, com nota, e o agente é chamado no último caso; (5) `wa949Varre` lê só 20 linhas (`LIMIT 20`).
