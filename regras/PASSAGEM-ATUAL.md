@@ -20,7 +20,7 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 - **Bateria inteira com as oito juntas (B945 + B948 a B954): só as 11 falhas antigas.** Todos os defeitos plantados que mudam o resultado foram pegos. Convivem com a B944 e a B947 em qualquer ordem (conferido). Código aplicado e testes no ramo `b948-b954`. `teste_b936` precisa de `B952: '0'` no ambiente (já está no ramo).
 - **Ordem de publicação:** B948, B949, B950, B951, B945, B952, B946 (a B946 só depois da B952), B953, B954 e o robô 17.99. Um json por envio.
 - **Achado, sem conserto ainda:** `SIMULAR VALOR 10000` com proposta aberta de outro banco (nem FACTA nem C6) devolve o máximo ao cliente em vez do valor pedido (trecho `F2_MAXJA`).
-- **Próximo número livre:** B955 · robô 18.00 · carregador 3.60.
+- **Próximo número livre:** B956 (B955 publicada 25/12 21:19 pelo engenheiro da nuvem, ver claude/ERROS-RONDA.md) · robô 18.00 · carregador 3.60.
 
 ## 25/12 20:35 — chat principal (conta 1): B947 PRONTA, NÃO publicada (espera o OK da Stefany, junto com a B944)
 
