@@ -27,6 +27,15 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 - **Achado, sem conserto ainda:** `SIMULAR VALOR 10000` com proposta aberta de outro banco (nem FACTA nem C6) devolve o máximo ao cliente em vez do valor pedido (trecho `F2_MAXJA`).
 - **Próximo número livre:** B956 (B955 publicada 25/12 21:19 pelo engenheiro da nuvem, ver claude/ERROS-RONDA.md) · robô 18.00 · carregador 3.60.
 
+## 25/12 22:40 — chat principal (conta 1): B956 PRONTA, NÃO publicada (espera o OK da Stefany) — a FACTA avisa que o cliente JÁ fez a anuência e a nuvem lia como pedido
+
+- **Achado conferindo a fila das trocas:** "120 - AGUARDA RETORNO CIP - SF - Autorização/anuência **de portabilidade** realizada pelo cliente" é a confirmação de que a anuência foi feita. A nuvem só conhecia "anuência realizada" com as duas palavras juntas. Efeito: na hora em que o cliente confirma, a nuvem manda "agora falta só a sua confirmação no Meu INSS" e o radar repete todo dia. Nota do agente de 25/12 08:36 já pedia para parar; o radar cobrou de novo às 12:24.
+- **Tamanho em 25/12:** 8 propostas da FACTA de 2 clientes, com a anuência feita em 24/12 entre 10:22 e 11:08.
+- **O que faz:** a leitura do retorno, a conferência do radar, a do refin irmão e o funil da portabilidade reconhecem a frase; a fase "anuência" guardada por engano termina na volta seguinte, sem chamar o agente. Pedido mais novo que a confirmação continua valendo. Nenhum texto novo. Chave `B956 = 0`; contador `b956_fim`.
+- **Testes:** `teste_b956` 14·0 (no código do ar erra 6); 7 de 7 defeitos plantados pegos; vizinhos e bateria inteira iguais à base (as mesmas 11 falhas antigas). Reserva: `tools/deploy/gera_b956.py` · `tools/deploy/hunks-b956.json`, 5 trechos; o teste está no ramo `b956`.
+- **Feito à mão no D1 (só para calar):** `anuwa_<id>_2026-12-26_a` e `_2026-12-27_a` das 8 propostas, com o texto "anuencia ja feita em 24/12". Vencem sozinhas. **Plantão: não tirar para "mandar a anuência".**
+- **Próximo número livre:** B957 · robô 18.00 · carregador 3.60.
+
 ## 25/12 22:25 — chat principal (conta 1): B944 (22:18) e B947 (22:21) NO AR, com o "Sim" da Stefany de 22:17
 
 - **B944** (publicada sobre a B955): "9 trecho(s) · 2571557 → 2577909 · ar igual ao enviado: true · configurações iguais: true". Arquivo de comissão com a divisão das Flex 1 a 3 gravado e aceito pela nuvem às 22:20 (`com_res` ok, 100 tabelas).

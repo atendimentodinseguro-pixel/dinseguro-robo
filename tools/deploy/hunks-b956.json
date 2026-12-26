@@ -1,0 +1,22 @@
+[
+[
+"if (/CONCEDEU\\s+A\\s+ANU[EÊ]NCIA|ANU[EÊ]NCIA\\s+(CONCEDIDA|REALIZADA|EFETUADA|CONFIRMADA|OK)|REANALISE\\s+AVERBA/i.test(s)) return null;   /* 08/12 15:00 (FACTA 77",
+"if (anuFeita956(s)) return null;   /* B956 */ if (/CONCEDEU\\s+A\\s+ANU[EÊ]NCIA|ANU[EÊ]NCIA\\s+(CONCEDIDA|REALIZADA|EFETUADA|CONFIRMADA|OK)|REANALISE\\s+AVERBA/i.test(s)) return null;   /* 08/12 15:00 (FACTA 77"
+],
+[
+"const evoFase = tx => { const s = String(tx || '');",
+"/* B956 (25/12, caso real da FACTA): 'Autorização/anuência de portabilidade realizada pelo cliente' = anuência JÁ DADA */ const ANU_FEITA956 = /(?:ANU[EÊ]NCIA|AUTORIZA[CÇ][AÃ]O)\\s+D[AE]\\s+PORTABILIDADE\\s+(?:J[AÁ]\\s+)?(?:FOI\\s+)?(?:REALIZADA|CONFIRMADA|CONCEDIDA|EFETUADA)\\s+PEL[OA]\\s+(?:CLIENTE|BENEFICI[AÁ]RI[OA]|TITULAR|SEGURAD[OA])/i; const anuFeita956 = tx => String((((typeof ENV892 === 'undefined' ? null : ENV892) || {}).B956) || '1') !== '0' && ANU_FEITA956.test(String(tx || '')); const evoFase = tx => { const s = String(tx || '');"
+],
+[
+"const ANU_DADA_RE = /CONCEDEU\\s+A\\s+ANU[EÊ]NCIA|ANU[EÊ]NCIA\\s+(CONCEDIDA|REALIZADA|EFETUADA|CONFIRMADA|OK)|REANALISE\\s+AVERBA/i, ANU_FIM_RE",
+"const ANU_DADA0 = /CONCEDEU\\s+A\\s+ANU[EÊ]NCIA|ANU[EÊ]NCIA\\s+(CONCEDIDA|REALIZADA|EFETUADA|CONFIRMADA|OK)|REANALISE\\s+AVERBA/i, ANU_DADA_RE = { test: x => ANU_DADA0.test(x) || anuFeita956(x) }   /* B956 */, ANU_FIM_RE"
+],
+[
+"if (/CONFIRMADA\\s+PELO\\s+BENEFICI[AÁ]RIO|ANU[EÊ]NCIA\\s+(CONCEDIDA|REALIZADA|EFETUADA)|CONCEDEU\\s+A\\s+ANU[EÊ]NCIA/i.test(s)) return 'cip';",
+"if (anuFeita956(s) || /CONFIRMADA\\s+PELO\\s+BENEFICI[AÁ]RIO|ANU[EÊ]NCIA\\s+(CONCEDIDA|REALIZADA|EFETUADA)|CONCEDEU\\s+A\\s+ANU[EÊ]NCIA/i.test(s)) return 'cip';"
+],
+[
+"const chave = (f ? f[0] : (memo717 && fAnt717 && fAnt717 !== 'outra' ? fAnt717 : 'outra')) + '|' + top.t;",
+"if (!f && fAnt717 === 'anuencia') { const r956 = R.find(r => anuFeita956(r.tx)); const p956 = r956 ? R.find(r => (evoFase757(env, r.tx, d) || [])[0] === 'anuencia') : null; if (r956 && !(p956 && p956.t > r956.t)) { fAnt717 = 'outra'; try { await cntMais(env, 'b956_fim'); await log(env, 'f2', 'EVOLUÇÃO ' + String(br.proposal_number || id) + ': o cliente JÁ fez a anuência da portabilidade (' + diaCnt(r956.t).split('-').reverse().slice(0, 2).join('/') + ' ' + hm2(r956.t) + ') → a fase de anuência terminou, sem cobrança (B956)'); } catch (e) {} } }   /* B956 */ const chave = (f ? f[0] : (memo717 && fAnt717 && fAnt717 !== 'outra' ? fAnt717 : 'outra')) + '|' + top.t;"
+]
+]
