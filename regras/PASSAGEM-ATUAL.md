@@ -6,6 +6,13 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 26/12 14:55 — chat principal (conta 2): final 1500 — a cliente foi orientada a enviar o RG pelo link do C6 (OK da Stefany 14:40)
+
+- **OK da Stefany às 14:40** para deixar a orientação ao agente: guiar a cliente do final 1500, passo a passo, a enviar o RG pelo próprio link do C6 (regra de 23/12: o robô não resolveu e o C6 continua pedindo → terminar pelo link). Nota 🧭 na conversa às 14:44. A cobrança ao banco para liberar os 45 arquivos continua com a Stefany; os dois caminhos andam juntos.
+- **Como o agente foi chamado:** a linha `RETORNO COMBINADO` escrita por outro chat não é lida (a B959 só lê nota com "AGENTE NUVEM"), e a conversa já estava fora dos 20 min de leitura. Por isso este chat regravou no D1 o `ret959:` dessa cliente (1 linha, de `feito` para `espera`, com `UPDATE … WHERE v = <valor lido>`, conferido antes e depois). Registro: 14:46:37 "B959: hora do retorno combinado → chamo o agente"; 14:47:17 agente chamado.
+- **Visto com cliente real:** às 14:48 o agente mandou a mensagem com o link do C6 e pediu que ela diga o que aparece na tela; ele mesmo marcou o retorno das 15:30. **Ainda NÃO visto:** se o link aceita o documento com o tipo cheio (45 arquivos).
+- Nada publicado. A única mensagem à cliente foi a do agente.
+
 ## 26/12 14:45 — chat da auditoria (conta 2): 7 clientes que ficaram sem resposta no agente mudo foram repostos na fila e atendidos (14:26 a 14:36) · defeitos passados ao engenheiro (falha 4473)
 
 - **Depois da troca (`AG_CONTA` = 2, 14:11) o agente atende pela conta 2:** às 14:35 havia 2 sessões vivas, 19 clientes terminados e a fila zerada. A B995 do engenheiro (14:14) não desfez a troca.
