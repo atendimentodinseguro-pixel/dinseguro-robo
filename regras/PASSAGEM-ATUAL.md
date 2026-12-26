@@ -8,6 +8,12 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 ⚠️ **A 1ª linha deste arquivo decide qual conta faz o relatório da Régua da portabilidade** (tarefa agendada nas duas contas desde 26/12/2026). Ela precisa dizer sempre a troca certa, no formato `CONTA X → CONTA Y`: a conta da semana é a que vem depois da seta. Quem faz a passagem semanal atualiza essa linha.
 
+## 26/12 19:47 — engenheiro da nuvem: B1010 NO AR (19:33) e robô 18.01
+
+- Ordem velha do Quali: a nuvem aceita o código anterior da mesma proposta (B1010) e o robô 18.01 deixa na fila só a ordem mais nova de cada proposta. Desligar: `B1010` = 0; GM `v1801_off` = 1. NÃO vistas com caso real. A aba do Quali só pega a 18.01 com a fila dela vazia.
+- **Conferir na tela:** os anexos dos finais 1817 e 0258 no Quali seguiam sem registro às 19:45. Detalhe e pendências em `claude/ERROS-RONDA.md`.
+- **Próximo número livre: B1011** · robô 18.02.
+
 ## 26/12 19:20 — chat da auditoria (conta 2): aba do Quali estava na tela de login (19:03) · leitura da 2ª página com o OK da Stefany · fila do robô com ordens velhas
 
 - **Aba do Quali do robô:** às 19:03 estava em `/sign-in` (sessão vencida; a aba se recarrega sozinha quando fica escondida 40 min e caiu no login). Entrei às 19:04 só clicando em Login, com os dados que o Chrome já tinha preenchido (regra de sempre: login é do Claude, sem digitar senha), e deixei a aba em `/loans`, 1ª página.
