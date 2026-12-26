@@ -1,0 +1,10 @@
+[
+ [
+  "function f2SimTx(P) {",
+  "/* B1008 (engenheiro 26/12, falha 4516, final 1460; já visto no 5955 em 26/12 05:43): sem empréstimo novo, a nota dizia 'simulação R$ 0,00 (FACTA, 108x de R$ 0,00) enviada' quando o que saiu foi a oferta de troca/renovação. Agora a nota diz a oferta que saiu. Só texto interno; nada muda na mensagem do cliente. B1008 = 0 desliga */\nfunction f2NotaSim(env, P) { const z = /^[0.,\\s]*$/.test(String((P && P.lib) || '')); const I = z && String((env && env.B1008) || '1') !== '0' ? ((P.oferta && P.oferta.itens) || []).filter(y => y && y.tipo !== 'margem') : []; if (!I.length) return 'simulação R$ ' + P.lib + ' (' + (P.banco || 'FACTA') + ', ' + (P.prazo || 108) + 'x de R$ ' + P.parc + ')'; return 'oferta sem empréstimo novo (' + I.map(y => String(y.tipo || 'troca') + (y.valor != null && y.valor !== '' ? ' R$ ' + (typeof y.valor === 'number' ? brl2(y.valor) : y.valor) : '')).join(' · ') + ')'; }\nfunction f2SimTx(P) {"
+ ],
+ [
+  "e4 = await nvNota(env, P, 'simulação R$ ' + P.lib + ' (' + (P.banco || 'FACTA') + ', ' + (P.prazo || 108) + 'x de R$ ' + P.parc + ') enviada",
+  "e4 = await nvNota(env, P, f2NotaSim(env, P) + ' enviada"
+ ]
+]
