@@ -56,7 +56,7 @@ Conferências feitas, sem mudança na nuvem:
 ## 4. Pendências deste chat, em ordem
 
 1. **B976 — a fila do WhatsApp Web não entope, não perde e não repete.** <!--B976-->Pronta e testada, esperando o OK da Stefany (pedido às 10:03 de 26/12). Os passos para publicar estão no diário, entrada de 26/12 10:03. São três testes que vão junto: `teste_b976`, `teste_b949_com_b976` e `teste_b568_com_b976` (os dois últimos entram por cima dos antigos).
-2. **4 cobranças de desbloqueio que caíram da fila em 26/12.** Repor só com o OK dela: para cada proposta, apagar no D1 a marca do dia `anuwa_<id>_2026-12-26_d` e baixar 1 em `desbwr_<id>`; o radar confere no banco e põe de novo na fila em até 15 min. Depois de 26/12 não precisa: o radar cobra sozinho no dia seguinte. Os números estão no repositório fechado.
+2. **4 cobranças de desbloqueio que caíram da fila em 26/12.** Repor só com o OK dela: para cada proposta, apagar no D1 a marca do dia `anuwa_<id>_2026-12-26_d` e baixar 1 em `desbwr_<id>`; o radar confere no banco e põe de novo na fila em até 15 min. Depois de 26/12 não precisa: o radar cobra sozinho no dia seguinte. Caiu também 1 lembrete de assinatura, o último da régua: para sair, apagar `ult10` e pôr `dia` = ontem em `nass_<id>`. Os números estão no repositório fechado.
 3. **Olhar os primeiros casos:** contadores `b944_ext`, `b947_fila`, `b947_refaz`, `b947_ok`, `b947_volta`, `b968_usa`, `b968_naopede`, `b956_fim`. O que falta provar é o robô cancelando a troca antiga no C6.
 4. **A partir de 29/12, comparar o saldo que volta da CIP com a taxa de cada fonte:** a nuvem guarda em `med944:<contrato>` (kv do D1). Serve para a Stefany decidir o que fazer com a troca sem extrato.
 5. **Decisões para levar a ela, uma de cada vez:**
