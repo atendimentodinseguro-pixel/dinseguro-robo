@@ -1,0 +1,14 @@
+[
+ [
+  "const b985On = env =>",
+  "/* B986 (engenheiro 26/12, falha 4416, final 1500): depois de 5 rodadas de documento na mesma proposta o pedido do agente não virava mais ordem ao robô, mesmo com foto NOVA do cliente (as 5 recusas eram da foto antiga). Agora o pedido com arquivo escolhido pelo agente que ainda não foi usado nesta proposta ganha rodada nova, até 12 ao todo; sem arquivo novo, continua o limite de 5. B986 = 0 desliga; contador b986_nova */\nconst novo986 = (env, it, o) => { try { if (String((env && env.B986) || '1') === '0' || (+it.rbT || 0) >= 12 || !/arquivos?/i.test(String(o.tx || ''))) return false; const ja = [].concat(it.us986 || [], it.escolha || []).map(String), mm = (Array.isArray(it.arqs) ? it.arqs : []).map(a => String((a && a.u) || '')).join(' '); return (String(o.tx || '').match(/\\b[0-9a-f]{24}\\b/g) || []).some(x => x !== String(o.conv || '') && x !== String(it.conv || '') && !ja.includes(x) && !mm.includes(x)); } catch (e) { return false; } };\nconst b985On = env =>"
+ ],
+ [
+  "if (docRoboOn(env, it) && (novo || (+it.rbT || 0) < 5) && !(it.ens && it.ensFeito)) {",
+  "const nv986 = !novo && (+it.rbT || 0) >= 5 && novo986(env, it, o); if (nv986) { try { await cntMais(env, 'b986_nova'); } catch (e) {} } if (docRoboOn(env, it) && (novo || (+it.rbT || 0) < 5 || nv986) && !(it.ens && it.ensFeito)) {"
+ ],
+ [
+  "it.escolha = esc711.slice(0, 4); A = Array.isArray(o.arqs)",
+  "{ it.us986 = [...new Set([].concat(it.us986 || [], it.escolha || [], esc711.slice(0, 4)))].slice(-24); it.escolha = esc711.slice(0, 4); } A = Array.isArray(o.arqs)"
+ ]
+]
