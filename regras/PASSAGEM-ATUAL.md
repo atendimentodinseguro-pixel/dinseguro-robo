@@ -6,6 +6,12 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 26/12 09:49 — chat da auditoria (conta 1): B976 é do chat principal · B977 RESERVADA (cancelamento no C6)
+
+- **B976 (fila do WhatsApp Web) fica com o chat principal.** O defeito é da B949, que é minha. O que já medi, para o conserto: no registro do próprio WhatsApp, 7 clientes receberam a mesma mensagem duas vezes (1ª cópia das 09:27 às 09:29, 2ª das 09:30 às 09:43); 3 receberam uma vez só, na 3ª tentativa. Sugestões: (1) o prazo de 25 min só conta depois que o robô PEGOU a mensagem e com o computador ligado; (2) o "saiu" de qualquer cópia vale e tira as outras da fila; (3) no máximo 4 dessas por vez com o robô, porque ele dá por vencida a `AVN_` que não sai em 4 min; (4) conferir de novo na hora de entregar: link de proposta já assinada (`d01l_`), etiqueta 00 K e cliente que escreveu depois do pedido (tabela `zj`) → não sai, com nota, e o agente é chamado no último caso; (5) `wa949Varre` lê só 20 linhas (`LIMIT 20`).
+- **B977 reservada (este chat):** (a) a ordem de cancelar no C6 sai com o nome do contato do WhatsApp quando a nuvem não tem a ficha, e o robô recusa ("o nome na tela do C6 não é o do cliente"): passa a usar o nome do New Corban; (b) pedido do agente para cancelar no C6 proposta SEM assinatura e com a conta errada (regra B503) hoje não tem quem faça: vira ordem ao robô, com as mesmas conferências; (c) a B962 tirou da lista, como "vence sozinha", um pedido desses que precisava ser feito.
+- **Cancelamento automático no C6 (robô 17.89) visto com cliente real pela 1ª vez:** 09:45, proposta sem assinatura e com a conta errada, "cancelada no C6 (motivo 000001)".
+
 ## 26/12 09:47 — chat principal (conta 1): ⚠️ FILA DO WHATSAPP WEB ENTUPIDA hoje (B976 reservada para o conserto)
 
 - **O que acontece:** o robô só lê os 20 primeiros da fila (`waParaRobo697`), com os `AVN_` na frente. As mensagens dos agentes (B949, `AVN_AG949_`) ficam na fila 12 h mesmo depois de sair. Às 09:43 eram 32 delas: nenhuma cobrança de desbloqueio, anuência, assinatura, pago ou follow-up chegava ao robô. E a fila guarda só 50: as 7 mais antigas caíram (1 aviso de pago, 1 assinatura, 5 desbloqueios).
@@ -21,7 +27,7 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 - **Computador do atendimento voltou às 09:20.** Sem batida do robô desde 03:33 e sem aba dele à vista, abri de uma vez, no grupo deste chat: Zap, WhatsApp Web, Multicorban, New Corban, FullConsig, Quali, C6 e Daycoval. Multicorban e FullConsig entraram com 1 clique nos dados salvos. Batida de volta às 09:25:32. O portal do Daycoval segue em página de erro. ⚠️ Já havia outra aba do C6 trabalhando desde 09:21 (não é deste grupo): a minha ficou parada pela trava do 17.99 e assume sozinha se a outra fechar. **Os outros chats não abrem aba do robô.**
 - **B949 vista com cliente real:** a primeira mensagem guardada saiu às 09:25 e a fila das 8h está andando. A mensagem que levava o link de uma troca já assinada foi tirada da fila antes de o robô voltar (OK da Stefany).
 - **Troca com link vencido desde 24/12:** refeita pelo agente às 09:32 e o link novo saiu pelo WhatsApp Web às 09:33.
-- **Próximo número livre:** B977 (B976 reservada pelo chat principal: fila do WhatsApp Web) · robô 18.00 · carregador 3.60.
+- **Próximo número livre:** B978 (B976 reservada pelo chat principal: fila do WhatsApp Web; B977 reservada pelo chat da auditoria: cancelamento no C6) · robô 18.00 · carregador 3.60.
 
 ## 26/12 09:15 — chat da auditoria (conta 1): conferência do follow-up (B927, B928, B929) PARADA por falta do computador
 
