@@ -1,0 +1,6 @@
+[
+ [
+  "function b829Fp(env, tx, nota) { if (String(env.B829_FP || '1') === '0') return tx; let n = b829N(tx);",
+  "function b829Fp(env, tx, nota) { if (String(env.B829_FP || '1') === '0') return tx; let n = b829N(tx); if (!nota && String(env.B955 || '1') !== '0') { const n955 = n.replace(/\\b((?:propostas?|emprestimos?|contratos?|contratacao|contratacoes)\\b(?:(?!\\b(?:voce|senhor|senhora|me|nos)\\b)[^.!?\\n]){0,40}?)\\bpode bloquear( de novo| novamente)? (o |seu |o seu )?beneficio\\b/g, '$1 '); if (n955 !== n) tx = n = n955; }   /* B955 (engenheiro 25/12, falha 4246): \"cada proposta nova pode bloquear o seu benefício\" fala do bloqueio do INSS, não convida o cliente a bloquear a gente. O resto do texto continua lido. B955 = 0 desliga */\n"
+ ]
+]
