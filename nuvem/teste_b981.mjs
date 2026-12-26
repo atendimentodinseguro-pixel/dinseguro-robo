@@ -1,0 +1,16 @@
+// Teste SEM ENVIO da B981 (engenheiro da nuvem 26/12, falhas 4395 a 4397). uso: node --no-warnings nuvem/teste_b981.mjs. Roda os trechos REAIS da nuvem. Dados inventados.
+import fs from 'node:fs';
+const src = fs.readFileSync(process.env.W8SRC || new URL('./worker.js', import.meta.url).pathname, 'utf8');
+let ok = 0, er = 0; const T = (n, c, i) => { if (c) ok++; else { er++; console.log('ERRO:', n, i === undefined ? '' : JSON.stringify(i).slice(0, 500)); } };
+const a = src.indexOf('async function refeita981('), fn = src.slice(a, src.indexOf('\n', a));
+const b = src.indexOf("if (/REPROV|CANCEL/i.test(ds + ' ' + stg)) { const n981"), fm = '/* B817: reciclo */', bloco = src.slice(b, src.indexOf(fm, b) + fm.length);
+const prop = (id, x = {}) => ({ id, stage: x.stage || 'awaiting_formalization', customer: { cpf: x.cpf || '01144477735' }, proposal: { product: { id: x.pid || 10 }, installment_amount: x.pc || 59.6 }, bank_reference: { proposal_number: 'N' + id, bank_status: x.bs || 'ANDAMENTO' } });
+async function roda(lista, env = {}, falha) { const out = { ag: [], fim: '', cnt: [], seguiu: 0, urls: [] };
+  const f = new Function('env', 'd', 'out', 'ncReq2', `return (async () => { const ds = 'CANCELADA', stg = 'canceled', id = 100, hh = 10, ag = 1, R = { fone: '5511900000981', id: 100, c6: 1 }; const cntMais = async (e, k) => { out.cnt.push(k); }, fim = async m => { out.fim = m; }, agente = async m => { out.ag.push(m); }, grava = async () => {}, avisaNtfy = async () => {}, rptMot817 = () => '', RPT817 = () => 'RECICLO', diaCnt = () => 'd', f2Prox8 = () => 9; ${fn}\n for (const _ of [1]) { ${bloco}\n out.seguiu = 1; } })();`);
+  await f(Object.assign({ DB: { prepare: () => ({ bind: () => ({ run: async () => ({ meta: { changes: 1 } }) }) }) } }, env), prop(100, { stage: 'canceled', bs: 'CANCELADA' }), out, async (e, m, u) => { out.urls.push(u); if (falha) throw new Error('429'); return /search/.test(u) ? { data: lista } : { data: [] }; }); return out; }
+let o = await roda([prop(100, { stage: 'canceled', bs: 'CANCELADA' }), prop(105)]); T('já refeita: ninguém é chamado e a régua antiga para', o.ag.length === 0 && /já refeita na N105/.test(o.fim) && o.cnt.includes('b981_refeita') && !o.seguiu, o);
+const recicla = o => o.ag.length === 1 && /B817/.test(o.fim) && !o.cnt.includes('b981_refeita');
+T('sem outra: recicla', recicla(await roda([prop(100, { stage: 'canceled' })]))); T('a mais nova também cancelada: recicla', recicla(await roda([prop(105, { stage: 'canceled', bs: 'CANCELADA' })]))); T('a mais nova reprovada: recicla', recicla(await roda([prop(105, { stage: 'in_progress', bs: 'REPROVADA' })])));
+T('outra parcela: recicla', recicla(await roda([prop(105, { pc: 248.6 })]))); T('outro produto: recicla', recicla(await roda([prop(105, { pid: 9 })]))); T('outro CPF: recicla', recicla(await roda([prop(105, { cpf: '22233344405' })]))); T('mais velha: recicla', recicla(await roda([prop(95)])));
+T('CPF sem o zero na frente é o mesmo', !recicla(await roda([prop(105, { cpf: '1144477735' })]))); T('leitura falhou: recicla', recicla(await roda([prop(105)], {}, 1))); T('B981 = 0: recicla', recicla(await roda([prop(105)], { B981: '0' })));
+console.log('teste_b981: ' + ok + ' certos · ' + er + ' errados'); process.exit(er ? 1 : 0);
