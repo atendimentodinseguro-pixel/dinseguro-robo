@@ -21,7 +21,7 @@
  ],
  [
   "  let A = await abertas936(env); const R = await avWebLe(env, 'av820_fila')",
-  "  let A = await abertas936(env), Z952 = null; if (b952On(env)) { await trata952(env, A, ag); Z952 = await separa952(env, A.filter(x => !+x.fim), ag); A = Z952.ela; }   /* B952 */ const R = await avWebLe(env, 'av820_fila')"
+  "  let A = await abertas936(env), Z952 = null; if (b952On(env)) { try { await trata952(env, A, ag); } catch (e952) { await log(env, 'erro', 'B952: não consegui devolver as tarefas ao agente nesta volta (' + String((e952 && e952.message) || e952).slice(0, 120) + ') → a lista segue'); } try { Z952 = await separa952(env, A.filter(x => !+x.fim), ag); A = Z952.ela; } catch (e952) { Z952 = null; await log(env, 'erro', 'B952: não consegui separar a lista (' + String((e952 && e952.message) || e952).slice(0, 120) + ') → sai inteira, como antes'); } }   /* B952 */ const R = await avWebLe(env, 'av820_fila')"
  ],
  [
   "  try { await confere936(env, A, ag); A = A.filter(x => !+x.fim); const rf =",
