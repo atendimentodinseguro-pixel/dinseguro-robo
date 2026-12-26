@@ -24,7 +24,7 @@ r = await roda({ mot: M1, tEnc: t0 - 864e5 }); ok('encerramento ANTIGO (antes da
 r = await roda({ mot: M1, env: { ENC_LINK: '0' } }); ok('ENC_LINK = 0 desliga', r.env === 1);
 const RE = r.re; for (const m of ['cliente recusou depois do contorno', 'retorno combinado para o dia 5', 'pediu para sair', 'cliente prefere esperar; parar os toques do link de amanha', 'desistiu']) ok('recusa: ' + m, RE.test(m));
 for (const m of ['cliente aceitou, esperando o link do banco', 'já recebeu a resposta final', 'nada a fazer, esperar o link']) ok('não é recusa: ' + m, !RE.test(m));
-ok('9 caminhos olham a marca (5 do link + PORT_K + REFIN_LKOBS + 2 da B917)', s.split('await encLk(env,').length === 10);
+ok('10 caminhos olham a marca (5 do link + PORT_K + REFIN_LKOBS + 2 da B917 + B985)', s.split('await encLk(env,').length === 11);
 const T = JSON.parse(fs.readFileSync(new URL('../tools/deploy/publicar/eng2212b.json', import.meta.url), 'utf8'));
 /* B828 (23/12) mexeu numa linha que o eng2212b tinha escrito (o 'janela fechada' do follow-up da manhã): o conferente lê o trecho já com a troca do B828 */
 try { const T828 = JSON.parse(fs.readFileSync(new URL('../tools/deploy/publicar/b828.json', import.meta.url), 'utf8')); for (const x of T) for (const [a2, b2] of T828) if (x[1].includes(a2)) x[1] = x[1].replace(a2, () => b2); } catch (e) {}

@@ -6,6 +6,14 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 26/12 11:40 — chat da auditoria passa para a CONTA 2 (Claude 2)
+
+- **Daycoval 28/12: é da conta 2.** A última tentativa da aba do portal, segunda 28/12 às 07:30, fica com o Claude 2 (lembrete criado no chat da conta 2). A tarefa da conta 1 não faz nada.
+- **B983 continua reservada e NÃO publicada** (espera o OK da Stefany). Conferida às 11:35 de 26/12 sobre o `worker.js` do main (com a B984 do engenheiro): os 6 trechos casam; `teste_b983` 36·0.
+- **Chrome:** o Chrome do atendimento (deviceId 029ef019…) não está conectado à conta 2. O único Chrome que aparece para a conta 2 é o do Rômulo, que este chat não usa. Sem ele, a conta 2 não lê o D1 nem olha as abas do robô.
+- **Visto às 11:30:** o agente responde (notas de 11:27 a 11:29). Documento do C6 com prazo 27/12 (final 1500): a foto boa chegou às 11:26, mas o pedido não virou ordem ao robô (a nota da nuvem das 11:27 diz que o robô não achou o arquivo; o agente suspeita do limite de 5 rodadas). O agente pôs ENGENHEIRO e STEFANY: PENDENTE. Final 1090: o agente respondeu às 11:28, com retorno marcado para segunda.
+- **Próximo número livre:** B985 (B983 reservada pelo chat da auditoria; B984 no ar, engenheiro) · robô 18.00 · carregador 3.60.
+
 ## 26/12 11:15 — chat da auditoria (conta 1): B977 NO AR (11:05, OK da Stefany 11:02) · este chat passa para a conta 2
 
 - **Passagem deste chat (Stefany 26/12 09:57):** `regras/PASSAGEM-CHAT-AUDITORIA-26-12.md` (o que mudou em 7 dias, por assunto, com o que foi e o que não foi visto com cliente real; pendências, cuidados e as abas do robô). Clientes, prazos e atalhos do D1 no repositório fechado.
@@ -30,7 +38,7 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 - **Urgente hoje:** um documento do C6 que o banco recusou de novo às 09:44, com prazo até 27/12. O robô já anexou as duas fotos boas em 25/12 19:56 e só clicou em Aprova às 09:36 (mesmos arquivos). A foto da frente está de lado e o robô não gira a foto: é a hipótese para a recusa. **Chat da auditoria (dono da aba do C6):** abrir DOC IDENTIFICACAO, tirar arquivo antigo se houver, anexar as duas com a frente em pé (passo a passo na B457) e clicar em Aprova. Número da proposta no repositório fechado, seção 3 do documento de clientes.
 - **Falha 4376 (final 9528, documento no C6): resolvida.** Na esteira lida às 10:08 o documento passou às 10:06 e a proposta está em AGUARDA DESBLOQ BNF. A outra (4362, final 1500) é a do prazo de 27/12, acima.
 - **Passagem deste chat para a conta 2:** `regras/PASSAGEM-CHAT-PRINCIPAL-26-12.md`.
-- **Próximo número livre:** B984 (B977 a B982 no ar; B983 reservada pelo chat da auditoria: acerto da B962 e da B977, pronta, espera o OK da Stefany) · robô 18.00 · carregador 3.60.
+- **Próximo número livre:** B986 (B984 e B985 no ar, engenheiro; B977 a B982 no ar; B983 reservada pelo chat da auditoria: acerto da B962 e da B977, pronta, espera o OK da Stefany) · robô 18.00 · carregador 3.60.
 
 ## 26/12 10:03 — chat principal (conta 1): B976 PRONTA E TESTADA, NÃO publicada (espera o OK da Stefany) · as 2 trocas resolvidas
 
