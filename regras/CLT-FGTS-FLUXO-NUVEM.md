@@ -49,6 +49,7 @@ Funil **"Vendas CLT e FGTS"**: Chegou CLT → Consultando CPF → Selfie C6 envi
 - **Sem pedir documento** (resposta rápida CLT1): a nuvem só pede a conta antes de digitar (Stefany 13/12 00:02: "Não").
 - Chave `CLT_DIG`: vazio = só anota; `teste` = números de teste (**atual**); `1` = todos; `0` = nem anota.
 - Consulta das 7h30 (CPF da noite): o resultado só vai ao cliente a partir das 8h (`CLT_8H = 0` desliga).
+- Cliente que manda o CPF já de manhã, antes das 8h, e está na conversa (escreveu nos últimos 30 min): o resultado sai na hora (B494). Se o agente já mandou a oferta do FGTS à mão, a nuvem segue da etapa do FGTS, sem repetir a oferta nem mandar o 07 (`B965 = 0` desliga).
 
 ## O agente com cliente CLT
 - O chamado começa com "CLIENTE CLT (consignado do trabalhador / FGTS — NÃO é INSS)". Não falar de benefício, desbloqueio, anuência nem oferecer INSS.
