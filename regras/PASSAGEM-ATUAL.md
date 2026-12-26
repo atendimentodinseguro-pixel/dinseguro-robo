@@ -39,6 +39,11 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 - Nada publicado por este chat. Nenhuma mensagem escrita por este chat a cliente (o lembrete é o texto padrão do radar). Clientes: `PASSAGEM-CHAT-PRINCIPAL-CLIENTES-26-12.md`, seção 2, no repositório fechado.
 - **Próximo número livre: B1003** (o mesmo da entrada do engenheiro das 16:14; a B999 foi enviada para publicar pelo chat da auditoria às 16:41, e a conferência dela é dele).
 
+## 26/12 18:00 — engenheiro da nuvem: B1003 NO AR (17:58)
+
+- O CONSULTAR CPF do agente não volta mais com "não achei a conversa" quando a conversa está aberta, e a promessa do valor não se perde quando a leitura falha. Desligar: `B1003 = 0`. NÃO vista com caso real. Detalhe e pendências em `claude/ERROS-RONDA.md`.
+- **Próximo número livre: B1004** · robô 18.01.
+
 ## 26/12 16:14 — engenheiro da nuvem: B1002 NO AR (16:10)
 
 - Retorno marcado e mensagem na fila do WhatsApp Web não viram mais falha por causa de uma palavra do texto do agente. Desligar: `B1002 = 0`. NÃO vista com caso real. Detalhe e pendências em `claude/ERROS-RONDA.md`.
