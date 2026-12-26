@@ -16,5 +16,5 @@ kv.clear(); await F.le933(env, [N('não anexar na ' + A, 1, 'usuario')]); T('7 t
 await F.le933(env, [N('não anexar na QUA0000000001', 1)]); T('8 vale para o Quali', await F.nao933(env, 'QUA0000000001'));
 T('9 B933 = 0 desliga', !(await F.nao933({ DB, B933: '0' }, 'QUA0000000001')) && (await F.le933({ DB, B933: '0' }, [N('não anexar na ' + A, 1)])) === 0);
 kv.clear(); await F.le933(env, [N('O pedido de anexar na ' + B + ' foi aceito. Não anexar documento nela', 1)]); T('10 sem número na proibição → não adivinha', kv.size === 0, [...kv]);
-T('11 os 5 pontos (o 5º é a B957) usam a trava', (src.match(/nao933\(env, /g) || []).length === 5 && src.includes('await le933(env, g9.j.messages'), (src.match(/nao933\(env, /g) || []).length);
+T('11 os 6 pontos (o 5º é a B957, o 6º a B993) usam a trava', (src.match(/nao933\(env, /g) || []).length === 6 && src.includes('await le933(env, g9.j.messages'), (src.match(/nao933\(env, /g) || []).length);
 console.log('B933: ' + ok + ' certos · ' + er + ' errados'); process.exit(er ? 1 : 0);

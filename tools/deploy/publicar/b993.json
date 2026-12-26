@@ -1,0 +1,6 @@
+[
+ [
+  "      if (forte && !it.t0) { it.t0 = +it.t || ag; mud = true; }\n",
+  "      if (forte && !it.t0) { it.t0 = +it.t || ag; mud = true; }\n      if (it.num && String(env.B993 || '1') !== '0') { if (await nao933(env, it.num)) { if (!it.p993) { it.p993 = ag; mud = true; try { await cntMais(env, 'b993_proibida'); } catch (e) {} await log(env, 'aviso', 'documento ' + (it.banco || '') + ' ' + it.num + ': a nota proíbe anexar (B933) → parado, sem nova tentativa, sem aviso e sem chamar o agente (B993)'); } fica.push(it); continue; } if (it.p993) { delete it.p993; mud = true; if (it.rb === 1) it.t = ag; } }   /* B993 (engenheiro 26/12, falha 4445, final 5656): a ordem de proposta proibida não ia ao robô, mas a varredura contava 'o robô não fez em 8 min', criava tentativa nova a cada 30 min e avisava a Stefany para anexar na tela, o contrário da nota. Agora o pedido fica parado até sair pelo prazo de sempre; 'PODE ANEXAR na <nº>' solta e ele segue de onde estava. Erro de leitura = como era. B993 = 0 desliga; contador b993_proibida */\n"
+ ]
+]
