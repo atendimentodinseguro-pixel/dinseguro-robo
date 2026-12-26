@@ -9,7 +9,8 @@ const ncReq2 = async () => ({ data: { customer: { name: 'FULANA DE TAL', phones:
 const f13 = x => x; const naoMexe = async () => false; const nmPrimeiro = n => n.split(' ')[0].charAt(0) + n.split(' ')[0].slice(1).toLowerCase();
 const nvConv = async () => conv; const zrGet = async () => ({ http: 200, j: { messages: msgs } }); const zrDep = () => 'dep'; const zrEnvia = async (e, sid, f, tx) => { enviados.push(tx); return { ok: true }; };
 const bmOrdem = async (e, o) => { ordens.push(o); return true; }; const log = async (e, c, m) => logs.push(m);
-const F = new Function('env', 'ncReq2', 'f13', 'naoMexe', 'nmPrimeiro', 'nvConv', 'zrGet', 'zrDep', 'zrEnvia', 'bmOrdem', 'log', bloco + '; return { vidBs, vidQa, vidWa };')(env, ncReq2, f13, naoMexe, nmPrimeiro, nvConv, zrGet, zrDep, zrEnvia, bmOrdem, log);
+const waGrava976 = async (e, W) => { KV.wa_ord = JSON.stringify(W); return 1; };   /* B976: quem grava a fila */
+const F = new Function('waGrava976', 'env', 'ncReq2', 'f13', 'naoMexe', 'nmPrimeiro', 'nvConv', 'zrGet', 'zrDep', 'zrEnvia', 'bmOrdem', 'log', bloco + '; return { vidBs, vidQa, vidWa };')(waGrava976, env, ncReq2, f13, naoMexe, nmPrimeiro, nvConv, zrGet, zrDep, zrEnvia, bmOrdem, log);
 const kvm = {}; const kq = async k => kvm[k] || ''; const kp = async (k, v) => { kvm[k] = String(v); }; const ag = Date.now();
 // 1) lista de candidatos
 const P = (b, st) => ({ proposal: { bank: { name: b } }, bank_reference: { bank_status: st } });
