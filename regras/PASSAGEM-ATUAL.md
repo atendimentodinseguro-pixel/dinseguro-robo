@@ -6,6 +6,11 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 25/12 22:55 — engenheiro da nuvem: B957 NO AR (22:49) — AJUSTAR MARGEM de proposta cancelada ou repetida de outra já paga não manda refazer
+
+- Antes de avisar ou chamar o agente, a nuvem confere no New Corban. Documento proibido na nota (B933) também sai da lista. Chave `B957 = 0`; contador `b957_morta`. Ainda não vista com cliente real. Detalhes no fim do `claude/ERROS-RONDA.md`.
+- **Próximo número livre:** B958 (B956 reservada pelo chat principal, esperando o OK da Stefany).
+
 ## 25/12 22:50 — chat da auditoria (conta 1): B945, B946, B948 a B954 e robô 17.99 NO AR (OK da Stefany 22:16)
 
 - **O "Sim" dela (22:16)** foi para os 10 consertos e para cinco casos de cliente (abaixo). Cada publicação voltou "ar igual ao enviado: true · configurações iguais: true": robô 17.99 22:23 · B948 22:26 · B949 22:27 · B950 22:28 · B951 22:30 · B945 22:31 · B952 22:31 · B946 22:33 · B953 22:33 · B954 22:34. Bateria inteira antes de publicar (sobre B944 + B947 + B955): só as 11 falhas antigas.
