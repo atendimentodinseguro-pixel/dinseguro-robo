@@ -1,0 +1,6 @@
+[
+ [
+  "const falhaTxt = (env, linha) => { const t = String(linha);",
+  "/* B1002 (engenheiro 26/12, falhas 4495 e 4335): 'B959: retorno marcado para…' e 'B949: mensagem do agente pelo WhatsApp Web na fila do robô…' só são escritas quando DEU CERTO; a palavra 'travou' ou 'não consegui' vinha do texto do agente e chamava o engenheiro à toa. O FALHA_RE olha só o começo, sem esse texto. B1002 = 0 desliga */\nconst falhaTxt = (env, linha) => { const t = String(linha); if (String((env && env.B1002) || '1') !== '0') { const m1002 = /^\\S{1,8} (?:B959: retorno marcado para \\d\\d\\/\\d\\d às [\\d:hH]+|B949: mensagem do agente pelo WhatsApp Web (?:na fila do robô|guardada para as 8h))(?=: )/.exec(t); if (m1002) return m1002[0]; }   /* B1002 */"
+ ]
+]
