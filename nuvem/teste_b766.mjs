@@ -3,7 +3,7 @@ import fs from 'node:fs';
 const src = fs.readFileSync(new URL('./worker.js', import.meta.url).pathname, 'utf8');
 let ok = 0, er = 0; const T = (n, c) => { if (c) ok++; else { er++; console.log('ERRO:', n); } };
 // B777 pôs uma conferência antes do 'let r = null' e o B815 pôs a janela de 24 h: o corte começa no 'let r = null' da régua (o teste ficou quebrado de 22/12 a 23/12 por causa da âncora antiga).
-const i0 = src.indexOf('const manda = async tx => { if (String(env.B777'), i = src.indexOf('let r = null; if (R.h && String(env.RPT_ZAP1', i0), j = src.indexOf('return r || {}; };', i) + 'return r || {}; };'.length;
+const i0 = src.indexOf("if (String(env.B777 || '1') !== '0') { try { const k777"), i = src.indexOf('let r = null; if (R.h && String(env.RPT_ZAP1', i0), j = src.indexOf('return r || {}; };', i) + 'return r || {}; };'.length;
 if (i0 < 0 || i < 0) { console.log('ERRO: não achei o envio da régua no worker'); process.exit(1); }
 const corpo = 'const manda = async tx => { ' + src.slice(i, j);
 // B818: o identificador da fila leva a marca do texto (h818) e a régua tem a chave b818 no escopo dela; o teste entrega as duas ao trecho recortado.

@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 const src = fs.readFileSync(new URL('./worker.js', import.meta.url).pathname, 'utf8');
 let ok = 0, er = 0; const T = (n, c) => { if (c) ok++; else { er++; console.log('ERRO:', n); } };
-const i = src.indexOf("const manda = async tx => { if (String(env.B777"); const j = src.indexOf("let r = null; if (R.h && String(env.RPT_ZAP1", i); const bloco = src.slice(i + "const manda = async tx => ".length, j);
+const i = src.indexOf("if (String(env.B777 || '1') !== '0') { try { const k777"); const j = src.indexOf("let r = null; if (R.h && String(env.RPT_ZAP1", i); const bloco = '{ ' + src.slice(i, j);
 const mk = new Function('diaCnt', 'log', 'return (env, R, ag) => async tx => ' + bloco + ' return { ok: true, enviou: 1 }; };')(t => 'D', async () => {});
 let kv = new Set(); const env = { DB: { prepare: () => ({ bind: k => ({ run: async () => { const n = !kv.has(k); kv.add(k); return { meta: { changes: n ? 1 : 0 } }; } }) }) } };
 const tx0 = 'Veronice, sua proposta está andando ✅ (Pine)';
