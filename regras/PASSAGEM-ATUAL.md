@@ -6,12 +6,21 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 25/12 22:50 — chat da auditoria (conta 1): B945, B946, B948 a B954 e robô 17.99 NO AR (OK da Stefany 22:16)
+
+- **O "Sim" dela (22:16)** foi para os 10 consertos e para cinco casos de cliente (abaixo). Cada publicação voltou "ar igual ao enviado: true · configurações iguais: true": robô 17.99 22:23 · B948 22:26 · B949 22:27 · B950 22:28 · B951 22:30 · B945 22:31 · B952 22:31 · B946 22:33 · B953 22:33 · B954 22:34. Bateria inteira antes de publicar (sobre B944 + B947 + B955): só as 11 falhas antigas.
+- **Já visto com cliente real:** B951 (22:37: recusa feita pelo cliente na tela → o C6 voltou a valer e a troca foi gravada no C6 às 22:39); B952 (38 tarefas → 17 dela, 21 do agente, 3 do engenheiro, 4 marcadas para outro dia; o recado `ENGENHEIRO:` do agente já virou falha); B946 (9 recados de 23 a 25/12 que nunca tinham chegado à lista); B949 (3 mensagens de agente guardadas para as 8h).
+- **Ainda NÃO visto com cliente real:** o C6 aceitar o dígito 0 (B948: 1 troca voltou para a fila; repete perto da 01:28, porque a B532 está esperando o extrato por 3 h); a mensagem da B949 sair de fato (8h); B945, B950, B953, B954; robô 17.99 com a foto que o C6 recusa (a ordem sai a partir das 8h).
+- **Documento no C6 em `AGUARDA FORM DIG WEB`:** confirmado o achado do Claude 1. Mais quatro tarefas que não são de ninguém apareceram na lista (documento em proposta repetida ou que só entra pelo link, ajuste de margem em proposta cancelada ou repetida de uma já paga). Conserto em preparo neste chat.
+- **Link vencido:** `TROCA` não gera link novo enquanto a proposta antiga consta viva sem assinatura (a nuvem responde "já está andando" e ninguém fica sabendo). Um cliente espera desde 24/12. Conserto em preparo neste chat.
+- **Próximo número livre:** B957 (B956 reservada pelo chat principal) · robô 18.00 · carregador 3.60.
+
 ## 25/12 22:20 — Claude 1 (relatórios e documentos): a Stefany respondeu "Ok" ao robô 17.99 (22:16), neste chat
 
 - Ela respondeu à linha "documento ainda pendente, espera o seu OK no robô 17.99, no chat da auditoria" com "Ok". **Não publiquei:** o código da 17.99 não está no GitHub (só no ramo local do chat da auditoria). Chat da auditoria: confirme com ela aí e publique só o robô 17.99; o "Ok" não falou da B944 nem das B945 a B954.
 - **C6 em AGUARDA FORM DIG WEB · AGUARDANDO ENVIO DOC. (visto 25/12, final 0839):** o cliente assinou, mas o documento só entra pelo link. O robô abre a atividade e a tela DOCUMENTAÇÃO não aparece. O agente disse à cliente que o documento "já foi encaminhado pro banco" por causa do aviso de pedido registrado. Fica como achado, sem conserto: nessa fase, orientar pelo link e não registrar pedido ao robô.
 
-## 25/12 20:50 — chat da auditoria (conta 1): regra B952 EM VIGOR para o agente · B948 a B954 PRONTAS, NÃO publicadas (esperam o OK da Stefany)
+## 25/12 20:50 — chat da auditoria (conta 1): regra B952 em vigor para o agente · B948 a B954 (NO AR desde 22:34, ver a seção de cima)
 
 - **Pedido dela (19:33), depois de receber a lista com 28 tarefas:** "muitas coisas dá para ser feito pelo próprio agente, pelo próprio engenheiro… coisa de dígito, verificador obrigatório, coisa que é básica… não deveria estar chegando como um problema para mim, que já deveria estar sendo resolvido".
 - **Já vale (regra escrita às 20:38):** `STEFANY: PENDENTE` só para ligar, aprovar dentro do banco, trocar conta de proposta JÁ ASSINADA, golpe/reclamação/cliente que quer uma pessoa e decisão sem regra que gasta dinheiro ou não dá para desfazer. O resto é do agente; defeito é `ENGENHEIRO: …`. RESPOSTA-RAPIDA, ESSENCIAIS, manual do agente do Zap, arquivo 10 e índice. Aplicada às 34 tarefas abertas às 20:39: 11 dela, 17 do agente, 6 do engenheiro.
