@@ -21,7 +21,7 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 - **Primeiras trocas do C6 depois da B944** (25/12 22:18 a 26/12 08:07): 6 trocas de 4 clientes, todas com a taxa padrão de 1,50%: 3 na Flex 1, 2 na Flex 4 e 1 na Flex 5. Três clientes não tinham mandado o extrato; o quarto tinha (lido em 23/12) e a nuvem não usou — é o defeito da B968. A divisão da comissão (Flex 1 a 3) já vale na prática; a leitura do extrato (B944/B947) ainda NÃO foi vista com cliente real. Números em `dinseguro-docs/comissoes/ANALISE-FLEX-C6-25-12.md`.
 - **B956 (anuência já feita na FACTA):** conferida de novo em cima do código de hoje: 5 trechos encaixam, teste 14·0 (o código do ar erra 6), vizinhos B757, B892, B929, B934 e B940 iguais. Continua esperando o OK da Stefany. ⚠️ O `gera_b956.py` grava em `nuvem/worker.js`: rodou só para conferir, `git checkout -- nuvem/worker.js` antes de qualquer commit.
 - **RESERVA B968 (chat principal, em construção, nada publicado; publicar só com o OK da Stefany):** o extrato que o cliente já mandou vale para a TAXA da troca por até 7 dias (regra B343). Hoje a nuvem só usa a leitura das últimas 36 h e perde a leitura quando chega outro PDF depois. Visto com cliente real: extrato lido em 23/12, troca digitada em 25/12 22:39 pela taxa padrão de 1,50%.
-- **Próximo número livre:** B972 (B967, B969, B970 e B971 no ar desde 26/12, engenheiro; B968 reservada pelo chat principal) · robô 18.00 · carregador 3.60.
+- **Próximo número livre:** B973 (B967, B969 a B972 no ar desde 26/12, engenheiro; B968 reservada pelo chat principal) · robô 18.00 · carregador 3.60.
 
 ## 25/12 23:35 — chat da auditoria (conta 1): B958 a B962 PRONTAS E TESTADAS, nada publicado (esperam o OK da Stefany)
 
