@@ -6,6 +6,16 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 26/12 13:50 — chat da auditoria (conta 2): agente mudo há 55 min, esperando o OK do AG_CONTA · aba do New Corban de volta · avisos do documento do final 1500
+
+- **Agente mudo (conferido às 13:43):** última chamada terminada às 12:54:50; 35 clientes chamados desde 13:03 sem o agente terminar (o engenheiro respondeu uns 10 no lugar, com nota). `AG_CONTA` continua 1. A chamada à conta 1 é aceita, e a nuvem só passa para a outra conta quando a chamada dá erro; por isso ela não troca sozinha. Pergunta à Stefany às 13:19 e de novo às 13:31; sem resposta até 13:50. Este chat NÃO trocou a variável e NÃO disparou à mão a tarefa do agente da conta 2 (seria gastar o limite da conta 2 sem o OK dela).
+- **Ideia, não feita (pede número e OK):** conta escolhida muda (chamadas aceitas e nenhuma nota em 10 min) → a nuvem chama a outra conta sozinha e avisa a Stefany. Hoje a troca automática só acontece com erro na chamada.
+- **Aba do New Corban:** vista na tela de login às 13:25 (o acesso da aba venceu às 13:21), no endereço `/ng/login?conta=outra`, com usuário e senha vazios. Nessa tela o robô (17.67) não tem o que clicar. Em `/ng/login`, sem o `?conta=outra`, aparece a conta salva: o robô clicou nela em menos de 30 s e o Chrome preencheu a senha, mas a tela ficou com "Mínimo 6 caracteres" (a senha preenchida pelo Chrome só vale depois de um clique de verdade). 1 clique em Entrar por este chat às 13:40 → entrou. Nada digitado. **Para o robô:** (a) na tela `?conta=outra` com os campos vazios, ir para `/ng/login`; (b) o Entrar do robô, depois do preenchimento do Chrome, não passou (visto 1 vez).
+- **A nuvem não ficou sem New Corban:** ela usa primeiro o usuário próprio (`nc_web_tk_nv`, válido até 21:01 e se renova sozinho). Os webhooks chegaram normalmente o tempo todo.
+- **Tela do New Corban com aviso de fatura em aberto e corte do acesso em 31/12 às 13h.** Avisado à Stefany.
+- **Documento do final 1500:** a varredura avisou a Stefany para anexar na tela às 13:20 e 13:40 (o próximo seria perto de 16:40). A nota das 13:33 traz "não anexar na <nº>", mas a nuvem só lê a proibição quando passa pela conversa (chamada do agente); `docnao` às 13:41 ainda estava liberado (de 11:55). Até lá o `r932` segura o Aprova repetido e o pedido de foto nova. Nome e CPF conferidos no New Corban para o texto que a Stefany manda ao banco.
+- **Este chat não publicou nada e não mandou mensagem a cliente.** Próximo número livre: **B995** · robô 18.01 · carregador 3.60.
+
 ## 26/12 13:28 — chat principal (conta 2): 7ª recusa do C6 (final 1500) às 13:14 · quem mexe na tela do C6
 
 - **Esteira lida às 13:18:** a proposta do final 1500 voltou para PENDENTE DOCUMENTOS às 13:14, 7 min depois do Aprova das 13:07. É a recusa das fotos antigas (upload com Erro, visto ao vivo pelo chat da auditoria).
@@ -28,7 +38,7 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 - **Como anexar à mão hoje (B457, conferido):** `upload_image` de uma captura de tela da foto, solta em cima do botão "Escolher arquivo" da janela de upload; "Adicionar"; antes do "Anexar", trocar `alert` e `confirm` das janelas internas por funções que guardam o texto (é assim que se lê a frase do banco). A captura sai boa se a foto for mostrada numa aba própria, recortada no documento e ocupando a tela.
 - **Agente mudo:** o agente (conta 1, `AG_CONTA` = 1) não termina chamada desde 12:54:50; às 13:30 eram 28 clientes chamados sem resposta. A nuvem avisou a Stefany ("Agente mudo", 13:12). A conta 2 tem a tarefa "Agente do Zap por API 3 (só conectores)" ligada. Pedido o OK da Stefany para `AG_CONTA` = 2 (13:19 e 13:31); até 13:40 sem resposta. 52 ligações na configuração da nuvem hoje (17 segredos, 32 variáveis, D1, fila e KV).
 - **Aba do New Corban:** caiu na tela de login às 13:25 com os campos vazios; o robô só clica em Entrar com a senha já preenchida. Este chat não escolheu conta salva nem digitou nada. Fica para a Stefany (2 cliques).
-- **Este chat não publicou nada depois da B983 e não mandou mensagem a cliente.** Próximo número livre: B994 · robô 18.01 · carregador 3.60.
+- **Este chat não publicou nada depois da B983 e não mandou mensagem a cliente.** Próximo número livre: B995 (B994 no ar às 13:25, engenheiro; esta linha dizia B994 e foi corrigida às 13:50) · robô 18.01 · carregador 3.60.
 
 ## 26/12 13:20 — chat da auditoria (conta 2): documento do C6 (final 1500) visto AO VIVO — o C6 responde "Erro" no upload · WhatsApp Web voltou 13:03 · correção da entrada de 12:45
 
