@@ -31,7 +31,7 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 - **Final 1500 às 14:29:** esteira em PENDENTE DOCUMENTOS desde 13:14. Depende do banco.
 - Nada publicado e nenhuma mensagem a cliente por este chat.
 
-## 26/12 14:42 — engenheiro da nuvem: B996 NO AR (14:36)
+## 26/12 14:40 — engenheiro da nuvem: B996 NO AR (14:36) · pedido do documento ao final 8308 saiu 14:38
 
 - AJUSTAR DADOS não trava mais na própria proposta a trocar quando ela não está no pedido da nuvem (fora do C6). Desligar: `B996 = 0`. Detalhe e pendências em `claude/ERROS-RONDA.md`. **Próximo número livre: B997** · robô 18.01.
 
