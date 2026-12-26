@@ -6,6 +6,12 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 26/12 19:10 — engenheiro da nuvem: B1007 (18:54), B1008 (19:01) e B1009 (19:06) NO AR
+
+- B1007: cliente em atendimento numa sessão do agente não é entregue a outra; o pedido do documento do Quali lê a conversa do dia antes de pedir; extrato pedido por margem negativa segura o toque da simulação. B1008: a nota da oferta só de troca não diz mais "simulação R$ 0,00". B1009: "não anexar nenhuma dessas fotos" não tranca mais a proposta, e pedido de anexar recusado por nota volta escrito ao agente. NÃO vistas com caso real. Desligar: `B1007`, `B1008` ou `B1009` = 0. Detalhe em `claude/ERROS-RONDA.md`.
+- **Conferir na tela:** anexos pedidos ao robô no Quali (finais 1817 e 0258, desde 18:35) sem registro no New Corban às 19:07.
+- **Próximo número livre: B1010** · robô 18.01.
+
 ## 26/12 18:45 — chat principal (conta 2): conferência das 18:25 · leitura do D1 pelo painel da Cloudflare falhando desde 18:28 (a nuvem segue normal)
 
 - **Painel/API da Cloudflare:** a partir de 18:28 as leituras do D1 pelo painel (`…/d1/database/…/query`) passaram a dar tempo esgotado, 522 e 529 ("Service temporarily unavailable", código 10529). `SELECT 1` responde; tabela de verdade não. Às 18:41 a API de gráficos também deu 522. **Não é a nuvem:** pelos gráficos, o D1 seguiu com 5 a 7 mil leituras e cerca de 1 mil gravações a cada 5 min de 17:50 a 18:40, sem pico; a nuvem anotou conversa às 18:36, o engenheiro publicou às 18:34 e 18:37 e o bot respondeu cliente até 18:42. Causa NÃO apurada (parece do lado do painel/API da Cloudflare). Quem lê o D1 pelo painel: tentar mais tarde, sem insistir em laço. Este chat fez só leituras; nada mudado no D1.
