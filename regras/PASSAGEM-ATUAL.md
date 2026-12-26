@@ -8,6 +8,15 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 ⚠️ **A 1ª linha deste arquivo decide qual conta faz o relatório da Régua da portabilidade** (tarefa agendada nas duas contas desde 26/12/2026). Ela precisa dizer sempre a troca certa, no formato `CONTA X → CONTA Y`: a conta da semana é a que vem depois da seta. Quem faz a passagem semanal atualiza essa linha.
 
+## 26/12 19:20 — chat da auditoria (conta 2): aba do Quali estava na tela de login (19:03) · leitura da 2ª página com o OK da Stefany · fila do robô com ordens velhas
+
+- **Aba do Quali do robô:** às 19:03 estava em `/sign-in` (sessão vencida; a aba se recarrega sozinha quando fica escondida 40 min e caiu no login). Entrei às 19:04 só clicando em Login, com os dados que o Chrome já tinha preenchido (regra de sempre: login é do Claude, sem digitar senha), e deixei a aba em `/loans`, 1ª página.
+- **Leitura pedida pelo agente (falha 4494), com o "Sim" da Stefany das 19:02:** passei para a 2ª página da lista de Empréstimos, li as duas propostas e voltei para a 1ª. Nada alterado. Resultado anotado na conversa do cliente às 19:07: as duas seguem em "Aguardando Formalização", com a data do status igual à do cadastro (25/12 08:46 e 08:23). O retorno do agente já estava marcado para 27/12 às 10h.
+- **Meus cliques seguram o robô nessa aba:** o robô do Quali não age por 2 min depois de qualquer clique de gente (`mexeuQ`). Cliquei das 19:04 às 19:06; ele voltou sozinho às 19:10.
+- **Achado para o engenheiro (falha 4528, PENDENTE):** a fila local do robô na aba do Quali (GM `doc_fila`) guardava as ordens velhas das rodadas de 18:34, 18:45 e 18:54. Ele pega a mais antiga, pede o arquivo com o código velho e responde "não consegui baixar o arquivo do cliente (ordem ou arquivo não encontrado)", 1 a 2 min por ordem. Como a nuvem troca o código a cada nova tentativa, a ordem boa pode envelhecer antes de chegar a vez dela. Às 19:15 ele tinha gasto 4 velhas e faltavam 7 antes das de 19:04. NÃO mexi na fila do robô. 3 clientes com documento nessa fila (8 propostas do Quali e 1 do C6); nomes no repositório fechado.
+- **Como ler o estado do robô sem mexer:** no console da aba do Quali, `dinsQualiDocVer()` devolve a fila (`doc_fila`) e os últimos resultados (`doc_res`). Só leitura.
+- **B999:** segue no ar por baixo das publicações novas (B1005 a B1009). Listas das 16:59, 17:44 e 18:45 sem "Cancelar no banco" e sem "7 dias"; `b999_fora` = 12; 13 tarefas guardadas e 13 marcas abertas; nenhum pedido novo de cancelamento desde 16:41.
+
 ## 26/12 19:15 — chat principal (conta 2): relatório da Régua da portabilidade agora existe nas duas contas, com trava (OK da Stefany 19:02)
 
 - **Pedido:** a Stefany deu o "Sim" (19:02) para criar o relatório nesta conta e disse (19:03): "Pensei que o relatório era dos dois juntos e só mudava a conta". Ficou assim, como as bases de remarketing e as comissões: a tarefa existe nas duas contas e só uma trabalha.
