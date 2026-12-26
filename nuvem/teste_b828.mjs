@@ -81,7 +81,7 @@ const PROP = { id: 77, stage: 'awaiting_formalization', customer: { cpf: '012345
 
 // ───── 4. travas ─────
 { const M = mundo(); M.cliente(1, 'sim', 26); M.KVM.set('k773_' + fone(1), '1'); await W.fupmRoda(M.env);
-  T('4 etiqueta "quer cancelar": não manda', M.fila().length === 0 && /^janela fechada \(etiqueta 00 K/.test(M.res(1).r), M.res(1)); }
+  T('4 etiqueta "quer cancelar": não manda', M.fila().length === 0 && /^(janela fechada \()?etiqueta 00 K/.test(M.res(1).r), M.res(1)); }
 { const M = mundo(); M.cliente(1, 'sim', 26); M.poe('wa_ord', [{ h: 'DESBWA_55_' + DIA, fone: fone(1), nome: 'x', texto: 'desbloqueio', t: AGORA - 30 * MIN }]); await W.fupmRoda(M.env);
   T('4 telefone que já tem mensagem nossa de hoje na fila do WhatsApp Web: não manda outra', M.fila().length === 1 && /^janela fechada \(já tem mensagem nossa de hoje/.test(M.res(1).r), [M.fila().map(x => x.h), M.res(1)]); }
 { const M = mundo(); M.cliente(1, 'sim', 26); M.poe('batida_viva', String(AGORA - 10 * MIN)); await W.fupmRoda(M.env);

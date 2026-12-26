@@ -42,7 +42,7 @@ w = await roda({ msgs: [...BASE, nota('AGENTE NUVEM — STEFANY: RESOLVIDO (não
 w = await roda({ msgs: [SIM, nota(PN, 250), ...BASE.slice(1)] }); T('nota ANTES da última fala não segura', era(w), w.reg('zel'));
 w = await roda({ msgs: [...BASE, nota('☁️ NUVEM 10:00 — STEFANY: PENDENTE x', 180)] }); T('nota da própria nuvem não segura', era(w), w.reg('zel'));
 w = await roda({ msgs: [...BASE, nota(PN, 180)], env: { B967: '0' } }); T('B967 = 0: como era', era(w), w.reg('zel'));
-T('a nota vale 12 h', W.pend967({}, [nota(PN, 11 * 60)], Date.now()) > 0 && W.pend967({}, [nota(PN, 13 * 60)], Date.now()) === 0);
+T('a nota vale 12 h com a B971 desligada (com ela, 36 h)', W.pend967({ B971: '0' }, [nota(PN, 11 * 60)], Date.now()) > 0 && W.pend967({ B971: '0' }, [nota(PN, 13 * 60)], Date.now()) === 0);
 T('follow-up da manhã usa a mesma conferência', /F\.f === 'sim' && pend967\(env, ms, ag\)\) \{ F\.f = 'outra'/.test(src));
 // 2. nascimento no pedido
 const q = W.roboRefinLe('simular no C6, sem gravar, a renovação do contrato 90100000001 (nascimento 02/03/1970, parcela R$ 350,25, 108x)'); T('lê contrato, parcela e nascimento', q && q.nasc === '02/03/1970' && q.contrato === '90100000001' && q.parcela === 350.25, q);
