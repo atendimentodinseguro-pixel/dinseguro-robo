@@ -1,10 +1,22 @@
 # PASSAGEM DE ATENDIMENTO — CONTA 1 → CONTA 2 (26/12/2026, 10:10)
 
-> ⭐ **TROCA 26/12/2026 ~10:10 — CONTA 1 → CONTA 2 (Claude 2).** A conta 1 bateu o limite de uso (o plantão das 09:53 falhou com USAGE_LIMIT_REACHED). Comece por `regras/PASSAGEM-SEMANAL-26-12.md`: primeiros passos (AG_CONTA = 2 com o OK da Stefany; tarefas agendadas da conta 1), o que entrou de 21/12 a 26/12, pendências (B976 e B977 reservadas, próximo livre B978) e onde olhar. Este arquivo continua sendo o diário detalhado. A troca anterior (conta 2 → conta 1, 21/12) está em `regras/PASSAGEM-SEMANAL-21-12.md`. Os clientes em aberto, com nome e CPF, vão no texto que a Stefany cola no chat novo.
+> ⭐ **TROCA 26/12/2026 ~10:10 — CONTA 1 → CONTA 2 (Claude 2).** O plantão da conta 1 parou por limite de uso (09:53, USAGE_LIMIT_REACHED); o agente e as outras tarefas da conta 1 seguiam rodando às 10:20. Comece por `regras/PASSAGEM-SEMANAL-26-12.md`: primeiros passos (AG_CONTA = 2 com o OK da Stefany; tarefas agendadas da conta 1), o que entrou de 21/12 a 26/12, pendências (B977 reservada, próximo livre B979) e onde olhar. Este arquivo continua sendo o diário detalhado. A troca anterior (conta 2 → conta 1, 21/12) está em `regras/PASSAGEM-SEMANAL-21-12.md`. Os clientes em aberto, com nome e CPF, vão no texto que a Stefany cola no chat novo.
 
 Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de conta de cliente: este repositório é aberto. Os clientes em aberto, com nome e CPF, vão no texto que a Stefany cola no chat novo.
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
+
+## 26/12 10:30 — chat principal (conta 1): B976 NO AR (10:11, OK da Stefany 10:10) · este chat passa para a conta 2
+
+- **B976 publicada** (commit 7636182): "publicado: 22 trecho(s) · tamanho 2745422 → 2754804 · ar igual ao enviado: true · configurações iguais: true". A fila do WhatsApp Web não entope, não perde e não repete. Regra gravada no arquivo 10 (última seção), no índice e no manual do agente. Desligar: `B976 = 0`.
+- **Já visto com cliente real:** 8 mensagens novas a clientes saíram e a nuvem reconheceu todas: 2 às 10:14 e 6 entre 10:31 e 10:32, uma a cada 16 s. Nenhuma repetida. A fila ficou vazia.
+- **Ainda NÃO visto:** o computador cair e voltar com mensagem na fila (o caso que deu origem), a cópia reconhecida (`b976_copia`) e a mensagem de agente que não sai mais (`b976_velha`).
+- **Sobra da troca de versão:** 1 follow-up que já tinha saído às 10:05 continua na lista `wa_ord` sem o `ok`. O robô não repete o mesmo código; some sozinho em 12 h. Nada a fazer.
+- **As 7 mensagens que caíram da fila:** o aviso de pago e 1 desbloqueio saíram às 09:50 e 09:53. Os outros 4 desbloqueios foram repostos um a um, com o OK da Stefany (10:10), e saíram às 10:14, 10:31 (2) e 10:32. Falta o lembrete de assinatura, que espera o OK da Stefany.
+- **Quem está parado na conta 1:** só o plantão com Chrome (modelo Fable, sem limite; última rodada em 25/12 17:54). O agente e o engenheiro chamado pela nuvem seguem trabalhando. Detalhe na `PASSAGEM-SEMANAL-26-12.md`, seção 0.
+- **Urgente hoje:** um documento do C6 que o banco recusou de novo às 09:44, com prazo até 27/12. O robô já anexou as duas fotos boas em 25/12 19:56 e só clicou em Aprova às 09:36 (mesmos arquivos). A foto da frente está de lado e o robô não gira a foto: é a hipótese para a recusa. **Chat da auditoria (dono da aba do C6):** abrir DOC IDENTIFICACAO, tirar arquivo antigo se houver, anexar as duas com a frente em pé (passo a passo na B457) e clicar em Aprova. Número da proposta no repositório fechado, seção 3 do documento de clientes.
+- **Passagem deste chat para a conta 2:** `regras/PASSAGEM-CHAT-PRINCIPAL-26-12.md`.
+- **Próximo número livre:** B979 (B977 reservada pelo chat da auditoria: cancelamento no C6) · robô 18.00 · carregador 3.60.
 
 ## 26/12 10:03 — chat principal (conta 1): B976 PRONTA E TESTADA, NÃO publicada (espera o OK da Stefany) · as 2 trocas resolvidas
 

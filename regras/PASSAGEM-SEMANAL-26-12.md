@@ -8,19 +8,20 @@ Leia este arquivo inteiro antes de agir. O diário detalhado, com cada mudança,
 
 A semana teve 555 commits e cerca de 250 números B, da B755 à B975. Este repositório é aberto: aqui os clientes aparecem só pelo final do telefone. Os clientes em aberto, com nome e CPF, vão no texto que a Stefany cola no chat novo.
 
-**Por que trocou:** a conta 1 bateu o limite de uso em 26/12 de manhã. A rodada das 09:53 do "Plantão do engenheiro" falhou com USAGE_LIMIT_REACHED. Tudo o que roda pela conta 1 vai falhar até o limite voltar, inclusive o agente da nuvem (AG_CONTA = 1).
+**Por que trocou:** a conta 1 bateu o limite de uso em 26/12 de manhã. A rodada das 09:53 do "Plantão do engenheiro" falhou com USAGE_LIMIT_REACHED. Conferido depois: só o plantão falhou; o agente e as outras tarefas da conta 1 seguem rodando (ver a seção 0, item 1).
 
 ## 0. Primeiros passos do Claude 2, nesta ordem
 
 1. **AG_CONTA = 2.** É o mais urgente. Com o AG_CONTA em 1, o agente do Zap é chamado pela tarefa da conta 1, que está sem limite. Resultado: cliente sem resposta.
+   - **Conferido às 10:20 de 26/12 (chat principal): o atendimento NÃO está parado.** O agente da conta 1 foi chamado às 10:02 e havia 3 agentes trabalhando às 10:17. O engenheiro que a nuvem chama (sem Chrome) fez rodada às 10:02 e continua lendo as notas `ENGENHEIRO:`. Quem parou foi o **plantão com Chrome**: a última rodada dele que chegou ao banco de dados foi em 25/12, às 17:54. Ele roda no modelo Fable; no mesmo minuto em que falhou, outra tarefa da conta 1, no modelo Opus, rodou até o fim. Ao que tudo indica, o limite que acabou é só o do Fable. Então o AG_CONTA = 2 é escolha da Stefany, não urgência.
    - Peça o OK da Stefany antes, porque é uma implantação.
    - Onde: Cloudflare → Workers → dinseguro-zap → Configurações → Variáveis → `AG_CONTA` = `2` → implantar.
    - Confira pela API de configurações que os bindings continuam todos lá. Em 21/12 eram 51.
    - Confira também que a tarefa "Agente do Zap por API 3" (ou o nome atual dela) está ligada na conta 2.
 2. **Tarefas agendadas da conta 1 que precisam continuar** (lista na seção 4). Uma tarefa agendada pertence à conta que a criou. Pergunte à Stefany quais passam para a conta 2 e só depois ligue ou crie na conta 2, nunca as duas contas ao mesmo tempo. A mais importante é o **Plantão do engenheiro** (de hora em hora, 24 h).
 3. Ler o topo do `PASSAGEM-ATUAL.md`, as entradas de 26/12, e o fim do `claude/ERROS-RONDA.md` (registro do engenheiro).
-4. **Número B:** o próximo livre é a **B978**.
-   - A **B976** está reservada pelo chat principal: fila do WhatsApp Web entupida.
+4. **Número B:** o próximo livre é a **B979**.
+   - A **B976** (chat principal, fila do WhatsApp Web) e a **B978** (engenheiro) já estão no ar.
    - A **B977** está reservada pelo chat da auditoria: cancelamento no C6.
    - Esses dois chats eram da conta 1 e pararam junto com ela. Se a Stefany pedir, o Claude 2 assume os dois. As anotações estão no topo do diário.
    - Robô: a próxima versão é a 18.00. Carregador: a próxima é a 3.60.
@@ -134,7 +135,7 @@ Precisa do SIM dela ANTES:
 - B949: a mensagem que o agente pede pelo WhatsApp Web sai de verdade.
   - Vai pela fila do robô, das 8h às 21h, no máximo 1 por cliente a cada 2 h, com "SAIU às…" na conversa.
   - Rota `POST /ag/wa` para conversa encerrada.
-  - ⚠️ Hoje ela entupiu a fila (ver a B976 nas pendências).
+  - ⚠️ Em 26/12 ela entupiu a fila; consertado pela B976.
 
 **Documentos e robô do Chrome (17.89 → 17.99)**
 - Documento do C6 sem repetir arquivo (17.92).
@@ -167,12 +168,11 @@ Precisa do SIM dela ANTES:
 ## 3. Pendências, em ordem
 
 1. **AG_CONTA = 2** e **tarefas agendadas** (seção 0).
-2. **B976 — fila do WhatsApp Web entupida** (chat principal, 26/12 09:47).
-   - O robô só lê os 20 primeiros da fila. As mensagens da B949 (`AVN_AG949_`) ficavam 12 h na frente.
-   - Às 09:44 foram tirados 31 códigos já enviados. 7 mensagens caíram da fila (que guarda só 50): 1 aviso de pago, 1 assinatura e 5 desbloqueios.
-   - **Situação às 10:10: a B976 está PRONTA E TESTADA, esperando o OK da Stefany.** Passos para publicar no diário, entrada de 26/12 10:03 do chat principal.
-   - Das 7 que caíram, 2 já saíram (pago e 1 desbloqueio). Faltam 4 desbloqueios e 1 lembrete de assinatura, também esperando o OK dela.
-   - **Não mexer em `wa_ord` nem `wa949:` sem ler as entradas de 26/12.**
+2. **B976 — fila do WhatsApp Web: NO AR desde 26/12 10:11** (OK da Stefany 10:10; "ar igual ao enviado: true").
+   - A fila não entope, não perde e não repete mensagem. Regra no arquivo 10 (última seção); desligar com `B976 = 0`.
+   - Falta ver a próxima vez que o computador do atendimento cair e voltar.
+   - Já vista com cliente real: 8 mensagens saíram entre 10:14 e 10:32, sem repetir. Das 7 que tinham caído da fila, 6 já saíram. Falta 1 lembrete de assinatura, que espera o OK dela.
+   - **Não gravar a lista `wa_ord` inteira por cima:** mensagem nova entra por `waOrd976`.
 3. **B977 — cancelamento no C6** (chat da auditoria).
    - A ordem sai com o nome do contato do WhatsApp e o robô recusa: tem de usar o nome do New Corban.
    - Pedido de cancelar proposta SEM assinatura e com a conta errada não tem quem faça.
@@ -191,7 +191,7 @@ Precisa do SIM dela ANTES:
 9. `SIMULAR VALOR 10000` com proposta aberta de outro banco devolve o máximo em vez do valor pedido (trecho `F2_MAXJA`).
 10. `teste_f2.mjs` quebra no main. É antigo.
 
-## 4. Tarefas agendadas da CONTA 1 (todas paradas enquanto a conta 1 estiver sem limite)
+## 4. Tarefas agendadas da CONTA 1 (em 26/12 às 10:20 só o plantão estava falhando por limite)
 
 | Tarefa | Quando | Observação |
 |---|---|---|

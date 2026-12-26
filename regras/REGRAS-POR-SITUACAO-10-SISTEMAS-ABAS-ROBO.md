@@ -372,3 +372,12 @@ Chaves de desligar (nuvem): `ZEL_PAG=0`, `ZEL_D01CONF=0`, `ZEL_LINKNC=0`. Contad
 - O robô só diz "anexado" se a proposta saiu de DOCUMENTOS PENDENTES. Depois do Aprova o C6 passa por ANALISE CREDITO e ANALISE DOCUMENTAL e responde em 7 a 12 min: aceito = CONSULTA MARGEM, ANALISE SELFIE, ANALISE CORBAN ou AGUARDA DESBLOQ BNF; recusado = volta a DOCUMENTOS PENDENTES.
 - **ANALISE SELFIE e ANALISE DOCUMENTAL não são pendência do cliente:** é o banco analisando. Não peça foto nem selfie de novo.
 - Desligar: GM `v1798_off = 1`. Teste: `testes/teste_robo_1798.cjs`.
+
+## Fila do WhatsApp Web: não entope, não perde e não repete (B976, 26/12)
+- ⭐ [B976] (no ar desde 26/12/2026 10:11, com o "Sim" da Stefany de 10:10). Caso real: o computador do atendimento ficou parado de 03:33 a 09:25. Na volta, 7 clientes receberam a mesma mensagem duas vezes, 15 cobranças não chegavam ao robô e 7 mensagens sumiram da fila.
+- Cada mensagem entra na fila sozinha, sem passar por cima das outras. A fila guarda 200 (antes, 50).
+- O robô recebe até 8 por vez: primeiro os avisos da Stefany, depois até 4 dos agentes e o resto da mais antiga para a mais nova. Só recebe mais quando conta que as outras saíram.
+- O "saiu" de qualquer cópia vale. A nuvem só repete 25 min depois de o robô pegar a mensagem e de o computador voltar.
+- Mensagem de agente que esperou mais de 10 min é conferida antes de sair: link de proposta já assinada, etiqueta 00 K, lista de não mexer ou cliente que escreveu depois do pedido → não sai, e a conversa recebe a nota `NÃO MANDEI pelo WhatsApp Web…` com o motivo.
+- **Para quem mexe no código:** mensagem nova entra por `waOrd976`/`waGrava976`. Não ler a lista `wa_ord` inteira e gravar por cima: era isso que apagava mensagem dos outros.
+- Nenhum texto novo ao cliente. Desligar: `B976 = 0`. Ajustes: `B976_TETO` (200) e `B976_VEZ` (8). Contadores: `b976_dado` (entregues ao robô), `b976_copia`, `b976_velha`, `b976_perdeu`. Teste: `nuvem/teste_b976.mjs`.

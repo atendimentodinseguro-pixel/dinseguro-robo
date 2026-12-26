@@ -35,7 +35,7 @@ Ordem dela, que vale desde o começo: **"Continue o trabalho da nuvem da Dinsegu
 | 25/12 22:21 | "O extrato é prioridade… a simulação deve ser refeita… e mandar o link novo" | **B947**: o extrato manda na troca, chegue antes ou depois do link | em parte: 4 extratos conferidos (3 sem mudança, 1 segurado por nota do agente). Nenhuma troca refeita ainda; falta ver o robô cancelando a antiga no C6 |
 | 26/12 09:12 | (OK dela) | **B956**: a FACTA avisa que a anuência já foi feita e a nuvem para de pedir | sim (8 propostas em 26/12) |
 | 26/12 09:14 | (OK dela) | **B968**: o extrato que o cliente já mandou vale 7 dias para a taxa da troca; outro PDF depois dele não apaga | sim (4 vezes; numa delas a troca saiu na tabela Normal pela taxa real) |
-| 26/12 | Fila do WhatsApp Web entupida na volta do computador | **B976**: ver a seção 4 | ver a seção 4 |
+| 26/12 10:11 | (OK dela, 10:10) Fila do WhatsApp Web entupida na volta do computador: 7 clientes com mensagem repetida, 15 cobranças presas, 7 perdidas | **B976**: cada mensagem entra sozinha, a fila guarda 200, o robô recebe até 8 por vez e nada se repete | em parte: 8 mensagens novas saíram, uma a cada 16 s, sem repetir. Falta ver o computador cair e voltar |
 
 Conferências feitas, sem mudança na nuvem:
 - **Tabela da FACTA e do Quali (26/12):** a nuvem escolhe a tabela de maior comissão que o banco oferece e cadastra sozinha a que falta. A FACTA só entra na troca quando C6 e Quali não pegam o contrato (regra dela de 16/12, `PORT_FACTA_SO_SOBRA`).
@@ -55,8 +55,8 @@ Conferências feitas, sem mudança na nuvem:
 
 ## 4. Pendências deste chat, em ordem
 
-1. **B976 — a fila do WhatsApp Web não entope, não perde e não repete.** <!--B976-->Pronta e testada, esperando o OK da Stefany (pedido às 10:03 de 26/12). Os passos para publicar estão no diário, entrada de 26/12 10:03. São três testes que vão junto: `teste_b976`, `teste_b949_com_b976` e `teste_b568_com_b976` (os dois últimos entram por cima dos antigos).
-2. **4 cobranças de desbloqueio que caíram da fila em 26/12.** Repor só com o OK dela: para cada proposta, apagar no D1 a marca do dia `anuwa_<id>_2026-12-26_d` e baixar 1 em `desbwr_<id>`; o radar confere no banco e põe de novo na fila em até 15 min. Depois de 26/12 não precisa: o radar cobra sozinho no dia seguinte. Caiu também 1 lembrete de assinatura, o último da régua: para sair, apagar `ult10` e pôr `dia` = ontem em `nass_<id>`. Os números estão no repositório fechado.
+1. **B976 (fila do WhatsApp Web): NO AR desde 26/12 10:11.** Falta ver a próxima vez que o computador do atendimento cair e voltar: ninguém pode receber a mesma mensagem duas vezes, e nada pode ficar preso. Onde olhar: contadores `b976_copia`, `b976_velha` e `b976_perdeu` (tabela `cnt`), a fila `wa_ord` (item sem `ok` = ainda não saiu; `wa_dado` = hora em que o robô pegou) e a tabela `lt`. Nunca gravar a lista `wa_ord` inteira por cima: usar `waOrd976`.
+2. **Mensagens que caíram da fila em 26/12.** Das 7, 6 já saíram (os 4 desbloqueios que faltavam, com o OK da Stefany, entre 10:14 e 10:32). Falta 1: um lembrete de assinatura, o último da régua daquele cliente, que não volta sozinho. Só com o OK da Stefany: apagar `ult10` e pôr `dia` = ontem em `nass_<id>` (número no repositório fechado).
 3. **Olhar os primeiros casos:** contadores `b944_ext`, `b947_fila`, `b947_refaz`, `b947_ok`, `b947_volta`, `b968_usa`, `b968_naopede`, `b956_fim`. O que falta provar é o robô cancelando a troca antiga no C6.
 4. **A partir de 29/12, comparar o saldo que volta da CIP com a taxa de cada fonte:** a nuvem guarda em `med944:<contrato>` (kv do D1). Serve para a Stefany decidir o que fazer com a troca sem extrato.
 5. **Decisões para levar a ela, uma de cada vez:**
@@ -68,8 +68,10 @@ Conferências feitas, sem mudança na nuvem:
    - trocas em Flex 4 ou 5 ainda sem assinatura que cabem em tabela melhor.
 6. **Achados que não foram consertados:**
    - margem: um PDF que não é extrato, mandado depois, esconde o extrato dentro das 36 h (`f2ExtratoVe`);
+   - o robô anexa a foto do documento como ela veio: foto de lado vai de lado para o C6. É a hipótese para um caso recusado 4 vezes com RG legível (26/12). Quem cuida da tela do C6 é o chat da auditoria;
    - B691 pede o extrato ao cliente até de noite, quando o agente ordena a troca;
    - o radar do desbloqueio não respeita o RETORNO COMBINADO;
+   - o radar do desbloqueio e da anuência (`anuWaVarre`) marca o dia do cliente na hora, mas só grava a fila no fim da volta, que leva uns 2 min. Se a volta for cortada no meio, a mensagem some e a marca fica. Não foi visto acontecer; com o `waOrd976` dá para gravar uma por uma;
    - portabilidade e refin da mesma troca podem mandar duas mensagens de desbloqueio no mesmo dia;
    - a régua lê só as 10 mensagens mais novas da conversa;
    - "BANCO ORIGINAL" (hoje PicPay) falta em `RPT_BCO`;
