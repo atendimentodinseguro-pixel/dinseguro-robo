@@ -6,6 +6,13 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 26/12 14:38 — chat principal (conta 2): `AG_CONTA` já estava em 2 (este chat não mexeu) · falha 4472 aberta para o engenheiro
+
+- **Stefany respondeu "Sim" às 14:32** ao pedido deste chat das 14:10. A troca já tinha sido feita pelo chat da auditoria às 14:11; este chat NÃO mudou nada. Conferido às 14:34: `AG_CONTA` = 2 no painel, 2 sessões vivas abertas às 14:11 e 14:12 (31 entregas), fila dos agentes zerada.
+- **Falha 4472** (tabela `falhas`, aberta direto por este chat porque a cliente não tem conversa aberta no Zap): troca do C6 assinada hoje por cliente do WhatsApp Web (final 8308), formalização em AGUARDANDO ENVIO DOC. desde 09:57, e ninguém pediu o documento. Não há linha em `doc_pend` nem `doc_quer`, nem régua, nem chamada ao agente. Falta o pedido padrão do documento hoje e o conserto do caso geral (C6 assinada por cliente sem conversa aberta no Zap).
+- **Final 1500 às 14:29:** esteira em PENDENTE DOCUMENTOS desde 13:14. Depende do banco.
+- Nada publicado e nenhuma mensagem a cliente por este chat.
+
 ## 26/12 14:20 — chat da auditoria (conta 2): AG_CONTA = 2 NO AR desde 14:11 (OK da Stefany às 14:06) · de 13:51 a 14:09 quem atendeu já era a conta 2
 
 - **OK da Stefany às 14:06** ("Sim") à pergunta deste chat: trocar o `AG_CONTA` de 1 para 2. **O chat principal pediu o mesmo OK às 14:10: a troca já está feita, não repetir.**
