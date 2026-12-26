@@ -6,6 +6,18 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 **Passagem semanal (Stefany 09/12 21:03):** as contas se revezam por causa do limite de tokens. Quem entrega reescreve ESTE arquivo, faz commit + push e dá à Stefany o texto de abertura do chat novo. Quem recebe continua fazendo TUDO igual, sem mudar nada do que funciona.
 
+## 26/12 16:45 — chat principal (conta 2): lembrete de assinatura reposto (final 1162; OK da Stefany 16:06) · final 8308 chegou ao desbloqueio · final 1500 sem resposta da cliente
+
+- **Lembrete de quem não assinou, final 1162 (WhatsApp Web):** era a última das 7 mensagens que caíram da fila entupida da manhã (B976) e o item 5 da passagem. Com o OK da Stefany (16:06), às 16:12 acertei só o registro dela no D1, um cliente só, lendo antes e depois.
+- **O conserto escrito na passagem não bastava** (tirar `ult10` e voltar o `dia` do registro `nass_<id>`): o radar ainda parava em duas travas. (1) a chave do dia `nassf_<fone>_<dia>`, que é a regra de 1 lembrete por telefone por dia; (2) a regra das 20 horas sobre o `t` do registro, que tinha ficado com a hora de hoje sem a mensagem ter chegado. Por isso também apaguei a chave do dia dela e pus em `t` a hora da última entrega de verdade (a linha `wa|` de ontem em `lt`). UPDATE com `WHERE v = valor lido` (1 mudança) e DELETE só da chave dela (1). **Quem for repor outro lembrete do radar: são esses 4 pontos.**
+- **Conferido depois:** o radar passou às 16:38 e a mensagem saiu **1 vez** pela fila do WhatsApp Web (item do dia com `ok`, 1 linha `wa|` nova em `lt`, texto padrão do 2º lembrete). O registro voltou sozinho a `dia` = hoje, `ult10` = 1, `nWa` = 2. A proposta irmã do mesmo telefone não foi mexida (já estava nos 3 lembretes). Hoje é o 10º e último dia dela na régua.
+- **Para o engenheiro (achado, sem falha aberta):** quando o radar marca o dia (`dia`, `t`, `ult10`, `nassf_`) e a mensagem cai da fila antes de sair, o lembrete se perde sem aviso e, sendo o 10º dia, não volta. NÃO consertado.
+- **Final 8308 (C6):** mandou o documento, o robô anexou às 15:34, o C6 concluiu a análise e foi para "aguarda desbloqueio do benefício" (15:49). Ela abriu conversa no Zap, fez o pedido no Meu INSS (16:28) e o INSS concluiu (SMS das 16:31). O agente pediu ao robô conferir o C6 e marcou retorno para 18:15. A falha 4472 (C6 assinada por cliente sem conversa aberta no Zap: ninguém pede o documento) segue aberta para o conserto geral.
+- **Final 1500 (C6, prazo do banco 27/12):** a cliente não escreve desde 12:48. O agente mandou o link do C6 às 14:48 e 1 lembrete às 15:31; retorno dele às 17:30. Esteira lida às 16:38: ainda DOCUMENTOS PENDENTES, último movimento 13:14. O agente pôs na lista da Stefany a ligação para a cliente e a cobrança ao C6. **NÃO visto:** se o link do C6 aceita o documento com o tipo cheio (45 arquivos).
+- **Agente (conta 2):** às 16:40, 2 sessões vivas e fila zerada.
+- Nada publicado por este chat. Nenhuma mensagem escrita por este chat a cliente (o lembrete é o texto padrão do radar). Clientes: `PASSAGEM-CHAT-PRINCIPAL-CLIENTES-26-12.md`, seção 2, no repositório fechado.
+- **Próximo número livre: B1003** (o mesmo da entrada do engenheiro das 16:14; a B999 foi enviada para publicar pelo chat da auditoria às 16:41, e a conferência dela é dele).
+
 ## 26/12 16:14 — engenheiro da nuvem: B1002 NO AR (16:10)
 
 - Retorno marcado e mensagem na fila do WhatsApp Web não viram mais falha por causa de uma palavra do texto do agente. Desligar: `B1002 = 0`. NÃO vista com caso real. Detalhe e pendências em `claude/ERROS-RONDA.md`.
