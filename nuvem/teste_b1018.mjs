@@ -1,0 +1,41 @@
+// Teste da B1018: despedida do cliente com RETORNO COMBINADO marcado não é "cliente sem resposta" (falha 4551).
+// uso: TZ=UTC node --no-warnings nuvem/teste_b1018.mjs   (WORKER=outra cópia). Roda a varredura REAL, com banco, relógio e internet de mentira. Dados inventados.
+import { DatabaseSync } from 'node:sqlite'; import fs from 'node:fs';
+const MIN = 60000, H = 60 * MIN, BR = (d, h, m = 0) => Date.UTC(2026, 11, d, h + 3, m); let AGORA = BR(21, 15);
+const DataReal = Date; class DataFixa extends DataReal { constructor(...a) { if (a.length) super(...a); else super(AGORA); } static now() { return AGORA; } } globalThis.Date = DataFixa;
+const SRC = fs.readFileSync(process.env.WORKER || new URL('./worker.js', import.meta.url).pathname, 'utf8'); const ARQ = '/tmp/worker_b1018_teste_' + process.pid + '.mjs';
+fs.writeFileSync(ARQ, SRC.replace('export default {', 'const WORKER953 = {') + '\nexport { WORKER953, saud953, figu953, agSemNada, zelUm, semRespVarre, zap936, agRelogio, MARCA };\n'); const W = await import(ARQ); fs.unlinkSync(ARQ);
+let ok = 0, er = 0; const T = (n, c, i) => { if (c) ok++; else { er++; console.log('ERRO:', n, i === undefined ? '' : JSON.stringify(i).slice(0, 900)); } };
+const db = new DatabaseSync(':memory:'); db.exec('CREATE TABLE kv (k TEXT PRIMARY KEY, v TEXT, exp INTEGER); CREATE TABLE f2 (fone TEXT PRIMARY KEY, st TEXT, t INTEGER, v TEXT); CREATE TABLE ag (fone TEXT PRIMARY KEY, t INTEGER, conv TEXT, visto INTEGER, livre INTEGER); CREATE TABLE zj (fone TEXT PRIMARY KEY, chat TEXT, tCli INTEGER, st TEXT, t INTEGER, v TEXT); CREATE TABLE zel (fone TEXT PRIMARY KEY, sid TEXT, t INTEGER, chk INTEGER, v TEXT); CREATE TABLE cnt (d TEXT, k TEXT, n INTEGER, PRIMARY KEY (d, k)); CREATE TABLE falhas (id INTEGER PRIMARY KEY AUTOINCREMENT, t INTEGER, cat TEXT, linha TEXT, visto INTEGER DEFAULT 0); CREATE TABLE env (fone TEXT, dia TEXT, h TEXT, t INTEGER, PRIMARY KEY (fone, dia, h)); CREATE TABLE clt (fone TEXT PRIMARY KEY, st TEXT, t INTEGER, v TEXT); CREATE TABLE etq (fone TEXT PRIMARY KEY, v TEXT, t INTEGER)');
+const F = '5511970000953', CV = 'd'.repeat(24), I01 = '6a43bfc737dcd38f1bb54e56';
+const SAUD = 'Olá! Bem-vindo de volta 😊 Fico feliz que você voltou a falar com a gente. Seu atendimento é importante pra nós da Dinseguro e eu vou te orientar do jeito mais simples e seguro possível.';
+const ACK = 'Boa noite! Tudo bem? 😊 Aqui é da *Dinseguro*.\n\nRecebi sua mensagem e já estou vendo aqui pra você, só um instante 🙏' + W.MARCA; const PERG = 'Olá! Posso ter mais informações sobre isso?';
+let N = 0; const m = (autor, t, x, type) => ({ _id: 'm' + (++N), autor, createdAt: new DataReal(t).toISOString(), mensagem: { type: type || 'text', mensagem: x } });
+function mundo(o = {}) { AGORA = o.t || BR(21, 15); for (const t of db.prepare("SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%'").all()) db.exec('DELETE FROM "' + t.name + '"'); const KVM = new Map(), S = { ped: [], cham: [], ms: o.ms || [] };
+  const env = Object.assign({ ZR_API_KEY: 'k', NC_TOKEN: 'n', ZAP_NUVEM: '1', ZEL: '1', AG_URL: 'https://api.anthropic.com/v1/claude_code/routines/trig_teste953/fire', AG_TOKEN: 't'.repeat(24), KV: { async get(k) { return KVM.has(k) ? KVM.get(k) : null; }, async put(k, v) { KVM.set(k, String(v)); }, async delete(k) { KVM.delete(k); }, async list() { return { keys: [] }; } }, DB: { prepare(sql) { let a = []; const q = { bind(...x) { a = x; return q; }, async first() { try { return db.prepare(sql).get(...a) ?? null; } catch (e) { return null; } }, async all() { try { return { results: db.prepare(sql).all(...a) }; } catch (e) { return { results: [] }; } }, async run() { try { const r = db.prepare(sql).run(...a); return { meta: { changes: Number(r.changes) } }; } catch (e) { return { meta: { changes: 0 } }; } } }; return q; }, async batch(L) { for (const x of L) await x.run(); return []; } } }, o.env || {});
+  const conv = { _id: CV, chatId: F, sessionId: 'sid1', isFechado: false, etiquetas: o.sem === 0 ? [] : [I01], createdAt: new DataReal(AGORA - 20 * H).toISOString(), pushName: 'Teste' };
+  globalThis.fetch = async (url, op) => { const u = String(url), me = String((op && op.method) || 'GET'), R = (j, s = 200) => new Response(JSON.stringify(j), { status: s, headers: { 'content-type': 'application/json' } }); S.ped.push(me + ' ' + u.replace(/^https:\/\/[^/]+/, '').slice(0, 90)); let b = {}; try { b = JSON.parse((op && op.body) || '{}'); } catch (e) {} if (/api\.anthropic\.com/.test(u)) { S.cham.push(String(b.text || '')); return R({ ok: true }); } if (/\/messages/.test(u) && me === 'GET') return R({ messages: S.ms }); if (/chatId\//.test(u)) return R({ conversation: conv, conversations: [conv] }); return R({}); };
+  const cnt = k => Number((db.prepare('SELECT SUM(n) AS n FROM cnt WHERE k = ?').get(k) || {}).n || 0); const zel = async S0 => { db.prepare('INSERT OR REPLACE INTO zel (fone, sid, t, chk, v) VALUES (?,?,?,?,?)').run(F, 'sid1', AGORA - H, 0, JSON.stringify(S0 || {})); await W.zelUm(env, { fone: F, sid: 'sid1', v: JSON.stringify(S0 || {}) }); };
+  return { env, S, KVM, cnt, zel, fechou: () => S.ped.some(u => /conversa\/encerrar/.test(u)), reg: k => { try { return JSON.parse(KVM.get('log:' + k) || '[]').join('\n'); } catch (e) { return ''; } } }; }
+const T0 = BR(26, 21, 52), NOTA = '🧑‍💻 AGENTE NUVEM 21:55 — PERGUNTOU O NOME. NÃO fechar.\nRETORNO COMBINADO: 27/12 às 10h — refazer a troca', NOSSA = 'Está tudo anotado aqui na sua conversa, então amanhã às *10h* a gente continua de onde parou 🤝';
+const caso = async (o = {}) => { const ms = [m('usuario', T0 - MIN, 'Pode me falar seu nome?'), m(o.autor || 'atendente', T0, o.nossa || NOSSA)]; if (o.nota !== '') ms.push(m('comentario', o.tNota || T0 + 3000, o.nota || NOTA)); for (const x of o.cli || ['Combinado.']) ms.push(m('usuario', T0 + 30000, x, o.tipo));
+  const M = mundo({ t: o.t || T0 + 12 * MIN, ms, env: o.env }); db.exec('CREATE TABLE IF NOT EXISTS semresp (conv TEXT PRIMARY KEY, fone TEXT, nome TEXT, t INTEGER, chamado INTEGER)'); db.exec('DELETE FROM semresp'); db.prepare('INSERT INTO semresp VALUES (?,?,?,?,0)').run(CV, F, 'Teste', T0); await W.semRespVarre(M.env);
+  return { n: M.S.cham.length, fila: db.prepare('SELECT * FROM semresp').all().length, c: M.cnt('b1018_pula'), ped: M.S.ped, reg: M.reg('fire') }; };
+let r = await caso(); T('caso real: não chama, sai da lista e conta', r.n === 0 && r.fila === 0 && r.c === 1, r); T('caso real: nada escrito no Zap (sem etiqueta)', !r.ped.some(u => /^(POST|PUT|PATCH)/.test(u)), r.ped);
+r = await caso({ cli: ['Ok', 'Boa noite 🙏'] }); T('ok + boa noite: não chama', r.c === 1 && r.n === 0, r);
+const chama = async (n, o) => { const x = await caso(o); T(n, x.c === 0 && x.n === 1, x); };
+await chama('pergunta do cliente: chama', { cli: ['Combinado. E quanto fica a parcela?'] });
+await chama('uma despedida e um pedido: chama', { cli: ['Ok', 'quero cancelar'] });
+await chama('sem nota do agente: chama', { nota: '', cli: ['Quero saber', 'Ok'] });
+await chama('áudio: chama', { tipo: 'audio' });
+const passa = async (n, o) => { const x = await caso(o); T(n, x.c === 0, x); };
+await passa('sem nota: a regra não vale', { nota: '' });
+await passa('nota sem retorno: a regra não vale', { nota: '🧑‍💻 AGENTE NUVEM 21:55 — tudo certo' });
+await passa('retorno já passou: a regra não vale', { nota: NOTA.replace('27/12 às 10h', '26/12 às 22h'), t: BR(26, 22, 10) });
+await passa('nota antiga, de antes da nossa mensagem: a regra não vale', { tNota: T0 - 5000 });
+await passa('a nossa tinha pergunta: a regra não vale', { nossa: 'Posso seguir com a troca de R$ 1.000,00?' });
+await passa('a nossa pedia resposta: a regra não vale', { nossa: 'Se quiser seguir, é só me responder SIM por aqui.' });
+await passa('a nossa era da nuvem: a regra não vale', { nossa: NOSSA + W.MARCA });
+await passa('a nossa era do bot: a regra não vale', { autor: 'bot' });
+await passa('desligada', { env: { B1018: '0' } });
+console.log('B1018: ' + ok + ' certos · ' + er + ' errados'); process.exit(er ? 1 : 0);

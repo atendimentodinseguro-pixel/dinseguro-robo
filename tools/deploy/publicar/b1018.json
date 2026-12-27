@@ -1,0 +1,10 @@
+[
+ [
+  "async function semRespVarre(env) {\n",
+  "/* B1018 (engenheiro 26/12, falha 4551, final 7471): \"Combinado.\" depois da nossa despedida, com o RETORNO COMBINADO já marcado pelo agente, virou \"sem resposta há 11 min\" (etiqueta 00 E + agente chamado à toa). Não conta como sem resposta quando: tudo o que o cliente escreveu depois da nossa última mensagem é só despedida/ok; ela é do atendente, sem pergunta e sem pedir resposta; há nota do agente depois dela; e o retorno ainda não chegou (a B959 chama na hora marcada). Leitura falhou = como antes. B1018 = 0 desliga; contador b1018_pula */\nasync function tchau1018(env, fone, todas, ag) { try { if (String(env.B1018 || '1') === '0') return false; const T = m => Date.parse(m && m.createdAt) || 0, tp = m => String((m.mensagem || {}).type || 'text').toLowerCase(), tx = m => f2TxtMsg(m).replace(/⁣/g, '').trim(); const M = (todas || []).filter(m => m && !m.isRemoved && m.autor !== 'system').sort((a, b) => T(a) - T(b)); const C = M.filter(m => m.autor !== 'comentario'); let i = C.length - 1; while (i >= 0 && C[i].autor === 'usuario') i--; const n = C[i], novas = C.slice(i + 1); if (!n || !novas.length || n.autor === 'bot' || tp(n) !== 'text' || f2TxtMsg(n).includes(MARCA) || /\\?|\\brespond|\\bconfirm|\\b(?:me|nos) (?:diz|diga|fala|fale|avis|mand|envi)|\\bSIM\\b/i.test(tx(n))) return false; if (!novas.every(m => tp(m) === 'text' && AG_TCHAU.test(tx(m)))) return false; const N = M.filter(m => m.autor === 'comentario' && T(m) > T(n) && /AGENTE NUVEM/.test(tx(m))); return N.length > 0 && (await ret987(env, fone, N, ag)) > ag; } catch (e) { return false; } }\nasync function semRespVarre(env) {\n"
+ ],
+ [
+  "      await env.DB.prepare('UPDATE semresp SET chamado = ?2 WHERE conv = ?1').bind(r.conv, ag).run();\n",
+  "      if (await tchau1018(env, r.fone, g.j.messages, ag)) { await env.DB.prepare('DELETE FROM semresp WHERE conv = ?1').bind(r.conv).run(); try { await cntMais(env, 'b1018_pula'); } catch (e) {} continue; }   /* B1018 */\n      await env.DB.prepare('UPDATE semresp SET chamado = ?2 WHERE conv = ?1').bind(r.conv, ag).run();\n"
+ ]
+]
