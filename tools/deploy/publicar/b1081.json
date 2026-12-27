@@ -1,0 +1,14 @@
+[
+ [
+  "async function evoUm(env, id) { ENV892 = env;",
+  "/* B1081 (engenheiro 27/12, falha 4734, final 4717): o C6 consulta o INSS no meio da análise e grava o relatório 'Proposta Aprovada com Benefício Bloqueado… Tipo de bloqueio: 1'; a proposta ainda estava em ANALISE SELFIE. A nuvem abriu o desbloqueio (agente + etiqueta 00 B) antes da aprovação e, 6 min depois, quando veio o AVERBE JA de verdade, não chamou ninguém: a fase já estava gravada. Agora, no C6, o relatório da consulta não é fase enquanto o status é ANALISE e não há passo mais novo; a fase gravada cedo demais é solta. AVERBE JA e AG DESBLOQ BNF seguem como antes. B1081 = 0 desliga; contador b1081_analise */\nconst CONS1081 = /^\\s*PROPOSTA\\s+APROVADA\\s+COM\\s+BENEF|TIPO\\s+(?:DE\\s+)?BLOQUEIO\\s*:/i, ANAL1081 = /^\\s*(?:AND\\s*·\\s*)?AN[AÁ]LISE\\b/i, PASSO1081 = /^\\s*APROVAD[OA]\\s*$|AVERB|DESBLOQ/i;\nfunction analise1081(env, d, R, top, fase) { try { if (String((env && env.B1081) || '1') === '0' || fase !== 'desbloqueio' || !top || !CONS1081.test(String(top.tx || ''))) return null; if (!/c6/i.test(String((((d || {}).proposal || {}).bank || {}).name || '')) || !ANAL1081.test(String(((d || {}).bank_reference || {}).bank_status_description || ''))) return null; const a = R.filter(r => ANAL1081.test(String(r.tx || ''))).sort((x, y) => (+y.t || 0) - (+x.t || 0))[0]; if (!a) return null; return R.some(r => (+r.t || 0) > (+a.t || 0) && !CONS1081.test(String(r.tx || '')) && PASSO1081.test(c6Tres844(r.tx))) ? null : a; } catch (e) { return null; } }\nasync function evoUm(env, id) { ENV892 = env;"
+ ],
+ [
+  "const f0892 = semMarg654(env, top.tx) ? null : (",
+  "const an1081 = analise1081(env, d, R, top, (evoFase757(env, top.tx, d) || [])[0]); if (an1081) top = an1081;   /* B1081: vale o passo da análise */ const f0892 = semMarg654(env, top.tx) ? null : ("
+ ],
+ [
+  "let fAnt717 = ant ? ant.split('|')[0] : '';",
+  "let fAnt717 = ant ? ant.split('|')[0] : ''; if (an1081) { if (fAnt717 === 'desbloqueio') fAnt717 = 'outra'; if (ant !== 'outra|' + top.t) { try { await cntMais(env, 'b1081_analise'); await log(env, 'f2', 'EVOLUÇÃO ' + String(br.proposal_number || id) + ': o C6 consultou o INSS (benefício bloqueado), mas a proposta ainda está em ' + String(br.bank_status_description).slice(0, 30) + ' → o desbloqueio espera a aprovação (B1081)'); } catch (e) {} } }   /* B1081 */"
+ ]
+]

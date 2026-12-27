@@ -1,0 +1,10 @@
+[
+ [
+  "if (soFechada) return ''; const g = await zrGet(env, '/api/v2/conversations/' + c._id + '/messages'); const nos = Math.max(",
+  "if (soFechada) return ''; const g = await zrGet(env, '/api/v2/conversations/' + c._id + '/messages'); if (resp1082(env, x, (g && g.j && g.j.messages) || [])) { try { await cntMais(env, 'b1082_desist'); } catch (e) {} return 'já respondemos'; }   /* B1082 */ const nos = Math.max("
+ ],
+ [
+  "async function zap936(env, x, soFechada) {",
+  "/* B1082 (engenheiro 27/12, falha 4737, final 3346): a régua da port lê a fala minutos depois; a resposta do agente (13:26) já tinha saído quando a tarefa 'falou de oferta ou desistência' nasceu (13:36), e a saída da lista só contava resposta DEPOIS da tarefa → a tarefa voltou ao agente 20 min e 3 h depois, à toa. Agora, nesta tarefa, vale resposta nossa depois da FALA do cliente. Fala não achada na conversa = como era. B1082 = 0 desliga; contador b1082_desist */\nfunction resp1082(env, x, ms) { try { if (String((env && env.B1082) || '1') === '0' || !x || x.org !== 'desist') return false; const q = sa936(um936(x.det).replace(/^\"|\"$/g, '')).slice(0, 140).trim(); if (q.length < 4) return false; const T = m => Date.parse(m && m.createdAt) || 0, L = ms.filter(m => m && !m.isRemoved), u = Math.max(0, ...L.filter(m => m.autor === 'usuario' && sa936(um936(f2TxtMsg(m))).startsWith(q)).map(T)); return u > 0 && L.some(m => !['usuario', 'comentario', 'system'].includes(m.autor) && T(m) > u && !saud953(env, m)); } catch (e) { return false; } }\nasync function zap936(env, x, soFechada) {"
+ ]
+]
