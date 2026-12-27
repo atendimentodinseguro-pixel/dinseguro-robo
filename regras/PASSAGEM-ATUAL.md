@@ -8,12 +8,15 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 ⚠️ **A 1ª linha deste arquivo decide qual conta faz o relatório da Régua da portabilidade** (tarefa agendada nas duas contas desde 26/12/2026). Ela precisa dizer sempre a troca certa, no formato `CONTA X → CONTA Y`: a conta da semana é a que vem depois da seta. Quem faz a passagem semanal atualiza essa linha.
 
-## 27/12 09:35 — chat do relatório de quem assinou (conta 2): B1037 RESERVADA — a etiqueta SAIR não tem mais efeito no atendimento
+## 27/12 09:35 — chat do relatório de quem assinou (conta 2): B1037 NO AR — a etiqueta SAIR não tem mais efeito no atendimento
 
 - **Ordem da Stefany 27/12 09:14:** "A etiqueta de sair não tem mais efeito no atendimento pode mandar a mensagem e padronizar". Troca a regra de 25/12 14:18.
 - **Muda (chave B1037 = 0 volta como era):** quem tem a etiqueta SAIR recebe link (WhatsApp Web e troca refeita no Quali), lembrete de quem não assinou e resposta; o zelador não fecha por causa dela; no funil, quem tem link sem assinar vai para "Link enviado" e não "Desistiu".
 - **Fica como está:** quem responde "sair", "pare", "não quero receber mensagens" como ÚLTIMA mensagem continua sem resposta e sem link (SAIR_CALA); os disparos não mudam; a etiqueta não é tirada de ninguém.
-- Regras corrigidas: ESSENCIAIS, 05, 06, 09, 10, índice, RESPOSTA-RAPIDA e `nuvem/agente-zap-so-conectores.md`. **Próximo número livre: B1038.**
+- Regras corrigidas: ESSENCIAIS, 05, 06, 09, 10, índice, RESPOSTA-RAPIDA e `nuvem/agente-zap-so-conectores.md`. O próximo número livre está no registro do engenheiro.
+- **Publicada pelo GitHub às 09:26** (Action publicar-nuvem com sucesso). `teste_b1037` 29 · 0, pega os defeitos plantados; bateria de 394 arquivos com as mesmas falhas antigas e a mesma saída. **Ainda não vista com cliente de verdade.** Conferir o contador `b1037_segue`.
+- **O radar do desbloqueio (B669) nunca olhou a etiqueta SAIR:** eu tinha dito à Stefany que ela seguraria a cobrança; estava errado.
+- **Caso de origem (C6 assinada em 27/12, falta o desbloqueio, janela do Zap fechada desde 23/12):** a cobrança só pode ir pelo WhatsApp Web do robô. Não consegui conferir se saiu: o Chrome do atendimento está sem ligação com a conta 2 desde antes das 08:53.
 
 ## 27/12 08:05 — chat da auditoria (conta 2): computador voltou → as 8 abas do robô reabertas · três defeitos que a Stefany viu na fila (falhas 4565 a 4567)
 
