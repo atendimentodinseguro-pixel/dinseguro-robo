@@ -1,0 +1,10 @@
+[
+ [
+  "&& (String(env.B1004 || '1') === '0' || !/[a-zà-ú]{3}/i.test(z.m) ||",
+  "&& !ver1084(env, z.m) && (String(env.B1004 || '1') === '0' || !/[a-zà-ú]{3}/i.test(z.m) ||"
+ ],
+ [
+  "async function ret959Le(env, fone, conv, ms, ag) {",
+  "/* B1084 (engenheiro 27/12, caso de saúde, final 9344): com um LIGAR da Stefany na mesma nota, 'RETORNO COMBINADO: 27/12 às 16:40 — ver se a cliente ligou no 192' era lido como a ligação da Stefany e se perdia calado. Retorno que começa com ver/conferir/saber/perguntar é conferência do próprio agente: vale. B1084 = 0 desliga */\nconst ver1084 = (env, m) => String((env && env.B1084) || '1') !== '0' && String((env && env.B1004) || '1') !== '0' && /^[\\s.;:·—–()-]*(?:ver|conferir|saber|perguntar)\\s+[a-zà-ú]/i.test(String(m || ''));\nasync function ret959Le(env, fone, conv, ms, ag) {"
+ ]
+]

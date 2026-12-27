@@ -1,0 +1,6 @@
+[
+ [
+  "if (!q9 && String(env.RFF_SEMENVIO || '1') !== '0' &&",
+  "if (!q9 && !R.fase && String(env.B1085 || '1') !== '0' && NT9.some(x => x.t > (+R.cria || 0) && /AGENTE NUVEM/.test(x.tx) && /n[ãa]o est[áa] aprovad|n[ãa]o falar em [^\\n.]{0,40}desbloqueio|\\bsegue[m]? em \\W{0,2}an[áa]lise/i.test(x.tx))) q9 = 'o agente conferiu: o banco ainda não aprovou, não é hora de desbloqueio/anuência';   /* B1085 (engenheiro 27/12, falhas 4745 e 4746, finais 6069 e 4242): régua ligada sem fase pelo ASSINOU, com o banco ainda analisando e o agente acompanhando, virava falha em 3 h. Só muda o registro. B1085 = 0 desliga */ if (!q9 && String(env.RFF_SEMENVIO || '1') !== '0' &&"
+ ]
+]
