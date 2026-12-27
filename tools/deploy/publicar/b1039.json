@@ -1,0 +1,14 @@
+[
+ [
+  "&& x.tx.trim().length > 3).map(x => x.tx.trim()); if (pq.length) { await f2Chama(env, P, 'ACEITOU E PERGUNTOU",
+  "&& x.tx.trim().length > 3 && !anun1039(env, x.tx)).map(x => x.tx.trim()); if (pq.length) { await f2Chama(env, P, 'ACEITOU E PERGUNTOU"
+ ],
+ [
+  "async function fora980(env, fone, ms, ag, S) { const x = await semAcomp980(env, fone, ms, ag);",
+  "/* B1039 (engenheiro 27/12, falha 4596, final 7389): a frase pronta de quem toca no anúncio ('Olá! Posso ter mais informações sobre isso?'), de 5 min antes do aceite, virou 'ACEITOU E PERGUNTOU' e chamou o agente à toa. Só a frase pronta inteira sai da conta; pergunta escrita pelo cliente segue valendo. B1039 = 0 desliga */\nconst anun1039 = (env, tx) => String((env && env.B1039) || '1') !== '0' && (/^\\s*ol[áa]\\s*[!,.]?\\s*posso (?:ter|obter|receber) mais informa[çc][õo]es sobre (?:isso|isto)\\s*[?!.]*\\s*$/i.test(String(tx || '')) || F2_ANUNCIO.test(String(tx || '').trim()));\n/* B1040 (engenheiro 27/12, falha 4595, final 9035; mesma queixa da 4375, final 2064): o ACOMPANHAMENTO DO DIA chamava o agente todo dia para quem só tem a pré-proposta do aumento, já assinada, esperando o INSS atualizar o salário. Não chama quando: a nuvem anotou a assinatura do aumento, todo link nosso é do aumento e de antes dela, o cliente não escreveu depois, o card está em 'Assinou' e o New Corban não mostra outra proposta viva do CPF. Sem CPF, erro na consulta ou qualquer dúvida = como era. B1040 = 0 desliga; contador b980_acomp */\nasync function semAcomp1040(env, fone, ms, ag, S, st) { try { if (String((env && env.B1040) || '1') === '0' || st !== ZEL_ST.assinou) return ''; const T = m => Date.parse(m && m.createdAt) || 0, L = (ms || []).filter(m => m && !m.isRemoved), no = L.filter(m => m.autor === 'comentario'); if (!aumAss1030(env, no, L.filter(m => !['usuario', 'system', 'comentario'].includes(m.autor)))) return ''; const a = Math.max(0, ...no.filter(m => /^\\s*☁️ NUVEM[^\\n]*ASSINOU a pr[ée]-proposta do aumento/.test(f2TxtMsg(m))).map(T)); if (L.some(m => m.autor === 'usuario' && T(m) > a)) return ''; const MOT = 'só tem o aumento assinado, esperando o INSS (B1040)'; if (S.a1040 === zelDia(ag)) return MOT; let P = null; for (const f of [fone, String(fone).length === 13 ? String(fone).slice(0, 4) + String(fone).slice(5) : fone]) { P = await f2Pega(env, f); if (P && P.cpf) break; } if (!P || !P.cpf) return ''; const o = await ncLinkAberto(env, P.cpf); if (!o || o.erro || o.assinada || o.link || o.n !== 0) return ''; S.a1040 = zelDia(ag); return MOT; } catch (e) { return ''; } }\nasync function fora980(env, fone, ms, ag, S, st) { const x = await semAcomp980(env, fone, ms, ag) || await semAcomp1040(env, fone, ms, ag, S, st);"
+ ],
+ [
+  "!(await fora980(env, r.fone, ms, ag, S))) acao = 'acomp';",
+  "!(await fora980(env, r.fone, ms, ag, S, st))) acao = 'acomp';"
+ ]
+]
