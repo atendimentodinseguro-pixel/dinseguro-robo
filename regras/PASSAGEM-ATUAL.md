@@ -8,6 +8,11 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 ⚠️ **A 1ª linha deste arquivo decide qual conta faz o relatório da Régua da portabilidade** (tarefa agendada nas duas contas desde 26/12/2026). Ela precisa dizer sempre a troca certa, no formato `CONTA X → CONTA Y`: a conta da semana é a que vem depois da seta. Quem faz a passagem semanal atualiza essa linha.
 
+## 27/12 11:00 — chat da auditoria (conta 2): B1046 RESERVADA (regra nova da Stefany: Compra de R$ 1 na simulação de R$ 10 mil ou mais, qualquer campanha) · em preparo por este chat
+
+- **Regra (Stefany 27/12, 10:49 e 10:56):** "simulações que são acima de 10 mil… reconhecer compra sem valor, então o valor de R$1 simbólico… para ensinar mais a plataforma, os mais rentáveis, que chegou pelo menos a mandar dados" e "não precisa limitar por campanha não… se chegar uma simulação dessa aí, nesse valor, em qualquer campanha, sendo cliente de INSS, a gente já faz aí o disparo do evento na meta… Fica como mais um tipo de evento… você pode publicar então."
+- Este chat prepara e publica a B1046 (um trecho, chave `B1046 = 0`, teste, "ar igual ao enviado: true"). **Não mexer em `capiNovo` / `capiEnvia` até sair o registro da publicação. Próximo número livre: B1047.**
+
 ## 27/12 10:06 — chat da auditoria (conta 2): regra nova da Stefany B1044 (conversa nova só com despedida + saudação do bot → a nuvem fecha sozinha) · computador voltou 09:53 · ⚠️ WhatsApp Web no QR code desde 09:58 · caso da final 2766 fechado
 
 - **Regra B1044 (só texto, nada publicado por este chat):** a Stefany respondeu "Ok" às 09:54 à pergunta "Posso salvar como regra, para o engenheiro publicar na nuvem, que a conversa nova em que o cliente só respondeu "Ok" ou "obrigado" ao nosso aviso, e só o bot falou, é fechada sozinha e sem mensagem?". Salva nos arquivos 03, 09 e 14 das regras e no índice; resposta ao engenheiro em `claude/ERROS-RONDA.md` e recado no D1 (`falhas`). A publicação na nuvem é do engenheiro (falha 4566). **Próximo número livre: B1045.**
