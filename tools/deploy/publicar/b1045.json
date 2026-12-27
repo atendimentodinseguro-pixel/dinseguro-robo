@@ -1,0 +1,22 @@
+[
+ [
+  "async function semAcomp980(env, fone, ms, ag) {",
+  "/* B1045 (engenheiro 27/12): (a) falha 4615, final 7397: a cliente recusou, o agente ENCERROU e ela respondeu só 'Ok'; esse 'Ok' anulava a B917 e o toque da simulação saiu no dia seguinte. Agora agradecimento ou 'ok' depois do encerramento por recusa não conta como fala nova, se não saiu oferta nossa com valor depois da recusa. (b) falha 4616, final 2766: o toque saiu para quem já tinha recebido o retorno por idade (até os 76 anos); agora não sai, nem do zelador nem do follow-up da manhã, enquanto não houver oferta nossa com valor depois. (c) falha 4614, final 7158: 'ENGENHEIRO: o ACOMPANHAMENTO DO DIA … tirar dele', em nota do agente, vale como '⛔ tirar do ACOMPANHAMENTO DO DIA'. Erro de leitura = como era. B1045 = 0 desliga; contadores b917_toque e b1045_idade */\nconst b1045On = env => String((env && env.B1045) || '1') !== '0';\nconst nossa1045 = m => !!m && !m.isRemoved && !['usuario', 'system', 'comentario'].includes(m.autor), t1045 = m => Date.parse(m && m.createdAt) || 0;\nfunction fala1045(env, ms, tU) { try { if (!b1045On(env)) return tU; const u = Math.max(0, ...(ms || []).filter(m => m && !m.isRemoved && m.autor === 'usuario' && !cortesia(f2TxtMsg(m))).map(t1045)); return u > 0 && u < tU && !(ms || []).some(m => nossa1045(m) && t1045(m) > u && oferta928(f2TxtMsg(m))) ? u : tU; } catch (e) { return tU; } }   /* última fala do cliente que não é só cortesia, sem oferta nossa com valor depois dela; na dúvida, a hora de sempre */\nconst encF1045 = (env, fone, conv, ms, tU) => { const u = fala1045(env, ms, tU); return u < tU ? encLk(env, fone, conv, u) : null; };   /* follow-up da manhã: só quando a última fala é cortesia; o resto segue na ENC_LINK */\nfunction idade1045(env, ms) { try { if (!b1045On(env)) return 0; const N = (ms || []).filter(nossa1045), a = Math.max(0, ...N.filter(idade1029).map(t1045)); return a && !N.some(m => t1045(m) > a && oferta928(f2TxtMsg(m))) ? a : 0; } catch (e) { return 0; } }\nasync function semAcomp980(env, fone, ms, ag) {"
+ ],
+ [
+  "/⛔[^\\n]*\\btirar do ACOMPANHAMENTO DO DIA/i.test(tx)) return 'pela nota",
+  "/⛔[^\\n]*\\btirar do ACOMPANHAMENTO DO DIA/i.test(tx) || (b1045On(env) && /^\\s*ENGENHEIRO:[^\\n]*\\bACOMPANHAMENTO DO DIA\\b[^\\n]*\\btirar (?:dele|desta lista|est[ea] cliente|el[ea])\\b/im.test(tx))) return 'pela nota"
+ ],
+ [
+  "const e917 = await encLk(env, r.fone, String(c._id), tU);",
+  "const e917 = await encLk(env, r.fone, String(c._id), fala1045(env, ms, tU));   /* B1045 */"
+ ],
+ [
+  "      if (acao === 'toque') { const n979 = notaT979(env, ms, ag); if (n979) {",
+  "      if (acao === 'toque') { const i1045 = idade1045(env, ms); if (i1045) { delete S.prox; if (+S.i1045 !== i1045) { S.i1045 = i1045; try { await log(env, 'zel', r.fone.slice(-4) + ' toque da simulação NÃO sai: já recebeu o retorno por idade às ' + hm2(i1045) + ' (B1045)'); await cntMais(env, 'b1045_idade'); } catch (e) {} } await grava(ag); return; } }   /* B1045 */\n      if (acao === 'toque') { const n979 = notaT979(env, ms, ag); if (n979) {"
+ ],
+ [
+  "if (['sim', 'outra'].includes(F.f)) { const n979 = notaT979(env, ms, ag); if (n979) { F.f = 'encerrada';",
+  "if (['sim', 'outra'].includes(F.f) && idade1045(env, ms)) { F.f = 'encerrada'; try { await cntMais(env, 'b1045_idade'); } catch (e) {} await log(env, 'zel', fone.slice(-4) + ' FOLLOW-UP DA MANHÃ: não sai, já recebeu o retorno por idade (B1045)'); }   if (['sim', 'outra'].includes(F.f) && await encF1045(env, fone, P9.conv, ms, F.tU)) { F.f = 'encerrada'; await log(env, 'zel', fone.slice(-4) + ' FOLLOW-UP DA MANHÃ: não sai, caso encerrado por recusa e o cliente só agradeceu depois (B1045)'); }   /* B1045 */ if (['sim', 'outra'].includes(F.f)) { const n979 = notaT979(env, ms, ag); if (n979) { F.f = 'encerrada';"
+ ]
+]
