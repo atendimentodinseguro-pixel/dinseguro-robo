@@ -1,0 +1,18 @@
+[
+ [
+  "async function ofertaToquesFila(env) {",
+  "/* B1028 (engenheiro 27/12, falha 4573, final 5350): a FACTA baixou a renovação de R$ 312,64 para R$ 0,00 (contrato em atraso) e o lembrete dos links cobrou a assinatura com o valor velho. O lembrete já relê a proposta no New Corban, mas só via se foi assinada. Agora, na RENOVAÇÃO, valor liberado menor que o do link tira esse link do lembrete e chama o agente 1 vez para dizer o certo; os outros links seguem. Sem valor no New Corban = como era. B1028 = 0 desliga; contador b1028_valor */\nconst baixou1028 = (env, x, va) => { if (String((env && env.B1028) || '1') === '0' || !/^Renova/.test(String(x.nome || '')) || !(+x.valor > 0)) return null; const L = (x.props || []).map(p => va[p]); if (!L.length || L.some(v => v === undefined)) return null; const soma = L.reduce((a, b) => a + b, 0); return soma < +x.valor - 1 ? soma : null; };\nasync function ofertaToquesFila(env) {"
+ ],
+ [
+  "let st = null; try { const cN = g.cpf.replace(/^0+/, '');",
+  "let st = null; const va1028 = {}; try { const cN = g.cpf.replace(/^0+/, '');"
+ ],
+ [
+  "if (pn) st[pn] = String(a.stage || ''); } } } catch (e) {} if (!st) continue;\n    const vistos = new Set(); const falta = g.itens.filter(",
+  "if (pn) { st[pn] = String(a.stage || ''); const vN = (a.proposal || {}).released_amount ?? a.released_amount; if (vN !== null && vN !== undefined && vN !== '' && Number.isFinite(+vN)) va1028[pn] = +vN; } } } } catch (e) {} if (!st) continue;\n    const vistos = new Set(); let falta = g.itens.filter("
+ ],
+ [
+  "    if (!falta.length) { await fim('assinou todos os links'); continue; }\n",
+  "    if (!falta.length) { await fim('assinou todos os links'); continue; }\n    { const B = falta.map(x => ({ x, v: baixou1028(env, x, va1028) })).filter(z => z.v !== null); if (B.length) { falta = falta.filter(x => !B.some(z => z.x === x)); if (!S.v1028) { S.v1028 = ag; await grava(); try { await cntMais(env, 'b1028_valor'); } catch (e) {} const b = B[0]; await chamaClaude(env, ag, g.fone, P.nm || P.nome || '', P.conv, 'VALOR DA RENOVAÇÃO MUDOU DEPOIS DO LINK (B1028): o cliente recebeu o link com R$ ' + brl2(+b.x.valor) + ', mas a proposta nº ' + b.x.props.join(' e ') + ' está com R$ ' + brl2(b.v) + ' no New Corban. Veja o motivo nas observações da proposta (quase sempre parcela em atraso). A nuvem não vai mais lembrar esse link. Diga o valor certo ao cliente, em mensagem curta' + (b.v > 0 ? ', antes de ele assinar' : ', e que ele desconsidere aquele link') + '. Nunca cancele a proposta.', '', 'Zap Responder'); await log(env, 'f2', g.fone.slice(-4) + ' B1028: a renovação ' + b.x.props.join('/') + ' baixou de R$ ' + brl2(+b.x.valor) + ' para R$ ' + brl2(b.v) + ' → link fora do lembrete, agente chamado'); } if (!falta.length) { await fim('a renovação mudou de valor (B1028)'); continue; } } }   /* B1028 */\n"
+ ]
+]
