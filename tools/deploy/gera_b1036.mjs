@@ -1,0 +1,9 @@
+// gera a B1036: aplica o trecho em nuvem/worker.js e salva tools/deploy/publicar/b1036.json · uso: node tools/deploy/gera_b1036.mjs
+import fs from 'node:fs';
+const W = new URL('../../nuvem/worker.js', import.meta.url).pathname; let s = fs.readFileSync(W, 'utf8'); const H = [];
+const t = (v, n) => { const k = s.split(v).length - 1; if (k !== 1) throw new Error('trecho aparece ' + k + ' vez(es): ' + v.slice(0, 80)); s = s.replace(v, () => n); H.push([v, n]); };
+t("if (temOp) { if (!ag9 && !(+J.tDig > 0 && tE > +J.tDig)) return 0; await ext947Grava(env, base);", String.raw`if (temOp) { if (!ag9 && !(+J.tDig > 0 && tE > +J.tDig)) return 0;
+    /* B1036 (engenheiro 27/12, falha 4590, final 6570): a cada extrato novo de cliente com a troca JÁ ASSINADA, a nota dizia que a nuvem ia refazer a conta e podia cancelar a antiga; a conferência depois barrava, mas o agente se assustava e avisava de novo. Agora a assinatura é lida antes: todas assinadas → nada entra na fila e nenhuma nota sai. Não leu, ou falta alguma → como antes. B1036 = 0 desliga; contador b1036_ass */
+    if (!ag9 && String(env.B1036 || '1') !== '0') { const O6 = J.ops.filter(opOk947), S6 = await ext947Sit(env, cpf, [...new Set([].concat(...O6.map(x => x.propostas)).map(String))]).catch(() => null); if (S6 && O6.every(x => { const q = x.propostas.map(n => S6[String(n)]); return q.includes('ass') && !q.includes('morta'); })) { base.st = 'fim'; base.r = 'ass'; base.m = 'a troca já estava assinada quando o extrato chegou'; base.tF = ag; await ext947Grava(env, base); try { await cntMais(env, 'b1036_ass'); } catch (e) {} await log(env, 'f2', base.fone.slice(-4) + ' B1036: extrato novo com a troca já assinada → nada a refazer, sem nota'); return 0; } }
+    await ext947Grava(env, base);`);
+fs.writeFileSync(W, s); fs.writeFileSync(new URL('./publicar/b1036.json', import.meta.url).pathname, JSON.stringify(H, null, 1)); console.log(H.length + ' trechos');
