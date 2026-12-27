@@ -4,9 +4,9 @@ const AQUI = path.dirname(fileURLToPath(import.meta.url)), SRC = process.env.W8S
 const corpo = t.slice(0, i).replace("new URL('./worker.js', import.meta.url).pathname", 'process.env.W8SRC').replaceAll('/tmp/worker_b898_teste.mjs', '/tmp/worker_b1073_' + process.pid + '.mjs') + `
 const MG = 'CONSULTA MARGEM', DB = 'AGUARDA DESBLOQ BNF', Q = AGORA;
 const vai = async (passos, env) => { AGORA = Q; const p = prop(1002, passos[0]); const S = mundo({ env, props: [prop(1001, 'AGUARDA REFIN'), p], msgs: [m('usuario', Q - 2 * H, 'ok'), m('atendente', Q - H, 'certo')] }); S.poe('rpt:1001', regua({ st: { 1001: 'AGUARDA REFIN', 1002: passos[0] } })); const n = []; for (const [ds, h] of passos.slice(1)) { p.bank_reference.bank_status_description = ds; const R = S.R(); R.prox = 0; R.stT = 0; S.poe('rpt:1001', R); const a = S.agente(); await S.roda(Q + h * H); n.push(S.agente() - a); } return { n: n.join(), S }; };
-let r = await vai([MG, [DB, 0], [MG, 1], [DB, 2], [MG, 3], [DB, 4]]); T('caso real: vai e volta no mesmo dia → 1 chamada por sentido', r.n === '1,1,0,0,0' && r.S.cnt('b1073_volta') === 3, r.n);
+let r = await vai([MG, [DB, 0], [MG, 1], [DB, 2], [MG, 3], [DB, 4]], { B1092: '0' }); T('caso real: vai e volta no mesmo dia → 1 chamada por sentido', r.n === '1,1,0,0,0' && r.S.cnt('b1073_volta') === 3, r.n);
 r = await vai([MG, [DB, 0], [MG, 1], [DB, 2]], { B1073: '0' }); T('desligada: chamava toda vez', r.n === '1,1,1', r.n);
-r = await vai([MG, [DB, 0], [MG, 1], [DB, 73]]); T('depois de 3 dias chama de novo', r.n === '1,1,1', r.n);
+r = await vai([MG, [DB, 0], [MG, 1], [DB, 73]], { B1092: '0' }); T('depois de 3 dias chama de novo', r.n === '1,1,1', r.n);
 r = await vai([MG, [DB, 0], ['AVERBE JA', 1], [DB, 2], ['PENDENTE DOCUMENTOS', 3]]); T('outro status chama sempre', r.n === '1,1,1,1', r.n);
 console.log('teste_b1073: ' + ok + ' certos · ' + er + ' errados'); process.exit(er ? 1 : 0);
 `;
