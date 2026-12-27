@@ -8,6 +8,17 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 ⚠️ **A 1ª linha deste arquivo decide qual conta faz o relatório da Régua da portabilidade** (tarefa agendada nas duas contas desde 26/12/2026). Ela precisa dizer sempre a troca certa, no formato `CONTA X → CONTA Y`: a conta da semana é a que vem depois da seta. Quem faz a passagem semanal atualiza essa linha.
 
+## 27/12 09:45 — chat principal (conta 2): conferência das 9h25 · final 1500 enviou o RG pelo link do C6 (09:09) · nenhum Chrome do atendimento ligado de novo
+
+- **Final 1500 (C6, hoje é o último dia do prazo do banco):** a cliente enviou o RG pelo link do C6 às 09:09 (na tela dela o pedido "Enviar agora" sumiu). O banco ainda não registrou: New Corban às 09:42 segue em DOCUMENTOS PENDENTES, sem observação nova. Falta abrir a proposta no C6 Autorizador, ver se o RG entrou e clicar em Aprova se a tela pedir: o agente pôs isso na lista da Stefany e pediu ao engenheiro (09:16). A nota do agente continua proibindo anexar (B933), de propósito: a nuvem tentou tratar a foto da tela da cliente como documento e a trava segurou. **NÃO visto:** se o C6 aceitou o envio com os 45 arquivos no tipo.
+- **Computador do atendimento:** nenhum Chrome ligado na conta 2 às 09:25, 09:32 e 09:40; o agente anotou a esteira do C6 sem leitura desde 08:21. Sem ele este chat não lê o D1. **Não conferido hoje:** a fila do WhatsApp Web depois da volta das 07:29, a esteira do C6 e a B1005 com caso real. Aviso mandado à Stefany pelo celular às 09:35.
+- **Final 8308 (C6):** saiu da análise Corban em 26/12 por volta das 19:30 e está em "aguarda saldo da portabilidade". Retorno do agente: 28/12 10h.
+- **Final 1162:** não assinou; a régua dela acabou em 26/12.
+- **Dois pontos do relatório da Régua de hoje, vistos com cliente real:**
+  - Troca do C6 com saldo de volta desde 22/12, parada em "ajustar refin" (final 2672): não é pendência nossa. O saldo voltou R$ 180,58 acima do digitado e com 1 parcela a menos; o troco caiu de R$ 249,49 para R$ 86,00; a cliente recusou e pede o cancelamento desde 22/12. Pela regra de 26/12 (B999) ninguém cancela. O relatório só lê o New Corban, não sabe da recusa e por isso a põe em "agir". Parte nossa: o saldo digitado em 14/12 era estimativa (antes da regra da taxa real do extrato, de 25/12), e em 25/12 saiu um follow-up automático para ela mesmo com a etiqueta que segura (o agente já pediu ao engenheiro).
+  - Troca do C6 recusada pela Núclea 17 vezes em 24/12, crítica ECTC0225 (final 7743), com o refin reprovado. A causa (qual dado da evidência não bateu) NÃO foi vista: depende da tela do C6. A cliente disse em 26/12 que entrou dinheiro diferente na conta; foi pedido o extrato da conta e ela mandou só um link que não abre. O aumento foi recusado pelo Quali em 26/12.
+- Nada publicado, nada mudado no D1, nenhuma mensagem a cliente por este chat. Próximo número livre: o do registro do engenheiro (09:22: B1039).
+
 ## 27/12 09:35 — chat do relatório de quem assinou (conta 2): B1037 NO AR — a etiqueta SAIR não tem mais efeito no atendimento
 
 - **Ordem da Stefany 27/12 09:14:** "A etiqueta de sair não tem mais efeito no atendimento pode mandar a mensagem e padronizar". Troca a regra de 25/12 14:18.
