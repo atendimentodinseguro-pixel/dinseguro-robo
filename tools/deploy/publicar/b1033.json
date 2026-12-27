@@ -1,0 +1,22 @@
+[
+ [
+  "async function f2Resposta(env, P, txt, io) {",
+  "/* B1033 (engenheiro 27/12, falha 4583, final 2581): o cliente respondeu '4 - TUDO JUNTO' (2 trocas + aumento) e só o aumento foi feito. A digitação do aumento, que espera o banco, vinha ANTES do aviso das partes e do pedido das trocas; se a chamada acaba no meio, as trocas se perdem sem registro. Agora o aumento é reservado (estado 'dig', com o alarme de 15 min que já existe) e digitado por último, depois das trocas e da renovação já registradas. Combo no Quali não muda. B1033 = 0 desliga; contador b1033_ordem */ async function aumDepois1033(env, P, L) { if (!L.length) return; L.length = 0; try { const A = await aumLe(env, P.fone); if (A && A.st === 'dig' && !A.proposta) { await cntMais(env, 'b1033_ordem'); await aumAceita(env, A); } } catch (e) { await f2Log(env, P, 'oferta: erro no aumento ' + String((e && e.message) || e).slice(0, 80)); } }\nasync function f2Resposta(env, P, txt, io) {"
+ ],
+ [
+  "if (au9.length && typeof aumAceita === 'function') { try { const A9 = await aumLe(env, P.fone);",
+  "const dep1033 = []; if (au9.length && typeof aumAceita === 'function') { try { const A9 = await aumLe(env, P.fone);"
+ ],
+ [
+  "'escolheu o aumento na oferta completa → digita'); await aumAceita(env, A9); }",
+  "'escolheu o aumento na oferta completa → digita'); if (String(env.B1033 || '1') !== '0' && (pt9.length || rf9.length || rfFa9.length)) { A9.st = 'dig'; A9.tAce = Date.now(); A9.prox = Date.now() + 15 * 60000; await aumPoe(env, A9); dep1033.push(1); } /* B1033 */ else await aumAceita(env, A9); }"
+ ],
+ [
+  "      if (temM9) { r = 'aceite'; ofR9 =",
+  "      if (temM9) await aumDepois1033(env, P, dep1033);   /* B1033 */\n      if (temM9) { r = 'aceite'; ofR9 ="
+ ],
+ [
+  "if (!(await f2Troca(env, P, P.st, 'ofer'))) return false; P.st = 'ofer'; P.cliT = Date.now(); await f2Poe(env, P); if (!pt9.length) await io.manda(f2MsgAceite(P.nm), 'F2: oferta — aceitou o refin'); return true; }",
+  "if (!(await f2Troca(env, P, P.st, 'ofer'))) { await aumDepois1033(env, P, dep1033); return false; } P.st = 'ofer'; P.cliT = Date.now(); await f2Poe(env, P); if (!pt9.length) await io.manda(f2MsgAceite(P.nm), 'F2: oferta — aceitou o refin'); await aumDepois1033(env, P, dep1033); return true; }"
+ ]
+]
