@@ -1,0 +1,46 @@
+[
+ [
+  "      else if (prometeu9 && (janela || promJ9) && desdeNos >= ((AG_AUTO.test(ultNos)",
+  "      else if (prometeu9 && !so22n1059(env, ultNos) && (janela || promJ9) && desdeNos >= ((AG_AUTO.test(ultNos)"
+ ],
+ [
+  "const b867On = env =>",
+  "/* B1059 (engenheiro 27/12, falha 4675, final 8929): a /22N (aviso de pago) traz a opção do cliente \"2️⃣ Vou verificar em até 2 horas e aviso\"; o zelador lia esse \"vou verificar\" como promessa NOSSA não cumprida e chamava o agente. Agora a /22N sozinha não chama; o resto fica igual (a conversa continua sem toque e sem fechar por isso). Outra promessa escrita na mesma mensagem vale como antes. B1059 = 0 desliga */\nconst so22n1059 = (env, tx) => { try { if (String((env && env.B1059) || '1') === '0') return false; const s = String(tx || ''); if (!/o valor ser[áa] enviado para a sua conta em at[ée] 48 horas [úu]teis/i.test(s)) return false; const r = s.replace(/vou verificar em at[ée] 2 horas e aviso/ig, ''); return r !== s && !/vou (conferir|verificar|checar|olhar|confirmar|te (mandar|enviar))|j[áa] te |te (mando|envio) |j[áa] estou |em instantes|em poucos minutos|daqui a pouco/i.test(r); } catch (e) { return false; } };\nconst b867On = env =>"
+ ],
+ [
+  "async function portSemOferta(env, job) { try { if (typeof aumDepoisPoe === 'function' && !(job && job.fora991)) await aumDepoisPoe(env, job.foneP || job.fone, 'a troca não teve oferta no banco'); } catch (e) {}",
+  "/* B1060 (engenheiro 27/12, falha 4682, final 6069): os contratos pedidos eram do 2º benefício, fora da consulta do FullConsig. O 1º chamado dizia isso (B923), mas em seguida o \"aumento depois\" chamava o agente de novo com \"nenhum banco deu oferta… avise que o banco não aprovou e encerre\" (e, tendo oferta de aumento, dizia ao cliente \"o banco não aprovou a troca\"). Nenhum banco recusou. Agora, com TODOS os contratos pedidos fora da consulta e a troca aceita, o \"aumento depois\" não entra: o agente já foi chamado com o motivo certo e pode pedir OFERTA AUMENTO. B1060 = 0 desliga; contador b1060_fora */\nconst fora1060 = (env, job) => String((env && env.B1060) || '1') !== '0' && String((env && env.B923) || '1') !== '0' && String((env && env.PORT_SEMOF_AG) || '1') !== '0' && !!(job && job.aceite && Array.isArray(job.foraFicha) && job.foraFicha.length && Array.isArray(job.so) && job.foraFicha.length === job.so.length);\nasync function portSemOferta(env, job) { try { if (fora1060(env, job)) await cntMais(env, 'b1060_fora'); else if (typeof aumDepoisPoe === 'function' && !(job && job.fora991)) await aumDepoisPoe(env, job.foneP || job.fone, 'a troca não teve oferta no banco'); } catch (e) {}"
+ ],
+ [
+  "const k9 = 'psemof_' + job.cpf; if (await kvGet1438(env, k9)) return;",
+  "const k9 = 'psemof_' + job.cpf + (fora1060(env, job) ? '_fora' : '');   /* B1060: o aviso de 'fora da consulta' não fica preso na trava de outra troca */ if (await kvGet1438(env, k9)) return;"
+ ],
+ [
+  "  const e1 = await zrApi(env, '/api/vincular_etiquetas', { chatId: String(x.fEnvio), labels_to_add: [D.et], labels_to_remove: [] }, x);\n  let e2 = k01 ?",
+  "  /* B1061 (engenheiro 27/12, falha 4678, final 9313): a nuvem consultou, mandou o sem margem de sempre e fechou, sem guardar a consulta; 5 min depois o pedido OFERTA AUMENTO do agente voltava \"não tenho este cliente na memória\". Agora guarda por 24 h, na mesma memória da B867. Só guarda; não manda nada. B1061 = 0 desliga; contador b1061_mem */\n  if (D.n30 && tr.d === 'sem_margem' && !k01 && f && !f.erro && !x.teste && String(env.B1061 || '1') !== '0' && b867On(env) && !/^bm:/.test(String(x.sid || ''))) { try { if (await mem867Poe(env, Object.assign({}, x, { b1061: 1 }), f)) await cntMais(env, 'b1061_mem'); } catch (e) {} }\n  const e1 = await zrApi(env, '/api/vincular_etiquetas', { chatId: String(x.fEnvio), labels_to_add: [D.et], labels_to_remove: [] }, x);\n  let e2 = k01 ?"
+ ],
+ [
+  "b1020: b1020 ? 1 : 0, ficha: f2FichaDe(env, f)",
+  "b1020: b1020 ? 1 : 0, b1061: x.b1061 ? 1 : 0, ficha: f2FichaDe(env, f)"
+ ],
+ [
+  "if (M7) { P = M7; try { await cntMais(env, 'b867_mem'); } catch (e) {}",
+  "if (M7) { P = M7; if (M7.b1061) { try { const c9 = await nvConv(env, fone); if (c9 && String(c9._id) === String(conv)) P.sid = zrSidDe(c9) || P.sid; } catch (e) {} }   /* B1061: o cliente pode ter voltado por outro número nosso */ try { await cntMais(env, 'b867_mem'); } catch (e) {}"
+ ],
+ [
+  "(M7.b1020 ? 'B1020: margem não confirmada, B812' : 'sem margem pelo Multicorban')",
+  "(M7.b1020 ? 'B1020: margem não confirmada, B812' : M7.b1061 ? 'B1061: sem margem' : 'sem margem pelo Multicorban')"
+ ],
+ [
+  "(M7.b1020 ? 'a MARGEM NÃO FOI CONFIRMADA (B812)' : 'deu SEM MARGEM pelo Multicorban')",
+  "(M7.b1020 ? 'a MARGEM NÃO FOI CONFIRMADA (B812)' : M7.b1061 ? 'deu SEM MARGEM' : 'deu SEM MARGEM pelo Multicorban')"
+ ],
+ [
+  "async function aumTrata(env, fone, tx, o) { if (!aumLigado(env, fone)",
+  "/* B1062 (engenheiro 27/12, falha 4685, final 3120): com a oferta do aumento aberta, a última pergunta nossa era o toque do link do empréstimo (/132: \"1 Aceitar e receber o valor na minha conta · 2 Estou com dificuldade · 3 Cancelar\"); o \"1\" virou aceite do aumento e a proposta foi digitada. Vale também para as opções da /22N (\"1 Recebi o valor na conta\"). Número solto depois dessas mensagens vai para o agente, sem digitar e sem despedida. \"Sim\" e \"não\" escritos valem como antes; não leu a conversa = como antes. B1062 = 0 desliga; contador b1062_toque */\nasync function toque1062(env, A, tx) { try { if (String((env && env.B1062) || '1') === '0' || !/^[0-9a-f]{24}$/i.test(String(A.conv || '')) || !/^\\s*(?:op[çc][ãa]o\\s+)?(?:1|2|um|dois)(?:\\uFE0F?\\u20E3)?[\\s.!,]*$/i.test(String(tx || ''))) return '';\n  const g = await zrGet(env, '/api/v2/conversations/' + A.conv + '/messages'); if (!g || g.http !== 200 || !g.j) return ''; const T = m => Date.parse(m && m.createdAt) || 0; let q = 0, qual = '', nossa = 0;\n  for (const m of g.j.messages || []) { if (!m || m.isRemoved || ['usuario', 'system', 'comentario'].includes(m.autor) || T(m) <= (+A.tOf || 0)) continue; const x = String(f2TxtMsg(m) || ''); const k = /aceita com a sua foto pelo link/i.test(x) ? 'link' : /recebi o valor na conta/i.test(x) ? 'pago' : ''; if (k) { if (T(m) > q) { q = T(m); qual = k; } } else if (/\\?|\\bsim\\b/i.test(x)) nossa = Math.max(nossa, T(m)); }\n  return q > nossa ? qual : ''; } catch (e) { return ''; } }\nasync function aumTrata(env, fone, tx, o) { if (!aumLigado(env, fone)"
+ ],
+ [
+  "    if (await menu1048(env, A, tx)) {",
+  "    { const q1062 = await toque1062(env, A, tx); if (q1062) { const s62 = q1062 === 'link'; await aumPoe(env, A); await aumLog(env, A, 'B1062: \"' + tx.slice(0, 10) + '\" responde ' + (s62 ? 'ao toque do link do empréstimo (/132)' : 'ao aviso de pago (/22N)') + ' → não é resposta ao aumento; agente chamado'); try { await cntMais(env, 'b1062_toque'); } catch (e) {} await aumAgente(env, A, 'O cliente respondeu \"' + tx.slice(0, 10) + '\" ' + (s62 ? 'ao TOQUE DO LINK do empréstimo (1 = aceitar e receber · 2 = está com dificuldade), não à oferta do aumento. Ajude a abrir o link do EMPRÉSTIMO e concluir a selfie.' : 'às opções do AVISO DE PAGO (1 = recebi · 2 = vou verificar), não à oferta do aumento. Siga o pós-pagamento.') + ' A nuvem NÃO digitou o aumento nem se despediu. Se ele quiser o aumento também, peça para responder SIM.'); return true; } }   /* B1062 */\n    if (await menu1048(env, A, tx)) {"
+ ]
+]
