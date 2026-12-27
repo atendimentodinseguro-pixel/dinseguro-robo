@@ -1,0 +1,10 @@
+[
+ [
+  "let c0 = null; try { c0 = await nvConv(env, fone); } catch (e) {} if (String(env.B1003 || '1') !== '0' && !(P && P.sid) && !E9.sid &&",
+  "let c0 = null; try { c0 = await nvConv(env, fone); } catch (e) {} const s1078 = String(env.B1078 || '1') !== '0' && c0 && !c0.isFechado && /^[0-9a-f]{24}$/.test(String(conv || '')) && String(c0._id) === String(conv) ? zrSidDe(c0) : '';   /* B1078 (engenheiro 27/12, achada na falha 4732): o CONSULTAR CPF do agente usava o número guardado (est:) da conversa antiga; o cliente que voltou por outro número nosso receberia a resposta no número velho. Agora vale o da conversa do pedido, se é a aberta em que ele escreveu por último. B1078 = 0 desliga; contador b1078_sid */ if (String(env.B1003 || '1') !== '0' && !(P && P.sid) && !E9.sid &&"
+ ],
+ [
+  "const sid9 = (P && P.sid) || (bm95 ? String(conv) : (E9.sid || (c0 && (c0.sessionId || c0.departamento || c0.departmentId || c0.sid))));",
+  "const a1078 = (P && P.sid) || E9.sid || ''; if (s1078 && a1078 && s1078 !== String(a1078)) { try { await cntMais(env, 'b1078_sid'); } catch (e) {} } const sid9 = (a1078 && s1078) || (P && P.sid) || (bm95 ? String(conv) : (E9.sid || (c0 && (c0.sessionId || c0.departamento || c0.departmentId || c0.sid))));"
+ ]
+]
