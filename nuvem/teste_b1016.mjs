@@ -1,0 +1,27 @@
+// Teste da B1016 (notas entregues e perdidas voltam a pedido). Dados fictícios. uso: node --no-warnings nuvem/teste_b1016.mjs
+import { DatabaseSync } from 'node:sqlite'; import fs from 'node:fs';
+const src = fs.readFileSync(new URL('./worker.js', import.meta.url).pathname, 'utf8');
+let ok = 0, er = 0; const T = (n, c, i) => { if (c) ok++; else { er++; console.log('ERRO:', n, JSON.stringify(i === undefined ? '' : i).slice(0, 300)); } };
+const pedaco = (a, b) => { const i = src.indexOf(a); return i < 0 ? '' : src.slice(i, src.indexOf(b, i)); };
+const fs1 = pedaco('const NQDB = new WeakSet();', 'async function notasVarre(env)');
+const rota = pedaco("if (url.pathname === '/ag/notas')", '/* B649 */');
+const roda = new Function('req', 'url', 'env', 'json', 'return (async () => {' + fs1 + rota + '})()');
+const d = new DatabaseSync(':memory:');
+const DB = { prepare: s => { let st = null, b = []; const g = () => st || (st = d.prepare(s.replace(/\?(\d)/g, '?$1'))); const o = { bind: (...a) => { b = a; return o; }, first: async () => g().get(...b) || null, run: async () => g().run(...b), all: async () => ({ results: g().all(...b) }) }; return o; } };
+const env = { AG_CHAVE: 'chave-ficticia-de-teste', DB };
+const pede = async (corpo, e = env, chave = 'chave-ficticia-de-teste') => { const r = await roda(new Request('https://x.test/ag/notas', { method: 'POST', headers: { authorization: 'Bearer ' + chave }, body: JSON.stringify(corpo) }), new URL('https://x.test/ag/notas'), e, o => o); return r; };
+await pede({});
+const poe = (i, min) => d.prepare('INSERT INTO notaq (t, conv, fone, tx, ent) VALUES (?, ?, ?, ?, 0)').run(Date.now() - min * 60000, 'c' + i, '551199999000' + i, '☁️ NUVEM nota ' + i);
+for (let i = 1; i <= 4; i++) poe(i, 10 - i);
+const a = await pede({}); T('entrega as 4 na ordem', a.n === 4 && a.notas[0].conversationId === 'c1', a);
+T('entrega normal não repete', (await pede({})).n === 0);
+const r = await pede({ de_novo: 30 }); T('de_novo devolve as 4 iguais e na ordem', r.n === 4 && r.notas.every((x, i) => x.nota === a.notas[i].nota && x.conversationId === a.notas[i].conversationId), r);
+T('avisa para conferir antes', /NÃO estão na conversa/.test(r.como), r.como);
+T('pedir de novo não gasta', (await pede({ de_novo: 30 })).n === 4);
+poe(5, 0); T('nota ainda não entregue não entra no de_novo', (await pede({ de_novo: 30 })).n === 4);
+T('e segue na fila normal', (await pede({})).n === 1);
+d.prepare("UPDATE notaq SET ent = ? WHERE conv = 'c1'").run(Date.now() - 100 * 60000);
+T('fora da janela não volta', (await pede({ de_novo: 30 })).n === 4 && (await pede({ de_novo: 120 })).n === 5);
+poe(6, 0); const z = await pede({ de_novo: 30 }, { ...env, B1016: '0' }); T('B1016 = 0: pedido vira a entrega de antes', z.n === 1 && z.notas[0].conversationId === 'c6', z);
+const n = await pede({ de_novo: 30 }, env, 'errada'); T('sem a chave não responde', n.status === 404);
+console.log(`B1016: ${ok} ok, ${er} erro(s)`); process.exit(er ? 1 : 0);

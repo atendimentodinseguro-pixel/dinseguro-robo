@@ -1,0 +1,10 @@
+[
+ [
+  "async function notasPega(env, max) {",
+  "/* B1016 (engenheiro 26/12, falha 4545): cada nota sai uma vez só; o agente cortou a saída às 21:01 e perdeu 3 sem saber de quem. POST /ag/notas {\"de_novo\": minutos} devolve de novo, sem mudar nada na fila, as notas ENTREGUES nos últimos N minutos (1 a 240, até 30 notas). B1016 = 0 desliga */\nasync function notasDeNovo1016(env, min) { await notaDb(env); const n = Math.max(1, Math.min(240, +min || 30)); const rs = await env.DB.prepare('SELECT id, t, conv, fone, tx, ent FROM notaq WHERE ent > ?1 ORDER BY t DESC LIMIT 30').bind(Date.now() - n * 60000).all(); const hm = x => new Date(+x - 3 * 3600000).toISOString().slice(11, 16); return ((rs && rs.results) || []).reverse().map(r => ({ conversationId: String(r.conv), fone_final: String(r.fone || '').slice(-4), hora: hm(r.t), entregue: hm(r.ent), nota: String(r.tx || '') })); }\nasync function notasPega(env, max) {"
+ ],
+ [
+  "if (Array.isArray(b.feitas) && b.feitas.length) return json({ ok: 1 }); const L = await notasPega(env, b.max);",
+  "if (Array.isArray(b.feitas) && b.feitas.length) return json({ ok: 1 }); if (+b.de_novo > 0 && String(env.B1016 || '1') !== '0') { const L6 = await notasDeNovo1016(env, b.de_novo); return json({ ok: 1, n: L6.length, notas: L6, como: 'JÁ ENTREGUES antes: publique só as que NÃO estão na conversa indicada (confira antes, para não repetir)' }); } const L = await notasPega(env, b.max);"
+ ]
+]
