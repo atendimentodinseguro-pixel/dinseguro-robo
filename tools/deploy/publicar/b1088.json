@@ -1,0 +1,6 @@
+[
+ [
+  "if (b967On(env) && /(?:^|\\n)\\s*Pr[óo]ximo\\s*:[^\\n]*→\\s*$/i.test(p967[i967])) continue;   /* B967 */",
+  "if (b967On(env) && (String(env.B1088 || '1') !== '0' ? /(?:^|\\n)\\s*Pr[óo]ximo\\b[^\\n:]{0,120}:[^\\n]*→\\s*$/i : /(?:^|\\n)\\s*Pr[óo]ximo\\s*:[^\\n]*→\\s*$/i).test(p967[i967])) continue;   /* B967 · B1088 (engenheiro 27/12, falha 4751, final 6570): 'Próximo, com a consulta de amanhã cedo: liberado → ENGENHEIRO: averbação' também é passo futuro do agente, não recado. B1088 = 0 desliga */"
+ ]
+]
