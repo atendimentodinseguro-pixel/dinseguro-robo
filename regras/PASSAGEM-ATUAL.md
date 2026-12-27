@@ -13,6 +13,7 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 - **Ordem da Stefany 26/12 22:31:** "sem comissão e Não Me Perturbe só o Quali por enquanto; já deveria ter padronizado para refazer automático".
 - **Falha:** o empréstimo novo já ia sozinho para o Quali; a TROCA do C6 que caía em SEM COMISSAO só parava e chamava o agente (B973).
 - **B1019 (chave B1019 = 0 volta como era):** a troca do C6 nessa situação é refeita na hora, só no Quali, e o link novo sai sozinho. Não refaz (chama o agente, com o motivo): Quali não faz (invalidez, contrato que não compra, banco fora do ar), etiqueta SAIR, pedido com troca de outro banco junto, combo com aumento/margem, já refeita há menos de 12 h. Não cancela nada no C6.
+- **Testes:** `teste_b1019` 22 · 0 e pega 10 defeitos plantados; bateria de 376 arquivos com as mesmas falhas antigas e a mesma saída de antes. Ainda não vista com cliente de verdade.
 - **Onde está:** `tools/deploy/prontos/b1019/` (trechos, gerador, `teste_b1019.mjs` e o `teste_b973.mjs` ajustado). Falta o OK da Stefany: muda quem recebe link. **Próximo número livre: B1020.** Não publicar sem o sim dela.
 - **Regra salva agora:** `REGRAS-ESSENCIAIS-AGENTE.md` (linha do C6 sem comissão) e B186 nos arquivos 05 e 06, que ainda mandava avisar a Stefany.
 
