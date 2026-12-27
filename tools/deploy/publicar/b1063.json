@@ -1,0 +1,10 @@
+[
+ [
+  "async function f2RobDigSemPedido(env, fone, conv, tx) {",
+  "/* B1063 (engenheiro 27/12, final 3034): o agente pediu a digitação no Daycoval às 13:21; o cliente recusou às 13:36 e o agente mandou ENCERRAR às 13:37; a nuvem ainda estava consultando o CPF desse pedido e o pôs na fila de ACEITOS depois da recusa (em 10 min digitaria sozinha). Agora, antes de pôr na fila, confere a marca do ENCERRAR: feita na última hora e sem fala do cliente depois dela → não digita e devolve o motivo. Cliente que escreveu depois = como antes. B1063 = 0 desliga; contador b1063_enc */\nasync function enc1063(env, fone) { try { if (String((env && env.B1063) || '1') === '0' || !env.DB) return 0; const k = encChave(fone); if (!k) return 0; const ag = Date.now(); const r = await env.DB.prepare('SELECT v FROM kv WHERE k = ?1 AND exp > ?2').bind(k, ag).first(); const t = +((r && r.v ? JSON.parse(r.v) : {}).t) || 0; if (!t || ag - t > 3600000) return 0; const id = k.slice(4), alt = id.slice(0, 4) + id.slice(5); let c = 0; if (await zjDb(env)) { const z = await env.DB.prepare('SELECT MAX(tCli) AS t FROM zj WHERE fone = ?1 OR fone = ?2').bind(id, alt).first(); c = +(z && z.t) || 0; } return c > t ? 0 : t; } catch (e) { return 0; } }\nasync function f2RobDigSemPedido(env, fone, conv, tx) {"
+ ],
+ [
+  "P.nuvemDigita = f2ContaOk(f.conta) && P.fichaOk ? 1 : 0;\n  await f2Repassa(env, P, 'aceite', 'pedido do agente: digitar no Daycoval",
+  "P.nuvemDigita = f2ContaOk(f.conta) && P.fichaOk ? 1 : 0;\n  { const e63 = await enc1063(env, fone); if (e63) { try { await cntMais(env, 'b1063_enc'); } catch (e) {} return 'o caso foi ENCERRADO às ' + hm2(e63) + ' e o cliente não escreveu depois: não digitei no Daycoval. Se ele voltar atrás com palavras claras, repita o pedido'; } }   /* B1063 */\n  await f2Repassa(env, P, 'aceite', 'pedido do agente: digitar no Daycoval"
+ ]
+]
