@@ -5,7 +5,7 @@ let ok = 0, er = 0; const T = (n, c) => { if (c) ok++; else { er++; console.log(
 const pega = ini => { const i = src.indexOf(ini); let j = src.indexOf('\nfunction ', i + 10); const j2 = src.indexOf('\nasync function ', i + 10); if (j2 > 0 && (j < 0 || j2 < j)) j = j2; const j3 = src.indexOf('\nconst ', i + 10); if (j3 > 0 && j3 < j) j = j3; return src.slice(i, j); };
 const AUMl = src.slice(src.indexOf('const AUM = {'), src.indexOf('\n', src.indexOf('const AUM = {')));
 const PEN = src.match(/const F2_PENSAO = \[[^\]]*\];/)[0]; const INV = (src.match(/const F2_INVAL = \[[^\]]*\];/) || ['const F2_INVAL = [];'])[0];
-const f = new Function(AUMl + '\n' + PEN + '\n' + INV + '\n' + pega('function aumIR(') + '\n' + pega('function aumCalc(') + '\n; return aumCalc;')();
+const f = new Function(AUMl + '\n' + PEN + '\n' + INV + '\n' + pega('function aumIR(') + '\n' + ((src.match(/const perf1090 = [^\n]*/) || [''])[0]) + '\n' + pega('function aumCalc(') + '\n; return aumCalc;')();
 const r1 = f({ env: {}, valorBeneficio: 1621, base: 863.8, idade: 45, especie: '21' });
 T('pensão em cota (base 863,80) → parcela ~22,38', r1.ok && Math.abs(r1.parc - 22.38) < 0.05);
 const r2 = f({ env: {}, valorBeneficio: 1621, idade: 45, especie: '21' });

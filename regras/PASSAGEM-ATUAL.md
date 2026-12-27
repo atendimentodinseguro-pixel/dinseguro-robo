@@ -8,9 +8,12 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 ⚠️ **A 1ª linha deste arquivo decide qual conta faz o relatório da Régua da portabilidade** (tarefa agendada nas duas contas desde 26/12/2026). Ela precisa dizer sempre a troca certa, no formato `CONTA X → CONTA Y`: a conta da semana é a que vem depois da seta. Quem faz a passagem semanal atualiza essa linha.
 
-## 27/12 18:50 — chat dos relatórios (conta 2): B1090 RESERVADA (aumento de quem tem 72 ou 73 anos vai para a FACTA) — OK da Stefany 18:37
+## 27/12 19:10 — chat dos relatórios (conta 2): B1090 (aumento de quem tem 72 ou 73 anos vai para a FACTA) — OK da Stefany 18:37 · publicação em andamento
 
-- **Stefany 27/12 18:37: "Sim"** à pergunta "Quando o Quali recusar o aumento pela idade, posso liberar a FACTA em 96x?" (caso final 4087, 72 anos). Detalhes e resultado entram aqui quando publicar. Próximo número livre: **B1091**.
+- **Stefany 27/12 18:37: "Sim"** à pergunta "Quando o Quali recusar o aumento pela idade, posso liberar a FACTA em 96x?" (caso final 4087, 72 anos: aceitou às 18:24 e o Quali recusou na digitação, porque 108x passa dos 81 anos).
+- **Achado (D1 e New Corban, só leitura):** de 14 a 27/12 nenhuma proposta de aumento do Quali foi gravada para quem tem 72 anos ou mais (a mais velha gravada tem 71 anos e 10 meses). Na tabela `aum` há 13 clientes de 72 e 73 anos que aceitaram a oferta do Quali e ficaram sem proposta desde 16/12; 1 deles (final 9146) já foi feito à mão na FACTA, em 84x. Os outros 12, com o final 4087 entre eles, estão com a Stefany para ela decidir se chamamos de volta (é mudança em quem recebe mensagem).
+- **O que mudou:** `perf1090` — 72 anos ou mais, sem invalidez, dentro do limite de idade de sempre (73) → `aumCalc` devolve FACTA (caminho que já existia para invalidez: tabela Smart, produto 12, prazo que o banco oferece). Aceite de oferta antiga do Quali → não digita, não escreve ao cliente e chama o agente (`b1090_antiga`). `OFERTA AUMENTO` do agente passa a valer para esses clientes quando não há proposta gravada. FACTA recusou → item encerrado (B650). Nenhum texto novo ao cliente. Com 73 anos a FACTA dá 84x, não 96x.
+- **Chave `B1090 = 0`** volta como era. Contadores `b1090_facta` (digitação enviada) e `b1090_antiga`. **Teste:** `nuvem/teste_b1090.mjs` 38 · 0, 11 defeitos plantados e 11 pegos; bateria de 429 arquivos com as mesmas falhas antigas de antes (`teste_b764` adaptado, porque lia só a função da conta). **Ainda não visto com cliente real.** Próximo número livre: **B1091**.
 
 ## 27/12 13:10 — chat principal (conta 2): final 1500 — documento ACEITO pelo C6 (12:03), mas o extrato de hoje mostra o contrato da troca já levado ao C6 em 18/12 por outra operação · WhatsApp Web voltou 12:49 sem repetir
 

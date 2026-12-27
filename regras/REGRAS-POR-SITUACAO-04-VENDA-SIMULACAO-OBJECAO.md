@@ -201,6 +201,14 @@ Sem prometer dia. Follow-up só das 8h às 21h.
 
 [B508] ⛔⛔ **AUMENTO DE SALÁRIO: POR ENQUANTO SÓ QUALIBANK (Stefany 12/12 22:36):** "no caso do Facta, a gente tem que esperar sair as tabelas. Por enquanto deixa só o Qualibank… invalidez a gente por enquanto não vai fazer. E pensão abaixo de 45 anos também. O Quali ainda não faz, a gente está operando só com ele por enquanto." Na prática: (1) aumento só na Qualibank; (2) **invalidez → não faz aumento por enquanto**; (3) **pensão abaixo de 45 anos → não faz aumento por enquanto**; (4) quando a FACTA soltar as tabelas de aumento, volta a régua com a FACTA (chave AUM_FACTA = 1 na nuvem). Na simulação de teste de 12/12 22:29 a FACTA devolveu só tabelas comuns ("INSS Novo"), nenhuma com "aumento" no nome — não cadastrar.
 
+[B1090] ⭐⭐ **AUMENTO: QUAL BANCO FAZ (vale sobre a B508; Stefany 14/12 10:52 para a B520 e 27/12 18:37 "Sim" para os 72 anos):**
+- **72 ou 73 anos (aposentado por idade ou por tempo, pensão) → FACTA**, tabela Smart, no maior prazo que ela dá pela idade: 96x com 72 anos, 84x com 73. O Quali só faz 108x e recusa pela idade.
+- Invalidez com 60 anos ou mais → FACTA. Pensão abaixo de 45 anos → FACTA.
+- O resto, até 71 anos → Qualibank, 108x.
+- 74 anos ou mais, invalidez abaixo de 60 e LOAS → não faz aumento.
+- **O cliente de 72 ou 73 anos aceitou uma oferta antiga do Quali (108x):** o valor muda um pouco. O agente avisa em 1 linha que vai conferir o valor certo e escreve `PEDIDO À NUVEM: OFERTA AUMENTO`. A nuvem simula na FACTA, manda a oferta e, com o SIM, digita. Não é pendência da Stefany.
+- A FACTA recusou → não existe outro banco: avisar com honestidade e seguir com o resto da oferta.
+
 [B509] ⭐⭐ **BÔNUS DO AUMENTO PARA QUEM TEM MARGEM (Stefany 12/12 22:58 e 23:11 "Sim"):** "agregar valor também para o cliente com margem… como bônus, oferta bônus… tanto quem está em simulação, quanto quem recebeu, quanto quem quer maior valor". Três momentos, textos aprovados:
 1) **Aceitou a simulação normal** → junto do "já estou fazendo": "🎁 *E tem um bônus pra você, {Nome}:* com o aumento do salário do INSS em 2027, dá para garantir *também* mais *cerca de R$ {valor}* (parcela de R$ {parcela}), que cai entre janeiro e fevereiro. Quer garantir junto? Responde *SIM* 🤝"
 2) **Recebeu a simulação e não fechou** (2 h a 3 dias, das 8h às 21h, 1 vez): "{Nome}, sua simulação de *R$ {valor normal}* continua disponível 😊 E agora tem um *bônus*: com o aumento do salário do INSS, dá para somar mais *cerca de R$ {valor aumento}*. Quer que eu garanta os dois? Responde *SIM* 🤝" — SIM = os dois.
@@ -244,7 +252,7 @@ Valor do bônus = o da Qualibank na simulação; régua do aumento de sempre (B5
 - a resposta SIM faz a nuvem digitar e mandar o link;
 - quem tem margem não recebe os toques do sem margem, que encerram a conversa.
 
-A nuvem não faz o pedido quando o cliente está fora da régua, quando o banco não deu oferta ou quando o aumento já foi oferecido nos últimos 30 dias. Chave: AG_AUMOF.
+A nuvem não faz o pedido quando o cliente está fora da régua, quando o banco não deu oferta ou quando o aumento já foi oferecido nos últimos 30 dias (exceção B1090: cliente de 72 ou 73 anos com oferta antiga do Quali e sem proposta gravada pode receber a da FACTA). Chave: AG_AUMOF.
 
 [B748] ⭐ 30 MIN SEM RESPOSTA → LINK EM QUALQUER VALOR (Rômulo 21/12 18:54, cliente de R$ 3.164,94 ficou sem link): a regra antiga 7.67 ("abaixo de R$ 5.000 não digita sem confirmação") está REVOGADA. Simulação enviada e 30 min sem resposta (das 8h às 21h) → a nuvem digita e manda o link, seja qual for o valor. Continua valendo: cliente respondeu → agente; oferta de quem não tem margem → espera a escolha. `F2_MIN30` = piso em R$ se um dia quiserem de volta; `B748 = 0` volta aos R$ 5 mil.
 
