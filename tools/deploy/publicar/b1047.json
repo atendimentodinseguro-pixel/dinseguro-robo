@@ -1,0 +1,34 @@
+[
+ [
+  "async function f2DepoisResposta(env, P, txt, o) {",
+  "/* B1047 (engenheiro 27/12, falha 4622, final 0854): o cliente disse 'Amanhã, tô cheia de visitas', a nuvem perguntou o horário, ele respondeu '9h tá bom' e o lembrete saiu às 9h do MESMO dia. Agora o 'amanhã' da primeira fala fica guardado: o horário que vem depois é do dia seguinte ao da fala, a não ser que ele diga 'hoje'. B1047 = 0 desliga; contador b1047_amanha */\nconst dia1047 = t => Math.floor((t - 3 * 3600000) / 86400000);   /* dia de Brasília */\nfunction amanha1047(env, C, u, t) { if (String((env && env.B1047) || '1') === '0' || !C || !C.am || !C.pediu || /(?<![\\wÀ-ÿ])(hoje|agora)(?![\\wÀ-ÿ])/i.test(u)) return t; const f = dia1047(C.pediu) + 1 - dia1047(t); return f > 0 ? t + f * 86400000 : t; }\nasync function f2DepoisResposta(env, P, txt, o) {"
+ ],
+ [
+  "  const hd = f2HoraDita(u, ag);\n",
+  "  const hd = f2HoraDita(u, ag); if (esperaHora) { const t47 = amanha1047(env, C, u, hd.t); if (t47 !== hd.t) { hd.t = t47; try { await cntMais(env, 'b1047_amanha'); } catch (e) {} } }   /* B1047 */\n"
+ ],
+ [
+  "troca(); P.comb = { pediu: ag };",
+  "troca(); P.comb = { pediu: ag }; if (/amanh[ãa]/.test(u)) P.comb.am = 1;   /* B1047 */"
+ ],
+ [
+  "async function aumTrata(env, fone, tx, o) {",
+  "/* B1048 (engenheiro 27/12, falha 4643, final 4560): com a oferta do aumento aberta, a cliente perguntou quando cai; o bot do Zap respondeu 'Escolha uma opção válida!' e o '2' que ela tocou no menu virou 'não' ao aumento, com despedida. Agora número solto, quando o menu do bot do Zap veio depois da nossa última pergunta, não aceita nem recusa: o agente confirma. 'Sim', 'não' e 'quero' continuam valendo. Não leu a conversa = como antes. B1048 = 0 desliga; contador b1048_menu */\nasync function menu1048(env, A, tx) { try { if (String((env && env.B1048) || '1') === '0' || !/^[0-9a-f]{24}$/.test(String(A.conv || '')) || !/^\\s*(?:op[çc][ãa]o\\s+)?(?:1|2|um|dois)[\\s.!,]*$/i.test(tx)) return false;\n  const g = await zrGet(env, '/api/v2/conversations/' + A.conv + '/messages'); if (!g || g.http !== 200 || !g.j) return false; const T = m => Date.parse(m && m.createdAt) || 0; let menu = 0, nossa = 0;\n  for (const m of g.j.messages || []) { if (!m || m.isRemoved || ['usuario', 'system', 'comentario'].includes(m.autor) || T(m) <= (+A.tOf || 0)) continue; const x = String(f2TxtMsg(m) || ''); if (m.autor === 'bot' && !x.includes(MARCA)) { if (/escolha uma (?:das )?op[çc]/i.test(x)) menu = Math.max(menu, T(m)); } else if (/\\?|\\bsim\\b/i.test(x)) nossa = Math.max(nossa, T(m)); }\n  return menu > nossa; } catch (e) { return false; } }\nasync function aumTrata(env, fone, tx, o) {"
+ ],
+ [
+  "    { const q1035 = await outra1035(env, A, tx);",
+  "    if (await menu1048(env, A, tx)) { await aumPoe(env, A); await aumLog(env, A, 'B1048: \"' + tx.slice(0, 20) + '\" veio depois do menu do bot do Zap → não é resposta ao aumento; agente chamado'); try { await cntMais(env, 'b1048_menu'); } catch (e) {} await aumAgente(env, A, 'O cliente respondeu \"' + tx.slice(0, 20) + '\", mas a última pergunta era o MENU DO BOT do Zap (\"Escolha uma opção\"), não a oferta. A nuvem NÃO tomou como aceite nem como recusa: não digitou e não se despediu. Leia o que ele escreveu antes, responda isso e, se ele quiser o aumento, peça para responder SIM. O bot pode ter encerrado a conversa.'); return true; }   /* B1048 */\n    { const q1035 = await outra1035(env, A, tx);"
+ ],
+ [
+  "if (novas.length && novas.every(m => tp(m) === 'text' && AG_ACK.test(tx(m))) && !/\\?/.test(tx(uN)))",
+  "if (novas.length && novas.every(m => (tp(m) === 'text' && AG_ACK.test(tx(m))) || (String(env.B1049 || '1') !== '0' && figu953(env, m) && !/foto|document|extrato|print|arquivo|\\bpdf\\b|\\bRG\\b|\\bCNH\\b/i.test(tx(uN)))) && !/\\?/.test(tx(uN)))   /* B1049 (engenheiro 27/12, falha 4624, final 9146): figurinha depois de mensagem nossa sem pergunta e sem pedido de arquivo é só agradecimento, não chama o agente. B1049 = 0 desliga */\n "
+ ],
+ [
+  "async function trocaConta802(env, P, fone, conta, origem) {",
+  "/* B1050 (engenheiro 27/12, falhas 4627 e 4630, final 8004): com troca E aumento abertos, a conta pedida já era a da troca, a B824 devolvia 'é a MESMA' e parava ali; o aumento, que estava com a conta errada, nunca era olhado. Agora, nesse caso, a nuvem lê no New Corban a conta da proposta do aumento: diferente → segue a AJ_CONTA de sempre (só sem assinar; a antiga vence sozinha, nada é cancelado); igual ou sem leitura → como antes. B1050 = 0 desliga; contador b1050_aum */\nasync function aum1050(env, P, fone, conta, cmd) { try { if (String((env && env.B1050) || '1') === '0') return 0; const A = await aumLe(env, fone); if (!A || A.st !== 'link' || !A.proposta || A.combo || !A.cpf || so2(A.cpf).padStart(11, '0') !== so2(P && P.cpf).padStart(11, '0')) return 0;\n  const r = await ncReq2(env, 'GET', '/proposals?search=' + so2(A.cpf).replace(/^0+/, '') + '&search_type=cpf&per_page=50'); const x = ((r && r.data) || []).find(y => String(((y || {}).bank_reference || {}).proposal_number || '') === String(A.proposta)); const pg = x && x.payment; if (!pg || pg.account == null || pg.bank_code == null || contaIgual824(conta, pg)) return 0;\n  try { await cntMais(env, 'b1050_aum'); } catch (e) {} await log(env, 'f2', String(fone).slice(-4) + ' B1050: a troca já está com a conta certa, mas o aumento nº ' + A.proposta + ' não → conferindo o aumento'); return await ajConta(env, P, fone, conta, cmd); } catch (e) { return 0; } }\nasync function trocaConta802(env, P, fone, conta, origem) {"
+ ],
+ [
+  "→ não cancelei nem redigitei'); return 'a conta informada é a MESMA que já está nas propostas da troca",
+  "→ não cancelei nem redigitei'); const r1050 = await aum1050(env, P, fone, conta, origem); if (r1050) return r1050; /* B1050 */ return 'a conta informada é a MESMA que já está nas propostas da troca"
+ ]
+]
