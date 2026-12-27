@@ -1,0 +1,36 @@
+// Teste SEM ENVIO da B1023 (engenheiro da nuvem 27/12, falha 4555). uso: node --no-warnings nuvem/teste_b1023.mjs  (W8SRC=outra cópia). Dados inventados.
+// A FACTA baixa o valor do aumento depois do link: a nuvem corrige o valor guardado e chama o agente.
+import { DatabaseSync } from 'node:sqlite'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
+const SRC = fs.readFileSync(process.env.W8SRC || new URL('./worker.js', import.meta.url), 'utf8'); const tmp = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'b1023')), 'w.mjs');
+fs.writeFileSync(tmp, SRC.replace('export default {', 'const WORKER8 = {').replace(/const aumHora = [^\n]*/, 'const aumHora = () => globalThis.__H;').replace('async function chamaClaude(', 'async function chamaClaude(...a) { globalThis.__AG.push(a.map(String).join(" | ")); }\nasync function chamaClaudeVelho(').replace('async function nvNota(', 'async function nvNota(env, q, t) { globalThis.__NT.push(String(t)); }\nasync function nvNotaVelha(') + '\nexport { aumLe, aumPoe, aumRelogio, aumConfere };\n'); const W = await import(tmp);
+let ok = 0, er = 0; const T = (n, c, i) => { if (c) ok++; else { er++; console.log('ERRO:', n, JSON.stringify(i ?? '').slice(0, 700)); } };
+const CPF = '00000000191', FONE = '5511900000231';
+const prop = (x = {}) => ({ id: 1, stage: x.stage || 'awaiting_formalization', benefit: { registration_number: '1234567890' }, proposal: { bank: { name: 'FACTA' }, product: { name: 'Aumento Salarial' }, released_amount: x.v ?? 2496.42, installment_amount: 69.05, term: 108 }, bank_reference: { proposal_number: '100', bank_status: 'PENDENTE FORMALIZACAO', formalization_link: 'https://facta.ly/100' }, dates: { created_at: '2026-12-27 05:04:32', cancellation_date: null } });
+function mk(o) { const db = new DatabaseSync(':memory:'); db.exec('CREATE TABLE kv (k TEXT PRIMARY KEY, v TEXT, exp INTEGER); CREATE TABLE cnt (d TEXT, k TEXT, n INTEGER, PRIMARY KEY (d, k)); CREATE TABLE f2 (fone TEXT PRIMARY KEY, st TEXT, t INTEGER, v TEXT); CREATE TABLE aum (fone TEXT PRIMARY KEY, st TEXT, t INTEGER, v TEXT)');
+  const mem = {}; const env = Object.assign({ ZR_API_KEY: 'k', NC_TOKEN: 'n', AUM_ON: '1', KV: { async get(k) { return mem[k] ?? null; }, async put(k, v) { mem[k] = v; }, async delete(k) { delete mem[k]; } }, DB: { prepare(sql) { let a = []; const q = { bind(...x) { a = x; return q; }, async first() { try { return db.prepare(sql).get(...a) ?? null; } catch (x) { return null; } }, async run() { try { return { meta: { changes: db.prepare(sql).run(...a).changes } }; } catch (x) { return { meta: { changes: 0 } }; } }, async all() { try { return { results: db.prepare(sql).all(...a) }; } catch (x) { return { results: [] }; } } }; return q; } } }, o.env || {});
+  const w = { env, db, o, env9: [], ruim: [] }; globalThis.__AG = w.ag = []; globalThis.__NT = w.nt = []; globalThis.__H = o.h ?? 15;
+  globalThis.fetch = async (url, q) => { const u = String(url); const R = (j, st = 200) => new Response(JSON.stringify(j), { status: st, headers: { 'content-type': 'application/json' } }); const post = q && q.method === 'POST';
+    if (/whatsapp\/message/.test(u)) w.env9.push(String(q.body)); if ((q && /DELETE|PUT|PATCH/.test(q.method)) || (post && /send-margin|cancel/.test(u))) w.ruim.push(u);
+    if (/\/proposals\?/.test(u)) return w.o.nc500 ? R({}, 500) : R({ data: [prop(w.o.p)] }); if (/\/messages/.test(u) && !post) return R({ messages: w.o.msgs || [] });
+    if (/operations\/op1/.test(u)) return R({ data: { status: 'completed', bank_external_id: '100', result: { flag: 'success', formalization_link: 'https://facta.ly/100' } } }); return R({}); }; return w; }
+const A0 = x => ({ fone: FONE, fEnvio: FONE, sid: 's', conv: 'c'.repeat(24), cpf: CPF, nm: 'Eva', st: 'link', origem: 'sem', banco: 'FACTA', proposta: '100', link: 'https://facta.ly/100', libReal: '3.071,48', parcReal: '69,05', prazo: '108', tLink: Date.now() - 2 * 60000, tCli: Date.now(), prox: 1, esp: '32', idade: 63, parc: 69.05, parcOf: '69,05', ...x });
+const volta = async w => { const A = await W.aumLe(w.env, FONE); A.prox = 1; await W.aumPoe(w.env, A); await W.aumRelogio(w.env); w.A = await W.aumLe(w.env, FONE); return w; };
+const roda = async (o = {}, x) => { const w = mk(o); await W.aumPoe(w.env, A0(x)); await W.aumRelogio(w.env); w.A = await W.aumLe(w.env, FONE); return w; };
+let w = await roda(); const b1 = w.ag.filter(a => /B1023/.test(a));
+T('A01 valor caiu: guarda o novo e chama o agente', w.A.libReal === '2.496,42' && b1.length === 1 && b1[0].includes('3.071,48') && b1[0].includes('2.496,42'), { A: w.A, ag: w.ag });
+T('A02 nota, sem mensagem ao cliente, sem redigitar nem cancelar', w.nt.some(n => /VALOR MUDOU/.test(n)) && !w.env9.length && !w.ruim.length && w.A.st === 'link', { nt: w.nt, e: w.env9, r: w.ruim });
+T('A03 invalidez 60+: só FACTA', /só faz o aumento na FACTA/.test(b1[0] || ''), b1);
+w = await volta(w); T('A04 a volta seguinte não chama de novo', w.ag.filter(a => /B1023/.test(a)).length === 1, w.ag);
+w = await roda({}, { esp: '41' }); T('A05 outro perfil: próximo banco da régua', /próximo banco da régua/.test(w.ag.join()), w.ag);
+w = await roda({ p: { v: 3071.48 } }); T('B01 valor igual: nada', !w.ag.length && w.A.libReal === '3.071,48', w.ag);
+w = await roda({ p: { v: 3071 } }); T('B02 diferença de centavos: nada', !w.ag.length && w.A.libReal === '3.071,48', w.ag);
+w = await roda({ p: { v: 0 } }); T('B03 New Corban sem valor: nada', !w.ag.length && w.A.libReal === '3.071,48', w.ag);
+w = await roda({ nc500: 1 }); T('B04 New Corban fora: nada', !w.ag.length && w.A.libReal === '3.071,48', w.ag);
+w = await roda({}, { banco: 'QUALIBANK' }); T('B05 outro banco: como antes', !w.ag.length && w.A.libReal === '3.071,48', w.ag);
+w = await roda({ env: { B1023: '0' } }); T('B06 B1023 = 0: como antes', !w.ag.length && w.A.libReal === '3.071,48', w.ag);
+w = await roda({ msgs: [{ _id: 'm1', autor: 'atendente', mensagem: { type: 'text', mensagem: 'vão cair *R$ 2.496,42* na sua conta' }, createdAt: new Date().toISOString() }] }); T('C01 valor novo já dito: corrige sem chamar', !w.ag.length && w.A.libReal === '2.496,42', { ag: w.ag, A: w.A });
+w = await roda({ h: 23 }, { tCli: Date.now() - 2 * 3600000 }); T('D01 noite, cliente parado: corrige e não chama', !w.ag.length && w.A.libReal === '2.496,42', w.ag); globalThis.__H = 9; w = await volta(w); T('D02 de manhã chama', w.ag.filter(a => /B1023/.test(a)).length === 1, w.ag);
+w = await roda({ h: 5 }); T('D03 noite, cliente conversando: chama', w.ag.length === 1, w.ag);
+w = await roda({ p: { stage: 'in_progress' } }); T('E01 já assinada: corrige, chama e segue como assinada', w.A.st === 'aguarda' && w.A.libReal === '2.496,42' && w.ag.some(a => /B1023/.test(a)), { A: w.A, ag: w.ag });
+for (const [n, b, e, min] of [['F01 FACTA: 1ª conferência em 2 min', 'FACTA', {}, 2], ['F02 Quali: 10 min', 'QUALIBANK', {}, 10], ['F03 desligada: 10 min', 'FACTA', { B1023: '0' }, 10]]) { w = mk({ env: e }); const A = A0({ st: 'dig', banco: b, opId: 'op1', tDig: Date.now(), tabela: 'X', contaOrigem: 'x' }); await W.aumPoe(w.env, A); await W.aumConfere(w.env, A, false); const d = (A.prox - Date.now()) / 60000; T(n, A.st === 'link' && Math.abs(d - min) < 0.2, { st: A.st, d }); }
+console.log('teste_b1023: ' + ok + ' certos · ' + er + ' errados'); process.exit(er ? 1 : 0);

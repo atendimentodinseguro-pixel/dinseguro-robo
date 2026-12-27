@@ -58,7 +58,7 @@ const RE_DP = /Dataprev.{0,80}inst[áa]vel/i, RE_SEM = /cr[ée]dito n[ãa]o foi 
   T('A07 FACTA ainda em manutenção → 2ª tentativa, sem repetir o aviso, sem outra consulta', w.est().n789 === 2 && w.est().st === 'noite' && tem(w, RE_DP) === 1 && w.n('presencabank') === 1 && w.n('facta') === 2, { n: w.est().n789, m: tem(w, RE_DP) });
   for (let i = 0; i < 3; i++) { await w.volta(31); await W.cltRelogio(w.env); await w.volta(1); await W.cltRelogio(w.env); }
   T('A08 5 tentativas no dia: Presença consultada 1 vez só (antes: 5)', w.est().n789 === 5 && w.n('presencabank') === 1 && w.n('facta') === 5 && w.cnt('b851_sonda') === 4, { n: w.est().n789, p: w.n('presencabank'), f: w.n('facta') });
-  T('A09 depois da 5ª → 6h05 do dia seguinte (B789 não mudou)', w.est().prox - Date.now() > 3600000, w.est().prox - Date.now());
+  T('A09 depois da 5ª → 6h05 do dia seguinte (B789 não mudou)', w.est().prox - Date.now() > 60000 && new Date(w.est().prox).getHours() === 6, w.est().prox - Date.now());
   T('A10 nenhuma mensagem além do CPF, do "consultando" e do aviso do Dataprev', w.M.msgs.length === 3 && tem(w, RE_SEM) === 0 && tem(w, RE_OF) === 0, w.M.msgs.map(x => x.tx.slice(0, 50)));
   // cliente novo no meio da pane
   await entra(w, '5531900000002', '529.982.247-25');
