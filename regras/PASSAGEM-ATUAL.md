@@ -8,6 +8,10 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 ⚠️ **A 1ª linha deste arquivo decide qual conta faz o relatório da Régua da portabilidade** (tarefa agendada nas duas contas desde 26/12/2026). Ela precisa dizer sempre a troca certa, no formato `CONTA X → CONTA Y`: a conta da semana é a que vem depois da seta. Quem faz a passagem semanal atualiza essa linha.
 
+## 27/12 18:50 — chat dos relatórios (conta 2): B1090 RESERVADA (aumento de quem tem 72 ou 73 anos vai para a FACTA) — OK da Stefany 18:37
+
+- **Stefany 27/12 18:37: "Sim"** à pergunta "Quando o Quali recusar o aumento pela idade, posso liberar a FACTA em 96x?" (caso final 4087, 72 anos). Detalhes e resultado entram aqui quando publicar. Próximo número livre: **B1091**.
+
 ## 27/12 13:10 — chat principal (conta 2): final 1500 — documento ACEITO pelo C6 (12:03), mas o extrato de hoje mostra o contrato da troca já levado ao C6 em 18/12 por outra operação · WhatsApp Web voltou 12:49 sem repetir
 
 - **Final 1500, documento:** depois do Aprova do robô (11:50), o C6 consultou o benefício às 12:03 e respondeu "proposta aprovada com benefício bloqueado"; esteira das 13:01: refin em AGUARDA DESBLOQ BNF, formalização concluída. A pendência de documento acabou (B986/B989 + ordem com fotos novas: **visto com cliente real**). O agente mandou o passo a passo do desbloqueio (12:21) e a nuvem fez o toque (12:47).
