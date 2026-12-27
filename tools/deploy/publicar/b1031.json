@@ -1,0 +1,10 @@
+[
+ [
+  "async function fupmCedo899(env, ag, hm) {",
+  "const semSim1031 = (env, ms, P, ag) => { if (String((env && env.B1031) || '1') === '0') return false; if ((ms || []).some(m => m && !m.isRemoved && !['usuario', 'system', 'comentario'].includes(m.autor) && /R\\$\\s*\\*?\\s*\\d/.test(f2TxtMsg(m)))) return false; return !(P && P.lib && +P.tSim > 0 && ag - +P.tSim < 3 * 864e5); }; /* B1031 (engenheiro 27/12, falhas 4578, final 3893, e 4576, final 5298): o follow-up da manhã dizia 'a simulação que te mandei' a quem não recebeu simulação: bastava a palavra 'simulação' na conversa, até no pedido do CPF ou numa nota interna. Agora só vale mensagem nossa ao cliente com valor em R$, ou pedido simulado há menos de 3 dias; sem isso o agente faz o chamado. Cliente do CLT encerrado sem oferta há menos de 48 h não recebe nem um nem outro. Só no Zap. B1031 = 0 desliga; contadores b1031_sem, b1031_clt */ async function cltFim1031(env, fone, ag) { try { const C = await cltLe(env, fone); return !!C && C.st === 'fim' && !clt782Ofe(C) && ag - (+C.tFim || +C.tMod || 0) < 48 * 3600000; } catch (e) { return false; } } async function fupmCedo899(env, ag, hm) {"
+ ],
+ [
+  "   /* B964: sem simulação → o agente faz o chamado */ if (F.f === 'sim' && pend967(",
+  "   /* B964: sem simulação → o agente faz o chamado */ if (!bm && ['sim', 'outra'].includes(F.f) && semSim1031(env, ms, P, ag)) { if (await cltFim1031(env, fone, ag)) { F.f = 'encerrada'; try { await cntMais(env, 'b1031_clt'); } catch (e) {} await log(env, 'zel', fone.slice(-4) + ' FOLLOW-UP DA MANHÃ: não sai, CLT encerrado sem oferta (B1031)'); } else if (F.f === 'sim') { F.f = 'outra'; try { await cntMais(env, 'b1031_sem'); } catch (e) {} } }   /* B1031 */ if (F.f === 'sim' && pend967("
+ ]
+]
