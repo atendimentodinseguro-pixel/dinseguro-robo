@@ -1,0 +1,22 @@
+[
+ [
+  "async function mem867Poe(env, x, f) { try {",
+  "/* B1020 (engenheiro 27/12, falha 4552, final 9507): a parada da B812 (margem não confirmada) manda o agente seguir com o aumento, mas não guardava a consulta → OFERTA AUMENTO voltava 'não tenho este cliente na memória'. Agora guarda por 24 h, como a B867, sem a marca de sem margem (a oferta sai com o texto de quem tem outra coisa em andamento e sem os toques que encerram a conversa: ainda falta o extrato). Só guarda; não manda nada. B1020 = 0 desliga; contador b1020_mem */\nasync function mem867Poe(env, x, f, b1020) { try {"
+ ],
+ [
+  "temEmp: 1, semMargem: 1, ficha: f2FichaDe(env, f)",
+  "temEmp: 1, semMargem: b1020 ? 0 : 1, b1020: b1020 ? 1 : 0, ficha: f2FichaDe(env, f)"
+ ],
+ [
+  "+ b812Msg(mFc812, v8, +RM.__ctMc || 0, fa8, 0); try { await cntMais(env, 'b812'); } catch (e) {}",
+  "+ b812Msg(mFc812, v8, +RM.__ctMc || 0, fa8, 0); try { await cntMais(env, 'b812'); } catch (e) {} if (String(env.B1020 || '1') !== '0' && b867On(env) && !/^bm:/.test(String(x.sid || '')) && await mem867Poe(env, x, f, 1)) { try { await cntMais(env, 'b1020_mem'); } catch (e) {} }   /* B1020 */\n   "
+ ],
+ [
+  "→ uso a consulta guardada (sem margem pelo Multicorban)'); } }",
+  "→ uso a consulta guardada (' + (M7.b1020 ? 'B1020: margem não confirmada, B812' : 'sem margem pelo Multicorban') + ')'); } }"
+ ],
+ [
+  "' min: deu SEM MARGEM pelo Multicorban e a consulta está guardada (B867)",
+  "' min: ' + (M7.b1020 ? 'a MARGEM NÃO FOI CONFIRMADA (B812)' : 'deu SEM MARGEM pelo Multicorban') + ' e a consulta está guardada (B867)"
+ ]
+]

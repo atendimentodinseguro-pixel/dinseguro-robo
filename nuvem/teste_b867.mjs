@@ -107,7 +107,7 @@ const temB867 = fs.readFileSync(SRC, 'utf8').includes('B867');
 { limpa(); const F = '5511900008674'; const w = mundo(); globalThis.__MC = MC3; const x = xDe(F);
   const r = await W.f2Sim(w.env, x, ficha({ margem: 431.04 }));   // FullConsig COM margem × Multicorban zerado com contratos = caso da B812
   const tx = String(G.agente[0] || '');
-  T('F01 margem de verdade no FullConsig × Multicorban menor continua sendo o caso da B812 (não o B867)', r === true && G.agente.length === 1 && /MARGEM N[ÃA]O CONFIRMADA \(B812\)/.test(tx) && !/B867/.test(tx) && !w.mem(F) && w.cnt('b867_agente') === 0, tx.slice(0, 400)); }
+  T('F01 margem de verdade no FullConsig × Multicorban menor continua sendo o caso da B812 (não o B867)', r === true && G.agente.length === 1 && /MARGEM N[ÃA]O CONFIRMADA \(B812\)/.test(tx) && !/B867/.test(tx) && !(w.mem(F) || {}).semMargem && w.cnt('b867_agente') === 0, tx.slice(0, 400)); }   // B1020: a B812 também guarda a consulta, sem a marca de sem margem
 { limpa(); const F = '5511900008675'; const w = mundo(); globalThis.__MC = MC3; const x = xDe(F, { sid: 'bm:ABCDEFGHIJKLMNOPQRST' });
   const r = await W.f2Sim(w.env, x, ficha());
   T('F02 conversa do Botmaker: fica como antes (fila do robô)', r === false && G.agente.length === 0 && !w.mem(F), { r, ag: G.agente.length }); }

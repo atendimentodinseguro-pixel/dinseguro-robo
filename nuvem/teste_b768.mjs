@@ -11,7 +11,7 @@ T('só o hash da chave está no código', hash.length === 64);
 // chave de teste: troca o hash do código pelo hash de uma chave conhecida só deste teste
 const K = 'a'.repeat(64); const HK = crypto.createHash('sha256').update(K).digest('hex');
 const corpo = bloco.replace(hash, HK);
-const roda = async (caminho, { metodo = 'GET', env = {}, agora } = {}) => {
+const roda = async (caminho, { metodo = 'GET', env = {}, agora = Date.UTC(2026, 11, 23, 12) } = {}) => {   // relógio fixo dentro do prazo: a rota se fecha sozinha em 27/12/2026 00:00 e o teste usava a hora de verdade
   const chamadas = []; const bmApi = async (e, m, p) => { chamadas.push([m, p]); return { http: 200, j: { items: [{ id: 'x' }], nextPage: null } }; };
   const json = (o, s) => ({ status: s || 200, corpo: o });
   const Resp = function (t, o) { return { status: (o || {}).status || 200, corpo: t }; };
