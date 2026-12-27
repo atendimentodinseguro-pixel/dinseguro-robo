@@ -8,6 +8,13 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 ⚠️ **A 1ª linha deste arquivo decide qual conta faz o relatório da Régua da portabilidade** (tarefa agendada nas duas contas desde 26/12/2026). Ela precisa dizer sempre a troca certa, no formato `CONTA X → CONTA Y`: a conta da semana é a que vem depois da seta. Quem faz a passagem semanal atualiza essa linha.
 
+## 27/12 09:35 — chat do relatório de quem assinou (conta 2): B1037 RESERVADA — a etiqueta SAIR não tem mais efeito no atendimento
+
+- **Ordem da Stefany 27/12 09:14:** "A etiqueta de sair não tem mais efeito no atendimento pode mandar a mensagem e padronizar". Troca a regra de 25/12 14:18.
+- **Muda (chave B1037 = 0 volta como era):** quem tem a etiqueta SAIR recebe link (WhatsApp Web e troca refeita no Quali), lembrete de quem não assinou e resposta; o zelador não fecha por causa dela; no funil, quem tem link sem assinar vai para "Link enviado" e não "Desistiu".
+- **Fica como está:** quem responde "sair", "pare", "não quero receber mensagens" como ÚLTIMA mensagem continua sem resposta e sem link (SAIR_CALA); os disparos não mudam; a etiqueta não é tirada de ninguém.
+- Regras corrigidas: ESSENCIAIS, 05, 06, 09, 10, índice, RESPOSTA-RAPIDA e `nuvem/agente-zap-so-conectores.md`. **Próximo número livre: B1038.**
+
 ## 27/12 08:05 — chat da auditoria (conta 2): computador voltou → as 8 abas do robô reabertas · três defeitos que a Stefany viu na fila (falhas 4565 a 4567)
 
 - **Abas do robô.** O computador ficou desligado de 26/12 23:53 (`batida_viva`) até 07:29. Com o aviso da Stefany (07:38 "Computador ligado"), sem batida e sem aba do robô à vista, este chat abriu as 8 de uma vez, num grupo só (07:41): Zap, WhatsApp Web, New Corban, Quali e C6 entraram sozinhos; Multicorban e FullConsig com 1 clique nos dados salvos; o portal do Daycoval segue em página de erro (sem pulso desde 24/12). Batida de volta às 07:45; às 08:01 as seis abas com pulso em 0 min. As abas estão no grupo deste chat: não naveguem nelas.
