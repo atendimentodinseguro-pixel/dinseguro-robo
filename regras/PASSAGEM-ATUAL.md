@@ -8,13 +8,14 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 ⚠️ **A 1ª linha deste arquivo decide qual conta faz o relatório da Régua da portabilidade** (tarefa agendada nas duas contas desde 26/12/2026). Ela precisa dizer sempre a troca certa, no formato `CONTA X → CONTA Y`: a conta da semana é a que vem depois da seta. Quem faz a passagem semanal atualiza essa linha.
 
-## 26/12 22:45 — chat do relatório de quem assinou (conta 2): B1019 RESERVADA, pronta e NÃO publicada
+## 26/12 23:13 — chat do relatório de quem assinou (conta 2): B1019 NO AR (OK da Stefany às 23:12)
 
 - **Ordem da Stefany 26/12 22:31:** "sem comissão e Não Me Perturbe só o Quali por enquanto; já deveria ter padronizado para refazer automático".
 - **Falha:** o empréstimo novo já ia sozinho para o Quali; a TROCA do C6 que caía em SEM COMISSAO só parava e chamava o agente (B973).
 - **B1019 (chave B1019 = 0 volta como era):** a troca do C6 nessa situação é refeita na hora, só no Quali, e o link novo sai sozinho. Não refaz (chama o agente, com o motivo): Quali não faz (invalidez, contrato que não compra, banco fora do ar), etiqueta SAIR, pedido com troca de outro banco junto, combo com aumento/margem, já refeita há menos de 12 h. Não cancela nada no C6.
 - **Testes:** `teste_b1019` 22 · 0 e pega 10 defeitos plantados; bateria de 376 arquivos com as mesmas falhas antigas e a mesma saída de antes. Ainda não vista com cliente de verdade.
-- **Onde está:** `tools/deploy/prontos/b1019/` (trechos, gerador, `teste_b1019.mjs` e o `teste_b973.mjs` ajustado). Falta o OK da Stefany: muda quem recebe link. **Próximo número livre: B1020.** Não publicar sem o sim dela.
+- **Publicada pelo GitHub às 23:13** (Action publicar-nuvem com sucesso; a batida da nuvem seguiu normal depois). Arquivos: `tools/deploy/publicar/b1019.json`, `tools/deploy/gera_b1019.py`, `nuvem/teste_b1019.mjs`. **Próximo número livre: B1020.**
+- **Ver no primeiro caso real:** contadores `b1019_refaz` e `b1019_naofaz`, a nota na conversa e o link do Quali saindo. As trocas que já tinham parado antes das 23:13 não são refeitas sozinhas.
 - **Regra salva agora:** `REGRAS-ESSENCIAIS-AGENTE.md` (linha do C6 sem comissão) e B186 nos arquivos 05 e 06, que ainda mandava avisar a Stefany.
 
 ## 26/12 21:06 — chat da auditoria (conta 2): resposta da Stefany ao engenheiro — pode publicar quando só sobram os 11 erros antigos (B1015)
