@@ -1,0 +1,30 @@
+[
+ [
+  "async function f2Vigia(env, P, ctx) {",
+  "/* B1051 (engenheiro 27/12, falha 4625, final 9614): igual à B1023, agora no EMPRÉSTIMO NOVO. A FACTA gravou R$ 15.442,82, o link saiu com esse valor e logo depois ela descontou parcelas em atraso (R$ 13.366,20); a nuvem não relia. Agora a 1ª conferência do link da FACTA é em 2 min e, enquanto não assinou, valor liberado menor no New Corban corrige o valor guardado e chama o agente com a regra 3 de 24/12 (a FACTA diz que o cliente deve → próximo banco). Valor novo já dito na conversa → não chama. Fora do horário só chama se o cliente falou há menos de 30 min; senão, na 1ª conferência do dia. A nuvem não manda mensagem, não redigita e não cancela. Usa a leitura da assinatura (nenhuma chamada a mais). Combo e oferta com partes ficam como antes. B1051 = 0 desliga; contador b1051_valor */\nconst f2_1051 = (env, P) => String((env && env.B1051) || '1') !== '0' && !!P && !!P.proposta && /FACTA/i.test(String(P.banco || 'FACTA')) && !P.combo && !(P.oferta && Array.isArray(P.oferta.partes) && P.oferta.partes.length >= 2);\nasync function valor1051(env, P, ag) { try { if (!f2_1051(env, P)) return false; const v = +P.__v1051 || 0, antes = numL2(P.libReal || P.lib), num = String(P.proposta);\n  if (v > 0 && antes > 0 && v < antes - 1) { P.v1051 = { de: (P.v1051 && P.v1051.av && P.v1051.prop === num ? P.v1051.de : '') || String(P.libReal || P.lib), para: brl2(v), prop: num, av: 1 }; P.libReal = brl2(v); await f2Poe(env, P); try { await cntMais(env, 'b1051_valor'); } catch (e) {} await f2Log(env, P, 'B1051: a FACTA baixou o valor da proposta ' + num + ' de R$ ' + P.v1051.de + ' para R$ ' + P.v1051.para); }\n  const D = P.v1051; if (!D || !D.av || D.prop !== num) return false; const h = horaBR(); if (!(h >= 8 && h < 21) && ag - Math.max(+P.cliT || 0, +P.respT || 0) >= 30 * 60000) return false;\n  let dito = false; try { const ms = await f2Conversa(env, P); dito = !!(ms && ms.some(m => m && !m.isRemoved && !['usuario', 'system', 'comentario'].includes(m.autor) && String(f2TxtMsg(m) || '').includes(D.para))); } catch (e) {}\n  D.av = 0; await f2Poe(env, P); if (dito) { await f2Log(env, P, 'B1051: o valor novo já foi dito ao cliente → agente não chamado'); return false; }\n  const soF = F2_INVAL.includes(String(P.esp || '').padStart(2, '0')) && +P.idade >= 60;\n  try { await nvNota(env, P, 'O VALOR MUDOU: a FACTA baixou a proposta nº ' + num + ' de R$ ' + D.de + ' para R$ ' + D.para + ' depois que o link saiu (B1051). Agente chamado.'); } catch (e) {}\n  await chamaClaude(env, ag, P.fone, P.nome || '', P.conv, 'VALOR MUDOU DEPOIS DO LINK (B1051): o cliente recebeu o link do empréstimo novo com R$ ' + D.de + ', mas a FACTA baixou a proposta nº ' + num + ' para R$ ' + D.para + '. Veja o motivo nas observações da proposta no New Corban (quase sempre parcelas em atraso dele na própria FACTA, que ela desconta). Se for isso, vale a regra 3 de 24/12 (a FACTA avisou que o cliente deve lá → próximo banco da régua, com a mesma parcela e a mesma carência' + (soF ? '; na invalidez também' : '') + '); a proposta da FACTA vence sozinha, nunca cancele. Sem outro banco para o perfil → siga com a FACTA e diga ao cliente o valor certo, em mensagem curta, antes de ele assinar. Confira antes se já não existe outra proposta dele e o que as notas dizem.', '', /^bm:/.test(String(P.sid || '')) ? 'Botmaker' : 'Zap'); return true; } catch (e) { try { await log(env, 'erro', String(P && P.fone).slice(-4) + ' B1051: ' + String((e && e.message) || e).slice(0, 100)); } catch (e2) {} return false; } }\nasync function f2Vigia(env, P, ctx) {"
+ ],
+ [
+  "const as = await f2Assinou(env, P); P.tAs = ag; if (as && as !== 'erro') return f2Mudou(env, P, as);\n  if (as !== 'erro' && await f2Subst843(env, P, ag)) return 0;   /* B843 */",
+  "const as = await f2Assinou(env, P); P.tAs = ag; if (as && as !== 'erro') return f2Mudou(env, P, as);\n  if (as !== 'erro' && await f2Subst843(env, P, ag)) return 0;   /* B843 */ if (as !== 'erro') await valor1051(env, P, ag);   /* B1051 */"
+ ],
+ [
+  "P.tAs = ag; if (as0 && as0 !== 'erro') return f2Mudou(env, P, as0); }",
+  "P.tAs = ag; if (as0 && as0 !== 'erro') return f2Mudou(env, P, as0); if (as0 !== 'erro' && !P.__o843) await valor1051(env, P, ag);   /* B1051 */ }"
+ ],
+ [
+  "if (as) return f2Mudou(env, P, as); if (await f2Subst843(env, P, ag)) return 0;   /* B843 */",
+  "if (as) return f2Mudou(env, P, as); if (await f2Subst843(env, P, ag)) return 0;   /* B843 */ if (await valor1051(env, P, ag)) return 1;   /* B1051: o agente acabou de ser chamado → este toque não sai agora */"
+ ],
+ [
+  "P._bs = String(br9.bank_status_description || br9.bank_status || '') + '|' + String(a.updated_at || ''); } catch (e) {}",
+  "P._bs = String(br9.bank_status_description || br9.bank_status || '') + '|' + String(a.updated_at || ''); } catch (e) {} try { Object.defineProperty(P, '__v1051', { value: +((a.proposal || {}).released_amount) || 0, enumerable: false, configurable: true, writable: true }); } catch (e) {}   /* B1051 */"
+ ],
+ [
+  "P.tq = {}; P.tAs = P.tLink; P.tSt = P.tLink + 5 * 60000; await f2Poe(env, f2Limpa(P));",
+  "P.tq = {}; P.tAs = P.tLink; P.tSt = P.tLink + 5 * 60000; if (f2_1051(env, P)) { P.ck1051 = P.tLink; P.tSt = P.tLink + 2 * 60000; } /* B1051 */ await f2Poe(env, f2Limpa(P));"
+ ],
+ [
+  "const f2Vg = (P, ag) => ag - (+P.tLink || 0)",
+  "const f2Vg = (P, ag) => P.ck1051 && +P.ck1051 === +P.tLink && +P.tAs === +P.tLink ? 2 * 60000 : ag - (+P.tLink || 0)"
+ ]
+]
