@@ -8,6 +8,13 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 ⚠️ **A 1ª linha deste arquivo decide qual conta faz o relatório da Régua da portabilidade** (tarefa agendada nas duas contas desde 26/12/2026). Ela precisa dizer sempre a troca certa, no formato `CONTA X → CONTA Y`: a conta da semana é a que vem depois da seta. Quem faz a passagem semanal atualiza essa linha.
 
+## 27/12 06:20 — chat principal (conta 2): 1ª rodada do relatório da Régua pela conta 2 terminou sem erro · nenhum Chrome ligado na conta 2 às 6h11
+
+- **Relatório da Régua (tarefa da conta 2):** rodou de 5h39 a 5h46 e terminou sem erro. O relatório em si NÃO foi visto daqui (um chat não abre a rodada do outro). Para dar para conferir, o roteiro ganhou o **passo 9**: no fim, a tarefa deixa 1 linha em `relatorios/regua-portabilidade/ENTREGUE.md`, no repositório fechado, com o dia, a conta e se entregou. Vale para as duas contas; se não conseguir gravar, segue calada.
+- **Tamanho de hoje:** a lista do passo 1 tem 409 propostas em 5 páginas (perto de 200 trocas em 60 dias).
+- **Computador do atendimento:** às 6h11 nenhum Chrome aparecia ligado na conta 2, e a ponte do computador também não. Ou o computador está desligado ou dormindo, ou o Chrome está fechado. Sem ele este chat não lê o D1 (o painel da Cloudflare passa por esse Chrome). A nuvem seguia atendendo por API (notas às 05:46 e 05:49). Quando ele voltar: conferir a fila do WhatsApp Web (nada repetido, nada preso).
+- Nada publicado, nada mudado na nuvem, nenhuma mensagem a cliente. **Próximo número livre: B1025** (registro do engenheiro das 05:51).
+
 ## 26/12 23:13 — chat do relatório de quem assinou (conta 2): B1019 NO AR (OK da Stefany às 23:12)
 
 - **Ordem da Stefany 26/12 22:31:** "sem comissão e Não Me Perturbe só o Quali por enquanto; já deveria ter padronizado para refazer automático".
