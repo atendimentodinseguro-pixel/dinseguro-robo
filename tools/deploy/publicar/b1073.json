@@ -1,0 +1,10 @@
+[
+ [
+  "const RPT_ACAO898 = ",
+  "/* B1073 (engenheiro 27/12, falha 4713, final 8695): o C6 alterna sozinho entre 'CONSULTA MARGEM' e 'AGUARDA DESBLOQ BNF' (consulta o INSS todo dia) e a régua da portabilidade chamava o agente a cada volta, para o mesmo passo já dito ao cliente. Agora a mesma mudança, na mesma proposta, entre esses dois status, chama o agente 1 vez a cada 3 dias; a 1ª vez e qualquer outro status seguem como antes. B1073 = 0 desliga; contador b1073_volta */\nfunction volta1073(env, R, id, ant, ds, ag) { try { if (String((env && env.B1073) || '1') === '0') return false; const f = x => /^\\s*CONSULTA\\s+MARGEM\\s*$/i.test(String(x || '')) ? 'M' : /^\\s*AG(UARDA)?\\.?\\s+DESBLOQ\\w*\\.?\\s+BNF\\s*$/i.test(String(x || '')) ? 'D' : '', a = f(ant), b = f(ds); if (!a || !b || a === b) return false; const V = R.vv1073 = R.vv1073 || {}, k = id + a + b; if (V[k] && ag - V[k] < 3 * 864e5) return true; V[k] = ag; return false; } catch (e) { return false; } }\nconst RPT_ACAO898 = "
+ ],
+ [
+  "else await agente('o status mudou de \"' + ant + '\" para \"' + ds",
+  "else if (volta1073(env, R, id, ant, ds, ag)) { try { await cntMais(env, 'b1073_volta'); } catch (e) {} await log(env, 'f2', String(R.fone).slice(-4) + ' RÉGUA DA PORT: o C6 voltou de \"' + ant + '\" para \"' + ds + '\", mudança já tratada há menos de 3 dias → agente não chamado (B1073)'); } /* B1073 */ else await agente('o status mudou de \"' + ant + '\" para \"' + ds"
+ ]
+]
