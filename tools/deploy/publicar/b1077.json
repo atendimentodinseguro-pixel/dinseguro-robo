@@ -1,0 +1,10 @@
+[
+ [
+  "async function aumAceita(env, A) { await segue1057(env, A);",
+  "/* B1077 (engenheiro 27/12, falha 4732, final 8958): o cliente voltou por outro número nosso; a consulta guardada de manhã (B1020) trazia o número antigo e a OFERTA AUMENTO saiu por ele, numa conversa que ele não estava usando, com a nota na conversa certa. A B1061 só acertava o número da consulta de \"sem margem\". Agora, na oferta pedida pelo agente e no aceite do aumento, se a conversa é a aberta em que o cliente escreveu por último, vale o número dela. Não leu, ou é outra conversa = como era. B1077 = 0 desliga; contador b1077_sid */\nasync function sid1077(env, X, fone, conv) { try { if (String((env && env.B1077) || '1') === '0' || !X || /^bm:/.test(String(X.sid || '')) || !/^[0-9a-f]{24}$/i.test(String(conv || ''))) return; const c = await nvConv(env, fone); if (!c || c.isFechado || String(c._id) !== String(conv)) return; const s = zrSidDe(c); if (!s || (s === String(X.sid || '') && String(X.conv || '') === String(conv))) return; const muda = s !== String(X.sid || ''); X.sid = s; X.conv = String(conv); if (muda) { await cntMais(env, 'b1077_sid'); await log(env, 'f2', String(fone).slice(-4) + ' B1077: o cliente está em outro número nosso → a mensagem do aumento sai pela conversa ' + String(conv).slice(-6)); } } catch (e) {} }\nasync function aumAceita(env, A) { await segue1057(env, A); await sid1077(env, A, A.fone, A.conv);"
+ ],
+ [
+  "if (!P || !P.cpf) return await nao('não tenho este cliente na memória (sem CPF consultado pela nuvem) → não dá para oferecer o aumento');",
+  "if (!P || !P.cpf) return await nao('não tenho este cliente na memória (sem CPF consultado pela nuvem) → não dá para oferecer o aumento'); await sid1077(env, P, fone, conv);"
+ ]
+]
