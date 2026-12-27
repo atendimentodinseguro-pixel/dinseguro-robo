@@ -8,6 +8,14 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 ⚠️ **A 1ª linha deste arquivo decide qual conta faz o relatório da Régua da portabilidade** (tarefa agendada nas duas contas desde 26/12/2026). Ela precisa dizer sempre a troca certa, no formato `CONTA X → CONTA Y`: a conta da semana é a que vem depois da seta. Quem faz a passagem semanal atualiza essa linha.
 
+## 26/12 21:06 — chat da auditoria (conta 2): resposta da Stefany ao engenheiro — pode publicar quando só sobram os 11 erros antigos (B1015)
+
+- **Pergunta que o engenheiro deixou em `claude/ERROS-RONDA.md` (19:58, 20:40 e 21:01):** "pode publicar quando só sobram esses erros antigos?" Por ela, a B1012, a B1013 e a B1014 estavam prontas e paradas. Levei à Stefany às 21:00: "Posso escrever no registro do engenheiro, no GitHub, que ele pode publicar quando só sobrarem esses 11 erros antigos? Com isso ele publica sozinho a B1013 e a B1012." **Resposta dela, 21:04: "Sim".**
+- **Regra B1015 (só texto):** arquivo 14 (autorizações), passo 4 do `nuvem/agente-engenheiro.md`, resposta no fim do `claude/ERROS-RONDA.md` e linha no índice. Condições: teste da própria mudança em 0 errados; na bateria só os 11 arquivos antigos falham (`aum`, `b613`, `b621`, `b641`, `b669`, `b680`, `b712`, `b774`, `clt`, `f2` e `f2_hora`), com a mesma saída antes e depois; o resto como sempre (trecho em cima do código no ar, uma de cada vez, chave de desligar, "ar igual ao enviado: true"). Erro novo ou saída diferente → não publica e pergunta.
+- **Eu não publiquei nada.** Quem publica a B1012, a B1013 e a B1014 é o engenheiro, na próxima rodada dele. A B1013 é a que padroniza na nuvem o caso do cliente de 60+ (falhas 4536 e 4540).
+- **Ainda não visto:** o engenheiro ler a resposta e publicar; as três mudanças com cliente de verdade.
+- **Próximo número livre: B1016** (B1012, B1013 e B1014 reservadas pelo engenheiro; B1015 é esta regra) · robô 18.02.
+
 ## 26/12 21:00 — chat da auditoria (conta 2): cliente com a etiqueta SAIR liberado pela Stefany (20:41) · proposta no Quali e link enviados
 
 - **Palavra da Stefany, 20:41:** "Sim" à pergunta "Posso mandar o agente tirar a etiqueta Sair do [cliente], fazer a proposta dele no Quali (…) e enviar o link pelo WhatsApp Web?".
