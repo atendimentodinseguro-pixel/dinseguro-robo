@@ -8,7 +8,8 @@ const B = `https://api.cloudflare.com/client/v4/accounts/${ACC}/workers/scripts/
 const TK = process.env.CF_API_TOKEN; if (!TK) { console.error('falta o segredo CF_API_TOKEN'); process.exit(2); }
 const H = { Authorization: 'Bearer ' + TK };
 const arq = process.argv[2]; const trechos = JSON.parse(fs.readFileSync(arq, 'utf8'));
-async function noAr() { const r = await fetch(B + '/content/v2', { headers: H }); if (!r.ok) throw new Error('ler o ar: HTTP ' + r.status); const fd = await r.formData(); const f = fd.get('worker.js'); return typeof f === 'string' ? f : await f.text(); }
+/* 27/12 (B1080): logo depois de publicar a Cloudflare respondeu 404 na leitura e a Action ficou vermelha com a publicação feita → lê até 5 vezes, de 3 em 3 s */
+async function noAr() { let r; for (let i = 0; i < 5; i++) { r = await fetch(B + '/content/v2', { headers: H }); if (r.ok) break; await new Promise(z => setTimeout(z, 3000)); } if (!r.ok) throw new Error('ler o ar: HTTP ' + r.status); const fd = await r.formData(); const f = fd.get('worker.js'); return typeof f === 'string' ? f : await f.text(); }
 async function bindings() { const r = await fetch(B + '/settings', { headers: H }); const j = await r.json(); if (!j.success) throw new Error('ler configurações: ' + JSON.stringify(j.errors).slice(0, 200)); return j.result.bindings.map(b => b.name + ':' + b.type + ':' + (b.type === 'plain_text' ? b.text : '')).sort().join('|'); }
 const s0 = await noAr(); const b0 = await bindings(); let s = s0; let k = 0;
 for (const [velho, novo] of trechos) { k++; const n = s.split(velho).length - 1; if (n !== 1) { console.error(`trecho ${k}: aparece ${n} vez(es) no ar — nada publicado`); process.exit(1); } s = s.replace(velho, () => novo); }
