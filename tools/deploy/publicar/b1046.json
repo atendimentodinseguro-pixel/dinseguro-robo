@@ -1,0 +1,26 @@
+[
+ [
+  "async function f2DepoisResposta(env, P, txt, o) {",
+  "/* B1046 (engenheiro 27/12): (a) falha 4622: o cliente disse 'amanhã', a nuvem pediu o horário, ele respondeu só a hora e o lembrete saiu no MESMO dia. Agora o 'amanhã' da 1ª fala fica guardado e vale para a hora dita depois, contado do dia em que foi dito; se ele disser hoje, mais tarde ou daqui a pouco, vale o que disse por último. (b) falha 4624: figurinha (.webp) não é arquivo do cliente: não põe a 00 R, não conta como documento pedido e, depois de mensagem nossa sem pergunta, não chama o agente (como a reação e o 'ok'). B1046 = 0 desliga; contadores b1046_amanha, b1046_figu */\nconst b1046On = env => String((env && env.B1046) || '1') !== '0';\nfunction hora1046(env, C, u, ag) { try { if (!b1046On(env) || !C || !C.am || /hoje|agora|mais tard|daqui a pouco|amanh[ãa]/.test(u)) return null; const t0 = +C.pediu || ag; if (/[àa] noite|de noite/.test(u) && !/\\d/.test(u)) return { t: f2ProxHora(t0, 19, 0, true), certo: 1 }; const h = f2HoraDita('amanhã ' + u, t0); return h.t > ag ? h : null; } catch (e) { return null; } }\nconst figu1046 = (env, m) => { try { return b1046On(env) && !!m && (/sticker/i.test(String(m.type || '')) || /^\\s*https?:\\/\\/\\S+\\.webp\\s*$/i.test(String(m.mensagem || '')) || /\"https?:\\/\\/[^\"\\s]+\\.webp\"/i.test(JSON.stringify(m))); } catch (e) { return false; } };\nasync function f2DepoisResposta(env, P, txt, o) {"
+ ],
+ [
+  "  const hd = f2HoraDita(u, ag);\n",
+  "  const h1046 = esperaHora ? hora1046(env, C, u, ag) : null; if (h1046) { try { await cntMais(env, 'b1046_amanha'); } catch (e) {} } const hd = h1046 || f2HoraDita(u, ag);\n"
+ ],
+ [
+  "troca(); P.comb = { pediu: ag }; P.tSt",
+  "troca(); P.comb = { pediu: ag }; if (/amanh[ãa]/.test(u)) P.comb.am = 1;   /* B1046 */ P.tSt"
+ ],
+ [
+  "!/^bm:/.test(String(ev.sessionId || ''))) { try { await etqMarca(env, String(ev.chatId || fone), ['R'], [], 'cliente mandou ' + tp9); } catch (e) {} }",
+  "!/^bm:/.test(String(ev.sessionId || ''))) { try { if (figu1046(env, ev.message)) await cntMais(env, 'b1046_figu'); else await etqMarca(env, String(ev.chatId || fone), ['R'], [], 'cliente mandou ' + tp9); } catch (e) {} }"
+ ],
+ [
+  "if (ev.message && ev.message.type && ev.message.type !== 'text' && String(env.QDOC || '1') !== '0') {",
+  "if (ev.message && ev.message.type && ev.message.type !== 'text' && !figu1046(env, ev.message) && String(env.QDOC || '1') !== '0') {"
+ ],
+ [
+  "novas.every(m => tp(m) === 'text' && AG_ACK.test(tx(m))) && !/\\?/.test(tx(uN))) return",
+  "novas.every(m => (tp(m) === 'text' && AG_ACK.test(tx(m))) || figu1046(env, m.mensagem)) && !/\\?/.test(tx(uN))) return"
+ ]
+]

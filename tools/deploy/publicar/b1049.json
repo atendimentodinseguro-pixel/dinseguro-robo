@@ -1,0 +1,14 @@
+[
+ [
+  "async function guarda1007(env, id, it) {",
+  "/* B1049 (engenheiro 27/12, falha 4633): a trava '1 sessão por cliente' vale 6 min; um atendimento com simulação e digitação passou disso, a nuvem chamou um segundo agente e os dois digitaram ao mesmo tempo. Agora, entre 6 e 15 min, a trava continua se a sessão não terminou E há nota 'AGENTE NUVEM' na conversa nos últimos 6 min (sinal de que ela ainda trabalha). Sessão que morreu não deixa nota → solta como antes. A chamada fica guardada e sai quando a sessão terminar. Erro de leitura = como era. B1049 = 0 desliga; contador b1049_segura */\nasync function viva1049(env, id, fone, conv, ag) { try { if (String((env && env.B1049) || '1') === '0' || !/^[0-9a-f]{24}$/.test(String(conv || ''))) return null; const o = await env.DB.prepare('SELECT id FROM agp WHERE id <> ?1 AND tc > ?2 AND tc <= ?3 AND instr(cli, ?4) > 0').bind(String(id || ''), ag - 15 * 60000, ag - 6 * 60000, '\"' + String(fone) + '\"').first(); if (!o) return null; const g = await zrGet(env, '/api/v2/conversations/' + conv + '/messages'); if (!g || g.http !== 200 || !g.j) return null; if (!(g.j.messages || []).some(m => m && !m.isRemoved && m.autor === 'comentario' && /AGENTE NUVEM/.test(f2TxtMsg(m)) && ag - (Date.parse(m.createdAt) || 0) < 6 * 60000)) return null; try { await cntMais(env, 'b1049_segura'); } catch (e) {} return o; } catch (e) { return null; } }\nasync function guarda1007(env, id, it) {"
+ ],
+ [
+  "ag - 6 * 60000, '\"' + f + '\"').first(); if (!oc) return false;",
+  "ag - 6 * 60000, '\"' + f + '\"').first() || await viva1049(env, id, f, it.conv, ag); if (!oc) return false;"
+ ],
+ [
+  "'\"' + String(fone) + '\"').first(); ocup9 = +(oc && oc.n) || 0; }",
+  "'\"' + String(fone) + '\"').first(); ocup9 = +(oc && oc.n) || 0; if (!ocup9 && await viva1049(env, '', fone, conv, ag)) ocup9 = 1;   /* B1049 */ }"
+ ]
+]
