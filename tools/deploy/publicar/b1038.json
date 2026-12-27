@@ -1,0 +1,6 @@
+[
+ [
+  "if (String(env.AVERB_AUTO || '1') === '0' || !env.DB) return ''; const t = String(txt || '');",
+  "if (String(env.AVERB_AUTO || '1') === '0' || !env.DB) return ''; let t = String(txt || ''); /* B1038 (engenheiro 27/12, falha 4593, final 1724): 'vcs vão conseguir fazer a portabilidade?' tem 'consegui' dentro de 'conseguir' e virou 'disse que desbloqueou': o robô recebeu ordem de averbar. 'Conseguir' e as negativas ('não consegui', 'não fiz', 'não desbloqueei') não contam mais; o resto da frase segue valendo. B1038 = 0 desliga */ if (String(env.B1038 || '1') !== '0') t = t.replace(/\\bconseguir[a-zà-ú]*/gi, ' ').replace(/(^|[^a-zà-ú])(?:n[ãa]o|nem|n)\\s+(?:consegui|fiz|liberei|desbloqu(?:ei|iei|eei|eou|iou)|(?:foi|est[áa]|t[áa])\\s+(?:desbloquead[oa]|liberad[oa]|feito|pronto))(?![a-zà-ú])/gi, '$1 ');"
+ ]
+]
