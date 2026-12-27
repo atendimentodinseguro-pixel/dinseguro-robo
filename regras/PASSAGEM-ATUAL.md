@@ -8,10 +8,22 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 ⚠️ **A 1ª linha deste arquivo decide qual conta faz o relatório da Régua da portabilidade** (tarefa agendada nas duas contas desde 26/12/2026). Ela precisa dizer sempre a troca certa, no formato `CONTA X → CONTA Y`: a conta da semana é a que vem depois da seta. Quem faz a passagem semanal atualiza essa linha.
 
+## 27/12 11:38 — chat da auditoria (conta 2): B1046 PUBLICADA (Compra de R$ 1 para a Meta na simulação de R$ 10 mil ou mais, em qualquer campanha) · ainda não vista com cliente de verdade
+
+- **Regra da Stefany (27/12 10:49 e 10:56, "você pode publicar então"):** texto inteiro em `regras/REGRAS-POR-SITUACAO-09-ZAP-RESPONDER.md` (seção "Compra enviada à Meta") e em `regras/REGRAS-POR-SITUACAO-14-AUTORIZACOES.md`, marca [B1046].
+- **Publicação:** 27/12 11:36 de Brasília, commit `8e11382`, `tools/deploy/publicar/b1046.json`, 4 trechos, tamanho 2910026 → 2912146, **"ar igual ao enviado: true · configurações iguais: true"**. Feita em cima do código do engenheiro das 11:11 (B1047 a B1050).
+- **O que mudou:** em `capiNovo`, depois do Lead da simulação de empréstimo novo do INSS, se o valor da simulação é de R$ 10 mil ou mais sai também 1 Compra (Purchase) de R$ 1, tipo próprio `simulacao10k` (vai no `content_name`), com marca própria `capi_simulacao10k_<telefone>` (30 dias), etiqueta Meta Compra e contador `capi_simulacao10k`. Aceite (B834), assinatura e pago não mudam. `anuncioDeNovo831` limpa também a marca nova no clique novo. Valem as travas de sempre do `capiEnvia`.
+- **Chaves (variáveis da nuvem):** `B1046 = 0` desliga; `B1046_MIN` (padrão 10000); `B1046_VALOR` (padrão 1).
+- **Teste:** `TZ=UTC node --no-warnings nuvem/teste_b1046.mjs` → 33 certos · 0 errados; no código de antes, 22 errados. `nuvem/teste_b634.mjs` passou a rodar com `B1046: '0'` (ele confere cada evento sozinho, como já fazia com a B836).
+- **Bateria (419 arquivos, em cima do código das 11:11 + B1046):** saíram com erro só os 11 antigos (aum, b613, b621, b641, b669, b680, b712, b774, clt, f2, f2_hora), com a mesma saída antes e depois. Para o engenheiro saber: outros 7 arquivos escrevem "errados" e saem com código zero — anubm, b589, b719, fila4, fupm, pagotodos e refinfacta — também com a mesma saída antes e depois (não vêm desta mudança).
+- **Como ver com cliente de verdade:** no D1, `log:anuncio` com "Meta Purchase enviado (B1046 simulação de R$ 10 mil ou mais · simulacao10k · valor R$ 1,00…" e o contador `capi_simulacao10k` na tabela `cnt`. Às 11:38 ainda não tinha saído nenhum.
+- **Para quem lê os números da Meta:** de 27/12 11:36 em diante as Compras incluem as da simulação de R$ 10 mil ou mais; o custo por compra cai sem a venda ter mudado.
+- **Pode mexer de novo em `capiNovo` / `capiEnvia`.** WhatsApp Web continua na tela do QR code desde 09:58 (falta a Stefany ler o código no celular). **Próximo número livre: B1051** (registro do engenheiro das 11:14).
+
 ## 27/12 11:00 — chat da auditoria (conta 2): B1046 RESERVADA (regra nova da Stefany: Compra de R$ 1 na simulação de R$ 10 mil ou mais, qualquer campanha) · em preparo por este chat
 
 - **Regra (Stefany 27/12, 10:49 e 10:56):** "simulações que são acima de 10 mil… reconhecer compra sem valor, então o valor de R$1 simbólico… para ensinar mais a plataforma, os mais rentáveis, que chegou pelo menos a mandar dados" e "não precisa limitar por campanha não… se chegar uma simulação dessa aí, nesse valor, em qualquer campanha, sendo cliente de INSS, a gente já faz aí o disparo do evento na meta… Fica como mais um tipo de evento… você pode publicar então."
-- Este chat prepara e publica a B1046 (um trecho, chave `B1046 = 0`, teste, "ar igual ao enviado: true"). **Não mexer em `capiNovo` / `capiEnvia` até sair o registro da publicação. Próximo número livre: B1047.**
+- Este chat prepara e publica a B1046 (um trecho, chave `B1046 = 0`, teste, "ar igual ao enviado: true"). ~~Não mexer em `capiNovo` / `capiEnvia` até sair o registro da publicação.~~ **Publicada às 11:36 (registro acima).** Na reserva o próximo livre era B1047; o engenheiro usou B1047 a B1050.
 
 ## 27/12 10:06 — chat da auditoria (conta 2): regra nova da Stefany B1044 (conversa nova só com despedida + saudação do bot → a nuvem fecha sozinha) · computador voltou 09:53 · ⚠️ WhatsApp Web no QR code desde 09:58 · caso da final 2766 fechado
 
