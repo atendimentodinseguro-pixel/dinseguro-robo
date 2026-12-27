@@ -1,0 +1,26 @@
+[
+ [
+  "async function mfrust700(env, q, EX) {",
+  "/* B1067 (engenheiro 27/12, falha 4704, final 3120): o cliente mandou o extrato com R$ 687,44 livres e NENHUM contrato, para uma proposta nova já combinada com o agente; a nuvem comparou com a parcela de uma proposta velha, sem assinatura, que a nota do agente mandava esquecer, e disse 'a margem está toda usada por outros empréstimos'. Agora: (1) proposta sem assinatura citada pelo número numa nota do agente '⛔ NUVEM: não mandar link/toque da <nº>' (leitura da B978) não conta na margem frustrada; (2) extrato sem nenhum empréstimo → a frase seria falsa: nada vai ao cliente, a nuvem chama o agente. Proposta assinada segue como antes. Leitura das notas falhou = como era. B1067 = 0 desliga; contadores b1067_nota, b1067_livre */\nconst b1067On = env => String((env && env.B1067) || '1') !== '0';\nasync function vivas1067(env, q, M) { try { if (!b1067On(env) || !M.some(p => p.stage === 'awaiting_formalization') || !/^[0-9a-f]{24}$/.test(String(q.conv || ''))) return M; const ms = await f2ConvZapPag(env, String(q.conv), Date.now() - 5 * 864e5); if (!Array.isArray(ms)) return M; const N = p => String(((p.bank_reference || {}).proposal_number) || ''); return M.filter(p => { const n = N(p); return !(p.stage === 'awaiting_formalization' && /\\d{8,}|QUA\\d{6,}/i.test(n) && toque978(env, ms.filter(m => f2TxtMsg(m).toUpperCase().includes(n.toUpperCase())), 0, n, 'margem')); }); } catch (e) { return M; } }\nconst semCtr1067 = (env, EX) => b1067On(env) && +EX.disp > 0 && EX.ativos === 0 && !(+EX.usada > 0) && !susp930(EX).length;\nasync function mfrust700(env, q, EX) {"
+ ],
+ [
+  "const M = mfrustAcha700((j && j.data) || [], EX, Date.now(), liv930, String(env.B1014 || '1') !== '0'); if (!M) return '';",
+  "const M0 = mfrustAcha700((j && j.data) || [], EX, Date.now(), liv930, String(env.B1014 || '1') !== '0'); if (!M0) return ''; const M = await vivas1067(env, q, M0); if (!M.length) { try { await cntMais(env, 'b1067_nota'); } catch (e) {} await log(env, 'f2', fone.slice(-4) + ' B1067: a proposta que não cabe na margem do extrato já foi descartada em nota do agente → não falei de margem usada'); return ''; }   /* B1067 */"
+ ],
+ [
+  "  await env.DB.prepare('INSERT OR REPLACE INTO kv (k, v, exp) VALUES (?1, ?2, ?3)').bind('mfrust:' + fone.replace",
+  "  if (semCtr1067(env, EX)) { try { await cntMais(env, 'b1067_livre'); } catch (e) {} await log(env, 'f2', fone.slice(-4) + ' B1067: extrato sem nenhum empréstimo e R$ ' + brl2(EX.disp) + ' livres; a ' + bn + ' nº ' + num + ' (parcela R$ ' + brl2(parc) + ') não cabe → agente chamado, nada ao cliente'); await f2Chama(env, { fone, fEnvio: q.fEnvio || fone, sid: q.sid, conv: q.conv, nome: nm }, 'o extrato do cliente mostra margem disponível R$ ' + brl2(EX.disp) + ' e NENHUM empréstimo ativo; a nossa ' + bn + ' nº ' + num + ' foi feita com parcela de R$ ' + brl2(parc) + ' e não cabe. NÃO mandei nada ao cliente. A margem está livre, não diga que está usada: veja as notas e siga pela parcela que cabe no extrato (valor novo só com o SIM dele).'); return 'agente chamado (B1067)'; }   /* B1067 */\n  await env.DB.prepare('INSERT OR REPLACE INTO kv (k, v, exp) VALUES (?1, ?2, ?3)').bind('mfrust:' + fone.replace"
+ ],
+ [
+  "function quali1001(cmd) { const s = String(cmd || '');",
+  "/* B1068 (engenheiro 27/12, falhas 4702 e 4703, final 2869): o agente escreve 'ROBO: Fulana de Tal (CPF 000…): conferir no Qualibank as QUA…' e a B1001 só reconhecia o pedido que já começava por 'conferir'; o robô \"pegou\" e o agente esperou 22 min por nada. Agora o nome e o CPF antes do verbo não atrapalham. B1068 = 0 desliga */\nconst semNome1068 = (s, env) => String(((env || (typeof ENV892 === 'undefined' ? null : ENV892)) || {}).B1068 || '1') === '0' ? s : s.replace(/^(ROB[OÔ]\\b\\s*:?\\s*)[^:\\n]{2,90}\\(\\s*CPF[^)\\n]{0,30}\\)\\s*[:,–—-]\\s*/i, '$1');\nfunction quali1001(cmd, env) { const s = semNome1068(String(cmd || ''), env);"
+ ],
+ [
+  "if (b1001On(env) && quali1001(cmd)) {",
+  "if (b1001On(env) && quali1001(cmd, env)) {"
+ ],
+ [
+  "const P9 = await f2Pega(env, fo); if (P9 && P9.st === 'fim') continue;",
+  "const P9 = await f2Pega(env, fo); /* B1069 (engenheiro 27/12, falha 4701, final 3048): o relógio da promessa ('em instantes te mando o valor') desistia calado se o pedido do telefone estava em 'fim', mesmo que esse fim fosse de um atendimento ANTERIOR à promessa. Agora só o fim de depois da promessa cala. B1069 = 0 desliga; contador b1069_fim */ if (P9 && P9.st === 'fim') { let t69 = Infinity; if (String(env.B1069 || '1') !== '0') { try { const r69 = await env.DB.prepare('SELECT t FROM f2 WHERE fone = ?1').bind(String(P9.fone || fo)).first(); if (r69) t69 = Math.max(+r69.t || 0, +P9.tSt || 0); } catch (e) {} } if (!(t69 < (+j.t || 0))) continue; try { await cntMais(env, 'b1069_fim'); } catch (e) {} }"
+ ]
+]
