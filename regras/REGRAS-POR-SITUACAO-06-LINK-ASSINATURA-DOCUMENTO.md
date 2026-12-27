@@ -77,7 +77,7 @@
 
 [B166] - **Antes de responder quem volta depois de simulação/link/negociação** → ler o histórico COMPLETO, inclusive "Ver sessões anteriores" e as **notas** do contato. O CPF pode estar no campo CPF das Variáveis ou numa nota; escolha de valor registrada em nota antiga vale (PADRAO-REGRAS-12-11-NOITE, PADRAO-REGRAS-12-11-2026, casos Ester e Josias).
 
-[B186] - **Link do C6 não saiu** → antes de trocar de banco, abrir a esteira (Autorizador → Aprovação/Consulta → SITUAÇÃO e ATIVIDADE). "SRCC – SEM COMISSAO" ou "PEN / AJUSTAR TABELA" = problema de tabela do nosso lado; trocar de banco não resolve → avisar a Stefany (PADRAO-REGRAS-10-11-2026, casos Luciana e Estefania).
+[B186] - **Link do C6 não saiu** → antes de trocar de banco, abrir a esteira (Autorizador → Aprovação/Consulta → SITUAÇÃO e ATIVIDADE). "PEN / AJUSTAR TABELA" = problema de tabela do nosso lado; trocar de banco não resolve → avisar a Stefany (PADRAO-REGRAS-10-11-2026). **"SRCC – SEM COMISSAO" = cadastro Não Me Perturbe → refazer SÓ no Quali, sem perguntar a ela (Stefany 25/12 14:18 e 26/12 22:31; troca o texto antigo, que mandava avisar).** Invalidez o Quali não faz.
 
 [B197] - **Cliente diz que finalizou** → conferir o status antes (nunca cobrar quem já concluiu). Concluiu → mensagem personalizada (a parte dele está feita, está em andamento no banco, a gente acompanha e avisa; sem data) + **/n02** (nunca sozinha) + 01 D; não fechar a conversa. Proposta parada e cliente cobrando pela 2ª vez → avisar a Stefany com nome, nº da proposta, valor e há quanto tempo (PADRAO-CLIENTE-FINALIZOU).
 

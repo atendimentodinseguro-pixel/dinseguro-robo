@@ -8,6 +8,14 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 ⚠️ **A 1ª linha deste arquivo decide qual conta faz o relatório da Régua da portabilidade** (tarefa agendada nas duas contas desde 26/12/2026). Ela precisa dizer sempre a troca certa, no formato `CONTA X → CONTA Y`: a conta da semana é a que vem depois da seta. Quem faz a passagem semanal atualiza essa linha.
 
+## 26/12 22:45 — chat do relatório de quem assinou (conta 2): B1019 RESERVADA, pronta e NÃO publicada
+
+- **Ordem da Stefany 26/12 22:31:** "sem comissão e Não Me Perturbe só o Quali por enquanto; já deveria ter padronizado para refazer automático".
+- **Falha:** o empréstimo novo já ia sozinho para o Quali; a TROCA do C6 que caía em SEM COMISSAO só parava e chamava o agente (B973).
+- **B1019 (chave B1019 = 0 volta como era):** a troca do C6 nessa situação é refeita na hora, só no Quali, e o link novo sai sozinho. Não refaz (chama o agente, com o motivo): Quali não faz (invalidez, contrato que não compra, banco fora do ar), etiqueta SAIR, pedido com troca de outro banco junto, combo com aumento/margem, já refeita há menos de 12 h. Não cancela nada no C6.
+- **Onde está:** `tools/deploy/prontos/b1019/` (trechos, gerador, `teste_b1019.mjs` e o `teste_b973.mjs` ajustado). Falta o OK da Stefany: muda quem recebe link. **Próximo número livre: B1020.** Não publicar sem o sim dela.
+- **Regra salva agora:** `REGRAS-ESSENCIAIS-AGENTE.md` (linha do C6 sem comissão) e B186 nos arquivos 05 e 06, que ainda mandava avisar a Stefany.
+
 ## 26/12 21:06 — chat da auditoria (conta 2): resposta da Stefany ao engenheiro — pode publicar quando só sobram os 11 erros antigos (B1015)
 
 - **Pergunta que o engenheiro deixou em `claude/ERROS-RONDA.md` (19:58, 20:40 e 21:01):** "pode publicar quando só sobram esses erros antigos?" Por ela, a B1012, a B1013 e a B1014 estavam prontas e paradas. Levei à Stefany às 21:00: "Posso escrever no registro do engenheiro, no GitHub, que ele pode publicar quando só sobrarem esses 11 erros antigos? Com isso ele publica sozinho a B1013 e a B1012." **Resposta dela, 21:04: "Sim".**

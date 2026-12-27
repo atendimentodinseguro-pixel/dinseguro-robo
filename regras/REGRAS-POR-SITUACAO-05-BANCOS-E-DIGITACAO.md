@@ -115,7 +115,7 @@
 
 [B185] - **Telefone da proposta = o WhatsApp do atendimento**, nunca o do cadastro do Multicorban; conferir DDD + celular antes de gravar (PADRAO-REGRAS-10-11-2026, caso Vilson).
 
-[B186] - **Link do C6 não saiu** → antes de trocar de banco, abrir a esteira (Autorizador → Aprovação/Consulta → SITUAÇÃO e ATIVIDADE). "SRCC – SEM COMISSAO" ou "PEN / AJUSTAR TABELA" = problema de tabela do nosso lado; trocar de banco não resolve → avisar a Stefany (PADRAO-REGRAS-10-11-2026, casos Luciana e Estefania).
+[B186] - **Link do C6 não saiu** → antes de trocar de banco, abrir a esteira (Autorizador → Aprovação/Consulta → SITUAÇÃO e ATIVIDADE). "PEN / AJUSTAR TABELA" = problema de tabela do nosso lado; trocar de banco não resolve → avisar a Stefany (PADRAO-REGRAS-10-11-2026). **"SRCC – SEM COMISSAO" = cadastro Não Me Perturbe → refazer SÓ no Quali, sem perguntar a ela (Stefany 25/12 14:18 e 26/12 22:31; troca o texto antigo, que mandava avisar).** Invalidez o Quali não faz.
 
 [B187] - **Pede para resolver algo no banco dele** (contrato, conta, desbloqueio no app do banco) → somos correspondentes e não temos acesso aos contratos dentro do banco; o caminho é a agência ou a central do banco dele. Se também pediu crédito, a consulta segue normal (PADRAO-ASSUNTO-DO-BANCO-DO-CLIENTE).
 
