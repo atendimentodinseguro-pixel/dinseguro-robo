@@ -1,0 +1,30 @@
+// Teste SEM ENVIO da B1025 (engenheiro 27/12, falha 4559). Dados inventados, funções reais. uso: node --no-warnings nuvem/teste_b1025.mjs [worker]
+process.env.TZ = 'America/Sao_Paulo';
+import { DatabaseSync } from 'node:sqlite'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
+const arq = process.argv[2] || new URL('./worker.js', import.meta.url).pathname, tmp = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'b1025-')), 'w.mjs');
+fs.writeFileSync(tmp, fs.readFileSync(arq, 'utf8').replace('export default {', 'const WORKERT = {') + '\nexport { nassVarre, ZEL_ET };\n'); const W = await import(tmp);
+let ok = 0, er = 0; const T = (n, c, i) => { if (c) ok++; else { er++; console.log('ERRO:', n, JSON.stringify(i ?? '').slice(0, 400)); } };
+const RD = Date; const agora = new RD('2026-12-23T10:00:00-03:00').getTime(); globalThis.Date = class extends RD { constructor(...a) { super(...(a.length ? a : [agora])); } static now() { return agora; } };
+const F = '5562988887777', F12 = '556288887777', SEM = '6a43bfc737dcd38f1bb54e56', E01 = '6b23589029381b8583653291';
+async function roda(o = {}) { const db = new DatabaseSync(':memory:'); db.exec('CREATE TABLE kv (k TEXT PRIMARY KEY, v TEXT, exp INTEGER); CREATE TABLE cnt (d TEXT, k TEXT, n INTEGER, PRIMARY KEY (d, k))'); for (const [k, v, exp] of o.kv || []) db.prepare('INSERT INTO kv VALUES (?,?,?)').run(k, typeof v === 'string' ? v : JSON.stringify(v), exp || agora + 864e5);
+  const ch = [], env = Object.assign({ RADAR_INI: '2026-12-01', ZR_API_KEY: 'k', NC_TOKEN: 'n', KV: { async get() { return null; }, async put() {}, async delete() {} }, DB: { prepare(sql) { let a = []; const q = { bind(...x) { a = x; return q; }, async first() { try { return db.prepare(sql).get(...a) ?? null; } catch (e) { return null; } }, async run() { try { return { meta: { changes: db.prepare(sql).run(...a).changes } }; } catch (e) { return { meta: {} }; } }, async all() { try { return { results: db.prepare(sql).all(...a) }; } catch (e) { return { results: [] }; } } }; return q; }, async batch() { return []; } } }, o.env);
+  const P = { id: 77, stage: 'awaiting_formalization', dates: { created_at: '2026-12-21 15:00:00' }, released_amount: 3200.5, customer: { name: 'MARIA SILVA', cpf: '00000000191', phones: [{ area_code: '62', number: '988887777' }] }, bank_reference: { proposal_number: '9001', formalization_link: 'https://assina.exemplo/abc', bank_status: 'PENDENTE FORMALIZACAO' } };
+  globalThis.fetch = async (u, op) => { u = String(u); ch.push(u + ' ' + String((op && op.body) || '')); const R = (j, s = 200) => new Response(JSON.stringify(j), { status: s }); if (/\/proposals\/77/.test(u)) return R({ data: P }); if (/\/proposals\?/.test(u)) return R({ data: [P], meta: {} }); if (/\/messages/.test(u)) return R({ messages: [] });
+    if (/chatId\//.test(u)) { if (!/includeClosed=true/.test(u)) return o.aberta ? R({ conversation: o.aberta }) : R({}, 404); if (o.quebra) throw new Error('rede'); return o.fechada ? R({ conversation: o.fechada }) : R({}, 404); } return R({ ok: true, success: true }); };
+  await W.nassVarre(env); const w = db.prepare("SELECT v FROM kv WHERE k = 'wa_ord'").get(), n = db.prepare("SELECT v FROM kv WHERE k = 'nass_77'").get(); return { mandou: !!(w && /assina\.exemplo/.test(w.v)), R: JSON.parse((n && n.v) || '{}'), ch, cnt: Object.fromEntries((() => { try { return db.prepare('SELECT k, n FROM cnt').all().map(x => [x.k, x.n]); } catch (e) { return []; } })()) }; }
+const conv = x => Object.assign({ _id: 'c'.repeat(24), chatId: F, isFechado: true, contato: { _id: 'd'.repeat(24) } }, x), MF = (id, f = F) => ['mfrust:' + f, { t: agora - 864e5, id, num: '9001' }];
+let r = await roda(); T('sem marca e sem conversa: manda como antes', r.mandou, r.R);
+r = await roda({ kv: [MF(77)] }); T('caso real: proposta com margem frustrada não recebe', !r.mandou && /B700/.test(r.R.sem || ''), r.R);
+r = await roda({ kv: [MF(77, F12)] }); T('marca guardada sem o 9', !r.mandou && /B700/.test(r.R.sem || ''), r.R);
+r = await roda({ kv: [MF(77), ['nass_77', { fone: F, cpf: '00000000191', tag: 1, nWa: 1 }]] }); T('tira a 01 E que a nuvem pôs', !r.mandou && r.R.tag === 0 && r.ch.some(x => /vincular_etiquetas/.test(x) && x.includes('labels_to_remove":["' + E01)), r.R);
+r = await roda({ kv: [MF(55)] }); T('marca de OUTRA proposta não segura a nova', r.mandou, r.R);
+r = await roda({ kv: [['mfrust:' + F, { id: 77 }, agora - 1000]] }); T('marca vencida não segura', r.mandou, r.R);
+r = await roda({ kv: [['mfrust:' + F, 'lixo']] }); T('marca ilegível = como era', r.mandou, r.R);
+r = await roda({ fechada: conv({ etiquetas: [SEM] }) }); T('conversa fechada com 01 I', !r.mandou && /01 I/.test(r.R.sem || ''), r.R);
+r = await roda({ fechada: conv({ contato: { _id: 'd'.repeat(24), etiquetas: [{ _id: SEM }] } }) }); T('01 I no contato, conversa fechada', !r.mandou && /01 I/.test(r.R.sem || ''), r.R);
+r = await roda({ fechada: conv({ etiquetas: [W.ZEL_ET.sair] }) }); T('SAIR com conversa fechada', !r.mandou && /SAIR/.test(r.R.sem || ''), r.R);
+r = await roda({ fechada: conv({ etiquetas: [] }) }); T('fechada sem etiqueta que barra: manda', r.mandou, r.R);
+r = await roda({ fechada: conv({ etiquetas: [SEM], chatId: '5511900000000' }) }); T('conversa de outro telefone não vale', r.mandou, r.R);
+r = await roda({ quebra: 1 }); T('erro de leitura = como era', r.mandou, r.R);
+r = await roda({ kv: [MF(77)], fechada: conv({ etiquetas: [SEM] }), env: { B1025: '0' } }); T('B1025 = 0: como era', r.mandou && !r.ch.some(x => /includeClosed/.test(x)), r.R);
+console.log('teste_b1025: ' + ok + ' certos · ' + er + ' errados'); process.exit(er ? 1 : 0);

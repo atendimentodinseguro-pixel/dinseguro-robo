@@ -1,0 +1,14 @@
+[
+ [
+  "async function nassVarre(env) { if (String(env.NASS || '1') === '0'",
+  "/* B1025 (engenheiro 27/12, falha 4559, final 3084): a nuvem leu o extrato, disse à cliente que a proposta não ia seguir por falta de margem (B700) e o radar de quem não assinou continuou mandando o link. (a) O radar não olhava a marca da B700 (mfrust:<telefone>, 30 dias): agora a proposta marcada ali não recebe lembrete; proposta nova do mesmo cliente segue normal. (b) Com a conversa FECHADA o radar não via etiqueta nenhuma (a busca só devolve conversa aberta), e as barreiras da B708 (sem margem, pago, fase final) e da B1013 (SAIR) não valiam: agora lê também a conversa fechada. Erro de leitura = como era. B1025 = 0 desliga; contadores b1025_frust e b1025_fechada */\nconst b1025On = env => String((env && env.B1025) || '1') !== '0';\nasync function frust1025(env, fone, id) { try { if (!b1025On(env) || !env.DB) return ''; const f = String(fone || '').replace(/\\D/g, ''); for (const v of new Set([f, f.length === 13 ? f.slice(0, 4) + f.slice(5) : f.slice(0, 4) + '9' + f.slice(4)])) { const r = await env.DB.prepare('SELECT v FROM kv WHERE k = ?1 AND exp > ?2').bind('mfrust:' + v, Date.now()).first(); if (!r || !r.v) continue; const m = JSON.parse(r.v); if (m && String(m.id || '') === String(id)) return 'o extrato mostrou que não tem margem para ela e o cliente já foi avisado (B700)'; } } catch (e) {} return ''; }\nasync function nassVarre(env) { if (String(env.NASS || '1') === '0'"
+ ],
+ [
+  "try { c708 = await nvConv(env, f9); } catch (e) {} let b708 = nassBarra708(x, P708, c708); if (!b708) { nD++;",
+  "try { c708 = await nvConv(env, f9); } catch (e) {} let fc1025 = false; if (!c708 && b1025On(env)) { try { c708 = await convFechada863(env, f9); fc1025 = !!c708; } catch (e) {} }   /* B1025 */ let b708 = nassBarra708(x, P708, c708); if (!b708) { nD++;"
+ ],
+ [
+  "try { await cntMais(env, 'b1013_sair'); } catch (e) {} } if (b708) { R.sem = 'B708: ' + b708;",
+  "try { await cntMais(env, 'b1013_sair'); } catch (e) {} } { const fr = await frust1025(env, f9, id); if (fr) b708 = fr; if (fr || (fc1025 && /etiqueta /.test(b708))) { try { await cntMais(env, fr ? 'b1025_frust' : 'b1025_fechada'); } catch (e) {} } }   /* B1025 */ if (b708) { R.sem = 'B708: ' + b708;"
+ ]
+]
