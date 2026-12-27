@@ -1,0 +1,29 @@
+// Teste SEM ENVIO da B1037 (Stefany 27/12 09:14: a etiqueta SAIR não tem mais efeito no atendimento). Dados inventados, funções reais. uso: node --no-warnings nuvem/teste_b1037.mjs (W8SRC=outra cópia)
+// Usa os mundos de mentira dos testes b980 (zelador), b1025 (radar de quem não assinou) e b1013 (WhatsApp Web), sem repetir o código deles.
+import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url'; import { spawnSync } from 'node:child_process';
+const AQUI = process.env.AQUI || path.dirname(fileURLToPath(import.meta.url)), SRC = process.env.W8SRC || path.join(AQUI, 'worker.js'); let ruim = 0;
+function parte(base, corte, trocas, corpo, args = []) { const t = fs.readFileSync(path.join(AQUI, base), 'utf8'), c = t.indexOf(corte); if (c < 0) throw new Error(base + ' mudou'); let s = t.slice(0, c); for (const [a, b] of trocas) { if (!s.includes(a)) throw new Error(base + ' mudou: ' + a); s = s.replace(a, b); }
+  const arq = path.join(AQUI, '.tmp_b1037_' + process.pid + '.mjs'); fs.writeFileSync(arq, s + corpo + `\nconsole.log('b1037 (${base}): ' + ok + ' certos · ' + er + ' errados'); process.exit(er ? 1 : 0);`); let r; try { r = spawnSync(process.execPath, ['--no-warnings', arq, ...args], { env: { ...process.env, W8SRC: SRC }, encoding: 'utf8', timeout: 120000 }); } finally { fs.unlinkSync(arq); }
+  console.log(((r.stdout || '') + (r.stderr || '').slice(0, 1500)).trim()); if (r.status !== 0) ruim = 1; }
+// (1) zelador
+parte('teste_b980.mjs', '// (1) varredura do bot', [['export { zelUm,', 'export { zjDecide, ZJ_ST, ZEL_ET, PAROU1037, zelUm,']], `
+async function z(et, msgs, env) { G.ped = []; G.env = []; G.ag = []; G.conv = { _id: CV, chatId: F, sessionId: 'sid1', etiquetas: et, createdAt: new Date(Date.now() - 5 * H * MIN).toISOString(), pushName: 'Teste' }; G.msgs = msgs; const w = mundo(env); await W.zelUm(w.env, { fone: F, sid: 'sid1', v: '{}' }); return { ag: G.ag.length, fecha: /fechad|FECHA|encerr/i.test(w.reg('zel')), z: w.reg('zel') }; }
+const S1 = W.ZEL_ET.sair, S2 = W.ZEL_ET.sair2, PERG = [m('atendente', 'Bom dia', 90), m('usuario', 'quero saber da minha proposta', 45)], PARA = [m('atendente', 'Bom dia', 90), m('usuario', 'Não quero receber mais mensagens', 45)], CONV = [m('usuario', 'quero sim', 60), m('atendente', 'Aqui está a sua simulação', 45)];
+let r = await z([S1], PERG); T('SAIR e cliente sem resposta: chama o agente', r.ag === 1, r); r = await z([S2], PERG); T('2ª etiqueta SAIR: igual', r.ag === 1, r); r = await z([], PERG); T('sem etiqueta: igual', r.ag === 1, r);
+r = await z([S1], PERG, { B1037: '0' }); T('B1037 = 0: como era, não chama', r.ag === 0, r); r = await z([S1], PARA); T('última mensagem é o pedido de parar: não chama', r.ag === 0, r);
+const a = await z([S1], CONV), b = await z([], CONV), c = await z([S1], CONV, { B1037: '0' }); T('conversa andando com SAIR: igual a quem não tem', a.fecha === b.fecha && !a.fecha, [a.z, b.z]); T('B1037 = 0: fechava', c.fecha, c.z);
+const D = (L, on) => W.zjDecide([S1], '', L, null, on).stage; T('funil: tem link sem assinar → Link enviado, não Desistiu', D(['awaiting_formalization'], true) === W.ZJ_ST.link && D(['awaiting_formalization'], false) === W.ZJ_ST.desist); T('funil: sem proposta segue Desistiu; assinou segue Assinou', D(null, true) === W.ZJ_ST.desist && D([], true) === W.ZJ_ST.desist && D(['in_progress'], true) === W.ZJ_ST.ass);
+for (const t of ['SAIR', 'Pare.', 'Não reconheço', 'não tenho interesse!', 'nao quero mais mensagens']) T('é pedido de parar: ' + t, W.PAROU1037(t)); for (const t of ['quando vai sair o dinheiro?', 'não quero o de 96x, quero 108x', 'como faço para sair do bloqueio', 'cancelar a antiga e fazer essa', '', 'ok']) T('não é pedido de parar: ' + t, !W.PAROU1037(t));
+`);
+// (2) radar de quem não assinou, conversa fechada
+parte('teste_b1025.mjs', 'let r = await roda();', [['if (/\\/messages/.test(u)) return R({ messages: [] });', "if (/\\/messages/.test(u)) { if (o.msgQuebra) throw new Error('rede'); return R({ messages: (o.msgs || []).map((t, i) => ({ _id: 'm' + i, autor: 'usuario', createdAt: new Date(agora - 864e5 + i * 1000).toISOString(), mensagem: { type: 'text', mensagem: t } })) }); }"]], `
+const FE = { fechada: conv({ etiquetas: [W.ZEL_ET.sair] }) }; let r = await roda(FE); T('SAIR: recebe o lembrete', r.mandou && r.cnt.b1037_segue === 1, r.R); r = await roda({ ...FE, msgs: ['sair', 'quero sim'] }); T('pediu para parar e depois voltou a falar: recebe', r.mandou, r.R);
+r = await roda({ ...FE, msgs: ['quero', 'SAIR'] }); T('última mensagem é SAIR: não recebe', !r.mandou, r.R); r = await roda({ ...FE, msgQuebra: 1 }); T('erro de leitura: segue o atendimento', r.mandou, r.R); r = await roda({ ...FE, env: { B1037: '0' } }); T('B1037 = 0: como era', !r.mandou && /SAIR/.test(r.R.sem || ''), r.R);
+r = await roda({ fechada: conv({ etiquetas: [W.ZEL_ET.sair, SEM] }) }); T('sem margem segue barrando', !r.mandou && /01 I/.test(r.R.sem || ''), r.R);
+`, [SRC]);
+// (3) texto com link pelo WhatsApp Web
+parte('teste_b1013.mjs', '// (c) SAIR', [['return R({ messages: [] });', "return R({ messages: (o.msgs || []).map((t, i) => ({ _id: 'm' + i, autor: 'usuario', createdAt: new Date(Date.now() - 2 * 864e5 + i * 1000).toISOString(), mensagem: { type: 'text', mensagem: t } })) });"]], `
+ok = 0; const LK = 'Boa tarde! O seu link: https://banco.exemplo/abc', pede = async o => W.waPede949(mundo({ fechada: 1, etq: [W.ZEL_ET.sair], ...o }).env, { fone: F, conv: CV, texto: LK });
+let r = await pede({}); T('SAIR recebe link', !!r.ok, r); r = await pede({ msgs: ['não tenho interesse'] }); T('última mensagem é pedido de parar: não recebe, com o motivo', !r.ok && /parar de receber/.test(r.motivo), r); r = await pede({ env: { B1037: '0' } }); T('B1037 = 0: como era', !r.ok && /SAIR/.test(r.motivo), r);
+`, [SRC]);
+process.exit(ruim);

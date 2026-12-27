@@ -22,7 +22,7 @@ r = await roda({ kv: [['mfrust:' + F, { id: 77 }, agora - 1000]] }); T('marca ve
 r = await roda({ kv: [['mfrust:' + F, 'lixo']] }); T('marca ilegível = como era', r.mandou, r.R);
 r = await roda({ fechada: conv({ etiquetas: [SEM] }) }); T('conversa fechada com 01 I', !r.mandou && /01 I/.test(r.R.sem || ''), r.R);
 r = await roda({ fechada: conv({ contato: { _id: 'd'.repeat(24), etiquetas: [{ _id: SEM }] } }) }); T('01 I no contato, conversa fechada', !r.mandou && /01 I/.test(r.R.sem || ''), r.R);
-r = await roda({ fechada: conv({ etiquetas: [W.ZEL_ET.sair] }) }); T('SAIR com conversa fechada', !r.mandou && /SAIR/.test(r.R.sem || ''), r.R);
+r = await roda({ fechada: conv({ etiquetas: [W.ZEL_ET.sair] }), env: { B1037: '0' } }); T('SAIR com conversa fechada (antes da B1037)', !r.mandou && /SAIR/.test(r.R.sem || ''), r.R);
 r = await roda({ fechada: conv({ etiquetas: [] }) }); T('fechada sem etiqueta que barra: manda', r.mandou, r.R);
 r = await roda({ fechada: conv({ etiquetas: [SEM], chatId: '5511900000000' }) }); T('conversa de outro telefone não vale', r.mandou, r.R);
 r = await roda({ quebra: 1 }); T('erro de leitura = como era', r.mandou, r.R);
