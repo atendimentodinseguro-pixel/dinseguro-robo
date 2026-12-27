@@ -1,0 +1,9 @@
+// gera a B1021: aplica o trecho em nuvem/worker.js e salva tools/deploy/publicar/b1021.json · uso: node tools/deploy/gera_b1021.mjs
+import fs from 'node:fs';
+const W = new URL('../../nuvem/worker.js', import.meta.url).pathname; let s = fs.readFileSync(W, 'utf8'); const H = [];
+const t = (v, n) => { const k = s.split(v).length - 1; if (k !== 1) throw new Error('trecho aparece ' + k + ' vez(es): ' + v.slice(0, 80)); s = s.replace(v, () => n); H.push([v, n]); };
+t("const nc818 = String((R.st || {})[R.id] || '').slice(0, 40); if (R.e818 === 1", String.raw`const nc818 = String((R.st || {})[R.id] || '').slice(0, 40);
+        /* B1021 (engenheiro 27/12, falhas 4341 e 4553, final 6185): troca do C6 REPROVADA na esteira do banco, com o New Corban parado em 'AJUSTAR REFIN', já tinha sido refeita e assinada em 25/12; a régua da antiga ficava esperando para sempre e virava falha a cada 100 voltas. Depois de 30 min (e a cada 10 voltas), usa a mesma busca da B981 (mesmo CPF, produto e parcela, mais nova e viva): achou → a régua da antiga para, sem mandar nada nem chamar ninguém. Leitura falhou ou não há outra = como era. B1021 = 0 desliga; contador b1021_refeita */
+        if (String(env.B1021 || '1') !== '0' && R.e818 % 10 === 4) { let n1021 = ''; try { const g1021 = await ncReq2(env, 'GET', '/proposals/' + R.id); n1021 = await refeita981(env, (g1021 && g1021.data) || g1021 || {}, R.id); } catch (e1021) {} if (n1021) { R.fim = 'proposta ' + R.id + ' REPROVADA na esteira do C6 → já refeita na ' + n1021 + ', nada a refazer (B1021)'; await grava(); await log(env, 'f2', String(R.fone).slice(-4) + ' RÉGUA DA PORT: encerrada · ' + R.fim); try { await cntMais(env, 'b1021_refeita'); } catch (eC) {} continue; } }
+        if (R.e818 === 1`);
+fs.writeFileSync(W, s); fs.writeFileSync(new URL('./publicar/b1021.json', import.meta.url).pathname, JSON.stringify(H, null, 1)); console.log(H.length + ' trechos');
