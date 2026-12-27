@@ -1,0 +1,26 @@
+[
+ [
+  "async function anota997(env, ag, sid, conta, L) {",
+  "/* B1024 (engenheiro 27/12, falhas 4557 e 4558) — (a) cliente que manda a senha na conversa: o texto ia inteiro no chamado do agente e ficava guardado na lista de chamados (2 h) e no motivo (24 h). Agora o que parece senha é trocado por um aviso ANTES de guardar e de chamar, e o que já está na lista é limpo na próxima gravação. Só no chamado: o atendimento lê a conversa como antes. (b) a leitura completa do extrato é dividida em partes de 3.500 letras, mas a nota cortava tudo em 900: só aparecia 1 contrato. Agora a parte sai inteira; o agente recebe até 12.000 letras de notas por vez e o resto fica na fila. (c) o mesmo extrato mandado de novo na mesma conversa não repete as notas da leitura completa. B1024 = 0 desliga; contadores b1024_senha e b1024_repete */\nconst b1024On = env => String((env && env.B1024) || '1') !== '0', TAPA1024 = '[parece senha: escondida pela nuvem]';\nconst senha1024 = (w, fala) => { const x = w.replace(/^[\"'“”(:;,]+|[\"'“”),;:]+$/g, ''); if (x.length < 6 || x.length > 70 || /^https?:|^www\\.|^R\\$|@[\\w-]+\\.\\w|\\.(?:pdf|jpe?g|png|mp4|ogg|docx?)$/i.test(x)) return ''; const l = /[a-zà-ú]/i.test(x), d = /\\d/.test(x); if (fala) return (l && d) || /^\\d{6}$|^\\d{8}$/.test(x) || (l && /[@#$!%&*]./.test(x)) ? x : ''; return x.length >= 8 && l && d && (/[@#$!%&*]/.test(x) || (/[a-z]/.test(x) && /[A-Z]/.test(x))) ? x : ''; };\nconst acha1024 = tx => { const t = String(tx || ''), fala = /\\bsenha\\b/i.test(t); return [...new Set(t.split(/\\s+/).map(w => senha1024(w, fala)).filter(Boolean))]; };\nfunction tapa1024(env, txt, motivo) { txt = String(txt || ''); motivo = String(motivo || ''); if (!b1024On(env)) return { txt, motivo, n: 0 }; const S = acha1024(txt); for (const m of motivo.matchAll(/(?:escreveu|respondeu|disse|mandou|mensagem|tinha escrito outra coisa)[^\"\\n]{0,30}\"([^\"\\n]{1,300})\"/gi)) S.push(...acha1024(m[1])); S.sort((a, b) => b.length - a.length); for (const x of S) { txt = txt.split(x).join(TAPA1024); motivo = motivo.split(x).join(TAPA1024); } return { txt, motivo, n: S.length }; }\nasync function anota997(env, ag, sid, conta, L) {"
+ ],
+ [
+  "V.push({ t: ag, sid, c: conta, L }); await poe997(",
+  "V.push({ t: ag, sid, c: conta, L }); for (const v of V) for (const it of (v && v.L) || []) { const q = tapa1024(env, it.txt, it.motivo); if (q.n) { it.txt = q.txt; it.motivo = q.motivo; } }   /* B1024 */ await poe997("
+ ],
+ [
+  "async function chamaClaude(env, ag, fone, nome, conv, motivo, txt, plat, velho) { try {",
+  "async function chamaClaude(env, ag, fone, nome, conv, motivo, txt, plat, velho) { try { const q = tapa1024(env, txt, motivo); if (q.n) { txt = q.txt; motivo = q.motivo; await cntMais(env, 'b1024_senha'); } } catch (e) {}   /* B1024 */ try {"
+ ],
+ [
+  "' — ' + texto).slice(0, 900); const conv = String(x.conv || '');",
+  "' — ' + texto).slice(0, b1024On(env) && /LEITURA COMPLETA DO EXTRATO|^☁️ NUVEM \\(\\d+\\/\\d+\\) — /.test(String(texto)) ? 3900 : 900); const conv = String(x.conv || '');   /* B1024 */"
+ ],
+ [
+  "const L = (rs && rs.results) || []; for (const r of L) await env.DB.prepare('UPDATE notaq SET ent = ?2 WHERE id = ?1')",
+  "let L = (rs && rs.results) || []; if (String(env.B1024 || '1') !== '0') { let c = 0; const i = L.findIndex((r, k) => (c += String(r.tx || '').length) > 12000 && k > 0); if (i > 0) L = L.slice(0, i); }   /* B1024 */ for (const r of L) await env.DB.prepare('UPDATE notaq SET ent = ?2 WHERE id = ?1')"
+ ],
+ [
+  "const tx = extTudoTx(R); const partes = [];",
+  "const tx = extTudoTx(R); if (b1024On(env)) { let h = 5381; for (const c of tx) h = ((h * 33) ^ c.codePointAt(0)) >>> 0; const kR = 'extnotr_' + String(ref.conv || ref.sid || ref.fone).slice(-40) + '_' + h.toString(36) + '_' + tx.length; if (await kvGet1438(env, kR)) { try { await cntMais(env, 'b1024_repete'); } catch (e) {} throw 0; } await kvPut1438(env, kR, '1', { expirationTtl: 86400 }); }   /* B1024 */ const partes = [];"
+ ]
+]
