@@ -1,0 +1,14 @@
+[
+ [
+  "async function rptRoda(env) {",
+  "/* B1012 (engenheiro 26/12, falha 4532, final 8308): com a contagem parada no C6, a régua só lia a conversa a cada 30 min: o \"Combinado\" das 19:06 foi respondido às 19:34, junto com o agente, que já atendia a cliente. Agora (a) nas 2 h depois do Dia 0, sem o COMBINADO, lê a cada 5 min; (b) agente atendendo este cliente → a resposta padrão não sai, quem responde é ele. B1012 = 0 desliga; contador b1012_agente */\nconst b1012On = env => String((env && env.B1012) || '1') !== '0';\nasync function atende1012(env, fone, tMsg) { try { if (!(await agpDb(env))) return false; const o = await env.DB.prepare('SELECT id FROM agp WHERE tc > ?1 AND instr(cli, ?2) > 0').bind(Math.max(Date.now() - 6 * 60000, +tMsg || 0), '\"' + String(fone) + '\"').first(); return !!o; } catch (e) { return false; } }   /* só vale o agente chamado DEPOIS da fala do cliente (ele já a leu); a mesma conta de 6 min da B1007 */\nasync function rptRoda(env) {"
+ ],
+ [
+  "if (/combinad/i.test(t) && !R.comb && !nos(RPT_MARCA.comb)) { if (hh >= 7) {",
+  "if (/combinad/i.test(t) && !R.comb && !nos(RPT_MARCA.comb)) { if (b1012On(env) && await atende1012(env, R.fone, x.t)) { R.comb = ag; try { await cntMais(env, 'b1012_agente'); } catch (eC) {} await log(env, 'f2', String(R.fone).slice(-4) + ' RÉGUA DA PORT: COMBINADO com o agente já atendendo → a resposta padrão não sai (B1012)'); continue; } if (hh >= 7) {"
+ ],
+ [
+  "R.prox = ag + 30 * 60000; await grava(); continue; }\n          R.cip = (!R.cipEsp",
+  "R.prox = ag + (b1012On(env) && !R.comb && ag - (+R.d0 || 0) < 2 * 3600000 ? 5 : 30) * 60000; await grava(); continue; }\n          R.cip = (!R.cipEsp"
+ ]
+]

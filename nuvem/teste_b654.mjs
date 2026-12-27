@@ -6,7 +6,7 @@ const reE = new Function('return ' + src.match(/const RPT_ENVIOU = (\/.*?\/i);/)
 for (const a of ['REPRESA ENVIO CIP', 'AGUARDA REFIN', 'AGUARDA FORM DIG WEB', 'DOCUMENTOS PENDENTES', 'CONSULTA MARGEM', 'AJUSTAR TABELA', 'ANALISE CREDITO']) T('não enviou: ' + a, re.test(a + ' AND'));
 for (const a of ['AG SALDO', 'AGUARDA SLDO PORT', 'AGUARDA AVERBACAO', 'AVERBE JA', 'AGUARDA ANUENCIA', 'AGUARDA PAGAMENTO', 'INTEGRADA']) T('já enviou: ' + a, !re.test(a + ' AND'));
 const i = src.indexOf('/* B654 RPT_CIP'); const bloco = src.slice(i, src.indexOf('/* Dias 1 a 5 */', i));
-T('segura com continue antes dos Dias', /R\.prox = ag \+ 30 \* 60000; await grava\(\); continue; \}/.test(bloco));
+T('segura com continue antes dos Dias', /R\.prox = ag \+ (?:30|\(b1012On\(env\)[^;]*\? 5 : 30\)) \* 60000; await grava\(\); continue; \}/.test(bloco));
 T('mensagem única', /!R\.cipAv && ag >= rptUtil\(\+R\.d0, 1\) && !nos\(RPT_MARCA\.cip\)/.test(bloco));
 T('aviso 2 dias úteis', /!R\.cipAl && ag >= rptUtil\(\+\(R\.ass \|\| R\.d0\), 2\)/.test(bloco));
 T('chave RPT_CIP', /String\(env\.RPT_CIP \|\| '1'\) !== '0'/.test(bloco));
