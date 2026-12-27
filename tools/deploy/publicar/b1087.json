@@ -1,0 +1,6 @@
+[
+ [
+  "if (!q9 && String(env.RFF_SEMENVIO || '1') !== '0' &&",
+  "if (!q9 && !R.fase && String(env.B1087 || '1') !== '0' && NT9.some(x => x.t > (+R.cria || 0) && /AGENTE NUVEM/.test(x.tx) && /n[ãa]o cobrar (?:o |a )?(?:desbloqueio|anu[êe]ncia)/i.test(x.tx))) q9 = 'o agente anotou para não cobrar desbloqueio/anuência';   /* B1087 (engenheiro 27/12, falha 4747, final 3120): bloqueio por TBM, o agente anotou 'não cobrar desbloqueio da pensão' e a régua sem fase registrou falha em 3 h. Só muda o registro. B1087 = 0 desliga */ if (!q9 && String(env.RFF_SEMENVIO || '1') !== '0' &&"
+ ]
+]

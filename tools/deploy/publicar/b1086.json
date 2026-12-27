@@ -1,0 +1,14 @@
+[
+ [
+  "async function ret959Le(env, fone, conv, ms, ag) {",
+  "/* B1086 (engenheiro 27/12, falha 4750, final 3706): o título 'AGENTE NUVEM 18:12 — DESPEDIDA COM RETORNO MARCADO (B659): às 18:08 e 18:10 …' era lido como retorno para as 18:08, na frente da linha 'RETORNO COMBINADO: 29/12 às 9h', e a nuvem chamava o agente na hora. Agora a linha própria do retorno vem antes do título, e hora que já passou no título não é retorno. B1086 = 0 desliga */\nfunction tit1086(env, tx, Z, tN) { if (String((env && env.B1086) || '1') === '0') return Z; const tit = y => /AGENTE NUVEM/.test(tx.slice(tx.lastIndexOf('\\n', y.i) + 1, y.i)); return [...Z.filter(y => !tit(y)), ...Z.filter(y => { if (!tit(y)) return false; const q = quando959(y.q, tN); return !(q && q <= tN); })]; }\nasync function ret959Le(env, fone, conv, ms, ag) {"
+ ],
+ [
+  "const Z = [...tx.matchAll(RET959)].map(z => {",
+  "const Z = tit1086(env, tx, [...tx.matchAll(RET959)].map(z => {"
+ ],
+ [
+  "return { q, m: q === q0 ? z[1].slice(q.length) : z[1] }; }); if (!Z.length) continue;",
+  "return { q, m: q === q0 ? z[1].slice(q.length) : z[1], i: z.index }; }), T(m)); if (!Z.length) continue;"
+ ]
+]
