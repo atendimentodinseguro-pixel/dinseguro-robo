@@ -1,0 +1,26 @@
+[
+ [
+  ".replace(/\\b(quero|opcao|opcoes|as|os|a|o|so|apenas|somente|e|numero|numeros|pode|ser|fazer)\\b/g, ' '); if (/[^\\d\\s,.+\\/-]/.test(u2)) return null; const ds",
+  ".replace(/(\\d)\\s*e\\s*(?=\\d)/g, '$1 ')/* B1014 (falha 4542): '1e2' grudado */.replace(/\\b(quero|opcao|opcoes|as|os|a|o|so|apenas|somente|e|numero|numeros|pode|ser|fazer)\\b/g, ' '); if (/[^\\d\\s,.+\\/-]/.test(u2)) return null; const ds"
+ ],
+ [
+  "const b971On = env => String((env && env.B971) || '1') !== '0';",
+  "const b971On = env => String((env && env.B971) || '1') !== '0';\n/* B1014 (engenheiro 26/12, falha 4541, final 7782): o C6 reprovou a troca às 17:31, o refazer não deu link e às 18:53 saiu 'responda SIM que deixo a proposta prontinha'. repr1014 = hora da nota B799 sem oferta nem link nosso depois dela; 0 = não é o caso. O toque não sai e o agente é chamado 1 vez. B1014 = 0 desliga; contador b1014_toque */\nconst repr1014 = (env, ms, ag) => { try { if (String((env && env.B1014) || '1') === '0') return 0; const T = m => Date.parse(m && m.createdAt) || 0, L = (ms || []).filter(m => m && !m.isRemoved); const t = Math.max(0, ...L.filter(m => m.autor === 'comentario' && ag - T(m) < 3 * 864e5 && /^\\s*☁️ NUVEM[^\\n]*TROCA C6 REPROVADA \\(B799\\)/.test(f2TxtMsg(m))).map(T)); return t && !L.some(m => T(m) > t && !['usuario', 'system', 'comentario'].includes(m.autor) && /R\\$\\s*\\d|https?:\\/\\//i.test(f2TxtMsg(m))) ? t : 0; } catch (e) { return 0; } };"
+ ],
+ [
+  "      if (acao === 'toque' && await ext964(env, r.fone, ms, await f2Pega(env, r.fone))) {",
+  "      if (acao === 'toque') { const r1014 = repr1014(env, ms, ag); if (r1014) { delete S.prox; const novo = +S.r1014 !== r1014; S.r1014 = r1014; await grava(ag); if (novo) { if (modo === '1') { try { await chamaClaude(env, ag, r.fone, nmC9, String(c._id), 'TROCA REPROVADA, CLIENTE SEM RETORNO (B1014): o C6 reprovou a troca (nota das ' + hm2(r1014) + ') e não saiu link nem oferta nova depois. NÃO pedir SIM nem dizer que a proposta está prontinha. Conferir o que ainda dá para fazer em outro banco e dar o retorno ao cliente; se falta o EXTRATO DE EMPRÉSTIMO, ajudar a tirar no Meu INSS. Não prometer valor. Não mandar nada se já foi atendido, recusou ou adiou.', '', 'Zap Responder'); } catch (e) {} } try { await log(env, 'zel', r.fone.slice(-4) + ' toque da simulação NÃO sai: troca reprovada às ' + hm2(r1014) + ' e nada novo depois → agente chamado (B1014)'); await cntMais(env, 'b1014_toque'); } catch (e) {} } return; } }   /* B1014 */\n      if (acao === 'toque' && await ext964(env, r.fone, ms, await f2Pega(env, r.fone))) {"
+ ],
+ [
+  "  return M.length ? M : null; }\nconst MFRUST_TX",
+  "  /* B1014 (falha 4543, final 0258): a nuvem disse 'margem toda usada, não precisa desbloquear' por uma FACTA antiga sem assinatura, com a do Quali assinada e cabendo na margem do extrato. Há proposta em andamento que cabe → as que esperam assinatura não contam */ if (so1014 && L.some(q => { const nb = String(((q.benefit || {}).registration_number) || '').replace(/\\D/g, '').replace(/^0+/, ''), v = +((q.proposal || {}).installment_amount) || 0; return q.stage === 'in_progress' && (!nbEx || !nb || nb === nbEx) && v > 0 && v <= (+EX.disp || 0) + 1; })) { const A = M.filter(q => q.stage === 'in_progress'); return A.length ? A : null; }\n  return M.length ? M : null; }\nconst MFRUST_TX"
+ ],
+ [
+  "function mfrustAcha700(props, EX, ag, liv930) {",
+  "function mfrustAcha700(props, EX, ag, liv930, so1014) {"
+ ],
+ [
+  "EX, Date.now(), liv930); if (!M) return '';",
+  "EX, Date.now(), liv930, String(env.B1014 || '1') !== '0'); if (!M) return '';"
+ ]
+]
