@@ -1,0 +1,8 @@
+// gera a B1017: aplica os trechos em nuvem/worker.js e salva tools/deploy/publicar/b1017.json · uso: node tools/deploy/gera_b1017.mjs
+import fs from 'node:fs';
+const W = new URL('../../nuvem/worker.js', import.meta.url).pathname; let s = fs.readFileSync(W, 'utf8'); const H = [];
+const t = (v, n) => { const k = s.split(v).length - 1; if (k !== 1) throw new Error('trecho aparece ' + k + ' vez(es): ' + v.slice(0, 80)); s = s.replace(v, () => n); H.push([v, n]); };
+t("function b829Fp(env, tx, nota) { if (String(env.B829_FP || '1') === '0') return tx; let n = b829N(tx);", String.raw`/* B1017 (engenheiro 26/12, falhas 4549 e 4550, final 7471): "se mandarem link da de R$ X antes disso, é só não assinar" fala do link da OUTRA empresa (duas trocas do mesmo contrato, B597), não ensina a não assinar a nossa. Só quando a MESMA frase traz "se (eles / a outra empresa / o outro banco) mandar(em) …" antes e não cita a nossa. O resto do texto continua lido. B1017 = 0 desliga */
+const CONC1017 = /\bse (?:(?:eles|elas|(?:a |essa |aquela )?outra empresa|(?:o |esse |aquele )?outro banco) (?:te |lhe )?(?:mandar|enviar)(?:em)?|(?:te |lhe )?(?:mandarem|enviarem))\b(?:(?!\b(?:noss[oa]s?|aqui|gente|dinseguro|meu|minha|eu)\b)(?:[^.!?;\n]|\.(?=\d))){0,90}?\b(?:e so|basta) nao assinar\b(?!(?:[^.!?;\n]|\.(?=\d)){0,60}\b(?:noss[oa]s?|aqui|dinseguro)\b)/g;
+function b829Fp(env, tx, nota) { if (String(env.B829_FP || '1') === '0') return tx; let n = b829N(tx); if (!nota && String(env.B1017 || '1') !== '0') { const n1017 = n.replace(CONC1017, ' '); if (n1017 !== n) tx = n = n1017; }`);
+fs.writeFileSync(W, s); fs.writeFileSync(new URL('./publicar/b1017.json', import.meta.url).pathname, JSON.stringify(H, null, 1)); console.log(H.length + ' trechos');

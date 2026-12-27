@@ -1,0 +1,6 @@
+[
+ [
+  "function b829Fp(env, tx, nota) { if (String(env.B829_FP || '1') === '0') return tx; let n = b829N(tx);",
+  "/* B1017 (engenheiro 26/12, falhas 4549 e 4550, final 7471): \"se mandarem link da de R$ X antes disso, é só não assinar\" fala do link da OUTRA empresa (duas trocas do mesmo contrato, B597), não ensina a não assinar a nossa. Só quando a MESMA frase traz \"se (eles / a outra empresa / o outro banco) mandar(em) …\" antes e não cita a nossa. O resto do texto continua lido. B1017 = 0 desliga */\nconst CONC1017 = /\\bse (?:(?:eles|elas|(?:a |essa |aquela )?outra empresa|(?:o |esse |aquele )?outro banco) (?:te |lhe )?(?:mandar|enviar)(?:em)?|(?:te |lhe )?(?:mandarem|enviarem))\\b(?:(?!\\b(?:noss[oa]s?|aqui|gente|dinseguro|meu|minha|eu)\\b)(?:[^.!?;\\n]|\\.(?=\\d))){0,90}?\\b(?:e so|basta) nao assinar\\b(?!(?:[^.!?;\\n]|\\.(?=\\d)){0,60}\\b(?:noss[oa]s?|aqui|dinseguro)\\b)/g;\nfunction b829Fp(env, tx, nota) { if (String(env.B829_FP || '1') === '0') return tx; let n = b829N(tx); if (!nota && String(env.B1017 || '1') !== '0') { const n1017 = n.replace(CONC1017, ' '); if (n1017 !== n) tx = n = n1017; }"
+ ]
+]
