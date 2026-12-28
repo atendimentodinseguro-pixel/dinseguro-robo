@@ -643,3 +643,5 @@
 
 - **28/12 — B1153 e B1154 RESERVADAS (engenheiro da nuvem; em andamento).** **B1153** = falhas 4996 e 4980: troca CANCELADA no Quali vem com a descrição em código ("104", "74") e a régua e o funil não reconhecem. **B1154** = falhas 4993 e 4977: a 01 D de outra proposta não sobe o card para Assinou enquanto o link novo está sem assinar. Por favor não mexer em `rptRoda`, `pfRoda` nem no trecho ZEL_CARD01D do `zelUm`. **Próximo número livre: B1155**
 - **28/12 — B1155 e B1156 RESERVADAS (2ª sessão do engenheiro da nuvem, em paralelo com a da B1153; em andamento).** **B1155** = falha 4998 (final 7902): desistência não é "oferta do banco de origem" no chamado da régua. **B1156** = falha 4999: a trava do agente "sem chamado por mudança de status" vale no `agSoMudou`. Por favor não mexer nesse trecho. **Próximo número livre: B1157**
+
+- **28/12 — B1158 RESERVADA (engenheiro da nuvem, sessão das 12h; em andamento)** = falhas 4983, 4985 e 4987: o chamado do aumento leva o link do pacote antigo. Por favor não mexer em `aumAgente`. B1153 e B1154 já estão no ar (12:10). **Próximo número livre: B1159**
