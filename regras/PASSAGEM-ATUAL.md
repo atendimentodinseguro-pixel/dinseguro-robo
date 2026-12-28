@@ -14,6 +14,12 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 
 
+## 28/12 14:38 — chat "relatórios e documentos" (conta 1): ASSUMIDO
+
+- Pacote conferido: os totais do período, do dia e do racional bateram com a passagem. Ninguém novo assinou das 14:24 às 14:36 (New Corban).
+- **O Chrome do atendimento não aparece ligado à conta 1.** Sem ele este chat não lê a esteira do C6 nem o D1: a conferência do intervalo de 10:11 a 14:27 pela tela segue pendente. Pedido à Stefany.
+- Conector do Zap recusou 2 buscas por limite de uso do atendente. Nada publicado, nenhum dado mexido.
+
 ## 28/12 14:45 — chat "relatórios e documentos" (conta 2) → CONTA 1 (Stefany 28/12 14:28)
 
 - **O que passa:** o relatório de quem assinou (regra 15, com o complemento de 27 e 28/12) e o acompanhamento do que trava depois da assinatura. O texto de abertura, os clientes em aberto e o pacote (gerador, planilhas e passo a passo) vão pela Stefany, no chat. Não confundir com o chat "relatórios e disparo". **Só este chat foi passado:** a 1ª linha deste arquivo (conta da semana) e as tarefas agendadas não foram mexidas.
