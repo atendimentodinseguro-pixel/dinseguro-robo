@@ -268,6 +268,7 @@
   - D-3: no dia falta um passo rápido no Meu INSS e fazemos juntos.
   - D-2: deixar o acesso gov.br/Meu INSS funcionando.
   - D-1: amanhã é o dia + qual o melhor horário.
+- ⭐ **QUEM PEDIU CANCELAMENTO SEGUE RECEBENDO A CONTAGEM DOS 90 DIAS E O "CHEGOU O DIA" NORMALMENTE (Stefany 28/12/2026 08:14, à pergunta "Posso publicar na nuvem, uma de cada vez, com teste e chave de desligar: (1) quem pediu cancelamento não recebe a contagem nem o "chegou o dia" pelo WhatsApp Web; (2) a contagem dos 90 dias seguindo o arquivo; (3) as seis etiquetas de "já recebeu" com a trava contra mensagem repetida?": "Não, quem pediu cancelamento pode seguir recebendo normal. Porque às vezes a pessoa muda de ideia, isso aí não precisa mexer não. Os outros dois da contagem de 90 dias e as etiquetas com trava, beleza."):** a régua dos 5 dias úteis (B786) e o dia da liberação (D91/B716) **não** ganham trava de pedido de cancelamento. O pedido de cancelamento de proposta assinada continua sem cancelar nada e sem virar tarefa dela (B999). Não é defeito e ninguém "corrige": o chat da auditoria tinha anotado isso como defeito às 08:09 e tinha segurado à mão a régua de 1 cliente; a trava foi desfeita às 08:17, antes de a régua rodar. O que já existia e esta decisão não mexeu: a etiqueta 00 K no Zap (B773) e o pedido de parar escrito pelo próprio cliente (B1037).
   - Nunca pedir desbloqueio antes do dia; sem link.
 
 ## Telefone do cliente = o digitado na proposta — B875 (Stefany 24/12 04:31)
