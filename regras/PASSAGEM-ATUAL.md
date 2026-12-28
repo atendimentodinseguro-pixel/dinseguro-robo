@@ -12,6 +12,16 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 
 
+## 28/12 14:45 — chat "relatórios e documentos" (conta 2) → CONTA 1 (Stefany 28/12 14:28)
+
+- **O que passa:** o relatório de quem assinou (regra 15, com o complemento de 27 e 28/12) e o acompanhamento do que trava depois da assinatura. O texto de abertura, os clientes em aberto e o pacote (gerador, planilhas e passo a passo) vão pela Stefany, no chat. Não confundir com o chat "relatórios e disparo". **Só este chat foi passado:** a 1ª linha deste arquivo (conta da semana) e as tarefas agendadas não foram mexidas.
+- **O que este chat pôs no ar de 26 a 28/12:** B1019 (troca do C6 sem comissão ou Não Me Perturbe refeita no Quali) · B1037 (etiqueta SAIR sem efeito no atendimento) · B1090 (aumento de 72 e 73 anos vai para a FACTA) · B1099 e B1113 (oferta da FACTA à lista de 10, com o SIM no link) · B1120 e B1125 (SIM pelo link não fica preso no bot) · B1138 (troca de conta: um aviso só, na averbação). Cada uma tem chave: `BNNNN = 0` desliga.
+- **Contadores de hoje às 14:29:** `b1019_refaz` 1 e `b1019_naofaz` 1 · `b1090_facta` 5 · `b1099_fila` 9 · `b1120_link` 4 · `b1125_volta` 1 · `b1138_aviso` 1 e `b1138_guarda` 10.
+- **Ainda não visto com cliente real:** o link do Quali saindo pela B1019 (só o contador foi visto) · B1037 (contador `b1037_segue` não conferido hoje) · na B1138, o aviso de uma troca que averbe depois de ligada (a única avisada já estava averbada).
+- **Esteira do C6 voltou a ser lida às 14:27,** depois do robô 18.05. As mudanças de 10:11 a 14:27 foram conferidas pelo New Corban, não pela tela.
+- **Para o engenheiro, em aberto:** recusa ECTC0225 da Núclea (finais 4664 e 4013; antes, 7743) · limpeza das tarefas antigas já resolvidas no banco na lista da Stefany (107 às 10:12) · teto do conector do Zap por atendente.
+- **Este chat não tem número B reservado nem tarefa agendada própria.** B1168 era o próximo livre às 14:22: conferir antes de reservar.
+
 ## 28/12 14:26 — chat dos relatórios (conta 2): relatório das 14:24 entregue · Núclea recusou mais 2 portabilidades do C6 por "evidência" (final 4013)
 
 - **PARA O ENGENHEIRO (causa ainda não achada):** hoje a crítica ECTC0225, "conteúdo na evidência não corresponde ao informado", derrubou a final 4664 (10:32) e a final 4013 (14:04). Nas duas o C6 reprovou os refins em seguida. O agente registrou às 10:52 que é a mesma crítica da final 7743, recusada 17 vezes em 24/12. Falta ver no C6 qual dado da evidência não bate.

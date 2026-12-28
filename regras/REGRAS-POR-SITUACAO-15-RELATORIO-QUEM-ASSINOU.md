@@ -64,3 +64,11 @@ A nuvem só grava o anúncio do Zap desde **17/12/2026 00:43**. Clientes do Zap 
 - **Período que ela pede agora:** de 18/12 até hoje, num arquivo completo, mais o arquivo do dia. "E agora" e "Atualiza" = conferir de novo e mandar só se mudou.
 - **No chat, para cada um que entrou:** banco, serviço, valor, **anúncio e campanha**. Sem anúncio gravado, escrever isso.
 - **Cliente com várias propostas:** conferir uma a uma pelo número. A cancelada, a repetida e a travada por margem ficam fora; a que vale fica.
+
+## Complemento de 27 e 28/12/2026 (chat relatórios e documentos, conta 2)
+- **Racional (Stefany 27/12 16:28 a 16:39):** todo relatório leva, para cada venda e nos totais, o valor racional e a comissão racional. Os percentuais por serviço e a escada do entrante estão no repositório fechado, `dinseguro-docs/relatorios/RACIONAL-RELATORIO-QUEM-ASSINOU.md`. No chat, a tabela final traz hoje e o período, com e sem o racional.
+- **Duas propostas de aumento assinadas pelo mesmo cliente (28/12 09:17):** conta uma só; não cancelar, não avisar o cliente e não levar a ela.
+- **Troca de conta de proposta assinada (28/12 09:17):** um aviso só, na hora do pagamento (B1138). Não repetir no relatório. Ela pode aprovar a análise Corban mesmo com a conta errada.
+- **C6 com a esteira sem leitura:** a assinatura se acha nas observações do New Corban: depois de "AGUARDA FORM DIG WEB" vem "CONSULTA MARGEM" ou "ANALISE SELFIE", e em seguida "AG DESBLOQ BNF" ou "ANALISE CORBAN". Dizer a ela que a conferência não foi pela tela.
+- **Portabilidade só está segura depois da Núclea:** ENVIO CIP não é sucesso. "Proposta recusada pela Núclea" com o refin REPROVADA = sai da lista, mesmo que o New Corban mostre a portabilidade em andamento.
+- **Antes de dizer que algo depende dela:** ler o topo do `PASSAGEM-ATUAL.md`. Em 28/12 foi pedido a ela um ajuste que ela já tinha decidido não fazer, em outro chat.
