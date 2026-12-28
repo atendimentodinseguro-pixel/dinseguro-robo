@@ -1,0 +1,42 @@
+[
+ [
+  "const rptMot817 = L => {",
+  "/* B1114 (engenheiro 28/12, falhas 4802 e 4803; regras B776, B817 e B898), portabilidade do C6: (1) retenção escrita 'Proposta Retida pela Núclea' / 'Status Atual: Contrato Retido' não era reconhecida e o follow-up aprovado da retenção não saía; (2) o motivo passado ao agente vinha de linha que é só status de espera ('AG SALDO'); (3) saldo devolvido diferente que o próprio C6 recalcula e aprova: a portabilidade vai para 'AGUARDA REFIN' e o refin para 'ANALISE CREDITO', e a volta do saldo não era vista. 'AGUARDA REFIN' sozinho também existe ANTES da CIP, por isso a prova são as observações: saldo retornado na portabilidade E recálculo aprovado no refin. Líquido menor que o de antes → nada ao cliente, agente chamado (como no AJUSTAR REFIN). B1114 = 0 desliga; contadores b1114_ret, b1114_saldo e b1114_menor */\nconst b1114On = env => String((env && env.B1114) || '1') !== '0';\nfunction saldo1114(port, refin) { const p = (port || []).join('\\n'), r = (refin || []).join('\\n'); if (!/Saldo\\s+devedor\\s+retornado:\\s*[\\d.,]+|Status\\s+Atual:\\s*Saldo\\s+Retornado/i.test(p) || !/aprovada\\s+no\\s+Rec[áa]lculo\\s+de\\s+Refinanciamento/i.test(r) || /reprovad[ao]\\s+no\\s+Rec[áa]lculo/i.test(r)) return ''; const m = r.match(/valor\\s+l[íi]quido[^\\n]*?\\bde\\s+([\\d.]+,\\d{2})\\s+para\\s+([\\d.]+,\\d{2})/i), n = x => +String(x).replace(/\\./g, '').replace(',', '.'); return m && n(m[2]) < n(m[1]) - 0.009 ? 'aj' : 'ok'; }\nasync function volta1114(env, R, ant, ds) { try { if (!b1114On(env) || !R.c6 || !R.refin || !(R.cip || RPT_ESP898.test(String(ant || ''))) || !/^\\s*AGUARDA\\s+REFIN\\s*$/i.test(String(ds || ''))) return ''; const le = async id => (((await ncReq2(env, 'GET', '/proposals/' + id + '/observations?per_page=15')) || {}).data || []).map(o => String((o && o.text) || '')); const p = await le(R.id); if (!saldo1114(p, ['aprovada no Recálculo de Refinanciamento'])) return ''; const v = saldo1114(p, await le(R.refin)); if (v) await cntMais(env, v === 'aj' ? 'b1114_menor' : 'b1114_saldo'); return v; } catch (e) { return ''; } }\nconst rptMot817 = L => {"
+ ],
+ [
+  "Cadastro Finalizado|CADASTRO DE PROPOSTA|Proposta inclu[ií]da/i.test(t)); const P = [/n[ãa]o (foi )?localizad[ao] no CTC/i,",
+  "Cadastro Finalizado|CADASTRO DE PROPOSTA|Proposta inclu[ií]da/i.test(t) && !/^(AG\\.?|AGUARDA|AN[ÁA]LISE|CONSULTA\\s+MARGEM|DOCUMENTOS?\\s+PENDENTES?)(\\s[A-ZÇÃÕÁÉÍÓÚÂÊÔ .+\\-]*)?$/.test(t)); const P = [/n[ãa]o (foi )?localizad[ao] no CTC/i, /RETID[OA]\\s+PEL[OA]\\b|STATUS\\s+ATUAL:\\s*(CONTRATO|PROPOSTA)\\s+RETID[OA]/i,"
+ ],
+ [
+  "f776 = /RETEN[CÇ][AÃ]O|RETID[OA]\\s+PELO/i.test(tx7) ? 'ret'",
+  "f776 = /RETEN[CÇ][AÃ]O|RETID[OA]\\s+PELO/i.test(tx7) || (String(env.B1114 || '1') !== '0' && /RETID[OA]\\s+PEL[OA]\\b|STATUS\\s+ATUAL:\\s*(CONTRATO|PROPOSTA)\\s+RETID[OA]/i.test(tx7)) ? 'ret'"
+ ],
+ [
+  "if (v898 && id === R.refin && !R.c6) v898 = '';",
+  "if (v898 && id === R.refin && !R.c6) v898 = ''; if (!v898 && id === R.id) { v898 = await volta1114(env, R, ant, ds); if (v898 === 'aj') { R.aj1114 = 1; await agente('O SALDO VOLTOU e o C6 recalculou o refin: líquido MENOR que o combinado. Nada foi enviado ao cliente. Leia as observações do refin NC ' + R.refin + ' e dê o retorno com o valor novo; não é falta de assinatura e não diga que foi pago.'); } }   /* B1114 */"
+ ],
+ [
+  "if (ant !== undefined && ant !== ds && ds && !R.pago && !(b898v",
+  "if (ant !== undefined && ant !== ds && ds && !R.pago && !R.aj1114 && !(b898v"
+ ],
+ [
+  "async function f2RepCliente(env, P, msg) { if (String(env.F2_REPCLI || '') === '0') return false;",
+  "/* B1115 (engenheiro 28/12, falha 4801, final 3724; regra B104): o cliente aceitou empréstimo novo + troca; o banco recusou o novo por representante legal, a nuvem mandou a recusa e fechou, mas a troca do MESMO benefício já estava na fila e saiu com link 7 min depois. Agora a recusa marca o CPF e a troca pedida antes dela não digita e não manda link. Troca de outro benefício (job.nb) e troca pedida depois não mudam. Proposta já gravada não é cancelada. B1115 = 0 desliga; contador b1115_segura */\nconst b1115On = env => String((env && env.B1115) || '1') !== '0';\nasync function marca1115(env, P) { try { const c = String((P && P.cpf) || '').replace(/\\D/g, '').padStart(11, '0'); if (!b1115On(env) || !env.DB || /^0+$/.test(c)) return; await env.DB.prepare('INSERT OR REPLACE INTO kv (k, v, exp) VALUES (?1, ?2, ?3)').bind('rep1115:' + c, String(Date.now()), Date.now() + 864e5).run(); } catch (e) {} }\nasync function rep1115(env, job) { try { if (!b1115On(env) || !job || job.nb || job.tEnviou || !/^(extrato|pede_conta|digitado|link)$/.test(String(job.estado || ''))) return false; const r = await env.DB.prepare('SELECT v FROM kv WHERE k = ?1 AND exp > ?2').bind('rep1115:' + String(job.cpf || '').replace(/\\D/g, '').padStart(11, '0'), Date.now()).first(); if (!r || !(+r.v > 0) || !(+(job.tPed1115 || job.t0) > 0) || +(job.tPed1115 || job.t0) > +r.v) return false; await cntMais(env, 'b1115_segura'); return true; } catch (e) { return false; } }\nasync function f2RepCliente(env, P, msg) { if (String(env.F2_REPCLI || '') === '0') return false; await marca1115(env, P);"
+ ],
+ [
+  "  for (const job of lista) { const ag = D.agora();\n    if (job.estado === 'extrato' && job.soExtrato",
+  "  for (const job of lista) { const ag = D.agora();\n    if (D.rep1115 && await D.rep1115(job)) { const nu = [].concat(...(job.ops || []).filter(o => o && !o.erro).map(o => o.propostas || [])); job.estado = 'recusou'; job.motRecusa = 'representante legal (B1115)'; await D.jobPoe(job); n++; const tx = nu.length ? 'a troca já estava gravada (' + nu.join(', ') + ') → o link NÃO vai ao cliente; vence sozinha, não cancelar' : 'a troca NÃO foi digitada'; try { await D.log('PORT …' + String(job.cpf).slice(-4) + ': B1115 — o banco recusou por representante legal → ' + tx); } catch (e) {} if (D.notaFone) { try { await D.notaFone(job.foneP || job.fone, 'TROCA PARADA — representante legal (B104): ' + tx + '.'); } catch (e) {} } continue; }   /* B1115 */\n    if (job.estado === 'extrato' && job.soExtrato"
+ ],
+ [
+  "...seg950, querCancelar: kOn ? k00 : null,",
+  "...seg950, rep1115: job => rep1115(env, job), querCancelar: kOn ? k00 : null,"
+ ],
+ [
+  "job.estado = 'extrato'; job.tExtrato = D.agora(); delete job.segDe; if (D.b968",
+  "job.estado = 'extrato'; job.tExtrato = D.agora(); job.tPed1115 = D.agora(); delete job.segDe; if (D.b968"
+ ],
+ [
+  "job.ops = []; job.estado = 'extrato'; job.tExtrato = D.agora(); delete job.segDe; job.extratoOk = 1; delete job.tEnviou;",
+  "job.ops = []; job.estado = 'extrato'; job.tExtrato = D.agora(); job.tPed1115 = D.agora(); delete job.segDe; job.extratoOk = 1; delete job.tEnviou;"
+ ]
+]
