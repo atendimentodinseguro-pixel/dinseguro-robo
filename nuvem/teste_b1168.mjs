@@ -1,0 +1,45 @@
+// Teste SEM ENVIO da B1168 e da B1169 (engenheiro 28/12, falhas 5065, 5077 e 5074). uso: node --no-warnings nuvem/teste_b1168.mjs (W8SRC=outra cópia). SQLite em memória, internet de mentira, dados inventados.
+import fs from 'node:fs'; import { DatabaseSync } from 'node:sqlite';
+let SRC = fs.readFileSync(process.env.W8SRC || new URL('./worker.js', import.meta.url).pathname, 'utf8'); const ARQ = '/tmp/worker_b1168_teste_' + process.pid + '.mjs';
+SRC = SRC.replace('async function portSimula(', 'async function portSimulaReal(').replace('export default {', 'const WORKER1168 = {');
+fs.writeFileSync(ARQ, SRC + '\nasync function portSimula(D, c, o) { return globalThis.__sim(D, c, o); }\nexport { agFaz, portJobs, portDadosCli, portCorpo, f2Poe, f2Pega, F2_CEP_CAP, f2CepCap902, b924Outra, MARCA };\n'); const W = await import(ARQ); fs.unlinkSync(ARQ);
+let ok = 0, er = 0; const T = (n, c, i) => { if (c) ok++; else { er++; console.log('ERRO:', n, JSON.stringify(i === undefined ? '' : i).slice(0, 700)); } };
+const CPF = '00000000191', FONE = '5586900000231', CONV = 'c'.repeat(24), ERRO = 'Cep 64000-000 não Encontrado';
+function mk(extra = {}) { const db = new DatabaseSync(':memory:'); db.exec('CREATE TABLE kv (k TEXT PRIMARY KEY, v TEXT, exp INTEGER); CREATE TABLE cnt (d TEXT, k TEXT, n INTEGER, PRIMARY KEY (d, k)); CREATE TABLE f2 (fone TEXT PRIMARY KEY, st TEXT, t INTEGER, v TEXT); CREATE TABLE aum (fone TEXT PRIMARY KEY, st TEXT, t INTEGER, v TEXT)'); const mem = {}, m = { cep: { cep: '64100-000', logradouro: '', bairro: '', localidade: 'Barras', uf: 'PI' }, ms: [], posts: [] };
+  m.env = Object.assign({ ZR_API_KEY: 'k', NC_TOKEN: 'n', KV: { async get(k) { return mem[k] ?? null; }, async put(k, v) { mem[k] = v; }, async delete(k) { delete mem[k]; }, async list() { return { keys: [] }; } }, DB: { prepare(sql) { let a = []; const q = { bind(...x) { a = x.map(v => v === undefined ? null : v); return q; }, async first() { try { return db.prepare(sql).get(...a) ?? null; } catch (x) { return null; } }, async run() { try { return { meta: { changes: Number(db.prepare(sql).run(...a).changes) } }; } catch (x) { return { meta: { changes: 0 } }; } }, async all() { try { return { results: db.prepare(sql).all(...a) }; } catch (x) { return { results: [] }; } } }; return q; }, async batch(L) { const r = []; for (const x of L) r.push(await x.run()); return r; } } }, extra);
+  globalThis.fetch = async (url, o) => { const u = String(url), R = (j, s = 200) => new Response(JSON.stringify(j), { status: s, headers: { 'content-type': 'application/json' } }); if (/viacep|brasilapi/.test(u)) return m.cep ? R(m.cep) : R({}, 500); if (/\/messages/.test(u)) return R({ messages: m.ms }); if (o && o.method === 'POST') m.posts.push(u); return R({ data: [] }); };
+  m.job = v => db.prepare('INSERT OR REPLACE INTO kv VALUES (?,?,?)').run('portjob:' + CPF, JSON.stringify(Object.assign({ cpf: CPF, fone: FONE, foneP: FONE, nome: 'Eva', aceite: 1, estado: 'erro', erro: 'C6: ' + ERRO, so: ['A'], tDig: Date.now() - 3600000, ops: [{ banco: 'C6', contratos: ['A'], erro: ERRO }] }, v)), Date.now() + 864e5); m.J = () => JSON.parse(db.prepare('SELECT v FROM kv WHERE k = ?').get('portjob:' + CPF).v); m.cnt = k => Number((db.prepare('SELECT SUM(n) n FROM cnt WHERE k = ?').get(k) || {}).n || 0); return m; }
+const pede = async (job, cmd = 'AJUSTAR DADOS cep=64100-000', o = {}) => { const m = mk(o.env); if ('cep' in o) m.cep = o.cep; await W.f2Poe(m.env, { fone: FONE, fEnvio: FONE, sid: 's', conv: CONV, cpf: CPF, st: 'fim', nm: 'Eva', nome: 'EVA DO TESTE', lib: '0,00', parc: '0,00' }); m.job(job); m.r = await W.agFaz(m.env, FONE, CONV, cmd); return m; };
+T('A01 padrão do Piauí', W.F2_CEP_CAP.PI === '64000110' && W.f2CepCap902({}, 'PI') === '64000110' && W.f2CepCap902({ B902: '0' }, 'PI') === '64000000');
+T('A02 Amapá e São Paulo iguais', W.F2_CEP_CAP.AP === '68900073' && W.F2_CEP_CAP.SP === '01001000');
+const conta = () => ({ bc: '341', ag: '0201', ct: '20100000', dv: '7', tipo: 'CC', origem: 'x' }); const R0 = { _f: {}, _F: { cpf: CPF, nome: 'EVA', nasc: '1960-01-01', esp: 41, benef: '1', renda: 1700 } };
+{ const X = W.portDadosCli({ contaDe: conta, fichaDig: () => ({ cep: '64000000', uf: 'PI', cidade: 'TERESINA' }) }, R0, FONE); T('A03 ficha com o CEP geral: vai o padrão novo', X.endFicha === null && X.endDdd.zip_code === '64000110' && X.endDdd.city === 'TERESINA', X); }
+let m = await pede({}); T('B01 caso real: a troca volta para a fila com o endereço', m.r === 1 && m.J().estado === 'extrato' && m.J().extratoOk === 1 && !m.J().ops.length && !m.J().erro && m.J().end1168.zip_code === '64100000' && m.J().end1168.city === 'BARRAS' && m.J().end1168.state === 'PI' && m.cnt('b1168_cep') === 1, [m.r, m.J()]);
+const volta = m.J();
+m = await pede({}, 'AJUSTAR DADOS cep=64100-000 numero=77 rua=Rua do Teste bairro=Centro'); T('B02 rua e número do agente', m.J().end1168.number === '77' && m.J().end1168.street === 'RUA DO TESTE', m.J().end1168);
+const parada = x => x.J().estado !== 'extrato' && !x.J().end1168;
+m = await pede({ ops: [{ banco: 'C6', erro: 'CPF inválido' }] }); T('C01 outro erro: não mexe', parada(m), m.J());
+m = await pede({ ops: [{ banco: 'C6', erro: ERRO }, { banco: 'FACTA', propostas: ['9'] }] }); T('C02 uma parte gravada: não mexe', parada(m), m.J());
+m = await pede({ ops: [{ banco: 'C6', erro: ERRO, pendente: 1 }] }); T('C03 sem resposta do banco: não mexe', parada(m), m.J());
+m = await pede({ estado: 'enviado' }); T('C04 troca com link: não mexe', parada(m), m.J());
+m = await pede({ tDig: Date.now() - 80 * 3600000 }); T('C05 mais de 72 h: não mexe', parada(m), m.J());
+m = await pede({}, 'AJUSTAR DADOS cpf=52998224725 cep=64100-000'); T('C06 CPF de outra pessoa: não mexe', parada(m), m.J());
+m = await pede({}, undefined, { cep: { cep: '01310-100', localidade: 'São Paulo', uf: 'SP' } }); T('C07 CEP de outro estado: devolve', parada(m) && m.r !== 1, [m.r, m.J()]);
+m = await pede({}, undefined, { cep: null }); T('C08 CEP sem conferência: devolve', parada(m) && m.r !== 1, m.J());
+m = await pede({}, undefined, { env: { B1168: '0' } }); T('C09 desligada', parada(m), m.J());
+{ const ENV = []; globalThis.__sim = async () => ({ ok: true, ofertas: [{ contrato: 'A', banco: 'C6', tab: '1', troco: 1000, comRS: 100, parcela: 50, parcOrig: 50, prazo: 108, token: 'tk' }], recusas: [], avisos: [], _f: { conta: {} }, _F: R0._F });
+  const D = { login: () => 'l', digita: true, agora: () => Date.now(), dorme: async () => {}, log: async () => {}, avisa: async () => {}, jobPoe: async () => {}, contaDe: conta, nc: async (mt, p, c) => { if (mt === 'POST') { ENV.push(c); return { data: { operation_id: 1 } }; } return /operations/.test(p) ? { data: { status: 'completed', bank_external_id: '980000001', result: { metadata: { refin_proposal_number: '980000002' } } } } : { data: [] }; } };
+  await W.portJobs(D, [volta]); T('D01 digita com o endereço do agente e chave própria', volta.estado === 'digitado' && ENV.length === 1 && ENV[0].address.zip_code === '64100000' && ENV[0].address.city === 'BARRAS' && /-e64100000$/.test(ENV[0].idempotency_key), [volta.estado, volta.erro, ENV]);
+  const j = Object.assign({}, volta, { estado: 'extrato', extratoOk: 1, ops: [] }); delete j.end1168; await W.portJobs(D, [j]); T('D02 sem ajuste: padrão e chave de sempre', ENV[1] && ENV[1].address.zip_code === '64000110' && !/-e/.test(ENV[1].idempotency_key.replace(/^dins-port/, '')), ENV[1]); }
+// B1169
+const t0 = Date.now() - 3600000, NOTA = '🧑‍💻 AGENTE NUVEM 14:10 — ofereci ligação.\n⛔ NUVEM: não digitar o aumento sem um SIM claro'; const msg = (autor, tx, min) => ({ _id: 'm' + min, autor, createdAt: new Date(t0 + min * 60000).toISOString(), mensagem: { mensagem: tx, type: 'text' } });
+const outra = async (ms, x = {}, env = {}) => { const m = mk(env); m.ms = ms; const r = await W.b924Outra(m.env, Object.assign({ conv: CONV, tOf: t0, origem: 'sem' }, x)); return { r, c: m.cnt('b1169_nota') }; };
+const LIG = msg('atendente', 'Posso te ligar agora para explicar?', 20); let z;
+z = await outra([msg('comentario', NOTA, 10), LIG]); T('E01 caso real: o Sim é da ligação', /ligar/.test(z.r) && z.c === 1, z);
+z = await outra([LIG]); T('E02 sem a nota: como antes', z.r === '' && z.c === 0, z);
+z = await outra([msg('comentario', NOTA, -5), LIG]); T('E03 nota de antes da oferta: como antes', z.r === '', z);
+z = await outra([msg('comentario', NOTA, 10), msg('atendente', 'Quer garantir o aumento? Responde SIM', 20)]); T('E04 pergunta do aumento: aceite vale', z.r === '', z);
+z = await outra([msg('comentario', NOTA, 10), LIG, msg('bot', 'Responde SIM para garantir o aumento' + W.MARCA, 25)]); T('E05 a oferta da nuvem veio por último: aceite vale', z.r === '', z);
+z = await outra([msg('comentario', '🧑‍💻 AGENTE NUVEM 14:10\n⛔ NUVEM: não digitar a troca sem um SIM claro', 10), LIG]); T('E06 nota de outro produto: como antes', z.r === '', z);
+z = await outra([msg('comentario', NOTA, 10), LIG], {}, { B1169: '0' }); T('E07 desligada', z.r === '', z);
+console.log('teste_b1168: ' + ok + ' certos · ' + er + ' errados'); process.exit(er ? 1 : 0);
