@@ -1,0 +1,21 @@
+// Teste SEM ENVIO da B1106 (engenheiro da nuvem 28/12, falha 4689). uso: node --no-warnings nuvem/teste_b1106.mjs  (W8SRC=outra cópia). Dados inventados.
+import fs from 'node:fs';
+const SRC = process.env.W8SRC || new URL('./worker.js', import.meta.url).pathname;
+const tmp = '/tmp/worker_b1106_' + process.pid + '.mjs'; fs.writeFileSync(tmp, fs.readFileSync(SRC, 'utf8') + '\nexport { b829Fp, desac829 };\n');
+const W = await import(tmp); fs.unlinkSync(tmp);
+let ok = 0, er = 0; const T = (n, c, i) => { if (c) ok++; else { er++; console.log('ERRO:', n, JSON.stringify(i)); } };
+const ve = (tx, env = {}, nota = 0) => W.desac829(W.b829Fp(env, tx, nota), nota);
+const A = 'Você está certo, Fulano! 🙏 O link de R$ 30.000,00 saiu com parcela de R$ 700,00, acima da sua margem. *Pode desconsiderar esse link.*\n\n';
+const B = 'Refiz no banco com os seus *R$ 600,00*, em 108x:\n\n💰 *R$ 26.000,00*, 1ª parcela em *fevereiro/2027*\n\nQual você prefere? Me responde *FEVEREIRO* ou *MAIO* 👍';
+let r;
+r = ve(A + B); T('caso da falha: não acusa', !r, r);
+r = ve('O link saiu com o valor errado. Pode desconsiderar a proposta. O certo é R$ 5.000,00, vamos fazer?'); T('valor errado, oferta nova e pergunta: não acusa', !r, r);
+r = ve(A + B, { B1106: '0' }); T('chave desliga', r && r.g === 2, r);
+r = ve(A); T('sem oferta nova: acusa', r && r.g === 2, r);
+r = ve(A + 'Refiz: R$ 26.000,00 em 108x.'); T('oferta sem pergunta: acusa', r && r.g === 2, r);
+r = ve('Combinado! Pode desconsiderar o link. Em janeiro vejo de novo os R$ 26.000,00, tudo bem?'); T('adiar a venda: acusa', r && r.g === 2, r);
+r = ve('Pode desconsiderar esse link. O valor de R$ 26.000,00 saiu errado, quer ver depois?'); T('motivo só depois da frase: acusa', r && r.g === 2, r);
+r = ve(A + B + ' Mas é melhor deixar como está.'); T('outra fala contra a venda na mesma mensagem: acusa por ela', r && r.g === 2 && /melhor deixar/.test(r.fr), r);
+r = ve(A + B + ' Se quiser, pode desconsiderar a proposta.'); T('segunda ordem de desconsiderar: acusa', r && r.g === 2, r);
+r = ve('Sem contorno.', {}, 1); T('nota segue lida', r && r.g === 2, r);
+console.log(ok + ' certos · ' + er + ' errados'); process.exit(er ? 1 : 0);

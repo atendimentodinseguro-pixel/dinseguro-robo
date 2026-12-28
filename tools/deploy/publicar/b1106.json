@@ -1,0 +1,10 @@
+[
+ [
+  "function b829Fp(env, tx, nota) {",
+  "/* B1106 (engenheiro 28/12, falha 4689, final 3120; regra de 22/12 13:14, \"digitado errado\": refazer na hora na margem certa e pedir para desconsiderar o link errado): a mesma mensagem diz que o link saiu errado ou acima da margem, manda desconsiderar ESSE link e depois traz a oferta refeita (R$) com pergunta → é correção, não desaconselha. Faltou um dos três = acusa como antes. O resto do texto continua lido. B1106 = 0 desliga */\nconst DESC1106 = /\\bpode desconsiderar (?:o|esse|este|aquele|a|essa|esta) (?:link|proposta|simulacao)\\b/, ERRO1106 = /\\b(?:acima|maior) (?:da|do|que a|que o) (?:sua |seu )?(?:margem|limite)\\b|\\b(?:link|proposta|simulacao|parcela|valor)\\b[^.!?\\n]{0,40}\\berrad[oa]\\b|\\bnao cabe na (?:sua )?margem\\b/;\nfunction corrige1106(n) { const m = DESC1106.exec(n); if (!m || !ERRO1106.test(n.slice(0, m.index))) return n; const d = n.slice(m.index + m[0].length), i = d.search(/r\\$ ?\\d/); return i >= 0 && d.indexOf('?', i) > i ? n.slice(0, m.index) + ' ' + d : n; }\nfunction b829Fp(env, tx, nota) {"
+ ],
+ [
+  "if (String(env.B829_FP || '1') === '0') return tx; let n = b829N(tx);",
+  "if (String(env.B829_FP || '1') === '0') return tx; let n = b829N(tx); if (!nota && String(env.B1106 || '1') !== '0') { const n1106 = corrige1106(n); if (n1106 !== n) tx = n = n1106; }"
+ ]
+]

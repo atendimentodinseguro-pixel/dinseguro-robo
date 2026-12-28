@@ -1,0 +1,10 @@
+// gera a B1106: aplica o trecho em nuvem/worker.js e salva tools/deploy/publicar/b1106.json · uso: node tools/deploy/gera_b1106.mjs
+import fs from 'node:fs';
+const W = new URL('../../nuvem/worker.js', import.meta.url).pathname; let s = fs.readFileSync(W, 'utf8'); const H = [];
+const t = (v, n) => { const k = s.split(v).length - 1; if (k !== 1) throw new Error('trecho aparece ' + k + ' vez(es): ' + v.slice(0, 80)); s = s.replace(v, () => n); H.push([v, n]); };
+t(String.raw`function b829Fp(env, tx, nota) {`, String.raw`/* B1106 (engenheiro 28/12, falha 4689, final 3120; regra de 22/12 13:14, "digitado errado": refazer na hora na margem certa e pedir para desconsiderar o link errado): a mesma mensagem diz que o link saiu errado ou acima da margem, manda desconsiderar ESSE link e depois traz a oferta refeita (R$) com pergunta → é correção, não desaconselha. Faltou um dos três = acusa como antes. O resto do texto continua lido. B1106 = 0 desliga */
+const DESC1106 = /\bpode desconsiderar (?:o|esse|este|aquele|a|essa|esta) (?:link|proposta|simulacao)\b/, ERRO1106 = /\b(?:acima|maior) (?:da|do|que a|que o) (?:sua |seu )?(?:margem|limite)\b|\b(?:link|proposta|simulacao|parcela|valor)\b[^.!?\n]{0,40}\berrad[oa]\b|\bnao cabe na (?:sua )?margem\b/;
+function corrige1106(n) { const m = DESC1106.exec(n); if (!m || !ERRO1106.test(n.slice(0, m.index))) return n; const d = n.slice(m.index + m[0].length), i = d.search(/r\$ ?\d/); return i >= 0 && d.indexOf('?', i) > i ? n.slice(0, m.index) + ' ' + d : n; }
+function b829Fp(env, tx, nota) {`);
+t(String.raw`if (String(env.B829_FP || '1') === '0') return tx; let n = b829N(tx);`, String.raw`if (String(env.B829_FP || '1') === '0') return tx; let n = b829N(tx); if (!nota && String(env.B1106 || '1') !== '0') { const n1106 = corrige1106(n); if (n1106 !== n) tx = n = n1106; }`);
+fs.writeFileSync(new URL('./publicar/b1106.json', import.meta.url).pathname, JSON.stringify(H, null, 1)); fs.writeFileSync(W, s); console.log('b1106: ' + H.length + ' trechos');
