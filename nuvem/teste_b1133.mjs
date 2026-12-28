@@ -1,0 +1,35 @@
+// Teste SEM ENVIO da B1133 (a conta nova guardada no pedido da troca vale para o aumento).
+// uso: node --no-warnings nuvem/teste_b1133.mjs (W8SRC=outra cópia). Código real, com banco, relógio e internet de mentira. Dados inventados.
+process.env.TZ = 'UTC';
+import { DatabaseSync } from 'node:sqlite'; import fs from 'node:fs'; import os from 'node:os';
+const H = 3600000, BR = (d, h, m = 0) => Date.UTC(2026, 11, d, h + 3, m); let AGORA = BR(28, 10, 1), VOLTA = 0;
+const DR = Date; globalThis.Date = class extends DR { constructor(...a) { if (a.length) super(...a); else super(AGORA); } static now() { return AGORA; } };
+const SRC = fs.readFileSync(process.env.W8SRC || new URL('./worker.js', import.meta.url).pathname, 'utf8'), ARQ = os.tmpdir() + '/worker_b1133_' + process.pid + '.mjs';
+fs.writeFileSync(ARQ, SRC.replace('export default {', 'const W1133 = {') + '\nexport { aumDigita, aumDb };\n'); const W = await import(ARQ); fs.unlinkSync(ARQ);
+let ok = 0, er = 0; const T = (n, c, i) => { if (c) ok++; else { er++; console.log('ERRO:', n, i === undefined ? '' : JSON.stringify(i).slice(0, 900)); } };
+const F = '5511900001131', CV = 'c'.repeat(24), SID = '22222222-bbbb-4bbb-8bbb-bbbbbbbbbbbb', CPF = '52998224725'; const nc = t => new DR(t - 3 * H).toISOString().slice(0, 19).replace('T', ' ');
+function mundo(o = {}) { AGORA = BR(28, 10, 1) + (++VOLTA) * 60000; globalThis.__nc822 = { t: 0, n: 0 }; const db = new DatabaseSync(':memory:');
+  db.exec('CREATE TABLE kv (k TEXT PRIMARY KEY, v TEXT, exp INTEGER); CREATE TABLE cnt (d TEXT, k TEXT, n INTEGER, PRIMARY KEY (d, k)); CREATE TABLE f2 (fone TEXT PRIMARY KEY, st TEXT, t INTEGER, v TEXT); CREATE TABLE ag (fone TEXT PRIMARY KEY, t INTEGER, conv TEXT, visto INTEGER, livre INTEGER); CREATE TABLE zj (fone TEXT PRIMARY KEY, chat TEXT, tCli INTEGER, st TEXT, t INTEGER, v TEXT); CREATE TABLE zel (fone TEXT PRIMARY KEY, sid TEXT, t INTEGER, chk INTEGER, v TEXT); CREATE TABLE IF NOT EXISTS env (fone TEXT, dia TEXT, h TEXT, t INTEGER, PRIMARY KEY (fone, dia, h))');
+  const KVM = new Map(), S = { zap: [], ag: [], sims: [] };
+  const env = Object.assign({ ZR_API_KEY: 'k', NC_TOKEN: 'n', ZAP_NUVEM: '1', CLT_ON: '1', CLT_C6_SONDA: '0', AUM_ON: '1', AUM_FACTA: '1', __HORA: 10, __RAPIDO: 1, TESTE_FONES: '5500000000000', AG_URL: 'https://api.anthropic.com/v1/claude_code/routines/trig_teste/fire', AG_TOKEN: 't'.repeat(24), KV: { async get(k) { return KVM.has(k) ? KVM.get(k) : null; }, async put(k, v) { KVM.set(k, String(v)); }, async delete(k) { KVM.delete(k); }, async list() { return { keys: [] }; } }, FILA: { async send() {}, async sendBatch() {} }, DB: { prepare(sql) { let a = []; const q = { bind(...x) { a = x; return q; }, async first() { try { return db.prepare(sql).get(...a) ?? null; } catch (e) { return null; } }, async run() { try { return { meta: { changes: Number(db.prepare(sql).run(...a).changes) } }; } catch (e) { return { meta: { changes: 0 } }; } }, async all() { try { return { results: db.prepare(sql).all(...a) }; } catch (e) { return { results: [] }; } } }; return q; }, batch: async L => Promise.all(L.map(x => x.run())) } }, o.env || {});
+  globalThis.fetch = async (url, op) => { const u = String(url), R = (j, s = 200) => new Response(JSON.stringify(j), { status: s, headers: { 'content-type': 'application/json' } }); let b = {}, mm; try { b = JSON.parse((op && op.body) || '{}'); } catch (e) {}
+    if (/api\.anthropic\.com/.test(u)) { S.ag.push(String(b.text || '')); return R({ ok: true }); }
+    if (/zapresponder/.test(u)) { if (/conversations\/chatId\//.test(u)) return R({ conversations: [{ _id: CV, isFechado: false, chatId: F, sessionId: SID, etiquetas: o.et || [], stageId: '', pushName: 'Teste' }] }); if (/\/messages/.test(u)) return R({ messages: [] }); if (/whatsapp\/message/.test(u)) { S.zap.push(String(b.message || '')); return R({ ok: true }); } return R({ ok: 1 }); }
+    if (/send-margin/.test(u)) { S.dig = b; return R({ data: { operation_id: 'op1' } }); } if (/integrations\/operations/.test(u)) return R({ data: { status: 'completed', bank_external_id: 'QUA1', proposal_id: 9, result: { formalization_link: 'https://x.test/l' } } });
+    if ((mm = /\/integrations\/([a-z0-9]+)\/simulate-([a-z]+)/.exec(u))) { S.sims.push(mm[1] + '-' + mm[2]); return R({ data: { execution_id: 'e1', status: 'completed', result: { simulations: [] } } }); }
+    if (/\/proposals\?/.test(u)) return o.ncErro ? R({}, 500) : R({ data: o.props || [], meta: {} });
+    if (/integrations\/executions/.test(u)) return R({ data: { status: 'completed', result: { simulations: [] } } });
+    return R({}); };
+  const poe = (k, v) => db.prepare('INSERT OR REPLACE INTO kv (k, v, exp) VALUES (?, ?, ?)').run(k, JSON.stringify(v), AGORA + 60 * 864e5);
+  return { env, S, db, poe, cnt: k => Number((db.prepare('SELECT SUM(n) AS n FROM cnt WHERE k = ?').get(k) || {}).n || 0) }; }
+const NOVA = { banco: '748', agencia: '0804', conta: '320083', forca: 1 }, VELHA = { banco: '389', agencia: '0001', conta: '320083', completa: 1, corrente: 1 }, FI = { nome: 'TESTE DA SILVA', nascimento: '12/09/1960', beneficio: '1234567890', sexo: 'M', cep: '01001000', uf: 'SP', cidade: 'SAO PAULO' };
+const caso = async (o = {}) => { const M = mundo({ env: o.env }); await W.aumDb(M.env); if (o.P !== null) M.db.prepare('INSERT INTO f2 VALUES (?, ?, ?, ?)').run(F, 'zelok', AGORA, JSON.stringify(Object.assign({ fone: F, fEnvio: F, conv: CV, sid: SID, st: 'zelok', cpf: CPF, ficha: FI, contaCli: NOVA }, o.P || {}))); const A = Object.assign({ fone: F, fEnvio: F, sid: SID, conv: CV, cpf: CPF, banco: 'QUALIBANK', esp: '41', idade: 60, ficha: FI, conta: VELHA, st: 'dig', tAce: AGORA }, o.A || {}); try { await W.aumDigita(M.env, A, { offer_token: 't', table_id: 1, released_amount: 1838.21, installment: 42, term: 108 }); } catch (e) { M.err = String(e); } return { b: JSON.stringify(M.S.dig || {}).match(/"bank_code":"(\d+)"/)?.[1], n: M.cnt('b1133_conta'), err: M.err }; };
+let r = await caso(); T('caso real: conta nova no pedido da troca → o aumento sai com ela', r.b === '748' && r.n === 1, r);
+r = await caso({ P: { contaCli: null } }); T('sem conta nova: a do sistema, como antes', r.b === '389' && !r.n, r);
+r = await caso({ P: { contaCli: Object.assign({}, NOVA, { forca: 0 }) } }); T('conta só informada, sem ordem: a do sistema', r.b === '389' && !r.n, r);
+r = await caso({ P: { cpf: '11144477735' } }); T('pedido de outro CPF: não usa', r.b === '389' && !r.n, r);
+r = await caso({ P: { ficha: Object.assign({}, FI, { beneficio: '9999999999' }) } }); T('outro benefício: não usa', r.b === '389' && !r.n, r);
+r = await caso({ A: { contaCli: { banco: '341', agencia: '1234', conta: '555556', forca: 1 } } }); T('o aumento já tem conta escolhida: fica ela', r.b === '341' && !r.n, r);
+r = await caso({ P: null }); T('sem pedido: como antes', r.b === '389' && !r.n, r);
+r = await caso({ env: { B1133: '0' } }); T('B1133 = 0: como antes', r.b === '389' && !r.n, r);
+console.log(`B1133: ${ok} certos · ${er} errados`); process.exit(er ? 1 : 0);
