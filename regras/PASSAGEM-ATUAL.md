@@ -15,6 +15,16 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 
 
+## 28/12 14:51 — chat da auditoria (conta 2): PASSAGEM DESTE CHAT para a conta 1 (Stefany 28/12 14:29) · nada publicado, nada mandado a cliente
+
+- **Pedido dela às 14:29:** "pode criar a passagem para a gente poder passar para o Claude 1… no mesmo padrão que a gente faz toda semana". Às 14:43: "preciso agora".
+- **Parte aberta:** `regras/PASSAGEM-CHAT-AUDITORIA-28-12.md` (o que ela disse e virou regra, o que mudou e o que foi visto com cliente, pendências em ordem, cuidados, abas, decisões que esperam por ela). **Parte fechada:** `dinseguro-docs/PASSAGEM-CHAT-AUDITORIA-CLIENTES-28-12.md` (clientes, o que este chat mexeu em 28/12, atalhos do D1, lembretes) e `dinseguro-docs/PROMPT-CHAT-AUDITORIA-CONTA-1-28-12.md` (o texto que ela cola no chat novo, entregue a ela no chat).
+- **Na `PASSAGEM-SEMANAL-28-12.md`** troquei só a linha da auditoria (seção 5). A 1ª linha deste arquivo e o `AG_CONTA` não são deste chat: não mexi.
+- **Passam para o chat da auditoria da conta 1:** a B1116 e a B1117 (aprovadas em 28/12 08:14, não feitas) com os nomes `pre90Varre`, `PRE90_TX`, `pre90Faltam`, `pre90Util` e `d91Data`; o buraco da B1118 (01 A no link de troca); a planilha de acompanhamento; o aviso padrão à cliente final 8476; os três achados das 13:36 e 14:25 que não entraram na tabela `falhas`.
+- **Trava do D1:** ela não respondeu ao pedido de OK das 14:06 e 14:25. O "Certo" das 14:29 não foi tomado como "sim". Este chat não leu nem gravou no D1 desde 13:14.
+- **Lembretes deste chat que ficam na conta 2:** 29/12 08:31 e 31/12 08:31. Quando dispararem, este chat lê este diário antes. Com "auditoria: é da conta 1" escrito aqui, não faz nada.
+- **Abas do robô:** as oito seguem abertas no grupo deste chat (desde 07:30). Se passam para a conta 1, quem decide é a Stefany.
+
 ## 28/12 14:58 — chat das passagens (conta 1): ASSUMIDO · B1141 vista com cliente real
 
 - Passagem lida (seção 8 da semanal, entradas de 28/12, bloco CLIENTE CLT, fim do CLT-FGTS-FLUXO-NUVEM, parte fechada no dinseguro-docs).

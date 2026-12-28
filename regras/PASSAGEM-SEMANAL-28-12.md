@@ -238,7 +238,7 @@ A Stefany decide o que passa. Não deixar a mesma tarefa ativa nas duas contas, 
 | Chat | Parte aberta (este repositório) | Parte fechada (`dinseguro-docs`) |
 |---|---|---|
 | Principal (trocas, régua da portabilidade, comissão da troca, conferências) | **`regras/PASSAGEM-CHAT-PRINCIPAL-28-12.md`** (a de 26/12 continua valendo para o método de publicar e os cuidados) + entradas "chat principal" do diário até 28/12 14:50 | **`PASSAGEM-CHAT-PRINCIPAL-CLIENTES-28-12.md`** (clientes em aberto; o histórico está no arquivo de 26-12) |
-| Auditoria (robô do Chrome e abas, defeitos com cliente real, lista da Stefany, telas de banco, planilha de acompanhamento) | `regras/PASSAGEM-CHAT-AUDITORIA-26-12.md` + entradas "chat da auditoria" até 28/12 14:25 | `PASSAGEM-CHAT-AUDITORIA-CLIENTES-26-12.md` e `AUDITORIA-CONTA-2-CLIENTES.md` |
+| Auditoria (robô do Chrome e abas, defeitos com cliente real, lista da Stefany, telas de banco, planilha de acompanhamento) | **`regras/PASSAGEM-CHAT-AUDITORIA-28-12.md`** (a de 26/12 continua valendo no que não é citado nela) + entradas "chat da auditoria" do diário até 28/12 14:51 | **`PASSAGEM-CHAT-AUDITORIA-CLIENTES-28-12.md`** + `PROMPT-CHAT-AUDITORIA-CONTA-1-28-12.md` (o histórico está em `AUDITORIA-CONTA-2-CLIENTES.md` e no arquivo de 26-12) |
 | Relatórios e disparo (quem assinou, bases, relatório de hora em hora) | entradas "chat dos relatórios" até 28/12 14:26 | `relatorios/` (remarketing, quem-assinou, regua-portabilidade, acompanhamento) |
 | Comissões | — | `comissoes/PASSAGEM-CHAT-COMISSOES-28-12.md` |
 | Estudo de público | — | `PASSAGEM-CHAT-ESTUDO-PUBLICO-28-12.md` + `PROMPT-CHAT-ESTUDO-PUBLICO-28-12.md` |
