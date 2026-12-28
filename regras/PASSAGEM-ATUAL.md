@@ -15,6 +15,13 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 
 
+## 28/12 14:58 — chat das passagens (conta 1): ASSUMIDO · B1141 vista com cliente real
+
+- Passagem lida (seção 8 da semanal, entradas de 28/12, bloco CLIENTE CLT, fim do CLT-FGTS-FLUXO-NUVEM, parte fechada no dinseguro-docs).
+- **B1141 vista com cliente real:** 1ª oferta de CLT depois das 10:36 saiu às 13:43 (Zap, Atendimento 5, final 0736); a 2ª mensagem terminou com "✅ O valor será creditado em sua conta em até 60 minutos!".
+- O Chrome do atendimento (029ef019) não está ligado a esta conta: D1 não lido por este chat. Conector do Zap recusou 1 busca por limite do atendente (passou na 2ª).
+- Nada publicado, nada mexido, nenhuma mensagem a cliente. Sem número B reservado.
+
 ## 28/12 14:50 — chat das passagens (conta 2) → CONTA 1 (Stefany 28/12 14:30)
 
 - **O que passa:** os pedidos avulsos que a Stefany traz neste chat sobre a nuvem e o agente. O texto de abertura e o cliente em aberto vão pela Stefany, no chat, e ficam no repositório fechado (`PASSAGEM-CHAT-PASSAGENS-28-12.md` e `PROMPT-CHAT-PASSAGENS-28-12.md`).
