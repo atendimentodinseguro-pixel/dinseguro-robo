@@ -1,0 +1,21 @@
+// Teste SEM ENVIO da B1096 (engenheiro 27/12, falha 4776): refin do C6 tenta prazo menor quando o banco recusa o número de parcelas. uso: node nuvem/teste_b1096.mjs (W8SRC=outra cópia). Dados inventados.
+import fs from 'node:fs';
+const src = fs.readFileSync(process.env.W8SRC || new URL('./worker.js', import.meta.url).pathname, 'utf8');
+let ok = 0, er = 0; const T = (n, c, i) => { if (c) ok++; else { er++; console.log('ERRO:', n, JSON.stringify(i ?? '').slice(0, 700)); } };
+const pega = (a, b) => { const i = src.indexOf(a), f = src.indexOf(b, i + a.length); if (i < 0 || f < 0) throw new Error('sem ' + a); return src.slice(i, f); };
+{ const corpo = 'const cntMais = async (e, k) => { CNT.push(k); };' + pega('function roboRefinLe', 'async function roboMargem(') + pega('const PORT_REFIN_MIN = 300;', '/* REFIN DO C6 PELA API') + pega('async function portC6RefinApi(', 'function portRefinPrevia(');
+  const PED = 'Fulano de Teste (CPF 52998224725): simular no C6 Autorizador, sem gravar, o refinanciamento do contrato 90100000001 (parcela R$ 857,87) e dizer aqui quanto cai na conta dele';
+  const sim = (o = {}) => ({ status: 'success', released_amount: 1750, rate: 1.8, installment: 857.87, term: 108, table_name: 'INVALIDEZ', ...o });
+  async function roda(txt, o = {}) { const g = { notas: [], post: [], ag: [], log: [], kv: o.kv || new Map(), ttl: o.ttl || new Map() };
+    const D = { login: () => 'L', dorme: async () => {}, nc: async (m, c, d) => { if (m === 'POST') { g.post.push([c, d]); if (o.http) throw new Error('HTTP 429 Limite de requisições'); return { data: { execution_id: 'e1' } }; } return { data: (o.porN && o.porN(g.post[g.post.length - 1][1].term)) || o.exec || { status: 'completed', result: { simulations: [sim(o.sim)] } } }; } };
+    const ctx = { portDeps: () => D, CNT: g.cnt = [], nvNota: async (e, p, t) => { g.notas.push(t); }, log: async (e, c, l) => { g.log.push(l); }, chamaClaude: async (...a) => { g.ag.push(a); }, kvGet1438: async (e, k) => g.kv.get(k) || null, kvPut1438: async (e, k, v, op) => { g.kv.set(k, v); g.ttl.set(k, op && op.expirationTtl); }, cpfOk: c => c === '52998224725', fcPost: async () => ({}), fcFicha: async () => o.ficha === undefined ? { beneficios: 1, nome: 'FULANO', nascimento: '24/09/1966', especie: '32', beneficio: '1234562150', renda: 2668.12, contratos: [] } : o.ficha, portN2: v => Math.round(v * 100) / 100, PORT_N: 108, PORT_INVAL: [32, 92, 4, 5, 6], portIdade: n => 2026 - +n.slice(0, 4), portNeg: () => o.neg || 0, refinEscolhe: () => null };
+    g.r = await new Function(...Object.keys(ctx), corpo + '; return roboRefin;')(...Object.values(ctx))(o.env || {}, '5511900005571', 'c1', { cpf: '52998224725', nome: 'Fulano' }, txt); g.m = (g.ag[0] || [])[5] || ''; return g; }
+  const KR = 'robor_5511900005571_90100000001';
+  const F75 = { beneficios: 1, nome: 'FULANO', nascimento: '10/03/1951', especie: '42', beneficio: '1234562150', renda: 1621, contratos: [] };
+  const nao = m => ({ status: 'failed', error: { category: 'bank_business', message: m } }), RN = 'Número de parcelas não suportado pela regra de financiamento'; const bom = n => ({ status: 'completed', result: { simulations: [sim({ term: n, table_name: 'Refin 1' })] } }); const pr = g => g.post.map(x => x[1].term).join();
+  let g = await roda(PED, { ficha: F75, porN: n => n > 60 ? nao(RN) : bom(n) }); T('84 e 72 recusados, 60 aprova', g.r === 1 && pr(g) === '84,72,60' && /APROVADO.*60x/.test(g.m) && g.cnt.includes('b1096_ok'), [pr(g), g.m]);
+  g = await roda(PED, { ficha: F75, porN: () => nao(RN) }); T('todos recusados: diz os prazos', pr(g) === '84,72,60' && /NÃO aprovou.*84x, 72x, 60x/.test(g.m), g.m);
+  g = await roda(PED, { ficha: F75, porN: () => nao('Contrato já refinanciado') }); T('outra recusa: 1 simulação só', pr(g) === '84' && !/prazos tentados/.test(g.m), g.m);
+  g = await roda(PED, { ficha: F75, porN: n => bom(n) }); T('aprovou de primeira: como sempre', pr(g) === '84' && /APROVADO/.test(g.m));
+  g = await roda(PED, { ficha: F75, porN: () => nao(RN), env: { B1096: '0' } }); T('B1096 = 0: como era', pr(g) === '84' && !/prazos tentados/.test(g.m)); }
+console.log('teste_b1096: ' + ok + ' certos · ' + er + ' errados'); process.exit(er ? 1 : 0);

@@ -1,0 +1,10 @@
+[
+ [
+  "{ contrato: q.contrato, parcela }, pz, fone); if (!ra || ra.tec)",
+  "{ contrato: q.contrato, parcela }, pz, fone).then(r0 => menor1096(env, pz, r0, z => portC6RefinApi(portDeps(env), { cpf, nome: f.nome || f0.nome || '', nasc, esp: String(f.especie || '').replace(/\\D/g, ''), renda: +f.renda || +f.valorBeneficio || 0, benef: f.beneficio }, { contrato: q.contrato, parcela }, z, fone))); if (!ra || ra.tec)"
+ ],
+ [
+  "async function roboRefin(env, fone, conv, P, txt) {",
+  "/* B1096 (engenheiro 27/12, falha 4776, final 8115, 75 anos): o manual do C6 dá refin em ATÉ 84x aos 75 anos e o banco respondeu 'número de parcelas não suportado pela regra de financiamento'. Na simulação pedida pelo agente, essa recusa agora tenta os 2 prazos menores seguintes antes de dizer que não aprovou, e o motivo leva os prazos tentados. Só simula; nenhuma outra recusa muda. B1096 = 0 desliga; contadores b1096_menor e b1096_ok */\nasync function menor1096(env, pz, ra, sim) { const RE = /n[úu]mero de parcelas n[ãa]o suportad/i; if (String((env && env.B1096) || '1') === '0' || !ra || !RE.test(String(ra.recusa || ''))) return ra; const feitos = [pz.n]; let u = ra; try { await cntMais(env, 'b1096_menor'); } catch (e) {} for (const n of [96, 84, 72, 60, 48, 36, 24, 12].filter(x => x < pz.n).slice(0, 2)) { let r = null; try { r = await sim(Object.assign({}, pz, { n })); } catch (e) {} if (!r || r.tec) break; feitos.push(n); u = r; if (!RE.test(String(r.recusa || ''))) break; } if (u.ok) { try { await cntMais(env, 'b1096_ok'); } catch (e) {} return u; } return Object.assign({}, u, { recusa: String(u.recusa || '') + ' · prazos tentados: ' + feitos.map(x => x + 'x').join(', ') }); }\nasync function roboRefin(env, fone, conv, P, txt) {"
+ ]
+]
