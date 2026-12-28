@@ -402,3 +402,13 @@ Stefany, 28/12/2026 15:31: "alguma camada de segurança ali para, tipo assim, se
 6. Sessão que chega atrasada não atende os clientes que já foram para outra: entra no modo espera.
 
 Não é preciso mais correr para trocar a conta quando o limite acaba. A troca no painel continua sendo a escolha de qual conta trabalha na frente. Desligar: `B1172 = 0` (volta a B997). Prazo: `B1172_MIN` (padrão 3). Onde olhar: tabela `agcham` no D1 e as linhas `B1172` no registro `fire`.
+
+## [B1175] Fila grande abre mais agentes na hora (28/12/2026 16:54; OK da Stefany 28/12/2026 16:52)
+
+Caso de 28/12 às 16:34: 19 clientes na fila e 1 agente trabalhando. A nuvem contava como livre o agente que tinha acabado de pegar um cliente e por isso esperava 1 minuto e meio para abrir outro, um por minuto.
+
+- Livre é só quem pediu cliente e ainda não recebeu. Quem recebeu conta como ocupado.
+- Com 3 ou mais clientes na fila e ninguém livre, abre outro agente já (regra B727). Passou de 5 na fila, abre até 3 no mesmo minuto.
+- Continuam iguais: no máximo 10 agentes ao mesmo tempo e o limite de chamadas por hora da conta.
+
+Desligar: `B1175 = 0`.

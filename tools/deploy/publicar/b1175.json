@@ -1,0 +1,14 @@
+[
+ [
+  "async function agParados(env, ag) {",
+  "/* B1175 (28/12/2026 16:06 e 16:34: 19 na fila, 1 sessão viva e a nuvem contando '2 esperando, 0 ocupados'): quem acabou de pegar um cliente (t = tc) contava como livre, e a regra '3 ou mais na fila: abre já' (B727) não entrava. Agora 'esperando' é quem pediu cliente depois de receber o último. E fila com mais de 5 além das sessões livres abre até 2 sessões a mais na mesma volta. O teto de sessões e o limite por hora não mudam. B1175 = 0 desliga; contador b1175_extra */\nconst b1175On = env => String((env && env.B1175) || '1') !== '0';\nasync function abre1175(env) { if (!b1175On(env) || !(await agDb(env))) return 0; const ag = Date.now(), q = await env.DB.prepare('SELECT COUNT(*) AS n FROM agq').first(), n = +(q && q.n) || 0; if (n <= AG_LOTE) return 0; const par = await agParados(env, ag), falta = Math.min(2, Math.floor((n - par.esperando) / AG_LOTE)); let k = 0; for (let i = 0; i < falta; i++) { if ((await agSai(env, Date.now(), null)) !== 'ok') break; k++; } if (k) { try { await cntMais(env, 'b1175_extra', k); } catch (e) {} } return k; }\nasync function agParados(env, ag) {"
+ ],
+ [
+  "if (ag - (+r.t || 0) < 45000) z.esperando++; else if",
+  "if (ag - (+r.t || 0) < 45000 && (!b1175On(env) || +r.t > (+r.tc || 0))) z.esperando++; else if"
+ ],
+ [
+  "if (nv) for (let i = 0; i < Math.min(3, Math.ceil(nv / AG_LOTE)); i++) if ((await agSai(env, Date.now(), null)) !== 'ok') break;   /* a outra conta assume já, sem esperar o relógio */",
+  "if (nv) for (let i = 0; i < Math.min(3, Math.ceil(nv / AG_LOTE)); i++) if ((await agSai(env, Date.now(), null)) !== 'ok') break;   /* a outra conta assume já, sem esperar o relógio */ if (!nv) await abre1175(env);   /* B1175 */"
+ ]
+]
