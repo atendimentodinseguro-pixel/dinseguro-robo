@@ -164,7 +164,14 @@
 - Nenhum banco da troca faz → retorno ao cliente no mesmo dia, com clareza (padrão de 28/12 09:03), e oferta só do que cabe (empréstimo novo ou aumento, se houver margem).
 - ⛔ **Quero Mais também não (Stefany 28/12/2026 13:45): "Não usamos nem Daycoval, nem Quero Mais para fazer troca."** Resposta dela à pergunta do chat da auditoria sobre um contrato do Pine que a tabela de compra dá como aceito no Quero Mais com 6 pagas. Os bancos da troca são só C6, FACTA e Quali. Tabela de compra dizendo que o Daycoval ou o Quero Mais aceita o contrato não muda isso. Não perguntar de novo.
 
-## Portabilidade recusada → refazer (B724, 21/12)
+## ⭐ Retenção do banco antigo → a nuvem refaz a troca na hora (Stefany 28/12 18:03 — B1176)
+- **No ar desde 28/12 18:04.** Quando a régua lê a retenção (C6: "Proposta Retida pela Núclea" ou "Status Atual: Contrato Retido"; Quali: "Retenção do Cliente" ou "Contrato retido pelo banco de origem"), das 8h às 20h, a nuvem digita a mesma troca de novo **sem pedir extrato** e manda ao cliente a pergunta (o banco antigo ligou, ofereceu ou depositou?) junto com o link novo. Vai pelo Zap ou, sem janela de 24 h, pelo WhatsApp Web.
+- Cada contrato é refeito sozinho **uma vez**. Não refaz, e segue a B776 (pergunta + agente com o motivo), quando: já existe outra troca viva do mesmo contrato; a nota do agente manda não digitar; o cliente contou que aceitou a oferta ou desistiu; nenhum banco deu oferta; ou o banco antigo segurou de novo. Com a etiqueta 00 K nem a pergunta vai.
+- "Retenção do contrato … Valor" da FACTA é desconto de atraso: **não é** retenção do banco antigo.
+- Agente: com a nota "TROCA REFEITA DEPOIS DA RETENÇÃO" na conversa, não digitar outra nem repetir a pergunta. Não teve oferta → confirmar pelo link novo. Aceitou ou recebeu depósito → não cobrar o link e pedir o extrato atualizado.
+- B1176 = 0 volta à B776. Contadores: b1176_refaz, b1176_link, b1176_volta.
+
+## Portabilidade recusada → refazer (B724, 21/12; para a retenção vale a B1176 acima)
 - Sinal: no histórico do New Corban aparece **"Status: Portabilidade Recusada"** e uma perna do par (Port com Refin ou Refin da Port) fica **cancelada/reprovada**. Port e refin andam juntas: caiu uma, cai a outra.
 - O que fazer: **refazer a mesma proposta** (mesmo contrato de origem, mesmo prazo) e mandar ao cliente o texto aprovado, com o link novo:
   > {Nome}, tudo bem? O banco cancelou a troca do seu contrato do *{banco de origem}*, aquele de parcela de *R$ {parcela}*, que ia te liberar *R$ {troco}* 😕 Aconteceu alguma coisa? O banco onde está esse empréstimo te ligou ou te ofereceu alguma proposta? Você aceitou?
@@ -173,7 +180,7 @@
 - Sem troco (port sem refin): sai a parte "que ia te liberar". Mais de um contrato no mesmo dia: uma mensagem só, um contrato por linha.
 - Antes de refazer: se já há outra port do **mesmo contrato** andando, não refaz. Não precisa cancelar a antiga.
 - **Invalidez no C6: o refin da port só em tabela Flex** (com a Esp o C6 devolve "AJUSTAR REFIN").
-- Nuvem: B724, chave `RET_REDIG` ('leitura' = só acha e avisa · '1' faz · '0' desliga). Começa em leitura.
+- Nuvem: a B724 (só leitura) saiu de cena em 28/12: quem refaz é a B1176.
 
 ## ⭐ REGRA DA STEFANY 22/12/2026 11:48 — REFIN DA PORTABILIDADE EM AVERBAÇÃO = DESBLOQUEIO DE NOVO (B757)
 - Quando o banco paga o **saldo da portabilidade**, o **refinanciamento da portabilidade** (o troco) vai para averbação e o cliente **tem que desbloquear o benefício de novo**.
@@ -211,6 +218,7 @@ O valor liberado do refin da FACTA cai ~1 min depois da digitação (ex.: R$ 1.8
 A nuvem espera 3 min depois da digitação na FACTA, relê no New Corban o valor liberado do refin e monta a mensagem com o valor real (a FACTA recalcula ~1 min depois). New Corban fora → sai com o da simulação, como antes. B775 = 0 desliga. O agente continua conferindo o valor no New Corban antes de falar valor ao cliente.
 
 ## Follow-up pós-retenção / portabilidade frustrada (Stefany 22/12 15:26 — B776)
+_Desde 28/12, na retenção a nuvem refaz a troca antes (B1176, acima). O que está aqui vale para a "portabilidade já finalizada" e para a retenção que ela não conseguiu refazer._
 A régua da portabilidade não para mais calada quando a troca é reprovada por retenção ou por "portabilidade já finalizada": manda ao cliente (Zap ou WhatsApp Web, 8h–21h; fora disso espera) a pergunta se o banco antigo ligou/ofereceu/depositou valor e, se não, pede o extrato de empréstimos atualizado para refazer; chama o agente. Uma vez por cliente em 7 dias. Outros cancelamentos (substituída, desistência) seguem como antes. B776 = 0 volta ao antigo.
 
 ## Régua: uma mensagem por passo por cliente (Stefany 22/12 15:40 'sim' — B777)
