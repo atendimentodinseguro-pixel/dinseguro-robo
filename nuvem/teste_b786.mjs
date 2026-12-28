@@ -14,7 +14,7 @@ T('F2 lib 24/12 → 2', W.pre90Faltam(D('2026-12-24'), H) === 2);
 T('F3 lib 28/12 (pula 25/12 feriado e fim de semana) → 3', W.pre90Faltam(D('2026-12-28'), H) === 3);
 T('F4 lib 29/12 → 4', W.pre90Faltam(D('2026-12-29'), H) === 4);
 T('F5 lib 30/12 → 5', W.pre90Faltam(D('2026-12-30'), H) === 5);
-T('F6 lib 04/01 (pula 01/01) → 7', W.pre90Faltam(D('2027-01-04'), H) === 7);
+T('F6 lib 04/01 (pula 31/12 e 01/01, dias sem banco: B1116) → 6', W.pre90Faltam(D('2027-01-04'), H) === 6);
 // ---------- textos ----------
 for (const n of [5, 4, 3, 2, 1]) { const t = W.PRE90_TX(n, 'Maria', 24890.62, '24/12'); T('X' + n + ' texto do D-' + n + ' com nome', t.length > 40 && t.includes('Maria')); T('X' + n + 'b sem pedir desbloqueio antes do dia', !/desbloque/i.test(t)); T('X' + n + 'c sem link de assinatura', !/http|assin/i.test(t)); }
 T('X6 D-5 fala valor, data e aprovado', /R\$ 24\.890,62/.test(W.PRE90_TX(5, 'Maria', 24890.62, '24/12')) && /24\/12/.test(W.PRE90_TX(5, 'Maria', 24890.62, '24/12')) && /aprovado/.test(W.PRE90_TX(5, 'Maria', 24890.62, '24/12')));

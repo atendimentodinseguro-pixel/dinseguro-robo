@@ -321,3 +321,16 @@
 - A regra nova da B904 NÃO vale para "284 - ENVIAR PEDIDO DE ANUÊNCIA" nem para "Erro ao realizar a solicitação de autorização" (FACTA, portabilidade): é o banco ainda tentando incluir o pedido no INSS, o cliente não tem o que confirmar (achado do chat principal, 24/12 14:45). Para esses retornos tudo ficou como era.
 - **Troca (portabilidade + refin): são duas anuências** — a da portabilidade e, depois que ela é paga, a do refin, que libera o troco. A 1ª confirmada não vale pela 2ª, e a nuvem cobra a 2ª todo dia até o troco sair (B934, Stefany 25/12 17:08). Detalhe no arquivo 13.
 - **FACTA avisando que o cliente JÁ fez a anuência (B956, no ar 26/12 09:12; OK da Stefany 09:11):** "120 - AGUARDA RETORNO CIP - SF - Autorização/anuência de portabilidade realizada pelo cliente" é a anuência da portabilidade JÁ DADA: a proposta espera a CIP. ⛔ Não cobrar a confirmação de novo. A nuvem lia a palavra "anuência" como pedido e cobrou quem já tinha feito (24/12 e 25/12). Pedido mais novo que a confirmação continua valendo, e a anuência do refin, que vem depois, é outra. Chave B956 = 0.
+
+## [B1116] A contagem dos 90 dias segue o arquivo do aviso de prazo (28/12/2026 16:55; OK da Stefany 28/12/2026 08:14)
+
+Vale para a régua dos 5 dias úteis (B786). Os textos ao cliente são os mesmos.
+
+1. **Uma mensagem por telefone.** Cliente com duas propostas diferentes no prazo recebe a soma das duas; se as datas forem diferentes, vale a mais recente. A mesma proposta digitada duas vezes conta uma vez só. A proposta já trocada por outra de parcela menor não conta.
+2. **Proposta que o New Corban marca como "repetida" não some mais.** A assinada pode ser a marcada: antes ela ficava sem contagem.
+3. **Telefone conferido** (55 + DDD + 9 + oito números): primeiro o digitado na proposta, depois o confirmado (`TELEFONE CERTO`), depois o do aviso de aprovado. Sem telefone, telefone fixo, número errado, dois telefones sem confirmação ou o mesmo telefone em dois CPFs: não manda nada e a tarefa vai para a lista da Stefany. Resolver com `PEDIDO À NUVEM: TELEFONE CERTO <cpf> <telefone>` (no caso de dois CPFs, um para cada CPF): a contagem sai na volta seguinte e a tarefa sai da lista.
+4. **Dia sem banco não conta:** além de sábado, domingo e feriado nacional, também 31/12, segunda e terça de Carnaval e Corpus Christi. A data passa para o próximo dia útil, na contagem e no "chegou o dia".
+5. **Resumo às 19h para a Stefany** (WhatsApp Web, dias úteis): quem foi avisado, se a mensagem saiu mesmo, e quantas propostas ficaram sem aviso e por quê. Nada some sem aparecer.
+6. Pedido de cancelamento não segura a contagem (Stefany 28/12 08:14).
+
+Desligar: `B1116 = 0`.
