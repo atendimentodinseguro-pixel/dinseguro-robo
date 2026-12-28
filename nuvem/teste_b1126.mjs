@@ -80,6 +80,7 @@ function mundo(o = {}) { const db = new DatabaseSync(':memory:');
     if (m !== 'GET') S.envios.push(u); return R({ data: [], meta: {} }); };
   const kv = k => (db.prepare('SELECT v FROM kv WHERE k = ?').get(k) || {}).v || '', poe = (k, v) => db.prepare('INSERT OR REPLACE INTO kv (k, v, exp) VALUES (?, ?, ?)').run(k, typeof v === 'string' ? v : JSON.stringify(v), AGORA + 60 * 864e5);
   for (const R of (o.recs || [])) poe('rpt:' + R.id, R);
+  poe('b1151_solta', '1');   /* B1151: a conferência já conferida e solta (a rodada calada tem teste próprio) */
   for (const [n, cod, t] of (o.wa || [])) db.prepare('INSERT INTO lt (k, t, f8, fone, tipo, de, tx) VALUES (?, ?, ?, ?, ?, ?, ?)').run('wa|' + f8(n) + '|' + t + '|x', t, f8(n), F(n), 'mensagem', 'WhatsApp Web do robô · ' + cod, 'texto');
   const fila = () => { try { return JSON.parse(kv('wa_ord') || '[]'); } catch (e) { return []; } };
   return { env, S, kv, poe, fila, avisos: () => fila().filter(q => /^AVN_/.test(String(q.h))), cnt: k => db.prepare('SELECT n FROM cnt WHERE k = ?').all(k).reduce((a, x) => a + Number(x.n), 0), conf: h => { try { return JSON.parse(kv('conf1126:' + new DR(AGORA - 3 * 3600000).toISOString().slice(0, 10) + ':' + h) || 'null'); } catch (e) { return null; } } }; }
@@ -89,7 +90,7 @@ function mundo(o = {}) { const db = new DatabaseSync(':memory:');
   AGORA = BR(2026, 12, 28, 11, 2); let M = mundo(base()); M.poe('batida_viva', String(AGORA)); let r = await W.conf1126(M.env); let J = M.conf(11);
   T('11h: faz a conferência e entrega o resumo', r === 1 && J && J.st === 'feito' && J.ent > 0 && J.n.prev === 5 && J.n.ok === 2 && J.n.sem === 3, { r, n: J && J.n, st: J && J.st, ent: J && J.ent });
   T('quem tinha mensagem nossa de hoje no Zap sai da lista; resposta automática e fala do cliente não contam', J && J.n.zap === 1 && !J.sem.some(x => x.fone === F(11)) && J.sem.some(x => x.fone === F(20)), J && J.sem.map(x => x.fone));
-  T('só lê a conversa de quem ficou sem prova', M.S.lidas.length === 4 && !M.S.lidas.includes(CONV(1)), M.S.lidas);
+  T('só lê a conversa de quem ficou sem prova', new Set(M.S.lidas).size === 4 && !M.S.lidas.includes(CONV(1)), M.S.lidas);   /* B1151: quem tem o Dia marcado e sem prova ganha mais uma leitura da mesma conversa (procura do Dia em dia anterior) */
   let A = M.avisos(); T('1 aviso para a Stefany, com o título e a lista', A.length === 1 && A[0].fone === (SRC.match(/const AV_FONE = '(\d+)'/) || [])[1] && /conferência das 11h/.test(A[0].texto) && /Sem aviso hoje:/.test(A[0].texto) && /Cliente2 \(11\) 90000-0002/.test(A[0].texto), A.map(x => x.texto));
   T('nada vai a cliente: nenhuma ordem de cliente na fila e nenhum envio pelo Zap', M.fila().every(q => /^AVN_/.test(String(q.h))) && M.S.envios.length === 0, { fila: M.fila().map(q => q.h), envios: M.S.envios });
   T('a régua de ninguém muda', JSON.stringify(JSON.parse(M.kv('rpt:1002'))) === JSON.stringify(rec(2, 'AG SALDO', 'AGUARDA SLDO PORT')));

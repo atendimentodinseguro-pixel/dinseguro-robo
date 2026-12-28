@@ -49,6 +49,15 @@ t("  let rel = conf1126Monta(recs, LT, P, ag, c893), n = 0, achou = 0;\n"
   "    for (const cv of cvs) { try { const g = await zrGet(env, '/api/v2/conversations/' + cv + '/messages'); const M = (g && g.http === 200 && g.j && g.j.messages) || []; const tz = Math.max(0, ...M.filter(m => nosso(m) && conf1126Vale(f2TxtMsg(m))).map(m => Date.parse(m.createdAt) || 0)); if (tz >= ini) { P.zap[o.fone] = tz; achou++; viu = true; break; } else if (tz) P.ult[o.fone] = Math.max(+P.ult[o.fone] || 0, tz); } catch (e) {} }   /* (1) */\n"
   "    if (!viu && b1151 && o.dia && o.ps >= o.dia && na < 6) { na++; const re = new RegExp('Dia\\\\s*' + o.dia + '\\\\s*de\\\\s*5', 'i'); for (const cv of cvs) { try { const all = (await f2ConvZapPag(env, cv, ag - 12 * 864e5)) || []; const ta = Math.max(0, ...all.filter(m => nosso(m) && re.test(f2TxtMsg(m))).map(m => Date.parse(m.createdAt) || 0)); if (ta && ta < ini) { P.antes[o.fone] = ta; muda++; break; } } catch (e) {} } } }   /* (2) */\n"
   "  if (n || muda) rel = conf1126Monta(recs, LT, P, ag, c893); rel.lidas = n; rel.zap = achou; return rel; }")
+# ---- 8) rodada calada: enquanto ninguem conferir com cliente de verdade, a conferencia roda e guarda tudo, mas nao vai ao WhatsApp da Stefany
+v = "async function conf1126(env) { try { if (!b1126On(env) || !env.DB) return 0;"
+t(v,
+  "/* B1151, rodada CALADA (regra da Stefany de 28/12: resumo novo para o WhatsApp dela roda calado e é conferido com cliente de verdade antes de chegar a ela). Enquanto não for solta, a conferência faz tudo, guarda o resultado e o texto em kv conf1126:<dia>:<hora> e escreve no registro pf, mas não manda nada a ela. Soltar depois de conferir: kv b1151_solta = 1 (ou variável B1151_SOLTA = 1). B1151 = 0 volta ao comportamento da B1126 (manda). Na dúvida (banco falhou), fica calada */\n"
+  "async function calada1151(env) { if (String(env.B1151 || '1') === '0' || String(env.B1151_SOLTA || '0') === '1') return 0; try { const r = await env.DB.prepare('SELECT v FROM kv WHERE k = ?1').bind('b1151_solta').first(); return r && String(r.v) === '1' ? 0 : 1; } catch (e) { return 1; } }\n" + v)
+t("const rel = await conf1126Faz(env, ag), X = conf1126Texto(rel, hora); J = { t: ag, hora, st: 'feito',",
+  "const rel = await conf1126Faz(env, ag), X = conf1126Texto(rel, hora), calada = await calada1151(env); J = { t: ag, hora, st: 'feito', calada,")
+t("ent: (rel.prev || rel.venc.length) ? 0 : -1 }; await poe(J);", "ent: (rel.prev || rel.venc.length) && !calada ? 0 : -1 }; await poe(J);")
+t("(J.ent === -1 ? ' · nada a avisar' : '') + ' (B1126)'); }", "(calada ? ' · RODADA CALADA (B1151): não foi à Stefany' : J.ent === -1 ? ' · nada a avisar' : '') + ' (B1126)'); }")
 # ---- 7) o registro guarda o contador novo
 t("naoMexer: rel.naoMexer, lidas: rel.lidas || 0, zap: rel.zap || 0 }, fases: rel.fases,",
   "naoMexer: rel.naoMexer, lidas: rel.lidas || 0, zap: rel.zap || 0, antes: rel.antes || 0 }, fases: rel.fases,")

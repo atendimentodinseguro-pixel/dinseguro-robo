@@ -62,9 +62,10 @@ function mundo(o = {}) { const db = new DatabaseSync(':memory:');
     if (m !== 'GET') S.envios.push(u); return R({ data: [], meta: {} }); };
   const kv = k => (db.prepare('SELECT v FROM kv WHERE k = ?').get(k) || {}).v || '', poe = (k, v) => db.prepare('INSERT OR REPLACE INTO kv (k, v, exp) VALUES (?, ?, ?)').run(k, typeof v === 'string' ? v : JSON.stringify(v), AGORA + 60 * 864e5);
   for (const R of (o.recs || [])) poe('rpt:' + R.id, R);
+  if (!o.calada) poe('b1151_solta', '1');   /* já conferida e solta: vai à Stefany */
   for (const [n, cod, t, tx] of (o.wa || [])) db.prepare('INSERT INTO lt (k, t, f8, fone, tipo, de, tx) VALUES (?, ?, ?, ?, ?, ?, ?)').run('wa|' + f8(n) + '|' + t + '|x', t, f8(n), F(n), 'mensagem', 'WhatsApp Web do robô · ' + cod, tx || 'texto');
   const fila = () => { try { return JSON.parse(kv('wa_ord') || '[]'); } catch (e) { return []; } };
-  return { env, S, kv, poe, fila, avisos: () => fila().filter(q => /^AVN_/.test(String(q.h))), cnt: k => db.prepare('SELECT n FROM cnt WHERE k = ?').all(k).reduce((a, x) => a + Number(x.n), 0), conf: h => { try { return JSON.parse(kv('conf1126:' + new DR(AGORA - 3 * 3600000).toISOString().slice(0, 10) + ':' + h) || 'null'); } catch (e) { return null; } } }; }
+  return { env, S, kv, kvm: KVM, poe, fila, avisos: () => fila().filter(q => /^AVN_/.test(String(q.h))), cnt: k => db.prepare('SELECT n FROM cnt WHERE k = ?').all(k).reduce((a, x) => a + Number(x.n), 0), conf: h => { try { return JSON.parse(kv('conf1126:' + new DR(AGORA - 3 * 3600000).toISOString().slice(0, 10) + ':' + h) || 'null'); } catch (e) { return null; } } }; }
 { const hoje10 = BR(2026, 12, 28, 10, 1), d24 = BR(2026, 12, 24, 10, 5), ontem = BR(2026, 12, 27, 9, 50);
   // 2 = Dia 2 saiu hoje na conversa NOVA · 5 = falta desbloqueio, agente falou hoje na conversa nova · 20 = só resposta automática nas duas conversas · 30 = sem conversa nova; o Dia 2 saiu em 24/12 na conversa antiga · 31 = Dia 2 em 24/12 pelo WhatsApp Web · 9 = "vencida" que está cancelada · 10 = vencida de verdade
   const base = () => ({ recs: [rec(2, 'AG SALDO', 'AGUARDA SLDO PORT'), rec(5, 'AGUARDA REFIN', 'AGUARDA DESBLOQ BNF'), rec(20, 'AG SALDO', 'AGUARDA SLDO PORT'), rec(30, 'AG SALDO', 'AGUARDA SLDO PORT'), rec(31, 'AG SALDO', 'AGUARDA SLDO PORT'), vencida(9), vencida(10)],
@@ -98,4 +99,17 @@ function mundo(o = {}) { const db = new DatabaseSync(':memory:');
   // 16h do mesmo dia: roda de novo com as mesmas regras
   AGORA = BR(2026, 12, 28, 16, 0); M = mundo(base()); M.poe('batida_viva', String(AGORA)); r = await W.conf1126(M.env); J = M.conf(16);
   T('16h: mesmas regras', r === 1 && J && J.n.sem === 1 && J.n.antes === 2 && J.venc.length === 1, J && J.n); }
+// ---------- 3) rodada calada: até alguém conferir com cliente de verdade, nada vai ao WhatsApp da Stefany
+{ const base = (o = {}) => Object.assign({ recs: [rec(20, 'AG SALDO', 'AGUARDA SLDO PORT'), vencida(10)], atual: { [F(20)]: CONV(120) }, nc: { 1010: 'in_progress' }, msgs: { [CONV(120)]: [msg('bot', BR(2026, 12, 28, 10, 1), ESPERA)] }, calada: 1 }, o);
+  const logs = M => { const v = [...M.kvm.entries()].filter(([k]) => /^log:pf/.test(k)).map(([, x]) => String(x)).join(' '); return v; };
+  AGORA = BR(2026, 12, 28, 16, 0); let M = mundo(base()); M.poe('batida_viva', String(AGORA)); let r = await W.conf1126(M.env), J = M.conf(16);
+  T('calada: a rodada é feita e guardada, com o texto pronto, e nada vai à Stefany', r === 0 && J && J.st === 'feito' && J.calada === 1 && J.ent === -1 && J.sem.length === 1 && J.venc.length === 1 && /1 cliente tem aviso previsto/.test(J.det) && M.fila().length === 0 && M.S.envios.length === 0, { r, J, fila: M.fila().length });
+  T('calada: o registro diz que foi calada', /RODADA CALADA \(B1151\)/.test(logs(M)), logs(M).slice(-300));
+  AGORA += 5 * 60000; r = await W.conf1126(M.env); T('calada: na volta seguinte da mesma hora também não manda', r === 0 && M.fila().length === 0 && M.conf(16).ent === -1);
+  M.poe('b1151_solta', '1'); AGORA += 5 * 60000; r = await W.conf1126(M.env); T('soltar no meio da hora não manda a rodada que já foi calada', r === 0 && M.fila().length === 0);
+  AGORA = BR(2026, 12, 29, 11, 1); M.poe('batida_viva', String(AGORA)); r = await W.conf1126(M.env); J = M.conf(11); T('depois de solta, a rodada seguinte vai à Stefany', r === 1 && J && J.calada === 0 && J.ent > 0 && M.avisos().length === 1, { r, ent: J && J.ent });
+  AGORA = BR(2026, 12, 28, 16, 0); M = mundo(base({ env: { B1151_SOLTA: '1' } })); M.poe('batida_viva', String(AGORA)); r = await W.conf1126(M.env); T('variável B1151_SOLTA = 1 também solta', r === 1 && M.avisos().length === 1 && M.conf(16).calada === 0);
+  AGORA = BR(2026, 12, 28, 16, 0); M = mundo(base({ env: { B1151: '0' } })); M.poe('batida_viva', String(AGORA)); r = await W.conf1126(M.env); T('B1151 = 0: volta à B1126, que manda', r === 1 && M.avisos().length === 1 && M.conf(16).calada === 0);
+  AGORA = BR(2026, 12, 28, 16, 0); M = mundo(base()); M.poe('batida_viva', String(AGORA)); M.poe('conf1126:2026-12-28:16', { t: AGORA - 11 * 60000, st: 'rodando', vez: 1 }); r = await W.conf1126(M.env); T('a 1ª tentativa morreu no meio: a 2ª também sai calada', r === 0 && M.conf(16).st === 'feito' && M.conf(16).calada === 1 && M.fila().length === 0);
+  AGORA = BR(2026, 12, 28, 16, 0); M = mundo({ recs: [], calada: 1 }); M.poe('batida_viva', String(AGORA)); r = await W.conf1126(M.env); T('dia sem nada: continua sem mandar', r === 0 && M.fila().length === 0); }
 console.log(`B1151: ${ok} certos · ${er} errados`); process.exit(er ? 1 : 0);
