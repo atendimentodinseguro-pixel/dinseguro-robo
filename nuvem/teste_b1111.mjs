@@ -1,0 +1,42 @@
+// Teste SEM ENVIO da B1111 (falha 4794; regras B405/B416). Dados inventados, funções reais. uso: node --no-warnings nuvem/teste_b1111.mjs [worker]
+process.env.TZ = 'America/Sao_Paulo';
+import { DatabaseSync } from 'node:sqlite'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
+const arq = process.argv[2] || new URL('./worker.js', import.meta.url).pathname, tmp = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'b1111-')), 'w.mjs');
+const cod = fs.readFileSync(arq, 'utf8'), tem = /marca1111/.test(cod);
+fs.writeFileSync(tmp, cod.replace('export default {', 'const WORKERT = {') + '\nexport { bot5Varre, bot5Marca, zelUm, ZEL_ET' + (tem ? ', marca1111' : '') + ' };\n'); const W = await import(tmp);
+let ok = 0, er = 0; const T = (n, c, i) => { if (c) ok++; else { er++; console.log('ERRO:', n, JSON.stringify(i ?? '').slice(0, 500)); } };
+const RD = Date; const agora = new RD('2026-12-26T10:00:00-03:00').getTime(); globalThis.Date = class extends RD { constructor(...a) { super(...(a.length ? a : [agora])); } static now() { return agora; } };
+const MIN = 60000, DIA = 864e5, F = '5511900005912', CV = 'c'.repeat(24), E07 = '6a43c00537dcd38f1bb56633', A01 = '6a43c01103ff79b4de767ef9'; let G;
+const J = (j, s = 200) => new Response(JSON.stringify(j), { status: s });
+globalThis.fetch = async (u, o) => { u = String(u); const b = String((o && o.body) || ''); if (/api\.anthropic\.com/.test(u)) { G.ag.push(b); return J({ ok: true }); } if (/conversa\/encerrar/.test(u)) { G.fim.push(b); G.conv.isFechado = true; return J({ ok: true }); } if (/vincular_etiquetas/.test(u)) { G.etq.push(b); return J({ ok: true }); } if (/newcorban/.test(u)) return J({ data: [] }); if (/comment/.test(u) && o && o.method === 'POST') { G.nota.push(b); return J({ ok: true }); } if (/whatsapp\/message/.test(u)) { G.env.push(b); return J({ ok: true, success: true }); } if (/\/messages/.test(u) && !(o && o.method === 'POST')) return J({ messages: G.msgs }); if (/chatId\//.test(u)) return J({ conversation: G.conv }); return J({ ok: true }); };
+function mundo(o) { G = { fim: [], nota: [], ag: [], env: [], etq: [], msgs: [], conv: { _id: CV, chatId: F, sessionId: 'sid1', etiquetas: o.et || [E07], status: 'bot', stageId: o.st || '', createdAt: new RD(agora).toISOString() } }; const db = new DatabaseSync(':memory:');
+  db.exec('CREATE TABLE kv (k TEXT PRIMARY KEY, v TEXT, exp INTEGER); CREATE TABLE f2 (fone TEXT PRIMARY KEY, st TEXT, t INTEGER, v TEXT); CREATE TABLE ag (fone TEXT PRIMARY KEY, t INTEGER, conv TEXT, visto INTEGER, livre INTEGER); CREATE TABLE cnt (d TEXT, k TEXT, n INTEGER, PRIMARY KEY (d, k)); CREATE TABLE clt (fone TEXT PRIMARY KEY, st TEXT, t INTEGER, v TEXT); CREATE TABLE zj (fone TEXT PRIMARY KEY, chat TEXT, tCli INTEGER, st TEXT, t INTEGER, v TEXT); CREATE TABLE zel (fone TEXT PRIMARY KEY, sid TEXT, t INTEGER, chk INTEGER, v TEXT); CREATE TABLE env (fone TEXT, dia TEXT, h TEXT, t INTEGER, PRIMARY KEY (fone, dia, h)); CREATE TABLE falhas (id INTEGER PRIMARY KEY AUTOINCREMENT, t INTEGER, cat TEXT, linha TEXT, visto INTEGER DEFAULT 0); CREATE TABLE bot5 (fone TEXT PRIMARY KEY, chat TEXT, conv TEXT, sid TEXT, t INTEGER, feito INTEGER)');
+  const KVM = new Map(), env = Object.assign({ ZR_API_KEY: 'k', NC_TOKEN: 'y', ZAP_NUVEM: '1', ZEL: '1', AG_URL: '', KV: { async get(k) { return KVM.get(k) ?? null; }, async put(k, v) { KVM.set(k, String(v)); }, async delete(k) { KVM.delete(k); }, async list() { return { keys: [] }; } }, DB: { prepare(sql) { let a = []; const q = { bind(...z) { a = z; return q; }, async first() { try { return db.prepare(sql).get(...a) ?? null; } catch (e) { return null; } }, async run() { try { return { meta: { changes: Number(db.prepare(sql).run(...a).changes) } }; } catch (e) { return { meta: { changes: 0 } }; } }, async all() { try { return { results: db.prepare(sql).all(...a) }; } catch (e) { return { results: [] }; } } }; return q; }, async batch() { return []; } } }, o.env || {});
+  const kv = (k, v, exp) => db.prepare('INSERT INTO kv VALUES (?,?,?)').run(k, v, exp); if (!o.semReg) { if (o.enc) kv('enc:' + F, JSON.stringify({ t: agora - DIA, mot: o.enc }), agora + 6 * DIA); else kv('fora1111:' + F, String(agora - DIA), agora + (o.venc ? -1 : 6 * DIA)); }
+  return { env, db, cnt: k => Number((db.prepare('SELECT SUM(n) n FROM cnt WHERE k = ?').get(k) || {}).n || 0) }; }
+const m = (autor, txt, min, type = 'text') => ({ _id: autor + min, autor, createdAt: new RD(agora - min * MIN).toISOString(), mensagem: { type, mensagem: txt } });
+const REL = 'Bom dia\n\nBusquem primeiro o Reino. Mas o que podemos fazer para ajudar?\nhttps://www.jw.org/finder?.=T&docid=1011722&srcid=sh', BV = m('bot', 'Olá! Bem-vindo de volta 😊', 7);
+async function varre(L, o = {}) { const w = mundo(o); G.msgs = L; await W.bot5Marca(w.env, F, { conversationId: CV, sessionId: 'sid1', chatId: F }); w.db.prepare('UPDATE bot5 SET t = ?').run(agora - 4 * MIN); await W.bot5Varre(w.env); return { fim: G.fim.length, env: G.env.length, nota: G.nota.length, n: w.cnt('b1111_cpf') }; }
+const mudo = r => r.env === 0 && r.fim === 1 && r.nota === 1 && r.n === 1, antes = r => r.env === 1 && r.fim === 0;
+T('id da 07 no zelador', W.ZEL_ET.n07 === E07);
+let r = await varre([m('usuario', REL, 8), BV]); T('caso real: não pede CPF e fecha sem mensagem', mudo(r), r);
+r = await varre([m('usuario', REL, 8), BV], { enc: 'fora do público (B405/B416): só texto religioso' }); T('registro pelo /ag/enc: idem', mudo(r), r);
+r = await varre([m('usuario', REL, 8), BV], { enc: 'cliente recusou depois do contorno' }); T('outro motivo no /ag/enc: como antes', antes(r), r);
+r = await varre([m('usuario', REL, 8), BV], { semReg: 1 }); T('só a etiqueta 07, sem fechamento do agente: como antes', antes(r), r);
+r = await varre([m('usuario', REL, 8), BV], { venc: 1 }); T('passou de 7 dias: como antes', antes(r), r);
+r = await varre([m('usuario', REL, 8), BV], { et: [A01] }); T('sem a etiqueta 07: como antes', antes(r), r);
+r = await varre([m('usuario', REL, 8), BV], { et: [E07, '6b1ddf67b537bdf6c3c5962c'] }); T('fila do CLT: não entra', r.n === 0 && r.fim === 0, r);
+r = await varre([m('usuario', REL, 8), BV], { et: [E07, '6b2291ad93d6bfe672068e82'] }); T('proposta digitada: não entra', r.n === 0 && r.fim === 0, r);
+r = await varre([m('usuario', 'quero fazer um empréstimo', 8), BV]); T('falou de empréstimo: como antes', antes(r), r);
+r = await varre([m('usuario', 'Empréstimo INSS', 8, 'button'), BV]); T('clicou em botão: como antes', r.n === 0 && r.fim === 0, r);
+r = await varre([m('comentario', '🧑‍💻 AGENTE NUVEM 08:00 — ver depois', 9), m('usuario', REL, 8), BV]); T('nota do agente: não pede CPF nem fecha', r.env === 0 && r.fim === 0 && r.n === 1, r);
+r = await varre([m('usuario', REL, 8), BV], { env: { B1111: '0' } }); T('B1111 = 0: como antes', antes(r), r);
+async function zel(L, o = {}) { const w = mundo(o); G.msgs = L; w.db.prepare('INSERT INTO zel VALUES (?,?,?,?,?)').run(F, 'sid1', agora - 20 * MIN, 0, '{}'); await W.zelUm(w.env, { fone: F, sid: 'sid1', v: '{}' }); return { env: G.env.length, fim: G.fim.length, etq: G.etq.join(' '), n: w.cnt('b1111_zel') }; }
+const PC = m('bot', 'Olá! Me manda o seu CPF, por favor?', 180), Z = [m('usuario', REL, 200), PC];
+r = await zel(Z); T('zelador: fecha sem toque e sem 01 A nem 01 C', r.env === 0 && r.fim === 1 && !r.etq && r.n === 1, r);
+r = await zel(Z, { semReg: 1 }); T('zelador, sem registro: como antes', r.n === 0 && r.env === 1, r);
+r = await zel(Z, { env: { B1111: '0' } }); T('zelador, desligada: como antes', r.n === 0 && r.env === 1, r);
+r = await zel([m('usuario', REL, 200), m('bot', 'Novo Crédito: R$ 4.000,00 em 108x de R$ 90,00', 180)], { st: '6b0b477be2fe0358135f1ea3' }); T('zelador, com simulação: segue a régua', r.n === 0 && r.env === 1, r);
+if (tem) { const reg = async tx => { const w = mundo({ semReg: 1 }); await W.marca1111(w.env, F, [m('comentario', tx, 5)], agora); return w.db.prepare("SELECT k, exp FROM kv WHERE k LIKE 'fora1111:%'").get(); };
+  const x = await reg('🧑‍💻 AGENTE NUVEM 06:22 — DESFECHO: fora do público (B405/B416) → conversa fechada'); T('nota do agente guarda 7 dias', x && x.exp === agora - 5 * MIN + 7 * DIA, x); T('outra nota não guarda', !(await reg('🧑‍💻 AGENTE NUVEM 06:22 — não é fora do público, mandou o CPF'))); T('nota da nuvem não guarda', !(await reg('☁️ NUVEM 06:22 — fora do público que voltou sem CPF'))); }
+console.log('teste_b1111: ' + ok + ' certos · ' + er + ' errados'); process.exit(er ? 1 : 0);
