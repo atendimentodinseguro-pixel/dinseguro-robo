@@ -8,6 +8,27 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 ⚠️ **A 1ª linha deste arquivo decide qual conta faz o relatório da Régua da portabilidade** (tarefa agendada nas duas contas desde 26/12/2026). Ela precisa dizer sempre a troca certa, no formato `CONTA X → CONTA Y`: a conta da semana é a que vem depois da seta. Quem faz a passagem semanal atualiza essa linha.
 
+## 28/12 10:35 — chat principal (conta 2): REGRA NOVA da Stefany (10:13: no Daycoval só empréstimo novo, sem portabilidade) · 3 retornos adiantados com o OK dela (10:21) · 2 defeitos urgentes ao engenheiro (4920: retorno combinado que não dispara · 4925: Daycoval voltou ao login) · conferência das 10:15. Nada publicado
+
+- **⛔ CORRIGE o registro das 10:12:** a lista "para o chat da auditoria" pedia simular troca no Daycoval para os finais 6760, 6022 e 8737. **Não vale mais.** Stefany 10:13: "Do Daycoval a gente só faz empréstimo novo, a gente não faz portabilidade lá não, ok?". Da lista sobra só o final 6217 (empréstimo novo aceito em 24/12: ver se há proposta gravada; não há → 72x).
+- **Regra gravada** no arquivo 13, em `RESPOSTA-RAPIDA-AGENTE.md` e em `PORTABILIDADE-REGRAS-BANCOS.md` (commit `dca0c94`). Ela citou só o Daycoval; o Quero Mais segue na regra 6 (perguntar a ela).
+- **Retornos adiantados com o "Sim" dela das 10:21** (um cliente por vez, `ret959:` com guarda: `t = agora` e o recado `m` com a regra; nota ⭐ nas conversas abertas, com `STEFANY: RESOLVIDO`):
+  - final 6760: agente chamado 10:26, retorno dado 10:27 ("nenhum dos bancos faz essa troca"), card em "Banco não faz".
+  - final 8737: agente chamado ~10:27, retorno dado e lido pelo cliente; o agente não segurou a ida dele ao concorrente.
+  - final 6022 (WhatsApp Web): agente chamado 10:28; marcou o envio do retorno final para 12:15 (já tinha saído uma mensagem para ela às 10:08).
+- **Falha 4920 (urgente):** `ret959Varre` lê `… LIMIT 80` sem ordem e sem filtrar pela hora → só as 80 menores chaves. Às 10:22 havia 99 retornos em espera; os de chave maior não são olhados. Vencidos e parados: finais 5560, 5944 e 6239 (10:00) e 1090 (10:18).
+- **Final 1090 (o que eu mexi, 1 cliente):** nota `PEDIDO À NUVEM: ROBO: … digitar no Daycoval` às 10:10. A nuvem só lê notas de conversa com chamada do agente nos últimos 20 minutos, e a dele era das 09:44. Adiantei o `ret959:` dele para 10:18 (não disparou: falha 4920). Às 10:23 pus `ag.t = agora`, com guarda; às 10:27 a nuvem passou o pedido ao Chrome ("fila de ACEITOS do robô"). O agente fez o mesmo para o final 2698 às 10:30.
+- **Falha 4925 (urgente):** `pecas.ab.daycoval`: 10:06 a 10:13 `/app/pagina-inicial` (v 18.02) · 10:29 `/login` (v vazio, c 1) · 10:31 `/login` (v 18.03). A página recarregou na mesma janela em que o robô 18.03 foi publicado (10:15) e a sessão caiu. Os dois pedidos de empréstimo novo (finais 1090 e 2698) estão parados no robô. Vou pedir o token de novo à Stefany.
+- **Conferência das 10:15:**
+  - final 1035: o saldo voltou hoje às 06:09 (o New Corban só mostrou depois das 09:28); o C6 pagou o saldo às 09:05; portabilidade em EM AVERBACAO. A régua avisou o cliente às 10:05 e encerrou (B898).
+  - final 1771: a 2ª troca mudou para AGUARDA REFIN às 08:51 na esteira do C6 (`c6_esteira`); no New Corban ainda AG SALDO às 10:20. A 3ª segue AG SALDO. Dia 5 enviado 10:01.
+  - final 8476: AG SALDO; Dia 5 enviado 10:06.
+  - final 8308: assinou em 26/12 15:48; a régua mandou a 1ª mensagem hoje 10:11; portabilidade em ANALISE CREDITO.
+  - final 1500: portabilidade do C6 reprovada hoje ("já existe uma solicitação em andamento para o contrato informado"); o refin ainda aparece AGUARDA SLDO PORT no New Corban; o aumento do Quali segue em andamento.
+  - WhatsApp Web do robô: 90 entregas hoje (07:32 a 10:17), 1 na fila. Relatório da Régua: entregue 05:48 (conta 2).
+- **LIÇÃO (meu erro das 07:37 e das 09:28):** o New Corban mostra a volta da CIP com atraso de horas. A esteira do C6 lida pelo robô (`c6_esteira`, campo `d` de hoje) é mais nova. "Chegou saldo hoje?" se confere nas duas.
+- **C6 do CLT:** pergunta feita à Stefany às 10:08 (autorização de teste com dados completos); sem resposta ainda.
+
 ## 28/12 10:12 — chat principal (conta 2): PORTAL DO DAYCOVAL ABERTO (10:06) · pedido do robô reposto (final 1090) · 4 clientes pedem conferência NA TELA (chat da auditoria) · o motivo "CTC" do reciclo nunca é o real (falha 4898) · C6 do CLT: a autorização funciona, a oferta volta 404. Nada publicado
 
 - **Daycoval:** `pecas.ab.daycoval.p` passou de `/login` (09:48) para `/app/pagina-inicial/…` (10:06 e 10:08). Às 10:10 repus, por nota na conversa aberta, o pedido `ROBO: … digitar no Daycoval` de final 1090, igual ao das 08:35 (o agente tinha pedido ao engenheiro para repor quando o token entrasse). Retorno do agente às 10:50. **Ainda não vi a proposta gravada.**
