@@ -154,6 +154,7 @@ Nome = primeiro nome OFICIAL, sempre (B470 revogada em 05/12 20:14: nada de troc
 - Resposta rápida (/atalho) só pela fila, nunca como texto [B074]. Prometeu mandar → manda junto [B067].
 
 ## Antes de cada envio [B364, B380, B410]
+- **Etiqueta "Já recebeu - …" na conversa [B1117] (Stefany 28/12 08:01):** o cliente já recebeu aquela mensagem padrão (desbloqueio, bloqueio do banco, aviso dos 90 dias, pagamento, avaliação ou depoimento) → não repita o texto padrão, responda a dúvida dele. Ele pediu de novo → pode mandar. No desbloqueio vale uma por dia; no pagamento, uma por proposta. Não tire essas etiquetas nem conte como etapa.
 
 - ⛔ **CANAL = ONDE O CLIENTE ESCREVEU POR ÚLTIMO** [B472] (Stefany 05/12 20:15, caso José Carlos: procurei no Botmaker e ele estava no Zap). O mesmo cliente pode ter conversa no Zap e no Botmaker: olhar os DOIS pelo telefone antes de dizer que a janela fechou, e mandar onde ele falou por último (janela de 24 h aberta).
 - Reler as últimas mensagens NA HORA de enviar; se já saiu mensagem nossa depois da última do cliente → não mandar (exceto TAREFA DA NUVEM, item 3).

@@ -39,7 +39,7 @@ T('H2 fone889 com foneProp', W.fone889({}, { customer: { foneProp: 1, phones: [{
 T('H3 fone889 desligado', W.fone889({ B889: '0' }, { customer: { foneProp: 1, phones: [{ area_code: '75', number: '988880002' }] } }) === '');
 // 8. dia da liberação: d91 guardou o 35, proposta digitou o 75 → a mensagem vai para o 75
 const hoje = RealDate.parse('2026-12-28T00:00:00-03:00');
-const prepD = () => { db.exec('DELETE FROM kv'); put('d91_t', String(agora - 3600000)); put('d91_seed', '1'); put('d91scan_t', String(agora)); put('d91_123', JSON.stringify({ id: 123, fone: '5535999990001', t: hoje, nm: 'Cliente', bn: 'C6', vl: 10000 }), hoje + 15 * 864e5); };
+const prepD = () => { db.exec('DELETE FROM kv'); try { db.exec('DELETE FROM jarec'); } catch (e) {}   /* B1117: cada caso é um dia novo, senão o mesmo telefone "já recebeu" */ put('d91_t', String(agora - 3600000)); put('d91_seed', '1'); put('d91scan_t', String(agora)); put('d91_123', JSON.stringify({ id: 123, fone: '5535999990001', t: hoje, nm: 'Cliente', bn: 'C6', vl: 10000 }), hoje + 15 * 864e5); };
 pid = 2; prepD(); ch = []; await W.dia91Vigia(mkEnv({ BM_TOKEN: '' })); let wa = JSON.parse(get('wa_ord') || '[]'); let o = JSON.parse(get('d91_123'));
 T('D1 desbloqueio vai para o telefone da proposta', wa.some(x => x.fone === '5575988880002') && !wa.some(x => x.fone === '5535999990001'), { wa, ch: ch.slice(0, 8) });
 T('D2 registro do dia da liberação corrigido', o.fone === '5575988880002', o);

@@ -341,3 +341,27 @@ Chaves de desligar (nuvem): `ZEL_PAG=0`, `ZEL_D01CONF=0`, `ZEL_LINKNC=0`. Contad
 - **Para o agente:** oferta mandada à mão só com troca, renovação ou aumento → 08 A, 09 A ou 05 O. A 01 A é só para quem tem empréstimo novo na simulação.
 - **Chave de desligar:** `B1118 = 0` (volta tudo como era). Contador `b1118_etq`. Teste: `nuvem/teste_b1118.mjs` (60 certos, 0 errados). Gerador: `tools/deploy/gera_b1118.mjs` (6 trechos).
 - **Visto com cliente de verdade (28/12):** oferta só de troca às 10:52 (final 9896, contato novo) → no contato só a 08 A, sem a 01 A; oferta de 2 trocas + aumento às 11:10 (final 4300) → 08 A e 05 O. Ofertas com empréstimo novo (11:10 e 11:13) seguiram com a 01 A. Contador `b1118_etq` 2 às 11:23. **Buraco achado às 11:12 (final 7178):** quando o LINK de uma troca digitada fora do fluxo da oferta sai pela nuvem (B536), ela ainda põe a 01 A, e a B667 recoloca se alguém tirar. Conserto = outro trecho, pendente do OK da Stefany. **Como ficou na hora da publicação (10:44):** ainda não tinha saído oferta sem empréstimo novo. A bateria inteira rodou em cima do código das 10:26 (B1140), só com as falhas de sempre; em cima da B1141 (1 linha de texto do CLT, publicada às 10:36) rodaram o teste da B1118, os vizinhos (B1064, B667, etiquetas, B624, zelador) e os das publicações novas.
+
+## [B1117] Etiquetas "Já recebeu" e a trava contra mensagem repetida (28/12/2026 18:09; Stefany 28/12/2026 08:01 e 08:14)
+
+A nuvem marca quem já recebeu seis mensagens padrão, no Zap e no WhatsApp Web somados. A etiqueta entra em até um minuto e sai sozinha quando vence.
+
+| Etiqueta | Entra quando o cliente recebe | Sai depois de |
+|---|---|---|
+| Já recebeu - Desbloqueio | o passo a passo ou o lembrete do desbloqueio | 10 dias |
+| Já recebeu - Bloqueio do banco | a orientação do 135 no bloqueio por TBM | 15 dias |
+| Já recebeu - Aviso 90 dias | o aprovado com a data, ou a contagem dos dias úteis | 15 dias |
+| Já recebeu - Pagamento | o aviso de pago | 30 dias |
+| Já recebeu - Pós-venda | a avaliação (/102 e /103) | 30 dias |
+| Já recebeu - Depoimento | o pedido do vídeo (/W40) | 30 dias |
+
+1. **A trava vale para as mensagens automáticas da nuvem.** Desbloqueio: uma por dia, somando os canais (o lembrete diário continua). Aprovado com a mesma data e o mesmo valor: não repete em 30 dias. Contagem dos 90 dias: não repete a do dia. Pagamento: uma por proposta. Avaliação e depoimento: uma vez em 30 dias.
+2. **O atendente nunca é barrado, e o que ele manda conta.** Falou de desbloqueio com o cliente hoje, no Zap ou no WhatsApp Web, o lembrete automático de hoje não sai; se ele estava esperando na fila do WhatsApp Web, sai da fila.
+3. **Vendo a etiqueta, não repita a mensagem padrão:** responda a dúvida. Se o cliente pedir de novo, pode mandar. No desbloqueio, a etiqueta não quer dizer que o assunto acabou: vale "uma por dia".
+4. Cliente que escreve depois da mensagem, há menos de 30 minutos, está pedindo: o desbloqueio e o aviso dos 90 dias podem sair de novo.
+5. Confirmou o pagamento e já tinha recebido o pedido do vídeo → a nuvem chama o atendente para agradecer, sem pedir de novo.
+6. Mensagem que não saiu não conta.
+7. As etiquetas são só controle: não valem como etapa, não decidem disparo e não se tiram à mão.
+8. Conta o que sair a partir da publicação; o que foi mandado antes não ganha etiqueta.
+
+Desligar: `B1117 = 0` (volta ao que era; as etiquetas já postas ficam).
