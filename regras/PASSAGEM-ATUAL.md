@@ -8,7 +8,7 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 ⚠️ **A 1ª linha deste arquivo decide qual conta faz o relatório da Régua da portabilidade** (tarefa agendada nas duas contas desde 26/12/2026). Ela precisa dizer sempre a troca certa, no formato `CONTA X → CONTA Y`: a conta da semana é a que vem depois da seta. Quem faz a passagem semanal atualiza essa linha.
 
-## 28/12 08:10 — chat principal (conta 2): 3 perguntas da Stefany (07:47–07:48) — recusa redigita sozinha? quem vence hoje? os avisos diários da portabilidade saem como combinado? Nada publicado
+## 28/12 08:02 — chat principal (conta 2): 3 perguntas da Stefany (07:47–07:48) — recusa redigita sozinha? quem vence hoje? os avisos diários da portabilidade saem como combinado? Nada publicado
 
 - **Quem vence hoje pelo cálculo da régua** (`rptUtil(base, 5)`, base = envio à CIP): 5 trocas do C6, de 3 clientes (finais 1771 ×3, 1035 e 8476). Nenhuma vencida de dias anteriores. Próximos: 29/12 = 8, 30/12 = 11, 31/12 = 13, 04/01 = 8, 05/01 = 2.
 - **Redigitação da recusa: está ativa** (B799, a nuvem refaz sozinha fora do C6 quando reprova logo depois de digitar; B817, o agente refaz quando reprova no acompanhamento). De 23 a 27/12 o B817 chamou o agente para 17 clientes: 2 trocas refeitas e assinadas, 15 sem troca nova. Dos 5 que abri: 3 por regra de banco ou do INSS (nenhum outro banco aceita o perfil; benefício bloqueado por 60 dias), 1 virou empréstimo novo no Daycoval (portal fora do ar) e 1 parado com a Stefany desde 23/12. Faltam abrir 10. A regra "extrato com mais de 2 dias → pedir extrato novo antes" faz a redigitação do acompanhamento quase nunca ser na hora.
