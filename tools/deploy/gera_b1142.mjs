@@ -1,0 +1,7 @@
+// gera a B1142 (retorno combinado: olha primeiro os que já venceram) · uso: node tools/deploy/gera_b1142.mjs
+import fs from 'node:fs';
+const W = new URL('../../nuvem/worker.js', import.meta.url).pathname; let s = fs.readFileSync(W, 'utf8'); const H = [];
+const t = (v, n) => { const k = s.split(v).length - 1; if (k !== 1) throw new Error('trecho aparece ' + k + ' vez(es): ' + v.slice(0, 80)); s = s.replace(v, () => n); H.push([v, n]); };
+t(String.raw`const r = await env.DB.prepare("SELECT k, v FROM kv WHERE k >= 'ret959:' AND k < 'ret959;' AND exp > ?1 AND v LIKE '%\"st\":\"espera\"%' LIMIT 80").bind(ag).all(); let n = 0;`,
+String.raw`const r = await env.DB.prepare(String(env.B1142 || '1') === '0' ? "SELECT k, v FROM kv WHERE k >= 'ret959:' AND k < 'ret959;' AND exp > ?1 AND v LIKE '%\"st\":\"espera\"%' LIMIT 80" : "SELECT k, v FROM (SELECT k, v, CASE WHEN json_valid(v) THEN CAST(json_extract(v, '$.t') AS INTEGER) END AS q FROM kv WHERE k >= 'ret959:' AND k < 'ret959;' AND exp > ?1 AND v LIKE '%\"st\":\"espera\"%') WHERE q <= ?1 ORDER BY q LIMIT 80").bind(ag).all(); /* B1142 (engenheiro 28/12, falha 4920, finais 5560, 5944, 6239 e 1090): vinham sempre as 80 menores chaves (final do telefone), vencidas ou não; com 99 retornos em espera, os de final mais alto nunca eram chamados. Agora só os que já venceram, o mais atrasado primeiro. B1142 = 0 desliga */ let n = 0;`);
+fs.writeFileSync(W, s); fs.writeFileSync(new URL('./publicar/b1142.json', import.meta.url).pathname, JSON.stringify(H)); console.log('trechos: ' + H.length + ' · tamanho ' + s.length);
