@@ -8,9 +8,16 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 ⚠️ **A 1ª linha deste arquivo decide qual conta faz o relatório da Régua da portabilidade** (tarefa agendada nas duas contas desde 26/12/2026). Ela precisa dizer sempre a troca certa, no formato `CONTA X → CONTA Y`: a conta da semana é a que vem depois da seta. Quem faz a passagem semanal atualiza essa linha.
 
-## 27/12 22:45 — chat dos relatórios (conta 2): RESERVA do número B1099 ("Sim manda amanhã a partir da 8h", Stefany 22:03)
+## 27/12 22:25 — chat dos relatórios (conta 2): B1099 (oferta do aumento pela FACTA para a lista de 72 e 73 anos) PUBLICADA às 22:24 — OK da Stefany 22:03 — "ar igual ao enviado: true"
 
-- **B1099** = a oferta do aumento pela FACTA, uma vez, pelo WhatsApp Web, a partir das 8h de 28/12, para os 10 clientes de 72 e 73 anos que o Quali recusou pela idade (lista da B1090, sem os finais 8373 e 4324). Em teste; publica ainda hoje. **Próximo número livre: B1100.**
+- **Stefany 27/12:** 19:27 "pode chamar… com a oferta da FACTA" (e pelo próprio Quali, se ele fizesse em menos vezes com comissão maior); 21:52 "sim" ao texto e à lista; 22:03 "Sim manda amanhã a partir da 8h".
+- **Quali × FACTA, simulado em 27/12:** o Quali só tem aumento em 108x (617 e 618); em 96x a 617 responde "não oferece o prazo". A FACTA deu oferta aos 10 (72397: 96x com 72 anos, 84x com 73). Então é FACTA.
+- **O que faz:** no relógio do aumento, das 8h às 21h, de 28 a 30/12, 1 cliente por volta: registro no agente, do Quali, 72 anos ou mais, final na lista (2434, 7782, 3342, 3638, 1858, 4372, 4300, 2292, 2824 e 4540), sem proposta → simula na FACTA, manda o texto aprovado pela fila do WhatsApp Web (B949) e guarda a oferta nova. SIM no Zap → digita na FACTA. Chegou pelo link do rodapé → agente chamado com o valor (⭐ B1099). Em conversa aberta → agente chamado 1 vez e nova olhada em 3 h. Fora da lista: 8373 (pediu para cancelar 2 vezes) e 4324 (pediu ligação).
+- **Por que pela nuvem:** a rota /ag/wa é bloqueada nesta sessão e a nota só é lida em conversa com agente chamado há pouco.
+- **Chave `B1099 = 0`.** Contadores `b1099_fila` e `b1099_nao`. **Teste:** `nuvem/teste_b1099.mjs` 40 · 0; 15 defeitos plantados e 15 pegos; bateria igual antes e depois (12 falhas antigas). 3 trechos, 2996118 → 3001392 (commit be349fc).
+- **Ainda não visto com cliente de verdade:** começa 28/12 às 8h; conferência deste chat às 8h25.
+- **Aberto com a Stefany:** o texto termina em "É só responder SIM", mas a resposta dada no próprio WhatsApp Web não chega à nuvem (B696). Perguntado se a última linha pode levar o link do Zap oficial.
+- **Próximo número livre: B1100.**
 
 ## 27/12 19:10 — chat dos relatórios (conta 2): B1090 (aumento de quem tem 72 ou 73 anos vai para a FACTA) PUBLICADA às 18:50 — OK da Stefany 18:37 — "ar igual ao enviado: true"
 
