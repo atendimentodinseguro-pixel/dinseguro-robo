@@ -362,3 +362,10 @@
 
 ## Cliente assinou duas propostas do mesmo aumento (Stefany 28/12/2026 09:17)
 - ⭐ [Stefany 28/12/2026 09:17] "Assinando 2 propostas de aumento não tem problema não, você vai pagar 1, nem precisa nem informar o cliente." → não cancelar, não avisar o cliente, não levar para a Stefany. O banco paga uma só. No relatório de quem assinou conta uma (a da conta certa).
+
+## Banco pede "AJUSTAR DADOS BANCÁRIOS" → pedir o extrato de empréstimo (Stefany 28/12/2026 19:31)
+- ⭐ [Stefany 28/12/2026 19:31] "pede o extrato de emprestimo quando aconte isso e porque temos que adicionar a mesma conta do INSS".
+- Quando a proposta cair em "AJUSTAR DADOS BANCAR…" (C6), pedir ao cliente o **extrato de empréstimo** do Meu INSS, em PDF. A conta da proposta tem que ser **a mesma conta em que ele recebe o benefício do INSS**, e ela está no extrato. Não perguntar "me passa outra conta".
+- Com o extrato na mão, corrigir na proposta o banco, a agência e a conta que estão nele.
+- Antes de pedir, ler a conversa: cliente que desistiu ou pediu cancelamento → não pedir, avisar a Stefany.
+- A nuvem ainda não faz esse pedido sozinha (28/12): é do agente.

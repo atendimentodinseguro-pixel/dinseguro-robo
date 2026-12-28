@@ -628,3 +628,4 @@
 - B1172 (28/12 16:25, pedido da Stefany 28/12 15:31): CONTA DO CLAUDE QUE NÃO COMEÇA PERDE A VEZ EM 3 MINUTOS — a outra assume no mesmo minuto e os clientes voltam para a fila; as duas fora → os clientes ficam guardados e ela é avisada → arquivo 10, última seção.
 - B1175 (28/12 16:54, OK da Stefany 28/12 16:52): FILA GRANDE ABRE MAIS AGENTES NA HORA — quem acabou de pegar um cliente não conta como livre; mais de 5 na fila → até 3 agentes no mesmo minuto → arquivo 10, última seção.
 - B1116 NO AR desde 28/12 16:55 (OK da Stefany 28/12 08:14): CONTAGEM DOS 90 DIAS — soma as propostas do mesmo telefone, confere o telefone (o que não serve vai para a lista dela), pula dia sem banco (31/12, Carnaval, Corpus Christi) e manda um resumo às 19h → arquivo 07, última seção.
+- **28/12/2026 19:31 — "AJUSTAR DADOS BANCÁRIOS" = pedir o extrato de empréstimo** (a conta tem que ser a mesma do INSS) → arquivo 05, última seção.
