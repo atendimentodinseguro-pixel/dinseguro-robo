@@ -1,0 +1,18 @@
+[
+ [
+  "async function jobVivoCpf(env, cpf, fone) {",
+  "/* B1102 (engenheiro 28/12, falha 4784, final 4721): o cliente mandou um segundo CPF e o CONSULTAR CPF do agente era devolvido pela oferta do aumento, ainda sem aceite, do PRIMEIRO CPF no mesmo telefone. Vale a B510 (item 3: o pedido do agente para o CPF de outra pessoa consulta de verdade) e a B660 (cada CPF é um atendimento). Só no pedido do agente e só para aumento de OUTRO CPF em 'oferta'; aumento aceito, digitando ou com link, troca e renovação seguram como antes, e o CPF mandado direto pelo cliente segue indo ao agente (B625). B1102 = 0 desliga; contador b1102_resp */\nasync function jobVivoCpf(env, cpf, fone, doAg) { const sOf = doAg && String(env.B1102 || '1') !== '0' ? 1 : 0;"
+ ],
+ [
+  "OR (?4 <> '' AND substr(fone, -8) = ?4)) AND st NOT IN ('fim', 'nao') AND t > ?3 ORDER BY t DESC LIMIT 1\").bind(c, c.replace(/^0+/, ''), ag - D, f8.length === 8 && String(env.CPF_VIVO_FONE || '1') !== '0' ? f8 : '')",
+  "OR (?4 <> '' AND substr(fone, -8) = ?4 AND (?5 = 0 OR st <> 'oferta'))) AND st NOT IN ('fim', 'nao') AND t > ?3 ORDER BY t DESC LIMIT 1\").bind(c, c.replace(/^0+/, ''), ag - D, f8.length === 8 && String(env.CPF_VIVO_FONE || '1') !== '0' ? f8 : '', sOf)"
+ ],
+ [
+  "const jv = await jobVivoCpf(env, x.cpf, x.fone);",
+  "const jv = await jobVivoCpf(env, x.cpf, x.fone, x.agenteCpf ? 1 : 0);"
+ ],
+ [
+  "  if (A.st === 'oferta') {\n    /* AUM_NUMDUV (",
+  "  if (A.st === 'oferta') {\n    if (String(env.B1102 || '1') !== '0' && (AUM_SIM.test(tx) || AUM_NAO.test(tx) || /^\\s*\\d{1,2}[\\s.!,]*$/.test(tx))) { let P2 = null; try { P2 = await f2Pega(env, fone); } catch (e) {} const z2 = v => String(v || '').replace(/\\D/g, '').padStart(11, '0'); if (P2 && P2.cpf && A.cpf && z2(P2.cpf) !== z2(A.cpf) && ['sim', 'sobe', 'val'].includes(String(P2.st)) && (+P2.tSim || 0) > (+A.tOf || 0)) { await aumPoe(env, A); await aumLog(env, A, 'B1102: \"' + tx.slice(0, 20) + '\" com duas ofertas abertas de CPFs diferentes neste telefone → não digitei; agente chamado'); try { await cntMais(env, 'b1102_resp'); } catch (e) {} await aumAgente(env, A, 'DUAS OFERTAS ABERTAS NESTE TELEFONE, de CPFs diferentes: o aumento é do CPF final ' + z2(A.cpf).slice(-4) + ' e a simulação mais nova (R$ ' + (P2.lib || '?') + ') é do CPF final ' + z2(P2.cpf).slice(-4) + '. O cliente respondeu \"' + tx.slice(0, 20) + '\" e a nuvem NÃO digitou nada nem encerrou. Pergunte em 1 linha qual das duas ele quer; depois: aumento → PEDIDO À NUVEM: AUMENTO · simulação → PEDIDO À NUVEM: DIGITAR.'); return true; } }   /* B1102 */\n    /* AUM_NUMDUV ("
+ ]
+]
