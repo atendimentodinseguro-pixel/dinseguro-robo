@@ -1,0 +1,22 @@
+[
+ [
+  "const agTarefas = env => {",
+  "/* B1171 (28/12/2026, passagem da conta 2 para a conta 1): AGENTE NA CONTA 1 SEM O PAINEL. O limite da conta 2 acabou e o agente ficou mudo; a variável AG_CONTA só muda no painel da Cloudflare, e o Chrome do atendimento ainda não está ligado à conta 1. Enquanto AG_CONTA disser 2, vale a conta 1, até 05/01/2027 00:00 de Brasília. Quando o painel disser 1, este trecho não faz mais nada. B1171 = 0 desliga (vale só a variável) */ const agConta = env => { const c = String((env && env.AG_CONTA) || '').trim(); return c === '2' && String((env && env.B1171) || '1') !== '0' && Date.now() < Date.UTC(2027, 0, 5, 3) ? '1' : c; }; const agTarefas = env => {"
+ ],
+ [
+  "const c = String(env.AG_CONTA || '').trim(); return c ?",
+  "const c = agConta(env); return c ?"
+ ],
+ [
+  "const escolhida = String(env.AG_CONTA).trim();",
+  "const escolhida = agConta(env);"
+ ],
+ [
+  "const conta = String(env.AG_CONTA || '').trim(); const oQue = ' Conferir na conta '",
+  "const conta = agConta(env); const oQue = ' Conferir na conta '"
+ ],
+ [
+  "conta: String(env.AG_CONTA || 'alterna'), primeira",
+  "conta: agConta(env) || 'alterna', primeira"
+ ]
+]
