@@ -448,4 +448,5 @@ Não contam: proposta cancelada por desistência, perna da portabilidade e recus
 - **O defeito:** a tarefa que digita a troca às vezes é cortada no meio (6 vezes em 28/12). O pedido ficava em "digitando" para sempre, o cliente não recebia o link, ninguém era avisado e o `PEDIDO À NUVEM: TROCA` respondia "já está na troca em andamento".
 - **Agora:** com 20 minutos em "digitando", a nuvem solta o pedido e chama o agente. Ela não digita de novo sozinha, porque a proposta pode ter entrado no banco antes do corte e sairia em dobro.
 - **O que o agente faz no chamado:** (1) confere no New Corban, pelo CPF, se já existe portabilidade daqueles contratos; (2) existe sem assinatura → manda o link dela; já assinada → nada a mandar; (3) não existe e o cliente ainda quer → `PEDIDO À NUVEM: TROCA` com os contratos do chamado; (4) desistiu na conversa → não pede.
-- `B1180 = 0` desliga. Contador `b1180_presa`.
+- **Se ninguém olhar (complemento, 28/12):** o chamado sai com a marca TROCA PROMETIDA, para não cair na trava da despedida (cliente cuja última fala foi "Certo" ou "Obrigada"). Dez minutos depois, sem nota nova do agente na conversa, a nuvem chama mais uma vez. Por isso, ao tratar o chamado, deixe sempre a sua nota.
+- `B1180 = 0` desliga. Contadores `b1180_presa` e `b1180_volta`.
