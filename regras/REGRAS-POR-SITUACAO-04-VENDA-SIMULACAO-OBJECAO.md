@@ -253,6 +253,7 @@ Valor do bônus = o da Qualibank na simulação; régua do aumento de sempre (B5
 - quem tem margem não recebe os toques do sem margem, que encerram a conversa.
 
 A nuvem não faz o pedido quando o cliente está fora da régua, quando o banco não deu oferta ou quando o aumento já foi oferecido nos últimos 30 dias (exceção B1090: cliente de 72 ou 73 anos com oferta antiga do Quali e sem proposta gravada pode receber a da FACTA). Chave: AG_AUMOF.
+- **B1099 (Stefany 27/12 19:27, 21:52 e 22:03 "Sim manda amanhã a partir da 8h"):** os 10 clientes de 72 e 73 anos que aceitaram o aumento do Quali e foram recusados pela idade recebem, uma vez, a oferta da FACTA pelo WhatsApp Web, das 8h às 21h, de 28 a 30/12, com o valor simulado na hora. SIM → a nuvem digita na FACTA. Quem pediu para cancelar (final 8373) e quem pediu ligação (final 4324) ficaram fora. Quali × FACTA: o Quali só tem aumento em 108x (617 e 618), então com 72 anos ou mais não há prazo menor nele. Chave `B1099 = 0`.
 
 [B748] ⭐ 30 MIN SEM RESPOSTA → LINK EM QUALQUER VALOR (Rômulo 21/12 18:54, cliente de R$ 3.164,94 ficou sem link): a regra antiga 7.67 ("abaixo de R$ 5.000 não digita sem confirmação") está REVOGADA. Simulação enviada e 30 min sem resposta (das 8h às 21h) → a nuvem digita e manda o link, seja qual for o valor. Continua valendo: cliente respondeu → agente; oferta de quem não tem margem → espera a escolha. `F2_MIN30` = piso em R$ se um dia quiserem de volta; `B748 = 0` volta aos R$ 5 mil.
 
