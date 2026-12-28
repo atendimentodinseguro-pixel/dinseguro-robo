@@ -8,9 +8,14 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 ⚠️ **A 1ª linha deste arquivo decide qual conta faz o relatório da Régua da portabilidade** (tarefa agendada nas duas contas desde 26/12/2026). Ela precisa dizer sempre a troca certa, no formato `CONTA X → CONTA Y`: a conta da semana é a que vem depois da seta. Quem faz a passagem semanal atualiza essa linha.
 
-## 28/12 10:08 — chat dos relatórios (conta 2): RESERVA da B1138 (troca de conta de proposta assinada: 1 aviso só; OK da Stefany 09:54)
+## 28/12 10:12 — chat dos relatórios (conta 2): B1138 (troca de conta de proposta assinada: 1 aviso só, quando averba) — OK da Stefany 09:54 "Sim"
 
-- Mexe em: função nova antes de `separa952`, uma chamada em `varre936`, uma em `resp936` e o limite de `abertas936` (150 → 400). **Próximo número livre: B1139.**
+- **Por quê:** Stefany 09:17, "só na hora do próprio pagamento… só me dar um aviso, não precisa ficar repetindo". Havia uns 12 pedidos de troca de conta na lista; um deles já tinha sido regravado 89 vezes.
+- **O que faz:** a tarefa que é só troca de conta sai da lista dela e fica guardada. Averbou → 1 aviso ("💳 TROCAR A CONTA AGORA"), das 7h às 22h; depois não aparece mais. Lista que não chegou a sair do computador leva o aviso de novo. Regra inteira no arquivo 05.
+- **Como sabe que averbou:** New Corban, esteira do C6 e a linha do tempo (`lt`); memória de 15 min, 4 leituras por volta. Sem ler o banco por 3 h, ou sem proposta para acompanhar, a tarefa aparece como antes.
+- **Defeito visto no caminho:** `abertas936` lia só as 150 tarefas mais antigas e já havia 142 abertas: a partir da 151ª, a mais nova sumiria da lista. Passou para 400. **Para o engenheiro:** a maioria das 142 são guardadas da B999; falta uma limpeza das que já se resolveram no banco.
+- **Teste:** `nuvem/teste_b1138.mjs` 64 · 0, 13 defeitos plantados e pegos; bateria só com falhas antigas (o `teste_b952` roda com `B1138 = 0`). **Ainda não visto com cliente real.**
+- **Próximo número livre: B1139.**
 
 ## 28/12 09:50 — chat da auditoria (conta 2): pedidos da Stefany das 08:37 às 09:19 — saldo que voltou e não coube (final 3341) · CLT/FGTS para cliente de INSS com troca em andamento · "aprovado esperando só o desbloqueio" + margem do dia (final 7178) · troca de contrato com 0 pagas e taxa alta, banco por banco · B1118 e B1119 APROVADAS · 2 propostas minhas RECUSADAS · nada publicado até aqui
 
