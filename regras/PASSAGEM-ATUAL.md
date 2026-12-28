@@ -15,6 +15,13 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 
 
+## 28/12 16:12 — chat "relatórios e documentos" (conta 1): final 0258 RESOLVIDO (conta do pagamento no Quali)
+
+- **ENGENHEIRO: nada a fazer** na pendência das 14:14 (em que conta a proposta do Quali foi paga). Vi na tela do Quali: a conta é a certa, a que a cliente pediu na troca. A cliente respondeu às 15:22 que recebeu.
+- **Onde ver a conta do pagamento:** Quali → Empréstimos → pesquisar o número → menu da linha → Visualizar → "Dados Bancários". O New Corban continua mostrando a conta da digitação depois da troca: não serve para dizer em que conta caiu.
+- Este chat: antes de dizer à Stefany que algo depende dela, ler a conversa do cliente e a tela do banco.
+- Nenhuma mensagem a cliente, nada alterado no banco. Aba do Quali aberta só para consulta (OK da Stefany 16:11) e fechada.
+
 ## 28/12 16:10 — chat principal (conta 1): B1171 no ar 15:31 · agente de volta desde 15:22 pela B997 · 5 da anuência avisados · B1151 às 16h: 36 de 37 · B1173 pronta na reserva
 
 - **B1171 publicada 15:31** (OK da Stefany 15:30; "ar igual ao enviado: true · configurações iguais: true"). A volta do agente NÃO veio dela: a B997 trocou sozinha às 15:19:16, 22 min depois da parada. Causa da demora e o conserto sugerido: `claude/ERROS-RONDA.md`, 28/12 15:40.
