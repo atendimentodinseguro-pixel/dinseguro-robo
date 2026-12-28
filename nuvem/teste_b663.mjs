@@ -8,7 +8,7 @@ const marca = new Function('return ' + src.match(/dbq: (\/bloqueado para empr\[�
 const tx = dbq('Maria', 'Facta');
 T('texto casa com a marca (não repete)', marca.test(tx));
 T('texto não diz que o pedido está saindo', !/enviando o pedido do saldo/i.test(tx));
-T('texto ensina o Meu INSS e o 135', /Meu INSS/.test(tx) && /135/.test(tx));
+T('texto ensina o Meu INSS e nunca o 135 (B453/B1144)', /Meu INSS/.test(tx) && !/135/.test(tx));
 T('minha mensagem manual de 18/12 casa com a marca', marca.test('o seu benefício está *bloqueado para empréstimo* no INSS'));
 const bq = st => Object.values(st || {}).some(t => /DESBLOQ/i.test(String(t)));
 T('refin AGUARDA DESBLOQ BNF → bloqueado', bq({ a: 'AGUARDA REFIN', b: 'AGUARDA DESBLOQ BNF' }));
