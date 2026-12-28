@@ -1,0 +1,6 @@
+// gera a B1100: aplica o trecho em nuvem/worker.js e salva tools/deploy/publicar/b1100.json · uso: node tools/deploy/gera_b1100.mjs
+import fs from 'node:fs';
+const W = new URL('../../nuvem/worker.js', import.meta.url).pathname; let s = fs.readFileSync(W, 'utf8'); const H = [];
+const t = (v, n) => { const k = s.split(v).length - 1; if (k !== 1) throw new Error('trecho aparece ' + k + ' vez(es): ' + v.slice(0, 80)); s = s.replace(v, () => n); H.push([v, n]); };
+t(String.raw`const kz = kz0 + fz883;`, String.raw`const ct1100 = String(env.B1100 || '1') !== '0' ? (/^NUVEM SIMULOU A RENOVAÇÃO DO C6 AGORA \(contrato (\d{8,14})/.exec(String(motivo || '')) || [])[1] || '' : ''; const kz = kz0 + fz883 + (ct1100 ? '_' + ct1100 : '');   /* B1100 (engenheiro 27/12, falha 4779, final 6999): o freio 'mesmo assunto em 2 min' olha só as 24 primeiras letras do motivo, iguais em todo resultado de renovação do C6; o agente pediu 2 contratos em seguida e o resultado do 2º foi jogado fora calado. Agora o número do contrato entra no assunto; o MESMO contrato em 2 min segue segurado. B1100 = 0 desliga */`);
+fs.writeFileSync(new URL('./publicar/b1100.json', import.meta.url).pathname, JSON.stringify(H, null, 1)); fs.writeFileSync(W, s); console.log('b1100: ' + H.length + ' trecho');
