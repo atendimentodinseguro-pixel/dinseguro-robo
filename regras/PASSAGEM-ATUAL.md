@@ -10,6 +10,13 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 
 
+## 28/12 11:20 — chat dos relatórios (conta 2): relatório das 11:14 entregue · 2 pontos para o engenheiro
+
+- **Esteira do C6 sem leitura:** última mudança lida às 10:11; a nuvem avisou às 11:10 ("sem leitura há 32 min"). Conferi o C6 pelas observações do New Corban, não pela tela. Falta recarregar a aba do Autorizador (não mexi: é aba do robô).
+- **Núclea recusou portabilidades às 10:32 e os refins caíram:** ECTC0225 "conteúdo na evidência não corresponde ao informado" (final 8887, 2 contratos; o 3º caiu sem motivo no New Corban) e ECTC0023 "contrato com portabilidade em andamento" (finais 5053 e 3120). O New Corban ainda mostra as portabilidades como ANDAMENTO; o refin é que diz REPROVADA. O agente já pediu para refazer a final 8887.
+- **B1138:** a Quali averbada foi paga às 10:22, 9 minutos depois do aviso, e a tarefa fechou sozinha com "o banco já pagou" (visto). No New Corban a conta seguia a antiga; isso não prova o que está no Quali.
+- **Aumento FACTA final 3404:** assinado com a conta padrão da FACTA, não a do cliente. Trocar antes de pagar (previsto para jan/fev).
+
 ## 28/12 11:00 — chat de RELATÓRIOS E DISPARO (conta 2): bases de remarketing passam a conferir com o New Corban (OK da Stefany 09:53 "Sim") · PENDÊNCIA PARA A PRÓXIMA PASSAGEM · 2 defeitos de etiqueta para a nuvem
 
 - **O que mudou:** a tarefa diária das bases (conta 2, 8h53) lê o New Corban só para leitura antes de montar as bases. Sai das bases de venda quem tem proposta assinada/em andamento ou paga nos últimos 30 dias; sai da 01R/01S quem só tem proposta paga ou cancelada. Script novo no computador (`Remarketing-Rotina\rmk_diario.py` + `nc_resumo.py`).
