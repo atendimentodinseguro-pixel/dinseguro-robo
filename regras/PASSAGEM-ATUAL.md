@@ -15,6 +15,13 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 
 
+## 28/12 19:25 — chat "relatórios e documentos" (conta 1): o resumo da contagem dos 90 dias das 19h saiu errado (B1116) · para o chat da auditoria
+
+- **Defeito, só lido, nada mudado:** o resumo de 28/12 disse "Avisados hoje: nenhum cliente". A régua das 09:01, ainda no código de antes, pôs 2 clientes na fila (propostas NC 15480115, D-2, e 15423557, D-4). A B1116 entrou às 16:55, leu as marcas `pre90_<id>_<dia>` como `msg`, mas a lista `M` do `b1116_<dia>` ficou vazia: o texto conta só `M` e não mostra `msg` sem `M`. Amanhã, com o dia inteiro no código novo, deve sair certo: conferir às 19h.
+- **Saída não confirmada:** a 15423557 (D-4) está na fila desde 09:01 e não há linha dela na `lt`; a 15480115 saiu às 09:02.
+- **Fora da contagem e do resumo:** cliente que completa hoje sem ter assinado (NC 15515140, Quali; 5 lembretes de assinatura de 22 a 26/12, nenhum em 27 e 28/12) e as propostas do Daycoval, que não estão no New Corban.
+- Nenhuma mensagem a cliente. D1 só lido, aba fechada.
+
 ## 28/12 18:13 — chat da auditoria (conta 1): B1117 NO AR 18:10 (etiquetas "Já recebeu" e trava contra mensagem repetida) · conversão da Meta: os conjuntos dos 7 números já existem
 
 - **B1117 publicada 18:10** (OK da Stefany 08:14; "ar igual ao enviado: true · configurações iguais: true"; 3218487 → 3236437; em cima da B1176): regra inteira no arquivo 09, última seção. Teste 137·0, 59 defeitos plantados pegos, bateria só com as 11 falhas antigas. `B1117 = 0` desliga; contadores `b1117_<tipo>`, `b1117_trava`, `b1117_fila`.
