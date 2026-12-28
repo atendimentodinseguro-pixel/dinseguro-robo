@@ -442,3 +442,10 @@ Não contam: proposta cancelada por desistência, perna da portabilidade e recus
 - **O que estava errado:** a segunda frase não tem a palavra "anuência" e a nuvem não a conhecia. Antes, o passo a passo saía cedo, no 284, e o cliente abria o Meu INSS e não achava nada. Em 28/12 a B1137 parou esse envio adiantado e ninguém mais avisava: 4 clientes ficaram esperando sem saber (um deles ouviu do agente que era só aguardar a data do banco antigo).
 - **Na nuvem:** a frase "incluída com sucesso" virou a fase da anuência. Sai a mensagem padrão da troca com o vídeo (Zap com a janela aberta, senão WhatsApp Web), a cobrança diária segue até ele confirmar e o card vai para "Falta anuência". Mensagem de anuência mandada antes de o pedido existir não conta como já mandada. `B1179 = 0` desliga.
 - **Nota do agente segura:** com `⛔ NUVEM: não mandar … até a ligação` na nota mais nova (até 36 h), nada sai. Depois da ligação, escreva uma nota nova sem essa ordem e a mensagem sai na volta seguinte.
+
+## Troca presa na digitação: a nuvem solta e chama o agente [B1180] (plantão do engenheiro 28/12/2026; OK da Stefany 28/12 19:16)
+
+- **O defeito:** a tarefa que digita a troca às vezes é cortada no meio (6 vezes em 28/12). O pedido ficava em "digitando" para sempre, o cliente não recebia o link, ninguém era avisado e o `PEDIDO À NUVEM: TROCA` respondia "já está na troca em andamento".
+- **Agora:** com 20 minutos em "digitando", a nuvem solta o pedido e chama o agente. Ela não digita de novo sozinha, porque a proposta pode ter entrado no banco antes do corte e sairia em dobro.
+- **O que o agente faz no chamado:** (1) confere no New Corban, pelo CPF, se já existe portabilidade daqueles contratos; (2) existe sem assinatura → manda o link dela; já assinada → nada a mandar; (3) não existe e o cliente ainda quer → `PEDIDO À NUVEM: TROCA` com os contratos do chamado; (4) desistiu na conversa → não pede.
+- `B1180 = 0` desliga. Contador `b1180_presa`.
