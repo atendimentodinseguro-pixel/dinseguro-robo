@@ -1,0 +1,14 @@
+[
+ [
+  "const TX1099 = (nm, lib, pz, parc) =>",
+  "/* B1113 (Stefany 28/12 07:23 \"Sim\"): a resposta dada no próprio WhatsApp Web não chega à nuvem (B696), então a última linha leva ao Zap oficial com o SIM já escrito, no lugar do rodapé */\nconst LINK1113 = 'https://wa.me/558001912261?text=SIM';\nconst TX1099 = (nm, lib, pz, parc) =>"
+ ],
+ [
+  "Quer que eu garanta a sua? É só responder *SIM* 🤝';\nasync function vez1099",
+  "Quer que eu garanta a sua? Toque no link azul e envie o *SIM* que já aparece escrito 👇\\n' + LINK1113;\nasync function vez1099"
+ ],
+ [
+  "if (/wa\\.me\\/message\\//.test(t)) return t; const k = /^(DESBWA",
+  "if (/wa\\.me\\/message\\//.test(t) || /wa\\.me\\/558001912261\\?text=SIM$/.test(t)) return t;   /* B1113: já termina no link com o SIM */ const k = /^(DESBWA"
+ ]
+]
