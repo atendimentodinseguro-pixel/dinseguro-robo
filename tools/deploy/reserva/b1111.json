@@ -1,0 +1,10 @@
+[
+ [
+  "async function f2Digita(env, P, tipo) { P.tipo = tipo;",
+  "/* B1111 (engenheiro 28/12, falha 4686, final 3034): o aumento usou a conta completa do sistema e, meia hora depois, o empréstimo novo do mesmo CPF parou em 'sem conta corrente completa', porque o pedido chegou à digitação sem a marca da espera do Chrome (sobra). Agora, nesse caso, vale a conta COMPLETA do sistema (do benefício ou de outro benefício do cliente), a mesma regra da conta de 02/12 que o aumento já segue. Só banco e agência, ou conta aleatória: como antes, vai ao agente. B1111 = 0 desliga; contador b1111_conta */\nfunction conta1111(env, P) { if (String((env && env.B1111) || '1') === '0' || P.sobra) return null; const cheia = c => !!(c && c.completa && so2(c.agencia).length >= 3 && !/x/i.test(String(c.conta || ''))); const Q = Object.assign({}, P, { conta: cheia(P.conta) ? P.conta : null, contaOutro: cheia(P.contaOutro) ? P.contaOutro : null }); const U = f2ContaUso(Q, 1); return U && !U.aleat ? U : null; }\nasync function f2Digita(env, P, tipo) { P.tipo = tipo;"
+ ],
+ [
+  "  const U = f2ContaUso(P, P.sobra); if (U && U.aleat && (P.fichaOk",
+  "  const U0 = f2ContaUso(P, P.sobra), U = U0 || conta1111(env, P); if (U && !U0) { try { await cntMais(env, 'b1111_conta'); } catch (e) {} await f2Log(env, P, 'B1111: digita com a conta completa do sistema (' + U.origem + ')'); } if (U && U.aleat && (P.fichaOk"
+ ]
+]
