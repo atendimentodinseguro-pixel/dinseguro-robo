@@ -34,6 +34,11 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 - **Agente:** 3 sessões nos últimos 10 min e fila zerada (11:53). Robô batendo (11:53), abas com pulso.
 - Mexido por este chat: 2 notas na conversa da final 1500 e 1 registro `ret959:` dela. Nada publicado; nenhuma mensagem a cliente.
 
+## 27/12 21:55 — chat da auditoria (conta 2): RESERVA dos números B1097 e B1098 ("sim" da Stefany às 21:51)
+
+- Pergunta das 20:45, respondida "sim" às 21:51: "Posso publicar na nuvem estas duas correções, uma de cada vez, com teste e chave de desligar: (1) tirar a proposta dos 30 minutos da Compra de R$ 1 da digitada; (2) o aceite de aumento só contar como "tem outra modalidade" quando a outra proposta ainda vale (não conta se o banco recusou por margem, reprovou ou cancelou, nem se a troca ficou sem banco)?"
+- **B1097** = correção (1), muda a B1080. **B1098** = correção (2), muda a B1079. NADA publicado ainda. Próximo número livre: B1099.
+
 ## 27/12 20:43 — chat da auditoria (conta 2): conferência da B1079 e da B1080 com cliente de verdade (só leitura; nada publicado)
 
 - **B1079 VISTA no caminho "aumento com outra modalidade"** (1 cliente de anúncio, Zap; os dados dele estão no repositório fechado): 18:27:25 `Meta Purchase enviado (B834 aceite de aumento · com outra modalidade: empréstimo novo (B1079) · aceite · valor R$ 1,00 …)`. A conferência segue deixando de fora os aceites só de aumento já tratados antes (`B834 ACEITES: … 15 só de aumento, de fora (B1079)` às 19:28). Os outros 4 aceites enviados desde 17:45 (3 de oferta escolhida, 1 de portabilidade) têm item que não é aumento na oferta. Nenhum erro `b834 aceites` no `log:erro`.
