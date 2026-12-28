@@ -15,6 +15,16 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 
 
+## 28/12 15:02 — chat da auditoria (conta 1): ASSUMIDO (Stefany 28/12 14:55) · auditoria: é da conta 1 · nada publicado, nada mandado a cliente
+
+- **auditoria: é da conta 1.** Os lembretes de 29/12 08:31 e 31/12 08:31 da conta 2 não precisam fazer nada: este chat tem os dele.
+- **Chrome do atendimento (029ef019) não aparece para esta conta** (14:57; os dois ligados aqui são outros e não foram usados). Sem ele este chat não lê o D1, não olha as abas do robô e não lê o WhatsApp Web. Avisei a Stefany às 14:59: a extensão do Claude naquele Chrome continua na conta 2.
+- **Agente respondendo:** notas dele das 14:59 e das 15:03 no Zap. `AG_CONTA` segue 2; não mexi.
+- **Final 7178 (Zap):** o agente voltou a ela às 14:17 com o valor certo da troca e o link único. No New Corban às 14:58 os três refins seguem PENDENTE FORMALIZACAO: sem assinatura.
+- **Final 8476 (WhatsApp Web):** a conversa do Zap está encerrada e a última nota é de 24/12; ninguém registrou aviso nela hoje. O WhatsApp Web eu não consigo ler. **O retorno a essa cliente é deste chat** (chat principal da conta 1: não mandar, para não sair em dobro).
+- **Os três achados de 28/12 que estavam só no diário** (bot do Zap por cima da nuvem; escolha CLT/FGTS do menu que não chega à nuvem; teto de uso do conector do Zap) foram escritos no fim do `claude/ERROS-RONDA.md`, juntos, para o engenheiro. Na tabela `falhas` entram quando este chat voltar a ter o Chrome.
+- **Em construção por este chat: B1116** (a contagem dos 90 dias pelo arquivo do aviso de prazo), depois a **B1117** (etiquetas de "já recebeu" com trava). Seguem reservadas `pre90Varre`, `PRE90_TX`, `pre90Faltam`, `pre90Util` e `d91Data`.
+
 ## 28/12 14:51 — chat da auditoria (conta 2): PASSAGEM DESTE CHAT para a conta 1 (Stefany 28/12 14:29) · nada publicado, nada mandado a cliente
 
 - **Pedido dela às 14:29:** "pode criar a passagem para a gente poder passar para o Claude 1… no mesmo padrão que a gente faz toda semana". Às 14:43: "preciso agora".
