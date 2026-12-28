@@ -15,6 +15,17 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 
 
+## 28/12 16:28 — chat da auditoria (conta 1): B1172 NO AR 16:26 (a conta que não começa perde a vez em 3 min) · Chrome e banco de dados na conta 1 desde 15:03 · clientes da parada devolvidos
+
+- **B1172 publicada 16:26** (pedido da Stefany 15:31: "se ele já bater não for, já chama o outro"; "ar igual ao enviado: true · configurações iguais: true"). A sessão do agente avisa que chegou no primeiro comando (rota `/ag/chegou`; o chamado já leva o comando pronto e o texto do agente explica). Sem aviso em 3 min: a chamada está perdida, os clientes voltam à fila na frente, e a outra conta assume no mesmo minuto. As duas fora: ninguém é perdido, a nuvem testa as contas sem cliente e avisa a Stefany depois de 5 min. Regra: arquivo 10, última seção. Teste 94·0, 44 defeitos plantados pegos, bateria com as 11 falhas antigas de sempre. Desligar: `B1172 = 0` (volta a B997).
+- **Junto com ela:** conta fora não conta mais no limite de chamadas por hora (antes, com uma conta só, a nuvem achava que podia fazer 56 por hora e a API aceita 30) e cliente que espera mais de 5 min não vai mais para a "aba do claude.ai", que não existe.
+- **Ainda não visto com cliente de verdade:** a troca em si (só acontece quando uma conta acabar). O aviso de chegada das sessões está sendo medido hoje (tabela `agcham`, coluna `ch`).
+- **Correção do registro das 15:02 deste chat:** ali diz "agente respondendo". Não estava: as sessões tinham parado de começar às 14:58, o que só apareceu no banco de dados às 15:11.
+- **Chrome do atendimento e D1 na conta 1 desde 15:03.** As oito abas do robô foram abertas por este chat às 15:07 (o Chrome trocou de conta e o robô ficou sem bater das 15:02 às 15:09). Outros chats: só olhar, não abrir outras. Quem precisa do D1 abre a própria aba e fecha no fim.
+- **Clientes da parada (14:52 a 15:19):** 37 conversas, todas atendidas ou na mão de uma sessão às 16:17.
+- **Feito da passagem:** os três achados de 28/12 entraram na tabela `falhas` (5155 a 5157) e no `ERROS-RONDA.md`; o retorno da troca que não coube no C6 saiu às 15:25 pelo WhatsApp Web.
+- **Próximo deste chat:** conferir os avisos de chegada, medir a fila no pico (achado das 16:06 sobre a `agParados`), B1116, B1117 e a planilha. **Próximo número livre: B1175.**
+
 ## 28/12 16:12 — chat "relatórios e documentos" (conta 1): final 0258 RESOLVIDO (conta do pagamento no Quali)
 
 - **ENGENHEIRO: nada a fazer** na pendência das 14:14 (em que conta a proposta do Quali foi paga). Vi na tela do Quali: a conta é a certa, a que a cliente pediu na troca. A cliente respondeu às 15:22 que recebeu.

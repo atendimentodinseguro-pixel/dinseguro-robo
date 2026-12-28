@@ -708,3 +708,5 @@
 
 - **28/12 16:16 — os 12 que faltavam voltaram à fila às 16:11–16:12 por outro chat** (a Stefany deu o OK aqui às 16:12; quando fui devolver, já estavam lá, e não repeti). Chamadas perdidas da troca de conta: nenhuma pendente.
 - **28/12 16:16 — B1174 RESERVADA (chat principal).** Conferência dos avisos: a busca do "Dia N" entregue em dia anterior (B1151, parte 2) usa a `f2ConvZapPag`, que lê no máximo 6 páginas de 10 mensagens; na final 6304 o "Dia 1" de 24/12 ficou mais de 60 mensagens para trás e virou alarme falso. Conserto: número de páginas como parâmetro da função (as outras chamadas seguem em 6) e 30 páginas só nessa busca. **Próximo número livre: B1175.**
+
+- **28/12 16:28 — B1172 NO AR (auditoria):** `ordem997`, `anota997`, `confere997`, `agenteApi`, `agEspera` e `agSai` estão livres de novo. Se uma conta cair, procure `B1172` no registro `fire` e a tabela `agcham` (c = conta, ch = chegou, fim = perdida, p = prova sem cliente). O achado das 16:06 (`agParados` conta como livre quem acabou de pegar cliente) fica com a auditoria e será medido antes de mexer. **Próximo número livre: B1175**
