@@ -57,7 +57,8 @@ Detalhes com nome e telefone: repositório fechado, `PASSAGEM-CHAT-PRINCIPAL-CLI
 
 - **C6 lido pelo New Corban, não pela tela:** entre 10:11 e 13:04 a nuvem só gravou 2 mudanças da esteira (12:17, final 8476). Três assinaturas do C6 (finais 1678, 7902 e 5123) só apareceram pelas observações do New Corban; a da final 1678 (10:47) tinha ficado fora do relatório das 11:14.
 - **Como achar assinatura do C6 sem a esteira:** nas observações do New Corban, depois de "AGUARDA FORM DIG WEB" vem "CONSULTA MARGEM" ou "ANALISE SELFIE", e depois "AGUARDA DESBLOQ BNF" ou "ANALISE CORBAN".
-- **Esperando a Stefany:** análise Corban da final 4613 (averbada e com anuência, só falta aprovar para pagar) e o ajuste da final 8476 até as 16h.
+- **Esperando a Stefany:** análise Corban da final 4613 (averbada e com anuência, só falta aprovar para pagar) — **paga às 13:09**. ~~Ajuste da final 8476 até as 16h~~: retirado às 13:46, ela já tinha decidido às 12:49 (abaixo de 1,35% o C6 não faz).
+- **13:46:** relatório das 13:45 entregue. Final 2086 (Quali) deu "margem consignável excedida" às 13:39 e saiu das vendas (B655); ele escreveu às 13:43 e a conversa ainda estava com o bot às 13:45.
 
 ## 28/12 12:30 — chat principal (conta 2): ⚠ PRAZO 16h HOJE — final 8476 com o refin do C6 em AJUSTAR TABELA (precisa da tela do Autorizador) · documento da final 2373 entrou no Quali (12:18) · retorno da final 1817 saiu (12:01) · aviso de saldo da final 1771 solto à mão · falha 5017. Nada publicado
 
