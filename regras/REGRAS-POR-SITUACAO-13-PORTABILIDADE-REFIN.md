@@ -302,3 +302,6 @@ Palavras dela: *"quando o cliente manda o extrato, essa simulação deve ser ref
 
 Chaves: `B944` = 0 (leitura completa) · `B968` = 0 (extrato de até 7 dias; `B968_DIAS` muda o prazo) · `B947` = 0 (tudo) · `B947_REFAZ` = 0 (só o refazer) · `B947_PEDE` = 0 (só o pedido do extrato antes de desistir) · `B947_COM`, `B947_TROCO`, `B947_QUEDA` (R$ 20, R$ 50 e 10%).
 
+## Renovação reprovada pelo C6 não volta na oferta por 30 dias (B1101, engenheiro 27/12, falha 4783)
+Não é regra nova: é a regra da Stefany de 08/12 ("banco reprovou → não simula de novo 30 dias"), que só valia no empréstimo novo. Agora a oferta de renovação do C6 também olha as propostas do CPF. A renovação mais nova no C6 foi reprovada há menos de 30 dias → a nuvem não oferece nem simula, e o contrato tenta a troca (igual à recusa na simulação).
+Não contam: proposta cancelada por desistência, perna da portabilidade e recusa por "propostas em andamento" (B821). Se a leitura do New Corban falhar, fica como antes. Renovação na FACTA não mudou. Chave: `B1101` = 0.
