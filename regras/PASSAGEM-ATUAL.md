@@ -40,6 +40,13 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 - Este chat: antes de dizer à Stefany que algo depende dela, ler a conversa do cliente e a tela do banco.
 - Nenhuma mensagem a cliente, nada alterado no banco. Aba do Quali aberta só para consulta (OK da Stefany 16:11) e fechada.
 
+## 28/12 17:15 — chat principal (conta 1): B1174 NO AR (OK 16:58) · resumo dos avisos SOLTO, 1º em 29/12 11h · ECTC0225 é do C6 · B724: pergunta feita
+
+- **B1174 publicada 16:59** ("ar igual ao enviado: true · configurações iguais: true") e kv `b1151_solta` = 1. **Para fazer em 29/12:** conferir a rodada das 11h com cliente de verdade.
+- **ECTC0225:** levantamento em `claude/ERROS-RONDA.md` (28/12 17:15). As propostas continuam vivas no C6 e ele reenvia sozinho. Texto para o gerente do C6 entregue à Stefany.
+- **B724 (retenção → refazer):** pergunta feita às 17:15: refazer na hora com o link novo (regra de 21/12) ou perguntar antes e esperar o extrato (22/12, a que está valendo). 3 clientes em 10 dias.
+- **Final 9344 (saúde):** leu as mensagens, não respondeu; ligação da Stefany sem registro.
+
 ## 28/12 16:35 — chat principal (conta 1): B1173 NO AR (OK 16:28) · clientes das chamadas perdidas todos de volta · B1174 pronta, espera o OK
 
 - **B1173 publicada 16:29**, "ar igual ao enviado: true · configurações iguais: true". Detalhe e o que falta ver em `claude/ERROS-RONDA.md` (28/12 16:29).
