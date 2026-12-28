@@ -33,6 +33,13 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 - Este chat: antes de dizer à Stefany que algo depende dela, ler a conversa do cliente e a tela do banco.
 - Nenhuma mensagem a cliente, nada alterado no banco. Aba do Quali aberta só para consulta (OK da Stefany 16:11) e fechada.
 
+## 28/12 16:35 — chat principal (conta 1): B1173 NO AR (OK 16:28) · clientes das chamadas perdidas todos de volta · B1174 pronta, espera o OK
+
+- **B1173 publicada 16:29**, "ar igual ao enviado: true · configurações iguais: true". Detalhe e o que falta ver em `claude/ERROS-RONDA.md` (28/12 16:29).
+- **Chamadas perdidas da parada do agente:** os 12 que faltavam voltaram às 16:12 por outro chat; 8 atendidos até 16:19 e 4 com o agente. Fila zerada às 16:29.
+- **B1174 na reserva** (`tools/deploy/reserva/b1174/`): a conferência dos avisos acha o Dia entregue há mais de 60 mensagens. Junto dela vai a pergunta de soltar o resumo para a Stefany (kv `b1151_solta` = 1). **Próximo número livre: B1175.**
+- **Final 9344 (saúde):** sem escrever desde 15:37; a ligação da Stefany segue sem registro. Final 8668 respondeu às 16:21 e 16:24, está bem; a ligação também segue sem registro.
+
 ## 28/12 16:10 — chat principal (conta 1): B1171 no ar 15:31 · agente de volta desde 15:22 pela B997 · 5 da anuência avisados · B1151 às 16h: 36 de 37 · B1173 pronta na reserva
 
 - **B1171 publicada 15:31** (OK da Stefany 15:30; "ar igual ao enviado: true · configurações iguais: true"). A volta do agente NÃO veio dela: a B997 trocou sozinha às 15:19:16, 22 min depois da parada. Causa da demora e o conserto sugerido: `claude/ERROS-RONDA.md`, 28/12 15:40.
