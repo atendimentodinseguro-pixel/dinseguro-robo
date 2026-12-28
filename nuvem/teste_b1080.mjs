@@ -64,7 +64,8 @@ const P = (n, lib, x = {}) => Object.assign({ fone: F(n), marg: 480.5, lib }, x)
   T('2 cliente sem o Lead ainda: o Lead sai junto, antes da Compra (B836)', n === 1 && M.nomes() === 'L C:simulacao10k', [n, M.nomes()]); }
 
 // ───── 3. vale para todo tipo de digitação, inclusive os 30 minutos ─────
-{ AGORA += 10 * MIN; const M = mundo({ env: { B836: '0' } }); for (const k of [10, 11, 12, 13]) M.clique(k);
+// (27/12 noite: a B1097 tirou a proposta dos 30 minutos desta Compra; este caso roda com B1097 = 0 e confere que a chave devolve o que a B1080 fazia. A regra nova está em teste_b1097.mjs)
+{ AGORA += 10 * MIN; const M = mundo({ env: { B836: '0', B1097: '0' } }); for (const k of [10, 11, 12, 13]) M.clique(k);
   M.dig(10, 40 * MIN, { tipo: '30min' }); M.dig(11, 30 * MIN, { tipo: 'agente' }); M.dig(12, 20 * MIN, { tipo: 'refeito' }); M.dig(13, 10 * MIN, { tipo: 'aceite', banco: 'C6' });
   const n = await M.roda(); const E = M.vivos();
   T('3 30 minutos sem resposta, pedido do agente, refeita e aceite: 4 Compras, na ordem das digitações', n === 4 && E.map(e => e.clid).join() === 'CLIQUE-10,CLIQUE-11,CLIQUE-12,CLIQUE-13' && E.every(e => e.etapa === 'simulacao10k' && e.valor === 1), [n, E]);
