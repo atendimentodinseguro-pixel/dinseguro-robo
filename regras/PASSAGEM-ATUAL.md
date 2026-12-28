@@ -15,6 +15,16 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 
 
+## 28/12 15:40 — conta 1 (chat da passagem semanal): `AG_CONTA` JÁ É 1 NO PAINEL (15:35) · 52 bindings · sessões do agente na conta 1 começando · TEXTO DAS BASES TROCADO 15:33 · Chrome do atendimento já aparece na conta 1
+
+- **Chrome do atendimento (029ef019) voltou a aparecer para a conta 1** (15:34). Com ele o D1 e a API de configurações se leem de novo (aba própria, fechada no fim; nenhuma aba do robô tocada).
+- **`AG_CONTA` = 1 no painel:** lido às 15:36 pela API de configurações. As versões 1081 e 1082 da nuvem são do painel, 15:35 (não foi este chat que mudou; a 1080 é a B1171 das 15:31). **52 bindings** (32 variáveis, 17 segredos, D1, fila e KV): nada sumiu. Com o painel em 1, a B1171 não faz mais nada (fica de rede até 05/01/2027).
+- **Tabela `agp`:** de 14:52 a 15:20 foram 19 chamadas e só 1 sessão começou (conta 2 aceitando sem começar). A B997 marcou a conta 2 como parada às 15:19. De 15:22 em diante, 7 de 9 sessões com pulso (15:35 a 15:37); as de 15:31 e 15:33 ainda sem pulso às 15:37. A tarefa "Agente da nuvem (API) - conta Claude 1" foi chamada às 15:33.
+- **Tarefa das bases da conta 1 (9h23): texto trocado às 15:33** pelo `dinseguro-docs/relatorios/remarketing/TEXTO-TAREFA-BASES.md` inteiro (com o PASSO 1B, conferência do New Corban). A troca foi aceita e assinada pelo computador; a tarefa saiu da espera e está ligada, próxima rodada 29/12 9h23. Até as 15:33 a tarefa mostrava o texto antigo (sem o PASSO 1B, última mudança em 27/12): a linha "já está na tarefa (mudada às 14:44)" da entrada das 15:18 não batia com o que a lista de tarefas mostrava.
+- **Tarefas da conta 1 agora:** plantão do engenheiro (:53) voltou (rodou 15:03, ligada) · conversões da Meta (:52) rodando · Régua da portabilidade (5h39) e vigia da verba (7h34) falharam HOJE por limite de uso, voltam amanhã · quem assinou (22h41) ainda aparecia em espera pelo computador às 15:25 (volta sozinha).
+- **Falta a Stefany decidir (pergunta feita 15:40):** quais tarefas da conta 2 param (foto do painel de 2 em 2 h, engenheiro por API) e quais a conta 1 assume. As com trava (Régua, bases, comissões) ficam nas duas.
+- Nada publicado por este chat, nenhuma mensagem a cliente, nenhuma proposta mexida. **Próximo número livre: B1172** (B1170 reserva do engenheiro; B1171 no ar) · robô 18.06.
+
 ## 28/12 15:18 — chat principal (conta 1): ASSUMIDO · B1151 PUBLICADA 14:56 (OK da Stefany 14:52) · ⚠️ AGENTE MUDO DESDE 14:58 · B1171 pronta, espera o OK
 
 - **⚠️ Agente sem responder desde 14:58.** Última nota dele por volta de 14:58 (hora do Zap). Das 14:58 às 15:18 nenhuma conversa que mexeu tem fala nem nota dele; mais de 20 clientes esperando. O engenheiro da conta 2 também não gravou nada depois de 14:53. Causa provável, NÃO confirmada: limite de uso da conta 2 (precisa da tabela `agp` e do registro `fire`, que dependem do Chrome). A troca automática (B997) não tinha entrado até 15:16: a tarefa do agente da conta 1 não foi chamada desde 26/12. Avisei a Stefany às 15:08 e às 15:16.
