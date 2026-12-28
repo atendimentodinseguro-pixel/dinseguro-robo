@@ -2,6 +2,8 @@
 
 Fonte: tabela "PORTABILIDADE INSS | REGRAS E ACORDOS" da ConsiGo Negócios — versão nova aplicada em 10/12/2026 (pág. 1 de 01.12.26, pág. 2 de 31.08.26, pág. 3 sem data). O que mudou da versão de 12.11.26 está em `regras/REGRAS-OPERACIONAIS-INSS-BANCOS.md`, seção 0. Os dados de cada banco, para o sistema ler, estão em `regras/portabilidade-bancos.json`. Este arquivo diz como usar.
 
+> ⛔⛔ **Stefany 28/12/2026 10:13: no Daycoval a Dinseguro só faz EMPRÉSTIMO NOVO. Portabilidade no Daycoval NÃO se faz.** As linhas do Daycoval abaixo ficam só como registro da tabela da promotora: o Daycoval não é banco de destino de troca. Bancos da troca hoje: C6, FACTA e Quali. O Quero Mais ela não citou: continua na regra 6 (perguntar a ela).
+
 ## 1. Antes de simular: o banco compra esse contrato?
 Para cada contrato que o cliente quer portar, nesta ordem:
 1. **Banco de origem na lista "não porta" do banco de destino** → esse banco não serve para esse contrato. Não simular.

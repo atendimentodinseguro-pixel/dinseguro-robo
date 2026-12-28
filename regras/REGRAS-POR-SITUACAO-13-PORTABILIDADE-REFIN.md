@@ -157,6 +157,13 @@
   - **Quali:** tem a fase **"Anuência da Portabilidade"**. Com o benefício bloqueado aparece "Anuência da Portabilidade – Benefício bloqueado pelo beneficiário" → primeiro o **desbloqueio padrão**, depois a anuência (caso real 21/12 10:19).
   - **Cobrança:** a portabilidade agora entra na cobrança de anuência e na etiqueta 01 S (antes ficava de fora, B694): **1 por dia, até 5 dias**, pelo Zap (janela aberta e cliente calado há 3 h) ou pelo WhatsApp Web, com imagem/vídeo. Texto: "{Nome}, a troca do seu contrato já está andando no banco 🎉 Agora falta só a *sua confirmação no Meu INSS* para o banco seguir com a troca. Olha aqui como fazer 👇 (vídeo) Se travar em alguma parte, me manda um print que eu te ajudo 🙏". Chaves: PORT_ANU_RAD (0 volta ao antigo), PORT_ANU_DIAS (5), ANU_AGFORM (inclui port do C6 que o New Corban deixa em "aguardando formalização").
 
+## ⛔ Daycoval: só empréstimo novo, sem portabilidade (Stefany 28/12/2026 10:13)
+- "Do Daycoval a gente só faz empréstimo novo, a gente não faz portabilidade lá não."
+- O Daycoval não é banco de destino de troca. Bancos da troca: C6, FACTA e Quali.
+- Não perguntar a ela se o Daycoval porta um contrato; não prometer ao cliente "a resposta do Daycoval" para uma troca.
+- Nenhum banco da troca faz → retorno ao cliente no mesmo dia, com clareza (padrão de 28/12 09:03), e oferta só do que cabe (empréstimo novo ou aumento, se houver margem).
+- O Quero Mais ela não citou: vale a regra 6 de `PORTABILIDADE-REGRAS-BANCOS.md` (perguntar a ela).
+
 ## Portabilidade recusada → refazer (B724, 21/12)
 - Sinal: no histórico do New Corban aparece **"Status: Portabilidade Recusada"** e uma perna do par (Port com Refin ou Refin da Port) fica **cancelada/reprovada**. Port e refin andam juntas: caiu uma, cai a outra.
 - O que fazer: **refazer a mesma proposta** (mesmo contrato de origem, mesmo prazo) e mandar ao cliente o texto aprovado, com o link novo:
