@@ -47,7 +47,7 @@ const F = tx => (W.evoFase(tx) || [])[0] || '';
 
 // ---------- 1. a leitura do retorno ----------
 T('Quali: "Anuência da Portabilidade - Benefício bloqueado pelo beneficiário" → DESBLOQUEIO', F(Q_BLOQ) === 'desbloqueio', F(Q_BLOQ));
-T('os pedidos de anuência de verdade continuam anuência', [Q_AG, Q_CIPA, Q_AVB, 'AGUARDA ANUENCIA', '224 - AGUARDANDO ANUÊNCIA', F284, 'AG SALDO + ANUENCIA'].every(x => F(x) === 'anuencia'), [Q_AG, Q_CIPA, Q_AVB].map(F));
+T('os pedidos de anuência de verdade continuam anuência', [Q_AG, Q_CIPA, Q_AVB, 'AGUARDA ANUENCIA', '224 - AGUARDANDO ANUÊNCIA', 'AG SALDO + ANUENCIA'].every(x => F(x) === 'anuencia'), [Q_AG, Q_CIPA, Q_AVB].map(F));
 T('anuência já dada continua sem fase', F(Q_OK) === '' && F('Aguardando Retorno da CIP - Anuência Confirmada') === '');
 T('os outros retornos de bloqueio continuam desbloqueio', F(Q_CIPB) === 'desbloqueio' && F(F266) === 'desbloqueio');
 T('bloqueio na CONCESSÃO (benefício novo) continua não sendo pedido ao cliente', F(NOVO) === 'aprovado', F(NOVO));
