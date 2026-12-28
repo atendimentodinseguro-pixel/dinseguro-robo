@@ -430,3 +430,15 @@ Não contam: proposta cancelada por desistência, perna da portabilidade e recus
   2. Extrato lido inteiro e o número do sistema não está nele → não digita. A recusa diz qual contrato do extrato tem a mesma parcela. (Se o agente informou o saldo daquele contrato lendo o extrato, vale o que ele informou.)
   3. A FACTA escreveu que o INSS não achou o contrato → tarefa para a Stefany, com o número certo para pôr em "Alterar Consignação de Ataque". Com letra ou barra: na hora. Só com tracinho ou só números: depois de 1 hora, porque costuma passar sozinho. Quando o INSS aceita, a tarefa sai da lista sozinha.
 - **O agente não mexe nisso:** a troca do número dentro da FACTA é da Stefany. Para o cliente, se ele perguntar: a proposta está andando e o banco está pedindo a autorização ao INSS. Nada de falar em erro.
+
+## FACTA: o pedido da troca ENTROU no INSS → é a hora de o cliente confirmar no Meu INSS [B1179] (28/12/2026; OK da Stefany 28/12 19:16)
+
+- **Como ler o que a FACTA escreve na portabilidade:**
+  | O que aparece | O que quer dizer | Para o cliente |
+  |---|---|---|
+  | `284 - ENVIAR PEDIDO DE ANUÊNCIA` (com ou sem erro VO/HZ) | o banco ainda está tentando pedir a autorização ao INSS | nada: no Meu INSS ainda não aparece |
+  | `120 - AGUARDA RETORNO CIP - SF - Solicitação de autorização de portabilidade incluída com sucesso` | o pedido **já está no Meu INSS** e espera o cliente | mensagem padrão da troca + vídeo, na hora |
+  | `… Autorização/anuência de portabilidade realizada pelo cliente` | o cliente confirmou | acabou a cobrança |
+- **O que estava errado:** a segunda frase não tem a palavra "anuência" e a nuvem não a conhecia. Antes, o passo a passo saía cedo, no 284, e o cliente abria o Meu INSS e não achava nada. Em 28/12 a B1137 parou esse envio adiantado e ninguém mais avisava: 4 clientes ficaram esperando sem saber (um deles ouviu do agente que era só aguardar a data do banco antigo).
+- **Na nuvem:** a frase "incluída com sucesso" virou a fase da anuência. Sai a mensagem padrão da troca com o vídeo (Zap com a janela aberta, senão WhatsApp Web), a cobrança diária segue até ele confirmar e o card vai para "Falta anuência". Mensagem de anuência mandada antes de o pedido existir não conta como já mandada. `B1179 = 0` desliga.
+- **Nota do agente segura:** com `⛔ NUVEM: não mandar … até a ligação` na nota mais nova (até 36 h), nada sai. Depois da ligação, escreva uma nota nova sem essa ordem e a mensagem sai na volta seguinte.
