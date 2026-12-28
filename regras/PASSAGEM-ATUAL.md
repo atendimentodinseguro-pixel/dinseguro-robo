@@ -8,6 +8,10 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 ⚠️ **A 1ª linha deste arquivo decide qual conta faz o relatório da Régua da portabilidade** (tarefa agendada nas duas contas desde 26/12/2026). Ela precisa dizer sempre a troca certa, no formato `CONTA X → CONTA Y`: a conta da semana é a que vem depois da seta. Quem faz a passagem semanal atualiza essa linha.
 
+## 27/12 22:45 — chat dos relatórios (conta 2): RESERVA do número B1099 ("Sim manda amanhã a partir da 8h", Stefany 22:03)
+
+- **B1099** = a oferta do aumento pela FACTA, uma vez, pelo WhatsApp Web, a partir das 8h de 28/12, para os 10 clientes de 72 e 73 anos que o Quali recusou pela idade (lista da B1090, sem os finais 8373 e 4324). Em teste; publica ainda hoje. **Próximo número livre: B1100.**
+
 ## 27/12 19:10 — chat dos relatórios (conta 2): B1090 (aumento de quem tem 72 ou 73 anos vai para a FACTA) PUBLICADA às 18:50 — OK da Stefany 18:37 — "ar igual ao enviado: true"
 
 - **Stefany 27/12 18:37: "Sim"** à pergunta "Quando o Quali recusar o aumento pela idade, posso liberar a FACTA em 96x?" (caso final 4087, 72 anos: aceitou às 18:24 e o Quali recusou na digitação, porque 108x passa dos 81 anos).
