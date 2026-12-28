@@ -83,3 +83,9 @@ Funil **"Vendas CLT e FGTS"**: Chegou CLT → Consultando CPF → Selfie C6 envi
 - Cliente que entrou pelo INSS, não tem benefício e a consulta CLT ACHOU emprego (sem margem, margem abaixo da mínima ou reprovado) é cliente CLT: a nuvem manda o "sem crédito CLT + oferta do FGTS", etiqueta 04 I, etapa fgts_of; sem resposta em 30 min → encerramento do B781.
 - O 07 (retorno padrão + fecha) fica só para quem NÃO tem carteira assinada (sem vínculo, matrícula não encontrada, fora da Dataprev).
 - Chave B784 = 0 volta ao antigo.
+
+## 28/12 10:20 — Prazo dito ao cliente: até 60 minutos (Stefany) — B1141
+- Stefany: "O prazo nosso de liberação CLT é 60 minutos […] é um produto muito rápido, CLT, FGTS, a aprovação é muito rápida mesmo."
+- O pedido de dados da nuvem (2ª mensagem do modelo da oferta) terminava com "em até 24 horas"; passa a terminar com **"✅ O valor será creditado em sua conta em até 60 minutos!"**. Chave `B1141 = 0` volta ao texto antigo.
+- O agente responde "quando cai?" no CLT e no FGTS com até 60 minutos depois de assinar, nunca 24 horas, e não defende o prazo antigo. Regra em `RESPOSTA-RAPIDA-AGENTE.md`, bloco "CLIENTE CLT".
+- Conferido em 28/12 no código da nuvem: esse era o único texto com prazo no fluxo CLT/FGTS. Oferta, link, toques, selfie do C6 e passo a passo do FGTS não falam de prazo. Nenhuma resposta rápida do Zap fala em 24 horas.

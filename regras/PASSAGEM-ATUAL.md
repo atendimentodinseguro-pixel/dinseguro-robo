@@ -8,6 +8,15 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 ⚠️ **A 1ª linha deste arquivo decide qual conta faz o relatório da Régua da portabilidade** (tarefa agendada nas duas contas desde 26/12/2026). Ela precisa dizer sempre a troca certa, no formato `CONTA X → CONTA Y`: a conta da semana é a que vem depois da seta. Quem faz a passagem semanal atualiza essa linha.
 
+
+## 28/12 10:40 — chat das passagens (conta 2): PRAZO DO CLT E DO FGTS = ATÉ 60 MINUTOS (Stefany 10:20) · RESERVA do número B1141 · regra do agente já no ar
+
+- **Pedido dela (10:20, com a foto de uma conversa CLT):** "O prazo nosso de liberação CLT é 60 minutos […] CLT, FGTS, a aprovação é muito rápida mesmo. Tem que corrigir aí no agente para responder certinho e ver se tem mais algum fluxo para ser corrigido."
+- **De onde vinham as "24 horas":** não era regra do agente. É a última linha do pedido de dados da nuvem no CLT (`CLT_TX.dados`, 2ª mensagem do modelo da oferta): "✅ O valor será creditado em sua conta em até 24 horas!". O cliente (final 2778) reclamou do prazo e o agente defendeu as 24 horas como "prazo máximo do banco".
+- **Regra do agente (no ar com este commit):** `RESPOSTA-RAPIDA-AGENTE.md`, bloco "CLIENTE CLT" (regra nova + o modelo da Msg 2 com 60 minutos); 1 linha na cabeça do agente; seção nova em `CLT-FGTS-FLUXO-NUVEM.md`; linha no índice.
+- **B1141 é deste chat. Próximo número livre: B1142.** Um trecho só, dentro de `CLT_TX.dados`: troca "24 horas" por "60 minutos". Chave `B1141 = 0` volta ao texto antigo. Não mexe em oferta, toque, digitação nem em quem recebe.
+- **Outros fluxos conferidos:** no código da nuvem, do `CLT_TX` até o fim do CLT, esse é o único texto com prazo (oferta, link, toques, selfie do C6 e FGTS não falam de prazo). No Zap, nenhuma resposta rápida fala em 24 horas (as que falam de horas são a /22N, aviso de pago do INSS, e a /pos_anuencia; não mexi).
+
 ## 28/12 10:35 — chat principal (conta 2): REGRA NOVA da Stefany (10:13: no Daycoval só empréstimo novo, sem portabilidade) · 3 retornos adiantados com o OK dela (10:21) · 2 defeitos urgentes ao engenheiro (4920: retorno combinado que não dispara · 4925: Daycoval voltou ao login) · conferência das 10:15. Nada publicado
 
 - **⛔ CORRIGE o registro das 10:12:** a lista "para o chat da auditoria" pedia simular troca no Daycoval para os finais 6760, 6022 e 8737. **Não vale mais.** Stefany 10:13: "Do Daycoval a gente só faz empréstimo novo, a gente não faz portabilidade lá não, ok?". Da lista sobra só o final 6217 (empréstimo novo aceito em 24/12: ver se há proposta gravada; não há → 72x).
