@@ -1,0 +1,10 @@
+[
+ [
+  "async function f2ConvZapPag(env, conv, desde) { let url = '/api/v2/conversations/' + conv + '/messages'; let all = []; for (let pg = 0; pg < 6; pg++) {",
+  "async function f2ConvZapPag(env, conv, desde, max) { let url = '/api/v2/conversations/' + conv + '/messages'; let all = []; for (let pg = 0; pg < (+max || 6); pg++) {"
+ ],
+ [
+  "const all = (await f2ConvZapPag(env, cv, ag - 12 * 864e5)) || [];",
+  "const all = (await f2ConvZapPag(env, cv, ag - 12 * 864e5, String(env.B1174 || '1') !== '0' ? 30 : 6)) || []; /* B1174 (28/12/2026, final 6304): o Zap devolve 10 mensagens por página e a leitura parava em 60; o 'Dia 1' de 24/12 tinha ficado mais para trás e a conferência das 16h acusou falta de aviso à toa. Só esta busca (no máximo 6 clientes por rodada) vai até 300 mensagens; as outras leituras seguem em 60. B1174 = 0 volta */"
+ ]
+]
