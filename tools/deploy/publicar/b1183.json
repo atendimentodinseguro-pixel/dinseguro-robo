@@ -1,0 +1,10 @@
+[
+ [
+  "const nm9 = y => y.tipo === 'margem' ? 'empréstimo novo' : y.tipo === 'refin' ?",
+  "const nm9 = y => y.tipo === 'margem' ? 'empréstimo novo' : y.tipo === 'aumento' && String(env.B1183 || '1') !== '0' ? 'aumento do salário do INSS' : y.tipo === 'refin' ?"
+ ],
+ [
+  "/* 11/12 15:20 (caso Helio: o agente só falou do empréstimo novo) */",
+  "/* 11/12 15:20 (caso Helio: o agente só falou do empréstimo novo) */   /* B1183 (Stefany 28/12/2026 19:24 'oferta de troca sem aumento junto, já pedi 100x', final 4300): o item do aumento saía nesta lista como 'troca do contrato', sem nome, e o agente não via que a oferta tinha aumento. Agora sai como 'aumento do salário do INSS'. B1183 = 0 volta ao texto antigo */"
+ ]
+]
