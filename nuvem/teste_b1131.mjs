@@ -5,7 +5,7 @@ import { DatabaseSync } from 'node:sqlite'; import fs from 'node:fs'; import os 
 const H = 3600000, BR = (d, h, m = 0) => Date.UTC(2026, 11, d, h + 3, m); let AGORA = BR(28, 10, 1), VOLTA = 0;
 const DR = Date; globalThis.Date = class extends DR { constructor(...a) { if (a.length) super(...a); else super(AGORA); } static now() { return AGORA; } };
 const SRC = fs.readFileSync(process.env.W8SRC || new URL('./worker.js', import.meta.url).pathname, 'utf8'), ARQ = os.tmpdir() + '/worker_b1131_' + process.pid + '.mjs';
-fs.writeFileSync(ARQ, SRC.replace('export default {', 'const W1131 = {') + '\nexport { trata, cltPoe, cltLe, CLT_ET, aumOfereceSem, aumOfereceP, aumLe };\n'); const W = await import(ARQ); fs.unlinkSync(ARQ);
+fs.writeFileSync(ARQ, SRC.replace('export default {', 'const W1131 = {') + '\nexport { trata, cltPoe, cltLe, CLT_ET, aumOfereceSem, aumOfereceP, aumLe, cltRelogio };\n'); const W = await import(ARQ); fs.unlinkSync(ARQ);
 let ok = 0, er = 0; const T = (n, c, i) => { if (c) ok++; else { er++; console.log('ERRO:', n, i === undefined ? '' : JSON.stringify(i).slice(0, 900)); } };
 const F = '5511900001131', CV = 'c'.repeat(24), SID = '22222222-bbbb-4bbb-8bbb-bbbbbbbbbbbb', CPF = '52998224725'; const nc = t => new DR(t - 3 * H).toISOString().slice(0, 19).replace('T', ' ');
 function mundo(o = {}) { AGORA = BR(28, 10, 1) + (++VOLTA) * 60000; globalThis.__nc822 = { t: 0, n: 0 }; const db = new DatabaseSync(':memory:');
@@ -42,7 +42,12 @@ const LK = 'https://facta.ly/teste1131', prop = (x = {}) => Object.assign({ id: 
   r = await caso('Bom dia'); T('sem troca: fluxo CLT como antes', !r.n && r.st !== 'agente', r);
   r = await caso('Bom dia', { rpt: { fim: 'paga' } }); T('régua já terminada: fluxo CLT como antes', !r.n, r);
   for (const f of ['O meu não é crédito CLT', 'É portabilidade', 'Meu é a portabilidade que espero há dias', 'sou aposentado']) { r = await caso(f, { C: { st: 'cons', cpf: CPF } }); T('fala: ' + f, r.n === 1 && r.st === 'agente' && !r.zap.length && r.ag === 1, r); }
-  for (const f of ['quero o crédito do trabalhador', 'trabalho de carteira assinada', 'qual o valor?']) { r = await caso(f, { C: { st: 'cpf', tCpf: AGORA } }); T('não é INSS: ' + f, !r.n, r); }
+  for (const f of ['quero o crédito do trabalhador', 'trabalho de carteira assinada', 'qual o valor?', 'não sou aposentado', 'não sou aposentado, trabalho de carteira', 'não quero portabilidade']) { r = await caso(f, { C: { st: 'cpf', tCpf: AGORA } }); T('não é INSS: ' + f, !r.n, r); }
   r = await caso('É portabilidade', { C: { st: 'of', cpf: CPF, oferta: 1, tOf: AGORA } }); T('com oferta do CLT aberta: não mexe', !r.n, r);
   r = await caso('Bom dia', { rpt: {}, env: { B1132: '0' } }); T('B1132 = 0: como antes', !r.n, r); }
+{ const rel = async (o = {}) => { const M = mundo({ et: [W.CLT_ET], env: o.env }); if (o.rpt) M.poe('rpt:9001', { id: 9001, fone: F, num: '980001001' }); await W.cltPoe(M.env, Object.assign({ fone: F, fEnvio: F, sid: SID, conv: CV, nome: 'Teste', nm: 'Teste', t0: AGORA - H, st: 'cpf', tCpf: AGORA - 31 * 60000, prox: AGORA - 1000 }, o.C)); await W.cltRelogio(M.env); const C = await W.cltLe(M.env, F); return { n: M.cnt('b1132_inss'), st: C && C.st, zap: M.S.zap.length, ag: M.S.ag.length }; };
+  let r = await rel({ rpt: 1 }); T('relógio com troca viva: sai sem mensagem, agente', r.n === 1 && r.st === 'agente' && !r.zap && r.ag === 1, r);
+  r = await rel(); T('relógio sem troca: como antes', !r.n && r.zap > 0, r);
+  r = await rel({ rpt: 1, C: { st: 'of', cpf: CPF, oferta: 1, tOf: AGORA - 5 * 60000 } }); T('relógio com oferta do CLT: não mexe', !r.n && r.st === 'of', r);
+  r = await rel({ rpt: 1, env: { B1132: '0' } }); T('relógio com B1132 = 0: como antes', !r.n, r); }
 console.log(`B1131 e B1132: ${ok} certos · ${er} errados`); process.exit(er ? 1 : 0);
