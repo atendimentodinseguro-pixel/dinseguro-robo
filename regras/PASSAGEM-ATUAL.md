@@ -14,7 +14,9 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 - **Defeito:** o link abre conversa NOVA no Zap; a espera do bot (B627, `primeiro627`) engoliu o "SIM" e o "vamos lá", e às 08:13 a `bot5Varre` pediu o CPF. Quem salvou foi o agente (PEDIDO AUMENTO); a FACTA foi digitada às 08:24, mas o link caiu na conversa antiga e o agente levou para a nova. Está sem assinar.
 - **Conserto B1120:** telefone com a oferta da B1099 aberta (`aum` st `oferta`, `v1099.st` `fila`, até 5 dias) não entra na espera: SIM digita e o link vai para a conversa nova; outra coisa chama o agente com o valor. Os demais clientes seguem iguais. Chave `B1120 = 0`; contador `b1120_link`.
 - **Teste:** `nuvem/teste_b1120.mjs` 13 · 0, entrando pela `trataMiolo` (sem o conserto, 6 erros); bateria só com falhas antigas. **Ainda não visto com cliente real.** Não resolve quem digita "Sim" dentro do WhatsApp Web (é a B1119, do chat da auditoria).
-- **Próximo número livre: B1121.**
+- **B1121 (conserto, 28/12 09:0x):** outra cliente (final 3638) tinha mandado "SIM" pelo link às 08:12 e ficou só com o pedido de CPF. De minuto em minuto a nuvem procura oferta da B1099 aberta com mensagem do cliente no Zap depois da oferta (90 s a 3 h) que o aumento não viu, sem atendente na conversa, e passa ao aumento: SIM digita, outra coisa chama o agente, 1 vez por conversa. A etiqueta 00 T antiga não segura mais o aviso nem o link de quem ACEITOU essa oferta. Chave `B1121 = 0`; contador `b1121_volta`. Teste `nuvem/teste_b1121.mjs` 14 · 0; bateria só com falhas antigas.
+- **Action da B1120 ficou vermelha com a publicação FEITA** (a Cloudflare devolveu a versão antiga na conferência; conferi o ar pelo painel). O `publicar.mjs` agora relê até 6 vezes antes de acusar.
+- **Próximo número livre: B1122.**
 
 ## 28/12 08:47 — chat da auditoria (conta 2): dois pedidos da Stefany (08:21 e 08:24) · RESERVA dos números B1118 e B1119 (aguardando o OK dela) · 1 etiqueta tirada à mão
 

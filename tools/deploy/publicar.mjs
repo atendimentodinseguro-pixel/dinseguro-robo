@@ -17,6 +17,7 @@ try { new Function(s.replace('export default {', 'const W8={')); } catch (e) { c
 if ((await noAr()) !== s0) { console.error('AR MUDOU no meio (alguém publicou) — rode de novo'); process.exit(1); }
 const fd = new FormData(); fd.append('metadata', new Blob([JSON.stringify({ main_module: 'worker.js' })], { type: 'application/json' })); fd.append('worker.js', new Blob([s], { type: 'application/javascript+module' }), 'worker.js');
 const r = await fetch(B + '/content', { method: 'PUT', headers: H, body: fd }); const j = await r.json(); if (!j.success) { console.error('publicar: HTTP ' + r.status + ' ' + JSON.stringify(j.errors).slice(0, 300)); process.exit(1); }
-const s2 = await noAr(); const b2 = await bindings();
+/* 28/12 (B1120): logo depois de publicar a leitura devolveu a versão antiga e a Action ficou vermelha com a publicação feita → relê até 6 vezes, de 5 em 5 s, antes de acusar */
+let s2 = await noAr(); for (let i = 0; i < 5 && s2 !== s; i++) { await new Promise(z => setTimeout(z, 5000)); s2 = await noAr(); } const b2 = await bindings();
 console.log(`publicado: ${trechos.length} trecho(s) · tamanho ${s0.length} → ${s2.length} · ar igual ao enviado: ${s2 === s} · configurações iguais: ${b2 === b0}`);
 if (s2 !== s || b2 !== b0) process.exit(1);
