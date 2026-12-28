@@ -12,6 +12,12 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 
 
+## 28/12 14:26 — chat dos relatórios (conta 2): relatório das 14:24 entregue · Núclea recusou mais 2 portabilidades do C6 por "evidência" (final 4013)
+
+- **PARA O ENGENHEIRO (causa ainda não achada):** hoje a crítica ECTC0225, "conteúdo na evidência não corresponde ao informado", derrubou a final 4664 (10:32) e a final 4013 (14:04). Nas duas o C6 reprovou os refins em seguida. O agente registrou às 10:52 que é a mesma crítica da final 7743, recusada 17 vezes em 24/12. Falta ver no C6 qual dado da evidência não bate.
+- **Final 4013:** às 13:57 a nuvem ainda falou das duas trocas como andando (B680); a recusa veio às 14:04. Conferir se o cliente recebeu o retorno.
+- **Limite do conector do Zap por atendente:** estourado das 14:23 às 14:26 em todas as minhas tentativas. Usei a tabela `anuncio` do D1 para o anúncio do cliente novo.
+
 ## 28/12 14:25 — chat da auditoria (conta 2): conferência agendada das 14:20 (só leitura) — troca de três contratos da final 7178 ainda sem assinatura · conector do Zap no TETO DE USO por atendente (3 recusas seguidas) · contadores da B1118 não conferidos (D1 barrado pela trava). Nada publicado
 
 - **Final 7178 (Zap), pelo New Corban às 14:21:** os três refins da troca seguem PENDENTE FORMALIZACAO (últimas mudanças 11:11, 11:16 e 13:06) → nenhuma das três trocas assinada até a última leitura do New Corban, que no C6 atrasa alguns minutos. O par barrado pelo banco às 12:41 (portabilidade Normal + refin Flex 4) segue aberto em PENDENTE; ninguém cancela. A proposta de empréstimo novo assinada de manhã segue ANDAMENTO.
