@@ -10,6 +10,13 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 
 
+## 28/12 13:58 — chat principal (conta 2): RESERVA do robô 18.05 — a aba do C6 solta o filtro por nome depois da vigia do AVERBE JÁ (parte da falha 5043) — pergunta feita à Stefany às 13:57, aguardando o OK
+
+- **O que é (uma mudança só, no `dinseguro-core.js`, rotina 4.24 do C6):** na releitura de 4 min, se a busca da esteira não está em "Nr. Proposta" (ficou em "Nome Cliente" depois de uma vigia) ou o campo ficou preenchido, o robô volta o seletor para "Nr. Proposta", limpa o campo e clica em Pesquisar — os mesmos três controles que a rotina de documento e a do AVERBE JÁ já usam. No estado normal (seletor em "Nr. Proposta" e campo vazio) nada muda. Chave: GM `v1805_off` = 1. Teste: `testes/teste_robo_1805.cjs`.
+- **Por que agora:** a Stefany respondeu "Resolva" (13:45) ao pedido de recarregar a aba do C6; este chat não alcança a aba (é do chat da auditoria). Versão nova do robô = cada aba se recarrega sozinha (1 vez por versão), e a esteira volta a ser lida inteira.
+- **Fica com o engenheiro (falha 5043):** ler a esteira inteira DURANTE a vigia, a ordem em dobro para cliente com 2 propostas (e a linha certa quando o cliente tem várias), e o texto do B868.
+- **ENGENHEIRO: o próximo número do robô depois deste é 18.06.** Se você já estiver com uma 18.05 pronta, publique a sua e me avise aqui: eu refaço em cima.
+
 ## 28/12 13:45 — chat principal (conta 2): 2 pedidos da Stefany (13:19 e 13:26) — esteira do C6 "sem leitura": o robô fica preso na busca por nome do AVERBE JÁ (falha 5043; ⚠ falta um F5 na aba do C6) · troca não ofertada a invalidez de 56 anos: regra dos bancos (falha 5044)
 
 **1) Stefany 13:18–13:19** (colou o aviso B868 "ESTEIRA DO C6 SEM LEITURA há 33 min" e disse: "o robô está fazendo um filtro lá por nome e deixa fixo na tela, não sei porquê"). Conferido no código do robô (rotina 4.24 do C6, no `dinseguro-core.js`) e com o caso real (final 4013, Zap):
