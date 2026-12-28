@@ -1,0 +1,10 @@
+[
+ [
+  "typeof aumOfereceSem === 'function' && await aumOfereceSem(env, x, f)) { let ca = 'não mexe (Botmaker)';",
+  "typeof aumOfereceSem === 'function' && await aumOfereceSem(env, x, f)) { /* B1095 (engenheiro 27/12, falha 4777, final 6999): margem NEGATIVA na consulta → a nuvem pede o extrato antes do aumento (B524), mas não guardava a consulta; o extrato chegou e OFERTA AUMENTO voltava \"não tenho este cliente na memória\". Agora guarda por 24 h, na mesma memória da B1061. E a oferta por essa memória só sai com o extrato lido. B1095 = 0 desliga; contadores b1095_mem e b1095_semext */ if (+f.margem < -0.005 && !k01 && !x.teste && String(env.B1095 || '1') !== '0' && b867On(env) && !/^bm:/.test(String(x.sid || ''))) { try { if (await mem867Poe(env, Object.assign({}, x, { b1061: 1 }), f)) await cntMais(env, 'b1095_mem'); } catch (e) {} } let ca = 'não mexe (Botmaker)';"
+ ],
+ [
+  "com troca ou oferta em andamento a oferta sai como 'mais uma boa notícia' */",
+  "com troca ou oferta em andamento a oferta sai como 'mais uma boa notícia' */ if (P.mem867 && +P.marg < -0.005 && !X8.mg && String(env.B1095 || '1') !== '0') { try { await cntMais(env, 'b1095_semext'); } catch (e) {} return await nao('a consulta mostrou margem NEGATIVA (R$ ' + brl2(+P.marg) + ') e não tenho o extrato de empréstimo lido deste cliente → peça o extrato do Meu INSS antes de oferecer o aumento (regra B524)'); }   /* B1095 */"
+ ]
+]
