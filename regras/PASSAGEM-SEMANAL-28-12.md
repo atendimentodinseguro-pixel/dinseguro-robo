@@ -22,7 +22,7 @@ Este repositório é aberto: os clientes aparecem só pelo final do telefone. A 
 2. **1ª linha do `PASSAGEM-ATUAL.md`: já diz `CONTA 2 → CONTA 1`** (mudada nesta passagem). Ela decide qual conta faz o relatório da Régua da portabilidade das 5h39 (tarefa nas duas contas, com trava). A partir de 29/12, quem faz é a conta 1. Não precisa ligar nem desligar nada.
 3. **Tarefa das bases da CONTA 1 (9h23): trocar o texto.** Ela ainda está com o texto antigo, sem a conferência do New Corban (OK da Stefany 28/12 09:53). O texto novo está em `dinseguro-docs/relatorios/remarketing/TEXTO-TAREFA-BASES.md`. **A Stefany não cola nada** (pedido dela, 28/12 10:50): quem assume faz a troca. Até lá nada quebra, porque a conta 2 roda antes (8h53) e a trava `rodando.txt` deixa só uma trabalhar.
 4. **Tarefas agendadas** (seção 4). Tarefa agendada nunca fica ligada nas duas contas ao mesmo tempo, a não ser as que têm trava. Quem decide o que passa é a Stefany.
-5. **Número B:** o próximo livre é a **B1169**. Robô: a próxima versão é a **18.06**.
+5. **Número B:** o próximo livre é a **B1170** (o engenheiro reservou a B1168 e a B1169 às 14h33; complemento do chat de relatórios e disparo, 14:55). Robô: a próxima versão é a **18.06**.
    - Antes de numerar: `git log --format=%s | grep -o 'B[0-9]\{3,4\}' | sed 's/B//' | sort -n -u | tail -3` e `ls tools/deploy/publicar | sort -V | tail`. Vários chats publicam ao mesmo tempo, e os números já colidiram.
 
 ## 1. Como trabalhar (o que mudou nesta semana)
@@ -257,3 +257,64 @@ Os docs de `dinseguro-docs/projeto-conta2/` são cópias de docs do projeto da c
 - **Batida e estado das abas do robô:** kv `pecas`, campo `ab.<aba>.m` (minutos sem pulso). **Esteira do C6:** `esteira_c62_t`. **Ordens de averbar:** `averb_ord`.
 - **Fila do WhatsApp Web:** kv `wa_ord` (mensagem nova só por `waOrd976`; nunca gravar a lista inteira por cima).
 - **Troca de um CPF:** kv `portjob:<cpf>`. **Régua da portabilidade:** `rpt:`. **CLT:** tabela `clt`.
+
+## 7. Chat de RELATÓRIOS E DISPARO — bases de remarketing e arquivo de disparo (complemento, 28/12 14:55) (conta 2 → conta 1)
+
+**O que é:** bases diárias de remarketing (WhatsApp, Ligação, Meta Ads) e arquivo de disparo sob pedido da Stefany.
+- Tudo fica no Downloads do computador do atendimento:
+  - `Remarketing-Rotina\` guarda `rmk_diario.py`, `nc_resumo.py`, `nomes_cache.json`, `excluir_telefones.txt`, `zap_criado.json`, `zap\` e `botmaker_congelado\` (nunca apagar);
+  - uma pasta `Bases DD-MM` por dia.
+- A versão anterior do script está em `_descartar\rmk_diario_antes_28-12.py`.
+- Texto da tarefa e regras: `dinseguro-docs/relatorios/remarketing/` (`README.md` + `TEXTO-TAREFA-BASES.md`).
+
+**Mudou nesta semana:**
+- **28/12 (Stefany 09:53, "Sim"):** as bases conferem com o New Corban, só leitura e pelo CPF.
+  - Sai das bases de venda quem tem proposta assinada/em andamento ou paga nos últimos 30 dias.
+  - Sai da 01R e da 01S quem só tem proposta paga ou cancelada.
+  - "Aguardando assinatura" não tira ninguém.
+- **Bases por produto:** PORTABILIDADE, REFIN e AUMENTO, com o valor que o cliente já viu. Portabilidade não precisa de margem livre (25/12).
+- **Listas separadas, que não são base de venda:** 01R (falta desbloqueio), 01S (falta anuência) e 06A (troca futura).
+- **Regras de etiqueta de 23–25/12** (sai × continua) estão no script e no texto da tarefa.
+
+**Números de 28/12** (com os 3 de teste):
+
+| Base | Clientes |
+|---|---|
+| MAXIMO | 3.549 |
+| 30 DIAS | 345 |
+| 7 DIAS | 3 |
+| 01J | 65 |
+| PORTABILIDADE | 196 |
+| REFIN | 31 |
+| AUMENTO | 249 |
+| 01R | 52 |
+| 01S | 27 |
+| 06A | 116 |
+
+Hoje também saiu um arquivo de disparo "28-12 GERAL - Disparo.csv" (+ TESTE). O `rodando.txt` está "livre".
+
+**Pendente para este chat (sem mexer em lista já entregue; erro se corrige no script):**
+- Pedidos do agente para a lista de 28/12, por final:
+  - **2711** e **7731** receberam disparo depois de pedir Sair;
+  - **0440** pediu Sair;
+  - **1299** fica fora dos disparos até fevereiro/2027;
+  - **1127**: tirar o nome que veio errado no telefone;
+  - **9414** fica fora da régua do aumento;
+  - **5370** teve desfecho "Banco não faz".
+- Falta decidir como o script trata isso: a etiqueta SAIR sozinha não tira (regra de 23/12). Usar `excluir_telefones.txt` para quem pediu Sair, ou perguntar à Stefany em 1 linha.
+- A **01 E** (não assinou) entrar no gerador ainda espera a resposta da Stefany: em qual base, e se a 01 D tira.
+- Os ~300 contatos do Zap importados em junho saem das bases em **17/01/2027** (prazo de 180 dias).
+- Antes de um disparo novo, perguntar se o anterior já saiu.
+
+**Freios deste chat:**
+- nunca digitar senha nem resolver reCAPTCHA;
+- nunca CPF nos CSVs;
+- nunca mensagem a cliente;
+- no Zap Responder, só exportar contatos (nunca mudar etiqueta, contato ou conversa);
+- cliente QUALIFICADO nunca vai para o disparo; a trava final do script tem de dar 0;
+- não mexer no robô, no vigia nem na nuvem.
+
+**Mais dois avisos deste chat para a troca inteira:**
+- O engenheiro que a nuvem chama (`ENG_URL`/`ENG_TOKEN`) é a tarefa "Engenheiro da nuvem por API (sem computador)" da **conta 2**. Ele segue funcionando enquanto a conta 2 tiver limite. Trocar para a conta 1 é implantação: só com o OK da Stefany.
+- A "Foto da saúde do Painel Dinseguro" (conta 2, de 2 em 2 h, 8h31 a 20h31) **não tem trava**. Se a conta 1 ligar uma igual, deixar só uma.
+- Lembretes de uma vez só que estão na conta 2: hoje 16:06 (rodada das 16h dos avisos), 29/12 08:31 (prazos de cancelamento e volta da cobrança de desbloqueio) e 31/12 08:31 (cancelamento no Quali + lance de feriado). Se a conta 2 estiver sem limite, a conta 1 confere esses itens no dia. A lista com nomes está em `dinseguro-docs/PASSAGEM-CHAT-AUDITORIA-CLIENTES-26-12.md`.
