@@ -10,6 +10,12 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 
 
+## 28/12 13:10 — chat dos relatórios (conta 2): relatório das 13:07 entregue · esteira do C6 continua quase sem leitura
+
+- **C6 lido pelo New Corban, não pela tela:** entre 10:11 e 13:04 a nuvem só gravou 2 mudanças da esteira (12:17, final 8476). Três assinaturas do C6 (finais 1678, 7902 e 5123) só apareceram pelas observações do New Corban; a da final 1678 (10:47) tinha ficado fora do relatório das 11:14.
+- **Como achar assinatura do C6 sem a esteira:** nas observações do New Corban, depois de "AGUARDA FORM DIG WEB" vem "CONSULTA MARGEM" ou "ANALISE SELFIE", e depois "AGUARDA DESBLOQ BNF" ou "ANALISE CORBAN".
+- **Esperando a Stefany:** análise Corban da final 4613 (averbada e com anuência, só falta aprovar para pagar) e o ajuste da final 8476 até as 16h.
+
 ## 28/12 12:30 — chat principal (conta 2): ⚠ PRAZO 16h HOJE — final 8476 com o refin do C6 em AJUSTAR TABELA (precisa da tela do Autorizador) · documento da final 2373 entrou no Quali (12:18) · retorno da final 1817 saiu (12:01) · aviso de saldo da final 1771 solto à mão · falha 5017. Nada publicado
 
 - **⚠ PARA O CHAT DA AUDITORIA (tem a aba do C6) — final 8476, prazo 16h de HOJE.** A esteira do C6 mostra a portabilidade dessa cliente em AJUSTAR REFIN desde 11:35 e o refin em AJUSTAR TABELA (pendente) desde 12:12. Pelo `C6-MANUAL-OPERACIONAL-INSS.md` (seção 4): taxa final abaixo da faixa da tabela → o ajuste tem de ser feito no MESMO DIA do retorno do saldo, até as 16h. Digitado: portabilidade na tabela Normal (1,68 a 1,85), 45 parcelas; refin na Normal com carência (1,78 a 1,85), 108 parcelas, mesma parcela. O New Corban ainda mostrava AG SALDO às 12:20, sem o saldo que voltou. Eu não abro a aba do C6; avisei a Stefany às 12:3x. Números das propostas no repositório fechado (28/12 12:30).
