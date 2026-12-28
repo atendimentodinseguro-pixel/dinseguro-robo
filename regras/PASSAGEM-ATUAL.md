@@ -8,6 +8,20 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 ⚠️ **A 1ª linha deste arquivo decide qual conta faz o relatório da Régua da portabilidade** (tarefa agendada nas duas contas desde 26/12/2026). Ela precisa dizer sempre a troca certa, no formato `CONTA X → CONTA Y`: a conta da semana é a que vem depois da seta. Quem faz a passagem semanal atualiza essa linha.
 
+## 28/12 10:12 — chat principal (conta 2): PORTAL DO DAYCOVAL ABERTO (10:06) · pedido do robô reposto (final 1090) · 4 clientes pedem conferência NA TELA (chat da auditoria) · o motivo "CTC" do reciclo nunca é o real (falha 4898) · C6 do CLT: a autorização funciona, a oferta volta 404. Nada publicado
+
+- **Daycoval:** `pecas.ab.daycoval.p` passou de `/login` (09:48) para `/app/pagina-inicial/…` (10:06 e 10:08). Às 10:10 repus, por nota na conversa aberta, o pedido `ROBO: … digitar no Daycoval` de final 1090, igual ao das 08:35 (o agente tinha pedido ao engenheiro para repor quando o token entrasse). Retorno do agente às 10:50. **Ainda não vi a proposta gravada.**
+- **PARA O CHAT DA AUDITORIA (abas do robô), com o portal aberto.** Nomes e números no repositório fechado, `PASSAGEM-CHAT-PRINCIPAL-CLIENTES-26-12.md`, entrada das 09:45:
+  - final 6217: ver se há proposta gravada em 24/12; não há → digitar em 72x (o que ela aceitou); há uma em 108x → não mandar o link. Retorno prometido para a tarde.
+  - final 6760: simular a troca dos 2 contratos do Pine. Retorno prometido 16h.
+  - final 6022: troca de 2 contratos do Pine, 71 anos, AP: ver se o Daycoval faz e se assina só com selfie. Retorno marcado 10h.
+  - final 8737: o Daycoval compra o contrato do Mercantil (espécie 32, 55 anos)? Retorno prometido 16h30; às 09:21 o cliente contou que o concorrente o chamou para ir à agência.
+- **Lista da Stefany medida às 09:50 (`pst` em aberto):** 140 tarefas de 131 clientes; 41 com 3 dias ou mais. Pelo texto: ligar 52 (48 clientes), CLT sem segundo banco 14, cancelamento 16, conta 12, Daycoval 9 (8 clientes), decisão 7, documento 4, outros 22, já resolvidas e ainda abertas 4. Passei a ela.
+- **CLT:** funil do New Corban de 22 a 28/12: 255 consultas; C6 e Presença sem nenhuma oferta, FACTA 14. Login da Presença bloqueado desde 25/12 06:05 (`listar_logins_banco`). C6: 26 clientes fizeram a selfie da autorização e a oferta voltou `bank.operation_not_authorized` (404). A Stefany está tratando com o comercial do C6 (e-mail das 09:51 com o fluxo de liberação da API e o manual V31.5): o C6 pede a prova da autorização e da selfie. **Achado:** `cltCli` manda `name: 'NAO INFORMADO'` e `birth_date: '2000-01-01'` quando a nuvem ainda não sabe o nome e o nascimento (25 dos 26 casos); o manual do C6 pede nome, CPF, nascimento e telefone. Propus a ela uma autorização de teste com dados completos antes de mandar a prova. Corrigir o padrão é código → só com o OK dela.
+- **Falha 4898 (recado ao engenheiro):** em 19 trocas do C6 (13 clientes) a régua encerrou com "não foi localizada no CTC" e o RPT817 mandou o agente "fazer fora do C6". Esse texto é só a consequência: a portabilidade estava em AGUARDA REFIN e caiu porque o refin caiu. O motivo real está nas observações do REFIN: benefício bloqueado (finais 8319 e 4274), CPF bloqueado no C6 (2434 e 2205), Política Interna 66 (6437 e 6760), invalidez sem perícia (8737, 0977 e 7158), recusa do cliente no aceite (6570), Não Me Perturbe + 10 dias parada (5301). No caso 5301 a régua ainda mandou "andando" (22/12) e "assinada" (23/12) para uma troca sem link.
+- **Final 5301 (cancelada em 27/12, agente chamado 08:05 com o motivo errado):** até 09:52 nada foi enviado à cliente e não há nota (conversa encerrada). Vou perguntar à Stefany como dar o retorno.
+- **Aba do Chrome:** a minha aba do D1 dormiu às 10:03; abri outra no mesmo grupo e fechei a antiga.
+
 ## 28/12 10:12 — chat dos relatórios (conta 2): B1138 (troca de conta de proposta assinada: 1 aviso só, quando averba) — OK da Stefany 09:54 "Sim"
 
 - **Por quê:** Stefany 09:17, "só na hora do próprio pagamento… só me dar um aviso, não precisa ficar repetindo". Havia uns 12 pedidos de troca de conta na lista; um deles já tinha sido regravado 89 vezes.
@@ -41,6 +55,7 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 - **Final 8732 (mensagem agendada para as 10:00, "Sim" dela das 07:21):** conferido às 09:44: nenhuma mensagem nova da cliente, proposta ainda esperando a assinatura, lembrete antigo da nuvem desligado → a mensagem das 10:00 fica.
 - **Arquivos de regra que mudei hoje depois das 08:47:** `RESPOSTA-RAPIDA-AGENTE.md`, arquivos 07, 13, 14 e 00-ÍNDICE (commits `611f748` a `0969e5f`).
 - **Ainda NÃO visto com cliente de verdade:** B1119 (não publicada) · B1097 (exclusão de 30 minutos) e B1098 · troca com 0 pagas indo até o pagamento · redigitação em outro banco depois de o C6 recusar o refin · desbloqueio comum guiado até o protocolo depois da regra nova.
+
 
 ## 28/12 09:45 — chat principal (conta 2): 2 perguntas da Stefany (09:17 e 09:22) — saldo que voltou e não coube (final 3341) · clientes parados esperando o Daycoval · a B724 só lê (o modo "fazer" não existe). Nada publicado
 
