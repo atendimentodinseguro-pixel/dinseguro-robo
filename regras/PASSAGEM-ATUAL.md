@@ -23,7 +23,7 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 - **Tarefa das bases da conta 1 (9h23): texto trocado às 15:33** pelo `dinseguro-docs/relatorios/remarketing/TEXTO-TAREFA-BASES.md` inteiro (com o PASSO 1B, conferência do New Corban). A troca foi aceita e assinada pelo computador; a tarefa saiu da espera e está ligada, próxima rodada 29/12 9h23. Até as 15:33 a tarefa mostrava o texto antigo (sem o PASSO 1B, última mudança em 27/12): a linha "já está na tarefa (mudada às 14:44)" da entrada das 15:18 não batia com o que a lista de tarefas mostrava.
 - **Tarefas da conta 1 agora:** plantão do engenheiro (:53) voltou (rodou 15:03, ligada) · conversões da Meta (:52) rodando · Régua da portabilidade (5h39) e vigia da verba (7h34) falharam HOJE por limite de uso, voltam amanhã · quem assinou (22h41) ainda aparecia em espera pelo computador às 15:25 (volta sozinha).
 - **Falta a Stefany decidir (pergunta feita 15:40):** quais tarefas da conta 2 param (foto do painel de 2 em 2 h, engenheiro por API) e quais a conta 1 assume. As com trava (Régua, bases, comissões) ficam nas duas.
-- Nada publicado por este chat, nenhuma mensagem a cliente, nenhuma proposta mexida. **Próximo número livre: B1172** (B1170 reserva do engenheiro; B1171 no ar) · robô 18.06.
+- Nada publicado por este chat, nenhuma mensagem a cliente, nenhuma proposta mexida. **Próximo número livre: B1173** (B1170 reserva do engenheiro; B1171 no ar; B1172 reserva da auditoria) · robô 18.06.
 
 ## 28/12 15:18 — chat principal (conta 1): ASSUMIDO · B1151 PUBLICADA 14:56 (OK da Stefany 14:52) · ⚠️ AGENTE MUDO DESDE 14:58 · B1171 pronta, espera o OK
 
