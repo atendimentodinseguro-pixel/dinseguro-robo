@@ -8,6 +8,15 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 ⚠️ **A 1ª linha deste arquivo decide qual conta faz o relatório da Régua da portabilidade** (tarefa agendada nas duas contas desde 26/12/2026). Ela precisa dizer sempre a troca certa, no formato `CONTA X → CONTA Y`: a conta da semana é a que vem depois da seta. Quem faz a passagem semanal atualiza essa linha.
 
+## 28/12 09:13 — chat principal (conta 2): B1126 PUBLICADA às 09:11 (conferência diária dos avisos da portabilidade, 1º passo: só aponta) — "ar igual ao enviado: true"
+
+- **Publicação (commit 502ea1d):** "publicado: 3 trecho(s) · tamanho 3056626 → 3070591 · ar igual ao enviado: true · configurações iguais: true". A publicação seguinte, do engenheiro (B1127 a B1130), partiu de 3070591.
+- **O que faz:** às 11h e às 16h (chave `CONF1126_H`, padrão `11,16`), `conf1126` junta as trocas de cada cliente (linhas `rpt:`), tira a fase pelo funil (`pfFase`, com o desconto de `conf1126Fase` para "ENVIAR PEDIDO DE ANUÊNCIA" e "Anuência Confirmada") e, para quem tem aviso previsto no dia (falta desbloqueio, falta anuência, CIP 1º ao 5º dia útil no dia útil dele), procura a prova da entrega: fila do WhatsApp Web (`lt` `wa|` com código RPT, DESBWA, ANUWA ou AVN_AG) ou mensagem nossa de hoje na conversa do Zap (lida só para quem ficou sem prova, até 25). Manda à Stefany 1 resumo pela fila do WhatsApp Web (sem modelo pago; computador desligado → tenta por até 3 h) e guarda tudo em `kv` `conf1126:<dia>:<hora>` por 14 dias. **Não manda nada a cliente e não muda régua.** Dia sem nada previsto e sem prazo vencido não gera mensagem.
+- **Chave `B1126 = 0`** desliga. Contadores `b1126_roda`, `b1126_sem`, `b1126_aviso`. Linha no registro `pf`: "CONFERÊNCIA DOS AVISOS DA PORT (11h): …".
+- **Teste:** `nuvem/teste_b1126.mjs` 48 · 0; 14 defeitos plantados e 14 pegos; bateria de 452 arquivos com as mesmas 11 falhas antigas de antes. Ensaio só de leitura com os dados reais às 08:53 (antes dos avisos do dia): 82 clientes no funil, 9 com aviso previsto.
+- **Ainda NÃO visto com cliente real:** a 1ª rodada (hoje, 11h) e o resumo chegando à Stefany. Confiro às 11h05 e escrevo aqui. O passo seguinte (mandar sozinha o aviso que faltou) NÃO está feito e depende de outro OK dela.
+- **Limites conhecidos deste 1º passo:** quem está em falta de desbloqueio ou anuência aparece todo dia enquanto não houver cobrança no dia, mesmo depois de o radar ter gastado as mensagens dele; mensagem da nuvem pelo Zap só conta se aparecer na conversa lida; "prazo vencido" vem do funil.
+
 ## 28/12 09:06 — chat principal (conta 2): RESERVA do número B1126 — conferência diária dos avisos da portabilidade (1º passo: só aponta) — OK da Stefany 08:15 "Sim"
 
 - **B1126 é deste chat. Próximo número livre: B1127.** O trecho mexe em 3 pontos: funções novas `conf1126*` antes de `pfRoda`, uma entrada na tabela `JOBF` e uma chamada no fim do `scheduled`. Não muda régua, radar nem funil.
