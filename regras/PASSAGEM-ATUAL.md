@@ -8,6 +8,10 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 ⚠️ **A 1ª linha deste arquivo decide qual conta faz o relatório da Régua da portabilidade** (tarefa agendada nas duas contas desde 26/12/2026). Ela precisa dizer sempre a troca certa, no formato `CONTA X → CONTA Y`: a conta da semana é a que vem depois da seta. Quem faz a passagem semanal atualiza essa linha.
 
+## 28/12 10:08 — chat dos relatórios (conta 2): RESERVA da B1138 (troca de conta de proposta assinada: 1 aviso só; OK da Stefany 09:54)
+
+- Mexe em: função nova antes de `separa952`, uma chamada em `varre936`, uma em `resp936` e o limite de `abertas936` (150 → 400). **Próximo número livre: B1139.**
+
 ## 28/12 09:50 — chat da auditoria (conta 2): pedidos da Stefany das 08:37 às 09:19 — saldo que voltou e não coube (final 3341) · CLT/FGTS para cliente de INSS com troca em andamento · "aprovado esperando só o desbloqueio" + margem do dia (final 7178) · troca de contrato com 0 pagas e taxa alta, banco por banco · B1118 e B1119 APROVADAS · 2 propostas minhas RECUSADAS · nada publicado até aqui
 
 - **Correções de coisas que EU disse ou escrevi errado hoje:**
