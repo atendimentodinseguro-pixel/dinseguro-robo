@@ -47,7 +47,7 @@ Vale tudo da seção 1 de 26/12. O que ela acrescentou ou repetiu nestes dias:
 
 ## 4. Pendências deste chat, em ordem
 
-1. **Conferência dos avisos (B1126) — a rodada das 16h de hoje sai com o mesmo defeito.** O conserto **B1151** está pronto em `tools/deploy/reserva/b1151/` (roteiro `COMO-PUBLICAR.md`; os 10 trechos ainda casam no código de 28/12 14:35; testes 29·0 e 48·0). A pergunta à Stefany ficou sem resposta (11:33 e 11:57). Levar a ela em uma pergunta: publicar a B1151, ou desligar a conferência (`B1126 = 0`) até publicar. Depois de publicar, conferir a rodada seguinte com cliente de verdade, apontado por apontado.
+1. ✅ **FEITO 28/12 14:56: B1151 publicada, com a conferência CALADA até alguém conferir uma rodada com cliente de verdade e soltar (kv `b1151_solta` = 1).** (antes:) **Conferência dos avisos (B1126) — a rodada das 16h de hoje sai com o mesmo defeito.** O conserto **B1151** está pronto em `tools/deploy/reserva/b1151/` (roteiro `COMO-PUBLICAR.md`; os 10 trechos ainda casam no código de 28/12 14:35; testes 29·0 e 48·0). A pergunta à Stefany ficou sem resposta (11:33 e 11:57). Levar a ela em uma pergunta: publicar a B1151, ou desligar a conferência (`B1126 = 0`) até publicar. Depois de publicar, conferir a rodada seguinte com cliente de verdade, apontado por apontado.
 2. **O que a esteira do C6 escondeu de ~10:30 a 14:27 de 28/12 (36 mudanças chegaram de uma vez).** Conferir se a nuvem tratou cada grupo:
    - anuência da portabilidade pendente **desde 10:31**: 5 clientes, 8 propostas (finais 3437, 6185, 9885, 9146 e 8004). As réguas estavam no passo 0 com a próxima visita entre 14:40 e 14:47;
    - desbloqueio: 3 propostas de 2 clientes novos, mais a final 6688;

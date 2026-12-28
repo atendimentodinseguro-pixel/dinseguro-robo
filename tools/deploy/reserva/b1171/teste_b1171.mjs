@@ -1,0 +1,22 @@
+// B1171: agente na conta 1 enquanto o painel ainda diz AG_CONTA = 2 (uso: node nuvem/teste_b1171.mjs; W8SRC=<outra cópia do worker>)
+import fs from 'node:fs'; import vm from 'node:vm'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
+const aqui = path.dirname(fileURLToPath(import.meta.url)); const S = fs.readFileSync(process.env.W8SRC || path.join(aqui, 'worker.js'), 'utf8');
+let certos = 0, errados = 0; const ok = (n, c) => { if (c) certos++; else { errados++; console.log('ERRADO: ' + n); } };
+const L = S.split('\n').find(l => l.includes('const agTarefas = env =>')); const codigo = L.slice(L.lastIndexOf('*/ const agConta') >= 0 ? L.lastIndexOf('*/ const agConta') + 3 : L.indexOf('const agTarefas'));
+const roda = agora => { const D = class extends Date { static now() { return agora; } }; const c = vm.createContext({ Date: D, String, Array }); vm.runInContext(codigo.replace(/const (agConta|agTarefas) =/g, 'var $1 ='), c); return c; };
+const u = x => 'https://api.anthropic.com/v1/claude_code/routines/trig_' + x + '/fire', tk = 'x'.repeat(24);
+const base = { AG_URL: u('a2'), AG_TOKEN: tk, AG_URL2: u('b2'), AG_TOKEN2: tk, AG_URL3: u('c2'), AG_TOKEN3: tk, AG_URL_1: u('a1'), AG_TOKEN_1: tk };
+const hoje = Date.UTC(2026, 11, 28, 18, 20), depois = Date.UTC(2027, 0, 5, 3, 1), quase = Date.UTC(2027, 0, 5, 2, 59);
+const ord = (env, t = hoje) => roda(t).agTarefas(Object.assign({}, base, env)).map(p => p.n).join('');
+ok('painel em 2 → a conta 1 vai na frente', ord({ AG_CONTA: '2' }) === '1222');
+ok('painel em 1 → a conta 1 vai na frente', ord({ AG_CONTA: '1' }) === '1222');
+ok('B1171 = 0 e painel em 2 → a conta 2 vai na frente', ord({ AG_CONTA: '2', B1171: '0' }) === '2221');
+ok('sem AG_CONTA → como sempre', ord({}) === '2221');
+ok('painel em 2 com espaço → a conta 1', ord({ AG_CONTA: ' 2 ' }) === '1222');
+ok('1 minuto antes do prazo ainda vale', ord({ AG_CONTA: '2' }, quase) === '1222');
+ok('depois de 05/01 volta a valer o painel', ord({ AG_CONTA: '2' }, depois) === '2221');
+ok('sem a chamada da conta 1, a conta 2 segue atendendo', roda(hoje).agTarefas(Object.assign({}, base, { AG_CONTA: '2', AG_URL_1: '' })).map(p => p.n).join('') === '222');
+const C = roda(hoje); ok('agConta devolve 1 no lugar de 2', C.agConta && C.agConta({ AG_CONTA: '2' }) === '1'); ok('agConta sem env não quebra', C.agConta && C.agConta(undefined) === '');
+ok('a troca automática (B997) usa a mesma conta', /const escolhida = agConta\(env\);/.test(S)); ok('o aviso à Stefany diz a conta certa', /const conta = agConta\(env\); const oQue/.test(S)); ok('a leitura de teste diz a conta certa', /conta: agConta\(env\) \|\| 'alterna'/.test(S));
+ok('ninguém mais escolhe conta direto pela variável', !/=== String\(env\.AG_CONTA|const c = String\(env\.AG_CONTA/.test(S));
+console.log('B1171: ' + certos + ' certos · ' + errados + ' errados'); process.exit(errados ? 1 : 0);

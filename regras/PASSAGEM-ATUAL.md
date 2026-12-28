@@ -15,6 +15,19 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 
 
+## 28/12 15:18 — chat principal (conta 1): ASSUMIDO · B1151 PUBLICADA 14:56 (OK da Stefany 14:52) · ⚠️ AGENTE MUDO DESDE 14:58 · B1171 pronta, espera o OK
+
+- **⚠️ Agente sem responder desde 14:58.** Última nota dele por volta de 14:58 (hora do Zap). Das 14:58 às 15:18 nenhuma conversa que mexeu tem fala nem nota dele; mais de 20 clientes esperando. O engenheiro da conta 2 também não gravou nada depois de 14:53. Causa provável, NÃO confirmada: limite de uso da conta 2 (precisa da tabela `agp` e do registro `fire`, que dependem do Chrome). A troca automática (B997) não tinha entrado até 15:16: a tarefa do agente da conta 1 não foi chamada desde 26/12. Avisei a Stefany às 15:08 e às 15:16.
+- **B1171 (RESERVADA, pronta e testada, NÃO publicada):** põe o agente na conta 1 sem o painel da Cloudflare, enquanto `AG_CONTA` disser 2, até 05/01/2027. Roteiro em `tools/deploy/reserva/b1171/COMO-PUBLICAR.md`. **Próximo número livre: B1172.**
+- **B1151 PUBLICADA 14:56** ("publicado: 14 trecho(s) · tamanho 3151652 → 3155617 · ar igual ao enviado: true · configurações iguais: true"). Além dos três consertos, a conferência dos avisos roda CALADA: faz tudo, guarda em kv `conf1126:<dia>:<hora>` e escreve "RODADA CALADA" no registro `pf`, e não manda nada ao WhatsApp da Stefany. **Soltar só depois de conferir com cliente de verdade: kv `b1151_solta` = 1.** `B1151 = 0` volta à B1126 (que manda). Bateria: 476 arquivos, só as falhas antigas. **Não visto:** a rodada das 16h (o resultado fica no banco, que só se lê pelo Chrome).
+- **Chrome do atendimento (029ef019) não aparece na conta 1.** Sem ele: banco da nuvem, esteira do C6, painel e WhatsApp Web não se leem.
+- **Tarefas agendadas da conta 1 copiadas** (texto inteiro e horário, 29 arquivos) em `dinseguro-docs/tarefas-agendadas`; pedido da Stefany de 26/12. Nenhuma foi mudada. **O texto novo das bases JÁ está na tarefa da conta 1** (mudada às 14:44; lida às 14:58): a pendência 3 da passagem semanal está feita.
+- **Final 4013:** não refazer e não escrever. Ele se sentiu forçado, citou o Ministério Público e pediu para parar (13:58–14:06); o agente parou às 14:11. Pus a etiqueta 00 K às 14:49.
+- **Lista da esteira do C6:** os 5 da anuência têm card certo; o envio pelo WhatsApp Web a 4 deles não foi visto. Documento (final 2116) pedido 14:09. Conta (final 0854): retorno 29/12 08:15. **As 13 reprovadas de 10:40 a 14:44 conferidas uma a uma: ninguém ficou sem retorno.** Três por "CPF bloqueado para operar com o C6", uma por "Política Interna 66"; uma refeita na FACTA; uma por link vencido.
+- **PARA O ENGENHEIRO:** (1) final 5785: a simulação da troca deu um troco e a digitação fechou em menos da metade; o link saiu sem avisar a queda (a regra pede o SIM quando cai mais de 10%). (2) A crítica ECTC0225 da Núclea derrubou também as 3 trocas da final 4664; os reenvios automáticos foram recusados de novo às 11:44 e 12:56. Sem saber qual dado da evidência não bate, refazer no C6 cai pelo mesmo motivo: perguntar ao comercial do C6 é o caminho mais curto.
+- **Engenheiro, situação às 14:48:** 5043 só a parte 3 (robô 18.05); 5044 e 4925 sem registro.
+- **Clientes do dia, com nome e telefone:** seção 0 de `dinseguro-docs/PASSAGEM-CHAT-PRINCIPAL-CLIENTES-28-12.md`. Dependem de ligação: finais 7486 e 1724 hoje; 8190 amanhã às 9h.
+
 ## 28/12 15:02 — chat da auditoria (conta 1): ASSUMIDO (Stefany 28/12 14:55) · auditoria: é da conta 1 · nada publicado, nada mandado a cliente
 
 - **auditoria: é da conta 1.** Os lembretes de 29/12 08:31 e 31/12 08:31 da conta 2 não precisam fazer nada: este chat tem os dele.
