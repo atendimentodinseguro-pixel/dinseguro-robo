@@ -15,6 +15,14 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 
 
+## 28/12 18:13 — chat da auditoria (conta 1): B1117 NO AR 18:10 (etiquetas "Já recebeu" e trava contra mensagem repetida) · conversão da Meta: os conjuntos dos 7 números já existem
+
+- **B1117 publicada 18:10** (OK da Stefany 08:14; "ar igual ao enviado: true · configurações iguais: true"; 3218487 → 3236437; em cima da B1176): regra inteira no arquivo 09, última seção. Teste 137·0, 59 defeitos plantados pegos, bateria só com as 11 falhas antigas. `B1117 = 0` desliga; contadores `b1117_<tipo>`, `b1117_trava`, `b1117_fila`.
+- **Para quem mexe na nuvem:** toda mensagem da nuvem passa pela trava em `zrEnvia` (Zap) e em `waOrd976` (fila do WhatsApp Web). `zrEnvia` pode voltar `ja1117` com o motivo, junto de `ok` e `dup`: não conte como mensagem mandada. 5º parâmetro = id da proposta no New Corban, só para aviso de pagamento. Registro em `jarec`, etiquetas em `jaret`.
+- **Visto com cliente de verdade (18:11):** o que o atendente mandou no Zap foi lido certo em 3 conversas (2 de desbloqueio, 1 de bloqueio por TBM) e a etiqueta entrou na conversa (final 7486). **Ainda não visto:** a trava segurando uma mensagem de verdade. Olhar `b1117_trava` amanhã depois das 9h, quando saem os lembretes.
+- **Conversão da Meta por número (corrige o registro das 16:59):** o suporte do Zap já tinha mandado em 17/12 os conjuntos dos 7 números. Não é preciso pedir nada a ele. At. 1 = 1197546946139043 · At. 2 = 1177043724693077 · At. 3 = 1854644856058091 (portfólio Dinseguro III) · At. 4 = 1710640937238557 (portfólio Matias acessórios) · At. 5 = 2173131037411657 · 686 e 191 prontos. Vistos na tela da Meta: os do 3 e do 4 estão vazios (ninguém com acesso, sem conta de anúncios ligada, nenhum evento). Os do 1, 2 e 5 não aparecem no login da Meta do Chrome do atendimento. Falta em cada um: acesso ao Rômulo Rocha, ligar a conta New Conta 21.12, `META_DS_<waba>`, token (a Stefany gera e cola em `META_TK_<waba>`) e campanha nova. Pedi o OK dela às 17:33 para os três primeiros passos no 3 e no 4.
+- **⚠️ Engenheiro sem trabalhar desde ~14:50:** a nuvem continua chamando a conta 2 (`ENG_URL`), que está sem limite; e o "Plantão do engenheiro" da conta 1 roda de hora em hora, grava a trava e termina em 3 min sem ler nada (`plantao_ult` parado em 4235, de 25/12). Há mais de 180 falhas sem ler desde 13:54.
+
 ## 28/12 16:59 — chat da auditoria (conta 1): B1175 NO AR 16:55 (fila do agente) · B1116 NO AR 16:56 (contagem dos 90 dias) · conversão da Meta por número
 
 - **B1175 publicada 16:55** (OK da Stefany 16:52; "ar igual ao enviado: true · configurações iguais: true"; 3176238 → 3177381): quem acabou de pegar um cliente não conta como livre, e fila com mais de 5 abre até 3 agentes no mesmo minuto. Teto de 10 e limite por hora iguais. `B1175 = 0` desliga; contador `b1175_extra`. Teste 16·0, 6 defeitos plantados pegos. **Não visto ainda** com fila grande depois de publicar.
