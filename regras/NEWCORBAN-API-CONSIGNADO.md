@@ -31,6 +31,7 @@ Se a documentação e a prática divergirem, vale o que o banco respondeu na pr�
 - Obrigatórios: `bank_username`, `client` (`tax_id`, `name`, `birth_date` Y-m-d, `enrollment`), `table_id`, `term` (1–120, prazo do crédito novo), `contract`, `refinancing.installment_amount` (parcela do crédito novo; normalmente a mesma parcela do contrato).
 - `contract`: `bank_code`, `contract_number`, `installment_amount`, `outstanding_balance`, `open_installments`, `installments_total`, **`rate` obrigatória** (taxa do contrato de origem — o banco usa para o troco).
 - `dataprev_contract_number`: o número **igual ao extrato do INSS** (zeros, traços, barras, letras). É o que o banco usa para pedir a autorização da portabilidade. Sem ele vale `contract_number`.
+  - ⚠️ **28/12/2026 [B1178]: esse campo só existe no Quali.** Na FACTA e no C6 só há `contract_number`, e ele também vai **igual ao extrato** (zeros, traços, barras, letras). Na FACTA, mesmo indo certo, o campo interno "Nro. Contrato Portado" pode ficar só com os números; com barra ou letra o INSS não acha o contrato (`VO`) e o número é trocado à mão em "Alterar Consignação de Ataque" (Stefany).
 - **[prática] `contract_date` é obrigatória na prática**: sem ela o Quali recusa com "Data do contrato de origem inválida" (11/12). Tirar do extrato (data de inclusão).
 - Uma chamada devolve o par (port + refin) num `offer_token` só, e o `metadata.simulation_id` da sessão.
 - `bank_options` só aceita `benefit_payment_method` (1 cartão magnético, 2 conta). Outra chave → erro de validação.
