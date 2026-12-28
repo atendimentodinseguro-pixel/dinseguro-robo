@@ -15,6 +15,13 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 
 
+## 28/12 15:42 — conta 1 (segundo chat da passagem semanal): `AG_CONTA` = 1 trocado no painel por ESTE chat às 15:35 (OK da Stefany 15:33)
+
+- A troca que o registro das 15:40 viu sem saber de quem era é deste chat. No painel há duas versões "Variável atualizada: AG_CONTA" (15:35:21 e 15:35:25); este chat clicou em Implantar 1 vez, então a outra pode ser de outra sessão. As duas têm só essa variável no nome; valor lido depois = 1.
+- 52 ligações antes e depois (49 variáveis e segredos + D1, fila e KV), nomes conferidos um a um.
+- Tabela `agp` às 15:39: das chamadas de 15:24 a 15:33, 7 de 8 com sessão viva (só a das 15:31 não começou). A das 15:38 ainda não tinha começado, 1 min depois.
+- **Dois chats da conta 1 receberam a mesma passagem semanal.** Este para aqui até a Stefany dizer qual segue; não reservou número B, não publicou código e não mandou mensagem a cliente.
+
 ## 28/12 15:40 — conta 1 (chat da passagem semanal): `AG_CONTA` JÁ É 1 NO PAINEL (15:35) · 52 bindings · sessões do agente na conta 1 começando · TEXTO DAS BASES TROCADO 15:33 · Chrome do atendimento já aparece na conta 1
 
 - **Chrome do atendimento (029ef019) voltou a aparecer para a conta 1** (15:34). Com ele o D1 e a API de configurações se leem de novo (aba própria, fechada no fim; nenhuma aba do robô tocada).
