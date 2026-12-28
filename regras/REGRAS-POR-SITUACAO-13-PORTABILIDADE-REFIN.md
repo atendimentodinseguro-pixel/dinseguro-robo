@@ -157,12 +157,12 @@
   - **Quali:** tem a fase **"Anuência da Portabilidade"**. Com o benefício bloqueado aparece "Anuência da Portabilidade – Benefício bloqueado pelo beneficiário" → primeiro o **desbloqueio padrão**, depois a anuência (caso real 21/12 10:19).
   - **Cobrança:** a portabilidade agora entra na cobrança de anuência e na etiqueta 01 S (antes ficava de fora, B694): **1 por dia, até 5 dias**, pelo Zap (janela aberta e cliente calado há 3 h) ou pelo WhatsApp Web, com imagem/vídeo. Texto: "{Nome}, a troca do seu contrato já está andando no banco 🎉 Agora falta só a *sua confirmação no Meu INSS* para o banco seguir com a troca. Olha aqui como fazer 👇 (vídeo) Se travar em alguma parte, me manda um print que eu te ajudo 🙏". Chaves: PORT_ANU_RAD (0 volta ao antigo), PORT_ANU_DIAS (5), ANU_AGFORM (inclui port do C6 que o New Corban deixa em "aguardando formalização").
 
-## ⛔ Daycoval: só empréstimo novo, sem portabilidade (Stefany 28/12/2026 10:13)
+## ⛔ Daycoval e Quero Mais: sem portabilidade (Stefany 28/12/2026 10:13 e 13:45)
 - "Do Daycoval a gente só faz empréstimo novo, a gente não faz portabilidade lá não."
 - O Daycoval não é banco de destino de troca. Bancos da troca: C6, FACTA e Quali.
 - Não perguntar a ela se o Daycoval porta um contrato; não prometer ao cliente "a resposta do Daycoval" para uma troca.
 - Nenhum banco da troca faz → retorno ao cliente no mesmo dia, com clareza (padrão de 28/12 09:03), e oferta só do que cabe (empréstimo novo ou aumento, se houver margem).
-- O Quero Mais ela não citou: vale a regra 6 de `PORTABILIDADE-REGRAS-BANCOS.md` (perguntar a ela).
+- ⛔ **Quero Mais também não (Stefany 28/12/2026 13:45): "Não usamos nem Daycoval, nem Quero Mais para fazer troca."** Resposta dela à pergunta do chat da auditoria sobre um contrato do Pine que a tabela de compra dá como aceito no Quero Mais com 6 pagas. Os bancos da troca são só C6, FACTA e Quali. Tabela de compra dizendo que o Daycoval ou o Quero Mais aceita o contrato não muda isso. Não perguntar de novo.
 
 ## Portabilidade recusada → refazer (B724, 21/12)
 - Sinal: no histórico do New Corban aparece **"Status: Portabilidade Recusada"** e uma perna do par (Port com Refin ou Refin da Port) fica **cancelada/reprovada**. Port e refin andam juntas: caiu uma, cai a outra.
