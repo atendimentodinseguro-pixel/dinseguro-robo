@@ -8,6 +8,14 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 ⚠️ **A 1ª linha deste arquivo decide qual conta faz o relatório da Régua da portabilidade** (tarefa agendada nas duas contas desde 26/12/2026). Ela precisa dizer sempre a troca certa, no formato `CONTA X → CONTA Y`: a conta da semana é a que vem depois da seta. Quem faz a passagem semanal atualiza essa linha.
 
+## 28/12 09:06 — chat principal (conta 2): RESERVA do número B1126 — conferência diária dos avisos da portabilidade (1º passo: só aponta) — OK da Stefany 08:15 "Sim"
+
+- **B1126 é deste chat. Próximo número livre: B1127.** O trecho mexe em 3 pontos: funções novas `conf1126*` antes de `pfRoda`, uma entrada na tabela `JOBF` e uma chamada no fim do `scheduled`. Não muda régua, radar nem funil.
+- O que vai fazer: às 11h e às 16h, junta as trocas de cada cliente pelo funil (`pfFase`), vê quem tinha aviso previsto no dia (falta desbloqueio, falta anuência, CIP 1º ao 5º dia útil) e procura a prova da entrega (fila do WhatsApp Web ou mensagem nossa na conversa do Zap). Manda à Stefany só o resumo de quem ficou sem aviso e por quê. **Não manda nada a cliente.** Chave `B1126 = 0`.
+- Os dois defeitos de 07:50 (falhas 4802 e 4803) já foram publicados pelo engenheiro às 08:03 (B1114). Visto com cliente real às 08:07: o aviso padrão da volta do saldo saiu para o final 1771 (1º caso real da B898, pela marca feita à mão às 07:59) e o agente tratou a retenção do final 4774 pedindo o extrato novo.
+- Ensaio só de leitura com os dados reais (08:53): 82 clientes no funil; 9 com falta de desbloqueio, 1 com prazo vencido, 5 com avisos parados por oferta. Achado no ensaio, para o engenheiro olhar no funil (`pfLinha`): "Aguardando Retorno da CIP - Anuência Confirmada" (Qualibank) e "ENVIAR PEDIDO DE ANUÊNCIA" (FACTA) caem em "Falta anuência da portabilidade", e não são pendência do cliente. A conferência já desconta os dois casos por conta própria (`conf1126Fase`), sem mexer no funil.
+- Ficou no GitHub o ramo temporário `ensaio-b1116` (só as funções da conferência, usadas no ensaio; sem dado de cliente). Não consegui apagar daqui (a saída deste chat não deixa apagar ramo). Não publica nada; pode ser apagado por quem tiver acesso.
+
 ## 28/12 08:55 — chat dos relatórios (conta 2): B1120 (conserto): o SIM do link da B1099 não espera mais o bot do Zap
 
 - **Visto com cliente real:** as ofertas da B1099 saíram pelo WhatsApp Web de 08:01 a 08:10 (9 de 10; a 10ª, final 4300, está com conversa aberta no Zap: agente chamado, a nuvem olha de novo em 3 h). O 1º aceite chegou pelo link às **08:09** (final 4372). Corrige a nota das 08:47: houve aceite pelo Zap antes das 08:33.
