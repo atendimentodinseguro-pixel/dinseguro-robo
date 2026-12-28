@@ -32,7 +32,7 @@ Este repositório é aberto: os clientes aparecem só pelo final do telefone. A 
 - Um .json alterado não dispara a Action: rode à mão com o `gh api …/dispatches`.
 - Desde 27/12 a leitura de conferência tenta até 5 vezes, porque logo depois de publicar ela às vezes dá 404 (caso da B1080).
 - O código no ar já tem cerca de **3,1 milhões** de caracteres. O `nuvem/worker.js` do repositório não é cópia fiel do ar: todo trecho tem de casar no código do AR.
-- A bateria `nuvem/teste_*.mjs` tem **11 falhas antigas**. Uma mudança nova não pode aumentar esse número.
+- A bateria `nuvem/teste_*.mjs` tem **11 falhas antigas**. Uma mudança nova não pode aumentar esse número. **Em 28/12 10:40 eram 12 de 459 arquivos, já ANTES da mudança do dia** (lista na seção 8): compare sempre o antes com o depois, não com o número.
 
 **Quem pode publicar sem perguntar:**
 - Conserto de DEFEITO pode ir ao ar sem esperar o sim da Stefany, com relato depois (23/12).
@@ -245,6 +245,7 @@ A Stefany decide o que passa. Não deixar a mesma tarefa ativa nas duas contas, 
 | Campanhas (Rômulo) | — | `projeto-conta2/PASSAGEM-CAMPANHAS-28-12.md` + `projeto-conta2/PROMPT-MESTRE-DINSEGURO.md` |
 | Aviso de prazo de recebimento | — | `projeto-conta2/AVISO-PRAZO-RECEBIMENTO-PROMPT-MESTRE.md` |
 | Etiquetas → remarketing | — | `projeto-conta2/ETIQUETAS-REMARKETING.md` |
+| Passagens (o chat antigo da nuvem na conta 2: pedidos avulsos da Stefany sobre a nuvem e o agente; prazo do CLT, B1141) | seção 8 deste arquivo + entrada "chat das passagens" do diário (28/12 10:42 e 14:50) | `PASSAGEM-CHAT-PASSAGENS-28-12.md` + `PROMPT-CHAT-PASSAGENS-28-12.md` |
 | Meta Ads / campanhas FC / leads do FullConsig | seção 7 da troca de 21/12 no diário + `PASSAGEM-SEMANAL-26-12.md` | — |
 
 Os docs de `dinseguro-docs/projeto-conta2/` são cópias de docs do projeto da conta 2. A conta 1 não enxerga esse projeto.
@@ -318,3 +319,31 @@ Hoje também saiu um arquivo de disparo "28-12 GERAL - Disparo.csv" (+ TESTE). O
 - O engenheiro que a nuvem chama (`ENG_URL`/`ENG_TOKEN`) é a tarefa "Engenheiro da nuvem por API (sem computador)" da **conta 2**. Ele segue funcionando enquanto a conta 2 tiver limite. Trocar para a conta 1 é implantação: só com o OK da Stefany.
 - A "Foto da saúde do Painel Dinseguro" (conta 2, de 2 em 2 h, 8h31 a 20h31) **não tem trava**. Se a conta 1 ligar uma igual, deixar só uma.
 - Lembretes de uma vez só que estão na conta 2: hoje 16:06 (rodada das 16h dos avisos), 29/12 08:31 (prazos de cancelamento e volta da cobrança de desbloqueio) e 31/12 08:31 (cancelamento no Quali + lance de feriado). Se a conta 2 estiver sem limite, a conta 1 confere esses itens no dia. A lista com nomes está em `dinseguro-docs/PASSAGEM-CHAT-AUDITORIA-CLIENTES-26-12.md`.
+
+## 8. Chat das PASSAGENS (o chat antigo da nuvem na conta 2) — complemento, 28/12 14:50 (conta 2 → conta 1)
+
+**O que é:** o chat em que a Stefany traz pedidos avulsos sobre a nuvem e o agente (corrigir regra, corrigir texto que vai ao cliente, entender um atendimento) e onde ela costumava pedir a passagem semanal. Não tem tarefa agendada própria nem número B reservado. Este arquivo já estava escrito por outro chat da conta 2 quando o pedido chegou aqui (14:30): este chat conferiu o que está acima e acrescentou só o que faltava.
+
+**O que este chat fez de 26 a 28/12:**
+- 26/12 11:29: recebeu a passagem da conta 1 e fez três perguntas à Stefany (AG_CONTA, computador, tarefas). As três foram resolvidas pelos outros chats (`AG_CONTA = 2` às 14:11 de 26/12; tarefas com trava nas duas contas).
+- **28/12 10:20–10:42 — B1141, prazo do CLT e do FGTS = até 60 minutos** (diário, entrada das 10:42):
+  - As "24 horas" não eram regra do agente. Vinham da última linha do pedido de dados da nuvem no CLT (`CLT_TX.dados`, 2ª mensagem do modelo da oferta). O agente só defendeu o que estava na conversa.
+  - **Nuvem (publicada 10:36, 1 trecho):** a frase passou a ser "✅ O valor será creditado em sua conta em até 60 minutos!". `B1141 = 0` volta ao texto antigo. Teste `nuvem/teste_b1141.mjs` 25 · 0.
+  - **Agente:** regra nova no bloco "CLIENTE CLT" do `RESPOSTA-RAPIDA-AGENTE.md`, 1 linha na cabeça do agente, seção nova no `CLT-FGTS-FLUXO-NUVEM.md` e linha no índice. Ele não defende mais prazo antigo que apareça na conversa.
+  - **Visto em uso real:** o agente corrigiu o prazo com o cliente do caso às 10:38, sozinho, lendo a regra.
+  - **Ainda NÃO visto:** a frase nova numa oferta de CLT de verdade. Às 10:38 de 28/12 a única conversa aberta com a etiqueta 04 A era a do caso; às 14:38 a nuvem ainda não tinha repetido o pedido de dados nela. Conferir na próxima oferta de CLT.
+  - **Outros textos conferidos:** do `CLT_TX` até o fim do CLT, esse era o único texto com prazo (oferta, link, toques, selfie do C6 e FGTS não falam de prazo). No Zap, nenhuma resposta rápida fala em 24 horas. A /22N (aviso de pago, "até 48 horas úteis") e a /pos_anuencia não foram mexidas: a /22N é escolha da Stefany de 08/12 ("por prudência").
+  - O doc `claude/RESPOSTA-RAPIDA-AGENTE.md` do projeto da conta 2 no claude.ai (cópia antiga, de 13/12) também foi corrigido.
+
+**Bateria de testes em 28/12 10:40 (459 arquivos): 12 falhas, as mesmas com o código de antes e de depois da B1141** (saída idêntica nas duas cópias): `teste_aum`, `teste_b613`, `teste_b621`, `teste_b641`, `teste_b669`, `teste_b680`, `teste_b712`, `teste_b761`, `teste_b774`, `teste_clt`, `teste_f2` e `teste_f2_hora`. A conta conhecida era 11: uma delas é nova de outra mudança ou depende da data. Fica para o engenheiro ver qual.
+- A bateria inteira leva cerca de 6 minutos com 5 testes ao mesmo tempo (eles esperam mais do que calculam). Os testes aceitam `W8SRC=<outra cópia do worker>`: é assim que se compara o antes com o depois.
+
+**Tarefas agendadas da conta 2, lidas na própria conta às 14:35 de 28/12** (confere com a seção 4; as páginas mais antigas da lista não foram relidas):
+- **Ligadas, com horário:** Régua da portabilidade (5h39; trava pela 1ª linha do diário) · Bases de remarketing do dia (8h53; trava `rodando.txt`; texto novo desde 28/12 10:39) · Coleta Tabela de Comissões TechApi (seg–sex 8h20, 12h20 e 18h20; trava de 2 h) · Foto da saúde e do controle do dia (de 2 em 2 h, 8h31 a 20h31; sem trava) · Engenheiro da nuvem por API (sem computador) (de 3 em 3 h no minuto 10, e chamado pela nuvem a cada falha nova).
+- **Chamadas pela nuvem:** Agente do Zap por API 3 (só conectores) · Ronda imediata (chamada pela nuvem), que segue ligada mas é do tempo do Botmaker: a última rodada foi em 07/12.
+- **Lembretes de uma vez só:** 28/12 16:06, 29/12 08:31 e 31/12 08:31 (os do fim da seção 7) e um lembrete de conversa separada em 04/01 às 21h06.
+- **Desligadas:** Vigia das abas do robô (desde 21/12) e o Engenheiro antigo, "corrige falhas" (desde 06/12).
+
+**Conector do Zap:** às 14:38 de 28/12 este chat também levou "Limite de uso do MCP por atendente" numa leitura simples de conversa (passou na 2ª tentativa). Soma com o que a auditoria registrou (seção 1, "Cuidados novos").
+
+**Pendências antigas deste chat (18 a 21/12):** foram passadas em 21/12 (`PASSAGEM-SEMANAL-21-12.md`) e não voltaram a este chat: a busca por telefone da API pública do Zap que ignora o filtro (ANZR_ACHA) e dois clientes (finais 3026 e 9832). Nada foi reconferido aqui desde então.

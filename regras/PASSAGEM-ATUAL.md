@@ -14,6 +14,16 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 
 
+
+## 28/12 14:50 — chat das passagens (conta 2) → CONTA 1 (Stefany 28/12 14:30)
+
+- **O que passa:** os pedidos avulsos que a Stefany traz neste chat sobre a nuvem e o agente. O texto de abertura e o cliente em aberto vão pela Stefany, no chat, e ficam no repositório fechado (`PASSAGEM-CHAT-PASSAGENS-28-12.md` e `PROMPT-CHAT-PASSAGENS-28-12.md`).
+- **A passagem semanal já estava escrita** (`regras/PASSAGEM-SEMANAL-28-12.md`, outro chat da conta 2, 14:36) quando o pedido chegou aqui. Este chat conferiu e acrescentou a **seção 8**: B1141 (prazo do CLT e do FGTS), a bateria com 12 falhas já antes da mudança do dia, as tarefas agendadas da conta 2 lidas na própria conta às 14:35 e uma linha na tabela das passagens. A 1ª linha deste arquivo e as tarefas agendadas não foram mexidas por este chat.
+- **No ar por este chat de 26 a 28/12:** só a B1141 (28/12 10:36; `B1141 = 0` desliga).
+- **Ainda não visto com cliente real:** a frase "em até 60 minutos" numa oferta de CLT de verdade (a regra do agente já foi vista às 10:38).
+- **Cliente do caso (final 2778):** às 14:38 seguia sem mandar o CEP e a conta; última fala dele às 11:22 (áudio sem transcrição que preste), toque da nuvem às 12:25. É do agente; nada a fazer por chat.
+- **Este chat não tem número B reservado nem tarefa agendada própria.** Próximo número livre: B1170 (seção 0 da passagem semanal).
+
 ## 28/12 14:50 — chat principal (conta 2): ESTEIRA DO C6 VOLTOU 14:27 (robô 18.05 na aba do C6) · 36 mudanças chegaram de uma vez · PASSAGEM DESTE CHAT para a conta 1 escrita (pedido da Stefany 14:28)
 
 - **Robô 18.05, visto de verdade:** a aba do Multicorban recarregou primeiro e a do C6 às **14:24** (9 min depois do push), as duas já na 18.05 (`pecas.ab.c6.v`). Às **14:27:48** a nuvem recebeu a esteira inteira: de 496 para 523 propostas (529 às 14:38), com 12 propostas novas que ela nunca tinha visto. **Ainda não visto:** a 18.05 no fim de uma vigia de AVERBE JÁ de verdade.
