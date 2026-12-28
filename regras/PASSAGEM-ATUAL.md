@@ -15,6 +15,16 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 
 
+## 28/12 16:10 — chat principal (conta 1): B1171 no ar 15:31 · agente de volta desde 15:22 pela B997 · 5 da anuência avisados · B1151 às 16h: 36 de 37 · B1173 pronta na reserva
+
+- **B1171 publicada 15:31** (OK da Stefany 15:30; "ar igual ao enviado: true · configurações iguais: true"). A volta do agente NÃO veio dela: a B997 trocou sozinha às 15:19:16, 22 min depois da parada. Causa da demora e o conserto sugerido: `claude/ERROS-RONDA.md`, 28/12 15:40.
+- **38 clientes das chamadas perdidas não voltaram à fila.** Devolvi 1 (final 3638, retorno feito 15:47); outro chat devolveu 10 às 16:01. **12 seguem fora** (finais em `ERROS-RONDA.md`, 16:04; nomes no repositório fechado). O ambiente barrou eu devolver em lote: espera o OK da Stefany (pedido 15:42).
+- **Anuência das 10:31:** os 5 clientes receberam a linha e o vídeo em 28/12 (3 pelo WhatsApp Web, 2 pelo Zap), provado na `lt` e nas conversas.
+- **B1151, 1ª rodada (16h, calada):** 93 clientes, 37 previstos, 36 receberam, 1 apontado (final 6304), 0 prazo vencido. Conferi 4 dos que saíram pelo Zap (todos com o "Dia N" das 10h) e a entrega dos 16 "Dia N" do WhatsApp Web pela `lt`. O apontado é alarme falso (Dia 1 entregue em 24/12). **Segue calada**; antes de soltar, acertar esse caso.
+- **B1173 na reserva** (`tools/deploy/reserva/b1173/`): lembretes da anuência da portabilidade no Zap com o texto da troca. Falta o OK dela ao texto. **Próximo número livre: B1174.**
+- **Fila do agente no pico (16:07):** 51 na fila, 5 sessões, a mais antiga com 5min46. Causa provável na `agParados` (ERROS-RONDA, 16:06), passada à auditoria.
+- **Dois casos de risco à pessoa** (finais 8668 e 9344): Stefany avisada às 16:05 e 16:06 para ligar. Os retornos deles tinham se perdido com o agente parado.
+
 ## 28/12 15:42 — conta 1 (segundo chat da passagem semanal): `AG_CONTA` = 1 trocado no painel por ESTE chat às 15:35 (OK da Stefany 15:33)
 
 - A troca que o registro das 15:40 viu sem saber de quem era é deste chat. No painel há duas versões "Variável atualizada: AG_CONTA" (15:35:21 e 15:35:25); este chat clicou em Implantar 1 vez, então a outra pode ser de outra sessão. As duas têm só essa variável no nome; valor lido depois = 1.
