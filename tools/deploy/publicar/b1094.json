@@ -1,0 +1,14 @@
+[
+ [
+  "async function f2Resposta(env, P, txt, io) { { const c1091",
+  "/* B1094 (engenheiro 27/12, falha 4772, final 2425): o pedido de outro valor vira 'sim' ANTES de a nuvem conferir no banco (P.vsim); a cliente escreveu nesse meio-tempo, a simulação foi descartada e a nota disse que ela tinha respondido à simulação (com o valor provisório). Um \"sim\" ali digitaria um valor que o cliente não viu. Agora, com a conferência em andamento (até 15 min), aceite não digita e o agente é chamado com o motivo certo. B1094 = 0 desliga; contador b1094_antes */\nconst conf1094 = (env, P) => String((env && env.B1094) || '1') !== '0' && P.st === 'sim' && +P.vsim > 0 && Date.now() - +P.vsim < 15 * 60000;\nasync function gente1094(env, P, txt, io) { if (!(await f2Troca(env, P, P.st, 'gente'))) return false; try { await cntMais(env, 'b1094_antes'); } catch (e) {} await io.aviso(); const pd = +P.pPed > 0 ? 'SIMULAR PARCELA ' + brl2(+P.pPed) : 'SIMULAR VALOR ' + brl2(+P.vPed || numL2(P.lib)); await f2Gente(env, P, 'escreveu \"' + String(txt).trim().slice(0, 80) + '\" enquanto a nuvem ainda conferia a simulação no banco: a simulação NÃO SAIU, o cliente não viu valor nem parcela e isto NÃO é aceite. Nada foi digitado. Responda o que ele escreveu e, para a simulação sair, peça PEDIDO À NUVEM: ' + pd); return true; }\nasync function f2Resposta(env, P, txt, io) { { const c1091"
+ ],
+ [
+  "if (r === 'ignora') { await io.L('F2: mensagem pronta do anúncio → não é resposta'); return true; }",
+  "if (r === 'ignora') { await io.L('F2: mensagem pronta do anúncio → não é resposta'); return true; }\n  if (/^aceite$|^quer a opção 2/.test(String(r)) && !ofR9 && conf1094(env, P)) return gente1094(env, P, txt, io);   /* B1094 */"
+ ],
+ [
+  "  if (!(await f2Troca(env, P, P.st, 'gente'))) return false;\n  await io.aviso(); await f2Gente(env, P, 'respondeu à ' + f2SimTx(P) + ': ' + (ck ?",
+  "  if (!ck && conf1094(env, P)) return gente1094(env, P, txt, io);   /* B1094 */\n  if (!(await f2Troca(env, P, P.st, 'gente'))) return false;\n  await io.aviso(); await f2Gente(env, P, 'respondeu à ' + f2SimTx(P) + ': ' + (ck ?"
+ ]
+]
