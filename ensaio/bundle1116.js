@@ -49,8 +49,11 @@ function conf1116Porque(x, P, ag, f8) { const R = x.R || {}, fim = String(R.fim 
   if (R.pz893) return 'avisos em pausa desde ' + rptDM893(+R.pz893) + ' (cliente falou de oferta do banco antigo)';
   if (x.dia) return +R.passo >= x.dia ? 'a régua marcou o Dia ' + x.dia + ' como enviado, mas ' + (naFila || 'não achei a entrega') : 'o Dia ' + x.dia + ' ainda não saiu' + (naFila ? ' (' + naFila + ')' : +R.prox > ag ? ' (a régua tenta às ' + hm2(+R.prox) + ')' : R.stF ? ' (a nuvem não conseguiu ler o status no banco)' : '');
   return 'sem cobrança ' + (x.k === 'dbq' ? 'do desbloqueio' : 'da anuência') + ' hoje' + (naFila ? ' (' + naFila + ')' : ''); }
+function conf1116Fase(R, ag, lt, c893) { const k = pfFase(R, ag, lt, c893); if (k !== 'anu') return k; const tx = String([...(lt || []).slice(0, 8).map(l => String((l && l.tx) || l || '')), ...Object.values(R.st || {}).map(String)].find(s => /ANU[EÊ]NCIA/i.test(s)) || '');
+  if (/ENVIAR\s+PEDIDO\s+DE\s+ANU[EÊ]NCIA/i.test(tx)) return 'envio'; if (!/ANU[EÊ]NCIA\s+CONFIRMADA/i.test(tx)) return k;
+  const base = rptBase893(R, !!c893) || +R.ass || +R.cria || ag; let n = 0; while (n < 6 && ag >= rptUtil(base, n + 1)) n++; return n === 0 ? 'envio' : n <= 5 ? 'd' + n : 'venc'; }
 function conf1116Monta(recs, LT, P, ag, c893) { const hoje = rptDia893(ag), C = {}; P = P || {};
-  for (const R of (recs || [])) { if (!R || !R.fone) continue; let k = ''; try { k = pfFase(R, ag, (LT || {})[String(R.num || '')] || [], c893); } catch (e) { k = ''; } if (!k) continue;
+  for (const R of (recs || [])) { if (!R || !R.fone) continue; let k = ''; try { k = conf1116Fase(R, ag, (LT || {})[String(R.num || '')] || [], c893); } catch (e) { k = ''; } if (!k) continue;
     const f = f13(R.fone), o = (C[f] = C[f] || { fone: f, nm: '', T: [], conv: '', tc: -1 }); if (R.nm && !o.nm) o.nm = String(R.nm).slice(0, 40); if (/^[0-9a-f]{24}$/.test(String(R.conv || '')) && (+R.cria || 0) >= o.tc) { o.conv = String(R.conv); o.tc = +R.cria || 0; }
     const base = rptBase893(R, !!c893) || +R.ass || +R.cria || 0; let dev = false, dia = 0, fimP = 0;
     if (/^d[1-5]$/.test(k)) { dia = +k.slice(1); dev = !!base && rptDia893(rptUtil(base, dia)) === hoje; } else if (k === 'dbq' || k === 'anu') dev = true; else if (k === 'venc') fimP = base ? rptUtil(base, 5) : 0;
