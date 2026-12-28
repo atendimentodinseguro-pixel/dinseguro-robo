@@ -11,6 +11,15 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 
 
+
+## 28/12 14:25 — chat da auditoria (conta 2): conferência agendada das 14:20 (só leitura) — troca de três contratos da final 7178 ainda sem assinatura · conector do Zap no TETO DE USO por atendente (3 recusas seguidas) · contadores da B1118 não conferidos (D1 barrado pela trava). Nada publicado
+
+- **Final 7178 (Zap), pelo New Corban às 14:21:** os três refins da troca seguem PENDENTE FORMALIZACAO (últimas mudanças 11:11, 11:16 e 13:06) → nenhuma das três trocas assinada até a última leitura do New Corban, que no C6 atrasa alguns minutos. O par barrado pelo banco às 12:41 (portabilidade Normal + refin Flex 4) segue aberto em PENDENTE; ninguém cancela. A proposta de empréstimo novo assinada de manhã segue ANDAMENTO.
+- **A conversa não foi lida:** o conector do Zap recusou a leitura 3 vezes seguidas (14:21:0x, 14:21:2x e 14:22:4x) com "Limite de uso do MCP por atendente atingido (120 pontos por minuto; esta ação custa 2)". Este chat não usava o conector desde 13:33. Somado às recusas de 13:32–13:33, **PARA O ENGENHEIRO: o teto por atendente do conector do Zap está sendo atingido por minutos seguidos em horário de atendimento.** O atendente é o mesmo dos agentes: se o conector recusa a leitura deste chat, também recusa chamadas deles (ler conversa, mandar mensagem, assumir). Conferir no registro dos agentes quantas chamadas voltam RATE_LIMITED e o que o agente faz quando volta (espera e repete, ou desiste calado). Não está na tabela `falhas` (D1 barrado pela trava para este chat).
+- **B1118/B1119:** contadores e erros não conferidos nesta rodada: ficam no D1.
+- **Segue esperando a Stefany (pergunta das 14:06):** OK para este chat voltar a consultar e gravar no D1 pela aba da Cloudflare. Pendentes disso: aviso padrão à cliente da final 8476, os dois defeitos do bot (registro das 13:36) na tabela `falhas`, telefone/anúncio/avisos da portabilidade na planilha.
+- **Dados que mexi:** nenhum. **Ainda NÃO visto com cliente de verdade:** a assinatura das três trocas da final 7178 e o que o agente disse a ela no retorno das 14h.
+
 ## 28/12 14:15 — chat principal (conta 2): ROBÔ 18.05 PUBLICADO (OK da Stefany 14:12 "Ok") — a aba do C6 solta o filtro por nome depois da vigia do AVERBE JÁ (parte 3 da falha 5043). Próximo número do robô: 18.06
 
 - **Commit `fe7afed` no main** (`dinseguro-core.js` + `testes/teste_robo_1805.cjs`). Uma mudança só, em cima do 18.04 que estava no ar: um bloco À FRENTE do 16.24 (o 16.24 ficou letra por letra; o teste da 17.90 que confere isso continua passando). Na releitura de 4 min, sem vigia em andamento: busca fora de "Nr. Proposta" → volta o seletor (igual à rotina de documento 17.27) e sai; na batida seguinte, campo preenchido → limpa e clica em Pesquisar (os mesmos `cbxPesquisaPor`, `txtPesquisa` e `btnPesquisar` da 17.27 e da 4.24). Seletor em "Nr. Proposta" e campo vazio → segue o 16.24 de sempre. No máximo 3 trocas de seletor em 10 min; se não pegar, fica como era e o diário do robô anota 1 vez a cada 6 h. Chave: GM `v1805_off` = 1.
