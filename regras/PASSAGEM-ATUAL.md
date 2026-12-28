@@ -14,6 +14,17 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 
 
+## 28/12 14:50 — chat principal (conta 2): ESTEIRA DO C6 VOLTOU 14:27 (robô 18.05 na aba do C6) · 36 mudanças chegaram de uma vez · PASSAGEM DESTE CHAT para a conta 1 escrita (pedido da Stefany 14:28)
+
+- **Robô 18.05, visto de verdade:** a aba do Multicorban recarregou primeiro e a do C6 às **14:24** (9 min depois do push), as duas já na 18.05 (`pecas.ab.c6.v`). Às **14:27:48** a nuvem recebeu a esteira inteira: de 496 para 523 propostas (529 às 14:38), com 12 propostas novas que ela nunca tinha visto. **Ainda não visto:** a 18.05 no fim de uma vigia de AVERBE JÁ de verdade.
+- **O que a esteira cega escondia (36 mudanças, atividade do C6 entre 10:30 e 14:27):** 8 propostas em AG SALDO + ANUENCIA desde 10:31 (5 clientes: finais 3437, 6185, 9885, 9146 e 8004) · 13 REPROVADA · 5 AG SALDO · 4 em desbloqueio (3 propostas de 2 clientes, mais a final 6688) · 3 esperando selfie · 1 DOCUMENTOS PENDENTES (com selfie pendente) · 1 AJUSTAR DADOS BANCÁRIOS desde 11:01 · 1 EM AVERBACAO (final 1771). A nuvem começou a tratar na hora (B931 mandou o robô ler 3 reprovadas sem assinatura). As 8 réguas da anuência estavam no passo 0, com a próxima visita entre 14:40 e 14:47. **Não conferi o desfecho de cada uma: fica para quem assume** (lista com nome no repositório fechado).
+- **Final 4013:** as duas portabilidades que averbaram 13:22 foram recusadas pela Núclea às 14:04 (ECTC0225, registro do chat dos relatórios 14:26); as duas réguas encerraram como REPROVADA. O agente tinha dito ao cliente às 13:36 que as trocas seguiam em análise. Não li a conversa depois disso (conector do Zap no teto de uso às 14:36).
+- **Final 6304:** a falha 4979 foi consertada pelo engenheiro (B1152) → devolvi às 14:34 os contadores do radar de desbloqueio que eu tinha travado de manhã (2 voltaram a 1; 2 apagados, como eram).
+- **B1151 guardada como reserva** em `tools/deploy/reserva/b1151/` (gerador, 2 testes e `COMO-PUBLICAR.md`). Ensaio sobre o código de agora: os 10 trechos casam; testes 29·0 e 48·0. **Não publicada: sem o "sim" da Stefany.** A rodada das 16h da B1126 sai com o defeito das 11h.
+- **Passagem deste chat:** `regras/PASSAGEM-CHAT-PRINCIPAL-28-12.md` (aberta) e `dinseguro-docs/PASSAGEM-CHAT-PRINCIPAL-CLIENTES-28-12.md` (fechada). Na `PASSAGEM-SEMANAL-28-12.md` troquei a linha do chat principal (seção 5) e atualizei a pendência 2 (a esteira já voltou). Texto pronto entregue à Stefany no chat.
+- **Falhas deste chat ainda não vistas pelo engenheiro:** 4925, 5043 (partes 1 e 2; a parte 3 é a 18.05) e 5044.
+- **Lembrete deste chat que continua na conta 2:** hoje 16:06 (rodada das 16h dos avisos). Se a conta 2 estiver sem limite, quem assume confere.
+
 ## 28/12 14:41 — conta 1: primeiros passos da passagem semanal conferidos (só leitura; nada publicado, nada trocado)
 
 - **O Chrome do atendimento não está ligado à conta 1** (os dois que aparecem são outros). Sem ele: `AG_CONTA` segue 2, tabela `agp` e esteira do C6 não conferidas por este chat. O OK da Stefany para `AG_CONTA` = 1 foi pedido, sem resposta ainda.

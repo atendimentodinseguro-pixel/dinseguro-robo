@@ -1,0 +1,1 @@
+["T('só lê a conversa de quem ficou sem prova', M.S.lidas.length === 4 && !M.S.lidas.includes(CONV(1)), M.S.lidas);", "T('só lê a conversa de quem ficou sem prova', new Set(M.S.lidas).size === 4 && !M.S.lidas.includes(CONV(1)), M.S.lidas);   /* B1151: quem tem o Dia marcado e sem prova ganha mais uma leitura da mesma conversa (procura do Dia em dia anterior) */"]

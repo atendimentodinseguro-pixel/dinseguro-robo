@@ -171,14 +171,14 @@ O resto é do agente. Defeito vira `ENGENHEIRO: …`.
 ## 3. Pendências, em ordem
 
 1. **AG_CONTA = 1, tarefa das bases da conta 1 e tarefas agendadas** (seção 0).
-2. **Esteira do C6 depois do robô 18.05.** Conferir que a aba do C6 se recarregou e que a nuvem voltou a receber a esteira INTEIRA.
+2. **Esteira do C6 depois do robô 18.05.** **Conferido pelo chat principal: a aba do C6 se recarregou às 14:24, já na 18.05, e a nuvem voltou a receber a esteira INTEIRA às 14:27** (de 496 para 523 propostas; 529 às 14:38).
    - Falta ao engenheiro (falha 5043):
      - ler a esteira inteira DURANTE a vigia do AVERBE JÁ;
      - 1 ordem por nome (cliente com 2 propostas gera ordem em dobro);
      - o texto do B868.
-   - O que a esteira cega escondeu de 10:11 às ~14h (assinaturas, pedidos de documento, averbações do C6) precisa ser relido.
+   - O que a esteira cega escondeu de ~10:30 a 14:27 chegou de uma vez: **36 mudanças** (8 propostas esperando a anuência desde 10:31, 13 reprovadas, 4 esperando desbloqueio, 1 com documento pendente, 1 pedindo ajuste de dados bancários desde 11:01, o resto andamento normal). Falta conferir se a nuvem tratou cada uma: lista por final na `PASSAGEM-CHAT-PRINCIPAL-28-12.md` (seção 4, item 2) e com nome no repositório fechado.
 3. **Esperando o OK da Stefany:**
-   - **B1151:** conserto da conferência B1126, que deu 12 alarmes falsos na 1ª rodada. A rodada das 16h sai com o mesmo defeito sem ela.
+   - **B1151:** conserto da conferência B1126, que deu 12 alarmes falsos na 1ª rodada. A rodada das 16h sai com o mesmo defeito sem ela. Pronta em `tools/deploy/reserva/b1151/` (roteiro `COMO-PUBLICAR.md`; ainda casa no código de 28/12 14:35).
    - **B1096** (engenheiro, pronta).
    - **Volta ao D1** para o chat da auditoria (trava). Com isso saem: o aviso padrão à cliente final 8476 (sem banco hoje); os dois defeitos do bot na tabela `falhas`; telefone, anúncio e avisos da portabilidade na planilha.
    - Retorno à final 5301.
@@ -237,7 +237,7 @@ A Stefany decide o que passa. Não deixar a mesma tarefa ativa nas duas contas, 
 
 | Chat | Parte aberta (este repositório) | Parte fechada (`dinseguro-docs`) |
 |---|---|---|
-| Principal (trocas, régua da portabilidade, comissão da troca, conferências) | `regras/PASSAGEM-CHAT-PRINCIPAL-26-12.md` + entradas "chat principal" do diário até 28/12 14:15 | `PASSAGEM-CHAT-PRINCIPAL-CLIENTES-26-12.md` (atualizado até 28/12 13:45) |
+| Principal (trocas, régua da portabilidade, comissão da troca, conferências) | **`regras/PASSAGEM-CHAT-PRINCIPAL-28-12.md`** (a de 26/12 continua valendo para o método de publicar e os cuidados) + entradas "chat principal" do diário até 28/12 14:50 | **`PASSAGEM-CHAT-PRINCIPAL-CLIENTES-28-12.md`** (clientes em aberto; o histórico está no arquivo de 26-12) |
 | Auditoria (robô do Chrome e abas, defeitos com cliente real, lista da Stefany, telas de banco, planilha de acompanhamento) | `regras/PASSAGEM-CHAT-AUDITORIA-26-12.md` + entradas "chat da auditoria" até 28/12 14:25 | `PASSAGEM-CHAT-AUDITORIA-CLIENTES-26-12.md` e `AUDITORIA-CONTA-2-CLIENTES.md` |
 | Relatórios e disparo (quem assinou, bases, relatório de hora em hora) | entradas "chat dos relatórios" até 28/12 14:26 | `relatorios/` (remarketing, quem-assinou, regua-portabilidade, acompanhamento) |
 | Comissões | — | `comissoes/PASSAGEM-CHAT-COMISSOES-28-12.md` |
