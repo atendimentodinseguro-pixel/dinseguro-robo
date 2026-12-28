@@ -150,7 +150,7 @@
 | B505 | ⛔⛔ Sem busca de CPF pelo telefone para simular; vale o CPF dos históricos das duas plataformas e o do contato do Zap vindo da base de disparo (12/12) | 02, 04 |
 | B506 | ⛔⛔ Extrato com margem abaixo de R$ 25 = nada de empréstimo novo, mesmo que a consulta mostre margem; agente manda EXTRATO MARGEM mesmo sem CPF; sem margem → aumento de salário (12/12) | 11, 04 |
 | B507 | ⭐⭐ Texto padrão da oferta do aumento de salário (versão "direta"); valor e parcela = os do banco (12/12) | 04 |
-| B508 | ⛔⛔ Aumento de salário por enquanto só na Qualibank: invalidez e pensão abaixo de 45 anos ficam fora até a FACTA soltar as tabelas de aumento (12/12) | 04 |
+| B508 | ⛔⛔ Aumento de salário por enquanto só na Qualibank: invalidez e pensão abaixo de 45 anos ficam fora até a FACTA soltar as tabelas de aumento (12/12). ⚠️ SUBSTITUÍDA pela B520 e pela B1090: invalidez com 60 anos ou mais e pensão abaixo de 45 fazem pela FACTA | 04 |
 | B509 | ⭐⭐ Bônus do aumento para quem tem margem: no aceite da simulação, para quem recebeu e não fechou, e para quem pediu acima do máximo (12/12) | 04 |
 | B510 | ⛔⛔ LOAS não fazemos: desfecho de LOAS sem margem trava o telefone 30 dias; agente não pede CONSULTAR CPF nem promete retorno (13/12) | 03, 02 |
 | B511 | ⛔⛔ Troca que falhou no banco → avisa o cliente e oferece o aumento na hora se ele está esperando (escreveu nas últimas 3 h); sem aumento → agente avisa (13/12) | 13 |
