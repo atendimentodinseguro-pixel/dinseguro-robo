@@ -389,3 +389,16 @@ Chaves de desligar (nuvem): `ZEL_PAG=0`, `ZEL_D01CONF=0`, `ZEL_LINKNC=0`. Contad
 - O que não mudou: sem assinatura sai como "vence sozinha"; cancelada no banco sai; C6 sem assinatura e com a conta errada volta ao agente com o comando (B977); login de banco é dela e tela de banco é do engenheiro (B962). A marca do cliente (`c962_`) continua: o automático fica calado para ele e, se o banco cancelar, o agente é chamado para avisar.
 - A tarefa fica guardada (aberta) na tabela `pst`, só não é mostrada. Por isso `B999 = 0` traz tudo de volta como era. Contador `b999_fora` (1 por tarefa). Teste: `nuvem/teste_b999.mjs` (os testes da B962, B977 e B983 rodam com `B999 = 0`).
 - **Para quem mexe no código:** a decisão está em `prep962` (marca `p999`: 1 = fora da lista, 2 = dela por outra regra) e em `fora999`, usada no começo do laço de `separa952`. A lista refeita em `resp936` não passa pela `prep962`: é a `fora999` que segura lá.
+
+## [B1172] As duas contas do Claude: a que não começa perde a vez em 3 minutos (28/12/2026 16:25)
+
+Stefany, 28/12/2026 15:31: "alguma camada de segurança ali para, tipo assim, se ele já bater não for, já chama o outro… para a gente não correr risco de ter uma conta com saldo e ele parar por falta de saldo, que é o que aconteceu". Caso do dia: a conta 2 ficou sem limite às 14:54; a chamada era aceita, a sessão não começava, a troca só veio às 15:19 e 37 clientes ficaram para trás.
+
+1. A sessão do agente avisa que chegou no primeiro comando (`/ag/chegou`), antes de ler as regras.
+2. Passou de 3 minutos sem aviso, sem pedido de cliente e sem nota dela nas conversas: a chamada está perdida e os clientes voltam para a fila na hora, os que esperam há mais tempo na frente.
+3. Nenhuma sessão chegou depois dela na mesma conta: a conta está fora. Todas as chamadas abertas dessa conta voltam para a fila, e a outra conta assume no mesmo minuto. Cliente que estava com uma sessão que caiu no meio também volta (6 minutos sem sinal); o que ela já respondeu não volta.
+4. Vale para os dois lados. A conta escolhida no painel (`AG_CONTA`) é testada de hora em hora e volta a ser a primeira.
+5. As duas fora: os clientes ficam guardados na fila, a nuvem testa as duas com chamadas sem cliente e a Stefany recebe um aviso no WhatsApp depois de 5 minutos (das 7h às 22h, no máximo um por hora). Quando uma volta, ela recebe o aviso da volta.
+6. Sessão que chega atrasada não atende os clientes que já foram para outra: entra no modo espera.
+
+Não é preciso mais correr para trocar a conta quando o limite acaba. A troca no painel continua sendo a escolha de qual conta trabalha na frente. Desligar: `B1172 = 0` (volta a B997). Prazo: `B1172_MIN` (padrão 3). Onde olhar: tabela `agcham` no D1 e as linhas `B1172` no registro `fire`.

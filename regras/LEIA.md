@@ -28,4 +28,4 @@ Por isso, toda vez que a Stefany disser "salva isso", "anota", "regra nova", "nu
 
 ## PASSAGEM SEMANAL ENTRE AS CONTAS (Stefany 09/12/2026 21:03)
 
-As duas contas do Claude se revezam no projeto toda semana, por causa do limite de tokens. Quem entrega reescreve `regras/PASSAGEM-ATUAL.md` (sem dado de cliente), faz commit + push e dá à Stefany o texto de abertura do chat novo, com os clientes em aberto. Quem recebe lê esse arquivo inteiro antes de agir e, se for assumir o agente da nuvem, troca a variável `AG_CONTA` na Cloudflare (1 = Claude 1, 2 = conta 2).
+As duas contas do Claude se revezam no projeto toda semana, por causa do limite de tokens. Quem entrega reescreve `regras/PASSAGEM-ATUAL.md` (sem dado de cliente), faz commit + push e dá à Stefany o texto de abertura do chat novo, com os clientes em aberto. Quem recebe lê esse arquivo inteiro antes de agir e, se for assumir o agente da nuvem, troca a variável `AG_CONTA` na Cloudflare (1 = Claude 1, 2 = conta 2). Desde 28/12/2026, se o limite da conta escolhida acabar, a outra assume sozinha em 3 a 4 minutos (B1172, arquivo 10).
