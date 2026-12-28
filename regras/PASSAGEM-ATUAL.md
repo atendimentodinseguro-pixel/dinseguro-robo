@@ -26,7 +26,7 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 - **Chave `B1099 = 0`.** Contadores `b1099_fila` e `b1099_nao`. **Teste:** `nuvem/teste_b1099.mjs` 40 · 0; 15 defeitos plantados e 15 pegos; bateria igual antes e depois (12 falhas antigas). 3 trechos, 2996118 → 3001392 (commit be349fc).
 - **Ainda não visto com cliente de verdade:** começa 28/12 às 8h; conferência deste chat às 8h25.
 - **Aberto com a Stefany:** o texto termina em "É só responder SIM", mas a resposta dada no próprio WhatsApp Web não chega à nuvem (B696). Perguntado se a última linha pode levar o link do Zap oficial.
-- **Próximo número livre: B1105.** (da B1101 à B1104 são do engenheiro, falhas 4783 a 4786)
+- **Próximo número livre: B1106.** (da B1101 à B1105 são do engenheiro, falhas 4783 a 4787)
 
 ## 27/12 19:10 — chat dos relatórios (conta 2): B1090 (aumento de quem tem 72 ou 73 anos vai para a FACTA) PUBLICADA às 18:50 — OK da Stefany 18:37 — "ar igual ao enviado: true"
 
