@@ -1,0 +1,9 @@
+// gera a B1140 (card do funil no 284) e o texto corrigido da B1135 · uso: node tools/deploy/gera_b1140.mjs
+import fs from 'node:fs';
+const W = new URL('../../nuvem/worker.js', import.meta.url).pathname; let s = fs.readFileSync(W, 'utf8'); const H = [];
+const t = (v, n) => { const k = s.split(v).length - 1; if (k !== 1) throw new Error('trecho aparece ' + k + ' vez(es): ' + v.slice(0, 80)); s = s.replace(v, () => n); H.push([v, n]); };
+t(String.raw`e sem o tipo de bloqueio, em 4 clientes que têm contrato: é a tela lida antes de carregar, não o benefício. Agora`, String.raw`e sem o tipo de bloqueio, em 4 clientes que têm contrato. Causa não confirmada: o INSS também devolve tudo zerado quando o benefício está bloqueado (visto no retorno do C6 em 28/12, falha 4897), ou a tela foi lida antes de carregar. Nos dois casos o zero não é o saldo. Agora`);
+t(String.raw`'a tela veio com tudo zerado e sem o tipo de bloqueio (leitura antes de carregar): NÃO vale como saldo zero nem como desbloqueado'`, String.raw`'a tela veio com tudo zerado e sem o tipo de bloqueio: NÃO vale como saldo zero nem como desbloqueado. O INSS costuma zerar tudo quando o benefício está BLOQUEADO: conferir o bloqueio pelo extrato ou pelas observações do banco'`);
+t(String.raw`  if (/ANU[EÊ]NCIA/i.test(s)) return 'anu';`, String.raw`  if (String((((typeof ENV892 === 'undefined' ? null : ENV892) || {}).B1140) || '1') !== '0' && AINDA1137.test(s)) return 'envio';   /* B1140 (engenheiro 28/12, falha 4899, final 1878): '284 - ENVIAR PEDIDO DE ANUÊNCIA' é o banco ainda enviando o pedido; o card ia para 'Falta anuência', como se fosse tarefa do cliente. Mesma coluna que a B1126 já usa na conferência. B1140 = 0 desliga */
+  if (/ANU[EÊ]NCIA/i.test(s)) return 'anu';`);
+fs.writeFileSync(W, s); fs.writeFileSync(new URL('./publicar/b1140.json', import.meta.url).pathname, JSON.stringify(H)); console.log('trechos: ' + H.length + ' · tamanho ' + s.length);
