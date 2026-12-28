@@ -8,6 +8,14 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 ⚠️ **A 1ª linha deste arquivo decide qual conta faz o relatório da Régua da portabilidade** (tarefa agendada nas duas contas desde 26/12/2026). Ela precisa dizer sempre a troca certa, no formato `CONTA X → CONTA Y`: a conta da semana é a que vem depois da seta. Quem faz a passagem semanal atualiza essa linha.
 
+## 28/12 08:55 — chat dos relatórios (conta 2): B1120 (conserto): o SIM do link da B1099 não espera mais o bot do Zap
+
+- **Visto com cliente real:** as ofertas da B1099 saíram pelo WhatsApp Web de 08:01 a 08:10 (9 de 10; a 10ª, final 4300, está com conversa aberta no Zap: agente chamado, a nuvem olha de novo em 3 h). O 1º aceite chegou pelo link às **08:09** (final 4372). Corrige a nota das 08:47: houve aceite pelo Zap antes das 08:33.
+- **Defeito:** o link abre conversa NOVA no Zap; a espera do bot (B627, `primeiro627`) engoliu o "SIM" e o "vamos lá", e às 08:13 a `bot5Varre` pediu o CPF. Quem salvou foi o agente (PEDIDO AUMENTO); a FACTA foi digitada às 08:24, mas o link caiu na conversa antiga e o agente levou para a nova. Está sem assinar.
+- **Conserto B1120:** telefone com a oferta da B1099 aberta (`aum` st `oferta`, `v1099.st` `fila`, até 5 dias) não entra na espera: SIM digita e o link vai para a conversa nova; outra coisa chama o agente com o valor. Os demais clientes seguem iguais. Chave `B1120 = 0`; contador `b1120_link`.
+- **Teste:** `nuvem/teste_b1120.mjs` 13 · 0, entrando pela `trataMiolo` (sem o conserto, 6 erros); bateria só com falhas antigas. **Ainda não visto com cliente real.** Não resolve quem digita "Sim" dentro do WhatsApp Web (é a B1119, do chat da auditoria).
+- **Próximo número livre: B1121.**
+
 ## 28/12 08:47 — chat da auditoria (conta 2): dois pedidos da Stefany (08:21 e 08:24) · RESERVA dos números B1118 e B1119 (aguardando o OK dela) · 1 etiqueta tirada à mão
 
 - **Etiqueta errada na oferta (Stefany 28/12/2026 08:24, com foto de uma conversa do Zap: "O cliente recebeu proposta só de troca e aumento e marcou com tag de margem, né? Tem que usar as tags corretamente."):** conferido no código e na conversa. `f2SimEnvia` põe a **01 A - INSS com margem** em TODA oferta enviada, mesmo quando não há empréstimo novo (valor R$ 0,00 e só itens de troca, renovação ou aumento — o mesmo caso que a B1008 trata na nota). A etiqueta de produto certa (08 A / 09 A) só entra depois, pela volta de 10 minutos da B780 (`etqProd780`), e a 01 A fica. Para "aumento com oferta" não existe etiqueta (a 05 A é "link enviado"). No D1 (`f2`), cerca de 290 pedidos dos últimos 7 dias têm oferta sem empréstimo novo. Feito à mão, 1 contato (o da foto): tirei a 01 A; ficou a 08 A que a B780 já tinha posto.
