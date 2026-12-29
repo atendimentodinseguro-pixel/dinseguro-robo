@@ -369,3 +369,11 @@
 - Com o extrato na mão, corrigir na proposta o banco, a agência e a conta que estão nele.
 - Antes de pedir, ler a conversa: cliente que desistiu ou pediu cancelamento → não pedir, avisar a Stefany.
 - A nuvem ainda não faz esse pedido sozinha (28/12): é do agente.
+
+## Daycoval: a resposta do portal chega ao agente e a conferência sai na hora [B1185] (visto ao vivo 28/12/2026; OK da Stefany 28/12 23:02)
+
+- **Tabela que o portal não oferece vale como recusa.** Quando o robô volta com "A tabela INSS 1 DIG AOL ESP 32/92 não aparece na lista do portal", o Daycoval não faz aquele cliente. Não peça ROBO de novo e não tente o Quero Mais. Sobrou banco da régua que ainda não recusou → siga nele, com o valor e a parcela que ele aceitou. Não sobrou → dê o retorno honesto na hora (regra da Stefany 07/12: "identificou que o banco não faz, passa para o outro").
+- **Outro erro de tela** (campo, conta, janela) → o chamado agora traz o que o portal respondeu. A Stefany é avisada, como antes.
+- **"Tem proposta deste cliente no Daycoval?"** → escreva `PEDIDO À NUVEM: ROBO: conferir no Daycoval a situação das propostas do CPF <cpf>`. A nuvem responde na hora com a nota `DAYCOVAL CONFERIDO`: número, valor e situação de cada proposta dos últimos 90 dias, ou que não há nenhuma. "Pendente Formalização" = ainda não assinou. "Formalização Concluída" = assinada.
+- A resposta usa a lista que o robô lê no portal de 10 em 10 minutos. Se a lista está parada há mais de 3 horas, o pedido segue pelo caminho antigo.
+- `B1185 = 0` desliga. Contadores `b1185_tabela` e `b1185_confere`.
