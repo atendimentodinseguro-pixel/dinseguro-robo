@@ -442,6 +442,7 @@ Não contam: proposta cancelada por desistência, perna da portabilidade e recus
 - **O que estava errado:** a segunda frase não tem a palavra "anuência" e a nuvem não a conhecia. Antes, o passo a passo saía cedo, no 284, e o cliente abria o Meu INSS e não achava nada. Em 28/12 a B1137 parou esse envio adiantado e ninguém mais avisava: 4 clientes ficaram esperando sem saber (um deles ouviu do agente que era só aguardar a data do banco antigo).
 - **Na nuvem:** a frase "incluída com sucesso" virou a fase da anuência. Sai a mensagem padrão da troca com o vídeo (Zap com a janela aberta, senão WhatsApp Web), a cobrança diária segue até ele confirmar e o card vai para "Falta anuência". Mensagem de anuência mandada antes de o pedido existir não conta como já mandada. `B1179 = 0` desliga.
 - **Nota do agente segura:** com `⛔ NUVEM: não mandar … até a ligação` na nota mais nova (até 36 h), nada sai. Depois da ligação, escreva uma nota nova sem essa ordem e a mensagem sai na volta seguinte.
+- **Um vídeo só por cliente [B1186]** (OK da Stefany 28/12 23:02): quem tem mais de uma troca na fase da confirmação recebe a mensagem e o vídeo uma vez, e não um por proposta. Troca e empréstimo novo têm textos diferentes e continuam saindo os dois.
 
 ## Troca presa na digitação: a nuvem solta e chama o agente [B1180] (plantão do engenheiro 28/12/2026; OK da Stefany 28/12 19:16)
 
