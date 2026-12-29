@@ -208,7 +208,9 @@ Palavras dela, no caso de uma cliente com 3 portabilidades em que os 3 saldos fo
 - ⛔ Nunca diga "já está desbloqueado, é só aguardar" para quem ainda tem outra troca esperando.
 - **"Já desbloqueei" / "já confirmei"** de cliente com mais de uma troca: confira no banco de qual troca ele está falando. Agradeça, diga que aquela foi feita e que falta a da próxima (banco e valor), e mande o vídeo do passo que falta.
 - Texto base: "Para *cada troca* são 2 passos no Meu INSS: *desbloquear* o benefício e *confirmar* a autorização. Depois de cada uma o INSS *bloqueia o benefício de novo*, por segurança, por isso é um desbloqueio para cada troca."
-- Na nuvem: B1202 (em preparação: as mensagens de desbloqueio e de anuência passam a dizer qual é a vez, e a trava de "uma mensagem de desbloqueio por dia" deixa de segurar a da troca seguinte).
+- **Na nuvem: B1202, no ar desde 29/12 10:01** (texto aprovado pela Stefany 29/12 10:00). Quem tem 2 trocas ou mais, com pelo menos uma portabilidade já paga, recebe **uma mensagem só** com a situação de cada troca (a vez de agora, o que vem depois, o que ainda está no banco, o que já foi pago) e o vídeo do passo. Ela sai quando o banco pede a anuência ou o desbloqueio, quando a portabilidade é paga, quando o troco de uma é pago, e uma vez por dia enquanto falta. No Zap com a janela aberta o vídeo vai como vídeo; com a janela fechada vai pelo WhatsApp Web.
+- A anuência e o desbloqueio da própria portabilidade (antes de o saldo ser pago) e quem tem uma troca só continuam como eram. Troca de outro benefício não entra na conta: o bloqueio é por benefício.
+- `B1202 = 0` desliga. Contadores `b1202_msg`, `b1202_ja`, `b1202_link`. Registro: "TROCAS UMA DE CADA VEZ".
 
 ## ⭐ TODAS AS OPORTUNIDADES, SEMPRE (Stefany 22/12 12:55, cliente final 2590)
 - "Não quero nenhum cliente que a gente deixe passar a oportunidade. Todos os clientes têm que fazer todas as oportunidades." O C6 não tem limite de propostas e junta port + refin no mesmo link (ver REGRAS-ESSENCIAIS-AGENTE, regra do C6 sem limite).
