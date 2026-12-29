@@ -282,10 +282,15 @@ Chaves de desligar (nuvem): `ZEL_PAG=0`, `ZEL_D01CONF=0`, `ZEL_LINKNC=0`. Contad
 - ⭐ **B1250 (Stefany 29/12 16:41): O LEMBRETE EM DIA, UM POR CLIENTE, COM A PROPOSTA E O VALOR CERTOS.** A rotina lia as propostas da mais antiga para a mais nova e parava no limite de cada volta: em 29/12 estava 6 dias atrasada. E pulava justamente a digitação mais nova, porque a marca de duplicada do New Corban vai nela.
   - **Qual proposta:** a digitação mais nova de cada produto (na troca, de cada contrato). A anterior não é mais lembrada. Do que foi digitado junto (até 12 h da mais nova) vai o link de maior valor. Aumento digitado depois não cala o lembrete do empréstimo.
   - **O valor é o que o cliente recebe:** na troca, o troco, e não o saldo da portabilidade; no link que assina tudo junto (Quali e C6), a soma, com o aumento dentro. Na FACTA vai o link da portabilidade, nunca o do refin.
-  - **Ordem:** primeiro quem ainda não recebeu nenhum; dentro disso, o maior valor. Até 10 mensagens por volta de 30 min e no máximo 60 por dia pelo WhatsApp Web (`NASS_WA_DIA`); pelo Zap, com a janela aberta, não conta.
+  - **Ordem:** primeiro quem perde a proposta nas próximas 2 madrugadas (sem assinatura, a FACTA cancela no 7º dia e o C6 no 10º); depois quem ainda não recebeu nenhum; dentro disso, o maior valor. Até 10 mensagens por volta de 30 min e no máximo 60 por dia pelo WhatsApp Web (`NASS_WA_DIA`); pelo Zap, com a janela aberta, não conta.
   - **Não vai mais** a quem o C6 já mostra assinado, cancelado ou esperando documento, nem a quem o agente encerrou por recusa ou adiamento depois da proposta. As travas da B708, o máximo de 3 por proposta, o horário e os textos continuam iguais.
   - **Se o cliente disser que o valor do lembrete mudou:** até 29/12 alguns lembretes diziam o saldo do contrato ou só um pedaço da oferta. Vale o valor da proposta no New Corban; explique com calma e mande o link certo.
-  - `B1250 = 0` volta ao de antes. **Falta ver com cliente de verdade.**
+  - `B1250 = 0` volta ao de antes. Visto com cliente em 29/12 às 17:08 (6 mensagens, valor e link conferidos um a um).
+- ⭐ **B1266 (Stefany 29/12 17:21): A NUVEM LÊ A ÚLTIMA CONVERSA DO CLIENTE, MESMO DEPOIS DE FECHADA.** O Zap devolve à nuvem a conversa mais ANTIGA do telefone quando não há nenhuma aberta. Por isso a nota do agente na conversa mais nova não era vista, e 2 dos 22 lembretes de 29/12 saíram contra a nota.
+  - **A nota do agente vale mesmo com a conversa fechada.** Para segurar o lembrete e os toques, escreva na nota: `⛔ NUVEM: não mandar link da <nº da proposta>` (ou `não mandar toque da <nº>`). Sem o número, vale para todas as propostas do cliente. Mandou o link você mesmo depois da nota → os lembretes voltam.
+  - O pedido de SAIR escrito na conversa mais nova também vale.
+  - O lembrete espera 12 h depois da última mensagem do cliente e 20 h depois da nossa, também quando a conversa já fechou.
+  - `B1266 = 0` volta ao de antes.
 - Quem faz é a nuvem, não o agente. Chaves: NASS (tudo), NASS_ET (só a etiqueta).
 
 ## Mais de 2 fotos do documento — B711 (Stefany 19/12 16:16 "resolva definitivamente")
