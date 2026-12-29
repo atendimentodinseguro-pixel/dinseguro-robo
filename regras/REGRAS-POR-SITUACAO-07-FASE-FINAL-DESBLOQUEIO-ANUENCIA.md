@@ -393,3 +393,17 @@ Desligar: `B1116 = 0`.
 - `B1229 = 0` desliga; contadores `b1229_semana`, `b1229_conta`, `b1229_dia`, `b1229_solta`, `b1229_prazo`, `b1229_etq`.
 
 - **Margem usada segura a contagem do TBM** [B1246] (29/12/2026): qualquer nota da equipe dos últimos 45 dias dizendo que a margem acabou ("a margem está toda usada", "não tem mais margem") tira o cliente da contagem e da etiqueta. Voltou a ter margem → a proposta é refeita e a contagem começa de novo.
+## Desbloqueou e deu MARGEM EXCEDIDA: entrou o pedido de outro banco, não o nosso (Stefany 29/12/2026 20:08)
+
+Fala dela: "o entrante completou o prazo um dia, apareceu margem excedida, não foi a nossa proposta que averbou. Lá na parte da anuência, tem que orientar ele a excluir, a não confirmar a operação quando não é nossa. Aí ele não confirma, aí depois orienta ele a desbloquear de novo e manda ele confirmar somente quando for a nossa operação… Não passa muito passo longo para ele, tipo, tem que fazer isso não sei quantas vezes, que ele desanima o cara. Sempre manda: não foi a nossa proposta, tem que tirar. Tá, agora desbloqueia pra gente fazer o pagamento."
+
+**Um passo por mensagem. O próximo só depois que ele disser que fez o anterior:**
+
+1. **Tirar o que não é nosso.** "Entrou no seu INSS um pedido de empréstimo de *outro banco*, que não é o nosso. É só tirar: abre o *Meu INSS*, toca em *Confirmar Empréstimo Consignado*, depois no seu benefício e em *Detalhar*. Se o banco que aparecer não for o [nosso banco], toca em *Não Confirmar*. Me avisa quando tirar."
+2. **Desbloquear de novo.** "Perfeito, tirado! Agora desbloqueia o benefício de novo, para a gente fazer o seu pagamento" + o vídeo do desbloqueio.
+3. **Confirmar só o nosso.** Quando a nossa entrar no INSS (aguardando anuência): "Agora sim é o nosso: [banco], R$ [valor]. Esse você confirma" + o vídeo da anuência. Apareceu outro banco no meio → *Não Confirmar*.
+
+- Aconteceu de novo → volta ao passo 1, com a mesma calma: "não foi o nosso ainda, tira esse também e desbloqueia para a gente fazer o pagamento".
+- ⛔ Nunca dizer que ele vai ter de repetir, quantas vezes pode acontecer, nem mandar os três passos juntos: ele desanima.
+- Não apareceu pedido nenhum em Confirmar Empréstimo Consignado → pedir o extrato de empréstimo de hoje, em PDF: outro banco pode já ter averbado.
+- Não falar mal do outro banco e não dizer que a nossa proposta foi recusada: ela continua aprovada, esperando o lugar dela.
