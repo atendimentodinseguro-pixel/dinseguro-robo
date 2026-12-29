@@ -420,3 +420,7 @@ Ela perguntou se a contagem tinha "algum furo ainda" para o cliente que completa
 - Não prometer ao cliente que o dinheiro cai em 31/12.
 - Quem completa em 01, 02 ou 03/01 continua em 04/01. Em 31/12 não sai mensagem da contagem para quem completa depois.
 - Troca a linha "31/12 não conta como dia de banco" da contagem só para a data de quem completa nesse dia. Desligar: `B1286 = 0`.
+
+## Quem pediu cancelamento recebe a contagem dos 90 dias também pelo WhatsApp Web [B1291]
+
+Regra da Stefany de 28/12/2026 08:14: "quem pediu cancelamento pode seguir recebendo normal. Porque às vezes a pessoa muda de ideia". Pelo Zap já era assim; na fila do WhatsApp Web a trava do cancelamento (B962) segurava a contagem e o "chegou o dia" até vencerem. Agora as duas mensagens passam. Cobrança de assinatura, de anuência, de desbloqueio dos dias seguintes e follow-up continuam sem sair para ele. Desligar: `B1291 = 0`.

@@ -1,0 +1,10 @@
+[
+ [
+  "async function wa962(env, W) {",
+  "/* B1291 (auditoria 29/12/2026; regra da Stefany de 28/12 08:14: \"quem pediu cancelamento pode seguir recebendo normal. Porque às vezes a pessoa muda de ideia\"): esta trava segurava também a contagem dos 90 dias e o \"chegou o dia\" de quem tem cancelamento aberto; a mensagem ficava 12 h parada na fila e se perdia (final 3017, 29/12: R$ 24 mil, dia 04/01). Agora as duas passam; o resto do automático segue retido. B1291 = 0 volta ao de antes; contador b1291_passa */\nconst passa1291 = (env, x) => String((env && env.B1291) || '1') !== '0' && (/^(PRE90|D91X)_/.test(String((x && x.h) || '')) || (/^DESBWA_/.test(String((x && x.h) || '')) && /Chegou o dia!/.test(String((x && x.texto) || ''))));\nasync function wa962(env, W) {"
+ ],
+ [
+  "const C = W.filter(x => x && !/^(AGWA_|AVN_)/.test(String(x.h)) && so2(x.fone).length >= 8);",
+  "const C = W.filter(x => x && !/^(AGWA_|AVN_)/.test(String(x.h)) && !passa1291(env, x) && so2(x.fone).length >= 8);"
+ ]
+]

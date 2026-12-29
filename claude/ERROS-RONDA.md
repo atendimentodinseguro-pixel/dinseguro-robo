@@ -1229,3 +1229,5 @@
   - Próximo número livre: **B1293**; robô 18.14.
 
 - **29/12 20:55 — B1288 PUBLICADA (auditoria; acerto da B1282, ordem da Stefany 29/12 19:32 e 20:55): A NUVEM SÓ ANEXA SOZINHA SE O BANCO AINDA PEDE E SE NINGUÉM OLHOU A FOTO.** Primeiro caso real da B1282, às 20:06: a cliente tinha mandado o print de um SMS às 17:51, o agente olhou e não era documento, e a nuvem mandou anexar o print; o banco já tinha o documento e o robô não trocou nada. Agora a última linha do banco na `lt` tem de estar pedindo o documento, nota do agente ou do engenheiro depois do primeiro arquivo segura, e o último arquivo tem de ter chegado de 3 a 30 minutos antes. teste_b1288 15·0. `B1288 = 0` volta ao de antes; contador `b1288_segura`.
+
+- **29/12 20:56 — B1291 PUBLICADA (auditoria; OK da Stefany 29/12 20:55): A CONTAGEM DOS 90 DIAS SAI PELO WHATSAPP WEB TAMBÉM PARA QUEM PEDIU CANCELAMENTO.** `wa962` segurava `PRE90_` e o "chegou o dia" (`DESBWA_` com esse texto) de quem tem `c962_` aberto; a mensagem vencia em 12 h na fila (final 3017, 29/12 09:01). `passa1291` deixa as duas passarem. teste_b1291 6·0. `B1291 = 0` desliga.
