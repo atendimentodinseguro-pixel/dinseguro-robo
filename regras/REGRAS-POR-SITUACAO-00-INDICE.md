@@ -635,3 +635,4 @@
 - **29/12/2026 — SOBROU MARGEM = 01 J SEMPRE [B1201]**, já na aprovação do banco; a margem se confere no FullConsig e no Multicorban → arquivo 08, última seção.
 - **29/12/2026 10:26 — OFERTA SEMPRE COMPLETA, COM O AUMENTO [B1216]** (trocas + aumento; empréstimo novo + aumento de bônus; o código da nuvem espera o OK dela) → arquivo 04, penúltima e última seções.
 - **29/12/2026 10:48 — SEM LIGAÇÃO em aumento, troca e empréstimo novo abaixo de R$ 5 mil [B1219]**, tudo pelo chat; e liberação do CLT no C6 e login da Presença não viram mais tarefa → RESPOSTA-RAPIDA e arquivo 04.
+- **29/12/2026 10:57 — TBM COM MARGEM: TENTAR O DESBLOQUEIO AGORA** (procedimento normal com o vídeo); o 135 só se o INSS não deixar, para saber o dia que completa 60 dias da alteração → arquivo 07. Responde a pergunta que estava aberta desde 28/12.
