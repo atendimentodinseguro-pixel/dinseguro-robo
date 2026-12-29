@@ -10,5 +10,5 @@ T('margem excedida continua barrando', /^banco: /.test(M.nassAssDesc731('HW - MA
 det = { data: { bank_reference: { bank_status_description: 'AJUSTAR REFIN' } } }; T('lê o detalhe da proposta', /ASSINADA/.test(await M.nassBancoAss731({}, '1')));
 T('NASS_BANCO_ASS = 0 desliga', (await M.nassBancoAss731({ NASS_BANCO_ASS: '0' }, '1')) === '');
 det = null; T('leitura falhou → não barra', (await M.nassBancoAss731({}, '1')) === '');
-T('gancho no radar (antes de pôr a 01 E e de mandar)', /let b708 = nassBarra708\(x, P708, c708\); if \(!b708 && F50\) b708 = await barra1250\(env, x, f9, c708\); if \(!b708\) \{ nD\+\+; b708 = await nassBancoAss731\(env, id\); \}/.test(src) && src.indexOf('nassBancoAss731(env, id)') < src.indexOf("labels_to_add: [NASS_ET]"));
+T('gancho no radar (antes de pôr a 01 E e de mandar)', /let b708 = nassBarra708\(x, P708, c708\); if \(!b708 && F50\) b708 = await barra1250\(env, x, f9, c708\); if \(!b708\) \{ nD\+\+; b708 = await nassBancoAss731\(env, id(, !!E69)?\); \}/.test(src) && src.indexOf('b708 = await nassBancoAss731(env, id') < src.indexOf("labels_to_add: [NASS_ET]"));
 console.log(`B731: ${ok} ok, ${er} erro(s)`); process.exit(er ? 1 : 0);
