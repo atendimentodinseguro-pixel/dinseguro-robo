@@ -651,3 +651,4 @@
 - **29/12/2026 — TROCA SIMULADA SEM OFERTA NÃO É NEGÓCIO EM ANDAMENTO [B1207].** "sem_previa" (nenhum contrato teve oferta) não segura mais o retorno de sem margem.
 - **29/12/2026 — DOCUMENTO QUE O ROBÔ JÁ ANEXOU SAI DA FILA [B1206].** Vale também a hora em que o robô anexou, e não só a do pedido: a proposta não fica 48 h na fila chamando o agente a cada foto.
 - **29/12/2026 — "ATÉ AMANHÃ" NÃO É "VOU ASSINAR DEPOIS" [B1205].** "Até amanhã" sozinho deixou de contar como adiamento da assinatura, e depois do "me diz um horário" só vale fala com hora ou de adiar.
+- **29/12/2026 — "O OUTRO LINK PODE DESCONSIDERAR" SÓ QUANDO É DO MESMO PRODUTO [B1212].** No aviso de aprovado, a frase não sai mais quando o outro link é de outro produto (aumento, troca, renovação).

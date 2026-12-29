@@ -895,3 +895,5 @@
 - **29/12 12:01 — B1206 PUBLICADA (auditoria; OK da Stefany 29/12 11:48): DOCUMENTO QUE O ROBÔ JÁ ANEXOU SAI DA FILA.** Vale também a hora em que o robô anexou, e não só a do pedido: a proposta não fica 48 h na fila chamando o agente a cada foto. teste_b1206 8·0. Falhas 5310, 5333 e 5334. **Falta ver com cliente de verdade.** `B1206 = 0` desliga.
 
 - **29/12 12:02 — B1205 PUBLICADA (auditoria; OK da Stefany 29/12 11:48): "ATÉ AMANHÃ" NÃO É "VOU ASSINAR DEPOIS".** "Até amanhã" sozinho deixou de contar como adiamento da assinatura, e depois do "me diz um horário" só vale fala com hora ou de adiar. teste_b1205 12·0. Falha 5345. **Falta ver com cliente de verdade.** `B1205 = 0` desliga.
+
+- **29/12 12:03 — B1212 PUBLICADA (auditoria; OK da Stefany 29/12 11:48): "O OUTRO LINK PODE DESCONSIDERAR" SÓ QUANDO É DO MESMO PRODUTO.** No aviso de aprovado, a frase não sai mais quando o outro link é de outro produto (aumento, troca, renovação). teste_b1212 6·0. **Falta ver com cliente de verdade.** `B1212 = 0` desliga.

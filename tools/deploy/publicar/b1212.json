@@ -1,0 +1,10 @@
+[
+ [
+  "outra = ((r && r.data) || []).some(x => x.id !== p.id && x.stage === 'awaiting_formalization' && !outroBen1071(env, be, x) &&",
+  "outra = ((r && r.data) || []).some(x => x.id !== p.id && x.stage === 'awaiting_formalization' && !outroBen1071(env, be, x) && !outroProd1212(env, p, x) &&"
+ ],
+ [
+  "const outroBen1071 =",
+  "/* B1212 (recado do agente 29/12 09:53, final 5757): a cliente aceitou duas partes, o empréstimo novo e o aumento. O novo foi aprovado e o aviso disse \"O outro link que te mandei pode desconsiderar\", e o outro link era o do aumento, ainda valendo. A frase só sai quando o outro link é do MESMO produto (dois empréstimos novos, dois aumentos). B1212 = 0 desliga; contador b1212_outro */\nfunction outroProd1212(env, p, x) { try { if (String((env && env.B1212) || '1') === '0') return false; const a = cadProd854(p), b = cadProd854(x); if (!a || !b || a === b) return false; cntMais(env, 'b1212_outro').catch(() => {}); return true; } catch (e) { return false; } }\nconst outroBen1071 ="
+ ]
+]
