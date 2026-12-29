@@ -430,3 +430,12 @@ Desligar: `B1175 = 0`.
 - **Tabela que não aparece:** o erro diz os códigos que a janela mostrou.
 - Manda à nuvem todas as propostas lidas no portal, com o valor (B1185).
 - `v1806_off = 1` desliga. ⛔ Continua valendo: no portal do Daycoval, só pelos menus, sem F5. Caiu no login → 1 clique em ENTRAR.
+
+## Robô 18.07: ajusta a tabela do refin no C6 quando o saldo volta (visto ao vivo 29/12/2026; OK da Stefany 29/12 10:13)
+
+- **Quando:** a nuvem (B1200) vê na esteira PEN · AJUSTAR TABELA de uma troca assinada, com o saldo que voltou no dia, e manda a ordem `mg_<refin>_t1`. O robô faz na aba do C6, numa moldura escondida, em 1 a 2 minutos.
+- **O que faz:** abre a atividade → Atualizar Lista de Contratos → Valor Solicitado = saldo que voltou + troco assinado → Calcular → marca a tabela de maior comissão entre as que o banco aceitou e que podem ir com a tabela da portabilidade → confere troco, parcela, prazo, conta e portabilidade → Gravar → espera a ANALISE CREDITO acabar. Não pede assinatura nova.
+- **Quando não grava:** troco menor que o assinado, nenhuma tabela, taxa de entrada abaixo de 1,35%, duas portabilidades no mesmo refin, qualquer campo que mudou sozinho, depois das 15h50. Sai pelo Voltar e devolve o motivo. Nunca clica em Cancelar.
+- Proposta em uso por outra pessoa: espera a hora que o C6 mostra e tenta de novo. Erro de tela: 3 tentativas, de 4 em 4 minutos.
+- `dinsMgEstado()` na aba do C6 mostra a fila. `v1807_off = 1` desliga só esta parte; `v1796_off = 1` desliga também o ajuste da parcela.
+- Primeiro caso gravado com este código: 29/12 10:07, final 7789, rodado à mão com o OK da Stefany (aceito pelo banco em 2 minutos).
