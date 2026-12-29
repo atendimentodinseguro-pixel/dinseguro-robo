@@ -946,3 +946,6 @@
   - 1º caso (final 8591): o pedido do extrato saiu 13:45:26 pelo WhatsApp Web; os 30 minutos vencem 14:15.
   - Próximo número livre: **B1236**; robô 18.13.
 - **29/12 14:00 — chat "relatórios e documentos" (conta 1), CORREÇÃO da nota das 13:10 (final 0568):** o pedido saiu, com quase 1 h de atraso. O `wa949:` mostra pedido às 13:48 e saída às 13:50; o desbloqueio automático (`DESBWA_`) entrou na fila às 13:35 e consta como saído. Ficam dois pontos: a demora do pedido em conversa reaberta por outro chat, e a conversa não recebeu a nota `SAIU` (fechada às 12:53, 40 s depois de reaberta).
+
+- **29/12 14:00 — B1235 PUBLICADA (chat principal; OK da Stefany 29/12 13:59): CONSERTO DA B1234, DUAS VOLTAS DA NUVEM NÃO MEXEM NO MESMO CLIENTE.** "publicado: 9 trecho(s) · tamanho 3468821 → 3470343 · ar igual ao enviado: true · configurações iguais: true". `teste_b1234` 102·0; vizinhos b1176, b1177, b1184, b1187, b1188, b1191 e b1215 sem erro. `B1234 = 0` desliga as duas.
+
