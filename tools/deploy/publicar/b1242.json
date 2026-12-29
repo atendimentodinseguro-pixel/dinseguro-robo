@@ -1,0 +1,10 @@
+[
+ [
+  "return /\\bdeu certo\\b|\\bassinatura (ja )?(entrou|",
+  "if (String((env && env.B1242) || '1') !== '0' && /\\bassinatura (d[oae]s? |que )[^.!?\\n]{0,60}?\\bja (entrou|consta|chegou|foi (feita|concluida|confirmada|registrada|recebida)|esta (feita|concluida|confirmada|registrada))\\b/.test(n.replace(/(\\d)[.,](?=\\d)/g, '$1'))) return true;   /* B1242 (plantão 29/12, falha 5544, final 1095): \"a sua assinatura do aumento, de *R$ 2.415,05*, já entrou no banco. Não precisa abrir link nem assinar de novo\" foi acusada de mandar não abrir o link; a frase só era reconhecida com \"assinatura\" colada em \"entrou\". Com negação continua acusando. B1242 = 0 desliga */ return /\\bdeu certo\\b|\\bassinatura (ja )?(entrou|"
+ ],
+ [
+  "b880Fez(env, n)) && !/\\bnao (assinou|concluiu|confirmou)\\b/.test(n) ? n.replace(",
+  "b880Fez(env, n)) && !/\\bnao (assinou|concluiu|confirmou)\\b/.test(n) ? (String((env && env.B1242) || '1') !== '0' ? n.replace(/\\bnao precisa (abrir|clicar)( n?o| nesse| esse| este| neste)? link nem assinar (de novo|novamente|outra vez)\\b/g, ' ') : n).replace("
+ ]
+]
