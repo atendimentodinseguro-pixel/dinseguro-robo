@@ -15,6 +15,13 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 
 
+## 29/12 10:15 — chat "relatórios e documentos" (conta 1): 01 A só para empréstimo novo — instrução do agente trocada, limpeza feita, e a nuvem ainda recoloca
+
+- **Pedido (Stefany 29/12 09:41, com foto: "Tag 01A para cliente que só tem aumento"; 09:53: "Pode só a 3 e 4").**
+- **Agente:** link reenviado leva a etiqueta do PRODUTO (novo 01 A · aumento 05 A · troca 08 P · renovação 09 P). Trocado em `nuvem/agente-zap-so-conectores.md` e no arquivo 09 (B1118). Ainda não visto com cliente de verdade.
+- **Limpeza no Zap:** 209 contatos tinham 01 A junto com 05 A ou 05 D. Saiu a 01 A de 168 (sem margem na consulta da nuvem e sem empréstimo novo em aberto no New Corban). Ficaram 41, que têm margem ou proposta de empréstimo novo.
+- **Defeito aberto (nuvem, precisa do OK da Stefany):** a B667 (`padVarre`) põe a 01 A de volta quando o card está em Simulação/Link enviado e o contato não tem etiqueta de `PAD_ETAPA`; a 05 A, 05 D, 08 A/P/D e 09 A/P/D não contam como etapa. Visto em 29/12: tirada 09:42, robô recolocou 09:45 (final 2006, só aumento, margem R$ 0,00). A `naoA1118` só segura quem recebeu a oferta pela nuvem nos últimos 8 dias. Mesmo buraco no link da troca fora da oferta (final 7178, 28/12).
+
 ## 29/12 09:30 — chat "relatórios e documentos" (conta 1): relatório de assinados agora traz os PAGOS · assinatura do C6 que passava batida
 
 - **Regra (Stefany 29/12 09:07):** todo relatório de assinados sai completo: o dia, o acumulado, aproveitamento por produto, origem (anúncio x disparo) e também os **pagos do dia**, com a comissão do que já foi pago. Entram os pagos de quem assinou antes do período. A comissão é calculada pela tabela do TechApi: o New Corban não informa a recebida.
