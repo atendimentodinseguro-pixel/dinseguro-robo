@@ -15,6 +15,11 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 
 
+## 29/12 11:15 — chat "relatórios e documentos" (conta 1): racional do bloqueio por TBM
+
+- **Regra (Stefany 29/12 10:53):** assinada com bloqueio por TBM usa no racional a mesma escada do entrante; 60 dias desde a entrada do bloqueio, ou a data que o cliente disser. Detalhe no repositório fechado, `relatorios/RACIONAL-RELATORIO-QUEM-ASSINOU.md`.
+- **Aberto com ela:** TBM com margem confirmada: tentar o desbloqueio no aplicativo ou só o 135? O agente já perguntou em três conversas (28 e 29/12) e segue sem resposta.
+
 ## 29/12 10:25 — chat "relatórios e documentos" (conta 1): nascimento, conta e CEP não se pedem a cliente já consultado · troca de 72+ passada ao engenheiro
 
 - **Regra (Stefany 29/12 09:39 e 10:18):** cliente que a nuvem já consultou não responde data de nascimento, conta nem CEP. Está no ESSENCIAIS.
