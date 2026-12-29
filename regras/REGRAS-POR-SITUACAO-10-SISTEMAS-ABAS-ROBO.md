@@ -444,7 +444,21 @@ Desligar: `B1175 = 0`.
 ## Robô 18.08: a esteira do C6 continua sendo lida durante a vigia do AVERBE JÁ (OK da Stefany 29/12/2026 11:40)
 
 - **O que acontecia:** com um cliente na vigia do AVERBE JÁ (até 180 conferências, 1 por minuto), a aba do C6 parava de reler a esteira inteira. A nuvem não via saldo que voltou, assinatura, documento nem cancelamento. Visto em 28/12 (10:11 a 12:17, o saldo de uma cliente chegou 11:35 e só apareceu 12:17) e em 29/12 (09:34 a 10:06 e 10:26 a 11:41).
-- **Agora:** a cada 10 minutos a vigia espera a esteira inteira ser relida (perto de 3 minutos; no máximo 6) e continua de onde estava. Nenhuma conferência do AVERBE JÁ é cortada no meio.
+- **O que ela faz:** a cada 10 minutos a vigia espera a esteira inteira ser relida e continua de onde estava. ⚠️ Medido ao vivo no mesmo dia (12:02 a 12:16): com a aba atrás a leitura pela tela leva perto de 14 minutos, não 3, e a vigia fica parada nesse tempo. Por isso a 18.11: esta parte ficou só de reserva.
 - **Duas ordens com o mesmo nome:** uma de cada vez. A que terminou não volta.
 - `v1808_off = 1` desliga · `le1808_min` = de quantos em quantos minutos (5 a 60; 10 é o normal).
 - ⚠️ Esta parte vale para a aba do robô. Não abrir a lista Aprovação / Consulta do C6 em outra aba do mesmo Chrome enquanto ele lê: o C6 guarda a página e o filtro na sessão.
+
+## Robô 18.11: a esteira do C6 é lida por trás e a vigia do AVERBE JÁ procura pelo número (OK da Stefany 29/12/2026 12:53)
+
+- **A aba do C6 fica atrás das outras, e o Chrome anda com o relógio dela 1 vez por minuto.** Tudo o que o robô faz clicando na tela dela anda um passo por minuto. Não contar com "a cada 8 segundos".
+- **Leitura da esteira (era a 18.10):** o robô pede as páginas da lista direto ao C6, sem mexer na tela, de 4 em 4 minutos, com ou sem cliente na vigia. Lê até a última página (até 3.000 propostas; a da tela parava em 800). Enquanto lê, as outras rotinas da aba esperam. Com conferência aberta, documento, ajuste ou cancelamento em andamento, ou gente mexendo na aba há menos de 2 minutos, é a leitura que espera.
+- Só vale leitura inteira. Lista que encolheu mais de 10% não muda a hora da esteira; se a seguinte vier do mesmo tamanho, vale. 2 erros seguidos ou sessão caída → volta a leitura pela tela e a de trás tenta de novo em 10 minutos.
+- **Vigia do AVERBE JÁ:** procura pelo **número da proposta** (Nr. Proposta). Pelo nome não achava: o C6 abrevia e corta nome comprido ("FULANO A SOBRENOME"). Caso real: das 09:35 às 12:37 de 29/12 a proposta de um cliente nunca foi achada, e nenhum aviso saiu. Com o número, pega também a proposta certa de quem tem mais de uma.
+- **Os clientes se revezam:** vai primeiro quem espera há mais tempo. Antes o primeiro da lista tomava todas as conferências.
+- **Ritmo da vigia com a aba atrás:** uma conferência leva 2 minutos por cliente (antes 4, e quase todas davam "não achei", porque até a espera de 0,3 s antes do clique só acordava no minuto seguinte). O clique agora é na hora e a resposta da busca puxa o passo seguinte. O resultado do AVERBE JÁ só é olhado na volta seguinte do relógio, para dar tempo ao banco.
+- **Para quem mexe no código:** nesta aba não use `setTimeout` curto para clicar; teste sempre com a aba atrás (`atras: 1` no teste da 18.11), em que toda espera acorda 1 vez por minuto.
+- A lista do C6 vem em ordem de data da atividade: o que mudou há pouco está nas últimas páginas.
+- No console da aba do C6: `__le1810` mostra a última leitura (n = propostas, r = resultado, f = erros seguidos).
+- `v1810_off = 1` volta a leitura pela tela · `le1810_min` = de quantos em quantos minutos (2 a 30) · `v1811_off = 1` volta a vigia pelo nome.
+- Testes: `testes/teste_robo_1810.cjs`, `testes/teste_robo_1811.cjs` (Chrome de verdade contra um C6 de mentira com sessão).

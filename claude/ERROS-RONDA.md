@@ -908,3 +908,10 @@
   - **18.10:** o robô pede as páginas da lista direto ao C6 (o jeito do `leEsteira` do aprovador), de 4 em 4 minutos, com a trava `dins_doc_ocup` + `__c6linkBusy`; não corre com conferência aberta (`dins_av`), documento, ajuste, cancelamento ou gente mexendo (2 min). Leitura que encolhe mais de 10% não vale na primeira. 2 erros seguidos ou sessão caída → volta a leitura pela tela. `teste_robo_1810` 30·0 (o 18.08 passa a rodar com `v1810_off = 1`). `v1810_off = 1` desliga.
   - **Ordem da lista do C6:** é pela data da atividade, da mais antiga para a mais nova. O que mudou há pouco está nas últimas páginas.
   - **Próximo número livre: B1230; robô 18.11.**
+
+- **29/12 12:59 — ROBÔ 18.11 PUBLICADO (chat principal; OK da Stefany 29/12 12:53).** Junta a 18.10 e a 18.11 numa publicação só, com as duas partes ditas a ela.
+  1. **Esteira do C6 lida por trás** (era a 18.10): páginas pedidas direto ao C6, de 4 em 4 minutos, sem parar a vigia, sem o limite de 800. `teste_robo_1810` 30·0, 22 defeitos plantados e pegos.
+  2. **Vigia do AVERBE JÁ pelo número da proposta, com os clientes se revezando.** Caso real, final 4717: das 09:35 às 12:37 o robô não achou a proposta nenhuma vez, porque o C6 guarda o nome abreviado e cortado; nenhuma observação de averbação no New Corban nesse tempo. O teste com a aba atrás de verdade (toda espera acorda 1 vez por minuto) mostrou que, em 40 minutos com 2 clientes, a versão antiga quase não clica e nunca vê o segundo. `teste_robo_1811` 20·0.
+  - Vizinhos iguais: 1808 26·0 (roda com `v1810_off` e `v1811_off`), 1807 85·0, 1804, 1799_abas; em 1805 e 1806 só o erro antigo do número da versão. `v1810_off = 1` e `v1811_off = 1` desligam cada parte.
+  - **Falta ver ao vivo:** a hora da esteira andar de 4 em 4 minutos com a vigia ligada, e o clique em AVERBE JÁ do final 4717 (aparece como observação no New Corban).
+  - **Próximo número livre: B1230; robô 18.12** (a 18.09 segue reservada pela auditoria: quem publicar parte do robô que está no ar, 18.11).
