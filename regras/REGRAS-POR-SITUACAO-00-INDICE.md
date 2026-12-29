@@ -649,3 +649,4 @@
 - **29/12/2026 — "QUERO PORTABILIDADE" NÃO É ACEITE DO EMPRÉSTIMO NOVO [B1209].** Fala que cita outro produto, cancelamento ou pedido de conversa vai ao agente, em vez de digitar o empréstimo.
 - **29/12/2026 — O LINK DA TROCA DIGITADA PELO AGENTE NÃO É SEGURADO PELA MARGEM DO EXTRATO [B1210].** Na troca e na renovação só conta o que a parcela aumenta em relação aos contratos quitados.
 - **29/12/2026 — TROCA SIMULADA SEM OFERTA NÃO É NEGÓCIO EM ANDAMENTO [B1207].** "sem_previa" (nenhum contrato teve oferta) não segura mais o retorno de sem margem.
+- **29/12/2026 — DOCUMENTO QUE O ROBÔ JÁ ANEXOU SAI DA FILA [B1206].** Vale também a hora em que o robô anexou, e não só a do pedido: a proposta não fica 48 h na fila chamando o agente a cada foto.

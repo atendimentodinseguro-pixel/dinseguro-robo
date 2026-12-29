@@ -891,3 +891,5 @@
 - **29/12 11:58 — B1210 PUBLICADA (auditoria; OK da Stefany 29/12 11:48): O LINK DA TROCA DIGITADA PELO AGENTE NÃO É SEGURADO PELA MARGEM DO EXTRATO.** Na troca e na renovação só conta o que a parcela aumenta em relação aos contratos quitados. teste_b1210 12·0. Falhas 5402 e 5403. **Falta ver com cliente de verdade.** `B1210 = 0` desliga.
 
 - **29/12 11:59 — B1207 PUBLICADA (auditoria; OK da Stefany 29/12 11:48): TROCA SIMULADA SEM OFERTA NÃO É NEGÓCIO EM ANDAMENTO.** "sem_previa" (nenhum contrato teve oferta) não segura mais o retorno de sem margem. teste_b1207 11·0. Falha 5348. **Falta ver com cliente de verdade.** `B1207 = 0` desliga.
+
+- **29/12 12:01 — B1206 PUBLICADA (auditoria; OK da Stefany 29/12 11:48): DOCUMENTO QUE O ROBÔ JÁ ANEXOU SAI DA FILA.** Vale também a hora em que o robô anexou, e não só a do pedido: a proposta não fica 48 h na fila chamando o agente a cada foto. teste_b1206 8·0. Falhas 5310, 5333 e 5334. **Falta ver com cliente de verdade.** `B1206 = 0` desliga.

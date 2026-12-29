@@ -1,0 +1,14 @@
+[
+ [
+  "Math.max(+x.t || 0, +x.t0 || 0) >= (+it.t || 0) && (",
+  "(Math.max(+x.t || 0, +x.t0 || 0) >= (+it.t || 0) || (!off1206 && +x.rb === 2 && (+x.tRb || 0) >= (+it.t || 0))) && ("
+ ],
+ [
+  "function docQuerSai890(P, it) {",
+  "/* B1206 (plantão 29/12, falhas 5310, 5333 e 5334, final 1929): o pedido de anexar nasceu 2 min ANTES de a proposta entrar na fila automática e o robô anexou DEPOIS; só valia a hora do pedido, a proposta ficava 48 h na fila e cada foto nova chamava o agente de novo. Agora vale também a hora em que o robô anexou (tRb). Banco que pediu documento de novo depois disso = entrada mais nova na fila = continua. B1206 = 0 desliga; usa o contador b890_sai */\nfunction docQuerSai890(P, it, off1206) {"
+ ],
+ [
+  "if (P890 && docQuerSai890(P890, it)) {",
+  "if (P890 && docQuerSai890(P890, it, String((env && env.B1206) || '1') === '0')) {"
+ ]
+]
