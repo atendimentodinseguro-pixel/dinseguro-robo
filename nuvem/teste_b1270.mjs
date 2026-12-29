@@ -1,0 +1,23 @@
+// Teste SEM ENVIO da B1270 (engenheiro 29/12, falhas 5764, 5765 e 5769): documento já aceito no Quali ou C6 só pelo link → não chama o agente. Dados inventados.
+// uso: node --no-warnings nuvem/teste_b1270.mjs  (W8SRC=outra cópia)
+import fs from 'node:fs'; const src = fs.readFileSync(process.env.W8SRC || new URL('./worker.js', import.meta.url).pathname, 'utf8');
+let ok = 0, er = 0; const T = (n, c, i) => { if (c) ok++; else { er++; console.log('ERRO:', n, JSON.stringify(i ?? '').slice(0, 500)); } };
+const pega = (a, b) => { const i = src.indexOf(a), f = src.indexOf(b, i + a.length); if (i < 0 || f < 0) throw new Error('sem ' + a); return src.slice(i, f); };
+const BL = pega('/* B932 (Stefany', 'async function docArqs('), TE = pega('async function docAutoTenta(', "/* fase 'documento' vista na evolução");
+const ag = Date.now(), CV = 'a'.repeat(24), A = { arqs: [{ u: 'https://x/f1.jpg' }] };
+const ob = (h, text, source = 'API') => ({ source, text, created_at: new Date(ag - h * 3600000).toISOString() });
+const FR = 'Documento da Proposta Alterado: Adicionado o Frente do Documento', VE = 'Documento da Proposta Alterado: Adicionado o Verso do Documento', NE = 'Documentos não encontrados';
+async function vai(o = {}) { const S = { ag: 0, cnt: [], nc: 0, aviso: 0 }, kv = new Map(); const env = Object.assign({ DB: { prepare: () => ({ bind: (...a) => ({ first: async () => kv.has(a[0]) ? { v: '1' } : null, run: async () => { kv.set(a[0], a[1]); } }) }) } }, o.env || {});
+  const ctx = { chamaClaude: async () => { S.ag++; }, cntMais: async (e, k) => { S.cnt.push(k); }, log: async () => {}, c6Le: async () => o.E || null, c6Txt: e => [e.s, e.a, e.f].join(' · '), docRoboOn: () => 1, docCentralViva: async () => 1, docArqs: async () => o.A || A, docAviso: async () => { S.aviso++; return 'rb'; }, docAutoTx: () => 'tx', semAce1103: async () => 0,
+    ncReq2: async (e, m, u) => { S.nc++; if (o.cai) throw new Error('limite'); return /observations/.test(u) ? { data: o.obs || [] } : { data: [{ id: 7, bank_reference: { proposal_number: 'QUA0000000001', bank_status: o.st || 'ANDAMENTO' } }] }; } };
+  const f = new Function(...Object.keys(ctx), BL + TE + '; return docAutoTenta;')(...Object.values(ctx)); const it = Object.assign({ num: 'QUA0000000001', banco: 'Quali', canal: 'Zap', conv: CV, ref: '5511900000000' }, o.it || {});
+  S.r = await f(env, it, 0); if (o.depois) { o.depois(o); S.r2 = await f(env, it, 0); } S.it = it; return S; }
+const bom = [ob(1, VE), ob(1, FR), ob(2, NE)];
+let r = await vai({ obs: bom }); T('Quali com frente e verso depois da recusa: sai da fila sem agente', r.r === 'semace' && r.ag === 0 && r.cnt.includes('b1270_aceito'), r);
+for (const [n, o] of [['recusa depois do anexo', { obs: [ob(0.5, NE), ...bom] }], ['documento ilegível depois', { obs: [ob(0.5, 'Documento ilegível'), ...bom] }], ['só a frente', { obs: [ob(1, FR), ob(2, NE)] }], ['verso novo, frente de antes da recusa', { obs: [ob(1, VE), ob(3, FR), ob(2, NE)] }], ['status PENDENTE', { obs: bom, st: 'PENDENTE' }], ['texto que não veio do banco', { obs: [ob(1, VE, 'x'), ob(1, FR, 'x')] }], ['sem observação', {}], ['New Corban fora', { cai: 1, obs: bom }], ['B1270 = 0', { obs: bom, env: { B1270: '0' } }]]) { r = await vai(o); T('Quali, ' + n + ': chama como antes', r.r === '' && r.ag === 1, r); }
+const N = '980000001', C6 = { num: N, banco: 'C6' }, E = (a, f, o = {}, t = 60000) => ({ tl: ag - t, p: Object.assign({ [N]: { s: 'PEN', a, f, c: '1' } }, o) }), LK = { s: 'PEN', a: 'AGUARDA FORM DIG WEB', f: 'AGUARDANDO ENVIO DOC.', c: '1' };
+r = await vai({ it: C6, E: E(LK.a, LK.f), depois: o => { o.E = E('DOCUMENTOS PENDENTES', 'PENDENTE DOCUMENTOS'); } }); T('C6 só pelo link: espera; mudou de fase → chama 1 vez', r.r === '' && r.r2 === '' && r.ag === 1 && r.nc === 0 && r.cnt.filter(x => x === 'b1270_link').length === 1, r);
+r = await vai({ it: C6, E: E('AGUARDA REFIN', 'AGUARDANDO ENVIO DOC.', { 980000002: LK }) }); T('C6, a outra proposta do cliente está no link: espera', r.ag === 0, r);
+for (const [n, o] of [['outra proposta é de outro cliente', { E: E('AGUARDA REFIN', 'AGUARDANDO ENVIO DOC.', { 980000002: { ...LK, c: '2' } }) }], ['pede o anexo, mesmo com a outra no link', { E: E('DOCUMENTOS PENDENTES', 'AGUARDANDO ENVIO DOC.', { 980000002: LK }) }], ['leitura velha', { E: E(LK.a, LK.f, {}, 40 * 60000) }], ['sem leitura', {}], ['B1270 = 0', { E: E(LK.a, LK.f), env: { B1270: '0' } }]]) { r = await vai({ it: C6, ...o }); T('C6, ' + n + ': chama como antes', r.ag === 1, r); }
+r = await vai({ obs: bom, A: { erro: 'nada', vazio: 1 } }); T('sem arquivo: não lê o New Corban', r.nc === 0 && r.ag === 0, r);
+console.log('teste_b1270: ' + ok + ' certos · ' + er + ' errados'); process.exit(er ? 1 : 0);
