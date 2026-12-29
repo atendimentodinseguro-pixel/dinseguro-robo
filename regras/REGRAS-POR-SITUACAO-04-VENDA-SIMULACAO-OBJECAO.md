@@ -296,3 +296,10 @@ Caso real 22/12 (FACTA, cliente final 5757): link de valor errado → a nuvem ma
 - Proibições, o que fazer em cada objeção e o que a nuvem faz: bloco PRIORIDADE 00 da `RESPOSTA-RAPIDA-AGENTE.md` (texto completo, é o que vale).
 - O que continua valendo: sem mentira e sem pressão falsa [B267]; pergunta direta do cliente sobre total ou prazo tem resposta verdadeira, em uma linha, seguida do contorno; quem decide é o cliente.
 - Na nuvem: B829 (chaves B829, B829_LEMBRETE, B829_CHAMA, B829_ENC). Contadores do dia: b829_grave, b829_custo, b829_saida, b829_chamou, b829_naoenc.
+
+## O "Sim" que é da troca não vira aceite do aumento [B1181] (visto 28/12/2026; OK da Stefany 28/12 23:02)
+
+- O cliente recusou o aumento ("do aumento não quero agora") e depois disse "Sim" para outra pergunta do agente, que não fala do aumento: o "Sim" é da outra pergunta e vai ao agente. A nuvem não digita o aumento.
+- Também vale quando o agente anotou, depois da oferta, `⛔ NUVEM: não digitar o aumento (recusou)`. Escreva essa nota sempre que o cliente recusar o aumento e seguir na troca ou no empréstimo novo.
+- Mudou de ideia e quer o aumento → pergunte de novo falando do aumento; o "Sim" a essa pergunta vale.
+- `B1181 = 0` desliga. Contador `b1181_recusou`.
