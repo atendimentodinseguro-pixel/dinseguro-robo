@@ -179,6 +179,14 @@
   - **Cliente com a conversa do Zap fechada também tem a régua da portabilidade** (mensagens dos dias, volta do saldo, nova retenção), pelo WhatsApp Web.
   - Link que fica pronto depois das 20h, sem janela no Zap, sai a partir das 8h pelo WhatsApp Web, com o computador do atendimento ligado.
 
+## ⭐ Contrato vendido a outro banco (motivo 013) → a nuvem refaz com quem comprou (Stefany 29/12 10:48 — B1215)
+- **Como o banco escreve (C6, texto real):** "Status Atual: Contrato Retido · Motivo: 013 - CONTRATO CEDIDO SEM COOBRIGAÇÃO"; "Proposta Retida pela CIP. Motivo: 013 - Contrato cedido sem coobrigação · Cod.Banco : 753 · Descr.Banco : NBC BANK B"; e a da Núclea, que manda reenviar o pedido "ao banco informado a seguir, visto que tal operação foi objeto de cessão". **É regra da câmara, não é retenção:** o banco antigo não é mais o dono do contrato.
+- **O que a nuvem faz:** guarda quem comprou (por contrato, 400 dias) e refaz a troca na hora com esse banco, das 8h às 20h, sem perguntar se o banco antigo ligou. O cliente recebe uma mensagem só, com a explicação e o link novo. Daí em diante toda oferta, simulação e digitação daquele contrato sai com o banco que comprou, enquanto o sistema ainda mostrar o antigo. O número do contrato continua o do extrato do INSS.
+- **Quem compra:** o contrato segue a regra de compra do banco NOVO (ex.: contrato do NBC: C6 pela regra geral, Quali com 30 dias, FACTA não).
+- **Não refaz sozinha** (agente + pendência da Stefany com o motivo): a observação veio sem o código do banco; o pedido já tinha ido ao banco que comprou; já existe outra troca viva do contrato; o cliente desistiu; nenhum banco fez; ou voltou de novo pelo mesmo motivo. Cada contrato é refeito uma vez.
+- **New Corban atrasado:** o C6 reprova de manhã e o New Corban pode levar horas para mostrar. Nesse intervalo a régua não manda nada ao cliente. Quem viu o motivo no C6 pode pedir na hora pelo console: `ret1176_pede` = {"id": <NC>, "ced": <código do banco>, "ver": 1} confere; sem o "ver", refaz.
+- `B1215 = 0` desliga. Contadores: b1215_refaz, b1215_usa, b1215_agente.
+
 ## Portabilidade recusada → refazer (B724, 21/12; para a retenção vale a B1176 acima)
 - Sinal: no histórico do New Corban aparece **"Status: Portabilidade Recusada"** e uma perna do par (Port com Refin ou Refin da Port) fica **cancelada/reprovada**. Port e refin andam juntas: caiu uma, cai a outra.
 - O que fazer: **refazer a mesma proposta** (mesmo contrato de origem, mesmo prazo) e mandar ao cliente o texto aprovado, com o link novo:
