@@ -632,7 +632,7 @@
 - B1116 NO AR desde 28/12 16:55 (OK da Stefany 28/12 08:14): CONTAGEM DOS 90 DIAS — soma as propostas do mesmo telefone, confere o telefone (o que não serve vai para a lista dela), pula dia sem banco (31/12, Carnaval, Corpus Christi) e manda um resumo às 19h → arquivo 07, última seção.
 - **28/12/2026 19:31 — "AJUSTAR DADOS BANCÁRIOS" = pedir o extrato de empréstimo** (a conta tem que ser a mesma do INSS) → arquivo 05, última seção.
 - **29/12/2026 09:34 — CADA TROCA TEM O SEU DESBLOQUEIO E A SUA ANUÊNCIA [B1202]** (3 trocas = 3 desbloqueios e 3 anuências, uma de cada vez) → arquivo 13, logo depois da B757.
-- **29/12/2026 — SOBROU MARGEM = 01 J SEMPRE [B1201]**, já na aprovação do banco; a margem se confere no FullConsig e no Multicorban → arquivo 08, última seção.
+- **29/12/2026 11:25 — SOBROU MARGEM: 01 J SÓ DEPOIS DE AVERBAR OU PAGAR, nunca na assinatura nem na aprovação; entrante com sobra = 01 T Entrante pode pegar mais [B1201, B1224]**; a margem se confere no FullConsig e no Multicorban → arquivo 08, última seção.
 - **29/12/2026 10:26 — OFERTA SEMPRE COMPLETA, COM O AUMENTO [B1216]** (trocas + aumento; empréstimo novo + aumento de bônus; o código da nuvem espera o OK dela) → arquivo 04, penúltima e última seções.
 - **29/12/2026 10:48 — SEM LIGAÇÃO em aumento, troca e empréstimo novo abaixo de R$ 5 mil [B1219]**, tudo pelo chat; e liberação do CLT no C6 e login da Presença não viram mais tarefa → RESPOSTA-RAPIDA e arquivo 04.
 - **29/12/2026 10:57 — TBM COM MARGEM: TENTAR O DESBLOQUEIO AGORA** (procedimento normal com o vídeo); o 135 só se o INSS não deixar, para saber o dia que completa 60 dias da alteração → arquivo 07. Responde a pergunta que estava aberta desde 28/12.
