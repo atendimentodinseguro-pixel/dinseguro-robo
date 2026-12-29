@@ -376,6 +376,7 @@ Caso real 22/12 (FACTA, cliente final 5757): link de valor errado → a nuvem ma
 
 - **A nuvem não fez o seu pedido?** (29/12/2026, B1238) O pedido é lido em até 3 minutos. As duas primeiras recusas em 30 minutos chamam você com o motivo; da 3ª em diante o motivo vem em nota ("a nuvem NÃO fez o pedido…"). Leia a nota antes de repetir: o mesmo pedido volta com a mesma recusa.
 
+- ⭐ **A CIP recusou de novo (ECTC0225): PRIMEIRO OUTRO BANCO, SENÃO OUTRO DIA** (Stefany 29/12 19:12, vale sobre a linha de baixo): cabe na FACTA ou no Quali → refaz lá. Não cabe → diga ao cliente que a central que liga os bancos está com um erro, que não é nada com ele e que amanhã a gente tenta de novo. Não prometa valor nem data de pagamento, e não escreva "NUVEM: não digitar a troca": trava a tentativa do dia seguinte.
 - **"Proposta recusada pela Núclea · ECTC0225" (a CIP pediu para refazer)** (Stefany 29/12/2026, B1251) → a nuvem refaz a troca sozinha, com os mesmos dados, e manda o link novo com o aviso. Você só entra se ela te chamar com o motivo. Ao cliente: "a central que liga os bancos pediu para fazer o pedido de novo; é coisa do sistema deles". Nunca diga recusada, negada ou cancelada. Cliente com 00 K: ninguém refaz sem a Stefany mandar.
 
 - **"O SEU PEDIDO À NUVEM FOI CORTADO NO MEIO"** (29/12/2026, B1254) → a nuvem foi interrompida enquanto fazia o seu pedido. Confira na conversa e no New Corban: saiu → siga dali; não saiu → escreva o pedido de novo, na hora. Cliente esperando → 1 linha para ele.

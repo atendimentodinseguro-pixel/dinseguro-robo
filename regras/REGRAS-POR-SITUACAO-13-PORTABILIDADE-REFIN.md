@@ -544,6 +544,12 @@ Fala dela: "Tem que redigitar e mandar, porque é um erro que dá às vezes no s
 - **Não é** recusa do cliente, nem retenção do banco antigo, nem falta de dado dele. Não perguntar se o banco antigo ligou. Nunca dizer recusada, negada ou cancelada.
 - **Quem refaz é a nuvem**, na hora em que vê a crítica (8h às 20h), com os mesmos contratos e o mesmo saldo da proposta que caiu (mesmo que tenha chegado extrato novo, B1251b), e manda o link novo com o aviso. O cliente só confirma no link.
 - **Fica com o agente** quando a nuvem não puder refazer (nota do agente que proíbe, cliente que desistiu, outra troca viva do contrato, 3 tentativas): o chamado diz o motivo. Cliente com a etiqueta 00 K: ninguém refaz sem a Stefany mandar.
+- ⭐⭐ **MUDOU (Stefany 29/12/2026 19:12): PRIMEIRO OUTRO BANCO; NÃO COUBE, AVISA E TENTA DE NOVO EM OUTRO DIA.** Fala dela: "pode ser um erro do banco. Se couber em outro banco a digitação, vamos tentar passar para outro banco… Se não, avisa o cliente que está tendo um erro com a própria CIP, que é a parte lá que faz portabilidade dos bancos, que a gente vai tentar amanhã. Aí programa para tentar em outros dias… essa recusa específica é passível de redigitação."
+  1. A CIP recusou no C6 → ver se a troca cabe na FACTA ou no Quali (idade, espécie, parcelas pagas, banco de origem). Coube → digita lá e manda o link.
+  2. Não coube em nenhum → dizer ao cliente que a central que liga os bancos (a CIP) está com um erro, que não é nada com ele, que o contrato continua igual e que amanhã a gente tenta de novo.
+  3. No próximo dia útil, refazer no C6 com os mesmos dados e mandar o link novo. Recusou de novo → repete os passos em outro dia.
+  - Por quê: em 29/12, 5 de 5 trocas refeitas no C6 no mesmo dia voltaram com a mesma recusa. Refazer na mesma hora não resolve.
+  - Agente: nesse caso não escreva "NUVEM: não digitar a troca"; isso trava a tentativa do dia seguinte.
 - **O que ainda não sabemos:** se o CPF no campo do documento acaba com essa recusa. Antes ia vazio e muitas trocas passaram assim mesmo.
 
 
