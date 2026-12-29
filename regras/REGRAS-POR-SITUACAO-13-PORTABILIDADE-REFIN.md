@@ -174,6 +174,7 @@
   4. manda o link novo, sem repetir a pergunta.
 - Não refaz, e o agente recebe o motivo: o cliente escreveu que aceitou a oferta, que recebeu depósito ou que desistiu; a nota do agente manda não digitar; nenhum banco deu oferta; o banco antigo segurou de novo depois de refeita.
 - **Agente:** com a nota "RETENÇÃO DO BANCO ANTIGO … a nuvem pediu ao cliente … o extrato", **não digitar, não pedir TROCA e não repetir a pergunta**. Responder o cliente, ajudar com o extrato no Meu INSS e deixar a nuvem refazer. Se ele contar que ACEITOU ou recebeu depósito → escrever a ordem para a nuvem não digitar a troca, com o motivo. Nunca orientar a aceitar a retenção.
+- Visto com cliente real em 29/12: pedido às 13:45, troca digitada às 14:21 e link novo às 14:33.
 - Extrato de hoje com o contrato já lido → não pede de novo, refaz na hora. Contrato vendido a outro banco (B1215) → refaz direto com quem comprou, sem pedir. Extrato que chega depois da troca refeita → vale a regra de sempre (B947).
 - `B1234 = 0` volta a refazer na hora; `B1234_MIN` = minutos da espera (30). Contadores: b1234_pede, b1234_ext, b1234_30, b1234_outra. Pelo console: `ret1176_pede` = {"id": NC} pede o extrato primeiro; `"direto": 1` refaz sem pedir.
 
