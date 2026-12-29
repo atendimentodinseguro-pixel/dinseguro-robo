@@ -15,6 +15,12 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 
 
+## 29/12 07:45 — chat "relatórios e documentos" (conta 1): regra da Stefany para separar anúncio e disparo pelo número
+
+- **Regra (Stefany 29/12 07:08 e 07:25):** os 4 números 0800 que estão nas campanhas são de ANÚNCIO; qualquer outro número, inclusive os que ela conectar depois, é de DISPARO. Cliente que tinha vindo de anúncio em dia anterior e voltou pelo disparo conta como REMARKETING.
+- **Números de anúncio:** 0800 686 (Atendimento 6), 0800 191 (Atendimento 7) e, desde 28/12 22:41, 0800 878 2743 (Atendimento 4) e 0800 000 5385 (Atendimento 3). Antes dessa hora, os Atendimentos 3 e 4 eram de disparo: conversa antiga deles conta como disparo.
+- **Onde se usa:** aba "Origem" do relatório de assinados. Só relatório; nada mudou na nuvem.
+
 ## 28/12 19:25 — chat "relatórios e documentos" (conta 1): o resumo da contagem dos 90 dias das 19h saiu errado (B1116) · para o chat da auditoria
 
 - **Defeito, só lido, nada mudado:** o resumo de 28/12 disse "Avisados hoje: nenhum cliente". A régua das 09:01, ainda no código de antes, pôs 2 clientes na fila (propostas NC 15480115, D-2, e 15423557, D-4). A B1116 entrou às 16:55, leu as marcas `pre90_<id>_<dia>` como `msg`, mas a lista `M` do `b1116_<dia>` ficou vazia: o texto conta só `M` e não mostra `msg` sem `M`. Amanhã, com o dia inteiro no código novo, deve sair certo: conferir às 19h.
