@@ -379,3 +379,5 @@
 - **"Tem proposta deste cliente no Daycoval?"** → escreva `PEDIDO À NUVEM: ROBO: conferir no Daycoval a situação das propostas do CPF <cpf>`. A nuvem responde na hora com a nota `DAYCOVAL CONFERIDO`: número, valor e situação de cada proposta dos últimos 90 dias, ou que não há nenhuma. "Pendente Formalização" = ainda não assinou. "Formalização Concluída" = assinada.
 - A resposta usa a lista que o robô lê no portal de 10 em 10 minutos. Se a lista está parada há mais de 3 horas, o pedido segue pelo caminho antigo.
 - `B1185 = 0` desliga. Contadores `b1185_tabela` e `b1185_confere`.
+
+- **O motivo da troca de banco aparece sozinho** [B1247] (Stefany 29/12/2026 13:52: "Deveria ter me avisado"): a FACTA baixou o valor por dívida → a nuvem escreve na nota da conversa quanto o cliente deve lá e manda uma linha para ela no resumo. O agente escreve o mesmo motivo na observação da proposta nova.
