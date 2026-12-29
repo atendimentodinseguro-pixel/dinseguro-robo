@@ -15,6 +15,12 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 
 
+## 29/12 20:30 — chat "relatórios e documentos" (conta 1): "Acompanhamento das propostas" virou planilha fixa no Claude da Stefany
+
+- **Para o chat da auditoria (Stefany 29/12 20:05: ela também vai avisar):** a planilha de todas as propostas por produto (em andamento, pagas, reprovadas), que era um Excel feito aí em 28/12, agora é uma planilha fixa, num link só, com os meses anteriores. **Não gerar mais o Excel antigo**, para não existirem duas com números diferentes.
+- **Quem atualiza:** tarefa agendada "Acompanhamento das propostas", 7h31 e 19h01, conta 1. Só lê New Corban e banco de dados da nuvem; abre uma aba própria da Cloudflare e fecha.
+- **Onde está o passo a passo e o link:** dinseguro-docs, `relatorios/acompanhamento/README.md`. Regra nova dela sobre a planilha entra lá.
+
 ## 29/12 17:45 — chat "relatórios e documentos" (conta 1): o 0800 do WhatsApp Web entrou no Zap, no Atendimento 8
 
 - **Regra (Stefany 29/12 17:38):** continua em uso com moderação, porque não é API oficial. Departamento `2df13215-cc50-45c0-a163-46a5ecf1b8d5`, por QR code, conectado às 17:37. Detalhe no arquivo 09.
