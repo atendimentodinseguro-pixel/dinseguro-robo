@@ -1,0 +1,6 @@
+[
+ [
+  "/CANCELAD[OA]\\b.*(reprovad|recusad|negad|pol[íi]tica)/i.test(z) && !/CLIENTE|DESIST/i.test(z));",
+  "/CANCELAD[OA]\\b.*(reprovad|recusad|negad|pol[íi]tica)/i.test(z) && !/CLIENTE|DESIST/i.test(String((env && env.B1273) || '1') === '0' ? z : z.replace(/CLIENTE\\s+FORA\\s+DAS?\\s+POL[ÍI]TICAS?/gi, 'FORA DA POLITICA')));   /* B1273 (engenheiro 29/12, falha 5777, final 0957): a FACTA escreveu 'CANCELADO - Cliente fora da política de crédito'; a palavra 'Cliente' fazia a nuvem ler como desistência e não ir ao próximo banco. B1273 = 0 desliga */"
+ ]
+]

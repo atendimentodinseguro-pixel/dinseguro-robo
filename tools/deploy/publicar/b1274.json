@@ -1,0 +1,10 @@
+[
+ [
+  "const m = L.filter(x => ns.includes(num(x))); if (!ns.every(n => m.some(x => num(x) === n)) || !m.every(morreu)) return { r: 'viva' };",
+  "const m = L.filter(x => ns.includes(num(x))); if (String(env.B1274 || '1') !== '0' && ns.every(n => m.some(x => num(x) === n)) && mn.every(o => /C6/i.test(String(o.banco || '')))) { const pr = x => +(((x.proposal || {}).product || {}).id), rf = m.filter(x => pr(x) === 9), pt = m.filter(x => pr(x) === 10 && !morreu(x)); if (rf.length && rf.every(morreu) && pt.length && pt.every(x => x.stage === 'awaiting_formalization')) { try { await cntMais(env, 'b1274_par'); } catch (e) {} return { r: 'nao', motivo: 'o refin desta troca (nº ' + rf.map(num).join(' e ') + ') já foi REPROVADO ou cancelado e a portabilidade dela (nº ' + pt.map(num).join(' e ') + ') ainda aparece aberta no New Corban: o link antigo não vale mais, não mande de novo. A portabilidade costuma cair alguns minutos depois. Espere uns 10 minutos, veja se já saiu link novo e, se não saiu, peça TROCA <número do contrato> de novo, sem LINK VENCIDO' }; } }   /* B1274 */ if (!ns.every(n => m.some(x => num(x) === n)) || !m.every(morreu)) return { r: 'viva' };"
+ ],
+ [
+  "if (nums.some(n => S[n] === 'ass')) return await nao('a troca (' + nm + ') já está ASSINADA: não precisa de link novo. Siga a fase final');",
+  "if (nums.some(n => S[n] === 'ass')) return await nao('a troca (' + nm + ') já está ASSINADA: não precisa de link novo. Siga a fase final'); if (String(env.B1274 || '1') !== '0' && nums.some(n => S[n] === 'morta') && nums.some(n => S[n] === 'viva')) { const m73 = await trocaMorta(env, cpf, pj, cs); if (m73.r === 'nao') return await nao(m73.motivo); }   /* B1274 (engenheiro 29/12, falha 5791, final 4208): o cliente recusou sem querer; o C6 derrubou o refin às 18:05 e a portabilidade só às 18:10. Nesse meio tempo a nuvem dizia 'já tem link, mande o mesmo' para um link morto. Agora diz o que houve e quando pedir de novo; não digita nada a mais. B1274 = 0 desliga; contador b1274_par */"
+ ]
+]
