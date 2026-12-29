@@ -1,0 +1,42 @@
+[
+ [
+  "const PRE90_TX = (n, nm, vl, dt) => { const V = vl ? ' de *R$ ' + brl2(vl) + '*' : ''; if (n === 5)",
+  "/* B1198 (Stefany 29/12 08:52 'conta dia normal para o cliente, porque o cliente não sabe nem o que é útil'): c = dias corridos que faltam; sem c, o texto de antes. B1198 = 0 desliga */\nconst b1198On = env => String((env && env.B1198) || '1') !== '0', corr1198 = (env, t, hoje) => b1198On(env) && t > hoje ? Math.round((t - hoje) / 864e5) : 0;\nconst PRE90_TX = (n, nm, vl, dt, c) => { const Z = c > 0 ? (c === 1 ? '1 dia' : c + ' dias') : n + ' dias úteis'; const V = vl ? ' de *R$ ' + brl2(vl) + '*' : ''; if (n === 5)"
+ ],
+ [
+  "faltam só *5 dias úteis* para o seu benefício completar",
+  "faltam só *' + Z + '* para o seu benefício completar"
+ ],
+ [
+  "\\n\\nFaltam *4 dias úteis* para o dia *' + dt + '* 📅'",
+  "\\n\\nFaltam *' + Z + '* para o dia *' + dt + '* 📅'"
+ ],
+ [
+  "+ 'altam *3 dias úteis* para o dia *' + dt",
+  "+ 'altam *' + Z + '* para o dia *' + dt"
+ ],
+ [
+  "+ '! Faltam *2 dias úteis* 🙌",
+  "+ '! Faltam *' + Z + '* 🙌"
+ ],
+ [
+  "let tx = PRE90_TX(fal, nm, vl, dt); if (fal === 1 && t - hoje > 864e5 && String(env.B877 || '1') !== '0') tx = PRE90_TX1(nm, vl, dt, new Date(t + 15 * 3600000).getUTCDay()) || tx; if (!tx) continue;\n      let c = null",
+  "let tx = PRE90_TX(fal, nm, vl, dt, corr1198(env, t, hoje)); if (fal === 1 && t - hoje > 864e5 && String(env.B877 || '1') !== '0') tx = PRE90_TX1(nm, vl, dt, new Date(t + 15 * 3600000).getUTCDay()) || tx; if (!tx) continue;\n      let c = null"
+ ],
+ [
+  "let tx = PRE90_TX(fal, nm, vl, dt); if (fal === 1 && t - hoje > 864e5 && String(env.B877 || '1') !== '0') tx = PRE90_TX1(nm, vl, dt, new Date(t + 15 * 3600000).getUTCDay()) || tx;   /* B877",
+  "let tx = PRE90_TX(fal, nm, vl, dt, corr1198(env, t, hoje)); if (fal === 1 && t - hoje > 864e5 && String(env.B877 || '1') !== '0') tx = PRE90_TX1(nm, vl, dt, new Date(t + 15 * 3600000).getUTCDay()) || tx;   /* B877"
+ ],
+ [
+  "nm, fal, dt, vl, k: S.length,",
+  "nm, fal, ...(corr1198(env, t, hoje) ? { c: corr1198(env, t, hoje) } : {}), dt, vl, k: S.length,"
+ ],
+ [
+  "(m.fal === 1 ? 'falta 1 dia útil' : 'faltam ' + m.fal + ' dias úteis')",
+  "(m.c ? (m.c === 1 ? 'falta 1 dia' : 'faltam ' + m.c + ' dias') : m.fal === 1 ? 'falta 1 dia útil' : 'faltam ' + m.fal + ' dias úteis')"
+ ],
+ [
+  "if (hoje < t0716) { if (String(env.D91_CEDO || '1') === '0' ||",
+  "if (hoje < t0716) { if (String(env.D91_CEDO || '0') === '0' /* B1198: a mensagem do dia só sai no dia */ ||"
+ ]
+]

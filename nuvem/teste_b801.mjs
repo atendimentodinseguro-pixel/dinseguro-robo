@@ -64,7 +64,7 @@ fixa('2026-12-24T09:30:00-03:00');
   const n = await W.dia91Vigia(env); T('A13 dia seguinte ao dia real → lembrete (2º dia), sem recomeçar', n === 1 && kv('d91n_211') === '2', [n, kv('d91n_211')]); }
 // ---------- (1b) varredura guarda a data real quando entra antes ----------
 fixa('2026-12-22T10:00:00-03:00');
-{ const { env, kv } = mk({}, [prop(220, '2026-09-23', 'AVERBE JA')], { varre: 1 }); await W.dia91Vigia(env); let o = {}; try { o = JSON.parse(kv('d91_220')); } catch (e) {}
+{ const { env, kv } = mk({ D91_CEDO: '1' /* desligada desde a B1198 */ }, [prop(220, '2026-09-23', 'AVERBE JA')], { varre: 1 }); await W.dia91Vigia(env); let o = {}; try { o = JSON.parse(kv('d91_220')); } catch (e) {}
   T('V1 entrou antes da data (banco já liberou) guardando a data real', o.t === D('2026-12-22') && o.t0 === D('2026-12-23') && o.cedo === 1, o); }
 // ---------- (4) AVERBE JÁ de 1 em 1 min ----------
 globalThis.Date = RealDate;
