@@ -648,3 +648,4 @@
 - **29/12/2026 — PEDIDO DE AUMENTO LIDO COM ATRASO NÃO DIGITA EM DOBRO [B1208].** Antes de digitar o aumento a pedido do agente, a nuvem olha se há nota dele mais nova mandando não digitar ou aumento vivo do mesmo CPF, banco e benefício nas últimas 48 h.
 - **29/12/2026 — "QUERO PORTABILIDADE" NÃO É ACEITE DO EMPRÉSTIMO NOVO [B1209].** Fala que cita outro produto, cancelamento ou pedido de conversa vai ao agente, em vez de digitar o empréstimo.
 - **29/12/2026 — O LINK DA TROCA DIGITADA PELO AGENTE NÃO É SEGURADO PELA MARGEM DO EXTRATO [B1210].** Na troca e na renovação só conta o que a parcela aumenta em relação aos contratos quitados.
+- **29/12/2026 — TROCA SIMULADA SEM OFERTA NÃO É NEGÓCIO EM ANDAMENTO [B1207].** "sem_previa" (nenhum contrato teve oferta) não segura mais o retorno de sem margem.

@@ -1,0 +1,6 @@
+[
+ [
+  "const J = r && r.v ? JSON.parse(r.v) : null; if (J && !['erro', 'fim', 'cancelado'].includes(String(J.estado || '')) && ag - (+J.t0 || 0) < 5 * 864e5) return 'troca em andamento (' + J.estado + ')'; }",
+  "const J = r && r.v ? JSON.parse(r.v) : null; /* B1207 (plantão 29/12, falha 5348, final 8528): 'sem_previa' = a conta da troca foi feita e NENHUM contrato teve oferta; contava como 'troca em andamento' e o sem margem não saía. Só libera quando o cliente não aceitou nada e não há operação; a proposta viva no New Corban é conferida logo abaixo. B1207 = 0 desliga; contador b1207_livre */ const sp1207 = !!J && String((env && env.B1207) || '1') !== '0' && String(J.estado || '') === 'sem_previa' && !J.aceite && !(J.ops || []).length; if (sp1207) { try { await cntMais(env, 'b1207_livre'); } catch (e) {} } if (J && !sp1207 && !['erro', 'fim', 'cancelado'].includes(String(J.estado || '')) && ag - (+J.t0 || 0) < 5 * 864e5) return 'troca em andamento (' + J.estado + ')'; }"
+ ]
+]
