@@ -393,7 +393,7 @@ Desligar: `B1116 = 0`.
 - `B1229 = 0` desliga; contadores `b1229_semana`, `b1229_conta`, `b1229_dia`, `b1229_solta`, `b1229_prazo`, `b1229_etq`.
 
 - **Margem usada segura a contagem do TBM** [B1246] (29/12/2026): qualquer nota da equipe dos últimos 45 dias dizendo que a margem acabou ("a margem está toda usada", "não tem mais margem") tira o cliente da contagem e da etiqueta. Voltou a ter margem → a proposta é refeita e a contagem começa de novo.
-## Desbloqueou e deu MARGEM EXCEDIDA: entrou o pedido de outro banco, não o nosso (Stefany 29/12/2026 20:08)
+## Desbloqueou e deu MARGEM EXCEDIDA: entrou o pedido de outro banco, não o nosso [B1287] (Stefany 29/12/2026 20:08)
 
 Fala dela: "o entrante completou o prazo um dia, apareceu margem excedida, não foi a nossa proposta que averbou. Lá na parte da anuência, tem que orientar ele a excluir, a não confirmar a operação quando não é nossa. Aí ele não confirma, aí depois orienta ele a desbloquear de novo e manda ele confirmar somente quando for a nossa operação… Não passa muito passo longo para ele, tipo, tem que fazer isso não sei quantas vezes, que ele desanima o cara. Sempre manda: não foi a nossa proposta, tem que tirar. Tá, agora desbloqueia pra gente fazer o pagamento."
 
@@ -404,6 +404,9 @@ Fala dela: "o entrante completou o prazo um dia, apareceu margem excedida, não 
 3. **Confirmar só o nosso.** Quando a nossa entrar no INSS (aguardando anuência): "Agora sim é o nosso: [banco], parcela de R$ [parcela]. Esse você confirma" + o vídeo da anuência. Apareceu outro banco no meio → *Não Confirmar*.
 
 - ⛔ **O nosso se conhece pela PARCELA, não só pelo nome do banco.** No INSS o **Qualibank aparece como QI (329) ou Inbursa (012)**, nunca como Qualibank (conferido em 29/12 nos contratos QUA dos extratos). O C6 aparece como C6 Consignado e a FACTA como Facta Financeira. Mandar tirar "o que não é Qualibank" faria o cliente recusar a nossa proposta: dizer sempre a parcela e, na dúvida, pedir a foto da tela antes de ele tocar.
+- **Na nuvem [B1287]:** empréstimo novo que estava bloqueado e voltou com margem excedida → a nuvem manda o passo 1 na hora (8h às 21h; janela fechada, pelo WhatsApp Web) e deixa a nota com o passo 2. O passo 2 e o 3 são do agente. Entrou outro de novo → ela manda "ainda não foi o nosso". Sem resposta → 1 lembrete por dia; no 4º dia ela chama o agente para pedir o extrato. Não repetir o que a nota diz que já foi.
+- **A nuvem não manda e chama o agente** quando há outra proposta nossa assinada no mesmo benefício (o pedido pode ser o nosso) ou quando falta a parcela.
+- **Toda mensagem de anuência da nuvem diz qual é o nosso:** "⚠️ O nosso é do *C6*, parcela de *R$ [parcela]*. Apareceu outro? Toca em *Não Confirmar* nele." Na troca, só o banco. O agente faz igual. Desligar: `B1287 = 0`.
 - Aconteceu de novo → volta ao passo 1, com a mesma calma: "não foi o nosso ainda, tira esse também e desbloqueia para a gente fazer o pagamento".
 - ⛔ Nunca dizer que ele vai ter de repetir, quantas vezes pode acontecer, nem mandar os três passos juntos: ele desanima.
 - Não apareceu pedido nenhum em Confirmar Empréstimo Consignado → pedir o extrato de empréstimo de hoje, em PDF: outro banco pode já ter averbado.

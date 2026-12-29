@@ -1,0 +1,94 @@
+[
+ [
+  "async function evoUm(env, id, nt95) {",
+  "/* B1287 MARGEM EXCEDIDA DEPOIS DO DESBLOQUEIO (Stefany 29/12/2026 20:08: \"o entrante completou o prazo um dia, apareceu margem excedida, não foi a nossa proposta que averbou… na parte da anuência tem que orientar ele a não confirmar a operação quando não é nossa. Aí depois orienta ele a desbloquear de novo e manda ele confirmar somente quando for a nossa operação… Não passa muito passo longo para ele… que ele desanima… Pode padronizar isso aí na nuvem.\"):\n   (1) empréstimo novo assinado, o banco dizia \"bloqueado\" e agora devolve MARGEM CONSIGNÁVEL EXCEDIDA → a nuvem manda SÓ o passo de tirar o pedido do outro banco (Meu INSS → Confirmar Empréstimo Consignado → Detalhar → Não Confirmar) e deixa na nota o que o agente diz depois (\"agora desbloqueia de novo para a gente fazer o pagamento\"). Entrou outro de novo → o mesmo passo, \"ainda não foi o nosso\". Sem resposta → 1 lembrete por dia; no 4º dia o agente pede o extrato.\n   (2) toda mensagem de anuência diz qual é o nosso pedido. No INSS o Qualibank aparece como QI (329) ou Inbursa (012), por isso a parcela vai junto.\n   Não sai sozinha (chama o agente): sem a parcela, ou com outra proposta nossa assinada no mesmo benefício. Não sai: margem já conferida no extrato (mfrust), 00 K, não mexer, margem excedida com mais de 48 h.\n   B1287 = 0 desliga; contadores b1287_viu, b1287_passo1, b1287_volta, b1287_dia, b1287_agente, b1287_fim */\nconst b1287On = env => String((env && env.B1287) || '1') !== '0', kb1287 = id => 'b1287:' + id;\nconst bco1287 = bn => { const b = String(bn || '').replace(/^Banco\\s+/i, ''); return /quali/i.test(b) ? 'da *QI* ou da *Inbursa*' : /^facta/i.test(b) ? 'da *FACTA*' : /^c6/i.test(b) ? 'do *C6*' : /^daycoval/i.test(b) ? 'do *Daycoval*' : ''; }, parc1287 = d => +(((((d || {}).data || d || {}).proposal) || {}).installment_amount) || 0;\n/* o nosso pedido, para o cliente reconhecer na tela do Meu INSS; na troca, só o banco */\nconst nosso1287 = (bn, pa) => { const b = bco1287(bn); return b ? b + (+pa > 0 ? ', parcela de *R$ ' + brl2(+pa) + '*' : '') : ''; };\nconst so1287 = (env, bn, d, port) => { try { const x = b1287On(env) ? nosso1287(bn, port ? 0 : parc1287(d)) : ''; return x ? '⚠️ O nosso é ' + x + '. Apareceu outro? Toca em *Não Confirmar* nele.' : ''; } catch (e) { return ''; } };\nconst CAM1287 = '*Meu INSS* → *Confirmar Empréstimo Consignado* → seu benefício → *Detalhar* → *Não Confirmar*';\n/* q: 1 primeiro aviso · 2 entrou outro de novo · 3 lembrete do dia; wa = WhatsApp Web (a conversa é pelo link do rodapé) */\nfunction tx1287(q, nm, bn, pa, vl, wa) { const N = nosso1287(bn, pa); if (q === 1) return (nm ? nm + ', o' : 'O') + ' seu desbloqueio deu certo ✅ Só que entrou no INSS um pedido de *outro banco*, na frente do nosso. É só tirar 👇\\n\\n1️⃣ Abre o *Meu INSS* e toca em *Confirmar Empréstimo Consignado*\\n2️⃣ Toca no seu benefício e depois em *Detalhar*\\n3️⃣ Confere: o nosso é ' + N + '. Se for outro, toca em *Não Confirmar*\\n\\nO seu empréstimo' + (+vl > 0 ? ' de *R$ ' + brl2(+vl) + '*' : '') + ' continua aqui, esperando só isso 🤝\\n\\n' + (wa ? 'Ficou na dúvida? *Antes de tocar*, me chama pelo link abaixo e manda a foto da tela. Quando tirar, me avisa por lá também 🙏' : 'Ficou na dúvida? Me manda a foto da tela *antes de tocar*. Tirou? Me avisa aqui 🙏');\n  if (q === 2) return (nm ? nm + ', a' : 'A') + 'inda não foi o nosso: entrou outro pedido, de outro banco. Tira esse também, do mesmo jeito 👇\\n\\n' + CAM1287 + '\\n\\nO nosso é ' + N + ': esse fica.\\n\\nTirou? Me avisa ' + (wa ? 'pelo link abaixo' : 'aqui') + ' que a gente já segue para o seu pagamento 🙏';\n  return (nm ? nm + ', c' : 'C') + 'onseguiu tirar o pedido do outro banco? 😊 Enquanto ele estiver lá, o INSS não deixa o nosso entrar.\\n\\nLeva 1 minuto 👇\\n' + CAM1287 + '\\n\\nO nosso é ' + N + ': esse fica.\\n\\nSe travar em alguma tela, me ' + (wa ? 'chama pelo link abaixo e manda a foto dela, que eu te ajudo 🙏' : 'manda a foto dela que eu te ajudo 🙏'); }\nconst EXC1287 = /entrou no INSS um pedido de \\*outro banco\\*|inda n[ãa]o foi o nosso: entrou outro pedido|onseguiu tirar o pedido do outro banco/i;\nconst amanha1287 = ag => Date.parse(new Date(ag + 21 * 3600000).toISOString().slice(0, 10) + 'T09:00:00-03:00');   /* 9h do dia seguinte, em Brasília */\n/* o retorno de margem excedida que vale agora: o mais novo do banco ou até 3 min antes dele (a FACTA escreve outra linha por cima) */\nconst mx1287 = (env, R) => { const a = (R || [])[0]; return (a && R.find(x => x && semMarg654(env, x.tx) && a.t - x.t < 180000)) || null; };\n/* visto na evolução: só anota; quem fala com o cliente é o varre1287, no relógio */\nasync function exced1287(env, id, d, R, ag) { try { const pp = (d && d.proposal) || {}, br = (d && d.bank_reference) || {}, num = String(br.proposal_number || ''); if (!b1287On(env) || !env.DB || !num || ['', 'paid', 'canceled'].includes(String((d || {}).stage || '')) || +((pp.product || {}).id) !== 1 || ncEhAum(d)) return 0; const r = mx1287(env, R); if (!r || !(ag - (+r.t || 0) < 26 * 3600000)) return 0; R.mx87 = 1;\n  const k = kb1287(id), v0 = await env.DB.prepare('SELECT v FROM kv WHERE k = ?1 AND exp > ?2').bind(k, ag).first(); if (v0) { let o = null; try { o = JSON.parse(v0.v); } catch (e) {} if (!o || !(r.t > (+o.tB || 0) + 60000)) return 0; o.tB = r.t; if (o.fim === 'andou') delete o.fim; if (!o.fim && +o.tE > 0 && r.t > o.tE) { o.volta = 1; o.px = ag; } const u = await env.DB.prepare('UPDATE kv SET v = ?2, exp = ?4 WHERE k = ?1 AND v = ?3').bind(k, JSON.stringify(o), v0.v, ag + 30 * 864e5).run(); return u && u.meta && u.meta.changes ? 1 : 0; }\n  const q = await env.DB.prepare(\"SELECT MAX(t) AS t FROM lt WHERE prop = ?1 AND t < ?2 AND (UPPER(tx) LIKE '%BLOQUEAD%' OR UPPER(tx) LIKE '%AVERBE J%' OR UPPER(tx) LIKE '%DESBLOQ%') AND UPPER(tx) NOT LIKE '%SEM BLOQ%'\").bind(num, r.t - 30000).first(), tb = Math.max(+((q || {}).t) || 0, ...(R || []).filter(x => x && x.t < r.t - 30000 && /BLOQUEAD|AVERBE\\s*J|DESBLOQ/i.test(x.tx) && !/SEM\\s+BLOQ/i.test(x.tx)).map(x => +x.t || 0)); if (!tb) return 0;   /* nunca esteve bloqueado: não é o caso dela */\n  const p = await env.DB.prepare(\"SELECT MIN(t) AS t FROM lt WHERE prop = ?1 AND t > ?2 AND UPPER(tx) LIKE '%EXCEDIDA%'\").bind(num, tb).first(), pri = Math.min(+((p || {}).t) || r.t, ...(R || []).filter(x => x && x.t > tb && semMarg654(env, x.tx)).map(x => +x.t || r.t), r.t); if (ag - pri > 48 * 3600000) return 0;   /* antiga: já está com o agente */\n  await env.DB.prepare('INSERT OR IGNORE INTO kv (k, v, exp) VALUES (?1, ?2, ?3)').bind(k, JSON.stringify({ id: String(id), num, t: ag, tB: r.t, px: ag, n: 0 }), ag + 30 * 864e5).run(); try { await cntMais(env, 'b1287_viu'); } catch (e) {} await log(env, 'f2', 'B1287: ' + num + ' desbloqueou e o banco devolveu margem excedida → pedido de outro banco na frente do nosso; vou orientar o cliente a tirar'); return 1; } catch (e) { return 0; } }\nasync function varre1287(env) { if (!b1287On(env) || !env.DB) return 0; const h = horaBR(), ag = Date.now(); if (h < 8 || h >= 21) return 0; const rs = (await env.DB.prepare(\"SELECT k, v FROM kv WHERE k >= 'b1287:' AND k < 'b1287;' AND v NOT LIKE '%\\\"fim\\\"%' AND exp > ?1 LIMIT 80\").bind(ag).all()).results || []; let n = 0;\n  for (const r of rs) { if (n >= 2) break; let o = null; try { o = JSON.parse(r.v); } catch (e) {} if (!o || !o.id || +o.px > ag) continue; let v0 = r.v; const grava = async x => { const v = JSON.stringify(Object.assign(o, x)), u = await env.DB.prepare('UPDATE kv SET v = ?2 WHERE k = ?1 AND v = ?3').bind(r.k, v, v0).run(); v0 = v; return !!(u && u.meta && u.meta.changes); }; if (!(await grava({ px: ag + 10 * 60000, tt: (+o.tt || 0) + 1 }))) continue; n++;\n    const fim = async (m, tx) => { await grava({ fim: m, tF: ag }); try { await cntMais(env, 'b1287_fim'); } catch (e) {} await log(env, 'f2', 'B1287: ' + o.num + ' → ' + (tx || m)); };\n    try { const g = await ncReq2(env, 'GET', '/proposals/' + o.id), d = (g && g.data) || g || {}; if (!d.stage) continue; if (['paid', 'canceled'].includes(String(d.stage))) { await fim('andou', 'a proposta está em ' + d.stage); continue; } const ob = await ncReq2(env, 'GET', '/proposals/' + o.id + '/observations?per_page=10'), L = ((ob && ob.data) || []).filter(x => x && x.text && x.source === 'API').map(x => ({ t: Date.parse(String(x.created_at || '')) || 0, tx: String(x.text) })).sort((a, b) => b.t - a.t); if (!L.length) continue; if (!mx1287(env, L)) { await fim('andou', 'o banco andou: ' + L[0].tx.replace(/\\s+/g, ' ').slice(0, 70)); continue; }\n      const pp = d.proposal || {}, ph = ((d.customer || {}).phones || [])[0], f = f13(ph ? '55' + String(ph.area_code || '') + String(ph.number || '') : ''), n0 = String((d.customer || {}).name || '').trim().split(/\\s+/)[0] || '', nm = n0.length >= 3 ? n0[0].toUpperCase() + n0.slice(1).toLowerCase() : '', bn = String((pp.bank || {}).name || ''), pa = parc1287(d), vl = +pp.released_amount || 0; if (!/^55\\d{10,11}$/.test(f)) { await fim('sem telefone'); continue; } if (await naoMexe(env, f)) { await fim('não mexer'); continue; } if (await cancel773(env, f)) { await fim('quer cancelar (00 K)'); continue; } if (await mfrustTem700(env, f)) { await fim('a margem já foi conferida no extrato'); continue; }\n      const c = await nvConv(env, f), aberta = !!(c && c._id && !c.isFechado); let tU = 0, tN = 0; if (aberta) { const z = await zrGet(env, '/api/v2/conversations/' + c._id + '/messages'), T = m => Date.parse(m && m.createdAt) || 0, ms = ((z && z.j && z.j.messages) || []).filter(m => m && !m.isRemoved); if (!z || z.http !== 200) continue; tU = await tCli722(env, String(c._id), ms); tN = Math.max(0, ...ms.filter(m => !['usuario', 'system', 'comentario'].includes(m.autor)).map(T)); }\n      const conv = c && c._id ? String(c._id) : '', chama = async (m, por) => { await chamaClaude(env, ag, f, nm, conv, m, ''); await fim('agente', 'agente chamado: ' + por); try { await cntMais(env, 'b1287_agente'); } catch (e) {} }, base = 'MARGEM EXCEDIDA ' + bn.replace(/^Banco\\s+/i, '') + ' ' + o.num + ': ', cauda = ' [' + (vl > 0 ? 'R$ ' + brl2(vl) + ', ' : '') + (pa > 0 ? 'parcela R$ ' + brl2(pa) + ', ' : '') + 'desbloqueou e o INSS devolveu margem excedida; regra da Stefany de 29/12 20:08, situação 07 (B1287)]';\n      let outra = null; if (!o.irma) { const cpf = so2((d.customer || {}).cpf); if (cpf.length >= 9) { const q = await ncReq2(env, 'GET', '/proposals?search=' + cpf.padStart(11, '0') + '&search_type=cpf&per_page=50'), dt = v => Date.parse(String(v || '').replace(' ', 'T') + '-03:00') || 0; if (!q || !Array.isArray(q.data)) continue; const be = be1116(q.data.find(x => x && String(x.id) === String(o.id))); outra = q.data.find(x => { if (!x || String(x.id) === String(o.id) || x.is_duplicate || ncEhAum(x) || cp1116(x) !== cp1116(d) || (be && be1116(x) && be1116(x) !== be)) return false; const y = x.dates || {}; return x.stage === 'paid' ? ag - Math.max(dt(y.payment_date), dt(y.updated_at)) < 20 * 864e5 : ['in_progress', 'awaiting_formalization'].includes(String(x.stage || '')) && !!y.formalization_date; }); } if (!outra) await grava({ irma: 1 }); }\n      if (outra) { await chama(base + 'há outra proposta NOSSA no mesmo benefício, ' + String((((outra.proposal || {}).bank) || {}).name || '') + ' ' + String((outra.bank_reference || {}).proposal_number || outra.id) + ', e o pedido que ocupa a margem pode ser esse. Conferir pela parcela antes de mandar o cliente tirar qualquer coisa: é nosso → não tirar. No INSS o Qualibank aparece como QI ou Inbursa.' + cauda, 'há outra proposta nossa no mesmo benefício'); continue; }\n      if (!(pa > 0) || !bco1287(bn)) { await chama(base + 'sem a parcela ou o nome do banco no INSS para o cliente reconhecer o nosso pedido. Seguir a regra (um passo por mensagem) pedindo a foto da tela antes de ele tocar.' + cauda, 'sem a parcela'); continue; }\n      const dia = diaCnt(ag); if (o.volta && !(tU > (+o.tE || 0))) { await grava({ volta: 0 }); if (o.dia === dia) { await grava({ px: amanha1287(ag) }); continue; } }   /* o banco tentou de novo, mas ele ainda não respondeu: não é outro pedido, é o mesmo */ const q = o.volta ? 2 : +o.n > 0 ? 3 : 1; if (tU > tN && ag - tU < 20 * 60000) { await grava({ px: ag + 3 * 60000 }); continue; }   /* ele escreveu e ainda não foi respondido */ if (q === 3 && ag - Math.max(tU, tN) < 4 * 3600000) { await grava({ px: ag + 3600000 }); continue; }\n      if (q === 3 && (+o.dias || 0) >= 3) { await chama(base + 'pedi 3 dias e a margem continua ocupada. Não achou pedido nenhum em Confirmar Empréstimo Consignado → pedir o extrato de empréstimo de hoje, em PDF: o contrato de fora pode já ter averbado.' + cauda, '3 dias sem sair'); continue; }\n      const zap = aberta && zrSidDe(c) && tU && ag - tU < 23 * 3600000; if (!zap && h >= 20) { await grava({ px: amanha1287(ag) }); continue; } let ok = false; if (zap) { const e = await zrEnvia(env, zrSidDe(c), f, tx1287(q, nm, bn, pa, vl, 0)); ok = !!(e && e.ok); } else ok = await vidWa(env, 'EXC1287_' + o.id + '_' + dia + (q === 2 ? '_' + (+o.n || 0) : ''), f, nm, tx1287(q, nm, bn, pa, vl, 1), ag);\n      if (!ok) { await log(env, 'f2', f.slice(-4) + ' B1287: a mensagem não saiu → tento de novo em 10 min'); continue; } await grava({ n: (+o.n || 0) + 1, dias: (+o.dias || 0) + (o.dia !== dia ? 1 : 0), dia, tE: ag, volta: 0, px: amanha1287(ag) }); try { await cntMais(env, q === 1 ? 'b1287_passo1' : q === 2 ? 'b1287_volta' : 'b1287_dia'); } catch (e) {} await log(env, 'f2', f.slice(-4) + ' B1287: ' + bn + ' ' + o.num + ' com margem excedida depois do desbloqueio → ' + (q === 1 ? 'pedi para tirar o pedido do outro banco' : q === 2 ? 'entrou outro de novo: pedi para tirar também' : 'lembrete do dia') + ' (' + (zap ? 'Zap' : 'WhatsApp Web') + ')');\n      if (conv) { try { await nvNota(env, { fone: f, fEnvio: f, conv, sid: zrSidDe(c) }, base + 'desbloqueou e entrou no INSS um pedido que não é nosso. Mandei só o PASSO 1 (tirar). O nosso é ' + nosso1287(bn, pa).replace(/\\*/g, '') + '. Quando ele disser que tirou → PASSO 2: \"agora desbloqueia de novo, para a gente fazer o seu pagamento\" + o vídeo (dsg25). Mandou foto → conferir pela parcela se é o nosso. Um passo por mensagem, sem dizer quantas vezes. Não achou pedido nenhum → extrato de empréstimo de hoje, em PDF.' + cauda); } catch (e) {} } } catch (e) { await log(env, 'erro', 'B1287 ' + String(o.num).slice(-4) + ': ' + String((e && e.message) || e).slice(0, 100)); } }\n  return n; }\nasync function evoUm(env, id, nt95) {"
+ ],
+ [
+  "(await aprova1282(env, id, d, R, ag))) return 1;   /* B1282 */",
+  "(await aprova1282(env, id, d, R, ag))) return 1;   /* B1282 */ if (!so837 && typeof exced1287 === 'function') await exced1287(env, id, d, R, ag);   /* B1287 */"
+ ],
+ [
+  "if (!f && l929 && fAnt717 === 'desbloqueio') {",
+  "if (!f && R.mx87 && fAnt717 === 'desbloqueio') fAnt717 = 'outra';   /* B1287: já desbloqueou, sem cobrança de desbloqueio */ if (!f && l929 && fAnt717 === 'desbloqueio') {"
+ ],
+ [
+  "try { await varre1283(env); }",
+  "try { if (typeof varre1287 === 'function') await varre1287(env); } catch (e) { try { await log(env, 'erro', 'B1287 ' + String((e && e.message) || e).slice(0, 100)); } catch (x) {} }   /* B1287 */ try { await varre1283(env); }"
+ ],
+ [
+  "const ANU_LINHA = (nm, bn) => ",
+  "const ANU_LINHA = (nm, bn, so) => "
+ ],
+ [
+  "para o dinheiro cair na sua conta. Olha aqui como fazer 👇';\nconst ANU_BM_TX = (nm, bn) => ANU_LINHA(nm, bn) + ",
+  "para o dinheiro cair na sua conta.' + (so ? '\\n\\n' + so + '\\n\\n' : ' ') + 'Olha aqui como fazer 👇';   /* so = qual é o nosso pedido (B1287) */\nconst ANU_BM_TX = (nm, bn, so) => ANU_LINHA(nm, bn, so) + "
+ ],
+ [
+  "const ANU_WA_TX = (nm, banco, n) => ",
+  "const ANU_WA_TX = (nm, banco, n, so) => "
+ ],
+ [
+  "para o banco liberar o dinheiro na sua conta.') + '\\n\\nÉ rapidinho, siga o passo a passo do vídeo 👇\\n\\n' + ANU_VIDEO;",
+  "para o banco liberar o dinheiro na sua conta.') + (so ? '\\n\\n' + so : '') + '\\n\\nÉ rapidinho, siga o passo a passo do vídeo 👇\\n\\n' + ANU_VIDEO;"
+ ],
+ [
+  "const ANU_PORT_TX = (nm, n) => ",
+  "const ANU_PORT_TX = (nm, n, so) => "
+ ],
+ [
+  "para o banco seguir com a troca. Olha aqui como fazer 👇\\n\\n' + ANU_VIDEO",
+  "para o banco seguir com a troca.' + (so ? '\\n\\n' + so + '\\n\\n' : ' ') + 'Olha aqui como fazer 👇\\n\\n' + ANU_VIDEO"
+ ],
+ [
+  "const ANU_LINHA_PORT = nm => ",
+  "const ANU_LINHA_PORT = (nm, so) => "
+ ],
+ [
+  "para o banco seguir com a troca. Olha aqui como fazer 👇';",
+  "para o banco seguir com a troca.' + (so ? '\\n\\n' + so + '\\n\\n' : ' ') + 'Olha aqui como fazer 👇';"
+ ],
+ [
+  "async function anuAutoZap(env, c, f9, nm, bn, num, port) {",
+  "async function anuAutoZap(env, c, f9, nm, bn, num, port, so) {"
+ ],
+ [
+  "return await anuAutoZap1(env, c, f9, nm, bn, num, port);",
+  "return await anuAutoZap1(env, c, f9, nm, bn, num, port, so);"
+ ],
+ [
+  "r = await anuAutoZap1(env, c, f9, nm, bn, num, port); } finally",
+  "r = await anuAutoZap1(env, c, f9, nm, bn, num, port, so); } finally"
+ ],
+ [
+  "async function anuAutoZap1(env, c, f9, nm, bn, num, port) {",
+  "async function anuAutoZap1(env, c, f9, nm, bn, num, port, so) {"
+ ],
+ [
+  "port ? ANU_LINHA_PORT(nm) : ANU_LINHA(nm, bn)",
+  "port ? ANU_LINHA_PORT(nm, so) : ANU_LINHA(nm, bn, so)"
+ ],
+ [
+  "port1148(env, d, top.tx));",
+  "port1148(env, d, top.tx), typeof so1287 === 'function' ? so1287(env, bn, d, port1148(env, d, top.tx)) : '');"
+ ],
+ [
+  "port ? ANU_PORT_TX(nm, 0) : ANU_BM_TX(nm, bn)",
+  "port ? ANU_PORT_TX(nm, 0, typeof so1287 === 'function' ? so1287(env, bn, d, 1) : '') : ANU_BM_TX(nm, bn, typeof so1287 === 'function' ? so1287(env, bn, d) : '')"
+ ],
+ [
+  "texto: port ? ANU_PORT_TX(nm, nDias) : ANU_WA_TX(nm, bn, nDias), t: ag",
+  "texto: port ? ANU_PORT_TX(nm, nDias, typeof so1287 === 'function' ? so1287(env, bn, d, 1) : '') : ANU_WA_TX(nm, bn, nDias, typeof so1287 === 'function' ? so1287(env, bn, d) : ''), t: ag"
+ ],
+ [
+  "port723 ? ANU_PORT_TX(nm, nDias) : ANU_WA_TX(nm, bn, nDias); const r8",
+  "port723 ? ANU_PORT_TX(nm, nDias, typeof so1287 === 'function' ? so1287(env, bn, p, 1) : '') : ANU_WA_TX(nm, bn, nDias, typeof so1287 === 'function' ? so1287(env, bn, p) : ''); const r8"
+ ],
+ [
+  "port723 ? ANU_PORT_TX(nm, nDias) : ANU_WA_TX(nm, bn, nDias), t: ag",
+  "port723 ? ANU_PORT_TX(nm, nDias, typeof so1287 === 'function' ? so1287(env, bn, p, 1) : '') : ANU_WA_TX(nm, bn, nDias, typeof so1287 === 'function' ? so1287(env, bn, p) : ''), t: ag"
+ ],
+ [
+  "L = padrao1117(s, ''); if (L.length || s.length < 25 ||",
+  "L = padrao1117(s, ''); if (typeof EXC1287 !== 'undefined' && EXC1287.test(s)) return L; /* B1287: tirar o pedido de outro banco não é mensagem de desbloqueio */ if (L.length || s.length < 25 ||"
+ ]
+]
