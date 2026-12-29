@@ -1227,3 +1227,5 @@
   - **Atendimento 8 (B1277):** os três avisos que saíram por ele hoje estão como lidos na conversa dela; a fase continua em 1 (só avisos).
   - **As 5 trocas da CIP de hoje (finais 4664 e 4893):** a auditoria refaz em 30/12 às 9h. As notas "não digitar a troca" de hoje são de antes disso.
   - Próximo número livre: **B1293**; robô 18.14.
+
+- **29/12 20:55 — B1288 PUBLICADA (auditoria; acerto da B1282, ordem da Stefany 29/12 19:32 e 20:55): A NUVEM SÓ ANEXA SOZINHA SE O BANCO AINDA PEDE E SE NINGUÉM OLHOU A FOTO.** Primeiro caso real da B1282, às 20:06: a cliente tinha mandado o print de um SMS às 17:51, o agente olhou e não era documento, e a nuvem mandou anexar o print; o banco já tinha o documento e o robô não trocou nada. Agora a última linha do banco na `lt` tem de estar pedindo o documento, nota do agente ou do engenheiro depois do primeiro arquivo segura, e o último arquivo tem de ter chegado de 3 a 30 minutos antes. teste_b1288 15·0. `B1288 = 0` volta ao de antes; contador `b1288_segura`.
