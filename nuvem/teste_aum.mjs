@@ -18,7 +18,7 @@ function mundo(opt = {}) {
   const db = new DatabaseSync(':memory:'); db.exec('CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT, exp INTEGER)');
   const M = { msgs: [], etq: [], enc: 0, sims: [], digs: [], notas: 0, sim: opt.sim || ofertaQ, op: opt.op || { status: 'completed', bank_external_id: 'QUA0001', proposal_id: 77, result: { formalization_link: 'https://signer.exemplo/abc' } }, stage: opt.stage || 'awaiting_formalization' };
   const kv = new Map();
-  const env = Object.assign({ ZR_API_KEY: 'x', NC_TOKEN: 'y', AG_URL: '', TESTE_FONES: '5500000000000', KV: { async get(k) { return kv.has(k) ? kv.get(k) : null; }, async put(k, v) { kv.set(k, v); }, async delete(k) { kv.delete(k); } },
+  const env = Object.assign({ B1216_QUALI: '0', /* o aumento no Quali junto com o novo está em teste_b1216 */ ZR_API_KEY: 'x', NC_TOKEN: 'y', AG_URL: '', TESTE_FONES: '5500000000000', KV: { async get(k) { return kv.has(k) ? kv.get(k) : null; }, async put(k, v) { kv.set(k, v); }, async delete(k) { kv.delete(k); } },
     DB: { prepare(sql) { let a = []; const o = { bind(...x) { a = x; return o; }, async first() { return db.prepare(sql).get(...a) ?? null; }, async run() { const r = db.prepare(sql).run(...a); return { meta: { changes: Number(r.changes) } }; }, async all() { return { results: db.prepare(sql).all(...a) }; } }; return o; } } }, opt.env || {});
   let nId = 0;
   globalThis.fetch = async (u, init = {}) => { u = String(u); const m = (init.method || 'GET').toUpperCase(); let body = null; try { body = init.body ? JSON.parse(init.body) : null; } catch (e) {}

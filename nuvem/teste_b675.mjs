@@ -4,7 +4,7 @@ import fs from 'node:fs';
 const src = fs.readFileSync(new URL('./worker.js', import.meta.url).pathname, 'utf8').replace('export default {', 'const WORKER8 = {') + '\nexport { aumNaOferta675 };\n';
 fs.writeFileSync('/tmp/worker_b675_teste.mjs', src); const W = await import('/tmp/worker_b675_teste.mjs');
 let ok = 0, er = 0; const T = (n, c, i) => { if (c) ok++; else { er++; console.log('ERRO:', n, JSON.stringify(i ?? '').slice(0, 600)); } };
-const KVm = new Map(); const env0 = { KV: { async get(k) { return KVm.has(k) ? KVm.get(k) : null; }, async put(k, v) { KVm.set(k, String(v)); }, async delete() {}, async list() { return { keys: [] }; } } };
+const KVm = new Map(); const env0 = { B1216: '0', /* regra nova: teste_b1216 */ KV: { async get(k) { return KVm.has(k) ? KVm.get(k) : null; }, async put(k, v) { KVm.set(k, String(v)); }, async delete() {}, async list() { return { keys: [] }; } } };
 globalThis.fetch = async () => new Response('{}', { status: 200 });
 const P = (it) => ({ fone: '5592900000000', fEnvio: '5592900000000', sid: 's', conv: 'c'.repeat(24), nome: 'Fulano', cpf: '11144477735', banco: 'FACTA', oferta: { itens: it || [{ n: 1, tipo: 'margem', valor: 10600, banco: 'FACTA' }, { n: 2, tipo: 'port', valor: 1200 }] } });
 const juntoOk = calls => async (env, x, f, Pp) => { calls.push({ x, f }); Pp.oferta.itens.push({ n: Pp.oferta.itens.length + 1, tipo: 'aumento', valor: 900, parcela: 42 }); return true; };
