@@ -17,7 +17,7 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 ## 29/12 17:00 — chat "relatórios e documentos" (conta 1): venda refeita volta para o dia da 1ª digitação
 
-Regra da Stefany (29/12 16:42): proposta assinada que caiu, foi redigitada e assinada de novo não é produção nova; conta no dia em que foi digitada pela primeira vez. Já aplicada no relatório de 18 a 29/12. Vale para as que a nuvem redigita sozinha. Detalhe em `REGRAS-POR-SITUACAO-15-RELATORIO-QUEM-ASSINOU.md`.
+Regra da Stefany (29/12 16:42): proposta assinada que caiu, foi redigitada e assinada de novo não é produção nova; volta para o dia em que a venda original contou. Quem nunca tinha assinado conta no dia em que assinou, e margem nova é venda nova (Stefany 29/12 17:14). Já aplicada no relatório de 18 a 29/12. Vale para as que a nuvem redigita sozinha. Detalhe em `REGRAS-POR-SITUACAO-15-RELATORIO-QUEM-ASSINOU.md`.
 
 ## 29/12 11:15 — chat "relatórios e documentos" (conta 1): racional do bloqueio por TBM
 
