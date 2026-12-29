@@ -384,3 +384,5 @@ Caso real 22/12 (FACTA, cliente final 5757): link de valor errado → a nuvem ma
 - **"CLIENTE QUE JÁ NOS DEU O CPF VOLTOU"** (29/12/2026, B1256) → não procure o número e não peça de novo: escreva `PEDIDO À NUVEM: CONSULTAR CPF`, sem número. A nuvem usa o CPF que está guardado neste telefone. Se ela devolver dizendo que não tem, aí sim peça ao cliente, uma vez.
 
 - **O cliente não quer mais o retorno marcado** (29/12/2026, B1255) → escreva na nota, numa frase só: "O retorno das 15h está CANCELADO". A nuvem tira esse horário da fila. Marcou outro → `RETORNO COMBINADO: <dia> às <hora> — <motivo>`, como sempre.
+
+- **Quali com "Reapresentação de Pagamento" ou "TED DEVOLVIDA"** (Stefany 29/12/2026, B1272) → o pagamento voltou da conta do INSS e a nuvem já manda o robô reapresentar na conta do contrato. NÃO peça outra conta, não prometa horário, não abra tarefa. Ao cliente, se perguntar: "o banco tentou enviar e a conta não recebeu; já pedimos o reenvio e te aviso assim que cair". Só peça outra conta quando a nuvem te chamar dizendo que já pediu.

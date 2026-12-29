@@ -108,3 +108,13 @@ Chave POS_CONFIRMA = 0 volta à régua antiga. Agente: seção B685 em nuvem/age
 - Consulta de depois da averbação já vem com a parcela descontada: aí o número dela é a própria sobra.
 - **A nuvem faz sozinha desde 29/12 10:15** (OK da Stefany 29/12 10:14), inclusive para quem veio do Botmaker, foi digitado pelo agente ou está com a conversa fechada. Não achou a margem → tenta de hora em hora, 8 vezes, e registra. Às 20h confere os pagos dos últimos 3 dias que ficaram sem avaliação.
 - `B1201 = 0` volta ao de antes. Contadores `b1201_j`, `b1201_k`, `b1201_banco`, `b1201_extr`, `b1201_sim`, `b1201_fc`, `b1201_mc`, `b1201_sem`.
+
+## O Quali devolveu o pagamento ("Reapresentação de Pagamento") → o robô reapresenta sozinho [B1272] (Stefany 29/12/2026 17:41 e 18:02)
+
+Fala dela: "aguardando reapresentar tem muito tempo, resolva e padronize para não ter esse erro de novo".
+
+- **Por que volta:** na hora de pagar, o Quali troca a conta da proposta pela conta em que o cliente recebe o INSS. Se essa conta não recebe (encerrada, bloqueada, conta salário), o pagamento volta em segundos, mesmo com a conta certa no contrato. O New Corban continua mostrando a conta do contrato: não vale como prova de onde o banco tentou pagar.
+- **Quem resolve é a nuvem com o robô:** Ações → Reapresentar → PIX, na conta do contrato assinado, em minutos. O agente não pede outra conta, não promete horário e não abre tarefa. A nuvem deixa a nota na conversa.
+- **A conta do contrato também voltou, ou não serve** (provisória da Caixa, incompleta): a nuvem pede outra conta ao cliente, no nome e no CPF dele. Quando ele mandar banco, agência, conta com dígito e tipo, o agente escreve AJUSTAR DADOS conta=… e a Stefany troca no banco.
+- **Cliente com a etiqueta 00 K:** não se reapresenta sem a Stefany mandar.
+- **Nunca** dizer ao cliente que o empréstimo foi recusado: ele está aprovado, só o envio do dinheiro voltou.
