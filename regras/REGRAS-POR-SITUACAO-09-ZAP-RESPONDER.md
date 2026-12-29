@@ -378,4 +378,18 @@ Desligar: `B1117 = 0` (volta ao que era; as etiquetas já postas ficam).
 - Departamento `2df13215-cc50-45c0-a163-46a5ecf1b8d5`, ligado por QR code às 17:37 e conferido como CONECTADO. Não são API oficial (QR code): 8, 11 e 12. São oficiais: 1 a 7, 9 e 10 (conferido no Zap em 29/12 às 18:40).
 - Continua em uso, com pouco volume e uma mensagem por vez. Leitura do Claude, a confirmar com ela: nada de disparo em massa nem campanha por ele.
 - No relatório de assinados, quem entra pelo Atendimento 8, 11 ou 12 conta como disparo (remarketing), porque não é um dos quatro 0800 das campanhas (regra de 29/12 07:25).
-- **Reserva do Atendimento 8: Atendimentos 11 e 12** (Stefany 29/12/2026 18:15: "atendimento 11 e 12 são web também se o atendimento 8 falhar"). São WhatsApp Web, valem as mesmas travas de moderação, e só entram se o 8 falhar. Departamentos `c3147f80-870b-482f-b5f4-d9d5fdbe15f7` (11) e `29c898ed-1734-42b6-845f-cbe8724ded05` (12). Os dois estão CONECTADOS (o 11 desde 18:15, o 12 desde 18:21; conferido às 18:40). Ela repetiu às 18:39: "11 e 12 também". A nuvem ainda não troca de um para o outro sozinha.
+- **Reserva do Atendimento 8: Atendimentos 11 e 12** (Stefany 29/12/2026 18:15: "atendimento 11 e 12 são web também se o atendimento 8 falhar"). São WhatsApp Web, valem as mesmas travas de moderação, e só entram se o 8 falhar. Departamentos `c3147f80-870b-482f-b5f4-d9d5fdbe15f7` (11) e `29c898ed-1734-42b6-845f-cbe8724ded05` (12). Os dois estão CONECTADOS (o 11 desde 18:15, o 12 desde 18:21; conferido às 18:40). Ela repetiu às 18:39: "11 e 12 também".
+
+## O WhatsApp Web sai pelo Zap Responder, no Atendimento 8 [B1277] (Stefany 29/12/2026 18:43 e 18:44)
+
+Fala dela: "em vez de ficar mandando agora dentro do robô, pode mandar direto pelo Zap Responder… com a mesma cautela que a gente usava pela tela, para não mandar muita mensagem em sequência… caso venha falhar, o 11 e o 12, nessa ordem… vai ser mais eficiente, e também a gente consegue interagir." E: "Pode continuar deixando o link de o cliente passar para outro número… Se ele não passar, a gente segue lá no WhatsApp mesmo, a interação."
+
+- **Quem manda é a nuvem**, sem a tela do computador: 1 mensagem por minuto (2 quando há mais de 10 na fila, com 20 a 35 segundos entre elas), no máximo 60 por hora e 400 por dia. Ordem: avisos da Stefany, pedidos do agente, anuência e pagamento, desbloqueio, o resto. Horário igual ao da tela (7h às 22h; desbloqueio do dia a partir das 6h); a anuência e os avisos dela saem a qualquer hora.
+- **O 8 falhou → 11 → 12**, por 10 minutos (e mais, se continuar falhando); depois a nuvem tenta o 8 de novo. Os três fora do ar → volta para a tela do computador.
+- **Rodapé igual:** o link para o 0800 oficial continua em toda mensagem a cliente.
+- **O cliente respondeu ali mesmo → atender ali mesmo**, na conversa do Atendimento 8, 11 ou 12. Convidar para o 0800 oficial pelo link, sem insistir.
+- **Número web não tem janela de 24 horas.** Mas continua valendo a cautela: nada de várias mensagens seguidas nem campanha por ele.
+- **Conversa no 8, 11 ou 12 só com mensagem nossa** foi aberta pelo nosso próprio envio: para a nuvem ela não existe, e fecha calada depois de 24 h sem resposta. O atendimento do cliente está na outra conversa, a do 0800 oficial.
+- **Pessoa da equipe falando com o cliente pelo celular** (mensagem que não saiu da nuvem, nas últimas 12 h): a nuvem e o agente não entram no meio; fica uma nota na conversa.
+- **Número sem WhatsApp:** depois da primeira recusa a nuvem não insiste por 30 dias.
+- **Desligar:** kv `b1277_fase` = 0 volta para a tela na hora; `B1277 = 0` desliga tudo.
