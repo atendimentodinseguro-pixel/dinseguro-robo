@@ -15,6 +15,12 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 
 
+## 29/12 09:30 — chat "relatórios e documentos" (conta 1): relatório de assinados agora traz os PAGOS · assinatura do C6 que passava batida
+
+- **Regra (Stefany 29/12 09:07):** todo relatório de assinados sai completo: o dia, o acumulado, aproveitamento por produto, origem (anúncio x disparo) e também os **pagos do dia**, com a comissão do que já foi pago. Entram os pagos de quem assinou antes do período. A comissão é calculada pela tabela do TechApi: o New Corban não informa a recebida.
+- **Falha do relatório das 23:14 de 28/12, corrigida:** 6 clientes do C6 que assinaram entre 17:50 e 20:40 ficaram fora. A leitura do Autorizador (`lt`, `de like 'C6 Autorizador%'`) pode entrar horas depois, com a hora do banco. **Como conferir sem perder ninguém:** varrer a `lt` inteira do período por proposta e aceitar também as linhas do New Corban com ANALISE SELFIE, CONSULTA MARGEM, AGUARDA DESBLOQ BNF, ANALISE CORBAN ou AGUARDA SLDO PORT, e só então cruzar com a lista do relatório.
+- Só leitura no D1; nada mudou na nuvem.
+
 ## 29/12 07:45 — chat "relatórios e documentos" (conta 1): regra da Stefany para separar anúncio e disparo pelo número
 
 - **Regra (Stefany 29/12 07:08 e 07:25):** os 4 números 0800 que estão nas campanhas são de ANÚNCIO; qualquer outro número, inclusive os que ela conectar depois, é de DISPARO. Cliente que tinha vindo de anúncio em dia anterior e voltou pelo disparo conta como REMARKETING.
