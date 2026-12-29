@@ -1,0 +1,14 @@
+[
+ [
+  "function f2Outra843(L, P) {",
+  "/* B1248 (auditoria 29/12, final 4717): o cliente assinou a proposta do C6, o New Corban continuou mostrando \"aguardando assinatura\" e a B843, que só olha o New Corban, seguiu cobrando o link antigo da FACTA (lembrete marcado para as 9h). A B848 já lê a assinatura do C6 pela esteira que o robô guarda, mas só da proposta do próprio pedido. Agora, na mesma leitura, as outras propostas do C6 do cliente que ainda estão \"aguardando assinatura\" também passam pela esteira. Só uma consulta ao banco de dados a mais, e só quando existe outra do C6 aberta. B1248 = 0 desliga; contador b1248_est */\nasync function est1248(env, L, P) { try { if (String((env && env.B1248) || '1') === '0' || !b848On(env) || !P || !P.tLink) return L; const meu = String(P.proposta || ''), C = (L || []).filter(x => { const b = (x || {}).bank_reference || {}; return x && x.stage === 'awaiting_formalization' && b.proposal_number && String(b.proposal_number) !== meu && /C6/i.test(String((((x.proposal || {}).bank) || {}).name || '')) && !(x.dates || {}).cancellation_date; }); if (!C.length) return L; const S = await c6AssLt(env, C.map(x => String(x.bank_reference.proposal_number))); for (const x of C) if (S.includes(String(x.bank_reference.proposal_number))) { x.__e848 = 1; try { await cntMais(env, 'b1248_est'); } catch (e) {} } } catch (e) {} return L; }\nfunction f2Outra843(L, P) {"
+ ],
+ [
+  "      const assinada = (x.stage && x.stage !== 'awaiting_formalization')",
+  "      const assinada = x.__e848 || (x.stage && x.stage !== 'awaiting_formalization')"
+ ],
+ [
+  "Object.defineProperty(P, '__o843', { value: f2Outra843((j && j.data) || [], P),",
+  "Object.defineProperty(P, '__o843', { value: f2Outra843(await est1248(env, (j && j.data) || [], P), P),"
+ ]
+]
