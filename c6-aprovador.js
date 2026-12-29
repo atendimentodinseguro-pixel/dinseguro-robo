@@ -1,23 +1,28 @@
-/* Dinseguro — C6 APROVADOR · Versão: 1.0
+/* Dinseguro — C6 APROVADOR · Versão: 1.1
    Aprova sozinho o que cai em ANALISE CORBAN no Autorizador do C6. Roda só no Chrome do usuário aprovador do C6 (o usuário que digita não pode aprovar: "O usuário não pode atuar nesta fase da proposta").
 
    O que a Stefany decidiu em 28/12/2026:
    - 21:00 "lá fica o C6 aprovador… você pode já ir lá e aprovar automático na análise Corban… sempre que aparecer pessoal na análise Corban, você mesmo já aprovar";
    - 21:13 "até 30 mil você pode aprovar no novo também" e os outros sem limite;
    - 21:17 "agora que você já entendeu a mecânica, vamos padronizar isso aí para ser feito automático".
+   E em 29/12/2026 (versão 1.1):
+   - 08:46 "não existe esse negócio de conta para trocar, não. É só aprovar nessa fase de análise Corban… Se for a parte de conta, o banco mesmo vai pedir depois";
+   - 11:08, com a proposta de uma cliente parada 40 min por "falta documento de identificação, termo do INSS": "é apenas ir lá e aprovar";
+   - 11:07 "você não vai dominar muito a tela, tem que deixar um espaço menor e a gente colocar tipo uma abinha que a gente consegue descer para baixo".
 
    Como trabalha: a cada 3 min lê a esteira inteira (Aprovação / Consulta) sem mexer na tela que está aberta. Achou ANALISE CORBAN → abre a proposta numa moldura escondida, confere e clica em Aprova.
    - Portabilidade e refinanciamento: qualquer valor. Empréstimo novo: até R$ 30 mil. Outro tipo (cartão, saque) não aprova.
-   - Confere antes: é a mesma proposta, o mesmo nome e o mesmo valor da lista; CCB, documento, selfie e termo estão anexados.
-   - Empréstimo novo e refin comum pagam 1 min depois do Aprova: antes, pergunta à nuvem se existe conta para trocar nessa proposta. Nuvem sem resposta → não aprova agora, tenta na volta seguinte.
+   - Confere antes só o que evita aprovar a proposta errada: é a mesma proposta, o mesmo nome e o mesmo valor da lista.
+   - Documento desmarcado na tela e conta para trocar NÃO seguram mais (1.1): aprova do mesmo jeito. O documento que não estava marcado fica escrito no diário.
+   - Empréstimo novo e refin comum pagam 1 min depois do Aprova: antes, pergunta à nuvem se tem recado de golpe (ou de contrato que o cliente não reconhece) nessa proposta. É a única coisa da conversa que segura. Nuvem sem resposta → aprova.
    - Não deu para aprovar → sai pelo Voltar (solta a proposta no banco), guarda o motivo e conta para a nuvem, que avisa a Stefany.
    ⛔ Nunca clica em Reprova, Pendente, Cancelar nem Gravar. Nunca digita nada na proposta.
    - Com alguém usando a aba (teclado ou mouse nos últimos 3 min), espera. Com uma proposta aberta na tela, espera.
-   - O quadro no canto da tela mostra o que ele fez e tem o botão Pausar.
+   - No canto da tela fica só uma abinha com os números do dia (✅ aprovadas, ⏸️ paradas). Clicar nela abre o quadro; clicar de novo desce. Ele lembra como ficou. O botão Pausar está dentro.
    Teste: testes/teste_c6_aprovador.cjs (regras) e testes/teste_c6_aprovador_navegador.cjs (navegador de verdade contra um C6 de mentira). */
 function iniciaC6Aprovador(amb) {
   'use strict';
-  const VERSAO = '1.0', MIN = 60000;
+  const VERSAO = '1.1', MIN = 60000;
   const LISTA = '/WebAutorizador/MenuWeb/Esteira/AprovacaoConsulta/UI.AprovacaoConsultaAnd.aspx';
   const GR = '#ctl00_Cph_AprCons_grdConsulta', CP = '#ctl00_Cph_AprCons_txtPesquisa_CAMPO', SL = '#ctl00_Cph_AprCons_cbxPesquisaPor_CAMPO', PX = '#ctl00_Cph_AprCons_lkbProximo';
   const lim = s => String(s == null ? '' : s).replace(/\s+/g, ' ').trim();
@@ -37,6 +42,7 @@ function iniciaC6Aprovador(amb) {
     return /^NOV[AO]$/.test(m) ? 'novo' : ''; };
   const NOMES = { novo: 'empréstimo novo', refin: 'refinanciamento', refport: 'refin da portabilidade', port: 'portabilidade' };
   const paga = tp => tp === 'novo' || tp === 'refin';   /* o dinheiro sai logo depois do Aprova */
+  const GOLPE = 'tem recado de golpe ou de contrato que o cliente não reconhece';
   const mesmoNome = (a, b) => { const x = sa(a).replace(/[^A-Z ]/g, ''), y = sa(b).replace(/[^A-Z ]/g, ''); if (x.length < 5 || y.length < 5) return false; return x === y || (Math.min(x.length, y.length) >= 12 && (x.startsWith(y) || y.startsWith(x))); };   /* a lista corta nome comprido */
   const DOCS = [['CCB', /^CCB\b/], ['documento de identificação', /^DOC\.? ?IDENTIFICACAO/], ['selfie', /^SELFIE/], ['termo do INSS', /^TERMO/]];
   /* cada documento obrigatório tem de existir na tela e estar marcado em todas as listas em que aparece; o termo só é cobrado quando a tela mostra a linha dele */
@@ -44,7 +50,7 @@ function iniciaC6Aprovador(amb) {
   /* só com a linha da lista: precisa abrir? */
   const pre = (l, cfg) => { if (!ehCorban(l)) return { r: 'nao' }; if (!/^\d{9,10}$/.test(l.num)) return { r: 'segura', c: 'erro', m: 'não li o número da proposta' };
     if (/^NOV[AO]$/.test(sa(l.mod)) && cc(l.val) > cc(cfg.novoMax)) return { r: 'segura', c: 'valor', m: 'empréstimo novo de R$ ' + brl(l.val) + ', acima de R$ ' + brl(cfg.novoMax) }; return { r: 'abre' }; };
-  /* linha da lista + tela aberta → 'aprova' · 'nuvem' (falta perguntar da conta) · 'segura' */
+  /* linha da lista + tela aberta → 'aprova' · 'nuvem' (falta perguntar se tem recado de golpe) · 'segura' */
   const decide = (l, t, cfg) => {
     if (!t || !/ANALISE CORBAN/.test(sa(t.titulo))) return { r: 'segura', c: 'erro', m: 'a tela que abriu não é a da análise Corban' };
     if (!new RegExp('^' + l.num + '\\d{3}$').test(t.num)) return { r: 'segura', c: 'erro', m: 'a tela abriu outra proposta' };
@@ -52,12 +58,11 @@ function iniciaC6Aprovador(amb) {
     const tp = tipoDe(l.mod, t.prod); if (!tp) return { r: 'segura', c: 'tipo', m: 'não é empréstimo novo, portabilidade nem refinanciamento (' + (lim(t.prod) || 'produto em branco').slice(0, 40) + ')' };
     if (!(t.sol > 0) || cc(t.sol) !== cc(l.val)) return { r: 'segura', c: 'erro', tp, m: 'o valor da tela (R$ ' + brl(t.sol) + ') não é o da lista (R$ ' + brl(l.val) + ')' };
     if (tp === 'novo' && Math.max(cc(t.sol), cc(t.lib)) > cc(cfg.novoMax)) return { r: 'segura', c: 'valor', tp, m: 'empréstimo novo de R$ ' + brl(Math.max(t.sol, t.lib)) + ', acima de R$ ' + brl(cfg.novoMax) };
-    const F = faltaDoc(t.docs); if (F.length) return { r: 'segura', c: 'doc', tp, m: 'falta ' + F.join(', ') };
     if (!t.temAprova) return { r: 'segura', c: 'erro', tp, m: 'o botão Aprova não apareceu' };
-    return { r: paga(tp) ? 'nuvem' : 'aprova', tp, m: NOMES[tp] }; };
+    return { r: paga(tp) ? 'nuvem' : 'aprova', tp, m: NOMES[tp], sem: faltaDoc(t.docs).join(', ') }; };   /* 1.1: documento desmarcado não segura, só fica anotado */
   /* a mesma proposta que já segurou: volta a olhar quando a atividade mudou de hora no banco ou passou o prazo do motivo */
-  const ESPERA = { valor: 1e9, conta: 0, doc: 60, nome: 360, tipo: 360, uso: 10, nuvem: 0, erro: 10 };   /* minutos */
-  const jaSegurou = (S, l, ag) => { if (!S || S.k !== l.dt + ' ' + l.hr) return false; if (S.c === 'erro' && (+S.n || 0) >= 3) return ag - (+S.t || 0) < 6 * 60 * MIN; return ag - (+S.t || 0) < (ESPERA[S.c] === undefined ? 60 : ESPERA[S.c]) * MIN; };
+  const ESPERA = { valor: 1e9, nome: 360, tipo: 360, uso: 10, erro: 10, golpe: 0, doc: 0, conta: 0, nuvem: 0 };   /* minutos · golpe é perguntado em toda volta · doc, conta e nuvem eram motivos da 1.0: quem ficou preso neles volta na hora */
+  const jaSegurou = (S, l, ag) => { if (!S || S.k !== l.dt + ' ' + l.hr) return false; if (S.c === 'erro' && (+S.n || 0) >= 3) return ag - (+S.t || 0) < 60 * MIN; return ag - (+S.t || 0) < (ESPERA[S.c] === undefined ? 60 : ESPERA[S.c]) * MIN; };
   /* a lista está inteira ou alguém deixou um filtro ligado? */
   const completa = (L, ref) => { const s = new Set(L.map(l => sa(l.sit).slice(0, 3))); return s.has('AND') && s.has('PEN') && !(ref > 60 && L.length < ref * 0.5); };
 
@@ -122,7 +127,7 @@ function iniciaC6Aprovador(amb) {
       const lk = [...L.tr.querySelectorAll('a')].find(x => /^ANALISE CORBAN$/.test(sa(x.textContent))); if (!lk) return await fim({ r: 'segura', c: 'erro', m: 'não achei o link da atividade' });
       const abriu = await M.carrega(() => lk.click(), 90000); if (!abriu || !/CNANMT/i.test(M.cam())) { const av = M.avisos(); if (emUso(av)) return await fim({ r: 'segura', c: 'uso', m: 'o C6 diz que a proposta está aberta em outro lugar' }); return await fim({ r: 'segura', c: 'erro', m: 'a tela da análise Corban não abriu' + (av.length ? ' (aviso do C6: ' + av.slice(-1)[0].slice(0, 120) + ')' : '') }); }
       M.S.aberta = 1; const t = (await M.ate(() => { if (!M.quieto()) return null; const x = tela(M.dd()); return x.num && x.prod && x.docs.length ? x : null; }, 30000)) || tela(M.dd()); R = decide(l, t, C);
-      if (R.r === 'nuvem') { const v = await nuvem({ n: l.num, t: R.tp }); R = !v ? { r: 'segura', c: 'nuvem', tp: R.tp, m: 'a nuvem não respondeu se há conta para trocar' } : v.r === 'ok' ? { r: 'aprova', tp: R.tp, m: R.m } : { r: 'segura', c: 'conta', tp: R.tp, m: 'tem conta para trocar antes de pagar' }; }
+      if (R.r === 'nuvem') { const v = await nuvem({ n: l.num, t: R.tp }); R = v && v.r && v.r !== 'ok' ? { r: 'segura', c: 'golpe', tp: R.tp, m: GOLPE } : { r: 'aprova', tp: R.tp, m: R.m, sem: R.sem }; }
       if (R.r !== 'aprova') return await fim(R);
       if (+get('ensaio', 0)) return await fim({ r: 'ensaio', tp: R.tp, m: 'ENSAIO: aprovaria ' + R.m + ' de R$ ' + brl(t.sol) + ' — não cliquei em Aprova' });
       if (+get('off', 0)) return await fim({ r: 'segura', c: 'erro', m: 'fui pausado antes de aprovar' });
@@ -130,9 +135,9 @@ function iniciaC6Aprovador(amb) {
       const foi = await M.carrega(() => b.click(), 90000); if (/UI\.AprovacaoConsulta/i.test(M.cam())) M.S.aberta = 0; const av = M.avisos();
       if (!foi || M.S.aberta) return await fim({ r: 'segura', c: 'erro', tp: R.tp, m: 'cliquei em Aprova e a tela não voltou para a lista' + (av.length ? ' (aviso do C6: ' + av.slice(-1)[0].slice(0, 120) + ')' : '') });
       let D = null; for (let i = 0; i < 3; i++) { const N = await M.acha(l.num); D = N || D; if (N && !ehCorban(N)) break; await esp(4000); }
-      if (!D) return await fim({ r: 'duvida', tp: R.tp, m: 'cliquei em Aprova e não achei a proposta para conferir' });
+      if (!D) return await fim({ r: 'duvida', tp: R.tp, sem: R.sem, m: 'cliquei em Aprova e não achei a proposta para conferir' });
       if (ehCorban(D)) return await fim({ r: 'segura', c: 'erro', tp: R.tp, m: 'cliquei em Aprova e o C6 continua mostrando análise Corban' + (av.length ? ' (aviso do C6: ' + av.slice(-1)[0].slice(0, 120) + ')' : '') });
-      return await fim({ r: 'aprovou', tp: R.tp, dep: [D.sit, D.ativ].filter(Boolean).join(' · '), m: R.m });
+      return await fim({ r: 'aprovou', tp: R.tp, sem: R.sem, dep: [D.sit, D.ativ].filter(Boolean).join(' · '), m: R.m });
     } catch (e) { return await fim({ r: 'segura', c: 'erro', m: 'falhou: ' + String((e && e.message) || e).slice(0, 120) }); } };
 
   /* filtro esquecido na lista (só pendentes, uma atividade…) → volta para o normal: as 5 situações marcadas */
@@ -142,7 +147,7 @@ function iniciaC6Aprovador(amb) {
   const muda = (fase, m) => { esta.fase = fase; esta.m = m || ''; esta.t = agora(); quadro(); return fase; };
   const naLista = () => /\/UI\.AprovacaoConsultaAnd\.aspx$/i.test(win.location.pathname), noInicio = () => /^\/WebAutorizador\/?$/i.test(win.location.pathname);
   const seguras = () => get('seg', {}) || {};
-  const segura = (l, R) => { const S = seguras(), v = S[l.num], k = l.dt + ' ' + l.hr, novo = !v || v.k !== k || v.c !== R.c; S[l.num] = { k, c: R.c, m: R.m, tp: R.tp || '', nome: l.nome, val: l.val, t: agora(), t0: novo ? agora() : v.t0, n: v && v.k === k && v.c === R.c ? (+v.n || 0) + 1 : 1 }; for (const x in S) if (agora() - (+S[x].t || 0) > 20 * 864e5) delete S[x]; set('seg', S); if (novo) { anota('⏸️ não aprovei a ' + l.num + ' (' + l.nome + '): ' + R.m); if (R.c !== 'nuvem') nuvem({ n: l.num, s: R.c }); } };
+  const segura = (l, R) => { const S = seguras(), v = S[l.num], k = l.dt + ' ' + l.hr, novo = !v || v.k !== k || v.c !== R.c; S[l.num] = { k, c: R.c, m: R.m, tp: R.tp || '', nome: l.nome, val: l.val, t: agora(), t0: novo ? agora() : v.t0, n: v && v.k === k && v.c === R.c ? (+v.n || 0) + 1 : 1 }; for (const x in S) if (agora() - (+S[x].t || 0) > 20 * 864e5) delete S[x]; set('seg', S); if (novo) { anota('⏸️ não aprovei a ' + l.num + ' (' + l.nome + '): ' + R.m); if (R.c !== 'golpe') nuvem({ n: l.num, s: R.c }); } };
   const solta = n => { const S = seguras(); if (S[n]) { delete S[n]; set('seg', S); } };
   const volta = async () => {
     if (+get('off', 0)) return muda('pausado', 'pausado por você');
@@ -154,22 +159,28 @@ function iniciaC6Aprovador(amb) {
     set('ref', E.L.length); const A = E.L.filter(ehCorban); Object.assign(esta, { lidas: E.L.length, corban: A.length, leu: agora() }); nuvem({ b: 1, v: VERSAO, p: A.length });
     const S0 = seguras(); for (const n in S0) if (!A.some(l => l.num === n) && E.L.some(l => l.num === n)) solta(n);   /* saiu da análise Corban (aprovada à mão, cancelada) */
     let fez = 0; for (const l of A) { const C = cfg(), S = seguras()[l.num]; if (jaSegurou(S, l, agora())) continue; const P = pre(l, C); if (P.r === 'segura') { segura(l, P); continue; }
-      if (S && S.k === l.dt + ' ' + l.hr && (S.c === 'conta' || S.c === 'nuvem') && paga(S.tp)) { const v = await nuvem({ n: l.num, t: S.tp }); if (!v || v.r !== 'ok') { segura(l, !v ? { c: 'nuvem', tp: S.tp, m: 'a nuvem não respondeu se há conta para trocar' } : { c: 'conta', tp: S.tp, m: S.c === 'conta' ? S.m : 'tem conta para trocar antes de pagar' }); continue; } }   /* pergunta de novo sem abrir a proposta */
+      if (S && S.k === l.dt + ' ' + l.hr && S.c === 'golpe') { const v = await nuvem({ n: l.num, t: S.tp }); if (!v || v.r !== 'ok') { segura(l, { c: 'golpe', tp: S.tp, m: GOLPE }); continue; } }   /* pergunta de novo sem abrir a proposta; sem resposta, continua segurando esta */
       if (+get('off', 0) || agora() - mexeu() < MIN) break; muda('abrindo', 'conferindo a ' + l.num); const R = await trata(l);
       if (R.r === 'login') { muda('login', R.m); amb.login(); return 'login'; }
-      if (R.r === 'aprovou' || R.r === 'duvida') { const F = get('feitos', []) || []; F.push({ n: l.num, nome: l.nome, tp: R.tp, val: l.val, t: agora(), dep: R.dep || '', dv: R.r === 'duvida' ? 1 : 0 }); set('feitos', F.slice(-400)); solta(l.num); anota((R.r === 'aprovou' ? '✅ aprovei a ' : '❔ ' + R.m + ': ') + l.num + ' (' + l.nome + '), ' + (NOMES[R.tp] || '') + ' de R$ ' + brl(l.val) + (R.dep ? ' → ' + R.dep : '')); fez++; }
+      if (R.r === 'aprovou' || R.r === 'duvida') { const F = get('feitos', []) || []; F.push({ n: l.num, nome: l.nome, tp: R.tp, val: l.val, t: agora(), dep: R.dep || '', dv: R.r === 'duvida' ? 1 : 0 }); set('feitos', F.slice(-400)); solta(l.num); anota((R.r === 'aprovou' ? '✅ aprovei a ' : '❔ ' + R.m + ': ') + l.num + ' (' + l.nome + '), ' + (NOMES[R.tp] || '') + ' de R$ ' + brl(l.val) + (R.dep ? ' → ' + R.dep : '') + (R.sem ? ' · na tela não estava marcado: ' + R.sem : '')); fez++; }
       else if (R.r === 'ja') solta(l.num); else if (R.r === 'ensaio') { anota('🧪 ' + R.m + ' (' + l.num + ')'); segura(l, { c: 'ensaio', tp: R.tp, m: R.m }); } else segura(l, R); await esp(1500); }
     return muda('ok', fez ? 'aprovei ' + fez + ' agora' : ''); };
 
   /* ---------- 5. O QUADRO NO CANTO ---------- */
   const hm = t => t ? new Date(t).toTimeString().slice(0, 5) : '--:--', hoje = t => new Date(t).toDateString() === new Date().toDateString();
-  const quadro = () => { try { if (!doc0.body) return; let q = doc0.getElementById('dins_c6ap_q'); if (!q) { q = doc0.createElement('div'); q.id = 'dins_c6ap_q'; q.style.cssText = 'position:fixed;left:10px;bottom:10px;z-index:2147483000;background:#fff;border:2px solid #f5c400;border-radius:8px;padding:8px 10px;font:12px/1.45 Arial,sans-serif;color:#222;max-width:330px;box-shadow:0 3px 12px rgba(0,0,0,.25)'; doc0.body.appendChild(q); }
-      const F = (get('feitos', []) || []).filter(x => hoje(x.t)), S = Object.entries(seguras()).filter(([, v]) => v.c !== 'nuvem' || (+v.n || 0) >= 2), off = +get('off', 0); q.textContent = ''; const poe = (tx, st) => { const e = doc0.createElement('div'); e.textContent = tx; if (st) e.style.cssText = st; q.appendChild(e); return e; };
-      poe('🤖 Aprovador do C6 ' + (off ? '· PAUSADO' : '· ligado'), 'font-weight:bold;font-size:13px'); poe('Última leitura ' + hm(esta.leu) + ' · ' + (esta.lidas || 0) + ' propostas · hoje aprovei ' + F.length); if (esta.m) poe(esta.m, 'color:#555');
-      for (const x of F.slice(-4).reverse()) poe('✅ ' + hm(x.t) + ' ' + x.n + ' ' + x.nome.split(' ').slice(0, 2).join(' ') + ' · R$ ' + brl(x.val)); for (const [n, v] of S.slice(-4)) poe('⏸️ ' + n + ' ' + String(v.nome || '').split(' ').slice(0, 2).join(' ') + ': ' + v.m, 'color:#b00020');
-      const b = doc0.createElement('button'); b.type = 'button'; b.textContent = off ? 'Ligar' : 'Pausar'; b.style.cssText = 'margin-top:6px;font:12px Arial;padding:3px 10px;cursor:pointer'; b.onclick = ev => { ev.stopPropagation(); set('off', off ? 0 : 1); anota(off ? '▶️ ligado de novo' : '⏹️ pausado no botão'); muda(off ? 'ligando' : 'pausado', off ? 'volto a ler em até 3 min' : 'pausado por você'); }; q.appendChild(b); } catch (e) {} };
+  /* 1.1: fica só a abinha no canto (uma linha); clicar abre o quadro para cima, clicar de novo desce. 'quadro' = 1 aberto · 0 fechado (nasce fechado) */
+  const quadro = () => { try { if (!doc0.body) return; let q = doc0.getElementById('dins_c6ap_q'); if (!q) { q = doc0.createElement('div'); q.id = 'dins_c6ap_q'; doc0.body.appendChild(q); }
+      const ab = !!+get('quadro', 0), off = !!+get('off', 0), F = (get('feitos', []) || []).filter(x => hoje(x.t)), S = Object.entries(seguras()), rol = (q.querySelector('[data-c6ap="corpo"]') || {}).scrollTop || 0;
+      q.style.cssText = 'position:fixed;left:0;bottom:0;z-index:2147483000;background:#fff;border:1px solid ' + (S.length || off ? '#b00020' : '#f5c400') + ';border-left:0;border-bottom:0;border-radius:0 6px 0 0;font:11px/1.35 Arial,sans-serif;color:#222;box-sizing:border-box;max-width:' + (ab ? '240px' : '170px') + ';box-shadow:0 0 5px rgba(0,0,0,.18)'; q.textContent = '';
+      const poe = (pai, tag, tx, st) => { const e = doc0.createElement(tag); e.textContent = tx; if (st) e.style.cssText = st; pai.appendChild(e); return e; };
+      const aba = poe(q, 'div', '🤖 C6 ' + (off ? 'PAUSADO' : '✅' + F.length + (S.length ? ' ⏸️' + S.length : '')) + (ab ? ' ▼' : ' ▲'), 'cursor:pointer;padding:3px 8px;font-weight:bold;white-space:nowrap;user-select:none'); aba.setAttribute('data-c6ap', 'aba'); aba.title = ab ? 'Descer o quadro do aprovador' : 'Abrir o quadro do aprovador'; aba.onclick = ev => { ev.stopPropagation(); set('quadro', ab ? 0 : 1); quadro(); };
+      if (!ab) return;
+      const c = poe(q, 'div', '', 'max-height:150px;overflow-y:auto;padding:0 8px 6px;border-top:1px solid #eee'); c.setAttribute('data-c6ap', 'corpo');
+      poe(c, 'div', 'Aprovador do C6 ' + (off ? '· pausado' : '· ligado') + ' · leitura ' + hm(esta.leu) + ' · hoje aprovei ' + F.length, 'margin-top:4px'); if (esta.m) poe(c, 'div', esta.m, 'color:#555');
+      for (const [n, v] of S.slice(-6)) poe(c, 'div', '⏸️ ' + n + ' ' + String(v.nome || '').split(' ').slice(0, 2).join(' ') + ': ' + v.m, 'color:#b00020'); for (const x of F.slice(-6).reverse()) poe(c, 'div', '✅ ' + hm(x.t) + ' ' + x.n + ' ' + x.nome.split(' ').slice(0, 2).join(' ') + ' · R$ ' + brl(x.val));
+      const b = poe(c, 'button', off ? 'Ligar' : 'Pausar', 'margin-top:5px;font:11px Arial;padding:2px 8px;cursor:pointer'); b.type = 'button'; b.onclick = ev => { ev.stopPropagation(); set('off', off ? 0 : 1); anota(off ? '▶️ ligado de novo' : '⏹️ pausado no botão'); muda(off ? 'ligando' : 'pausado', off ? 'volto a ler em até 3 min' : 'pausado por você'); }; c.scrollTop = rol; } catch (e) {} };
 
-  const W = amb.pagina || win; try { W.dinsAprovador = { estado: () => ({ versao: VERSAO, fase: esta.fase, m: esta.m || '', leu: hm(esta.leu), lidas: esta.lidas, corban: esta.corban, off: +get('off', 0), ensaio: +get('ensaio', 0), hoje: (get('feitos', []) || []).filter(x => hoje(x.t)).map(x => hm(x.t) + ' ' + x.n + ' R$ ' + brl(x.val) + ' → ' + x.dep), seguras: Object.entries(seguras()).map(([n, v]) => n + ' ' + v.c + ': ' + v.m), diario: (get('diario', []) || []).slice(-12).map(x => hm(x.t) + ' ' + x.m) }), pausa: () => { set('off', 1); quadro(); return 'pausado'; }, liga: () => { set('off', 0); quadro(); return 'ligado'; } }; } catch (e) {}
+  const W = amb.pagina || win; try { W.dinsAprovador = { estado: () => ({ versao: VERSAO, fase: esta.fase, m: esta.m || '', leu: hm(esta.leu), lidas: esta.lidas, corban: esta.corban, off: +get('off', 0), ensaio: +get('ensaio', 0), quadro: +get('quadro', 0), hoje: (get('feitos', []) || []).filter(x => hoje(x.t)).map(x => hm(x.t) + ' ' + x.n + ' R$ ' + brl(x.val) + ' → ' + x.dep), seguras: Object.entries(seguras()).map(([n, v]) => n + ' ' + v.c + ': ' + v.m), diario: (get('diario', []) || []).slice(-12).map(x => hm(x.t) + ' ' + x.m) }), pausa: () => { set('off', 1); quadro(); return 'pausado'; }, liga: () => { set('off', 0); quadro(); return 'ligado'; } }; } catch (e) {}
   const laco = async () => { quadro(); await esp(amb.ini === undefined ? 8000 : amb.ini); for (;;) { try { await volta(); } catch (e) { muda('erro', 'falhou: ' + String((e && e.message) || e).slice(0, 100)); } if (amb.para && amb.para()) return; await esp(esta.fase === 'gente' || esta.fase === 'tela' ? MIN : Math.max(1, cfg().cada) * MIN); } };
   return { VERSAO, volta, laco, esta, leEsteira, trata, tiraFiltro };
 }

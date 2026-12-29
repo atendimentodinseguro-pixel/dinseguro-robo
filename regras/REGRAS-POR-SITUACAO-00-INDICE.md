@@ -636,3 +636,4 @@
 - **29/12/2026 10:26 — OFERTA SEMPRE COMPLETA, COM O AUMENTO [B1216]** (trocas + aumento; empréstimo novo + aumento de bônus; o código da nuvem espera o OK dela) → arquivo 04, penúltima e última seções.
 - **29/12/2026 10:48 — SEM LIGAÇÃO em aumento, troca e empréstimo novo abaixo de R$ 5 mil [B1219]**, tudo pelo chat; e liberação do CLT no C6 e login da Presença não viram mais tarefa → RESPOSTA-RAPIDA e arquivo 04.
 - **29/12/2026 10:57 — TBM COM MARGEM: TENTAR O DESBLOQUEIO AGORA** (procedimento normal com o vídeo); o 135 só se o INSS não deixar, para saber o dia que completa 60 dias da alteração → arquivo 07. Responde a pergunta que estava aberta desde 28/12.
+- **29/12/2026 11:08 — C6, análise Corban: é só aprovar, mesmo com documento desmarcado na tela** (aprovador 1.1; só segura novo acima de R$ 30 mil, nome ou valor diferente, cartão ou saque, proposta aberta por outra pessoa e recado de golpe) → arquivo 07, B538.

@@ -416,7 +416,8 @@ Desligar: `B1175 = 0`.
 ## C6 aprovador: um Chrome só para aprovar a análise Corban (Stefany 28/12/2026 21:17)
 - É outro Chrome do mesmo computador, com o usuário APROVADOR do C6. Não é o do atendimento. Uma aba só, na lista Aprovação / Consulta, e a janela tem que ficar aberta.
 - O robô é instalado pelo Tampermonkey desse Chrome (`dinseguro-c6-aprovador.user.js`), que baixa sempre a versão nova de `c6-aprovador.js` do main. ⚠️ Não instalar no Chrome do atendimento.
-- Ver o estado: o quadro no canto da tela, ou `dinsAprovador.estado()` no console da aba (só leitura). Parar: botão Pausar ou `dinsAprovador.pausa()`.
+- Ver o estado: a abinha no canto de baixo da tela (✅ aprovadas hoje, ⏸️ paradas; clicar abre o quadro, clicar de novo desce: Stefany 29/12 11:07, "não vai dominar muito a tela"), ou `dinsAprovador.estado()` no console da aba (só leitura). Parar: botão Pausar, dentro do quadro, ou `dinsAprovador.pausa()`.
+- Versão nova: ele procura a cada 30 min e troca quando ninguém mexeu na aba nos últimos 5 min. Para valer na hora, F5 na aba.
 - Com alguém usando a aba ele espera 3 min. Com uma proposta aberta na tela, espera; depois de 15 min parada, clica em Voltar.
 - Caiu a sessão → ele tenta entrar com o que o Chrome salvou; se não der, mostra um quadro pedindo 1 clique.
 - A lista do C6 guarda na sessão a página e o filtro: não mexer na aba enquanto ele lê. Filtro esquecido (só pendentes, por exemplo) ele tira sozinho.
