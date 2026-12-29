@@ -1,0 +1,6 @@
+[
+ [
+  "      await env.DB.prepare('UPDATE semresp SET chamado = ?2 WHERE conv = ?1').bind(r.conv, ag).run();\n      const tx = String(u.text",
+  "      if (String(env.B1192 || '1') !== '0' && await outra984(env, r.fone, r.conv, T(u))) { await env.DB.prepare('DELETE FROM semresp WHERE conv = ?1').bind(r.conv).run(); try { await cntMais(env, 'b1192_outra'); } catch (e) {} continue; }   /* B1192 (plantão 28/12 20h, final 5629: 11 chamadas do agente no mesmo dia, de 30 em 30 min): a conversa anotada está encerrada e o cliente já foi respondido em OUTRA conversa aberta → sai da lista (mesma conferência da B984). Leitura falhou ou ninguém respondeu na outra = chama como antes. B1192 = 0 desliga; contador b1192_outra */\n      await env.DB.prepare('UPDATE semresp SET chamado = ?2 WHERE conv = ?1').bind(r.conv, ag).run();\n      const tx = String(u.text"
+ ]
+]

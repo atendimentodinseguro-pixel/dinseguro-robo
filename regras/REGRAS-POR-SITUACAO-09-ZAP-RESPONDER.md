@@ -365,3 +365,9 @@ A nuvem marca quem já recebeu seis mensagens padrão, no Zap e no WhatsApp Web 
 8. Conta o que sair a partir da publicação; o que foi mandado antes não ganha etiqueta.
 
 Desligar: `B1117 = 0` (volta ao que era; as etiquetas já postas ficam).
+
+## "Cliente sem resposta" não conta a conversa encerrada de quem já foi respondido em outra [B1192] (28/12/2026; OK da Stefany 28/12 23:02)
+
+- O mesmo cliente pode ter uma conversa encerrada, com a última fala dele, e outra aberta em que você já respondeu. A nuvem agora confere a outra antes de chamar: respondido lá → não chama.
+- Ninguém respondeu na outra, ou não deu para ler → chama, como sempre. Cliente nunca fica sem resposta.
+- `B1192 = 0` desliga. Contador `b1192_outra`.
