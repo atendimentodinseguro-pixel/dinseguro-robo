@@ -1,0 +1,18 @@
+[
+ [
+  "async function tbm1229(env) {",
+  "/* B1232: a ficha da proposta (/proposals/ID) não traz a etapa (stage); só a lista traz. Cancelada = data de cancelamento ou o banco em REPROVADA/CANCELADA; paga = data de pagamento ou de averbação */\nconst fim1232 = d => { const s = String((d && d.stage) || ''), D = (d && d.dates) || {}, b = (d && d.bank_reference) || {}; if (s === 'canceled' || D.cancellation_date || /REPROVAD|CANCELAD/i.test(String(b.bank_status || '') + ' ' + String(b.bank_status_description || ''))) return 'cancelada'; return s === 'paid' || D.payment_date || D.endorsement_date ? 'paga' : ''; };\nasync function tbm1229(env) {"
+ ],
+ [
+  "const st = String(d.stage || ''); if (st !== 'in_progress' && st !== 'awaiting_formalization') { await grava('proposta ' + st); continue; } if (livreTop929(env, R, d) || !tbm892(R)) { await grava('o banco não fala mais em TBM'); continue; }",
+  "const fp = fim1232(d); if (fp) { S.fim = 1; await grava('proposta ' + fp); continue; } if (livreTop929(env, R, d) || !tbm892(R)) { S.fim = 1; await grava('o banco não fala mais em TBM'); continue; } delete S.fim;"
+ ],
+ [
+  "try { S = JSON.parse((await kq('tbmr_' + id)) || '{}') || {}; } catch (e) {} if (S.dia === dia ||",
+  "try { S = JSON.parse((await kq('tbmr_' + id)) || '{}') || {}; } catch (e) {} if (S.m === 'proposta ') { delete S.dia; delete S.m; }   /* tbm|refaz (B1232) */ if (S.dia === dia ||"
+ ],
+ [
+  "if (r && /^tbm\\|/.test(String(r.v))) { vivo = true; break; }",
+  "if (r && /^tbm\\|/.test(String(r.v))) { const s32 = await env.DB.prepare('SELECT v FROM kv WHERE k = ?1').bind('tbmr_' + id).first(); if (s32 && /\"fim\":1/.test(String(s32.v))) continue; vivo = true; break; }"
+ ]
+]
