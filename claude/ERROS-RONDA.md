@@ -1152,3 +1152,9 @@
   - **Final 4208:** troca refeita (C6 980769069 e 980769070), ainda sem link; retorno do agente às 18:45.
   - **ABERTAS:** 5797 (final 2239: assinou às 18:13, acompanhar a CIP; retorno 30/12 às 14h) · **Daycoval, só pela tela** (5664, 5718, 5719, 5748, 5801 e 5804: o robô pega o pedido, para em ficha_ok e não digita; a aba estava na tela de entrada às 12:09, estado de agora não visto) · 5805 (final 5967: quem veio pelo código ASS às 13:44 recebeu "só um minutinho", ninguém atendeu e a conversa fechou sozinha às 16:16; hoje já está em atendimento em outra conversa; causa não achada). As anteriores seguem como nos registros acima.
   - Próximo número livre: **B1276**; robô 18.14.
+
+- **29/12 18:44 — engenheiro da nuvem (mesma sessão das 18:37): falhas 5806 a 5808 lidas.** Nenhuma mensagem nem nota a cliente. A bateria falhou só nos 11 arquivos antigos (B1015), com a mesma saída.
+  - **B1276 PUBLICADA às 18:41** (2 trechos, 3567115 → 3568107, ar igual: true, configurações iguais: true) (5807, final 4208): a nota dizia "não digitar outra e não mandar o link antigo. O link novo é para mandar", e a B950 segurou o link novo. Agora, só no envio do link e só quando a própria nota diz que o link é para mandar, essas duas frases não seguram; qualquer outra ordem da nota segura como antes, e a digitação não muda. `teste_b1276` 11·0. `B1276 = 0` desliga; contador `b1276_link`. **Falta ver com cliente de verdade.** Corrige o registro das 18:37: o link novo do 4208 já foi mandado pelo agente às 18:33; retorno 30/12 às 9h.
+  - **Vistas:** 5807 e 5808 (final 1533: recusou, encerrado, sem ação).
+  - **ABERTA, com prazo:** 5806 (final 4664: falta o motivo do C6 para as 3 trocas recusadas na CIP). Três clientes têm retorno marcado para 30/12 às 14h por essas recusas: finais 4664, 2239 e 4893.
+  - Próximo número livre: **B1277**; robô 18.14.
