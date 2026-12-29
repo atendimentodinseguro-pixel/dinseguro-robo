@@ -31,7 +31,7 @@ Caso de 23/12 (Zap, cliente final 6904, troca de contrato para o C6): o cliente 
 - **CLIENTE COM 2 BENEFÍCIOS** [B113, B939] (Stefany 24/11 e 25/12 16:34): **mesmo código** e os dois ativos → vale só o mais recente (DDB) que tem margem, na simulação, na oferta e na digitação; nada de "os seus 2 benefícios têm valor liberado". **Códigos diferentes** → os dois juntos. Benefício inativo nunca conta.
 - ⛔⛔ **SÓ VAI PARA A STEFANY O QUE DEPENDE DELA** [B952] (Stefany 25/12 19:33: "muita coisa dá para ser feita pelo próprio agente… coisa de dígito verificador, coisa básica, não deveria estar chegando como um problema para mim, que já deveria estar sendo resolvido"). `STEFANY: PENDENTE — …` serve só para:
   1. **ligar** para o cliente (com o dia e a hora: `LIGAR amanhã (26/12), às 10h, para …`);
-  2. **aprovar dentro do banco** (análise Corban, master);
+  2. **aprovar dentro do banco**: o master da FACTA (a análise Corban do C6 quem aprova é o robô, desde 28/12: não escreva pendência para ela por isso);
   3. **trocar a conta de proposta JÁ ASSINADA**, depois que o cliente mandou a conta certa;
   4. **golpe, "não reconheço esse empréstimo", Procon, reclamação séria**, ou cliente que pede uma pessoa;
   5. **login ou senha de banco bloqueado** no New Corban, banco em que você não sabe se temos acesso, assunto que só o comercial do banco responde (o cliente de 60+ em estado que exige assinatura física saiu daqui em 26/12: vai para o Qualibank, regra B1011);

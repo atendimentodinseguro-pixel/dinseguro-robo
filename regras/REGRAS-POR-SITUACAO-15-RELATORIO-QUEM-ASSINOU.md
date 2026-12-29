@@ -60,7 +60,7 @@ A nuvem só grava o anúncio do Zap desde **17/12/2026 00:43**. Clientes do Zap 
 - **FACTA e Quali, portabilidade + refin da port com comissão no bruto** (Stefany 23 e 24/12): a portabilidade recebe a mesma % do refin, sobre o saldo dela. O C6 continua como está acima (refin da port sobre o troco).
 - **C6, o que conta como assinada:** formalização CONCLUÍDO, ou PENDENTE DOCUMENTOS (assinou e falta o banco aceitar o documento). **Não conta:** NÃO INICIADO, AGUARDA SELFIE, AGUARDANDO ENVIO DOC., PENDENTE DOC E SELFIE e atividade AGUARDA FORM DIG WEB (o documento só entra pelo link do cliente).
 - **C6, onde confirmar:** na tela do Autorizador. O status guardado na tabela `lt` atrasa e já veio diferente da tela (25/12): serve para achar mudança, não para afirmar.
-- **ANALISE CORBAN no C6** depois da assinatura = precisa da aprovação da Stefany. Avisar no alto da resposta.
+- **ANALISE CORBAN no C6** depois da assinatura = o robô aprovador aprova sozinho em até 3 min (28/12 21:44; portabilidade e refin de qualquer valor, empréstimo novo até R$ 30 mil). Avisar no alto da resposta só a que está nessa fase há mais de 20 min.
 - **Período que ela pede agora:** de 18/12 até hoje, num arquivo completo, mais o arquivo do dia. "E agora" e "Atualiza" = conferir de novo e mandar só se mudou.
 - **No chat, para cada um que entrou:** banco, serviço, valor, **anúncio e campanha**. Sem anúncio gravado, escrever isso.
 - **Cliente com várias propostas:** conferir uma a uma pelo número. A cancelada, a repetida e a travada por margem ficam fora; a que vale fica.
