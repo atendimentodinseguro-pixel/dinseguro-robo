@@ -1142,3 +1142,5 @@
   - **Ainda esperando o link do C6 às 18:23:** 1811 (980768947, gravada às 18:07); o agente tem retorno às 18:25.
   - **ABERTAS, sem conserto feito:** 5775 (a prévia do /ag/port tira o pedido de "erro") · 5782 (áudio vira tarefa do agente) · 5793 e 5803 (final 4932, CLT e FGTS) · 5797 (final 2239, acompanhar a CIP) · 5801 (final 6434: o DIGITAR voltou ao Daycoval em vez de ir ao C6 pela API). As anteriores seguem como nos registros acima.
   - Próximo número livre: **B1275**; robô 18.14.
+
+- **29/12 18:25 — auditoria, quem averbou a proposta da cliente com 00 K (final 1271, C6, ver a B1263): foi o próprio C6.** Pela linha do tempo do banco: selfie analisada e APROVADO às 16:31, "Confirmação de averbação realizada com sucesso" às 16:32 e só depois a esteira passou por AVERBE JÁ (16:33) e AGUARDA ANUENCIA (16:36). Não houve ordem da nuvem nem clique do robô. Depois da assinatura e da selfie a averbação do C6 anda sozinha quando o benefício está livre: a trava de documento e de AVERBE JÁ não impede isso.
