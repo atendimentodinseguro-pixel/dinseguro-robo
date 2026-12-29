@@ -1,0 +1,10 @@
+[
+ [
+  "para outro banco, o *' + nov + '*. O pedido que você assinou",
+  "para outro banco, o *' + nov + '*' + ((x => x && x !== nov ? ' (' + x + ')' : '')(RPT_BCO[String(+c15.ced.cod || '')])) + '. O pedido que você assinou"
+ ],
+ [
+  "', e por isso ele voltou. Da sua parte está tudo certo.\\n\\nJá refiz a sua troca direto com o ' + nov + ' ✅\\n\\n' + conta; return; }   /* B1215 */",
+  "', e por isso ele voltou.\\n\\nJá refiz a sua troca direto com o ' + nov + ' ✅ *Agora falta só você assinar de novo*, igual da outra vez: toca no link, aceita e tira a selfie.\\n\\n' + conta; return; }   /* B1215 · B1222: diz o que falta fazer */"
+ ]
+]
