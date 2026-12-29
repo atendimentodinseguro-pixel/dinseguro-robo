@@ -449,6 +449,14 @@ Desligar: `B1175 = 0`.
 - `v1808_off = 1` desliga · `le1808_min` = de quantos em quantos minutos (5 a 60; 10 é o normal).
 - ⚠️ Esta parte vale para a aba do robô. Não abrir a lista Aprovação / Consulta do C6 em outra aba do mesmo Chrome enquanto ele lê: o C6 guarda a página e o filtro na sessão.
 
+## Robô 18.13: reapresenta o pagamento que o Quali devolveu (pedido da Stefany 29/12/2026 17:41 e 18:02)
+
+- **Por que:** na hora de pagar, o Quali troca a conta da proposta pela conta do INSS; se ela não recebe, o pagamento volta e ficava parado até alguém ver.
+- **O que ele faz:** com a ordem da nuvem (B1272), a aba do Quali abre o contrato, confere o número e o status "Reapresentação de Pagamento", lê a conta que foi recusada e faz Ações → Reapresentar → PIX, Transferência bancária, com a conta do contrato assinado. Confere os sete campos de novo e só então clica em Confirmar.
+- **O que ele não faz:** não mexe se o contrato saiu desse status, se a conta recusada é a própria conta do contrato, se a conta está incompleta ou se algum campo não ficou como devia. Depois do Confirmar nunca repete sozinho. A ordem vale 40 minutos. O número da conta não vai para o registro, só o final.
+- **Conta que não aceita o tipo de transação:** ele repete a mesma conta com o tipo trocado (corrente/poupança), como foi resolvido em 24/12.
+- **Ainda não visto ao vivo.** `v1813_off = 1` desliga.
+
 ## Robô 18.12: lê a tela "AJUSTAR DADOS BANCÁRIOS" do C6 e aceita de novo a ordem de cancelar (OK da Stefany 29/12/2026 16:39)
 
 - **Por que:** a Stefany pediu em 29/12 (11:00 e 12:38) que a conta recusada pelo INSS seja ajustada pelo robô ("mandar o robô ajustar"). A proposta fica em AJUSTAR DADOS BANCAR, assinada, e a tela do C6 tem duas contas: a de PAGAMENTO do benefício (a do INSS) e a de LIBERAÇÃO do crédito. Antes de gravar qualquer coisa é preciso saber como essa tela é.
