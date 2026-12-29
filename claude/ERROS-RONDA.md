@@ -897,3 +897,5 @@
 - **29/12 12:02 — B1205 PUBLICADA (auditoria; OK da Stefany 29/12 11:48): "ATÉ AMANHÃ" NÃO É "VOU ASSINAR DEPOIS".** "Até amanhã" sozinho deixou de contar como adiamento da assinatura, e depois do "me diz um horário" só vale fala com hora ou de adiar. teste_b1205 12·0. Falha 5345. **Falta ver com cliente de verdade.** `B1205 = 0` desliga.
 
 - **29/12 12:03 — B1212 PUBLICADA (auditoria; OK da Stefany 29/12 11:48): "O OUTRO LINK PODE DESCONSIDERAR" SÓ QUANDO É DO MESMO PRODUTO.** No aviso de aprovado, a frase não sai mais quando o outro link é de outro produto (aumento, troca, renovação). teste_b1212 6·0. **Falta ver com cliente de verdade.** `B1212 = 0` desliga.
+
+- **29/12 12:04 — B1213 PUBLICADA (auditoria; OK da Stefany 29/12 11:48): O BANCO RESERVA RESPEITA A NOTA DO AGENTE E O BANCO QUE JÁ REPROVOU.** Daycoval não saiu: antes de simular no banco reserva, a nuvem para se há nota do agente mandando não digitar, e pula o banco que reprovou o CPF há menos de 30 dias. teste_b1213 11·0. Falha 5419. **Falta ver com cliente de verdade.** `B1213 = 0` desliga.

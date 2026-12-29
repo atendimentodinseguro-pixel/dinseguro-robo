@@ -652,3 +652,4 @@
 - **29/12/2026 — DOCUMENTO QUE O ROBÔ JÁ ANEXOU SAI DA FILA [B1206].** Vale também a hora em que o robô anexou, e não só a do pedido: a proposta não fica 48 h na fila chamando o agente a cada foto.
 - **29/12/2026 — "ATÉ AMANHÃ" NÃO É "VOU ASSINAR DEPOIS" [B1205].** "Até amanhã" sozinho deixou de contar como adiamento da assinatura, e depois do "me diz um horário" só vale fala com hora ou de adiar.
 - **29/12/2026 — "O OUTRO LINK PODE DESCONSIDERAR" SÓ QUANDO É DO MESMO PRODUTO [B1212].** No aviso de aprovado, a frase não sai mais quando o outro link é de outro produto (aumento, troca, renovação).
+- **29/12/2026 — O BANCO RESERVA RESPEITA A NOTA DO AGENTE E O BANCO QUE JÁ REPROVOU [B1213].** Daycoval não saiu: antes de simular no banco reserva, a nuvem para se há nota do agente mandando não digitar, e pula o banco que reprovou o CPF há menos de 30 dias.
