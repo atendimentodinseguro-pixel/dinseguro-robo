@@ -378,3 +378,5 @@ Caso real 22/12 (FACTA, cliente final 5757): link de valor errado → a nuvem ma
 - **"Proposta recusada pela Núclea · ECTC0225" (a CIP pediu para refazer)** (Stefany 29/12/2026, B1251) → a nuvem refaz a troca sozinha, com os mesmos dados, e manda o link novo com o aviso. Você só entra se ela te chamar com o motivo. Ao cliente: "a central que liga os bancos pediu para fazer o pedido de novo; é coisa do sistema deles". Nunca diga recusada, negada ou cancelada. Cliente com 00 K: ninguém refaz sem a Stefany mandar.
 
 - **"O SEU PEDIDO À NUVEM FOI CORTADO NO MEIO"** (29/12/2026, B1254) → a nuvem foi interrompida enquanto fazia o seu pedido. Confira na conversa e no New Corban: saiu → siga dali; não saiu → escreva o pedido de novo, na hora. Cliente esperando → 1 linha para ele.
+
+- **"C6 PEDE DOCUMENTO" ou "QUALI PEDE DOCUMENTO" com o cliente sem conversa aberta** (29/12/2026, B1259) → uma mensagem curta pelo WhatsApp Web (rota /ag/wa) pedindo a foto do RG, frente e verso, ou da CNH; se o chamado falar em SELFIE, diga que ela é tirada pelo link do banco. Ele já mandou a foto, até em outra proposta → não peça: mande o robô anexar.

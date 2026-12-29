@@ -25,8 +25,8 @@ r = await vig({ encerrada: 1 }, ENV); T('4472: sem conversa no Zap → chama o a
 r = await vig({ fechada: 1 }, ENV, {}, cli(2)); T('conversa encerrada → chama', r.n === 1 && r.wa, r);
 r = await vig({}, ENV, {}, cli(30)); T('janela fechada → chama', r.n === 1 && r.wa, r);
 r = await vig({}, ENV, {}, cli(1)); T('janela aberta → caminho antigo', r.n === 0 && r.doc && !r.wa, r);
-r = await vig({ encerrada: 1 }, 'PENDENTE DOC E SELFIE'); T('sem assinatura (falta selfie) → não chama', r.n === 0 && !r.wa, r);
+r = await vig({ encerrada: 1 }, 'PENDENTE DOC E SELFIE', { B1259: '0' }); T('falta a selfie, com a B1259 desligada → não chama (era assim até 29/12)', r.n === 0 && !r.wa, r);
 r = await vig({ fechada: 1 }, ENV, { B1004: '0' }, cli(2)); T('B1004 = 0, encerrada → como era', r.n === 0 && r.k9 === 'sem conversa aberta no Zap', r);
-r = await vig({ encerrada: 1 }, ENV, { B1004: '0' }); T('B1004 = 0, sem conversa → como era', r.n === 0 && !r.wa, r);
+r = await vig({ encerrada: 1 }, ENV, { B1004: '0', B1259: '0' }); T('B1004 = 0, sem conversa → como era', r.n === 0 && !r.wa, r);
 r = await vig({ fechada: 1 }, ENV, {}, () => cli(2)().concat([{ _id: 'm2', autor: 'atendente', createdAt: new DataReal(BR(26, 9)).toISOString(), mensagem: { mensagem: 'Me manda a foto do seu RG (frente e verso)?', type: 'text' } }])); T('já pedido → não repete', r.n === 0 && r.k9 === 'documento já pedido', r);
 console.log('teste_b1004: ' + ok + ' certos · ' + er + ' errados'); process.exit(er ? 1 : 0);

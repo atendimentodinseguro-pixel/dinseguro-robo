@@ -323,3 +323,10 @@ Caso real 22/12 (FACTA, cliente final 5757): link de valor errado → a nuvem ma
 - **Visto na tela do C6 em 23/12 15:31 (proposta em "AGUARDANDO ENVIO DOC." com o documento já anexado pelo robô):** na DOCUMENTAÇÃO estavam marcados CCB, DOC IDENTIFICACAO e o termo do INSS; a SELFIE estava em branco. Ou seja: anexar de novo não resolve — falta o cliente terminar pelo link. Nesses casos o agente orienta o link (via 1) e não pede a foto outra vez.
 - **Cobrança:** venda do dia; 30 min sem resposta → cobrar de novo com o link. Nunca fechar, nunca 00 K.
 - **Proposta com a assinatura digital feita não se cancela:** conta errada → `STEFANY: PENDENTE — trocar a conta da <nº>, já assinada, para …` **uma vez só**; a nuvem avisa a ela quando a proposta averbar (B1138, arquivo 05); AJUSTAR DADOS (cancela e refaz) só com a situação detalhada em `NÃO INICIADO` ou `AGUARDA SELFIE` (ainda sem assinatura; regra de 22/12 23:16).
+
+
+## [B1259, 29/12/2026] BANCO PEDE O DOCUMENTO E O CLIENTE ESTÁ SEM CONVERSA ABERTA NO ZAP
+- A nuvem chama o agente com o motivo "C6 PEDE DOCUMENTO" ou "QUALI PEDE DOCUMENTO". O pedido sai pelo WhatsApp Web (rota /ag/wa), uma vez só, das 8h às 20h.
+- C6 em PENDENTE DOC E SELFIE: pedir as duas coisas na mesma mensagem. A foto vem pelo WhatsApp; a selfie só entra pelo link do banco.
+- Foto que o cliente já mandou, mesmo em outra proposta, serve: não pedir de novo, mandar anexar.
+- Troca que acabou de ser digitada: primeiro sai o link novo, depois o pedido do documento.
