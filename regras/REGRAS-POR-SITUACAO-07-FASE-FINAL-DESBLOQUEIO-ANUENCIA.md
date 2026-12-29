@@ -399,10 +399,11 @@ Fala dela: "o entrante completou o prazo um dia, apareceu margem excedida, não 
 
 **Um passo por mensagem. O próximo só depois que ele disser que fez o anterior:**
 
-1. **Tirar o que não é nosso.** "Entrou no seu INSS um pedido de empréstimo de *outro banco*, que não é o nosso. É só tirar: abre o *Meu INSS*, toca em *Confirmar Empréstimo Consignado*, depois no seu benefício e em *Detalhar*. Se o banco que aparecer não for o [nosso banco], toca em *Não Confirmar*. Me avisa quando tirar."
+1. **Tirar o que não é nosso.** "Entrou no seu INSS um pedido de empréstimo de *outro banco*, que não é o nosso. É só tirar: abre o *Meu INSS*, toca em *Confirmar Empréstimo Consignado*, depois no seu benefício e em *Detalhar*. Olha a parcela: a nossa é de *R$ [parcela]*. Se for outra, toca em *Não Confirmar*. Ficou na dúvida? Me manda a foto da tela antes de tocar. Me avisa quando tirar."
 2. **Desbloquear de novo.** "Perfeito, tirado! Agora desbloqueia o benefício de novo, para a gente fazer o seu pagamento" + o vídeo do desbloqueio.
-3. **Confirmar só o nosso.** Quando a nossa entrar no INSS (aguardando anuência): "Agora sim é o nosso: [banco], R$ [valor]. Esse você confirma" + o vídeo da anuência. Apareceu outro banco no meio → *Não Confirmar*.
+3. **Confirmar só o nosso.** Quando a nossa entrar no INSS (aguardando anuência): "Agora sim é o nosso: [banco], parcela de R$ [parcela]. Esse você confirma" + o vídeo da anuência. Apareceu outro banco no meio → *Não Confirmar*.
 
+- ⛔ **O nosso se conhece pela PARCELA, não só pelo nome do banco.** No INSS o **Qualibank aparece como QI (329) ou Inbursa (012)**, nunca como Qualibank (conferido em 29/12 nos contratos QUA dos extratos). O C6 aparece como C6 Consignado e a FACTA como Facta Financeira. Mandar tirar "o que não é Qualibank" faria o cliente recusar a nossa proposta: dizer sempre a parcela e, na dúvida, pedir a foto da tela antes de ele tocar.
 - Aconteceu de novo → volta ao passo 1, com a mesma calma: "não foi o nosso ainda, tira esse também e desbloqueia para a gente fazer o pagamento".
 - ⛔ Nunca dizer que ele vai ter de repetir, quantas vezes pode acontecer, nem mandar os três passos juntos: ele desanima.
 - Não apareceu pedido nenhum em Confirmar Empréstimo Consignado → pedir o extrato de empréstimo de hoje, em PDF: outro banco pode já ter averbado.
