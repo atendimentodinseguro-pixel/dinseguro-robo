@@ -170,6 +170,13 @@
 - "Retenção do contrato … Valor" da FACTA é desconto de atraso: **não é** retenção do banco antigo.
 - Agente: com a nota "TROCA REFEITA DEPOIS DA RETENÇÃO" na conversa, não digitar outra nem repetir a pergunta. Não teve oferta → confirmar pelo link novo. Aceitou ou recebeu depósito → não cobrar o link e pedir o extrato atualizado.
 - B1176 = 0 volta à B776. Contadores: b1176_refaz, b1176_link, b1176_volta.
+- **O que mudou na noite de 28/12 (B1177, B1184, B1187, B1188 e B1191, todas com o OK da Stefany e vistas com cliente real):**
+  - A troca refeita usa o saldo e a taxa da proposta retida. Extrato mais novo do cliente (até 7 dias) vale mais.
+  - **O Quali diz que o pedido antigo ainda está na CIP** → a nuvem leva a troca para os outros bancos, uma vez.
+  - **"Esta operação já foi enviada com dados diferentes" não é recusa do banco:** é a trava do New Corban contra dois envios do mesmo contrato no mesmo dia. A nuvem confere que o envio anterior morreu e que não há portabilidade viva do contrato e manda de novo sozinha. Vale para qualquer troca. Agente: não dizer ao cliente que o banco recusou; o pedido TROCA pode ser repetido no mesmo dia.
+  - **"Cep … não Encontrado" também não é recusa:** a nuvem digita de novo sozinha, até 2 vezes, com outro endereço do estado do DDD. Agente: só pedir o CEP ao cliente se a nota disser que a troca parou depois disso (aí vale AJUSTAR DADOS cep=, B1168).
+  - **Cliente com a conversa do Zap fechada também tem a régua da portabilidade** (mensagens dos dias, volta do saldo, nova retenção), pelo WhatsApp Web.
+  - Link que fica pronto depois das 20h, sem janela no Zap, sai a partir das 8h pelo WhatsApp Web, com o computador do atendimento ligado.
 
 ## Portabilidade recusada → refazer (B724, 21/12; para a retenção vale a B1176 acima)
 - Sinal: no histórico do New Corban aparece **"Status: Portabilidade Recusada"** e uma perna do par (Port com Refin ou Refin da Port) fica **cancelada/reprovada**. Port e refin andam juntas: caiu uma, cai a outra.
