@@ -501,3 +501,10 @@ Não contam: proposta cancelada por desistência, perna da portabilidade e recus
 - No Quali o pedido guarda só o número da portabilidade. O refinanciamento do mesmo par tem outro número e era lido como "outra troca em andamento": a nuvem recusava o `PEDIDO À NUVEM: TROCA` do contrato reprovado.
 - Agora o par de uma troca que a nuvem conhece não segura o pedido. Troca viva que a nuvem não conhece continua segurando: confira no New Corban antes de refazer.
 - `B1193 = 0` desliga. Contador `b1193_par`.
+
+## Vídeo da portabilidade depois da anuência [B1217] (Stefany 29/12/2026 10:32)
+- Palavras dela: "o momento ideal é naquela mensagem que a gente já manda com a aprovação dele, do prazo, que é posterior a ele fazer a anuência da portabilidade, que é onde ele já manda o saldo para a CIP […] vai ser de extrema importância para aumentar a retenção".
+- **Assinou** → mensagem curta: assinada, o pedido está indo, o próximo passo é a confirmação no Meu INSS. Benefício bloqueado → direto a do desbloqueio.
+- **Fez a anuência da portabilidade** (C6: AG SALDO sem "+ ANUENCIA"; FACTA: "realizada pelo cliente"; Quali: "confirmada") → prazo em data, vídeo `midia/portabilidade-aguardando.mp4` e "Responde COMBINADO". Uma vez por troca, uma por dia para quem tem várias. Sem notícia da anuência → 1 dia útil depois do envio.
+- **Anuência pendente** → nenhuma mensagem de Dia; só a cobrança diária da anuência. A contagem começa na anuência.
+- `B1217 = 0` volta ao de antes; contadores `b1217_ini`, `b1217_video`, `b1217_espera`, `b1217_link`.
