@@ -1,0 +1,10 @@
+[
+ [
+  "const resto = cesta797Resto(O); const vR = resto.reduce((a, y) => a + (+y.valor || 0), 0); if (!resto.length || vR < 300) continue;",
+  "let resto = cesta797Resto(O); let vR = resto.reduce((a, y) => a + (+y.valor || 0), 0); if (!resto.length || vR < 300) continue;"
+ ],
+ [
+  "if (!cesta797Assinou(L, +O.tQuer || +O.t)) continue;",
+  "if (!cesta797Assinou(L, +O.tQuer || +O.t)) continue; if (String(env.B1244 || '1') !== '0' && resto.some(y => y.tipo === 'aumento') && cesta797Assinou(L.filter(x => x && ncEhAum(x)), +O.t)) { resto = resto.filter(y => y.tipo !== 'aumento'); vR = resto.reduce((a, y) => a + (+y.valor || 0), 0); if (!resto.length || vR < 300) { const k76 = 'cesta1244_' + fone; if (!(await kq(k76))) { await kp(k76, ag, 16 * 864e5); try { await cntMais(env, 'b1244_aum'); } catch (e) {} await log(env, 'f2', fone.slice(-4) + ' B797 CESTA: o aumento que faltava já está assinado → não chamo o agente (B1244)'); } continue; } }   /* B1244 (plantão 29/12, falha 5614, final 3088): o cliente escolheu as trocas e o aumento foi digitado e assinado depois; a cesta só olhava a escolha e chamou o agente para oferecer o aumento de novo. B1244 = 0 desliga; contador b1244_aum */"
+ ]
+]
