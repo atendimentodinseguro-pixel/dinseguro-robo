@@ -1,0 +1,22 @@
+[
+ [
+  "emit: String(R.emit || '').slice(0, 16), ctr, cent }; };",
+  "emit: String(R.emit || '').slice(0, 16), ctr, cent, base: +R.base || 0, disp: R.disp }; };   /* base e disp: B1268 */"
+ ],
+ [
+  "async function ext825De(env, P) {",
+  "/* B1268 (engenheiro 29/12, falha 5759, final 1840): a cliente tem 2 benefícios e mandou os dois extratos seguidos. A leitura guardada por telefone fica só com o último PDF (invalidez), e o aumento da pensão voltava 'sem base de cálculo' (B764), com o extrato certo já lido. O livro por benefício (B968) agora guarda também a base e a margem; quando o último extrato é do OUTRO benefício, a conta do aumento usa a leitura do benefício do atendimento, de até 36 h. B1268 = 0 desliga; contador b1268_ben */\nconst b1268On = env => String((env && env.B1268) || '1') !== '0';\nasync function ben1268(env, fone, nb) { try { if (!b1268On(env) || !b968On(env) || !fone || !nb) return null; const x = (await livro968(env, fone, 1)).find(y => y.nb === nb && +y.base > 0 && y.disp !== undefined && y.disp !== null && Date.now() - (+y.e || 0) < 36 * 3600000); if (!x) return null; try { await cntMais(env, 'b1268_ben'); } catch (e) {} return { ok: 1, nb, base: +x.base, disp: x.disp, emit: x.emit || '', b1268: 1 }; } catch (e) { return null; } }\nasync function ext825De(env, P) {"
+ ],
+ [
+  "nbP !== nb1687(c.nb))) E = { base: +c.base, disp: c.disp }; }",
+  "nbP !== nb1687(c.nb))) E = { base: +c.base, disp: c.disp }; } if (!E) E = await ben1268(env, P.fone, nbP);   /* B1268 */"
+ ],
+ [
+  "if (a && nbE && a !== nbE) return out; }   /* extrato de OUTRO benefício: não é o do atendimento */",
+  "if (a && nbE && a !== nbE) { const E67 = await ben1268(env, P.fone, a); if (!E67) return out; EX = E67; nbE = a; } }   /* extrato de OUTRO benefício: não é o do atendimento; B1268: vale o do atendimento, se já foi lido */"
+ ],
+ [
+  "f4 = String(ref.fone).slice(-4), cpf = String(P.cpf).replace(/\\D/g, '').padStart(11, '0'), nbE = nb1687(EX.nb); {",
+  "f4 = String(ref.fone).slice(-4), cpf = String(P.cpf).replace(/\\D/g, '').padStart(11, '0'); let nbE = nb1687(EX.nb); {"
+ ]
+]
