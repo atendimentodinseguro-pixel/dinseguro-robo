@@ -407,3 +407,12 @@ Fala dela: "o entrante completou o prazo um dia, apareceu margem excedida, não 
 - ⛔ Nunca dizer que ele vai ter de repetir, quantas vezes pode acontecer, nem mandar os três passos juntos: ele desanima.
 - Não apareceu pedido nenhum em Confirmar Empréstimo Consignado → pedir o extrato de empréstimo de hoje, em PDF: outro banco pode já ter averbado.
 - Não falar mal do outro banco e não dizer que a nossa proposta foi recusada: ela continua aprovada, esperando o lugar dela.
+
+## 31/12 vale como dia da liberação dos 90 dias [B1286] (Stefany 29/12/2026 19:39 e 20:06)
+
+Ela perguntou se a contagem tinha "algum furo ainda" para o cliente que completa os 90 dias em 31/12 e aprovou ("Claro, normal") chamar já em 31/12 às 6h. O INSS deixa desbloquear nesse dia; só o banco é que pode pagar no dia de banco seguinte.
+
+- **30/12:** a mensagem da véspera ("amanhã, 31/12, é o dia"). **31/12 às 6h:** "Chegou o dia" com o vídeo. As duas dizem que o dinheiro pode cair no mesmo dia ou na segunda-feira, 04/01.
+- Não prometer ao cliente que o dinheiro cai em 31/12.
+- Quem completa em 01, 02 ou 03/01 continua em 04/01. Em 31/12 não sai mensagem da contagem para quem completa depois.
+- Troca a linha "31/12 não conta como dia de banco" da contagem só para a data de quem completa nesse dia. Desligar: `B1286 = 0`.
