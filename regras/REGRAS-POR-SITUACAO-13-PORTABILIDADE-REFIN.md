@@ -535,3 +535,13 @@ Não contam: proposta cancelada por desistência, perna da portabilidade e recus
 - **Troca nova:** nasce na conversa do Zap, mesmo fechada. O Botmaker só é lembrado quando não há conversa nenhuma no Zap.
 - Mensagem de Dia atrasada não se acumula: sai só a do dia. Com a B1217 no ar, quem ainda não recebeu o vídeo recebe primeiro o prazo com o vídeo, uma vez.
 - `B1221 = 0` desliga · contador `b1221_zap`.
+
+## A CIP pediu para refazer (ECTC0225) → refaz e avisa [B1251] (Stefany 29/12/2026 14:35 e 14:38)
+
+Fala dela: "Tem que redigitar e mandar, porque é um erro que dá às vezes no sistema lá da CIP, que pede para refazer a proposta. Pode refazer com os mesmos dados… sempre que cai nessa fase é só refazer e avisar o cliente." E: "Isso aí pode estar acontecendo em outros bancos… sempre acontecer isso aí, a gente tem que refazer." Cuidado que ela pediu: o CPF do cliente certinho no campo do documento.
+
+- **Como aparece:** observação da portabilidade "Proposta recusada pela Núclea. Crítica(s): ECTC0225 - Conteúdo na evidência não corresponde ao informado". No C6 o refin vira REPROVADA minutos depois e a portabilidade fica sendo reenviada pelo banco por até 5 dias, sempre com a mesma recusa, até cancelar.
+- **Não é** recusa do cliente, nem retenção do banco antigo, nem falta de dado dele. Não perguntar se o banco antigo ligou. Nunca dizer recusada, negada ou cancelada.
+- **Quem refaz é a nuvem**, na hora em que vê a crítica (8h às 20h), com os mesmos contratos, saldo e taxa, e manda o link novo com o aviso. O cliente só confirma no link.
+- **Fica com o agente** quando a nuvem não puder refazer (nota do agente que proíbe, cliente que desistiu, outra troca viva do contrato, 3 tentativas): o chamado diz o motivo. Cliente com a etiqueta 00 K: ninguém refaz sem a Stefany mandar.
+- **O que ainda não sabemos:** se o CPF no campo do documento acaba com essa recusa. Antes ia vazio e muitas trocas passaram assim mesmo.
