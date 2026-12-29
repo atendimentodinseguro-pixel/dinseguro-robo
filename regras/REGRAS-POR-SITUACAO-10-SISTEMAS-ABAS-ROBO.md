@@ -440,3 +440,11 @@ Desligar: `B1175 = 0`.
 - Proposta em uso por outra pessoa: espera a hora que o C6 mostra e tenta de novo. Erro de tela: 3 tentativas, de 4 em 4 minutos.
 - `dinsMgEstado()` na aba do C6 mostra a fila. `v1807_off = 1` desliga só esta parte; `v1796_off = 1` desliga também o ajuste da parcela.
 - Primeiro caso gravado com este código: 29/12 10:07, final 7789, rodado à mão com o OK da Stefany (aceito pelo banco em 2 minutos).
+
+## Robô 18.08: a esteira do C6 continua sendo lida durante a vigia do AVERBE JÁ (OK da Stefany 29/12/2026 11:40)
+
+- **O que acontecia:** com um cliente na vigia do AVERBE JÁ (até 180 conferências, 1 por minuto), a aba do C6 parava de reler a esteira inteira. A nuvem não via saldo que voltou, assinatura, documento nem cancelamento. Visto em 28/12 (10:11 a 12:17, o saldo de uma cliente chegou 11:35 e só apareceu 12:17) e em 29/12 (09:34 a 10:06 e 10:26 a 11:41).
+- **Agora:** a cada 10 minutos a vigia espera a esteira inteira ser relida (perto de 3 minutos; no máximo 6) e continua de onde estava. Nenhuma conferência do AVERBE JÁ é cortada no meio.
+- **Duas ordens com o mesmo nome:** uma de cada vez. A que terminou não volta.
+- `v1808_off = 1` desliga · `le1808_min` = de quantos em quantos minutos (5 a 60; 10 é o normal).
+- ⚠️ Esta parte vale para a aba do robô. Não abrir a lista Aprovação / Consulta do C6 em outra aba do mesmo Chrome enquanto ele lê: o C6 guarda a página e o filtro na sessão.
