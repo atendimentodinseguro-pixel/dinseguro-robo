@@ -1,0 +1,10 @@
+[
+ [
+  "async function conf1126Faz(env, ag) { const c893",
+  "/* B1257 (chat principal 29/12/2026, rodada das 16h, final 8004: o único apontado era alarme falso): o Dia 1 e o vídeo saíram às 10:05 e às 12:10 numa conversa nova do Zap, que o atendimento fechou às 14:11. A conferência só olhava a conversa ABERTA e a que a régua guardou (a antiga). Agora, sem conversa aberta, olha também a última que fechou. B1257 = 0 volta ao de antes */\nconst b1257On = env => String((env && env.B1257) || '1') !== '0';\nasync function conf1126Faz(env, ag) { const c893"
+ ],
+ [
+  "if (b1151) { try { const c = await nvConv(env, o.fone); if (c && /^[0-9a-f]{24}$/.test(String(c._id || ''))) cvs.push(String(c._id)); } catch (e) {} } if (o.conv",
+  "if (b1151) { try { const c = (await nvConv(env, o.fone)) || (b1257On(env) ? await convFechada863(env, f13(o.fone)) : null); if (c && /^[0-9a-f]{24}$/.test(String(c._id || ''))) cvs.push(String(c._id)); } catch (e) {} } if (o.conv"
+ ]
+]
