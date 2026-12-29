@@ -316,3 +316,12 @@ Caso real 22/12 (FACTA, cliente final 5757): link de valor errado → a nuvem ma
 ## (origem) 29/12/2026 — oferta sempre completa, com o aumento (B1216)
 
 - ⛔⛔⛔ **OFERTA SEMPRE COMPLETA, COM O AUMENTO** [B1216] (Stefany 29/12 10:26: "Junto com as trocas, tem que mandar sempre as ofertas completas… Se tiver com novo também, tem que mandar um aumento com bônus, isso aí tem que ficar padronizado, não pode deixar dinheiro na mesa"): quem pode receber o aumento recebe as trocas **e** o aumento na mesma oferta; o empréstimo novo leva o aumento como bônus, junto do link. A nuvem mandou sem ele? → `PEDIDO À NUVEM: OFERTA AUMENTO` antes de encerrar. Fica de fora só quem a régua do aumento não faz (invalidez abaixo de 60 anos, LOAS, 74 anos ou mais) e quem já tem o aumento assinado.
+
+## Bônus do aumento sempre, para todo cliente que pode [B1283] (Stefany 29/12/2026 19:38)
+
+Fala dela: "Tem que oferecer sempre também, já falei, a proposta bônus, aumento salarial, proposta adicional para todos os clientes que tem. A gente tem que aproveitar todas as oportunidades." Caso do dia: cliente com proposta alta aprovada e nenhuma oferta do aumento; oferecido na hora, ele aceitou em 1 minuto.
+
+- **Aprovou → 5 minutos depois a nuvem oferece o aumento sozinha** ("mais uma boa notícia…"), com o valor que o banco der. Vale para a aprovação avisada pela nuvem e pelo agente. SIM → a nuvem digita e manda o link.
+- **Não sai:** cliente que quer cancelar (00 K), lista de não mexer, aumento já em andamento, quem recusou há menos de 30 dias, nota `⛔ NUVEM: não oferecer aumento`, fora da régua do aumento, janela fechada, das 21h às 8h. Cliente com pergunta sem resposta: a oferta espera a resposta.
+- **O agente** atende quem terminou uma venda sem receber o bônus → `PEDIDO À NUVEM: OFERTA AUMENTO` antes de encerrar, e oferece também troca ou margem que sobrou, se houver.
+- Desligar: `B1283 = 0`.
