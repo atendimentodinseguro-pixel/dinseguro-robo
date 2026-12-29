@@ -94,3 +94,12 @@ Chave POS_CONFIRMA = 0 volta à régua antiga. Agente: seção B685 em nuvem/age
 - No pós-venda, quando o cliente **mandar o vídeo de depoimento**, perguntar se ele **autoriza a divulgação nos nossos canais de comunicação e redes sociais** (Instagram, Facebook e WhatsApp), resposta SIM ou NÃO.
 - Na nuvem (B760): vídeo que chega depois do pedido de depoimento (/W40) → a nuvem manda na hora, 1 vez só: "Muito obrigada pelo seu vídeo de depoimento! 💛 Você autoriza a Dinseguro a divulgar o seu depoimento nos nossos canais de comunicação e redes sociais (Instagram, Facebook e WhatsApp)? É só responder *SIM* ou *NÃO* 🙏" e deixa nota.
 - Agente: se a pergunta já está na conversa, **não repetir**. Quando o cliente responder, anotar em nota **AUTORIZOU a divulgação** ou **NÃO AUTORIZOU a divulgação** (vídeo sem autorização NÃO pode ser usado) e seguir com a avaliação (/102 + /103).
+
+## ⭐⭐ SOBROU MARGEM = 01 J, SEMPRE, ASSIM QUE O BANCO APROVA [B1201] (Stefany 29/12/2026)
+- Palavras dela: 08:40 "sempre quando sobra margem […] colocar a tag lá 01J para ele, sempre"; 09:24, de uma cliente paga sem a etiqueta: "não tem necessidade de confirmar, já averbou, eu deveria colocar"; 09:33: "é só você olhar a parcela que a gente fez e olha no FullConsig, no Multicorban, a margem que tinha lá. Se a parcela que a gente fez foi menor que a margem que tinha lá, sobrou margem."
+- **Conta:** margem que o cliente tinha antes − a parcela que fizemos − a parcela das outras propostas novas do mesmo benefício. Sobra de **R$ 40 ou mais** → 01 D + **01 J** (e sai a 01 K). Menos → 01 D + 01 K.
+- **Quando:** no empréstimo novo do INSS, já na aprovação do banco (aprovado, esperando desbloqueio ou anuência). Não espera pagar.
+- **De onde vem a margem, nesta ordem:** o que o banco escreveu na proposta (C6 "Valor da margem disponível", Quali "Margem livre"), o extrato, a simulação, o FullConsig, o Multicorban (consulta normal). Consulta flash paga, nunca para isso.
+- Consulta de depois da averbação já vem com a parcela descontada: aí o número dela é a própria sobra.
+- **A nuvem faz sozinha desde 29/12 10:15** (OK da Stefany 29/12 10:14), inclusive para quem veio do Botmaker, foi digitado pelo agente ou está com a conversa fechada. Não achou a margem → tenta de hora em hora, 8 vezes, e registra. Às 20h confere os pagos dos últimos 3 dias que ficaram sem avaliação.
+- `B1201 = 0` volta ao de antes. Contadores `b1201_j`, `b1201_k`, `b1201_banco`, `b1201_extr`, `b1201_sim`, `b1201_fc`, `b1201_mc`, `b1201_sem`.
