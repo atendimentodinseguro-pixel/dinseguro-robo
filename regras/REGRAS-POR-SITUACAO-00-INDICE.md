@@ -631,6 +631,7 @@
 - B1175 (28/12 16:54, OK da Stefany 28/12 16:52): FILA GRANDE ABRE MAIS AGENTES NA HORA — quem acabou de pegar um cliente não conta como livre; mais de 5 na fila → até 3 agentes no mesmo minuto → arquivo 10, última seção.
 - B1116 NO AR desde 28/12 16:55 (OK da Stefany 28/12 08:14): CONTAGEM DOS 90 DIAS — soma as propostas do mesmo telefone, confere o telefone (o que não serve vai para a lista dela), pula dia sem banco (31/12, Carnaval, Corpus Christi) e manda um resumo às 19h → arquivo 07, última seção.
 - **28/12/2026 19:31 — "AJUSTAR DADOS BANCÁRIOS" = pedir o extrato de empréstimo** (a conta tem que ser a mesma do INSS) → arquivo 05, última seção.
+- **29/12/2026 14:06 — "AJUSTAR DADOS BANCÁRIOS" e o cliente sem acesso à conta do INSS** → não insistir no banco antigo: resposta rápida bancos_aceitos, qualquer conta que ele já tenha em banco que o C6 aceita → arquivo 05, última seção.
 - **29/12/2026 09:34 — CADA TROCA TEM O SEU DESBLOQUEIO E A SUA ANUÊNCIA [B1202]** (3 trocas = 3 desbloqueios e 3 anuências, uma de cada vez) → arquivo 13, logo depois da B757.
 - **29/12/2026 11:25 — SOBROU MARGEM: 01 J SÓ DEPOIS DE AVERBAR OU PAGAR, nunca na assinatura nem na aprovação; entrante com sobra = 01 T Entrante pode pegar mais [B1201, B1224]**; a margem se confere no FullConsig e no Multicorban → arquivo 08, última seção.
 - **29/12/2026 10:26 — OFERTA SEMPRE COMPLETA, COM O AUMENTO [B1216]** (trocas + aumento; empréstimo novo + aumento de bônus; o código da nuvem espera o OK dela) → arquivo 04, penúltima e última seções.

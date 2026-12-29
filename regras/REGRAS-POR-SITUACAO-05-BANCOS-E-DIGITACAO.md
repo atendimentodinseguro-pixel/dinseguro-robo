@@ -369,6 +369,8 @@
 - Com o extrato na mão, corrigir na proposta o banco, a agência e a conta que estão nele.
 - Antes de pedir, ler a conversa: cliente que desistiu ou pediu cancelamento → não pedir, avisar a Stefany.
 - A nuvem ainda não faz esse pedido sozinha (28/12): é do agente.
+- ⭐ **O cliente não tem acesso à conta do INSS** [Stefany 29/12/2026 14:06] "pode ser qualquer conta que ela tenha, qualquer banco que ela tenha conta, desses bancos que o C6 aceita, manda a opção". Sem senha, sem cartão ou sem agência perto → não mandar ativar o banco antigo, não mandar ligar para ele e não pedir para abrir conta. Mandar a resposta rápida **bancos_aceitos** (regra 60, B320): em qual desses bancos ele JÁ tem conta, no nome dele. A conta que o banco já recusou fica de fora. Mandou banco, agência, conta e tipo → UM aviso de troca de conta para a Stefany (B1138).
+- Diferença entre os dois casos do C6: "AJUSTAR DADOS PGTO" depois da anuência é TED que voltou, e aí qualquer conta aceita serve (B539). "AJUSTAR DADOS BANCAR…" com "CBC da IF pagadora inválido" é o INSS recusando a conta antes de averbar. **Ainda não visto com cliente:** o INSS aceitar, nesse segundo caso, uma conta diferente da que está no extrato. Quem vir o resultado escreve aqui.
 
 ## Daycoval: a resposta do portal chega ao agente e a conferência sai na hora [B1185] (visto ao vivo 28/12/2026; OK da Stefany 28/12 23:02)
 
