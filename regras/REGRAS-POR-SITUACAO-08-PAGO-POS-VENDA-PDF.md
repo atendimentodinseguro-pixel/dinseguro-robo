@@ -100,7 +100,7 @@ Chave POS_CONFIRMA = 0 volta à régua antiga. Agente: seção B685 em nuvem/age
 - **01 J** = averbou ou pagou **e** sobrou R$ 40 ou mais. É a etiqueta que entra em disparo.
 - **01 T Entrante pode pegar mais** (etiqueta criada em 29/12) = entrante (benefício com menos de 90 dias) que já fechou com a gente e ainda tem R$ 40 ou mais de margem. Palavras dela, 11:26: "controlar separado o entrante […] não pegou tudo, pode pegar mais". Não entra em disparo. Averbou ou pagou → sai a 01 T e entra a 01 J.
 - Aprovado que não é entrante e ainda não averbou (falta desbloqueio ou anuência) → só 01 D; a sobra se avalia quando averbar.
-- Até a B1224 entrar no ar, a nuvem ainda põe a 01 J na aprovação: quem vir troca à mão.
+- A nuvem faz sozinha desde 29/12 11:48 [B1224] e confere quem tinha recebido a 01 J na aprovação. `B1224 = 0` desliga; contadores `b1224_t`, `b1224_espera`, `b1224_tirou`.
 - Palavras dela: 08:40 "sempre quando sobra margem […] colocar a tag lá 01J para ele, sempre"; 09:24, de uma cliente paga sem a etiqueta: "não tem necessidade de confirmar, já averbou, eu deveria colocar"; 09:33: "é só você olhar a parcela que a gente fez e olha no FullConsig, no Multicorban, a margem que tinha lá. Se a parcela que a gente fez foi menor que a margem que tinha lá, sobrou margem."
 - **Conta:** margem que o cliente tinha antes − a parcela que fizemos − a parcela das outras propostas novas do mesmo benefício. Sobra de **R$ 40 ou mais** → 01 D + **01 J** (e sai a 01 K). Menos → 01 D + 01 K.
 - **Quando:** averbou ou pagou (não precisa esperar pagar: averbou já conta). Entrante aprovado, com a sobra, recebe a 01 T.
