@@ -85,7 +85,7 @@ const anda = min => { AGORA += min * MIN; globalThis.__nc822 = { t: 0, n: 0 }; }
 
 // ---------- 2. caso real (b): "situação mudou" na fase do desbloqueio e depois o banco pede a ANUÊNCIA ----------
 { const M = mundo({ status: CONC, obs: [{ t: T0 - 30 * MIN, tx: CONC }] }); await W.anuWaVarre(M.env);
-  T('benefício bloqueado na concessão (o cliente não desbloqueia): nada na fila e a marca "situação mudou" fica na fase do desbloqueio', M.fila().length === 0 && !!M.marca(77, '_d') && M.marca(77, '_d').v === 'situação mudou' && !M.marca(77, '_a'), { f: M.fila(), d: M.marca(77, '_d') });
+  T('benefício bloqueado na concessão (o cliente não desbloqueia): nada na fila e a marca "situação mudou" fica na fase do desbloqueio', M.fila().length === 0 && !!M.marca(77, '_d') && /^situação mudou/.test(String(M.marca(77, '_d').v)) && !M.marca(77, '_a'), { f: M.fila(), d: M.marca(77, '_d') });
   anda(85); M.fase(77, 'anuencia', ANU); await W.anuWaVarre(M.env);
   T('o banco pede a anuência 1 h 25 depois: a mensagem ENTRA na fila no mesmo dia', M.tipos() === 'ANUWA' && /Meu INSS/.test(M.fila()[0].texto), M.fila());
   T('conta e registra', M.cnt('b905_fase') === 1 && M.reg().some(l => /\(B905\)/.test(l)), M.reg()); }
@@ -103,7 +103,7 @@ const anda = min => { AGORA += min * MIN; globalThis.__nc822 = { t: 0, n: 0 }; }
   T('B905 = 0 → o defeito antigo: a anuência do mesmo dia fica presa pela marca do desbloqueio', M.tipos() === 'DESBWA' && M.cnt('b905_fase') === 0, M.tipos());
   M = mundo({ env: { B905: '0' }, status: CONC, obs: [{ t: T0 - 30 * MIN, tx: CONC }] }); await W.anuWaVarre(M.env);
   anda(85); M.fase(77, 'anuencia', ANU); await W.anuWaVarre(M.env);
-  T('B905 = 0 → idem com o "situação mudou": a anuência não sai no dia', M.fila().length === 0 && M.marca(77).v === 'situação mudou', { f: M.fila(), v: M.marca(77) }); }
+  T('B905 = 0 → idem com o "situação mudou": a anuência não sai no dia', M.fila().length === 0 && /^situação mudou/.test(String(M.marca(77).v)), { f: M.fila(), v: M.marca(77) }); }
 
 // ---------- 5. dia da publicação: marca antiga (sem a letra) já feita hoje ----------
 { let M = mundo({ fase: 'anuencia', status: ANU, obs: [{ t: T0 - 2 * H, tx: ANU }] }); M.poe('anuwa_77_2026-12-23', String(T0 - H), 23 * H); await W.anuWaVarre(M.env);

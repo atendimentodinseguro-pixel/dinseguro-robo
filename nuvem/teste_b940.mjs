@@ -73,7 +73,7 @@ const OB = (t, ...x) => [[t, Q_BLOQ]].concat(x);
 { const t = T0 - 3 * H, M = mundo([{ id: 77, obs: OB(t) }], { antes: { 77: 'desbloqueio|' + t } }); await M.radar();
   T('radar: portabilidade do Quali com o benefício bloqueado → cobra o DESBLOQUEIO', M.saiu() === 'DESBWA_77' && /desbloquear o benef[ií]cio/i.test(M.fila()[0].texto), M.fila()); }
 { const t = T0 - 3 * H, M = mundo([{ id: 77, obs: OB(t) }], { antes: { 77: 'anuencia|' + t } }); await M.radar();
-  T('radar com a fase guardada ainda errada → não cobra a anuência que não existe', M.fila().length === 0 && M.marca(77, '_a') === 'situação mudou', { f: M.saiu(), m: M.marca(77, '_a') }); }
+  T('radar com a fase guardada ainda errada → não cobra a anuência que não existe', M.fila().length === 0 && /^situação mudou/.test(String(M.marca(77, '_a'))), { f: M.saiu(), m: M.marca(77, '_a') }); }
 { const t = T0 - 3 * H, M = mundo([{ id: 77, obs: OB(t) }], { antes: { 77: 'anuencia|' + t }, env: { B940: '0' } }); await liga(M.env); await M.radar(); T('B940 = 0 → cobrava a anuência', M.saiu() === 'ANUWA_77', M.saiu()); await liga({}); }
 
 // ---------- 4. New Corban em pausa: a volta não se perde ----------

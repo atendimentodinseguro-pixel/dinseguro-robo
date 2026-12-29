@@ -242,7 +242,7 @@ const horaR = Date.UTC(2026, 11, 23, 14, 0, 0);   // 11:00 de Brasília
 const prepR = (o, faseG) => { const m = mundo(Object.assign({ conv: false, agora: horaR }, o)); AGORA = horaR; m.poe('evo_77', (faseG || 'desbloqueio') + '|' + (horaR - 5 * H), 20 * DIA); return m; };
 M = prepR({ obs: [{ t: horaR - 4 * H, tx: TBM }, { t: horaR - 4 * H - 2 * MIN, tx: DADOS }] }); await W.anuWaVarre(M.env);
 T('F01 caso real: fase guardada "desbloqueio" e o banco dizendo TBM → NADA vai para a fila do WhatsApp Web', M.fila().length === 0 && M.S.zap.length === 0, { f: M.fila(), r: M.reg().slice(-2) });
-T('F02 marca o dia como "situação mudou" e registra o motivo (TBM)', !!M.marca() && M.marca().v === 'situação mudou' && M.reg().some(l => /NÃO entrou na fila — o banco informou bloqueio por TBM/.test(l)), { k: M.marca(), r: M.reg().slice(-2) });
+T('F02 marca o dia como "situação mudou" e registra o motivo (TBM)', !!M.marca() && /^situação mudou/.test(String(M.marca().v)) && M.reg().some(l => /NÃO entrou na fila — o banco informou bloqueio por TBM/.test(l)), { k: M.marca(), r: M.reg().slice(-2) });
 T('F03 sem contador de cobrança e sem aviso LIGAR', !M.linha('desbwr_77') && !M.linha('lig755_77'));
 M = prepR({ env: { B892: '0' }, obs: [{ t: horaR - 4 * H, tx: TBM }, { t: horaR - 4 * H - 2 * MIN, tx: DADOS }] }); await W.anuWaVarre(M.env);
 T('F04 B892 = 0 → o defeito de 23/12: a cobrança "falta só desbloquear" entra na fila do WhatsApp Web para um TBM', M.fila().length === 1 && /^DESBWA_77_/.test(M.fila()[0].h) && /desbloquear o benefício para empréstimo/.test(M.fila()[0].texto), M.fila());
@@ -258,7 +258,7 @@ T('F08 "transferência de benefício" de outro banco: sem cobrança (já era ass
 M = prepR({ obs: [{ t: horaR - 13 * H, tx: AVISO }, { t: horaR - 26 * H, tx: SEG }] }); await W.anuWaVarre(M.env);
 T('F09 retorno mais novo = aviso da averbadora da noite: a cobrança do dia SAI (o banco ainda pede o desbloqueio)', M.fila().length === 1 && /^DESBWA_77_/.test(M.fila()[0].h), { f: M.fila(), k: M.marca(), r: M.reg().slice(-2) });
 M = prepR({ env: { B892: '0' }, obs: [{ t: horaR - 13 * H, tx: AVISO }, { t: horaR - 26 * H, tx: SEG }] }); await W.anuWaVarre(M.env);
-T('F10 B892 = 0 → o defeito: "o banco não pede mais o desbloqueio" e o cliente fica sem a cobrança do dia', M.fila().length === 0 && !!M.marca() && M.marca().v === 'situação mudou' && M.reg().some(l => /o banco não pede mais o desbloqueio .*averbadora/.test(l)), { k: M.marca(), r: M.reg().slice(-2) });
+T('F10 B892 = 0 → o defeito: "o banco não pede mais o desbloqueio" e o cliente fica sem a cobrança do dia', M.fila().length === 0 && !!M.marca() && /^situação mudou/.test(String(M.marca().v)) && M.reg().some(l => /o banco não pede mais o desbloqueio .*averbadora/.test(l)), { k: M.marca(), r: M.reg().slice(-2) });
 await liga({});
 T('F11 a contagem de dias na fase atravessa o aviso (ele não corta mais a sequência)', W.faseDesde([{ t: 300, tx: SEG }, { t: 200, tx: AVISO }, { t: 100, tx: SEG }], 'desbloqueio') === 100);
 await liga({ B892: '0' }); T('F12 B892 = 0: o aviso cortava a sequência (o prazo recomeçava toda noite)', W.faseDesde([{ t: 300, tx: SEG }, { t: 200, tx: AVISO }, { t: 100, tx: SEG }], 'desbloqueio') === 300); await liga({});
@@ -267,7 +267,7 @@ await liga({ B892: '0' }); T('F12 B892 = 0: o aviso cortava a sequência (o praz
   let Z = prepR({ conv: true, ms: ms0(), obs: [{ t: horaR - 6 * H, tx: SEG }] }); await W.anuWaVarre(Z.env);
   T('F15 janela aberta e cliente calado, bloqueado pelo segurado: a cobrança do dia vai pelo Zap', Z.S.zap.some(z => /desbloqueio do benefício para empréstimo|desbloquear o benefício para empréstimo/.test(z)) && Z.fila().length === 0, { z: Z.S.zap, r: Z.reg().slice(-2) });
   Z = prepR({ conv: true, ms: ms0(), obs: [{ t: horaR - 6 * H, tx: TBM }] }); await W.anuWaVarre(Z.env);
-  T('F16 a mesma situação com TBM: NADA vai pelo Zap nem para a fila', Z.S.zap.length === 0 && Z.fila().length === 0 && !!Z.marca() && Z.marca().v === 'situação mudou', { z: Z.S.zap, k: Z.marca() }); }
+  T('F16 a mesma situação com TBM: NADA vai pelo Zap nem para a fila', Z.S.zap.length === 0 && Z.fila().length === 0 && !!Z.marca() && /^situação mudou/.test(String(Z.marca().v)), { z: Z.S.zap, k: Z.marca() }); }
 // a função da guarda, direto
 const dC6 = { proposal: { bank: { name: 'Banco C6' }, product: { name: 'Novo' } }, benefit: { benefit_dispatch_date: '2020-05-10' } };
 T('F13 desbWaPode757: TBM → motivo; segurado → pode; TBM antigo + segurado novo → pode', /TBM/.test(W.desbWaPode757({}, dC6, [{ t: 2, tx: TBM }], T0)) && W.desbWaPode757({}, dC6, [{ t: 2, tx: SEG }], T0) === '' && W.desbWaPode757({}, dC6, [{ t: 9, tx: SEG }, { t: 2, tx: TBM }], T0) === '');

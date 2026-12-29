@@ -371,3 +371,12 @@ Desligar: `B1116 = 0`.
   4. Comparar com o RG. Errado no INSS → corrige no próprio aviso do aplicativo ou no 135. Errado na Receita Federal → corrige de graça em https://www.gov.br/pt-br/servicos/atualizar-cadastro-de-pessoas-fisicas
   5. Ficou igual nos dois → fazer o desbloqueio de novo, com o vídeo.
 - Etiqueta: *00 CD - Cadastro divergente*, até resolver. Combinar o retorno para o dia seguinte e perguntar o que ele achou. Não prometer prazo da correção: quem corrige é o INSS ou a Receita.
+
+## Cobrança diária sem furo: desbloqueio e anuência [B1227] (Stefany 29/12/2026 08:36 e 11:56)
+- Palavras dela: "isso é diário. Quem precisa fazer anuência tem que cobrar diário. Quem precisa fazer o desbloqueio também, porque senão a gente perde aí o saldo da portabilidade"; "tava cobrando certinho o pessoal diariamente, né, portabilidade, novo e tal".
+- **Entram todas as propostas assinadas de qualquer banco**, também as que não aparecem mais na lista dos últimos 35 dias do New Corban.
+- "Entrante" ou "bloqueado na concessão" só segura enquanto o benefício tem menos de 91 dias de DDB (111 na FACTA) ou quando não se sabe a data.
+- "Situação mudou" segura por 2 horas e depois a nuvem confere de novo. Só segura o dia inteiro: benefício novo, TBM, INSS já sem bloqueio e proposta fora de andamento.
+- **Nota do agente segura só no próprio dia.** Seguram sempre: golpe, cancelamento, conta errada, TBM, pendência com a Stefany, jurídico, falecimento, sem margem e retorno combinado para hoje ou para depois.
+- **C6 e FACTA sem movimento no banco há mais de 10 dias:** o banco costuma cancelar. O cliente não é cobrado e a nuvem escreve um PENDENTE ao engenheiro, para conferir no banco e refazer se precisar.
+- `B1227 = 0` desliga; contadores `b1227_conc`, `b1227_volta`, `b1227_lista`, `b1227_nota`, `b1227_parada`.
