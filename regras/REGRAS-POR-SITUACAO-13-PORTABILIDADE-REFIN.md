@@ -545,3 +545,8 @@ Fala dela: "Tem que redigitar e mandar, porque é um erro que dá às vezes no s
 - **Quem refaz é a nuvem**, na hora em que vê a crítica (8h às 20h), com os mesmos contratos e o mesmo saldo da proposta que caiu (mesmo que tenha chegado extrato novo, B1251b), e manda o link novo com o aviso. O cliente só confirma no link.
 - **Fica com o agente** quando a nuvem não puder refazer (nota do agente que proíbe, cliente que desistiu, outra troca viva do contrato, 3 tentativas): o chamado diz o motivo. Cliente com a etiqueta 00 K: ninguém refaz sem a Stefany mandar.
 - **O que ainda não sabemos:** se o CPF no campo do documento acaba com essa recusa. Antes ia vazio e muitas trocas passaram assim mesmo.
+
+
+## [B1262, 29/12/2026] TROCA DO C6 QUE PEDE O DOCUMENTO ANTES DO LINK
+- O C6 pode ir direto para DOCUMENTOS PENDENTES ("CLIENTE - DADOS DIVERGENTE") sem passar por AGUARDA FORM DIG WEB. O campo do link fica vazio no New Corban, mas o link está nas observações do banco e funciona: a selfie entra por ele.
+- A nuvem lê o link nas observações e manda a mensagem de sempre. O pedido da foto do documento vem depois (B1259).

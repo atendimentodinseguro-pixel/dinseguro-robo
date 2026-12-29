@@ -1,0 +1,14 @@
+[
+ [
+  "async function portLinks(D, job) { let r = null;",
+  "/* B1262 (auditoria 29/12/2026, final 7743, troca refeita a pedido da CIP): o C6 foi direto para DOCUMENTOS PENDENTES. O New Corban só preenche o campo do link quando a proposta passa por AGUARDA FORM DIG WEB; a troca ficou 'digitada' sem link e a cliente sem resposta, com o link escrito nas observações do banco desde o 1º minuto. A B1139 já lia dali no empréstimo novo. Só quando o C6 pede o documento, a partir de 5 min e de 5 em 5 min. B1262 = 0 desliga; contador b1262_obs */\nconst b1262On = env => String((env && env.B1262) || '1') !== '0';\nasync function lk1262(D, op, mine) { const ag = D.agora(); if (!D.b1262 || ag - (+op.t || 0) < 5 * 60000 || ag - (+op.t1262 || 0) < 5 * 60000) return ''; const P = mine.filter(p => p && p.id && p.stage === 'awaiting_formalization' && /^\\s*PENDENTE\\s*$/i.test(String((p.bank_reference || {}).bank_status || ''))); if (!P.length) return ''; op.t1262 = ag; for (const p of P) { try { const j = await D.nc('GET', '/proposals/' + p.id + '/observations?per_page=50'), L = ((j && j.data) || []).filter(x => x && x.source === 'API'); if (!L.some(x => /DOCUMENTOS?\\s+PENDENTE/i.test(String(x.text || ''))) || L.some(x => f2Np(x.text) || /REPROVAD|CANCELAD|RECUSAD|SEM COMISS/i.test(String(x.text || '')))) continue; const l = refinLkDe(L); if (l) { try { if (D.conta948) await D.conta948('b1262_obs'); await D.log('PORT …' + String(op.propostas || '').slice(-4) + ': B1262 o C6 pede documento e o campo do link está vazio → link lido nas observações do banco'); } catch (e) {} return l; } } catch (e) {} } return ''; }\nasync function portLinks(D, job) { let r = null;"
+ ],
+ [
+  "op.erro = 'Não Me Perturbe: a troca está sem comissão no C6 e o link não sai'; op.np973 = 1; n++; }   /* B973 */ }",
+  "op.erro = 'Não Me Perturbe: a troca está sem comissão no C6 e o link não sai'; op.np973 = 1; n++; }   /* B973 */ if (!op.link && !op.erro && nums.size && /C6/i.test(String(op.banco || ''))) { const l60 = await lk1262(D, op, ps.filter(x => nums.has(String((x.bank_reference || {}).proposal_number || '')))); if (l60) { op.link = l60; op.lk1262 = 1; n++; } }   /* B1262 */ }"
+ ],
+ [
+  "np973: b973On(env) ? (job, ops) => avisaNp973(env, job, ops) : null,",
+  "np973: b973On(env) ? (job, ops) => avisaNp973(env, job, ops) : null, b1262: b1262On(env),"
+ ]
+]
