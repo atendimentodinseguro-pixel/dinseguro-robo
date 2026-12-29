@@ -421,3 +421,12 @@ Desligar: `B1175 = 0`.
 - Caiu a sessão → ele tenta entrar com o que o Chrome salvou; se não der, mostra um quadro pedindo 1 clique.
 - A lista do C6 guarda na sessão a página e o filtro: não mexer na aba enquanto ele lê. Filtro esquecido (só pendentes, por exemplo) ele tira sozinho.
 - Testes: `testes/teste_c6_aprovador.cjs`, `testes/teste_c6_aprovador_navegador.cjs` e `testes/teste_c6_aprovador_carregador.cjs` (os dois últimos com `NODE_PATH` na pasta do playwright).
+
+## Robô 18.06: o Daycoval não para mais a cada erro (visto ao vivo 28/12/2026; OK da Stefany 28/12 23:02)
+
+- **Erro num cliente:** o robô fecha a janela e volta pelo menu. Antes recarregava a página, e o portal do Daycoval sai do login quando recarrega: a aba ficava na tela de entrada e os pedidos seguintes sumiam.
+- **Volta sozinho para "Minhas Propostas"** depois de 5 minutos parado, clicando no link do menu (antes clicava no item, que não troca de tela, e a lista ficou sem leitura de 18/12 a 28/12). Com dado digitado na tela, espera 20 minutos parada, para não tirar a tela de quem está digitando à mão.
+- **"Dados já incluído" na conta** = o cliente já tem aquela conta no portal → segue com ela.
+- **Tabela que não aparece:** o erro diz os códigos que a janela mostrou.
+- Manda à nuvem todas as propostas lidas no portal, com o valor (B1185).
+- `v1806_off = 1` desliga. ⛔ Continua valendo: no portal do Daycoval, só pelos menus, sem F5. Caiu no login → 1 clique em ENTRAR.
