@@ -380,3 +380,5 @@ Caso real 22/12 (FACTA, cliente final 5757): link de valor errado → a nuvem ma
 - **"O SEU PEDIDO À NUVEM FOI CORTADO NO MEIO"** (29/12/2026, B1254) → a nuvem foi interrompida enquanto fazia o seu pedido. Confira na conversa e no New Corban: saiu → siga dali; não saiu → escreva o pedido de novo, na hora. Cliente esperando → 1 linha para ele.
 
 - **"C6 PEDE DOCUMENTO" ou "QUALI PEDE DOCUMENTO" com o cliente sem conversa aberta** (29/12/2026, B1259) → uma mensagem curta pelo WhatsApp Web (rota /ag/wa) pedindo a foto do RG, frente e verso, ou da CNH; se o chamado falar em SELFIE, diga que ela é tirada pelo link do banco. Ele já mandou a foto, até em outra proposta → não peça: mande o robô anexar.
+
+- **"CLIENTE QUE JÁ NOS DEU O CPF VOLTOU"** (29/12/2026, B1256) → não procure o número e não peça de novo: escreva `PEDIDO À NUVEM: CONSULTAR CPF`, sem número. A nuvem usa o CPF que está guardado neste telefone. Se ela devolver dizendo que não tem, aí sim peça ao cliente, uma vez.
