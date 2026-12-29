@@ -1,0 +1,10 @@
+[
+ [
+  "Se não sair proposta em ' + Math.max(1, +env.F2_ESPERA_MIN || 10) + ' min, a nuvem digita",
+  "Se não sair proposta em ' + espera1271(env, P) + ' min, a nuvem digita"
+ ],
+ [
+  "async function f2Repassa(env, P, tipo, porque) {",
+  "/* B1271 (engenheiro 29/12, falhas 5774 e 5783, final 1811): pedido com o Daycoval na frente espera 20 min pelo robô (B765), mas a nota dizia 10; o agente prometeu 10 min à cliente e repetiu o pedido. Agora a nota diz o prazo de verdade; a espera não muda. B1271 = 0 volta ao texto antigo */ const espera1271 = (env, P) => { const n = Math.max(1, +env.F2_ESPERA_MIN || 10); return P && P.dcy765 && String(env.B1271 || '1') !== '0' && String(env.B765 || '1') !== '0' ? Math.max(n, +env.B765_MIN || 20) : n; };\nasync function f2Repassa(env, P, tipo, porque) {"
+ ]
+]
