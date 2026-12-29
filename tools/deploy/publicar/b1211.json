@@ -1,0 +1,42 @@
+[
+ [
+  "// FACTA: 1 chamada simula todas as tabelas de refin compatíveis; escolhe a de maior comissão em R$\n",
+  "/* B1211 A TROCA DE QUEM TEM 72 ANOS OU MAIS (pedido da Stefany 29/12/2026 10:18; caso real final 2291, 72 anos): a nuvem só simulava a troca em 108x e a FACTA respondia \"Não foram encontradas tabelas para os dados informados\"; na mão, em 96x, ela aceitou. Na FACTA a troca vai no maior prazo que a idade permite, como no aumento: 96x com 72 anos, 84x com 73, 72x com 74, 60x com 75, 48x com 76. O banco disse que não tem tabela nesse prazo → tenta o de baixo, uma vez (vale também para 71 anos, que segue em 108x). Até 70 anos nada muda; C6 e Quali também não. E a oferta de 72 anos ou mais, quando nem o C6 nem o Quali fazem, sai com a simulação de verdade da FACTA, já no prazo certo (B841 para qualquer saldo). B1211 = 0 desliga; contador b1211_prazo */\nfunction prazos1211(D, nasc) { if (!D || D.idade1211 === false) return [PORT_N]; const id = portIdade(nasc, D.agora ? D.agora() : Date.now()); return id == null || id < 71 || id > 76 ? [PORT_N] : [...new Set([f2Prazo(id), f2Prazo(id, 1)])]; }\nconst SEMTAB1211 = /n[ãa]o foram encontradas tabelas|nenhuma tabela|sem tabela|\\bprazo\\b/i;\n// FACTA: 1 chamada simula todas as tabelas de refin compatíveis; escolhe a de maior comissão em R$\n"
+ ],
+ [
+  "async function portFacta(D, B, F, cs, com, rg, opts) { const R = { ofertas: [], recusa: '', tent: 1 };",
+  "async function portFacta(D, B, F, cs, com, rg, opts) { const pz11 = prazos1211(D, F.nasc);   /* B1211 */ const R = { ofertas: [], recusa: '', tent: 1 };"
+ ],
+ [
+  "client: { tax_id: F.cpf, birth_date: F.nasc }, refinancing: { term: PORT_N } }, um ? { contract: ct(cs[0]) }",
+  "client: { tax_id: F.cpf, birth_date: F.nasc }, refinancing: { term: pz11[0] } }, um ? { contract: ct(cs[0]) }"
+ ],
+ [
+  "const S = await portExec(D, B.slug, dados); const saldo = cs.reduce((a, c) => a + (+c.quitacao || 0), 0); const trocoMin = portTrocoMin(rg, saldo); const cJ =",
+  "let S = await portExec(D, B.slug, dados); if (pz11.length > 1 && !S.sims.some(x => x.ok) && SEMTAB1211.test(String(S.motivo || ''))) { S = await portExec(D, B.slug, Object.assign({}, dados, { refinancing: { term: pz11[1] } })); R.tent++; } if (S.sims.some(x => x.ok && +x.prazo && +x.prazo !== PORT_N) && D.conta1211) { try { await D.conta1211(); } catch (e) {} }   /* B1211 */ const saldo = cs.reduce((a, c) => a + (+c.quitacao || 0), 0); const trocoMin = portTrocoMin(rg, saldo); const cJ ="
+ ],
+ [
+  "const lim8 = C841.filter(x => D.facta841Todos || (+x.c.quitacao > 0 && +x.c.quitacao < 2000))",
+  "const id11 = D.idade1211 === false ? null : portIdade(F.nasc, t0); const lim8 = C841.filter(x => D.facta841Todos || (id11 != null && id11 >= 72 && id11 <= 76) /* B1211 */ || (+x.c.quitacao > 0 && +x.c.quitacao < 2000))"
+ ],
+ [
+  "banco: c.banco, bancoNome: c.bancoNome, parcela: pn, facta841: 1 }, +c.parcela > pn + 0.005 ?",
+  "banco: c.banco, bancoNome: c.bancoNome, parcela: pn, facta841: 1 }, +o.prazo && +o.prazo !== PORT_N ? { prazo: +o.prazo } : {} /* B1211 */, +c.parcela > pn + 0.005 ?"
+ ],
+ [
+  "for (const x of ((prev && prev.contratos) || [])) L.push(Object.assign({ tipo: 'port', valor: portCentena(x.troco), parcela: x.parcela, prazo: PORT_N,",
+  "for (const x of ((prev && prev.contratos) || [])) L.push(Object.assign({ tipo: 'port', valor: portCentena(x.troco), parcela: x.parcela, prazo: +x.prazo || PORT_N /* B1211 */,"
+ ],
+ [
+  "tipo: 'port', valor: portCentena(x.troco), parcela: x.parcela, prazo: PORT_N, origem: portNomeBco(x.banco, x.bancoNome), contrato: x.contrato, b596: 1 }",
+  "tipo: 'port', valor: portCentena(x.troco), parcela: x.parcela, prazo: +x.prazo || PORT_N /* B1211 */, origem: portNomeBco(x.banco, x.bancoNome), contrato: x.contrato, b596: 1 }"
+ ],
+ [
+  "banco: c9.banco || '626', bancoNome: c9.bancoNome || '', f838: 1 }, pO > 0 ?",
+  "banco: c9.banco || '626', bancoNome: c9.bancoNome || '', f838: 1 }, +o.prazo && +o.prazo !== PORT_N ? { prazo: +o.prazo } : {} /* B1211 */, pO > 0 ?"
+ ],
+ [
+  "facta841: String(env.B841 || '1') !== '0', facta841Todos:",
+  "idade1211: String(env.B1211 || '1') !== '0', conta1211: () => cntMais(env, 'b1211_prazo'), facta841: String(env.B841 || '1') !== '0', facta841Todos:"
+ ]
+]

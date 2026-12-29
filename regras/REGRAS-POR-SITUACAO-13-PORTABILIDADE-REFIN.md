@@ -508,3 +508,8 @@ Não contam: proposta cancelada por desistência, perna da portabilidade e recus
 - **Fez a anuência da portabilidade** (C6: AG SALDO sem "+ ANUENCIA"; FACTA: "realizada pelo cliente"; Quali: "confirmada") → prazo em data, vídeo `midia/portabilidade-aguardando.mp4` e "Responde COMBINADO". Uma vez por troca, uma por dia para quem tem várias. Sem notícia da anuência → 1 dia útil depois do envio.
 - **Anuência pendente** → nenhuma mensagem de Dia; só a cobrança diária da anuência. A contagem começa na anuência.
 - `B1217 = 0` volta ao de antes; contadores `b1217_ini`, `b1217_video`, `b1217_espera`, `b1217_link`.
+
+## Troca de quem tem 72 anos ou mais: FACTA no maior prazo da idade [B1211] (Stefany 29/12/2026 10:18)
+- C6 e Quali seguem como estavam (o C6 faz a troca em 108x até 73 anos). Quando nem o C6 nem o Quali fazem (origem, taxa ou idade), a FACTA entra em prazo menor: **96x com 72 anos, 84x com 73, 72x com 74, 60x com 75, 48x com 76**. De 77 em diante, como antes.
+- "Não foram encontradas tabelas para os dados informados" = o prazo não serve para a idade, não é recusa do cliente. A nuvem tenta o prazo de baixo uma vez; quem tem 71 anos vai em 108x e, sem tabela, em 96x.
+- A oferta sai com a simulação de verdade da FACTA, no prazo certo. `B1211 = 0` desliga; contador `b1211_prazo`.
