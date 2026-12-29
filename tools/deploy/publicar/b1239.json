@@ -1,0 +1,10 @@
+[
+ [
+  "      const tx = cpf737 ? String(env.B737_TX ||",
+  "      if (await temCpf1239(env, r.fone)) { await fim(2, 'p13 já temos o CPF (B1239)'); try { await cntMais(env, 'b1239_cpf'); } catch (e) {} await log(env, 'f2', String(r.fone).slice(-4) + ' B1239: parado no bot, mas o CPF deste telefone já está guardado → não pedi o CPF, agente chamado'); await chamaClaude(env, ag, r.fone, '', r.conv, 'CLIENTE QUE JÁ NOS DEU O CPF VOLTOU e só o bot respondeu: NÃO pedir o CPF de novo. Leia as conversas anteriores e responda ao que ele escreveu. Se ele quer empréstimo e a última consulta não é de hoje, peça PEDIDO À NUVEM: CONSULTAR CPF com o CPF que já temos.', f2TxtMsg(ms[iu]).slice(0, 200), 'Zap Responder'); continue; }   /* B1239 */\n      const tx = cpf737 ? String(env.B737_TX ||"
+ ],
+ [
+  "async function bot5Varre(env) {",
+  "/* B1239 (plantão 29/12, falhas 5497 e 5523): cliente consultado minutos antes, ou no mesmo dia, voltou em conversa nova e a varredura do bot pediu o CPF outra vez (11 dos 34 pedidos de CPF das 9h às 12h foram a telefone com o CPF guardado). Agora, com o CPF guardado deste telefone (cpf_f_, o mesmo que o atendimento usa), não pede: chama o agente. Sem agente ligado, sem CPF válido ou leitura com erro = como era. B1239 = 0 desliga; contador b1239_cpf */\nasync function temCpf1239(env, fone) { try { if (String((env && env.B1239) || '1') === '0' || !agenteApiOn(env)) return false; const c = String((await kvGet1438(env, 'cpf_f_' + String(fone).replace(/\\D/g, '').slice(-11))) || '').replace(/\\D/g, ''); return c.length === 11 && !!cpfOk(c); } catch (e) { return false; } }\nasync function bot5Varre(env) {"
+ ]
+]
