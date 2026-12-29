@@ -1000,3 +1000,8 @@
   - **ABERTAS, só pela tela:** 5685 (final 8540, C6: não fiz, o engenheiro da nuvem não cancela proposta e não tem tela) · 5688 (final 0499, FACTA) · 5667 (final 6223, IN100 no Quali) · 5643 (final 0614, Quali).
   - **ABERTAS, com outra sessão do engenheiro:** 5637 e 5655 (final 6407, conta do aumento e da troca). As demais seguem sem ver na tabela `falhas`.
   - Próximo número livre: **B1253**; robô 18.13.
+
+- **29/12 15:45 — engenheiro da nuvem (segunda sessão ao mesmo tempo, por API, sem Chrome). NADA publicado na nuvem; nenhuma mensagem nem nota a cliente.**
+  - **B1252 (reserva da sessão das 15:26):** eu tinha feito uma igual, ao mesmo tempo, e descartei a minha: a da reserva é mais completa.
+  - **`teste_eng2312e` consertado (só o teste, não a nuvem):** o molde do 3º trecho estava vencido desde a B1199, que mudou essa linha do envio do desbloqueio; agora ele desconta essa mudança, como os outros testes já fazem. Com ele e com a B1252 da reserva aplicada em cima da B1251, a bateria inteira (554 arquivos) dá só os 11 erros da B1015, com a mesma saída de antes; `teste_b1252` 24·0. **Falta o OK da Stefany para publicar.**
+  - **CONFERIR (falhas 5695 e 5706, final 1271, CPF final 6658):** C6 980755760, R$ 25.237,52, digitada em 29/12 às 10:18, sem aceite achado nas mensagens lidas. A cliente tinha pedido 3 vezes para cancelar a antiga em 28/12, fez a foto da nova e às 15:31 disse NÃO. O New Corban mostra o usuário Elizete, o mesmo das propostas digitadas pela nuvem, então não prova quem pediu. Origem não descoberta. Não cobrar documento nem assinatura.
