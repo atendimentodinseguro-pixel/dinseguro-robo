@@ -197,6 +197,19 @@
 - Vale para **todos os clientes**. Cliente com **várias propostas** = **vários desbloqueios**: um para cada saldo que o banco pagar (cada refin é uma proposta).
 - Na nuvem: B757 (a evolução e o radar tratam o refin da port nesses status como fase de desbloqueio). B757 = 0 desliga.
 
+## ⭐⭐ CADA TROCA TEM O SEU DESBLOQUEIO E A SUA ANUÊNCIA, UMA DE CADA VEZ [B1202] (Stefany 29/12/2026 09:34)
+Palavras dela, no caso de uma cliente com 3 portabilidades em que os 3 saldos foram pagos: "Nas averbações de refim de portabilidade, o cliente deve desbloquear o benefício a cada operação […] desbloqueia, faz a anuência de uma operação. Desbloqueou de novo, vai averbar, vai fazer a anuência da outra operação. Depois tem que desbloquear de novo. Se a gente fazer 13 portabilidade, o cliente tem que fazer 13 desbloqueios e 13 anuência. Então tem que ficar atento a isso aí, orientar ela lá certinho, padronizar isso aí na nuvem, na gente, para poder os próximos aí ficar ok."
+
+- **Conta certa:** 1 troca = 1 desbloqueio + 1 anuência do refin. 3 trocas = 3 + 3. 13 trocas = 13 + 13. O desbloqueio de uma **não vale** para a outra: depois de cada averbação o INSS bloqueia o benefício de novo.
+- **Ordem, uma troca por vez:** (1) desbloquear → (2) o banco averba → (3) confirmar a anuência dessa troca → (4) desbloquear de novo para a próxima → e assim até a última.
+- **O que cada status pede no refin da port (C6):** "EM AVERBACAO" ou "Averbação não realizada… benefício bloqueado" = falta desbloquear · "AGUARDA ANUENCIA" = falta confirmar (o desbloqueio dessa já foi usado; o prazo do banco é de 5 dias corridos) · "AGUARDA AVERB PORT" / "AGUARDA SLDO PORT" = ainda não é a vez dela, nada a pedir.
+- **Duas trocas pedindo coisa ao mesmo tempo** (uma em AGUARDA ANUENCIA e outra em EM AVERBACAO): primeiro a anuência, depois o desbloqueio de novo. Diga as duas coisas na mesma mensagem, nessa ordem.
+- **O cliente com mais de uma troca precisa saber disso desde a primeira mensagem:** diga quantas são, qual é a vez agora, o que já foi feito e o que vem depois, com o nome do banco antigo e o valor de cada uma.
+- ⛔ Nunca diga "já está desbloqueado, é só aguardar" para quem ainda tem outra troca esperando.
+- **"Já desbloqueei" / "já confirmei"** de cliente com mais de uma troca: confira no banco de qual troca ele está falando. Agradeça, diga que aquela foi feita e que falta a da próxima (banco e valor), e mande o vídeo do passo que falta.
+- Texto base: "Para *cada troca* são 2 passos no Meu INSS: *desbloquear* o benefício e *confirmar* a autorização. Depois de cada uma o INSS *bloqueia o benefício de novo*, por segurança, por isso é um desbloqueio para cada troca."
+- Na nuvem: B1202 (em preparação: as mensagens de desbloqueio e de anuência passam a dizer qual é a vez, e a trava de "uma mensagem de desbloqueio por dia" deixa de segurar a da troca seguinte).
+
 ## ⭐ TODAS AS OPORTUNIDADES, SEMPRE (Stefany 22/12 12:55, cliente final 2590)
 - "Não quero nenhum cliente que a gente deixe passar a oportunidade. Todos os clientes têm que fazer todas as oportunidades." O C6 não tem limite de propostas e junta port + refin no mesmo link (ver REGRAS-ESSENCIAIS-AGENTE, regra do C6 sem limite).
 - **Pacote da troca (B758, chave `PORT_TODAS`):** o C6 conta como 1 link; não existe mais corte por "link a mais"; todos os contratos que cabem entram (até 26).

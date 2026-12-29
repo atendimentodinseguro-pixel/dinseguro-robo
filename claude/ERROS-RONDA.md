@@ -825,3 +825,4 @@
 
 - **29/12 09:31 — RESERVA DE NÚMEROS (chat principal; pedido da Stefany 29/12 08:57).** Estou fazendo o ajuste automático da tabela quando o saldo volta no C6 (atividade AJUSTAR TABELA): **robô 18.07** (bloco 1796, função nova `tabela`, `v1807_off` = 1 desliga) e **nuvem B1200** (a ordem para o robô, perto da B931). Nada publicado. **Próximo número livre: B1201; robô 18.08.**
 - **29/12 09:34 — RESERVA da auditoria: B1201** (etiqueta 01 J sempre que sobra margem: a nuvem não deixa mais em silêncio quem veio do Botmaker, tem a conversa fechada ou foi digitado pelo agente). Não publicada: espera o OK da Stefany. **Próximo número livre: B1202; robô 18.08.**
+- **29/12 09:41 — RESERVA da auditoria: B1202** (cada troca tem o seu desbloqueio e a sua anuência, uma de cada vez; pedido da Stefany 29/12 09:34). Regra salva nos arquivos 07, 13 e na resposta rápida. A parte da nuvem ainda não foi publicada: espera o OK dela. **Próximo número livre: B1203; robô 18.08.**
