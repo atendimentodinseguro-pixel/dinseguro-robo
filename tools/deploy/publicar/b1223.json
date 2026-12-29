@@ -1,0 +1,22 @@
+[
+ [
+  "   /* o motivo do agente é cortado em 400 letras (B883): o essencial fica nas primeiras 136 da ação */ function evoTbm892(",
+  "   /* o motivo do agente é cortado em 400 letras (B883): o essencial fica nas primeiras 136 da ação */\n/* B1223 (Stefany 29/12/2026 10:57, cliente parado com R$ 78 mil aprovados: \"pode ser que o INSS acuse o TBM, mas ele já não esteja mais nesse prazo… manda o vídeo e tal, ver se ele consegue o pagamento dele ainda hoje… o 135 fala o dia certo\"): bloqueio por TBM também recebe o desbloqueio padrão com o vídeo, na hora. O 135 fica para quando o INSS não deixar. Antes a tarefa mandava NÃO enviar o desbloqueio. B1223 = 0 volta ao texto antigo; contador b1223_tbm */\nconst EVO_TBM1223 = ['tbm', TBM892_RE, 'TBM (troca de banco do benefício): mandar AGORA o desbloqueio padrão com o vídeo (dsg25a + dsg25): o prazo pode já ter acabado. INSS não deixou → 135, só para saber o dia em que pode (60 dias da alteração), e combinar o retorno (regra Bloqueio por TBM, situação 07). A proposta segue aprovada; não afirmar prazo nosso'], b1223On = env => String((((env || ENV892) || {}).B1223) || '1') !== '0', tbm1223 = env => b1223On(env) ? EVO_TBM1223 : EVO_TBM892;\nfunction evoTbm892("
+ ],
+ [
+  "if (f0 && f0[0] === 'desbloqueio') return EVO_TBM892;",
+  "if (f0 && f0[0] === 'desbloqueio') return tbm1223(env);"
+ ],
+ [
+  "if (C6_DESB844.test(tx) && !/ENTR/i.test(tx)) return EVO_TBM892; }",
+  "if (C6_DESB844.test(tx) && !/ENTR/i.test(tx)) return tbm1223(env); }"
+ ],
+ [
+  "if (f[0] === 'tbm') { try { await tbmMarca892(env, f9, ag); await cntMais(env, 'b892_tbm'); } catch (e) {} }",
+  "if (f[0] === 'tbm') { try { await tbmMarca892(env, f9, ag); await cntMais(env, 'b892_tbm'); if (b1223On(env)) await cntMais(env, 'b1223_tbm'); } catch (e) {} }"
+ ],
+ [
+  "tbm: /\\blig[^\\n.!?]{0,40}\\b135\\b|\\b(central|telefone|n[úu]mero)\\s+(do\\s+INSS\\s+)?\\*?135\\b/i }[f[0]];",
+  "tbm: b1223On(env) ? /passo a passo[^\\n]{0,40}desbloque/i : /\\blig[^\\n.!?]{0,40}\\b135\\b|\\b(central|telefone|n[úu]mero)\\s+(do\\s+INSS\\s+)?\\*?135\\b/i }[f[0]];"
+ ]
+]
