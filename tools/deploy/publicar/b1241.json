@@ -1,0 +1,18 @@
+[
+ [
+  "function corrige1106(n) {",
+  "/* B1241 (plantão 29/12, falhas 5248 e 5251, final 6120): \"a transferência… ela pode bloquear o empréstimo por mais 60 dias\" explica um risco, não convida o cliente a bloquear a gente. Só quando quem bloqueia é outra coisa (ela, isso, a transferência, o INSS…) e o bloqueado é o empréstimo, a proposta, o pagamento… O resto do texto continua lido. E o registro da falha passa a trazer o trecho em volta (falha 5486: o agente releu a conversa e não achou a frase). B1241 = 0 desliga */\nconst RISCO1241 = /\\b(ela|ele|isso|isto|(?:a |essa |esta )?(?:transferencia|mudanca|troca de banco|alteracao|portabilidade)(?: do beneficio| de banco)?|(?:o )?(?:inss|dataprev)) pode bloquear( de novo| novamente)? (?=(?:o |a |os |as |seu |sua |o seu |a sua |esse |essa |este |esta )?(?:emprestimo|proposta|contrato|credito|liberacao|pagamento|averbacao)\\b)/g;\nconst volta1241 = (tx, fr) => { const n = b829N(tx).replace(/\\s+/g, ' '), i = n.indexOf(String(fr || '').replace(/\\s+/g, ' ')); return i < 0 ? '' : n.slice(Math.max(0, i - 50), i + 70).trim(); };\nfunction corrige1106(n) {"
+ ],
+ [
+  "if (!nota && b1013On(env)) { const n1013 =",
+  "if (!nota && String(env.B1241 || '1') !== '0') { const n1241 = n.replace(RISCO1241, '$1 '); if (n1241 !== n) tx = n = n1241; } if (!nota && b1013On(env)) { const n1013 ="
+ ],
+ [
+  "const h = desac829(b829Fp(env, tx, 0), 0); if (h) hits.push(Object.assign(h, { t: T(m) })); }",
+  "const h = desac829(b829Fp(env, tx, 0), 0); if (h) hits.push(Object.assign(h, { t: T(m), cx: volta1241(tx, h.fr) })); }"
+ ],
+ [
+  "(' + pior.tipo + ': \"' + pior.fr + '\") → ' + acao);",
+  "(' + pior.tipo + ': \"' + pior.fr + '\") → ' + acao + (pior.cx && String(env.B1241 || '1') !== '0' ? ' · trecho: \"' + pior.cx + '\"' : ''));"
+ ]
+]
