@@ -1,0 +1,14 @@
+[
+ [
+  "async function f2LinkEnvia(env, P) {",
+  "/* B1210 (plantão 29/12, falhas 5402 e 5403, finais 4774 e 1878): o agente digitou a TROCA pelo conector; o AG_LINK assumiu o link do 'Refin da Port' e a trava do extrato (B550) comparou a parcela inteira com a margem livre, segurou o link e mandou o agente CANCELAR a proposta certa. Na troca e na renovação a parcela já é do cliente: só conta o que ela AUMENTA em relação aos contratos quitados. Refin da Port/Portabilidade sem a lista de contratos → não segura; renovação comum sem a lista → como antes. Vale só para a proposta marcada (nº igual). B1210 = 0 desliga; contador b1210_troca */\nfunction marca1210(q) { try { const pp = (q || {}).proposal || {}, n = String((pp.product || {}).name || ''); const port = /refin da port$|^portabilidade/i.test(n), ref = /^refin/i.test(n); if (!port && !ref) return null; const C = Array.isArray(q.contracts) ? q.contracts : [], so = C.reduce((a, c) => a + (+(c || {}).installment_amount || 0), 0), tem = C.length > 0 && C.every(c => +(c || {}).installment_amount > 0); if (!port && !tem) return null; return { num: String((q.bank_reference || {}).proposal_number || ''), mais: tem ? Math.max(0, Math.round(((+pp.installment_amount || 0) - so) * 100) / 100) : 0 }; } catch (e) { return null; } }\nfunction troca1210(env, P, disp) { const m = P && P.troca1210; return String((env && env.B1210) || '1') !== '0' && !!m && !!m.num && m.num === String(P.proposta || '') && (+m.mais || 0) <= (+disp || 0) + 0.5; }\nasync function f2LinkEnvia(env, P) {"
+ ],
+ [
+  "if (EX9 && EX9.ok && pc9 > 0 && (+EX9.disp || 0) + 0.5 < pc9 && !(EX9.nb && nb1687((P.ficha || {}).beneficio || P.nb) && nb1687(EX9.nb) !== nb1687((P.ficha || {}).beneficio || P.nb))) { P.extr = {",
+  "const seg1210 = !!(EX9 && EX9.ok && pc9 > 0 && (+EX9.disp || 0) + 0.5 < pc9 && !(EX9.nb && nb1687((P.ficha || {}).beneficio || P.nb) && nb1687(EX9.nb) !== nb1687((P.ficha || {}).beneficio || P.nb))); if (seg1210 && troca1210(env, P, EX9.disp)) { try { await cntMais(env, 'b1210_troca'); await f2Log(env, P, 'B1210: a proposta ' + P.proposta + ' é troca/renovação (a parcela já é do cliente) → a margem do extrato não segura o link'); } catch (e) {} } else if (seg1210) { P.extr = {"
+ ],
+ [
+  "adotada: 1, prod1204: [num, cadProd854(q)] });",
+  "adotada: 1, prod1204: [num, cadProd854(q)], troca1210: marca1210(q) });"
+ ]
+]
