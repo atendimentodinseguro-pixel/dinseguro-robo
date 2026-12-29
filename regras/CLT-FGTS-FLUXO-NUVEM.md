@@ -89,3 +89,5 @@ Funil **"Vendas CLT e FGTS"**: Chegou CLT → Consultando CPF → Selfie C6 envi
 - O pedido de dados da nuvem (2ª mensagem do modelo da oferta) terminava com "em até 24 horas"; passa a terminar com **"✅ O valor será creditado em sua conta em até 60 minutos!"**. Chave `B1141 = 0` volta ao texto antigo.
 - O agente responde "quando cai?" no CLT e no FGTS com até 60 minutos depois de assinar, nunca 24 horas, e não defende o prazo antigo. Regra em `RESPOSTA-RAPIDA-AGENTE.md`, bloco "CLIENTE CLT".
 - Conferido em 28/12 no código da nuvem: esse era o único texto com prazo no fluxo CLT/FGTS. Oferta, link, toques, selfie do C6 e passo a passo do FGTS não falam de prazo. Nenhuma resposta rápida do Zap fala em 24 horas.
+
+- ⛔ **CLT NO C6 E LOGIN DA PRESENÇA: JÁ PEDIDO, NÃO REPETIR** [B1219] (Stefany 29/12 10:48: "já foi pedido, agora tem que ir aguardando, não adianta ficar repetindo… tá aguardando o gerente comercial liberar o produto"): não escreva `STEFANY: PENDENTE` nem `ENGENHEIRO:` por liberação do CLT no C6, "Corban não autorizado", erro 404 do CLT ou login da Presença bloqueado. Ao cliente: o produto está em liberação e você avisa assim que abrir; não prometa data.

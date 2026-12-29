@@ -633,3 +633,5 @@
 - **28/12/2026 19:31 — "AJUSTAR DADOS BANCÁRIOS" = pedir o extrato de empréstimo** (a conta tem que ser a mesma do INSS) → arquivo 05, última seção.
 - **29/12/2026 09:34 — CADA TROCA TEM O SEU DESBLOQUEIO E A SUA ANUÊNCIA [B1202]** (3 trocas = 3 desbloqueios e 3 anuências, uma de cada vez) → arquivo 13, logo depois da B757.
 - **29/12/2026 — SOBROU MARGEM = 01 J SEMPRE [B1201]**, já na aprovação do banco; a margem se confere no FullConsig e no Multicorban → arquivo 08, última seção.
+- **29/12/2026 10:26 — OFERTA SEMPRE COMPLETA, COM O AUMENTO [B1216]** (trocas + aumento; empréstimo novo + aumento de bônus; o código da nuvem espera o OK dela) → arquivo 04, penúltima e última seções.
+- **29/12/2026 10:48 — SEM LIGAÇÃO em aumento, troca e empréstimo novo abaixo de R$ 5 mil [B1219]**, tudo pelo chat; e liberação do CLT no C6 e login da Presença não viram mais tarefa → RESPOSTA-RAPIDA e arquivo 04.
