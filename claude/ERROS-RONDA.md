@@ -1038,3 +1038,5 @@
   - Regra dela de 29/12 12:19 vale aqui: só dispara se o modelo estiver como UTILIDADE na hora do envio.
   - Pedi um número só para cobrança, separado do disparo de venda: hoje os Atendimentos 5, 6 e 7 estão com qualidade vermelha, o 1 e o 2 amarela, o 3 e o 4 verde.
   - **Reserva B1258 (chat principal):** o envio por modelo na nuvem, desligado até ela liberar. **O conserto da conferência dos avisos, que eu tinha chamado de B1253 às 16:06, é a B1257.** Próximo número livre: **B1259**.
+
+- **29/12 16:23 — COBRANÇA POR MODELO, REGRA DO CANAL (Stefany 16:21):** "A galera que não assinou já está com a janela de 24 horas fechada, porque quando está com a janela de 24 horas aberta, a gente manda lá." Então, para a B1258: janela aberta no Zap → mensagem normal na mesma conversa, como hoje; janela fechada → modelo no número novo. O modelo nunca substitui a mensagem normal de quem está com a janela aberta. A B1250 segue sem OK (não publicada).
