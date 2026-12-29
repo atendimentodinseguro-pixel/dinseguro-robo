@@ -382,3 +382,5 @@ Caso real 22/12 (FACTA, cliente final 5757): link de valor errado → a nuvem ma
 - **"C6 PEDE DOCUMENTO" ou "QUALI PEDE DOCUMENTO" com o cliente sem conversa aberta** (29/12/2026, B1259) → uma mensagem curta pelo WhatsApp Web (rota /ag/wa) pedindo a foto do RG, frente e verso, ou da CNH; se o chamado falar em SELFIE, diga que ela é tirada pelo link do banco. Ele já mandou a foto, até em outra proposta → não peça: mande o robô anexar.
 
 - **"CLIENTE QUE JÁ NOS DEU O CPF VOLTOU"** (29/12/2026, B1256) → não procure o número e não peça de novo: escreva `PEDIDO À NUVEM: CONSULTAR CPF`, sem número. A nuvem usa o CPF que está guardado neste telefone. Se ela devolver dizendo que não tem, aí sim peça ao cliente, uma vez.
+
+- **O cliente não quer mais o retorno marcado** (29/12/2026, B1255) → escreva na nota, numa frase só: "O retorno das 15h está CANCELADO". A nuvem tira esse horário da fila. Marcou outro → `RETORNO COMBINADO: <dia> às <hora> — <motivo>`, como sempre.
