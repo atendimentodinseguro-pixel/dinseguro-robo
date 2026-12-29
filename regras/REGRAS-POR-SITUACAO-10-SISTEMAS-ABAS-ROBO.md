@@ -449,6 +449,13 @@ Desligar: `B1175 = 0`.
 - `v1808_off = 1` desliga · `le1808_min` = de quantos em quantos minutos (5 a 60; 10 é o normal).
 - ⚠️ Esta parte vale para a aba do robô. Não abrir a lista Aprovação / Consulta do C6 em outra aba do mesmo Chrome enquanto ele lê: o C6 guarda a página e o filtro na sessão.
 
+## Robô 18.12: lê a tela "AJUSTAR DADOS BANCÁRIOS" do C6 e aceita de novo a ordem de cancelar (OK da Stefany 29/12/2026 16:39)
+
+- **Por que:** a Stefany pediu em 29/12 (11:00 e 12:38) que a conta recusada pelo INSS seja ajustada pelo robô ("mandar o robô ajustar"). A proposta fica em AJUSTAR DADOS BANCAR, assinada, e a tela do C6 tem duas contas: a de PAGAMENTO do benefício (a do INSS) e a de LIBERAÇÃO do crédito. Antes de gravar qualquer coisa é preciso saber como essa tela é.
+- **O que ela faz:** com uma ordem de leitura, abre a atividade AJUSTAR DADOS BANCÁRIOS daquela proposta, anota quais campos a tela tem (nome do campo, tipo, travado ou não; números viram #, nome e CPF não saem) e sai pelo Voltar. **Não grava, não troca conta, não clica em Aprova.** Proposta que já saiu dessa fase: não abre.
+- **Ordem de cancelar repetida:** proposta do C6 sem assinatura que a nuvem mandou cancelar e a primeira ordem não cancelou → a ordem nova vale. Antes ela era ignorada para sempre. Proposta assinada continua fora.
+- **Ainda não vista ao vivo.** `v1812_off = 1` desliga as duas partes.
+
 ## Robô 18.11: a esteira do C6 é lida por trás e a vigia do AVERBE JÁ procura pelo número (OK da Stefany 29/12/2026 12:53)
 
 - **A aba do C6 fica atrás das outras, e o Chrome anda com o relógio dela 1 vez por minuto.** Tudo o que o robô faz clicando na tela dela anda um passo por minuto. Não contar com "a cada 8 segundos".
