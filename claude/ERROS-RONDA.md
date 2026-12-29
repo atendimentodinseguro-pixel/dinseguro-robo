@@ -1056,3 +1056,5 @@
   - **ABERTAS, só pela tela:** 5718 e 5719 (final 3115, Daycoval; a margem dela é R$ 0,93 e o empréstimo novo não vale mais).
   - **B1252 segue na reserva** esperando o OK da Stefany.
   - Próximo número livre: **B1263** (a B1262 é da auditoria); robô 18.13.
+
+- **29/12 16:41 — auditoria, dado mexido (1 cliente, final 7743):** preenchi no pedido da troca dela o link que estava só nas observações do banco (é o que a B1262 vai fazer sozinha); a nuvem mandou a mensagem de sempre pelo WhatsApp Web às 16:34. O documento dela continua sem dono até a B1259: as marcas `c6doc_` das duas propostas estão em "botmaker" até 01/01, limpar junto com a publicação. **Final 4664:** as três trocas refeitas chegaram à ANÁLISE CORBAN às 16:30.
