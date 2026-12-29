@@ -1,0 +1,10 @@
+[
+ [
+  "async function mfrust700(env, q, EX) {",
+  "/* B1261 (engenheiro 29/12, final 1561): a proposta do Quali averbou às 16:20 (pendente de anuência), a cliente mandou o extrato às 16:27 e a B700 disse 'a margem está toda usada por outros empréstimos, a proposta não vai sair'; 1 min depois saiu o 'aprovado'. O extrato ainda não lista o contrato novo e segue como bloqueado, mas a margem utilizada já conta a parcela dele: utilizada − soma dos contratos listados = parcela da nossa proposta (até 2 centavos). Assinada e com essa conta certa → é ela que ocupa a margem: nada ao cliente, nada para de cobrar. Sem essa prova, como antes. B1261 = 0 desliga; contador b1261_nossa */\nconst nossa1261 = (env, EX, q) => { if (String((env && env.B1261) || '1') === '0' || !q || q.stage !== 'in_progress' || !EX || !Array.isArray(EX.ctr) || !(+EX.usada > 0)) return false; const parc = +((q.proposal || {}).installment_amount) || 0, som = EX.ctr.reduce((t, c) => t + (/^(Ativo|Suspenso)$/.test(String((c && c.sit) || '')) ? +c.parcela || 0 : 0), 0); return parc > 0 && Math.abs(+EX.usada - som - parc) < 0.025; };\nasync function mfrust700(env, q, EX) {"
+ ],
+ [
+  "const M = await vivas1067(env, q, M0); if (!M.length) {",
+  "const M1 = M0.filter(p => !nossa1261(env, EX, p)); if (!M1.length) { try { await cntMais(env, 'b1261_nossa'); } catch (e) {} await log(env, 'f2', fone.slice(-4) + ' B1261: a margem usada no extrato é a da nossa proposta nº ' + String(((M0[0].bank_reference || {}).proposal_number) || M0[0].id) + ', já averbada → não falei de margem usada'); return ''; }   /* B1261 */ const M = await vivas1067(env, q, M1); if (!M.length) {"
+ ]
+]
