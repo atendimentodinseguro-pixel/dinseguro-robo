@@ -165,7 +165,19 @@
 - Nenhum banco da troca faz → retorno ao cliente no mesmo dia, com clareza (padrão de 28/12 09:03), e oferta só do que cabe (empréstimo novo ou aumento, se houver margem).
 - ⛔ **Quero Mais também não (Stefany 28/12/2026 13:45): "Não usamos nem Daycoval, nem Quero Mais para fazer troca."** Resposta dela à pergunta do chat da auditoria sobre um contrato do Pine que a tabela de compra dá como aceito no Quero Mais com 6 pagas. Os bancos da troca são só C6, FACTA e Quali. Tabela de compra dizendo que o Daycoval ou o Quero Mais aceita o contrato não muda isso. Não perguntar de novo.
 
-## ⭐ Retenção do banco antigo → a nuvem refaz a troca na hora (Stefany 28/12 18:03 — B1176)
+## ⭐⭐ Retenção do banco antigo → pede o extrato, espera 30 minutos e refaz a troca (Stefany 29/12 13:21 — B1234)
+- **Palavras dela:** "padroniza na nuvem, legal pedir o extrato de empréstimo atualizado para rever se teve mudança; se não mandar em 30 minutos digita com o que temos". **Muda a B1176 abaixo, que refazia na hora sem pedir nada.** No ar desde 29/12 13:41.
+- Das 8h às 20h, quando a régua lê a retenção, a nuvem faz SOZINHA:
+  1. manda ao cliente a pergunta (o banco antigo ligou, ofereceu ou depositou?) com o pedido do **extrato de empréstimos atualizado** (texto da B776). Quem já recebeu a pergunta há menos de 7 dias recebe só o pedido do extrato;
+  2. **o extrato chegou** → confere se o contrato continua nele e refaz com a taxa e o saldo do extrato. **Contrato que sumiu do extrato não é refeito**: o agente recebe o motivo;
+  3. **30 minutos sem o extrato** (contados de quando a mensagem saiu) → refaz com o que temos;
+  4. manda o link novo, sem repetir a pergunta.
+- Não refaz, e o agente recebe o motivo: o cliente escreveu que aceitou a oferta, que recebeu depósito ou que desistiu; a nota do agente manda não digitar; nenhum banco deu oferta; o banco antigo segurou de novo depois de refeita.
+- **Agente:** com a nota "RETENÇÃO DO BANCO ANTIGO … a nuvem pediu ao cliente … o extrato", **não digitar, não pedir TROCA e não repetir a pergunta**. Responder o cliente, ajudar com o extrato no Meu INSS e deixar a nuvem refazer. Se ele contar que ACEITOU ou recebeu depósito → escrever a ordem para a nuvem não digitar a troca, com o motivo. Nunca orientar a aceitar a retenção.
+- Extrato de hoje com o contrato já lido → não pede de novo, refaz na hora. Contrato vendido a outro banco (B1215) → refaz direto com quem comprou, sem pedir. Extrato que chega depois da troca refeita → vale a regra de sempre (B947).
+- `B1234 = 0` volta a refazer na hora; `B1234_MIN` = minutos da espera (30). Contadores: b1234_pede, b1234_ext, b1234_30, b1234_outra. Pelo console: `ret1176_pede` = {"id": NC} pede o extrato primeiro; `"direto": 1` refaz sem pedir.
+
+## ⭐ Retenção do banco antigo → a nuvem refaz a troca (Stefany 28/12 18:03 — B1176; desde 29/12 com o extrato e a espera da B1234, acima)
 - **No ar desde 28/12 18:04.** Quando a régua lê a retenção (C6: "Proposta Retida pela Núclea" ou "Status Atual: Contrato Retido"; Quali: "Retenção do Cliente" ou "Contrato retido pelo banco de origem"), das 8h às 20h, a nuvem digita a mesma troca de novo **sem pedir extrato** e manda ao cliente a pergunta (o banco antigo ligou, ofereceu ou depositou?) junto com o link novo. Vai pelo Zap ou, sem janela de 24 h, pelo WhatsApp Web.
 - Cada contrato é refeito sozinho **uma vez**. Não refaz, e segue a B776 (pergunta + agente com o motivo), quando: já existe outra troca viva do mesmo contrato; a nota do agente manda não digitar; o cliente contou que aceitou a oferta ou desistiu; nenhum banco deu oferta; ou o banco antigo segurou de novo. Com a etiqueta 00 K nem a pergunta vai.
 - "Retenção do contrato … Valor" da FACTA é desconto de atraso: **não é** retenção do banco antigo.
@@ -249,7 +261,7 @@ O valor liberado do refin da FACTA cai ~1 min depois da digitação (ex.: R$ 1.8
 A nuvem espera 3 min depois da digitação na FACTA, relê no New Corban o valor liberado do refin e monta a mensagem com o valor real (a FACTA recalcula ~1 min depois). New Corban fora → sai com o da simulação, como antes. B775 = 0 desliga. O agente continua conferindo o valor no New Corban antes de falar valor ao cliente.
 
 ## Follow-up pós-retenção / portabilidade frustrada (Stefany 22/12 15:26 — B776)
-_Desde 28/12, na retenção a nuvem refaz a troca antes (B1176, acima). O que está aqui vale para a "portabilidade já finalizada" e para a retenção que ela não conseguiu refazer._
+_Desde 28/12, na retenção a nuvem refaz a troca antes (B1176; desde 29/12 com o pedido do extrato e a espera de 30 minutos, B1234, acima). O que está aqui vale para a "portabilidade já finalizada" e para a retenção que ela não conseguiu refazer._
 A régua da portabilidade não para mais calada quando a troca é reprovada por retenção ou por "portabilidade já finalizada": manda ao cliente (Zap ou WhatsApp Web, 8h–21h; fora disso espera) a pergunta se o banco antigo ligou/ofereceu/depositou valor e, se não, pede o extrato de empréstimos atualizado para refazer; chama o agente. Uma vez por cliente em 7 dias. Outros cancelamentos (substituída, desistência) seguem como antes. B776 = 0 volta ao antigo.
 
 ## Régua: uma mensagem por passo por cliente (Stefany 22/12 15:40 'sim' — B777)
