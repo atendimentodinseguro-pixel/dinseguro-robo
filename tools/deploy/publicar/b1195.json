@@ -1,0 +1,54 @@
+[
+ [
+  "const EVO_NOVO_RE = /BLOQUEADO\\s+DURANTE\\s+O\\s+PROCESSO\\s+DE\\s+CONCESS/i; async function f2Evolucao(env) {",
+  "/* B1195 (Stefany 29/12 08:18 'a anuência tem que sair na hora que precisar independente do horário'): das 21h às 8h a evolução também roda, só para a anuência; o resto espera as 8h, como sempre. A mensagem de desbloqueio da mesma proposta que ainda não saiu do WhatsApp Web deixa de valer quando o banco pede a anuência. B1195 = 0 desliga */\nconst b1195On = env => String((env && env.B1195) || '1') !== '0';\nasync function tiraDesb1195(env, id, num) { try { const n = String(id || ''); if (!b1195On(env) || !env.DB || !/^\\d+$/.test(n)) return 0; const velha = x => !!x && !x.ok && (String(x.h || '').startsWith('DESBWA_' + n + '_') || String(x.h || '') === 'D91X_' + n); if (!(await avWebLe(env, 'wa_ord')).some(velha)) return 0; if (!(await waOrd976(env, [], velha))) return 0; try { await cntMais(env, 'b1195_tirou'); } catch (e) {} await log(env, 'f2', 'EVOLUÇÃO ' + String(num || n) + ': o banco já averbou e pede a anuência → tirei da fila do WhatsApp Web a mensagem de desbloqueio que ainda não tinha saído (B1195)'); return 1; } catch (e) { return 0; } }\nconst EVO_NOVO_RE = /BLOQUEADO\\s+DURANTE\\s+O\\s+PROCESSO\\s+DE\\s+CONCESS/i; async function f2Evolucao(env) {"
+ ],
+ [
+  "!agenteApiOn(env)) return 0; const ag = Date.now(); const h = horaBR(); if (h < 8 || h >= 21) return 0; const kq = async k => { try { const r = await env.DB.prepare('SELECT v FROM kv WHERE k = ?1').bind(k).first(); return r ? String(r.v) : ''; } catch (e) { return ''; } };",
+  "!agenteApiOn(env)) return 0; const ag = Date.now(); const h = horaBR(), nt95 = h < 8 || h >= 21; if (nt95 && !b1195On(env)) return 0; const kq = async k => { try { const r = await env.DB.prepare('SELECT v FROM kv WHERE k = ?1').bind(k).first(); return r ? String(r.v) : ''; } catch (e) { return ''; } };"
+ ],
+ [
+  "try { await posFim908(env, L, ag); } catch (e908) {}   /* B908: recusa depois da assinatura com o pedido encerrado */",
+  "if (!nt95) { try { await posFim908(env, L, ag); } catch (e908) {} }   /* B908: recusa depois da assinatura com o pedido encerrado */"
+ ],
+ [
+  "await env.FILA.sendBatch(lote.slice(q, q + 100).map(id => ({ body: { t: 'evo', id } })));",
+  "await env.FILA.sendBatch(lote.slice(q, q + 100).map(id => ({ body: nt95 ? { t: 'evo', id, nt: 1 } : { t: 'evo', id } })));"
+ ],
+ [
+  "try { n += await evoUm(env, id); } catch (e) {} } return n; }",
+  "try { n += await evoUm(env, id, nt95); } catch (e) {} } return n; }"
+ ],
+ [
+  "else if (b.t === 'evo') await evoUm(env, b.id);",
+  "else if (b.t === 'evo') await evoUm(env, b.id, b.nt);"
+ ],
+ [
+  "async function evoUm(env, id) { ENV892 = env;",
+  "async function evoUm(env, id, nt95) { ENV892 = env;"
+ ],
+ [
+  "try { await capiCampAss(env, id, d); } catch (e51) {}   /* B651 */ if (String(d.stage || 'in_progress') === 'paid') return await pagoAviso(env, id, d); const br = d.bank_reference || {}; try { await bm01D(env, id, d); } catch (e) {} const R = [];",
+  "if (!nt95) { try { await capiCampAss(env, id, d); } catch (e51) {} }   /* B651 */ if (String(d.stage || 'in_progress') === 'paid') return nt95 ? 0 : await pagoAviso(env, id, d); const br = d.bank_reference || {}; if (!nt95) { try { await bm01D(env, id, d); } catch (e) {} } const R = [];"
+ ],
+ [
+  "try { if (await portCipDup(env, id, d, R)) return 1; } catch (e) {}   /* B597 */ if (tiraCred925(env, d, R))",
+  "if (!nt95) { try { if (await portCipDup(env, id, d, R)) return 1; } catch (e) {} }   /* B597 */ if (tiraCred925(env, d, R))"
+ ],
+ [
+  "if ((/FACTA/i.test(String(((d.proposal || {}).bank || {}).name || '')) || String(env.PAGO_TODOS || '1') !== '0') && /CONTRATO PAGO|TRANSFER[EÊ]NCIA CONFIRMADA|INTEGRAD|^\\s*PAGO\\s*$/i.test(top.tx)) { const rP = await pagoAviso(env, id, d);",
+  "if (!nt95 && (/FACTA/i.test(String(((d.proposal || {}).bank || {}).name || '')) || String(env.PAGO_TODOS || '1') !== '0') && /CONTRATO PAGO|TRANSFER[EÊ]NCIA CONFIRMADA|INTEGRAD|^\\s*PAGO\\s*$/i.test(top.tx)) { const rP = await pagoAviso(env, id, d);"
+ ],
+ [
+  "(evoTbm892(env, f0892, top, R) || f0892);   /* B892: bloqueio por TBM não é desbloqueio do cliente */ if (f && f[0] === 'aprovado' && flip755(env, R, top))",
+  "(evoTbm892(env, f0892, top, R) || f0892);   /* B892: bloqueio por TBM não é desbloqueio do cliente */ if (nt95 && !(f && f[0] === 'anuencia')) return 0;   /* B1195: fora das 8h às 21h só a anuência; o resto fica novo para as 8h */ if (f && f[0] === 'aprovado' && flip755(env, R, top))"
+ ],
+ [
+  "if (anuNova) await kp('anuauto2_' + id, String(ag), 20 * 86400000); if (ant === chave && !anuNova) return 0;",
+  "if (anuNova) await kp('anuauto2_' + id, String(ag), 20 * 86400000); if (f && f[0] === 'anuencia' && (anuNova || ant !== chave)) { await tiraDesb1195(env, id, br.proposal_number); const h95 = horaBR(); if (h95 < 8 || h95 >= 21) { try { await cntMais(env, 'b1195_hora'); } catch (e) {} } }   /* B1195 */ if (ant === chave && !anuNova) return 0;"
+ ],
+ [
+  "const ag = +o.ag || Date.now(); const hh = horaBR(); if (hh < 8 || hh >= 21) return ''; const d = o.d || {}; const st = String(d.stage || '');",
+  "const ag = +o.ag || Date.now(); const hh = horaBR(); if ((hh < 8 || hh >= 21) && !b1195On(env)) return ''; /* B1195 */ const d = o.d || {}; const st = String(d.stage || '');"
+ ]
+]

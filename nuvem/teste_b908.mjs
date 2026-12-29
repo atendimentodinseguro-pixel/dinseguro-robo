@@ -205,9 +205,11 @@ const evo = async (o = {}) => { const viva = item({ id: 700, num: '980000700', c
 { const { w, cand } = await evo(); T('7.01 f2Evolucao baixa a lista 1 vez e a conferência trata o caso', w.S.lerLista === 1 && w.S.dig.length === 1 && w.S.dig[0].banco === 'C6', { ler: w.S.lerLista, dig: w.S.dig });
   T('7.02 a lista de candidatas da evolução é a mesma: só a proposta em andamento', JSON.stringify(cand) === '[700]' && JSON.stringify(w.S.filaEvo) === '[700]', { cand, fila: w.S.filaEvo });
   const { w: w0, cand: c0 } = await evo({ env: { B908: '0' } }); T('7.03 B908 = 0 → a evolução roda igual e a conferência não age', JSON.stringify(c0) === '[700]' && JSON.stringify(w0.S.filaEvo) === '[700]' && w0.S.dig.length === 0 && w0.S.lerObs === 0, { c0, dig: w0.S.dig }); }
-{ const { w, n } = await evo({ agora: Date.UTC(2026, 11, 25, 1, 30, 0), zj: Date.UTC(2026, 11, 25, 1, 0, 0) }); T('7.04 22:30: a evolução não roda e nada é tratado à noite', n === 0 && w.S.lerLista === 0 && w.S.dig.length === 0 && !w.S.ag.length, { n, ler: w.S.lerLista }); }
+{ const noite = { agora: Date.UTC(2026, 11, 25, 1, 30, 0), zj: Date.UTC(2026, 11, 25, 1, 0, 0) };
+  const { w, n } = await evo(Object.assign({ env: { B1195: '0' } }, noite)); T('7.04 22:30 com a B1195 desligada: a evolução não roda e nada é tratado à noite', n === 0 && w.S.lerLista === 0 && w.S.dig.length === 0 && !w.S.ag.length, { n, ler: w.S.lerLista });
+  const { w: w1, n: n1 } = await evo(noite); T('7.04b 22:30 com a B1195: a evolução roda (só para a anuência) e a recusa continua esperando as 8h', n1 === 1 && w1.S.lerLista === 1 && w1.S.dig.length === 0 && !w1.S.ag.length && w1.S.lerObs === 0, { n1, ler: w1.S.lerLista, obs: w1.S.lerObs }); }
 { const src = fs.readFileSync(new URL('./worker.js', import.meta.url).pathname, 'utf8');
-  T('7.05 no código: a chamada vem depois de gravar a lista e tem a sua própria proteção', /await kp\('evo_cand_t', ag, 86400000\); try \{ await posFim908\(env, L, ag\); \} catch \(e908\) \{\}/.test(src));
+  T('7.05 no código: a chamada vem depois de gravar a lista e tem a sua própria proteção', /await kp\('evo_cand_t', ag, 86400000\); (?:if \(!nt95\) \{ )?try \{ await posFim908\(env, L, ag\); \} catch \(e908\) \{\}/.test(src));
   T('7.06 no código: chave B908 e contador b908_fim', /env\.B908\) \|\| '1'\) !== '0'/.test(src) && /cntMais\(env, 'b908_fim'\)/.test(src)); }
 
 console.log('teste_b908: ' + ok + ' certos · ' + er + ' errados'); process.exit(er ? 1 : 0);

@@ -180,8 +180,8 @@ T('C02 a anuência desse cliente já está na fila do WhatsApp Web de hoje → n
 M = mundo({ obs: OBS_DIA(), antes: ANTES }); M.poe('wa_ord', [{ h: 'ANUWA_77_2026-12-23', fone: FONE(77), nome: 'Marina', texto: 'x', t: T0 - 20 * H }], DIA); await W.evoUm(M.env, 77);
 T('C03 item de anuência de mais de 12 h atrás não segura: entra o de hoje', M.fila().some(x => x.h === 'ANUWA_77_' + M.diaH()), M.fila().map(x => x.h));
 // item de OUTRO cliente e item de DESBLOQUEIO do mesmo cliente ficam na fila e não seguram
-M = mundo({ obs: OBS_DIA(), antes: ANTES }); M.poe('wa_ord', [{ h: 'ANUWA_55_' + M.diaH(), fone: FONE(55), nome: 'Outro', texto: 'o', t: T0 - H }, { h: 'DESBWA_77_' + M.diaH(), fone: FONE(77), nome: 'Marina', texto: 'd', t: T0 - 3 * H }], DIA); await W.evoUm(M.env, 77);
-T('C04 anuência de outro cliente e desbloqueio do mesmo cliente na fila: os dois ficam e a anuência entra (3 itens)', M.fila().length === 3 && M.fila().filter(x => x.texto === 'o' || x.texto === 'd').length === 2 && M.fila()[2].h === 'ANUWA_77_' + M.diaH(), M.fila().map(x => x.h));
+M = mundo({ obs: OBS_DIA(), antes: ANTES, env: { B1195: '0' } }); M.poe('wa_ord', [{ h: 'ANUWA_55_' + M.diaH(), fone: FONE(55), nome: 'Outro', texto: 'o', t: T0 - H }, { h: 'DESBWA_77_' + M.diaH(), fone: FONE(77), nome: 'Marina', texto: 'd', t: T0 - 3 * H }], DIA); await W.evoUm(M.env, 77);
+T('C04 (com a B1195 desligada; ligada, ver teste_b1195) anuência de outro cliente e desbloqueio do mesmo cliente na fila: os dois ficam e a anuência entra (3 itens)', M.fila().length === 3 && M.fila().filter(x => x.texto === 'o' || x.texto === 'd').length === 2 && M.fila()[2].h === 'ANUWA_77_' + M.diaH(), M.fila().map(x => x.h));
 // limite de dias de cobrança
 M = mundo({ obs: OBS_DIA(), antes: ANTES }); M.poe('anuwr_77', '10'); rr = await W.evoUm(M.env, 77);
 T('C05 os 10 dias de cobrança já foram usados → não manda outra, não vai ao Botmaker, registra', M.fila().length === 0 && M.ordensBm().length === 0 && rr === 1 && M.reg().some(l => /os 10 dias de cobrança dessa proposta já foram usados → não mando outra \(B904\)/.test(l)), M.reg().slice(-2));
@@ -190,10 +190,10 @@ T('C05b 5 dias de cobrança já usados (limite 10): manda o texto do dia seguint
 // proposta cancelada: a função nova não manda
 { M = mundo({ obs: OBS_DIA(), antes: ANTES }); const x = await W.anuSemZap904(M.env, { id: 77, d: { stage: 'canceled', customer: { name: 'MARINA TESTE' }, proposal: { product: { name: 'Margem Livre' } } }, f9: FONE(77), bn: 'C6', num: '1', ag: T0 });
   T('C07 proposta cancelada → a função nova não manda nada', x === '' && M.fila().length === 0, x); }
-{ M = mundo({ obs: OBS_DIA(), antes: ANTES, agora: T0 + 10 * H }); const x = await W.anuSemZap904(M.env, { id: 77, d: { stage: 'in_progress', customer: { name: 'MARINA TESTE' }, proposal: { product: { name: 'Margem Livre' } } }, f9: FONE(77), bn: 'C6', num: '1', ag: AGORA });
-  T('C08 fora do horário (22h05) → a função nova não manda nada', x === '' && M.fila().length === 0, x);
-  M = mundo({ obs: OBS_DIA(), antes: ANTES, agora: T0 - 5 * H }); const y = await W.anuSemZap904(M.env, { id: 77, d: { stage: 'in_progress', customer: { name: 'MARINA TESTE' }, proposal: { product: { name: 'Margem Livre' } } }, f9: FONE(77), bn: 'C6', num: '1', ag: AGORA });
-  T('C09 antes das 8h (7h05) → não manda; às 8h05 → manda', y === '' && M.fila().length === 0, y);
+{ M = mundo({ obs: OBS_DIA(), antes: ANTES, agora: T0 + 10 * H, env: { B1195: '0' } }); const x = await W.anuSemZap904(M.env, { id: 77, d: { stage: 'in_progress', customer: { name: 'MARINA TESTE' }, proposal: { product: { name: 'Margem Livre' } } }, f9: FONE(77), bn: 'C6', num: '1', ag: AGORA });
+  T('C08 (com a B1195 desligada; ligada, ver teste_b1195) fora do horário (22h05) → a função nova não manda nada', x === '' && M.fila().length === 0, x);
+  M = mundo({ obs: OBS_DIA(), antes: ANTES, agora: T0 - 5 * H, env: { B1195: '0' } }); const y = await W.anuSemZap904(M.env, { id: 77, d: { stage: 'in_progress', customer: { name: 'MARINA TESTE' }, proposal: { product: { name: 'Margem Livre' } } }, f9: FONE(77), bn: 'C6', num: '1', ag: AGORA });
+  T('C09 (com a B1195 desligada; ligada, ver teste_b1195) antes das 8h (7h05) → não manda; às 8h05 → manda', y === '' && M.fila().length === 0, y);
   M = mundo({ obs: OBS_DIA(), antes: ANTES, agora: T0 - 4 * H }); const z = await W.anuSemZap904(M.env, { id: 77, d: { stage: 'in_progress', customer: { name: 'MARINA TESTE' }, proposal: { product: { name: 'Margem Livre' } } }, f9: FONE(77), bn: 'C6', num: '1', ag: AGORA });
   T('C10 às 8h05 → manda; às 20h55 → manda', z === 'wa' && M.fila().length === 1, z);
   M = mundo({ obs: OBS_DIA(), antes: ANTES, agora: T0 + 8 * H + 50 * MIN }); const w = await W.anuSemZap904(M.env, { id: 77, d: { stage: 'in_progress', customer: { name: 'MARINA TESTE' }, proposal: { product: { name: 'Margem Livre' } } }, f9: FONE(77), bn: 'C6', num: '1', ag: AGORA });
@@ -217,7 +217,7 @@ M = mundo({ obs: [{ t: T0 - MIN, tx: AVERBE }], antes: 'aprovado|1', status: AVE
 T('C17 fase desbloqueio sem conversa aberta: como era (ordem ao agente na fila antiga), nada de B904', M.fase() === 'desbloqueio' && M.fila().length === 0 && M.ordensBm().length === 1 && /^evo_77_desbloqueio$/.test(M.ordensBm()[0].id) && M.cnt('b904_wa') === 0, { c: M.chave(), o: M.ordensBm(), f: M.fila() });
 
 // ═════════ D. FACTA: o desbloqueio foi cobrado de manhã e a FACTA pede a anuência depois (o 2º caso real do dia) ═════════
-M = mundo({ banco: 'Facta Financeira', status: 'AGUARDANDO ANUÊNCIA - AUTORIZADO', tStatus: T0 - 7 * DIA, obs: [{ t: T0 - 89 * MIN, tx: F224 }, { t: T0 - 89 * MIN, tx: F224B }, { t: T0 - 5 * H, tx: F266 }], antes: 'desbloqueio|' + (T0 - 5 * H), agora: T0 - 85 * MIN });
+M = mundo({ banco: 'Facta Financeira', status: 'AGUARDANDO ANUÊNCIA - AUTORIZADO', tStatus: T0 - 7 * DIA, obs: [{ t: T0 - 89 * MIN, tx: F224 }, { t: T0 - 89 * MIN, tx: F224B }, { t: T0 - 5 * H, tx: F266 }], antes: 'desbloqueio|' + (T0 - 5 * H), agora: T0 - 85 * MIN, env: { B1195: '0' } });
 M.poe('anuwa_77_' + M.diaH(), String(T0 - 153 * MIN), DIA); M.poe('desbwr_77', '6'); M.poe('wa_ord', [{ h: 'DESBWA_77_' + M.diaH(), fone: FONE(77), nome: 'Marina', texto: 'desbloqueio', t: T0 - 153 * MIN }], DIA);
 rr = await W.evoUm(M.env, 77);
 T('D01 a marca do dia já usada pela cobrança do desbloqueio (09:32) NÃO segura a anuência pedida às 10:36: entra na fila na hora', M.fase() === 'anuencia' && M.fila().length === 2 && M.fila()[1].h === 'ANUWA_77_' + M.diaH() && M.fila()[1].texto === W.ANU_WA_TX('Marina', 'FACTA', 0) && rr === 1, { c: M.chave(), f: M.fila().map(x => x.h) });
