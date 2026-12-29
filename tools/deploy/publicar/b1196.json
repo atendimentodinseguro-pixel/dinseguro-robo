@@ -1,0 +1,18 @@
+[
+ [
+  "const volta1159 = (R, x, y) => {",
+  "/* B1196 (chat principal 29/12/2026 08:30, casos reais finais 8364 e 1771): o saldo voltou às 7h e o C6 pôs o refin em AGUARDA AVERB PORT, mas a portabilidade continuou em AG SALDO na esteira. A B1159 só reconhecia a volta com a portabilidade já fora do AG SALDO: a cliente com a régua viva receberia às 10h 'hoje termina o prazo' com o saldo já de volta, e a outra (régua encerrada pelo Dia 5) ficaria sem o aviso. Agora o refin em AGUARDA AVERB PORT já vale como saldo de volta (regra da B898: no C6 vale o refin sair de AGUARDA SLDO PORT para averbação); o número do refin continua conferido no New Corban. B1196 = 0 desliga; contador b1196_refin */\nconst refin1196 = (a, b) => /^\\s*AG\\.?\\s*SALDO\\s*$/i.test(a) && /^\\s*AGUARDA\\s+AVERB\\w*\\s+PORT\\s*$/i.test(b);\nconst volta1159 = (R, x, y, on96) => {"
+ ],
+ [
+  "(/^\\s*AGUARDA\\s+REFIN\\s*$/i.test(a) && RPT_REFVOL898.test(b)) ? 'ok' : ''; };\nasync function est1159(env) {",
+  "(/^\\s*AGUARDA\\s+REFIN\\s*$/i.test(a) && RPT_REFVOL898.test(b)) || (on96 && refin1196(a, b)) ? 'ok' : ''; };\nasync function est1159(env) {"
+ ],
+ [
+  "v0 = volta1159(R, x, null), v1 = y ? volta1159(R, x, y) : v0; if (!v0 && !v1) continue;",
+  "v0 = volta1159(R, x, null), v1 = y ? volta1159(R, x, y, String((env && env.B1196) || '1') !== '0') : v0; if (!v0 && !v1) continue;"
+ ],
+ [
+  "try { await cntMais(env, v === 'aj' ? 'b1159_aj' : 'b1159_ok'); } catch (e) {} await log(env, 'f2', String(R.fone).slice(-4) + ' RÉGUA DA PORT: o saldo voltou, visto na '",
+  "try { await cntMais(env, v === 'aj' ? 'b1159_aj' : 'b1159_ok'); if (y && refin1196(x.a, y.a)) await cntMais(env, 'b1196_refin'); } catch (e) {} await log(env, 'f2', String(R.fone).slice(-4) + ' RÉGUA DA PORT: o saldo voltou, visto na '"
+ ]
+]
