@@ -1059,3 +1059,5 @@
   - Próximo número livre: **B1263** (a B1262 é da auditoria); robô 18.13.
 
 - **29/12 16:41 — auditoria, dado mexido (1 cliente, final 7743):** preenchi no pedido da troca dela o link que estava só nas observações do banco (é o que a B1262 vai fazer sozinha); a nuvem mandou a mensagem de sempre pelo WhatsApp Web às 16:34. O documento dela continua sem dono até a B1259: as marcas `c6doc_` das duas propostas estão em "botmaker" até 01/01, limpar junto com a publicação. **Final 4664:** as três trocas refeitas chegaram à ANÁLISE CORBAN às 16:30.
+
+- **29/12 16:39 — B1251b PUBLICADA (auditoria; acerto da B1251; OK da Stefany 29/12 16:39): A TROCA QUE A CIP MANDOU REFAZER VAI COM O MESMO SALDO.** O 2º cliente refeito (final 4893) mostrou o defeito: chegou extrato novo, a nuvem refez a conta com a taxa dele e nenhum banco coube, sendo que as mesmas trocas tinham passado no C6 no dia anterior. Quando a CIP pede para refazer, vale o saldo que já tinha sido digitado, mesmo com extrato novo guardado. Retenção e troca comum continuam como eram. teste_b1251b 43·0, o trecho provado. `B1251 = 0` desliga as duas.

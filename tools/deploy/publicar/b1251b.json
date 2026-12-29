@@ -1,0 +1,6 @@
+[
+ [
+  "for (const y of itens) if (+y.ct.outstanding_balance > 0 && !tem.has(portCtK(y.ct.number))) { sr[portCtK(y.ct.number)] = +y.ct.outstanding_balance;",
+  "for (const y of itens) if (+y.ct.outstanding_balance > 0 && (cip50 /* B1251b: a CIP pediu para refazer = os mesmos dados, mesmo com extrato novo guardado */ || !tem.has(portCtK(y.ct.number)))) { sr[portCtK(y.ct.number)] = +y.ct.outstanding_balance;"
+ ]
+]

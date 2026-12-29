@@ -542,6 +542,6 @@ Fala dela: "Tem que redigitar e mandar, porque é um erro que dá às vezes no s
 
 - **Como aparece:** observação da portabilidade "Proposta recusada pela Núclea. Crítica(s): ECTC0225 - Conteúdo na evidência não corresponde ao informado". No C6 o refin vira REPROVADA minutos depois e a portabilidade fica sendo reenviada pelo banco por até 5 dias, sempre com a mesma recusa, até cancelar.
 - **Não é** recusa do cliente, nem retenção do banco antigo, nem falta de dado dele. Não perguntar se o banco antigo ligou. Nunca dizer recusada, negada ou cancelada.
-- **Quem refaz é a nuvem**, na hora em que vê a crítica (8h às 20h), com os mesmos contratos, saldo e taxa, e manda o link novo com o aviso. O cliente só confirma no link.
+- **Quem refaz é a nuvem**, na hora em que vê a crítica (8h às 20h), com os mesmos contratos e o mesmo saldo da proposta que caiu (mesmo que tenha chegado extrato novo, B1251b), e manda o link novo com o aviso. O cliente só confirma no link.
 - **Fica com o agente** quando a nuvem não puder refazer (nota do agente que proíbe, cliente que desistiu, outra troca viva do contrato, 3 tentativas): o chamado diz o motivo. Cliente com a etiqueta 00 K: ninguém refaz sem a Stefany mandar.
 - **O que ainda não sabemos:** se o CPF no campo do documento acaba com essa recusa. Antes ia vazio e muitas trocas passaram assim mesmo.
