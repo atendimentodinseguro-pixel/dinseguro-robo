@@ -883,3 +883,5 @@
 - **29/12 11:55 — B1211 PUBLICADA (auditoria; OK da Stefany 29/12 11:48): TROCA DE QUEM TEM 72 ANOS OU MAIS.** Na FACTA a troca vai no maior prazo que a idade permite: 96x com 72 anos, 84x com 73, 72x com 74, 60x com 75 e 48x com 76. Sem tabela nesse prazo, tenta o de baixo uma vez. teste_b1211 24·0, 10 de 10 trechos provados. **Falta ver com cliente de verdade.** `B1211 = 0` desliga.
 
 - **29/12 11:56 — B1208 PUBLICADA (auditoria; OK da Stefany 29/12 11:48): PEDIDO DE AUMENTO LIDO COM ATRASO NÃO DIGITA EM DOBRO.** Antes de digitar o aumento a pedido do agente, a nuvem olha se há nota dele mais nova mandando não digitar ou aumento vivo do mesmo CPF, banco e benefício nas últimas 48 h. teste_b1208 13·0. Falha 5378. **Falta ver com cliente de verdade.** `B1208 = 0` desliga.
+
+- **29/12 11:57 — B1209 PUBLICADA (auditoria; OK da Stefany 29/12 11:48): "QUERO PORTABILIDADE" NÃO É ACEITE DO EMPRÉSTIMO NOVO.** Fala que cita outro produto, cancelamento ou pedido de conversa vai ao agente, em vez de digitar o empréstimo. teste_b1209 21·0. Falha 5373. **Falta ver com cliente de verdade.** `B1209 = 0` desliga.

@@ -646,3 +646,4 @@
 - **29/12/2026 — CANCELAR NO C6 A PROPOSTA SEM ASSINATURA EM QUE O PRAZO PASSA DO FIM DA PENSÃO [B1214].** O comando da B977 aceita mais um motivo, com as mesmas travas: CANCELAR C6 <nº> PRAZO PASSA DO FIM DA PENSÃO. Assinada nunca.
 - **29/12/2026 — TROCA DE QUEM TEM 72 ANOS OU MAIS [B1211].** Na FACTA a troca vai no maior prazo que a idade permite: 96x com 72 anos, 84x com 73, 72x com 74, 60x com 75 e 48x com 76. Sem tabela nesse prazo, tenta o de baixo uma vez.
 - **29/12/2026 — PEDIDO DE AUMENTO LIDO COM ATRASO NÃO DIGITA EM DOBRO [B1208].** Antes de digitar o aumento a pedido do agente, a nuvem olha se há nota dele mais nova mandando não digitar ou aumento vivo do mesmo CPF, banco e benefício nas últimas 48 h.
+- **29/12/2026 — "QUERO PORTABILIDADE" NÃO É ACEITE DO EMPRÉSTIMO NOVO [B1209].** Fala que cita outro produto, cancelamento ou pedido de conversa vai ao agente, em vez de digitar o empréstimo.

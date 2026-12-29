@@ -1,0 +1,10 @@
+[
+ [
+  "  if (r === 'ignora') { await io.L('F2: mensagem pronta do anúncio → não é resposta'); return true; }",
+  "  /* B1209 (plantão 29/12, falha 5373, final 3121): depois da simulação do empréstimo novo o cliente escreveu 'Quero portabilidade'; a leitura do aceite vale para 'quero' + até 25 letras, então a nuvem respondeu 'já estou fazendo a sua proposta', digitou e mandou o link do empréstimo novo. O mesmo valia para 'Quero cancelar', 'Quero cartão', 'ok, pode ligar'. Agora, fala que cita outro produto, cancelamento ou pedido de conversa não é aceite: vai ao agente. Escolha da oferta completa (lida antes) e números continuam iguais. B1209 = 0 desliga; contador b1209_outro */\n  if (r === 'aceite' && !ofR9 && String((env && env.B1209) || '1') !== '0' && OUTRO1209.test(String(txt || ''))) { if (!(await f2Troca(env, P, P.st, 'gente'))) return false; try { await cntMais(env, 'b1209_outro'); } catch (e) {} await f2Log(env, P, 'B1209: \"' + String(txt).trim().slice(0, 30) + '\" fala de outra coisa, não é aceite do empréstimo novo → NÃO digitei, agente chamado'); await io.aviso(); await f2Gente(env, P, 'respondeu à ' + f2SimTx(P) + ' com \"' + String(txt).trim().slice(0, 60) + '\": NÃO é aceite do empréstimo novo. A nuvem NÃO digitou nada. Responda ao que ele pediu; só peça DIGITAR se ele disser claramente que quer o empréstimo novo'); return true; }\n  if (r === 'ignora') { await io.L('F2: mensagem pronta do anúncio → não é resposta'); return true; }"
+ ],
+ [
+  "async function f2Resposta(env, P, txt, io) {",
+  "const OUTRO1209 = /portabilidade|\\bportar\\b|\\btroc(?:a|as|ar)\\b|\\brefin|\\brenova|cart[ãa]o|\\bfgts\\b|\\bclt\\b|\\bcancel|\\bdesist|\\bsair\\b|\\bfalar\\b|atendente|\\bligar\\b|\\bliga[çc]/i;   /* B1209 */\nasync function f2Resposta(env, P, txt, io) {"
+ ]
+]
