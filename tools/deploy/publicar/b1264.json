@@ -1,0 +1,18 @@
+[
+ [
+  "async function aumRelogio(env",
+  "/* B1264 (engenheiro 29/12, final 5497): o cliente assinou o aumento achando que era a portabilidade e disse que não queria; o agente escreveu \"⛔ NUVEM/ROBÔ: não mandar parabéns, desbloqueio nem anuência do aumento <nº>\" e, 25 s depois, a nuvem mandou \"Tudo certo! Sua pré-proposta do aumento está registrada\". Agora essa nota (até 5 dias, com \"parabéns\" na ordem de não mandar, sem número ou com o número desta proposta) segura a mensagem da assinatura e a resposta pronta do \"quando cai\"; quem fala é o agente. A etiqueta e a nota continuam. Leitura falhou = como antes. B1264 = 0 desliga; contador b1264_nota */\nfunction notaParab1264(tx, num) { if (/^\\s*☁/.test(String(tx || ''))) return false; for (const ln of String(tx || '').split('\\n')) { const i = ln.search(/⛔\\s*(?:NUVEM|ROB[ÔO])\\b[^:\\n]{0,24}:/i); if (i < 0) continue; for (const c of ln.slice(i).split(/;|⛔|\\.\\s+(?=[A-ZÀ-Ú\"“])/)) { const m = /\\bn[ãa]o\\s+(?:mand|envi|d)(?:ar|e|ie|ê)\\b([\\s\\S]*)$/i.exec(c); if (!m || !/parab[ée]ns/i.test(m[1])) continue; const N = m[1].match(/\\b\\d{9}\\b|\\bQUA\\d{6,}\\b/gi) || []; if (N.length ? N.some(n => n.toUpperCase() === String(num || '').toUpperCase()) : !/portabilidade|troca|empr[ée]stimo novo/i.test(m[1])) return true; } } return false; }\nasync function parab1264(env, A) { try { if (String((env && env.B1264) || '1') === '0') return null; const ag = Date.now(), T = m => Date.parse(m && m.createdAt) || 0, ids = []; if (/^[0-9a-f]{24}$/.test(String(A.conv || ''))) ids.push(String(A.conv)); try { const c = await nvConv(env, f13(A.fone)); if (c && c._id && !ids.includes(String(c._id))) ids.push(String(c._id)); } catch (e) {} let best = null; for (const cv of ids) for (const m of (await f2ConvZapPag(env, cv, ag - 5 * 864e5)) || []) if (m && !m.isRemoved && m.autor === 'comentario' && ag - T(m) < 5 * 864e5 && notaParab1264(f2TxtMsg(m), A.proposta) && (!best || T(m) > best)) best = T(m); return best; } catch (e) { return null; } }\nasync function aumRelogio(env"
+ ],
+ [
+  "A.st = 'aguarda'; A.tAss = ag; A.prox = 0; await aumPoe(env, A); if (dia || ag",
+  "A.st = 'aguarda'; A.tAss = ag; A.prox = 0; const n64 = await parab1264(env, A); if (n64) { A.n64 = n64; try { await cntMais(env, 'b1264_nota'); } catch (e) {} } await aumPoe(env, A); if (n64) await aumLog(env, A, 'B1264: o \"Tudo certo\" da assinatura NÃO sai, pela nota do agente das ' + hm2(n64)); else if (dia || ag"
+ ],
+ [
+  "'). Etiqueta 05 D. A nuvem responde sozinha quem perguntar quando cai (previsão jan/fev).');",
+  "'). Etiqueta 05 D. ' + (n64 ? 'NÃO mandei mensagem ao cliente, pela nota do agente das ' + hm2(n64) + ' (B1264); quem fala deste aumento é o agente.' : 'A nuvem responde sozinha quem perguntar quando cai (previsão jan/fev).'));"
+ ],
+ [
+  "if (AUM_QUANDO.test(tx) && tx.length <= 160 && Date.now() - (+A.tQuando || 0) > 6 * 3600000) { A.tQuando",
+  "if (!A.n64 && AUM_QUANDO.test(tx) && tx.length <= 160 && Date.now() - (+A.tQuando || 0) > 6 * 3600000) { A.tQuando"
+ ]
+]
