@@ -362,3 +362,5 @@ Caso real 22/12 (FACTA, cliente final 5757): link de valor errado → a nuvem ma
 
 - ⭐ **C6 em "AJUSTAR DADOS BANCÁRIOS"** (Stefany 28/12 19:31) → pedir o *extrato de empréstimo* do Meu INSS em PDF: a conta da proposta tem que ser a mesma em que ele recebe o INSS. Não pedir "outra conta". Cliente que desistiu → não pedir, avisar a Stefany.
 - ⭐ **ETIQUETA DA SOBRA DE MARGEM** (Stefany 29/12 11:25) → 01 J só depois que averbou ou pagou, nunca na assinatura nem na aprovação: quem está esperando não pode receber disparo. Entrante (menos de 90 dias) que fechou e ainda tem margem = *01 T Entrante pode pegar mais*. Viu entrante com 01 J → tirar a 01 J e pôr a 01 T.
+
+- ⭐ **C6 digitado num prazo que passa do fim da pensão, SEM assinatura** (Stefany 29/12 11:48) → `PEDIDO À NUVEM: CANCELAR C6 <nº> PRAZO PASSA DO FIM DA PENSÃO`. A nuvem avisa quando saiu; aí simule no prazo que termina antes do fim da pensão, digite e mande o link novo. Assinada: não se cancela, avisar a Stefany.
