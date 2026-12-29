@@ -155,7 +155,7 @@
 | B510 | ⛔⛔ LOAS não fazemos: desfecho de LOAS sem margem trava o telefone 30 dias; agente não pede CONSULTAR CPF nem promete retorno (13/12) | 03, 02 |
 | B511 | ⛔⛔ Troca que falhou no banco → avisa o cliente e oferece o aumento na hora se ele está esperando (escreveu nas últimas 3 h); sem aumento → agente avisa (13/12) | 13 |
 | B512 | ⛔⛔ Margem negativa no sistema = sem margem para empréstimo novo (troca, renovação e aumento podem); extrato com margem vale mais (13/12) | 11, 04 |
-| B513 | ⛔⛔ Cobrança de desbloqueio/anuência pelo WhatsApp Web: 3 dias a partir do dia em que a proposta entrou na fase; proposta antiga não recebe (13/12) | 07 |
+| B513 | ⛔⛔ Cobrança de desbloqueio/anuência pelo WhatsApp Web: 3 dias a partir do dia em que a proposta entrou na fase; proposta antiga não recebe (13/12) · REVOGADA em 29/12 pela B1203: cobra todo dia até o cliente fazer | 07 |
 | B514 | ⭐ Quali: aumento e/ou empréstimo novo + troca/refin sempre digitados JUNTOS (send-combo), um link só; redigitar junto quando saiu separado (13/12) | 13 |
 | B515 | ⭐ Cliente não consegue anexar o documento no link (aumento Quali) → redigita SÓ ele com o documento anexado por nós (só selfie); nunca redigitar o que já foi assinado (13/12) | 06 |
 | B516 | ⭐ Vários contratos: cada link com a sua parte; sem margem nunca para cliente com oferta/proposta em andamento (nuvem e robô 17.38); chamado do agente com a situação de cada proposta (13/12) | 04 |

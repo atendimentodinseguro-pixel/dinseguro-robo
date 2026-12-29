@@ -1,0 +1,22 @@
+[
+ [
+  "const RAD_DIAS = env => Math.max(3, Math.min(20, +env.RAD_DIAS || 10));",
+  "/* B1203 (Stefany 29/12 08:36 'isso é diário. Quem precisa fazer anuência tem que cobrar diário. Quem precisa fazer o desbloqueio também… senão a gente perde aí o saldo da portabilidade'): sem limite de dias — todo dia, enquanto o banco ainda pede (a proposta é lida antes de cada mensagem). Vale também para a anuência da portabilidade, que parava em 5. B1203 = 0 volta aos 10 e aos 5 dias; contador b1203_alem */ const b1203On = env => String((env && env.B1203) || '1') !== '0'; const RAD_DIAS = env => b1203On(env) ? 90 : Math.max(3, Math.min(20, +env.RAD_DIAS || 10));"
+ ],
+ [
+  "const lim = rad ? (port ? Math.max(1, +env.PORT_ANU_DIAS || 5) : RAD_DIAS(env)) : 3;",
+  "const lim = rad ? (port && !b1203On(env) ? Math.max(1, +env.PORT_ANU_DIAS || 5) : RAD_DIAS(env)) : 3;   /* B1203 */"
+ ],
+ [
+  "if (nDias >= (rad693 ? (port723 ? Math.max(1, +env.PORT_ANU_DIAS || 5) : RAD_DIAS(env)) : 3)) continue;",
+  "if (nDias >= (rad693 ? (port723 && !b1203On(env) ? Math.max(1, +env.PORT_ANU_DIAS || 5) : RAD_DIAS(env)) : 3)) continue;"
+ ],
+ [
+  "      const nm = nmPref(String((p.customer || {}).name || ''), ''); const bn = String((((p.proposal || {}).bank) || {}).name || '').replace(/^Banco\\s+/i, '').replace(/^Facta.*/i, 'FACTA');\n",
+  "      if (b1203On(env)) { await kp('evo_' + p.id, ev9, 20 * 864e5); if (nDias >= 10) { try { await cntMais(env, 'b1203_alem'); } catch (e) {} } }   /* B1203: o banco ainda pede → a fase guardada vale mais 20 dias */\n      const nm = nmPref(String((p.customer || {}).name || ''), ''); const bn = String((((p.proposal || {}).bank) || {}).name || '').replace(/^Banco\\s+/i, '').replace(/^Facta.*/i, 'FACTA');\n"
+ ],
+ [
+  "(nDias + 1) + 'º dia de ' + RAD_DIAS(env) + ' ' + (r8",
+  "(nDias + 1) + (b1203On(env) ? 'º dia (todo dia, até ele fazer) ' : 'º dia de ' + RAD_DIAS(env) + ' ') + (r8"
+ ]
+]

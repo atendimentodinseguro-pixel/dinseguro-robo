@@ -183,7 +183,7 @@ T('C03 item de anuência de mais de 12 h atrás não segura: entra o de hoje', M
 M = mundo({ obs: OBS_DIA(), antes: ANTES, env: { B1195: '0' } }); M.poe('wa_ord', [{ h: 'ANUWA_55_' + M.diaH(), fone: FONE(55), nome: 'Outro', texto: 'o', t: T0 - H }, { h: 'DESBWA_77_' + M.diaH(), fone: FONE(77), nome: 'Marina', texto: 'd', t: T0 - 3 * H }], DIA); await W.evoUm(M.env, 77);
 T('C04 (com a B1195 desligada; ligada, ver teste_b1195) anuência de outro cliente e desbloqueio do mesmo cliente na fila: os dois ficam e a anuência entra (3 itens)', M.fila().length === 3 && M.fila().filter(x => x.texto === 'o' || x.texto === 'd').length === 2 && M.fila()[2].h === 'ANUWA_77_' + M.diaH(), M.fila().map(x => x.h));
 // limite de dias de cobrança
-M = mundo({ obs: OBS_DIA(), antes: ANTES }); M.poe('anuwr_77', '10'); rr = await W.evoUm(M.env, 77);
+M = mundo({ obs: OBS_DIA(), antes: ANTES, env: { B1203: '0' /* o limite saiu na B1203: todo dia, até o cliente fazer */ } }); M.poe('anuwr_77', '10'); rr = await W.evoUm(M.env, 77);
 T('C05 os 10 dias de cobrança já foram usados → não manda outra, não vai ao Botmaker, registra', M.fila().length === 0 && M.ordensBm().length === 0 && rr === 1 && M.reg().some(l => /os 10 dias de cobrança dessa proposta já foram usados → não mando outra \(B904\)/.test(l)), M.reg().slice(-2));
 M = mundo({ obs: OBS_DIA(), antes: ANTES }); M.poe('anuwr_77', '5'); rr = await W.evoUm(M.env, 77);
 T('C05b 5 dias de cobrança já usados (limite 10): manda o texto do dia seguinte ("continua aprovado") e conta o 6º', M.fila().length === 1 && M.fila()[0].texto === W.ANU_WA_TX('Marina', 'C6', 5) && /continua \*aprovado\*/.test(M.fila()[0].texto) && M.dias() === 6, { f: M.fila(), d: M.dias() });
