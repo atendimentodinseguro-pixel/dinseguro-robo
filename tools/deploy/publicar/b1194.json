@@ -1,0 +1,14 @@
+[
+ [
+  "async function c6Le(env) { try {",
+  "/* B1194 (chat principal 29/12/2026 07:54): a leitura da esteira do C6 chega da proposta mais antiga para a mais nova, e a nuvem guardava só as 600 primeiras. Em 28/12, por volta das 17h15, a lista passou de 600 e as propostas novas deixaram de ser vistas: assinatura, análise Corban, documento pendente, desbloqueio e envio do pedido de saldo ao banco antigo (o que começa a contagem dos 5 dias úteis). Agora ficam as 1.500 mais NOVAS. B1194 = 0 volta às 600 primeiras; contador b1194_mais = leituras com mais de 600 propostas */\nconst esteira1194 = (env, p) => { const K = Object.keys(p || {}); return String((env && env.B1194) || '1') === '0' ? K.slice(0, 600) : K.filter(k => /^\\d{6,14}$/.test(k)).sort((a, b) => a.length - b.length || (a < b ? -1 : a > b ? 1 : 0)).slice(-1500); };\nasync function c6Le(env) { try {"
+ ],
+ [
+  "for (const k of Object.keys((b && b.p) || {}).slice(0, 600)) { if (!/^\\d{6,14}$/.test(k)) continue; const x = b.p[k] || {}; P9[k] = { s: String(x.s || '').slice(0, 40)",
+  "for (const k of esteira1194(env, b && b.p)) { if (!/^\\d{6,14}$/.test(k)) continue; const x = b.p[k] || {}; P9[k] = { s: String(x.s || '').slice(0, 40)"
+ ],
+ [
+  "if (m) await kvPut1438(env, 'c6_esteira', JSON.stringify({ t: Date.now(), tl: +(b && b.t) || Date.now(), p: P9 }));",
+  "if (m > 600) { try { await cntMais(env, 'b1194_mais'); } catch (e) {} } if (m) await kvPut1438(env, 'c6_esteira', JSON.stringify({ t: Date.now(), tl: +(b && b.t) || Date.now(), p: P9 }));"
+ ]
+]
