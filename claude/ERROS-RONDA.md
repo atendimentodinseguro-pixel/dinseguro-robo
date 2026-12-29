@@ -942,3 +942,7 @@
   - **1º caso real pelo console (final 8591, WhatsApp Web):** 13:44:59 o pedido do extrato entrou na fila. O pedido pelo console levou 49 s para responder (leituras no New Corban e no Zap). Falta ver: a mensagem saindo, a troca refeita depois da espera e o link.
   - **Falta ver com cliente real:** a retenção lida pela régua (sem o console), o extrato chegando na espera e o contrato que sumiu do extrato.
 
+- **29/12 13:52 — B1235 PRONTA, falta o OK da Stefany (chat principal): conserto da B1234.** Refazer a troca leva perto de 50 s e a volta seguinte da nuvem começa antes de a anterior acabar. A 2ª achava a troca já refeita, marcava o registro `ret1176:<contrato>` como "outra", e o link podia não sair pelo caminho da retenção. A B1235 deixa uma volta por cliente (trava `ret1235:<cpf>`), relê o registro antes de agir e só mexe em quem está em "espera". Visto em teste (4 de 6 casos falham no que está no ar), não com cliente. Teste `teste_b1234` 102·0 com o conserto, 5 defeitos plantados e pegos. A publicação foi barrada pelo ambiente por falta do OK dela; nada foi publicado.
+  - 1º caso (final 8591): o pedido do extrato saiu 13:45:26 pelo WhatsApp Web; os 30 minutos vencem 14:15.
+  - Próximo número livre: **B1236**; robô 18.13.
+
