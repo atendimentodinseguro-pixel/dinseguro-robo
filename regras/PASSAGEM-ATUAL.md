@@ -15,6 +15,11 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 
 
+## 29/12 17:45 — chat "relatórios e documentos" (conta 1): o 0800 do WhatsApp Web entrou no Zap, no Atendimento 8
+
+- **Regra (Stefany 29/12 17:38):** continua em uso com moderação, porque não é API oficial. Departamento `2df13215-cc50-45c0-a163-46a5ecf1b8d5`, por QR code, conectado às 17:37. Detalhe no arquivo 09.
+- **Para quem cuida da nuvem conferir (nada foi mexido; não vi nenhum destes casos acontecer):** (1) o follow-up e as réguas valem para todos os departamentos (regra de 07/12): não podem sair em volume pelo Atendimento 8; (2) mensagem da fila do WhatsApp Web pode abrir conversa no Atendimento 8, e a trava "conversa aberta no Zap" pode segurar a mensagem seguinte; (3) a resposta do cliente nesse número pode passar a chegar ao Zap (antes não chegava, B696): ver se o bot e o agente respondem certo e sem dobrar; (4) a aba do WhatsApp Web do robô segue logada junto com o Zap?
+
 ## 29/12 17:00 — chat "relatórios e documentos" (conta 1): venda refeita volta para o dia da 1ª digitação
 
 Regra da Stefany (29/12 16:42): proposta assinada que caiu, foi redigitada e assinada de novo não é produção nova; volta para o dia em que a venda original contou. Quem nunca tinha assinado conta no dia em que assinou, e margem nova é venda nova (Stefany 29/12 17:14). Já aplicada no relatório de 18 a 29/12. Vale para as que a nuvem redigita sozinha. Detalhe em `REGRAS-POR-SITUACAO-15-RELATORIO-QUEM-ASSINOU.md`.

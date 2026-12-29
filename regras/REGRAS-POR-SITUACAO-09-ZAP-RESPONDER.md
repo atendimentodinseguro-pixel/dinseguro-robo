@@ -373,3 +373,8 @@ Desligar: `B1117 = 0` (volta ao que era; as etiquetas já postas ficam).
 - O mesmo cliente pode ter uma conversa encerrada, com a última fala dele, e outra aberta em que você já respondeu. A nuvem agora confere a outra antes de chamar: respondido lá → não chama.
 - Ninguém respondeu na outra, ou não deu para ler → chama, como sempre. Cliente nunca fica sem resposta.
 - `B1192 = 0` desliga. Contador `b1192_outra`.
+
+⭐ **0800 DO WHATSAPP WEB = ATENDIMENTO 8 NO ZAP, USAR COM MODERAÇÃO (Stefany 29/12/2026 17:38: "o 0800 web agora esta no atendimento 8 continuamos usando com moderação por não e api oficial"):**
+- Departamento `2df13215-cc50-45c0-a163-46a5ecf1b8d5`, ligado por QR code às 17:37 e conferido como CONECTADO. É o único do Zap que não é API oficial; os Atendimentos 1 a 7 são oficiais.
+- Continua em uso, com pouco volume e uma mensagem por vez. Leitura do Claude, a confirmar com ela: nada de disparo em massa nem campanha por ele.
+- No relatório de assinados, quem entra pelo Atendimento 8 conta como disparo (remarketing), porque não é um dos quatro 0800 das campanhas (regra de 29/12 07:25).
