@@ -38,6 +38,7 @@ Quem já completou a idade máxima na data da contratação não entra.
 - Port e refin da port digitados juntos: uma selfie só para as duas.
 - **Se o refin da port for reprovado ou cancelado antes do pagamento do saldo, a portabilidade cai junto** (e vice-versa).
 - Retorno do saldo pela CIP: o sistema recalcula. Taxa final ABAIXO da faixa da tabela → fica em "AJUSTAR TABELA" e **o ajuste tem de ser feito no MESMO DIA do retorno do saldo, até as 16h**. Dentro ou acima da faixa → recalcula sozinho (vale o menor entre a taxa da tabela e a taxa ponderada), mantendo parcela, prazo e troco.
+  - **[prática 29/12/2026]** na tela do AJUSTAR TABELA, preencher o *Valor Solicitado* do refin com **saldo que voltou + troco assinado** e só então Calcular. Com ele zerado o C6 usa a taxa cheia de cada tabela e recusa todas. Quem faz é o robô 18.07 (B1200): arquivo 13, seção "SALDO VOLTOU E O C6 PEDE AJUSTAR TABELA".
 
 ## 5. Quem pode (espécies)
 - **Autorizadas:** 1, 2, 3, 7, 8, 19, 20, 21, 24, 28, 37, 38, 40, 41, 42, 43, 44, 45, 46, 49, 52, 57, 58, 72, 78, 81, 82, 93, 12, e as de invalidez 4, 5, 6, 11, 30, 32, 33, 34, 51, 83, 92 (seguem a regra de invalidez).

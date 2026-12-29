@@ -203,6 +203,13 @@
 - Troca que só fecha com o extrato não é digitada sem ele. Quando pelo menos um banco recusou só pela taxa, a nuvem pede o extrato antes de desistir: espere até 3 h, não dê a troca como perdida.
 - Proposta assinada não se refaz.
 
+## ⭐ C6: O SALDO VOLTOU E SÓ CABE COM TROCO MENOR (B1200, 29/12/2026)
+- O robô ajusta a tabela sozinho quando o troco assinado cabe. A nuvem só chama você quando **não** cabe, com o valor novo na chamada e na nota.
+- Explique sem rodeio (o saldo no banco antigo veio maior, o banco novo paga mais para quitar, o valor na conta fica menor, a parcela continua a mesma) e peça o SIM. Vale até as 15h30 do mesmo dia.
+- Disse SIM → `POST /ag/port` com `{"acao":"ajuste","num":"<nº do refin>","troco":<valor>}`. Espere a chamada da nuvem com o resultado antes de dizer que deu certo.
+- Não disse SIM → nota. ⛔ Não cancele, não digite outra no C6, não peça assinatura nova.
+- "NÃO COUBE no C6" → simule FACTA e Quali com o saldo que voltou (regra de 28/12 09:03).
+
 ## ⭐ CLIENTE QUESTIONOU O TROCO → PEDIR O EXTRATO (Stefany 13/12 12:57, vale para TODOS)
 - A simulação de troca (portabilidade) e de renovação (refin) que a nuvem manda é **aproximada** (as taxas e os saldos do sistema são estimados).
 - Se o cliente questionar o valor do troco (achou pouco, esperava mais, disse que outro lugar ofereceu mais, perguntou por que tão baixo), **não discuta o valor e não invente outro número**: explique em 1 frase que a conta foi feita com dados aproximados e **peça o extrato de empréstimos do Meu INSS** para fazer a conta exata e buscar uma oferta melhor.
