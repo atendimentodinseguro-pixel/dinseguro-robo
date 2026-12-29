@@ -5,7 +5,7 @@ const AQUI = path.dirname(fileURLToPath(import.meta.url)), SRC = path.resolve(pr
 const corta = (t, m) => { const i = t.indexOf(m); if (i < 0) throw new Error('teste de base mudou: ' + m); return t.slice(0, i); }, troca = (t, a, b) => { if (!t.includes(a)) throw new Error('teste de base mudou: ' + a); return t.split(a).join(b); };
 const B = fs.readFileSync(path.join(AQUI, 'teste_b1176.mjs'), 'utf8'), linha = re => { const l = B.split('\n').find(x => re.test(x)); if (!l) throw new Error('teste de base mudou: ' + re); return l; };
 let a = corta(B, '/* 1 — o que é retenção */'); a = troca(a, 'falou1176, b724Varre, pfFase };', 'falou1176, b724Varre, pfFase, portCorpo, doc1251 };'); a = troca(a, "'/tmp/worker_b1176_'", "'/tmp/worker_b1251_'");
-a += '\n' + linha(/^const JOB = \(L/) + '\n' + linha(/^const pronta = \(M/) + String.raw`
+a = troca(a, "NC_TOKEN: 'n', B1234: '0'", "NC_TOKEN: 'n', B1279: '0' /* mede a refação na hora; o caminho novo está em teste_b1279 */, B1234: '0'"); a += '\n' + linha(/^const JOB = \(L/) + '\n' + linha(/^const pronta = \(M/) + String.raw`
 const CR = 'Proposta recusada pela Núclea. Crítica(s):\nECTC0225 - Conteúdo na evidência não corresponde ao informado\n\n########## Dados de Envio Portabilidade ##########\nStatus: Portabilidade Recusada';
 /* como em 29/12: o refin morreu, a portabilidade segue "ANDAMENTO" e é ela que traz o motivo */
 const VIVA = { st: 'awaiting_formalization', bs: 'ANDAMENTO' }, PC = [P(1001, VIVA), P(1002, { refin: 1, lib: 1235.74 })], OB = { 1001: ['ANALISE CREDITO', CR, 'ENVIO CIP'], 1002: ['REPROVADA', 'Número do benefício: 1 Situação do Benefício: 0 - ATIVO'] };

@@ -682,3 +682,4 @@
 - **29/12/2026 — BÔNUS DO AUMENTO SEMPRE DEPOIS DA APROVAÇÃO, PARA TODO CLIENTE QUE PODE [B1283].** 5 minutos depois da mensagem de aprovado, a nuvem oferece o aumento de salário a quem ainda não recebeu a oferta. Detalhes na situação 04.
 - **29/12/2026 20:08 — MARGEM EXCEDIDA DEPOIS DO DESBLOQUEIO = pedido de outro banco no INSS [B1287]:** o cliente não confirma o que não é nosso, desbloqueia de novo e confirma só o nosso, um passo por mensagem. Detalhes na situação 07.
 - **29/12/2026 — 31/12 VALE COMO DIA DA LIBERAÇÃO DOS 90 DIAS [B1286].** Quem completa os 90 dias em 31/12 é chamado para desbloquear em 31/12 às 6h; o dinheiro pode cair no mesmo dia ou no próximo dia de banco. Detalhes na situação 07.
+- **29/12/2026 — A CIP RECUSOU A TROCA NO C6: PRIMEIRO OUTRO BANCO, SENÃO OUTRO DIA [B1279].** Não coube na FACTA nem no Quali → o cliente é avisado do erro da CIP e a nuvem refaz no C6 às 9h do próximo dia útil. Detalhes na situação 13.

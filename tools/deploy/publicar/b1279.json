@@ -1,0 +1,82 @@
+[
+ [
+  "/* a pergunta da retenção (texto da B776) e o link novo (texto da B947/B958) na mesma mensagem; M = os contratos retidos desta troca. null = nada a trocar */",
+  "/* B1279 (Stefany 29/12/2026 19:12, sobre a recusa ECTC0225 da CIP no C6): \"pode ser um erro do banco. Se couber em outro banco a digitação, vamos tentar passar para outro banco… Se não, avisa o cliente que está tendo um erro com a própria CIP, que é a parte lá que faz portabilidade dos bancos, que a gente vai tentar amanhã. Aí programa para tentar em outros dias\". Muda a B1251, que refazia na hora no mesmo banco: em 29/12, 5 de 5 voltaram com a mesma recusa.\n   Agora, no C6: (1) a troca recusada vai para a fila fora do C6 (FACTA ou Quali); coube → link novo, contando que foi por outro banco; (2) não coube → o cliente é avisado do erro da CIP e o registro ret1176:<contrato> fica em 'amanha' até as 9h do próximo dia útil; (3) nessa hora a nuvem refaz no C6 com os mesmos dados e manda o link; recusou de novo → repete, em até B1279_DIAS dias (5); depois disso, agente. A trocada refeita que cai depois do ENVIO CIP sem motivo escrito conta como a mesma recusa. Nota \"não digitar\" escrita antes do agendamento não segura a tentativa do dia seguinte; escrita depois, segura.\n   Outros bancos seguem na B1251. B1279 = 0 volta ao de antes; contadores b1279_outro, b1279_adia e b1279_refaz */\nconst b1279On = env => b1251On(env) && String((env && env.B1279) || '1') !== '0', dias1279 = env => Math.max(1, Math.min(10, +((env || {}).B1279_DIAS) || 5));\nconst DIA1279 = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'];\n/* 9h de Brasília do próximo dia útil, e como se diz isso ao cliente */\nconst prox1279 = ag => { const t = rptUtil(ag, 1) - 3600000; return { t, tx: diaCnt(t) === diaCnt(ag + 864e5) ? 'Amanhã' : DIA1279[new Date(t - 3 * 3600000).getUTCDay()].replace(/^./, c => c.toUpperCase()) + ', dia ' + rptDM893(t) + ',' }; };\nconst de1279 = Os => { const B = [...new Set(Os.map(o => String(o.bco || '').trim()).filter(Boolean))], d = B.map(b => 'd' + rptArt(b) + ' ' + b); return !d.length ? 'de contrato' : d.length < 2 ? d[0] : d.slice(0, -1).join(', ') + ' e ' + d[d.length - 1]; };\nconst TX1279 = (N, um, de, quando, vez) => 'Oi' + (N ? ', ' + N : '') + '! Aqui é a Monara, da Dinseguro 😊\\n\\nTenho uma notícia da sua troca ' + de + ': a central que faz a ligação entre os bancos, a CIP, está com um erro no sistema e devolveu o pedido' + (vez > 1 ? ' outra vez' : '') + '. Não é nada com você nem com a sua assinatura 🙏\\n\\n' + (um ? 'O seu contrato continua igual' : 'Os seus contratos continuam iguais') + ', com a mesma parcela. *' + quando.replace(/,$/, '') + '*' + (/,$/.test(quando) ? ',' : '') + ' eu faço o pedido de novo e te mando o link por aqui. Combinado?';\nconst TX1279B = (N, um, de, conta, bco) => 'Oi' + (N ? ', ' + N : '') + '! Aqui é a Monara, da Dinseguro 😊\\n\\nTenho uma notícia boa da sua troca ' + de + ': a central que faz a ligação entre os bancos deu erro no pedido que foi pelo C6. É coisa do sistema deles, e da sua parte está tudo certo 🙏\\n\\nPara você não esperar, já refiz ' + (um ? 'o mesmo contrato' : 'os mesmos contratos') + ' por outro banco, ' + bco + ' ✅\\n\\n' + conta;\nconst TX1279C = (N, um, de, conta) => 'Oi' + (N ? ', ' + N : '') + '! Aqui é a Monara, da Dinseguro 😊\\n\\nComo combinamos, refiz hoje o pedido da sua troca ' + de + ' ✅ Da outra vez foi erro da central que faz a ligação entre os bancos; da sua parte está tudo certo 🙏\\n\\n' + conta;\n/* a troca que a nuvem refez por causa da CIP caiu de novo, depois do ENVIO CIP e sem motivo escrito */\nasync function deNovo1279(env, R, tt) { if (!b1279On(env) || !/ENVIO CIP/i.test(tt) || /RETEN[CÇ]|RETID[OA]|J[AÁ]\\s+FINALIZADA|CEDID[OA]|INEXISTENTE|LIQUIDAD|N[ÃA]O\\s+LOCALIZAD/i.test(tt)) return false; const r = await env.DB.prepare(\"SELECT v FROM kv WHERE k >= 'ret1176:' AND k < 'ret1176;' AND v LIKE '%\\\"cip\\\":1%' AND v LIKE ?1 LIMIT 12\").bind('%\"fone\":\"' + f13(R.fone) + '\"%').all(); return ((r && r.results) || []).some(x => { try { const o = JSON.parse(x.v); return o.st === 'enviado' && +R.cria > +o.t - 60000 && Date.now() - +o.t < 12 * 864e5; } catch (e) { return false; } }); }\n/* nenhum outro banco fez: avisa o cliente e marca para o próximo dia útil. 0 = não agendei (o agente segue o caminho de antes) */\nasync function adia1279(env, Os, mot) { const ag = Date.now(), O = Os[0], f = String(O.fone), ks = Os.map(o => portCtK(o.num)), n = Math.max(...Os.map(o => +o.nDia || 0)) + 1; if (n > dias1279(env) || (await naoMexe(env, f)) || (await cancel773(env, f))) return 0; const q = prox1279(ag), tx = TX1279(O.nm || '', Os.length === 1, de1279(Os), q.tx, n), j = await janela640(env, f), sid = j ? zrSidDe(j.c) : ''; let via = ''; if (sid) { const r = await zrEnvia(env, sid, f, tx); if (r && r.ok) via = 'Zap'; } if (!via && await vidWa(env, 'RET1279_' + O.ids[0] + '_' + diaCnt(ag), f, O.nm || '', tx, ag)) via = 'WhatsApp Web';\n  await marca1176(env, ks, { st: 'amanha', px: q.t, nDia: n, tAd: Date.now(), motO: String(mot || '').slice(0, 200), outro: 0, n79: 0 }); await env.DB.prepare('DELETE FROM kv WHERE k = ?1').bind('ret1176v:' + O.ids[0]).run(); try { await cntMais(env, 'b1279_adia', Os.length); } catch (e) {} const fin = ks.map(k => 'final ' + k.replace(/\\D/g, '').slice(-4)).join(', '), qd = rptDM893(q.t) + ' às 9h';\n  await log(env, 'f2', f.slice(-4) + ' B1279: a CIP recusou no C6 e nenhum outro banco fez (' + String(mot || '?').slice(0, 120) + ') → contrato ' + fin + ' fica para ' + qd + (via ? '; cliente avisado pelo ' + via : '; o aviso ao cliente NÃO saiu')); await ext947Nota(env, f, 'ERRO DA CENTRAL DOS BANCOS (CIP), contrato ' + fin + ': nenhum outro banco faz esta troca agora (' + String(mot || '?').slice(0, 160) + '). ' + (via ? 'Já avisei o cliente, pelo ' + via + ', que é erro da central, que o contrato continua igual e que a gente tenta de novo. ' : 'O aviso ao cliente NÃO saiu: conte a ele, com calma, que é erro da central dos bancos e que a gente tenta de novo. ') + 'A nuvem refaz no C6 em ' + qd + ' e manda o link novo SOZINHA (' + n + 'ª tentativa em outro dia). Não digitar, não pedir TROCA e não escrever ordem de não digitar: isso trava a tentativa. Se ele desistir, aí sim escreva a ordem para a nuvem não digitar a troca, com o motivo.'); return 1; }\n/* chegou o dia: refaz no C6 (um cliente por volta) */\nasync function varre1279(env, ag) { if (!b1279On(env)) return 0; const rs = ((await env.DB.prepare(\"SELECT v FROM kv WHERE k >= 'ret1176:' AND k < 'ret1176;' AND v LIKE '%\\\"st\\\":\\\"amanha\\\"%' LIMIT 60\").all()).results) || [], por = {}; for (const r of rs) { try { const o = JSON.parse(r.v); if (o && o.st === 'amanha' && o.cpf) (por[o.cpf] = por[o.cpf] || []).push(o); } catch (e) {} }\n  for (const cpf of Object.keys(por)) { const Os = por[cpf], O = Os[0], f = String(O.fone), ks = Os.map(o => portCtK(o.num)); if (Os.some(o => +o.px > ag)) continue; const lz = await env.DB.prepare(\"INSERT INTO kv (k, v, exp) VALUES (?1, '1', ?2) ON CONFLICT(k) DO UPDATE SET v = '1', exp = ?2 WHERE kv.exp < ?3\").bind('ret1279:' + cpf, ag + 5 * 60000, ag).run(); if (!lz || !lz.meta || !lz.meta.changes) continue;\n    let r = null; try { const l = await env.DB.prepare('SELECT v FROM kv WHERE k = ?1').bind('rpt:' + O.ids[0]).first(); let R = null; try { R = l && l.v ? JSON.parse(l.v) : null; } catch (e) {} r = await refaz1176(env, R || { id: +O.ids[0], fone: f, nm: O.nm || '', bco: O.bco || '', conv: O.conv || '' }, +O.ids[0], null, { cip: 1, semPerg: 1, direto: 1, todos: 1, amanha: 1, ids79: Os.flatMap(o => o.ids || []) }); } catch (e) { r = { ok: 0, esp: 1, mot: String((e && e.message) || e).slice(0, 80) }; }\n    if (r.ok && !r.ja) { try { await cntMais(env, 'b1279_refaz', ks.length); } catch (e) {} return 1; } if (r.esp && (+O.n79 || 0) < 6) { await marca1176(env, ks, { n79: (+O.n79 || 0) + 1, px: ag + 10 * 60000 }); return 1; } if (r.ok || /^já existe outra troca deste contrato/.test(String(r.mot || ''))) { await marca1176(env, ks, { st: 'outra', tF: ag, mot: String(r.tx || r.mot).slice(0, 200) }); await log(env, 'f2', f.slice(-4) + ' B1279: não refiz, ' + String(r.tx || r.mot).slice(0, 160)); return 1; }\n    if (!(await volta1176(env, Os, String(r.mot || '?'), { mudo: r.mudo ? 1 : 0, sem79: 1 }))) await marca1176(env, ks, { st: 'falhou', mot: String(r.mot || '?').slice(0, 320), tF: ag }); return 1; }\n  return 0; }\n/* a pergunta da retenção (texto da B776) e o link novo (texto da B947/B958) na mesma mensagem; M = os contratos retidos desta troca. null = nada a trocar */"
+ ],
+ [
+  "delete R.n1251; return CIP1251.test(((o && o.data) || []).map(x => String((x && x.text) || '')).join(' | ')) ? 'cip' : ''; }",
+  "delete R.n1251; const t79 = ((o && o.data) || []).map(x => String((x && x.text) || '')).join(' | '); return CIP1251.test(t79) || (await deNovo1279(env, R, t79)) /* B1279 */ ? 'cip' : ''; }"
+ ],
+ [
+  "nova50 = (r, i) => !!(cip50 && r && !esp30(r) && r.st !== 'fila' && (+r.nCip || 0) < 3 && !(r.ids || []).map(String).includes(String(i || R.id)));   /* B1251 */",
+  "nova50 = (r, i) => !!(cip50 && r && !esp30(r) && r.st !== 'fila' && r.st !== 'amanha' && (+r.nCip || 0) < (b1279On(env) ? 12 : 3) && !(r.ids || []).map(String).includes(String(i || R.id))), vai79 = r => !!(op.amanha && r && r.st === 'amanha'), ids79 = op.amanha ? new Set((op.ids79 || []).map(String)) : null;   /* B1251 · B1279 */"
+ ],
+ [
+  "if (O && !denovo(O) && !nova15(O) && !vai30(O) && !nova50(O)) return",
+  "if (O && !denovo(O) && !nova15(O) && !vai30(O) && !nova50(O) && !vai79(O)) return"
+ ],
+ [
+  "const od = await ordem950(env, f, '', ag - 10 * 864e5, ['port'], 'dig');",
+  "const od = await ordem950(env, f, '', op.amanha && O ? Math.max(ag - 10 * 864e5, +O.tAd || 0) : ag - 10 * 864e5, ['port'], 'dig');"
+ ],
+ [
+  "if (itens.length >= 8) break; const l = await kvJ('rpt:' + x.id); if (!l || (l.fim && !cip50 &&",
+  "if (itens.length >= 8) break; if (ids79 && !ids79.has(String(x.id))) continue;   /* B1279: só os contratos que esperavam o dia */ const l = await kvJ('rpt:' + x.id); if (!ids79 && (!l || (l.fim && !cip50 &&"
+ ],
+ [
+  "&& !(x30 && (x30.ids || []).includes(+x.id)))) continue; const o = await ler(",
+  "&& !(x30 && (x30.ids || []).includes(+x.id))))) continue; const o = await ler("
+ ],
+ [
+  "if (!(cip50 ? CIP1251.test(ob15) : RET1176(ob15)) || (b1215On(env) && ced1215(ob15))) continue;",
+  "if (!ids79 && (!(cip50 ? CIP1251.test(ob15) : RET1176(ob15)) || (b1215On(env) && ced1215(ob15)))) continue;"
+ ],
+ [
+  "(r => r && !denovo(r) && !vai30(r) && !nova50(r, x.id))(await kvJ('ret1176:' + k))) continue; itens.push({ x, ct: c, refin: refDe(x, l.refin), bco: l.bco }); }",
+  "(r => r && !denovo(r) && !vai30(r) && !nova50(r, x.id) && !vai79(r))(await kvJ('ret1176:' + k))) continue; itens.push({ x, ct: c, refin: refDe(x, (l || {}).refin), bco: (l || {}).bco }); }"
+ ],
+ [
+  "if (O2 && !denovo(O2) && !nova15(O2) && !vai30(O2) && !nova50(O2)) return { ok: 1, ja: 1, tx: 'a troca já foi refeita' };",
+  "if (O2 && !denovo(O2) && !nova15(O2) && !vai30(O2) && !nova50(O2) && !vai79(O2)) return { ok: 1, ja: 1, tx: 'a troca já foi refeita' };"
+ ],
+ [
+  "nb: nbDe(eu), val }); if (p30) return p30; }   /* B1234 */",
+  "nb: nbDe(eu), val }); if (p30) return p30; }   /* B1234 */ const out79 = !!(cip50 && op.outro && b1279On(env) && /C6/i.test(String((((P0 || {}).proposal || {}).bank || {}).name || '')));   /* B1279 */"
+ ],
+ [
+  "cip50 ? 'a central dos bancos pediu de novo' : 'retenção do banco antigo' }; let r = null;",
+  "cip50 ? 'a central dos bancos pediu de novo' : 'retenção do banco antigo', ...(out79 ? { semC6: 1, foraC6: 1 } : {}) }; let r = null; if (out79 && anda && !+Jb.foraC6) return nao('outra troca deste cliente ainda está andando', { esp: 1 });   /* B1279 */"
+ ],
+ [
+  "const n50 = {}; if (cip50) for (const y of itens) n50[y.x.id] = (+((await kvJ('ret1176:' + portCtK(y.ct.number))) || {}).nCip || 0) + 1;   /* B1251 */",
+  "const n50 = {}, d79 = {}; if (cip50) for (const y of itens) { const z50 = (await kvJ('ret1176:' + portCtK(y.ct.number))) || {}; n50[y.x.id] = (+z50.nCip || 0) + 1; d79[y.x.id] = +z50.nDia || 0; }   /* B1251 · B1279 */"
+ ],
+ [
+  "viva50: est50(y.x) || morta(y.x) ? 0 : 1 } : {})",
+  "viva50: est50(y.x) || morta(y.x) ? 0 : 1, nDia: d79[y.x.id], outro: out79 ? 1 : 0, dia79: op.amanha ? 1 : 0 } : {})"
+ ],
+ [
+  "if (op.denovo) for (const y of itens) await env.DB.prepare('DELETE FROM kv WHERE k = ?1').bind('ret1176v:' + y.x.id).run();",
+  "if (op.denovo || op.amanha) for (const y of itens) await env.DB.prepare('DELETE FROM kv WHERE k = ?1').bind('ret1176v:' + y.x.id).run();"
+ ],
+ [
+  "try { await cntMais(env, cd ? 'b1215_refaz' : cip50 ? 'b1251_refaz' : 'b1176_refaz', cts.length); } catch (e) {} const fin = cts.map(c => 'final ' + so(c).slice(-4)).join(', '); if (cip50) {",
+  "try { await cntMais(env, cd ? 'b1215_refaz' : out79 ? 'b1279_outro' : cip50 ? 'b1251_refaz' : 'b1176_refaz', cts.length); } catch (e) {} const fin = cts.map(c => 'final ' + so(c).slice(-4)).join(', '); if (out79) { await log(env, 'f2', f.slice(-4) + ' B1279 A CIP RECUSOU NO C6: contrato ' + fin + ' → vejo se a FACTA ou o Quali fazem; não cabendo, próximo dia útil'); await ext947Nota(env, f, 'ERRO DA CENTRAL DOS BANCOS (CIP) NA TROCA DO C6 (contrato ' + fin + '). Não é recusa do cliente nem retenção. A nuvem está vendo se a FACTA ou o Quali fazem esta troca: fazendo, manda o link novo sozinha em alguns minutos; não fazendo, avisa o cliente e refaz no C6 no próximo dia útil. Não digitar outra, não pedir TROCA e não perguntar se o banco antigo ligou.'); return { ok: 1, tx: 'a nuvem vê se outro banco faz a troca; não cabendo, refaz no próximo dia útil', cts }; }   /* B1279 */ if (cip50) {"
+ ],
+ [
+  "const r50 = await refaz1176(env, R, id, d, { cip: 1, semPerg: 1, direto: 1 });",
+  "const r50 = await refaz1176(env, R, id, d, { cip: 1, semPerg: 1, direto: 1, outro: 1 /* B1279 */ });"
+ ],
+ [
+  "if (!(vz && vz.meta && +vz.meta.changes === 1)) return 0; let via = String((O.st === 'espera' ? O.via : (O.ped || {}).via) || '');",
+  "if (!(vz && vz.meta && +vz.meta.changes === 1)) return 0; if (!op.sem79 && b1279On(env) && Os.every(o => o.cip && o.outro)) { try { if (await adia1279(env, Os, mot)) return 1; } catch (e79) { try { await log(env, 'erro', String(f).slice(-4) + ' B1279: ' + String((e79 && e79.message) || e79).slice(0, 100)); } catch (e) {} } }   /* B1279 */ let via = String((O.st === 'espera' ? O.via : (O.ped || {}).via) || '');"
+ ],
+ [
+  "if (!perg && tR.every(x => M[portCtK(x.contrato)].cip)) { out[g.k] = TX1251(N, tR.length === 1, G.length > 1 || B.length > 1 ? 'd' + (B.length > 1 ? 'os contratos ' + lista(B.map(b => 'd' + b.a + ' ' + b.n)) : um.a + ' ' + um.n) : gb, conta); return; }   /* B1251 */",
+  "if (!perg && tR.every(x => M[portCtK(x.contrato)].cip)) { const d51 = G.length > 1 || B.length > 1 ? 'd' + (B.length > 1 ? 'os contratos ' + lista(B.map(b => 'd' + b.a + ' ' + b.n)) : um.a + ' ' + um.n) : gb, m79 = tR.map(x => M[portCtK(x.contrato)]), b79 = [...new Set(g.os.map(o => String(o.banco || '').toUpperCase()))]; out[g.k] = m79.every(o => o.outro) && b79.length === 1 && b79[0] !== 'C6' ? TX1279B(N, tR.length === 1, d51, conta, b79[0] === 'FACTA' ? 'a *FACTA*' : 'o *Quali*') : m79.some(o => o.dia79) ? TX1279C(N, tR.length === 1, d51, conta) : TX1251(N, tR.length === 1, d51, conta); return; }   /* B1251 · B1279 */"
+ ],
+ [
+  "try { n += await volta1251(env, ag); } catch (e) {}   /* B1251 */",
+  "try { n += await volta1251(env, ag); } catch (e) {}   /* B1251 */ try { n += await varre1279(env, ag); } catch (e) { try { await log(env, 'erro', 'B1279 ' + String((e && e.message) || e).slice(0, 120)); } catch (e2) {} }   /* B1279 */"
+ ]
+]
