@@ -1,0 +1,22 @@
+[
+ [
+  "async function nao933(env, num) { try { if (!b933On(env) || !env.DB || !num) return false;",
+  "/* B1263 (engenheiro 29/12, falhas 5736 e 5741, final 1271): a cliente disse NÃO à proposta e o agente pôs a 00 K; a proposta andou mesmo assim até a averbação. A 00 K só segurava mensagem, digitação e link (B773, B926, PORT_K). Agora segura também o que a nuvem manda o robô fazer no banco: anexar documento (a ordem fica parada, como a da nota \"não anexar\") e clicar no AVERBE JÁ. Tirou a 00 K → a ordem que ainda está no prazo segue. Leitura falhou = como antes. B1263 = 0 desliga; contador b1263_averba */\nconst b1263On = env => String((env && env.B1263) || '1') !== '0' && String((env && env.B773) || '1') !== '0';\nasync function docK1263(env, num) { try { if (!b1263On(env)) return false; const it = (await docLe(env)).find(x => x && String(x.num || '').toUpperCase() === String(num).toUpperCase()); if (!it) return false; const f = String(it.fone || '') || (await etqFoneConv(env, it.conv)); return f ? !!(await cancel773(env, f13(f))) : false; } catch (e) { return false; } }\nasync function averbK1263(env, L) { if (!b1263On(env)) return L; const o = []; for (const x of L) { let k = false; try { k = !!(x.fone && (await cancel773(env, f13(x.fone)))); } catch (e) {} if (!k) o.push(x); } return o; }\nasync function nao933(env, num) { try { if (!b933On(env) || !env.DB || !num) return false;"
+ ],
+ [
+  "return !!(r && JSON.parse(r.v).nao); } catch (e) { return false; } }",
+  "if (r && JSON.parse(r.v).nao) return true; return await docK1263(env, num); } catch (e) { return false; } }"
+ ],
+ [
+  "if (A716.length) FL9.averb = A716; } catch (e) {}",
+  "const K716 = A716.length ? await averbK1263(env, A716) : []; if (K716.length) FL9.averb = K716; } catch (e) {}   /* B1263 */"
+ ],
+ [
+  "    const r = await poe1228(env, num, nome, f13(fone), ag);",
+  "    if (b1263On(env) && (await cancel926(env, f13(fone)))) { try { await cntMais(env, 'b1263_averba'); } catch (e) {} await diz('o cliente está com a etiqueta 00 K - Quer cancelar: NÃO pedi ao robô para averbar a ' + num + '. Se ele voltou a querer, com palavras claras, tire a 00 K e escreva o pedido de novo (B1263).'); return 1; }\n    const r = await poe1228(env, num, nome, f13(fone), ag);"
+ ],
+ [
+  "if (!ids.length) return '';\n  let out = ''; for (const id of ids.slice(0, 3)) { const kO = 'averb716_' + id;",
+  "if (!ids.length) return ''; if (b1263On(env) && (await cancel773(env, f13(f)))) { try { await cntMais(env, 'b1263_averba'); } catch (e) {} return '\\n⚠️ B1263: o cliente está com a etiqueta 00 K - Quer cancelar, e esta mensagem parece dizer que ele desbloqueou. NÃO mandei averbar. Confirme se ele voltou a querer o empréstimo; com o SIM claro dele, tire a 00 K e escreva PEDIDO À NUVEM: ROBO: averbar no C6 a proposta <nº>.'; }   /* B1263 */\n  let out = ''; for (const id of ids.slice(0, 3)) { const kO = 'averb716_' + id;"
+ ]
+]

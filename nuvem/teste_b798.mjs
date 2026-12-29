@@ -26,14 +26,15 @@ r = port798(job, [v[0], { banco: 'C6', contratos: ['X'], link: 'https://c/9' }],
 r = port798(job, [v[0], Object.assign({}, v[1], { comMargem: 1 })], ['t1 https://f/1', 't2 https://f/2']); T('combo não entra', r.length === 2);
 r = port798(job, [{ banco: 'C6', contratos: ['Y'], link: 'https://c/1' }, v[0], v[1]], ['c6 https://c/1', 't1 https://f/1', 't2 https://f/2']); T('C6 antes fica e a FACTA vem organizada depois', r.length === 5 && r[0] === 'c6 https://c/1' && r[3].includes('https://f/2'));
 // B799 portLinks: C6 reprovado vira erro
-const portLinks = new Function(fLinks + '\n; return portLinks;')();
+const i62 = src.indexOf('async function lk1262('), f62 = i62 < 0 ? '' : src.slice(i62, src.indexOf('\n', i62)) + '\n';   /* B1262: a portLinks passou a chamar esta função; o teste leva a de verdade */
+const portLinks = new Function(f62 + fLinks + '\n; return portLinks;')();
 const ps = [{ stage: 'canceled', bank_reference: { proposal_number: '980', bank_status: 'REPROVADA' } }, { stage: 'canceled', bank_reference: { proposal_number: '981', bank_status: 'REPROVADA' } }, { stage: 'awaiting_formalization', bank_reference: { proposal_number: '125', formalization_link: 'https://f/9' } }];
-const D = { b799: true, nc: async () => ({ data: ps }) };
+const D = { b799: true, agora: () => Date.now(), nc: async () => ({ data: ps }) };
 let job2 = { cpf: '1', ops: [{ banco: 'C6', propostas: ['980', '981'], contratos: ['P1'] }, { banco: 'FACTA', propostas: ['125', '126'], contratos: ['I1'] }] };
 await portLinks(D, job2);
 T('C6 reprovado → erro na hora', job2.ops[0].erro && job2.ops[0].rep799 === 1);
 T('FACTA pega o link', job2.ops[1].link === 'https://f/9');
-let job3 = { cpf: '1', ops: [{ banco: 'C6', propostas: ['980', '981'], contratos: ['P1'] }] }; await portLinks({ b799: false, nc: D.nc }, job3);
+let job3 = { cpf: '1', ops: [{ banco: 'C6', propostas: ['980', '981'], contratos: ['P1'] }] }; await portLinks({ b799: false, agora: D.agora, nc: D.nc }, job3);
 T('B799 = 0 → como antes (sem erro)', !job3.ops[0].erro);
 let job4 = { cpf: '1', ops: [{ banco: 'C6', propostas: ['980', '777'], contratos: ['P1'] }] }; await portLinks(D, job4.ops.length ? Object.assign({}, D, { nc: async () => ({ data: [ps[0], { stage: 'awaiting_formalization', bank_reference: { proposal_number: '777' } }] }) }) : D, job4);
 T('C6 com uma proposta viva → não é reprovado', !job4.ops[0].erro);
