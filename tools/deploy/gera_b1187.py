@@ -13,7 +13,7 @@ def t(v, n):
     s = s.replace(v, n); H.append([v, n])
 
 # as duas funções novas, ao lado das da B1042
-t("async function portEnvia(D, banco, L, X, job) {", r'''/* B1187 (chat principal 28/12/2026; 2 casos reais no mesmo dia: final 5315 às 19:25 e 19:47, final 6183 às 21:28): a chave de envio da troca é 'cliente + banco + contrato + dia'. Ela existe para não digitar em dobro, mas quando o 1º envio do dia já tinha morrido (o banco recusou ou reprovou), o pedido refeito no mesmo dia levava a mesma chave e o New Corban respondia 'Esta operação já foi enviada com dados diferentes', sem chegar ao banco: a troca parava e o cliente ficava sem o link. Agora, só nessa resposta, a nuvem confere que o envio anterior terminou e que o New Corban não mostra portabilidade viva desses contratos em banco nenhum, e então manda uma vez com chave nova. Na dúvida (lista não lida, contrato ilegível, operação ainda rodando, envio de menos de 5 min) fica como era. B1187 = 0 desliga; contador b1187_chave */
+t("async function portEnvia(D, banco, L, X, job) {", r'''/* B1187 (chat principal 28/12/2026; 2 casos reais no mesmo dia: final 5315 às 19:25 e 19:47, final 6183 às 21:28): a chave de envio da troca é 'cliente + banco + contrato + dia'. Ela existe para não digitar em dobro, mas quando o 1º envio do dia já tinha morrido (o banco recusou ou reprovou), o pedido refeito no mesmo dia levava a mesma chave e o New Corban respondia 'Esta operação já foi enviada com dados diferentes', sem chegar ao banco: a troca parava e o cliente ficava sem o link. Agora, só nessa resposta, a nuvem confere que o envio anterior terminou e que o New Corban não mostra portabilidade viva desses contratos em banco nenhum, e então manda uma vez com chave nova. Na dúvida (lista não lida, contrato ilegível, operação ainda rodando, envio de menos de 5 min) fica como era. E o pedido 'de novo' da B1177 aceita a troca que parou à noite, sem esperar a volta das 8h que a marca como falhou. B1187 = 0 desliga; contador b1187_chave */
 const b1187On = env => String((env && env.B1187) || '1') !== '0', REP1187 = /j[áa]\s+foi\s+enviada\s+com\s+dados\s+diferentes/i;
 async function guarda1187(env, idem, op) { try { const ag = Date.now(); await env.DB.prepare('INSERT OR REPLACE INTO kv (k, v, exp) VALUES (?1, ?2, ?3)').bind('idk1187:' + idem, JSON.stringify({ t: ag, op: String(op || '') }), ag + 2 * 864e5).run(); } catch (e) {} }
 async function solta1187(env, idem, cpf, cts) { try { const ag = Date.now(), quer = new Set((cts || []).map(portCtK).filter(Boolean)), cN = so2(cpf).replace(/^0+/, ''); if (!quer.size || cN.length < 8) return false;
@@ -23,6 +23,10 @@ async function solta1187(env, idem, cpf, cts) { try { const ag = Date.now(), que
   for (const x of viva) { let c = x.contracts; if (!(c || []).length) { const d = await ncReq2(env, 'GET', '/proposals/' + x.id); c = (((d && d.data) || d) || {}).contracts; } const n = (c || []).map(y => portCtK(y && y.number)).filter(Boolean); if (!n.length || n.some(k => quer.has(k))) return false; }
   try { await cntMais(env, 'b1187_chave'); } catch (e) {} return true; } catch (e) { return false; } }
 async function portEnvia(D, banco, L, X, job) {''')
+
+# o pedido "de novo" (console) da troca refeita depois da retenção aceita também a que parou à noite: a volta que marca 'falhou' só roda das 8h às 20h
+t("const denovo = r => !!(r && op.denovo && r.st === 'falhou'), O = await kvJ('ret1176:' + n0);",
+  "const jp1187 = op.denovo && b1187On(env) ? await kvJ('portjob:' + cpf) : null, parou1187 = !!jp1187 && jp1187.estado === 'erro', denovo = r => !!(r && op.denovo && (r.st === 'falhou' || (parou1187 && r.st === 'fila'))), O = await kvJ('ret1176:' + n0);   /* B1187 */")
 
 # o envio: barrado pela chave repetida → confere e manda uma vez com chave nova; e guarda a hora e a operação de cada envio aceito
 t("op.erro = 'envio: ' + String((e && e.message) || e).slice(0, 200); await cai1042(op.erro); return op; }",
