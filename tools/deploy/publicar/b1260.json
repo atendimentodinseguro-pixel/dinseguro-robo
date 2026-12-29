@@ -1,0 +1,10 @@
+[
+ [
+  "async function segue966(env, A, L, as) {",
+  "/* B1260 (engenheiro 29/12, falha 5725, final 1561): o agente refez o aumento na conta que a cliente confirmou, a nuvem passou a seguir a proposta nova (B966), mas não guardou a conta. Quando a cliente disse que não conseguia mandar o documento, o \"link mais fácil\" foi digitado com a conta velha do FullConsig. Agora, ao seguir a proposta nova, se a conta dela é outra (diferente da que a antiga levava), essa conta passa a valer para o aumento. Conta escolhida por ordem (forca) e conta aleatória (1111xx) ficam de fora. Nenhum texto a cliente muda. B1260 = 0 desliga; contador b1260_conta */\nfunction conta1260(env, A, V, N) { try { if (String((env && env.B1260) || '1') === '0' || (A.contaCli && A.contaCli.forca)) return null; const y = (N && N.payment) || {}, ct = String(y.account == null ? '' : y.account).trim() + String(y.account_digit == null ? '' : y.account_digit).trim(); const k = { banco: so2(y.bank_code).padStart(3, '0'), agencia: so2(y.branch), conta: ct, tipo_conta: /POUP/i.test(String(y.type || '')) ? 'POUPANCA' : 'CORRENTE', cli: 1 }; if (!+k.banco || k.agencia.length < 3 || !/^\\d{4,}$/.test(ct) || /^1111\\d{2,3}$/.test(ct)) return null; const v = (V && V.payment) || {}; if (v.account == null || contaIgual824(k, v)) return null; return k; } catch (e) { return null; } }\nasync function segue966(env, A, L, as) {"
+ ],
+ [
+  "delete A.toq1; delete A.toq2; delete A.opId; delete A.of;\n  await aumPoe(env, A); await aumLog(env, A, 'B966: há uma proposta de aumento mais nova",
+  "delete A.toq1; delete A.toq2; delete A.opId; delete A.of; { const k59 = conta1260(env, A, V, N); if (k59) { A.contaCli = k59; try { await cntMais(env, 'b1260_conta'); } catch (e) {} } }   /* B1260 */\n  await aumPoe(env, A); await aumLog(env, A, 'B966: há uma proposta de aumento mais nova"
+ ]
+]
