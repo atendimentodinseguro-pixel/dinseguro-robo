@@ -1,0 +1,31 @@
+// uso: W8SRC=worker com a B1253 node --no-warnings tools/deploy/reserva/b1253/teste_b1253.mjs · código real; só a leitura do PDF é de mentira
+import fs from 'node:fs';
+const arq = '/tmp/worker_b1253_' + process.pid + '.mjs'; let src = fs.readFileSync(process.env.W8SRC, 'utf8').replace('export default {', 'const WORKER8 = {');
+const a0 = 'const d = await f2ExtratoBaixa(env, A); R = d.erro ? d : await extratoLe1687(d.b);'; if (src.split(a0).length !== 2) throw new Error('trecho da leitura mudou');
+fs.writeFileSync(arq, src.replace(a0, 'R = await globalThis.__le(A);') + '\nexport { f2ExtratoVe, f2PedeExtratoSeFalta, portDeps, fundo1253 };\n'); const W = await import(arq); fs.unlinkSync(arq);
+let ok = 0, er = 0; const T = (n, c, i) => { if (c) ok++; else { er++; console.log('ERRO:', n, JSON.stringify(i ?? '').slice(0, 500)); } };
+const CV = 'aaaaaaaaaaaaaaaaaaaaaaaa', F = '5562000003729', AG = Date.now(), H = 3600000;
+const LE = h => ({ ok: 1, nb: '1111115408', disp: 0, consig: 500, bloq: 0, ativos: 1, susp: 0, ctr: [{ contrato: '583661398', banco: '389', parcela: 487.2, sit: 'Ativo' }], cbcV: 1, excl: [], tab: {}, emitT: AG - h * H, emit: 'hoje' });
+const msg = (h, x) => Object.assign({ autor: 'atendente', createdAt: new Date(AG - h * H).toISOString(), mensagem: { type: 'text', text: 'nota' } }, x);
+const pdf = (nome, h, autor = 'usuario') => msg(h, { autor, mensagem: { type: 'document', url: 'https://s3.x/uploads/' + nome, fileName: nome, mimetype: 'application/pdf' } });
+const cheia = h => Array.from({ length: 10 }, (_, i) => msg(h + i * 0.01));
+async function vai(pags, f, ler = {}, envX = {}) { const M = new Map(), pag = [], envio = []; globalThis.__le = async A => ler[A.nome] || { erro: 'x' };
+  const env = Object.assign({ ZR_API_KEY: 'k', KV: { async get(k) { return M.has(k) ? M.get(k) : null; }, async put(k, v) { M.set(k, String(v)); }, async delete(k) { M.delete(k); } } }, envX);
+  globalThis.fetch = async (u, o) => { u = String(u); if (/conversations\/[0-9a-f]{24}\/messages/.test(u) && (!o || !o.method || o.method === 'GET')) { const n = +((/cursor=(\d+)/.exec(u) || [])[1] || 0); pag.push(n); return new Response(JSON.stringify({ messages: pags[n] || [], nextCursor: pags[n + 1] ? String(n + 1) : null })); } return new Response('{}'); };
+  const P = { fone: F, conv: CV, cpf: '00000000000', nome: 'MARIA' }; return { r: await f(env, P, envio), pag, envio, P }; }
+const fundo = (env, P) => W.f2ExtratoVe(env, W.fundo1253(env, P)), raso = (env, P) => W.f2ExtratoVe(env, P);
+const caso = [cheia(0.1), cheia(1), [pdf('hoje.pdf', 2), pdf('velho.pdf', 2.1)]], L = { 'hoje.pdf': LE(8), 'velho.pdf': LE(24 * 300) };
+let x = await vai(caso, fundo, L); T('caso real: PDF na 3ª página é achado', x.r && x.r.ok && x.r.nomeArq === 'hoje.pdf', x);
+x = await vai(caso, raso, L); T('leitura comum: não busca atrás', x.r === null && x.pag.length === 1, x);
+x = await vai(caso, fundo, L, { B1253: '0' }); T('B1253 = 0: como antes', x.r === null && x.pag.length === 1, x);
+x = await vai([[pdf('hoje.pdf', 0.1)], cheia(1)], fundo, L); T('PDF na 1ª página: não gasta outra leitura', x.r.ok && x.pag.length === 1, x);
+x = await vai([cheia(0.1), [pdf('hoje.pdf', 2, 'atendente')]], fundo, L); T('PDF mandado por nós não conta', x.r === null, x);
+x = await vai([cheia(0.1), [pdf('hoje.pdf', 40)]], fundo, L); T('PDF de mais de 36 h não conta', x.r === null, x);
+x = await vai([cheia(0.1), [pdf('velho.pdf', 2)]], fundo, L); T('extrato antigo não passa por válido', !(x.r && x.r.ok), x);
+x = await vai([cheia(0.1), [pdf('velho.pdf', 1)], [pdf('hoje.pdf', 2)]], fundo, L); T('velho mandado depois do bom: vale o bom (B710)', x.r && x.r.ok && x.r.nomeArq === 'hoje.pdf', x);
+x = await vai([cheia(0.1), [msg(1, { autor: 'usuario' })], [pdf('hoje.pdf', 2)]], fundo, L); T('cliente escreveu depois do PDF: não é a última', x.r && x.r.ok && !x.r.ult, x);
+x = await vai([...Array.from({ length: 8 }, (_, i) => cheia(0.1 + i)), [pdf('hoje.pdf', 10)]], fundo, L); T('para em 6 páginas (mais a 1ª)', x.r === null && x.pag.length <= 7, x);
+const pede = (env, P, envio) => W.f2PedeExtratoSeFalta(env, P, { manda: async t => { envio.push(t); return true; }, mandaVideo: async () => true }, 'PEDE EXTRATO', 't');
+x = await vai(caso, pede, L); T('na hora de pedir: não pede de novo', x.envio.length === 1 && !x.envio.includes('PEDE EXTRATO'), x.envio); T('o pedido do cliente não ganha marca', !('fundo1253' in x.P), x.P);
+x = await vai([cheia(0.1), cheia(1)], pede, L); T('sem PDF nenhum: pede como antes', x.pag.length >= 2 && !x.envio.some(t => /j[áa] recebi/i.test(t)), x.envio);
+console.log('teste_b1253: ' + ok + ' certos · ' + er + ' errados'); process.exit(er ? 1 : 0);
