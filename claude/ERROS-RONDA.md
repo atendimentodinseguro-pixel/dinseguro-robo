@@ -893,3 +893,5 @@
 - **29/12 11:59 — B1207 PUBLICADA (auditoria; OK da Stefany 29/12 11:48): TROCA SIMULADA SEM OFERTA NÃO É NEGÓCIO EM ANDAMENTO.** "sem_previa" (nenhum contrato teve oferta) não segura mais o retorno de sem margem. teste_b1207 11·0. Falha 5348. **Falta ver com cliente de verdade.** `B1207 = 0` desliga.
 
 - **29/12 12:01 — B1206 PUBLICADA (auditoria; OK da Stefany 29/12 11:48): DOCUMENTO QUE O ROBÔ JÁ ANEXOU SAI DA FILA.** Vale também a hora em que o robô anexou, e não só a do pedido: a proposta não fica 48 h na fila chamando o agente a cada foto. teste_b1206 8·0. Falhas 5310, 5333 e 5334. **Falta ver com cliente de verdade.** `B1206 = 0` desliga.
+
+- **29/12 12:02 — B1205 PUBLICADA (auditoria; OK da Stefany 29/12 11:48): "ATÉ AMANHÃ" NÃO É "VOU ASSINAR DEPOIS".** "Até amanhã" sozinho deixou de contar como adiamento da assinatura, e depois do "me diz um horário" só vale fala com hora ou de adiar. teste_b1205 12·0. Falha 5345. **Falta ver com cliente de verdade.** `B1205 = 0` desliga.
