@@ -1,0 +1,30 @@
+[
+ [
+  "const b1177On = env =>",
+  "/* B1184 (chat principal 28/12/2026 19:36, 2º caso real da B1176): a troca refeita depois da retenção passou na simulação do Quali e a digitação voltou 'Já existe um contrato com esse número aguardando retorno da CIP': o pedido antigo, retido em 21/12, ainda estava aberto no Quali. A troca parava ali, e o agente nem era chamado, porque a linha da régua não tinha o número da conversa. Agora: (1) nessa recusa, e só na troca refeita depois da retenção, a nuvem refaz uma vez nos outros bancos; (2) sem o número da conversa, ela acha a conversa fechada pelo telefone para chamar o agente; (3) com mais de um link, só a primeira mensagem diz que o link anterior não vale; (4) link pronto depois das 20h espera as 8h sem virar 'troca parada' (o limite era 9 h). B1184 = 0 desliga (1), (2) e (4); contador b1184_outro */\nconst b1184On = env => String((env && env.B1184) || '1') !== '0', CIPQ1184 = /J[áa]\\s+existe\\s+um\\s+contrato\\s+com\\s+esse\\s+n[úu]mero\\s+aguardando\\s+retorno\\s+da\\s+CIP/i;\nconst b1177On = env =>"
+ ],
+ [
+  "      if (job.ret1176 && /^(erro|pede_conta)$/.test(String(job.estado))) {",
+  "      if (D.b1184 && job.ret1176 && job.estado === 'erro' && !job.foraQ1184 && !+job.soQ1019 && (job.ops || []).length && job.ops.every(o => o && o.erro) && job.ops.some(o => o.banco === 'QUALIBANK' && CIPQ1184.test(String(o.erro)))) { job.foraQ1184 = ag; job.estado = 'extrato'; job.extratoOk = 1; job.ops = []; job.textos = []; job.enviados = 0; for (const k of ['erro', 'pacote', 'foraSo']) delete job[k]; await D.jobPoe(job); n++; try { if (D.conta948) await D.conta948('b1184_outro'); await D.log('PORT …' + String(job.cpf).slice(-4) + ': B1184 o Quali ainda tem o pedido antigo deste contrato na CIP → refaço nos outros bancos'); } catch (e) {} continue; }   /* B1184 */\n      if (job.ret1176 && /^(erro|pede_conta)$/.test(String(job.estado))) {"
+ ],
+ [
+  "D.b1019 && +job.soQ1019 ? { bancos: ['QUALIBANK'] } : {}));",
+  "D.b1019 && +job.soQ1019 ? { bancos: ['QUALIBANK'] } : {}, D.b1184 && +job.foraQ1184 ? { bancos: Object.keys(PORT_BANCOS).filter(b => b !== 'QUALIBANK' && !((job.semC6 || job.foraC6) && b === 'C6')) } : {}));   /* B1184 */"
+ ],
+ [
+  "saldo1177: b1176On(env) && b1177On(env) ?",
+  "b1184: b1176On(env) && b1184On(env), saldo1177: b1176On(env) && b1177On(env) ?"
+ ],
+ [
+  "cv = String((c && c._id) || O.conv || ''); } catch (e) { cv = String(O.conv || ''); } const m = 'TAREFA DA NUVEM",
+  "cv = String((c && c._id) || O.conv || ''); } catch (e) { cv = String(O.conv || ''); } if (b1184On(env) && !/^[0-9a-f]{24}$/.test(cv)) { try { const c = await convFechada863(env, f); cv = String((c && c._id) || ''); } catch (e) {} }   /* B1184 */ const m = 'TAREFA DA NUVEM"
+ ],
+ [
+  "+ '\\n\\n⚠️ O link anterior não vale mais. É só confirmar neste aqui:\\n\\n👉 ' + g.lk +",
+  "+ (i ? '\\n\\nEsta é separada: confirma neste link também:\\n\\n👉 ' : '\\n\\n⚠️ O link anterior não vale mais. É só confirmar neste aqui:\\n\\n👉 ') + g.lk +"
+ ],
+ [
+  "ag - Math.max(+Os[0].t || 0, +((j || {}).tExtrato) || 0) < 9 * 3600000)",
+  "ag - Math.max(+Os[0].t || 0, +((j || {}).tExtrato) || 0) < (est === 'link' && b1184On(env) ? 16 : 9) * 3600000)   /* B1184: das 20h às 8h são 12 h */"
+ ]
+]
