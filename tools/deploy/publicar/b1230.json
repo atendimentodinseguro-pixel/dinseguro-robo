@@ -1,0 +1,10 @@
+[
+ [
+  "async function aumBonusVarre(env) {",
+  "/* B1230 (engenheiro 29/12, falhas 5123, 5132 e 5593, final 7981): o aumento que só apareceu na oferta completa ('junto') e não virou proposta pode ser oferecido de novo quando o agente pede OFERTA AUMENTO. A nuvem recusava para sempre (\"já está em junto\"). 0 = segue a regra de antes · 1 = pode · 2 = saiu há menos de 6 h. B1230 = 0 desliga; contador b1230_junto */\nconst junto1230 = (env, A) => String((env && env.B1230) || '1') === '0' || !A || String(A.st) !== 'junto' || A.proposta ? 0 : Date.now() - (+A.tOf || +A.tMod || 0) < 6 * 3600000 ? 2 : 1;\nasync function aumBonusVarre(env) {"
+ ],
+ [
+  "const A9 = await aumLe(env, fone); if (A9 && !['fim', 'nao'].includes(String(A9.st))) return await nao('o aumento deste cliente já está em ' + A9.st + ' → não ofereço de novo');",
+  "const A9 = await aumLe(env, fone), j30 = junto1230(env, A9); if (j30 === 2) return await nao('o aumento já saiu na oferta completa às ' + hm2(+A9.tOf || +A9.tMod) + ', junto das outras opções. O cliente quis → peça AUMENTO e a nuvem digita. Ainda não respondeu → espere a resposta dele'); if (A9 && !j30 && !['fim', 'nao'].includes(String(A9.st))) return await nao('o aumento deste cliente já está em ' + A9.st + ' → não ofereço de novo'); if (j30) { try { await cntMais(env, 'b1230_junto'); } catch (e) {} await log(env, 'f2', f4 + ' B1230: o aumento só tinha aparecido na oferta completa de ' + dm1199(+A9.tOf || +A9.tMod) + ' → o pedido OFERTA AUMENTO vale'); }"
+ ]
+]
