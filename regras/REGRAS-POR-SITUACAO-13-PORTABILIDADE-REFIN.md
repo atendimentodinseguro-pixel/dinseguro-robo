@@ -513,3 +513,11 @@ Não contam: proposta cancelada por desistência, perna da portabilidade e recus
 - C6 e Quali seguem como estavam (o C6 faz a troca em 108x até 73 anos). Quando nem o C6 nem o Quali fazem (origem, taxa ou idade), a FACTA entra em prazo menor: **96x com 72 anos, 84x com 73, 72x com 74, 60x com 75, 48x com 76**. De 77 em diante, como antes.
 - "Não foram encontradas tabelas para os dados informados" = o prazo não serve para a idade, não é recusa do cliente. A nuvem tenta o prazo de baixo uma vez; quem tem 71 anos vai em 108x e, sem tabela, em 96x.
 - A oferta sai com a simulação de verdade da FACTA, no prazo certo. `B1211 = 0` desliga; contador `b1211_prazo`.
+
+## Régua da troca de quem veio do Botmaker (chat principal; OK da Stefany 29/12/2026 11:53 — B1221)
+
+- O Botmaker está desligado. A régua de quem nasceu lá lia a conversa no Botmaker, recebia erro e adiava 10 minutos para sempre: as mensagens de Dia não saíam. Visto em 2 clientes na conferência das 11h de 29/12 (finais 2824 e 5615).
+- **Agora:** a régua passa para a conversa do cliente no Zap, aberta ou fechada, e manda pelo Zap (janela aberta) ou pelo WhatsApp Web. Sem conversa nenhuma no Zap, tenta 3 vezes (30 minutos) e segue só pelo WhatsApp Web.
+- **Troca nova:** nasce na conversa do Zap, mesmo fechada. O Botmaker só é lembrado quando não há conversa nenhuma no Zap.
+- Mensagem de Dia atrasada não se acumula: sai só a do dia. Com a B1217 no ar, quem ainda não recebeu o vídeo recebe primeiro o prazo com o vídeo, uma vez.
+- `B1221 = 0` desliga · contador `b1221_zap`.
