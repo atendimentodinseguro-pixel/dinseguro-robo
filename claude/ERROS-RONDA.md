@@ -1158,3 +1158,8 @@
   - **Vistas:** 5807 e 5808 (final 1533: recusou, encerrado, sem ação).
   - **ABERTA, com prazo:** 5806 (final 4664: falta o motivo do C6 para as 3 trocas recusadas na CIP). Três clientes têm retorno marcado para 30/12 às 14h por essas recusas: finais 4664, 2239 e 4893.
   - Próximo número livre: **B1277**; robô 18.14.
+
+- **29/12 18:45 — chat principal: B1266 VISTA COM CLIENTE e balanço do 1º dia da B1250.**
+  - **Voltas do código novo:** 17:08 (6 mensagens), 17:39 (1; as outras perdidas no limite do New Corban), 18:10 (2) e 18:41 (2). As 11 com valor e link iguais aos do New Corban, incluindo uma cesta do Quali com troca e aumento somados.
+  - **B1266:** em 11 clientes a conversa lida passou a ser a mais nova (`b1266_nova`) e 12 lembretes esperaram as 20 h da nossa última mensagem (`b1266_cedo`): são clientes que receberam toque ou oferta hoje, com a conversa já fechada; antes levavam o lembrete por cima. Barrados certo nas quatro voltas: 5 que recusaram ou pediram para cancelar, 1 já assinado no C6 e 1 com a assinatura na observação do banco. Ainda não vista: nota "não mandar link" em conversa fechada segurando o lembrete.
+  - **Prontas, esperando o OK da Stefany (pergunta das 17:52):** B1269 (o lembrete espera a pausa do New Corban) e B1257 (a conferência dos avisos também na conversa que já fechou). Cópias em `dinseguro-docs/preparado/`.
