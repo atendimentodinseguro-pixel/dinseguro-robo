@@ -1,0 +1,21 @@
+// Teste SEM ENVIO da B1246 (auditoria 29/12/2026): a contagem do TBM respeita a nota de margem usada, de quem quer que seja. Dados inventados.
+// uso: TZ=UTC node --no-warnings nuvem/teste_b1246.mjs (WORKER=outra cópia). Usa o mundo de mentira do teste_b1229, com o código real da nuvem.
+import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url'; import { spawnSync } from 'node:child_process';
+const AQUI = path.dirname(fileURLToPath(import.meta.url)), SRC = path.resolve(process.env.W8SRC || process.env.WORKER || path.join(AQUI, 'worker.js')), le = f => fs.readFileSync(path.join(AQUI, f), 'utf8');
+const corta = (t, m) => { const i = t.indexOf(m); if (i < 0) throw new Error('teste de base mudou: ' + m); return t.slice(0, i); }, troca = (t, a, b) => { if (!t.includes(a)) throw new Error('teste de base mudou: ' + a); return t.split(a).join(b); };
+const TT = "\nlet ok4 = 0, er4 = 0; const T4 = (n, c, i) => { if (c) ok4++; else { er4++; console.log('ERRO: ' + n + ' ' + (i === undefined ? '' : JSON.stringify(i).slice(0, 900))); } };\n";
+const roda = (nome, txt) => { const arq = path.join(AQUI, '.tmp_' + nome + '_' + process.pid + '.mjs'); fs.writeFileSync(arq, txt + "\nconsole.log('teste_" + nome + ": ' + ok4 + ' certos · ' + er4 + ' errados'); process.exit(er4 ? 1 : 0);\n"); try { const r = spawnSync(process.execPath, ['--no-warnings', arq], { env: { ...process.env, W8SRC: SRC, WORKER: SRC }, encoding: 'utf8', timeout: 180000 }); process.stdout.write(r.stdout || ''); if (r.status) console.log((r.stderr || '').slice(0, 1800)); process.exitCode = r.status === null ? 1 : r.status; } finally { fs.unlinkSync(arq); } };
+let a = corta(le('teste_b1229.mjs'), '/* 1 — datas */'); a = troca(a, 'export { evoUm,', 'export const SM46 = typeof semMg1246 !== "undefined" ? semMg1246 : null; export { evoUm,');
+roda('b1246', a + TT + String.raw`
+const HOJE = '2026-12-29T13:00:00-03:00', nt = (tx, dias = 1) => msg('comentario', RealDate.parse(HOJE) - dias * 864e5, tx), vai = async (ms, o = {}) => { const X = mundo(HOJE, [pp(20, o.p || {})], Object.assign({ conv: 1, aberta: false, ms }, o)); await X.roda(); X.n = X.wa().length + X.S.zap.length; return X; };
+let X = await vai([]); T4('sem nota: a contagem sai', X.n === 1, [X.wa(), X.r()]);
+const REAL = 'STEFANY: RESOLVIDO — os R$ 25.221,65 não averbam porque a margem está toda usada'; X = await vai([nt(REAL)]); T4('caso real: nota de que a margem está toda usada → não sai', X.n === 0 && /margem está usada/.test(X.r().m) && X.cnt('b1246_nota') === 1, [X.wa(), X.r()]);
+T4('perde a etiqueta da contagem', !X.kv('etq29_' + FN(20)));
+X = await vai([nt(REAL)], { env: { B1246: '0' } }); T4('desligada: sai como antes', X.n === 1, X.r());
+X = await vai([nt('⭐ Conferido na consulta: não tem mais margem. Não vai sair.')]); T4('nota solta da equipe: não sai', X.n === 0, X.r());
+X = await vai([nt('🧑‍💻 AGENTE NUVEM 10:00 — a margem dela já está comprometida com outro contrato.')]); T4('nota do agente com outras palavras: não sai', X.n === 0, X.r());
+X = await vai([nt(REAL, 44)]); T4('nota de 44 dias: não sai', X.n === 0, X.r()); X = await vai([nt(REAL, 46)]); T4('nota de 46 dias: sai', X.n === 1, X.r());
+X = await vai([msg('usuario', RealDate.parse(HOJE) - 9 * 864e5, 'acho que não tenho margem, a margem está toda usada')]); T4('fala do cliente não conta como nota', X.n === 1, X.r());
+const S = W.SM46; if (!S) T4('a versão tem a leitura da nota', false); else {
+for (const tx of ['a margem está toda usada', 'margem zerada', 'a margem dele zerou', 'não sobrou margem', 'o cliente não tem margem', 'está sem margem no benefício', 'margem já tomada por outro banco', 'margem negativa de R$ 12,00', 'margem insuficiente para a parcela', 'NÃO HÁ MARGEM']) T4('conta: ' + tx, S(tx) === true);
+for (const tx of ['margem NÃO confirmada por extrato', 'margem livre de R$ 45,00', 'se a margem estiver usada, avisar', 'Próximo: extrato sem margem → etiqueta 01 k', 'sem margem → seguir para o aumento', 'conferir a margem no extrato', 'a margem não está usada', 'quando a margem for liberada', 'pedir o extrato para ver a margem', 'a parcela cabe na margem', 'Próximo passo: ver se a margem está usada', 'caso a margem esteja zerada, parar', '']) T4('não conta: ' + (tx || 'vazio'), S(tx) === false); }`);

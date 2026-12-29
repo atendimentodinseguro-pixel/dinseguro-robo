@@ -391,3 +391,5 @@ Desligar: `B1116 = 0`.
 - **Seguram:** golpe, polícia ou ameaça, Procon, reclamação séria, sem margem e não mexer. Pedido de cancelamento não segura (28/12 08:14, regra da contagem dos 90 dias).
 - **Etiquetas, na hora:** *01 U TBM com data* · *01 V TBM sem data*, só para quem pode receber mensagem (golpe, polícia, Procon, sem margem e não mexer ficam sem etiqueta, porque ela alimenta o disparo). No contato do Zap: "TBM - dia do desbloqueio", "TBM - proposta feita em" e "TBM - valor aprovado". Saem quando ele desbloqueia, averba, cancela ou completa o prazo. Entram no disparo do prazo; nunca no de venda.
 - `B1229 = 0` desliga; contadores `b1229_semana`, `b1229_conta`, `b1229_dia`, `b1229_solta`, `b1229_prazo`, `b1229_etq`.
+
+- **Margem usada segura a contagem do TBM** [B1246] (29/12/2026): qualquer nota da equipe dos últimos 45 dias dizendo que a margem acabou ("a margem está toda usada", "não tem mais margem") tira o cliente da contagem e da etiqueta. Voltou a ter margem → a proposta é refeita e a contagem começa de novo.
