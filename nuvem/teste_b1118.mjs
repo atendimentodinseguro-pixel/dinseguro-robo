@@ -105,7 +105,7 @@ const velha = [m('usuario', BR(24, 9, 0), 'CPF'), m('bot', BR(24, 9, 2), OF)], T
 M = await vai({ t: T0, ms: velha, et: [], f2: null }); const fechaSemPedido = M.fechou(), poeSemPedido = (M.S.etq || []).includes(A01);
 T4('base do teste: conversa de 3 dias em Simulação fecha e ganha a 01 A (como sempre)', fechaSemPedido && poeSemPedido, [M.S.etq, M.reg('zel')]);
 M = await vai({ t: T0, ms: velha, et: [E08, E05], f2: semNovo }); T4('oferta sem empréstimo novo: fecha igual, mas SEM pôr a 01 A', M.fechou() && !(M.S.etq || []).includes(A01), [M.S.etq, M.reg('zel')]);
-M = await vai({ t: T0, ms: velha, et: [E08, E05], f2: semNovo, env: { B1118: '0' } }); T4('B1118 = 0: fecha e põe a 01 A, como era', M.fechou() && (M.S.etq || []).includes(A01), [M.S.etq, M.reg('zel')]);
+M = await vai({ t: T0, ms: velha, et: [E08, E05], f2: semNovo, env: { B1118: '0', B1204: '0' } }); T4('B1118 = 0: fecha e põe a 01 A, como era', M.fechou() && (M.S.etq || []).includes(A01), [M.S.etq, M.reg('zel')]);
 M = await vai({ t: T0, ms: velha, et: [E08], f2: comNovo }); T4('oferta com empréstimo novo: fecha e põe a 01 A', M.fechou() && (M.S.etq || []).includes(A01), [M.S.etq, M.reg('zel')]);
 M = await vai({ t: T0, ms: velha, et: [A01, E08], f2: comNovo }); T4('quem já tem a 01 A: não põe de novo', M.fechou() && !(M.S.etq || []).includes(A01), [M.S.etq, M.reg('zel')]);
 ` + "\nconsole.log('B18R ' + ok4 + ' ' + er4); process.exit(0);\n";
