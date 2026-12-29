@@ -380,3 +380,14 @@ Desligar: `B1116 = 0`.
 - **Nota do agente segura só no próprio dia.** Seguram sempre: golpe, cancelamento, conta errada, TBM, pendência com a Stefany, jurídico, falecimento, sem margem e retorno combinado para hoje ou para depois.
 - **C6 e FACTA sem movimento no banco há mais de 10 dias:** o banco costuma cancelar. O cliente não é cobrado e a nuvem escreve um PENDENTE ao engenheiro, para conferir no banco e refazer se precisar.
 - `B1227 = 0` desliga; contadores `b1227_conc`, `b1227_volta`, `b1227_lista`, `b1227_nota`, `b1227_parada`.
+
+## ⭐⭐⭐ A contagem de quem trocou o banco do benefício (TBM) [B1229] (Stefany 29/12/2026 12:44 e 12:53)
+- Palavras dela: "a galera que está com TBM, quem já falou o prazo, a gente vai contando para ele… o dia que a gente for fazer o disparo da galera de 90 dias, dispara o TBM junto. E quem não falar o prazo, toda semana a gente fala: já tem tantos dias que você fez a proposta, tenta hoje, tenta de novo e me fala… quem já informou o prazo, falta tantos dias para você conseguir fazer, mas se quiser tentar hoje, vamos tentando. Pode ser que tenha alguma mudança no INSS, é bom ir tentando, manter relacionamento". E às 12:53: "arrumar um jeito de evidenciar certinho, de taguear certinho, pra gente poder acompanhar tudo certo, na hora".
+- **O dia:** o que o cliente disser que ouviu no 135 vale mais. Sem ele, a "Data do bloqueio" que o C6 escreve, mais 60 dias. Nunca inventar data.
+- **O agente anota:** o cliente disse o dia → na nota, em linha própria, `PRAZO TBM: 25/01/2027`. A nuvem confirma na conversa. Mudou o dia → é só escrever de novo.
+- **Com o dia:** 1 mensagem por semana ("faltam 27 dias… se quiser, pode tentar hoje", com o vídeo); nos 7 últimos dias, 1 por dia útil, no mesmo fluxo dos 90 dias; no dia, "chegou o dia" com o vídeo, às 6h (fim de semana e feriado, 8h). Não desbloqueou → cobrança diária normal, até fazer.
+- **Sem o dia:** 1 por semana, contando desde a proposta ("hoje faz 14 dias que você fez a sua proposta… vamos tentar de novo hoje?"), com o vídeo e a pergunta para fazer no 135.
+- Quem falou com a gente há menos de 7 dias espera completar a semana; o disparo do Zap também conta como a mensagem da semana. Zap com a janela aberta, senão WhatsApp Web.
+- **Seguram:** golpe, polícia ou ameaça, Procon, reclamação séria, sem margem e não mexer. Pedido de cancelamento não segura (28/12 08:14, regra da contagem dos 90 dias).
+- **Etiquetas, na hora:** *01 U TBM com data* · *01 V TBM sem data*, só para quem pode receber mensagem (golpe, polícia, Procon, sem margem e não mexer ficam sem etiqueta, porque ela alimenta o disparo). No contato do Zap: "TBM - dia do desbloqueio", "TBM - proposta feita em" e "TBM - valor aprovado". Saem quando ele desbloqueia, averba, cancela ou completa o prazo. Entram no disparo do prazo; nunca no de venda.
+- `B1229 = 0` desliga; contadores `b1229_semana`, `b1229_conta`, `b1229_dia`, `b1229_solta`, `b1229_prazo`, `b1229_etq`.
