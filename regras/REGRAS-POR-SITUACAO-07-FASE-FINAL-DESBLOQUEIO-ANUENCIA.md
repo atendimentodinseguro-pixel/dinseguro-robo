@@ -205,6 +205,7 @@
 [B664] ⛔⛔ **MENSAGEM "NA FILA DO WHATSAPP WEB" NÃO É MENSAGEM ENTREGUE (Stefany 18/12 11:43).** Com a janela de 24 h fechada, a cobrança de desbloqueio/anuência/vídeo vai para a fila do WhatsApp Web do robô e só sai com a aba do WhatsApp Web aberta no Chrome do atendimento (as abas de tela do robô ficam no chat da nuvem). A nota da nuvem agora diz "colocada na FILA do WhatsApp Web… NÃO confirma a entrega". O agente não trata isso como cobrança feita. Aviso da Stefany parado mais de 20 min na fila com o computador ligado → a nuvem manda 1 aviso pelo modelo dizendo que o WhatsApp Web do robô parou e quantas mensagens de cliente esperam (no máximo 1 a cada 2 h; chave `WA_MORTO`).
 
 ## Radar do desbloqueio — B669 (Stefany 18/12 16:52)
+- ⭐⭐⭐ **A COBRANÇA É TODO DIA, NOS DOIS CASOS (Stefany 29/12/2026 08:36: "Quem precisa fazer anuência tem que cobrar diário. Quem precisa fazer o desbloqueio também… senão a gente perde aí o saldo da portabilidade").** Vale até o cliente fazer. Quem já fez não é cobrado (B1197). Benefício novo esperando a data e bloqueio por TBM não são desbloqueio do cliente: seguem a regra deles.
 - Assinou, banco aprovou e só falta o cliente desbloquear o benefício: a nuvem cobra **1 vez por dia por 10 dias** (antes eram 3), contados do dia em que a proposta entrou na fase.
   - Janela de 24 h fechada → mensagem do desbloqueio com o vídeo pela fila do WhatsApp Web (como já era).
   - Janela aberta e cliente calado há 3 h ou mais (sem mensagem dele e sem nossa) → a cobrança do dia vai pelo próprio Zap, com nota no atendimento.
