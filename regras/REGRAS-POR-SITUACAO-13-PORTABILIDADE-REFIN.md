@@ -198,6 +198,7 @@
 - **Quem compra:** o contrato segue a regra de compra do banco NOVO (ex.: contrato do NBC: C6 pela regra geral, Quali com 30 dias, FACTA não).
 - **Não refaz sozinha** (agente + pendência da Stefany com o motivo): a observação veio sem o código do banco; o pedido já tinha ido ao banco que comprou; já existe outra troca viva do contrato; o cliente desistiu; nenhum banco fez; ou voltou de novo pelo mesmo motivo. Cada contrato é refeito uma vez.
 - **New Corban atrasado:** o C6 reprova de manhã e o New Corban pode levar horas para mostrar. Nesse intervalo a régua não manda nada ao cliente. Quem viu o motivo no C6 pode pedir na hora pelo console: `ret1176_pede` = {"id": <NC>, "ced": <código do banco>, "ver": 1} confere; sem o "ver", refaz.
+- **Texto do link desde 29/12 15:05 (B1222, OK da Stefany 15:04):** não diz mais "da sua parte está tudo certo" (a primeira cliente leu isso e perguntou o que tinha que fazer). Diz qual banco comprou, com o nome que aparece no extrato entre parênteses, e "Agora falta só você assinar de novo, igual da outra vez: toca no link, aceita e tira a selfie". Agente: se o cliente perguntar, a resposta é a mesma, falta assinar o link novo.
 - `B1215 = 0` desliga. Contadores: b1215_refaz, b1215_usa, b1215_agente.
 
 ## Portabilidade recusada → refazer (B724, 21/12; para a retenção vale a B1176 acima)
