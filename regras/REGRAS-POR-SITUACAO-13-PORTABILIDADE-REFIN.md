@@ -458,3 +458,9 @@ Não contam: proposta cancelada por desistência, perna da portabilidade e recus
 - **O que o agente faz no chamado:** (1) confere no New Corban, pelo CPF, se já existe portabilidade daqueles contratos; (2) existe sem assinatura → manda o link dela; já assinada → nada a mandar; (3) não existe e o cliente ainda quer → `PEDIDO À NUVEM: TROCA` com os contratos do chamado; (4) desistiu na conversa → não pede.
 - **Se ninguém olhar (complemento, 28/12):** o chamado sai com a marca TROCA PROMETIDA, para não cair na trava da despedida (cliente cuja última fala foi "Certo" ou "Obrigada"). Dez minutos depois, sem nota nova do agente na conversa, a nuvem chama mais uma vez. Por isso, ao tratar o chamado, deixe sempre a sua nota.
 - `B1180 = 0` desliga. Contadores `b1180_presa` e `b1180_volta`.
+
+## Troca reprovada, com outra troca nossa no Quali, volta a ser refeita [B1193] (28/12/2026; OK da Stefany 28/12 23:02)
+
+- No Quali o pedido guarda só o número da portabilidade. O refinanciamento do mesmo par tem outro número e era lido como "outra troca em andamento": a nuvem recusava o `PEDIDO À NUVEM: TROCA` do contrato reprovado.
+- Agora o par de uma troca que a nuvem conhece não segura o pedido. Troca viva que a nuvem não conhece continua segurando: confira no New Corban antes de refazer.
+- `B1193 = 0` desliga. Contador `b1193_par`.

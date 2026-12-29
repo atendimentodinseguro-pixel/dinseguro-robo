@@ -1,0 +1,6 @@
+[
+ [
+  "const ov = L.find(x => [3, 9, 10].includes(+(((x.proposal || {}).product || {}).id)) && !morreu(x) && !ns.includes(num(x)) && !no.has(num(x)));",
+  "/* B1193 (plantão 28/12 22h, falha 5311, final 2549): no Quali o pedido guarda só o nº da portabilidade; o refin da mesma troca (outro nº, mesmo external_number no New Corban) era lido como 'outra troca em andamento' e a troca reprovada não era refeita. Agora o par de uma troca que a nuvem conhece não segura. Sem external_number = como antes. B1193 = 0 desliga; contador b1193_par */ const ext1193 = x => String((x.bank_reference || {}).external_number || ''), par1193 = new Set(String(env.B1193 || '1') === '0' ? [] : L.filter(x => no.has(num(x))).map(ext1193).filter(Boolean)), viv1193 = L.filter(x => [3, 9, 10].includes(+(((x.proposal || {}).product || {}).id)) && !morreu(x) && !ns.includes(num(x)) && !no.has(num(x))), ov = viv1193.find(x => !par1193.has(ext1193(x))); if (!ov && viv1193.length) { try { await cntMais(env, 'b1193_par'); } catch (e) {} }"
+ ]
+]
