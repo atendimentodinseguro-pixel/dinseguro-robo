@@ -1,6 +1,8 @@
-# PASSAGEM DE ATENDIMENTO — CONTA 2 → CONTA 1 (28/12/2026, 14:45)
+# PASSAGEM DE ATENDIMENTO — CONTA 1 → CONTA 2 (30/12/2026, 13:45)
 
-> ⭐ **TROCA 28/12/2026 14:45 — CONTA 2 → CONTA 1 (Claude 1), passagem semanal (Stefany 28/12 14:30).** Comece por `regras/PASSAGEM-SEMANAL-28-12.md`: primeiros passos (AG_CONTA = 1 com o OK da Stefany; texto da tarefa das bases da conta 1; tarefas agendadas), o que entrou de 26/12 a 28/12 (B983–B1168, robô 18.00–18.05), pendências (próximo livre B1169, robô 18.06) e as passagens de cada chat. Este arquivo continua sendo o diário detalhado: as entradas de 26/12 10:10 a 28/12 14:30 estão logo abaixo. Os clientes em aberto, com nome e CPF, ficam no repositório fechado dinseguro-docs.
+> ⭐ **TROCA 30/12/2026 13:45 — CONTA 1 → CONTA 2 (Claude 2).** A Stefany pediu às 13:31, no chat das passagens da conta 2, para continuar por lá ("tudo que rolou na semana no outro claude, passar para a gente poder continuar desse chat aqui"). **A conta 1 não escreveu passagem:** os chats dela pararam de registrar às 10:50 de 30/12. O que entrou de 28/12 14:45 a 30/12 13:30 (B1170–B1350, robô 18.06–18.16, cerca de 355 commits) está no git log e no `claude/ERROS-RONDA.md`, que desde 28/12 é o diário de todos os chats, não só do engenheiro. Estado conferido na troca e pendências: registro de 30/12 13:45, logo abaixo. Os clientes, com nome e CPF, ficam no repositório fechado dinseguro-docs.
+
+> (anterior) ⭐ **TROCA 28/12/2026 14:45 — CONTA 2 → CONTA 1 (Claude 1), passagem semanal (Stefany 28/12 14:30).** Comece por `regras/PASSAGEM-SEMANAL-28-12.md`: primeiros passos (AG_CONTA = 1 com o OK da Stefany; texto da tarefa das bases da conta 1; tarefas agendadas), o que entrou de 26/12 a 28/12 (B983–B1168, robô 18.00–18.05), pendências (próximo livre B1169, robô 18.06) e as passagens de cada chat. Este arquivo continua sendo o diário detalhado: as entradas de 26/12 10:10 a 28/12 14:30 estão logo abaixo. Os clientes em aberto, com nome e CPF, ficam no repositório fechado dinseguro-docs.
 
 > (anterior) ⭐ **TROCA 26/12/2026 ~10:10 — CONTA 1 → CONTA 2 (Claude 2).** O plantão da conta 1 parou por limite de uso (09:53, USAGE_LIMIT_REACHED); o agente e as outras tarefas da conta 1 seguiam rodando às 10:20. Comece por `regras/PASSAGEM-SEMANAL-26-12.md`: primeiros passos (AG_CONTA = 2 com o OK da Stefany; tarefas agendadas da conta 1), o que entrou de 21/12 a 26/12, pendências (próximo livre B983) e onde olhar. Este arquivo continua sendo o diário detalhado. A troca anterior (conta 2 → conta 1, 21/12) está em `regras/PASSAGEM-SEMANAL-21-12.md`. Os clientes em aberto, com nome e CPF, vão no texto que a Stefany cola no chat novo.
 
@@ -14,6 +16,21 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 
 
+
+
+## 30/12 13:45 — chat das passagens (conta 2): ASSUMIU DE VOLTA (Stefany 13:31) · ROBÔ SEM SINAL DESDE 13:22 · `AG_CONTA` segue 1 · a conta 1 não deixou passagem
+
+- **Pedido dela (13:31, neste chat):** "tudo que rolou na semana no outro claude, passar para a gente poder continuar desse chat aqui […] o Chrome já está conectado". Lido: este arquivo (25 registros desde 28/12 14:50), o `claude/ERROS-RONDA.md` (registros de 30/12 e o fim) e os assuntos dos commits desde 28/12 14:45.
+- **Estado lido às 13:35–13:39, só leitura** (aba própria na Cloudflare, API de configurações e D1):
+  - **Robô do Chrome sem sinal desde 13:22:11** (`batida_viva`). Às 13:22 todas as abas tinham pulso (Zap e Multicorban na 18.16, Daycoval na 18.13). O Chrome do atendimento (029ef019) ligou-se à conta 2 às 13:27. Às 13:38 seguia sem batida. **Este chat NÃO abriu aba do robô:** as abas eram do chat da auditoria da conta 1; perguntado à Stefany às 13:39 se este chat reabre.
+  - **`AG_CONTA` = 1.** 56 ligações (34 variáveis, 19 segredos, D1, fila e KV). Tabela `agp` de hoje: nenhuma chamada do agente das 10:54 às 13:14; as de 13:14 a 13:30 só começaram às 13:34–13:35. Passar para 2 é implantação: espera o OK dela.
+  - Falhas: 152 em 3 h e 504 em 24 h. `b1277_fase` = 2. Lista da Stefany (`pst`): 468 linhas.
+- **1ª linha deste arquivo trocada para `CONTA 1 → CONTA 2`:** o relatório da Régua da portabilidade de 31/12 às 5h39 sai pela conta 2.
+- **Consertos prontos que NÃO estão em nenhum repositório** (só nas sessões da auditoria da conta 1; se a conta 1 não voltar, precisam ser refeitos): B1311, B1316, B1294f, B1267, B1320, B1321 e o robô 18.17. **Guardados e à espera do OK dela:** B1328 (vídeo como vídeo pelo número web) e B1252 em `tools/deploy/reserva/`, B1347 do engenheiro, B1258 e B1292 em `dinseguro-docs/preparado/`.
+- **Com prazo:** regra do feriado no dia 91 (item 6 do registro de 30/12 07:40): o final 3017 completa em 01/01 e recebeu a data de 04/01; precisa estar certo antes das 6h de 01/01. Final 5967 completa em 31/12 (não depende mais da tela, `b1277_fase` 2).
+- **Com a Stefany, pelo registro do engenheiro das 13:27:** final 7259 (conta que o cliente não reconhece nas duas propostas do C6) · disparo para quem não devia (falhas 6089, 6093, 6094 e 6112) · resposta automática do WhatsApp Business (6090).
+- **Próximo número livre: B1351** (conferir no fim do `claude/ERROS-RONDA.md`). Robô no ar: 18.16; a 18.17 é reserva da auditoria da conta 1, então a próxima livre é a **18.18**.
+- Nada publicado, nada gravado no D1, nenhuma mensagem a cliente por este chat.
 
 ## 30/12 13:40 — chat da auditoria (conta 2): ASSUMIDO DE VOLTA (Stefany 30/12 13:30) · auditoria e chat principal: é da conta 2 · nada publicado, nada mandado a cliente
 
