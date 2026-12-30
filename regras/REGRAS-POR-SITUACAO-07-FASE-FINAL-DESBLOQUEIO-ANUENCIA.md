@@ -418,8 +418,17 @@ Ela perguntou se a contagem tinha "algum furo ainda" para o cliente que completa
 
 - **30/12:** a mensagem da véspera ("amanhã, 31/12, é o dia"). **31/12 às 6h:** "Chegou o dia" com o vídeo. As duas dizem que o dinheiro pode cair no mesmo dia ou na segunda-feira, 04/01.
 - Não prometer ao cliente que o dinheiro cai em 31/12.
-- Quem completa em 01, 02 ou 03/01 continua em 04/01. Em 31/12 não sai mensagem da contagem para quem completa depois.
+- ~~Quem completa em 01, 02 ou 03/01 continua em 04/01.~~ (trocada em 30/12/2026 07:33: ver a regra do dia 91, abaixo) Em 31/12 não sai mensagem da contagem para quem completa depois.
 - Troca a linha "31/12 não conta como dia de banco" da contagem só para a data de quem completa nesse dia. Desligar: `B1286 = 0`.
+
+## O dia do desbloqueio é o dia 91, mesmo em feriado ou fim de semana (Stefany 30/12/2026 07:27 e 07:33)
+
+Palavras dela: "no dia 91 ele recebe a mensagem às 6h da manhã" · "Mesmo no feriado quem completa o prazo de 91 dia pode fazer desbloqueio".
+
+- **"Chegou o dia" com o vídeo: DDB + 91 dias corridos, às 6h, sem empurrar para o dia útil.** A frase dela cita feriado; sábado e domingo seguem a mesma lógica (o desbloqueio é no Meu INSS, não no banco).
+- **O dinheiro é outra data:** só cai em dia de banco. Se o dia 91 não é dia de banco, a mensagem diz que ele já pode desbloquear hoje e que o dinheiro cai a partir do próximo dia de banco, com a data. Não prometer o dinheiro para o feriado.
+- **Vale no lugar de:** "quem completa em 01, 02 ou 03/01 continua em 04/01" (B1286) e "sábado, domingo ou feriado passa para o próximo dia útil" (B196, B1116) para o dia do DESBLOQUEIO. A data do DINHEIRO continua como era.
+- **⚠ A nuvem ainda NÃO faz isso:** `d91Data` empurra para o dia útil. Pedido no topo do `PASSAGEM-ATUAL.md`, 30/12.
 
 ## Quem pediu cancelamento recebe a contagem dos 90 dias também pelo WhatsApp Web [B1291]
 
