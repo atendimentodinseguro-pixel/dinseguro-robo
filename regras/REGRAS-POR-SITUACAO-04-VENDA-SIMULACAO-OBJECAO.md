@@ -203,7 +203,7 @@ Sem prometer dia. ⛔ Não falar o prazo (janeiro/fevereiro) na oferta nem no li
 [B1090] ⭐⭐ **AUMENTO: QUAL BANCO FAZ (vale sobre a B508; Stefany 14/12 10:52 para a B520 e 27/12 18:37 "Sim" para os 72 anos):**
 - **72 ou 73 anos (aposentado por idade ou por tempo, pensão) → FACTA**, tabela Smart, no maior prazo que ela dá pela idade: 96x com 72 anos, 84x com 73. O Quali só faz 108x e recusa pela idade.
 - Invalidez com 60 anos ou mais → FACTA. Pensão abaixo de 45 anos → FACTA.
-- O resto, até 71 anos → Qualibank, 108x.
+- O resto, até 71 anos → Qualibank, 108x. O Quali recusou pela idade ("deve terminar antes de completar 81 anos", quem está perto dos 72) → FACTA: `PEDIDO À NUVEM: OFERTA AUMENTO` (B1359, mesmo "Sim" de 27/12).
 - 74 anos ou mais, invalidez abaixo de 60 e LOAS → não faz aumento.
 - **O cliente de 72 ou 73 anos aceitou uma oferta antiga do Quali (108x):** o valor muda um pouco. O agente avisa em 1 linha que vai conferir o valor certo e escreve `PEDIDO À NUVEM: OFERTA AUMENTO`. A nuvem simula na FACTA, manda a oferta e, com o SIM, digita. Não é pendência da Stefany.
 - A FACTA recusou → não existe outro banco: avisar com honestidade e seguir com o resto da oferta.
