@@ -1750,3 +1750,5 @@
   - **ABERTA, não examinada até o fim: 6255** (final 0608): o agente mandou o link às 18:47, cliente atendido. O link estava pronto desde 11:16. Pistas: a nota das 11:09 dizia "⛔ não mandar link" e a das 11:11 liberava ("Se o C6 gerar o link, pode mandar"), frase que talvez a B1276 não leia; o retorno das 14h não foi dado e às 18:49 não havia retorno marcado; o toque das 17:03 saiu para quem já tinha aceitado (olhar a B988).
   - **Continuam abertas, não reabri:** 6240 e 6241 (final 5422, motivo só na tela) e as da 6228 para trás.
   - **Próximo número livre: B1384**; robô 18.18.
+
+- **30/12 — RESERVA do engenheiro da nuvem (sessão das 18:50): B1384** (falha 6255, final 0608: a nota dizia "Se o C6 gerar o link, pode mandar" e "não digitar outra troca", e a B950 segurou o link; mexo só na `lib1342`). **Próximo número livre: B1385**; robô 18.18.
