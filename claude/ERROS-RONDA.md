@@ -1797,3 +1797,4 @@
   - **Continuam abertas, não reabri:** as da 6270 para trás.
   - **Para publicar com o main andando:** juntar tendo o main como primeiro pai (`git checkout --detach origin/main` e `git merge --no-ff <ramo>`), senão a Action não vê o arquivo novo de `publicar/`.
   - **Próximo número livre: B1391**; robô 18.20.
+- **30/12 20:25 — chat de relatórios (conta 2): B1365 NO AR** (OK da Stefany às 20:14, "Sim"). "Não mandar" escrito na nota segura a cobrança diária mesmo com a conversa fechada e quando quem escreveu foi um chat. 4 trechos, "ar igual ao enviado: true", configurações iguais. `teste_b1365` 33·0; bateria de 668 arquivos com as mesmas 14 falhas antes e depois. `B1365 = 0` desliga. **Ainda não visto com cliente de verdade:** conferir os contadores `b1365_chat` e `b1365_fechada` depois da cobrança de 31/12. Regra na situação 09.

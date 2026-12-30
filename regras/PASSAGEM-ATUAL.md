@@ -22,6 +22,10 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 
 
+## 30/12 20:25 — chat de relatórios (conta 2): B1365 NO AR, com o OK da Stefany das 20:14
+
+- **30/12 20:25 — chat de relatórios (conta 2): B1365 NO AR** (OK da Stefany às 20:14, "Sim"). "Não mandar" escrito na nota segura a cobrança diária mesmo com a conversa fechada e quando quem escreveu foi um chat. 4 trechos, "ar igual ao enviado: true", configurações iguais. `teste_b1365` 33·0; bateria de 668 arquivos com as mesmas 14 falhas antes e depois. `B1365 = 0` desliga. **Ainda não visto com cliente de verdade:** conferir os contadores `b1365_chat` e `b1365_fechada` depois da cobrança de 31/12. Regra na situação 09.
+
 ## 30/12 17:59 — chat da auditoria (conta 2): B1378 (17:57) e B1373 (17:58) NO AR, com o OK da Stefany das 17:42
 
 - **Caso final 1271 (Stefany 17:33, "erro feio"):** C6 paga hoje 08:51 na aposentadoria; às 17:32 a nuvem ofereceu a mesma margem de novo e leu "Certo" como aceite. Parei o pedido às 17:34 no D1 (`f2` dela de `chrome` para `fim`), antes de sair proposta. A cliente quis deixar a pensão para 05/01 às 9h (retorno marcado).
