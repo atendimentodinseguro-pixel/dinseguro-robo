@@ -416,7 +416,7 @@ Fala dela: "o entrante completou o prazo um dia, apareceu margem excedida, não 
 
 Ela perguntou se a contagem tinha "algum furo ainda" para o cliente que completa os 90 dias em 31/12 e aprovou ("Claro, normal") chamar já em 31/12 às 6h. O INSS deixa desbloquear nesse dia; só o banco é que pode pagar no dia de banco seguinte.
 
-- **30/12:** a mensagem da véspera ("amanhã, 31/12, é o dia"). **31/12 às 6h:** "Chegou o dia" com o vídeo. As duas dizem que o dinheiro pode cair no mesmo dia ou na segunda-feira, 04/01.
+- **30/12:** a mensagem da véspera ("amanhã, 31/12, é o dia"). **31/12 às 6h:** "Chegou o dia" com o vídeo. ~~As duas dizem que o dinheiro pode cair no mesmo dia ou na segunda-feira, 04/01.~~ (trocada em 30/12/2026 15:01: não dizer quando o dinheiro cai)
 - Não prometer ao cliente que o dinheiro cai em 31/12.
 - ~~Quem completa em 01, 02 ou 03/01 continua em 04/01.~~ (trocada em 30/12/2026 07:33: ver a regra do dia 91, abaixo) Em 31/12 não sai mensagem da contagem para quem completa depois.
 - Troca a linha "31/12 não conta como dia de banco" da contagem só para a data de quem completa nesse dia. Desligar: `B1286 = 0`.
@@ -426,10 +426,10 @@ Ela perguntou se a contagem tinha "algum furo ainda" para o cliente que completa
 Palavras dela: "no dia 91 ele recebe a mensagem às 6h da manhã" · "Mesmo no feriado quem completa o prazo de 91 dia pode fazer desbloqueio".
 
 - **"Chegou o dia" com o vídeo: DDB + 91 dias corridos, às 6h, sem empurrar para o dia útil.** A frase dela cita feriado; sábado e domingo seguem a mesma lógica (o desbloqueio é no Meu INSS, não no banco).
-- **O dinheiro é outra data:** só cai em dia de banco. Se o dia 91 não é dia de banco, a mensagem diz que ele já pode desbloquear hoje e que o dinheiro cai a partir do próximo dia de banco, com a data. Não prometer o dinheiro para o feriado.
-- **Vale no lugar de:** "quem completa em 01, 02 ou 03/01 continua em 04/01" (B1286) e "sábado, domingo ou feriado passa para o próximo dia útil" (B196, B1116) para o dia do DESBLOQUEIO. A data do DINHEIRO continua como era.
-- **O texto do "chegou o dia" é o modelo padrão, também quando alguém manda à mão (Stefany 30/12/2026 07:40: "Pode voltar o modelo padrão para os próximos").** Em 30/12 uma mensagem saiu à mão sem o "já pode cair na sua conta hoje"; foi só aquela. Dia 91 sem banco (feriado, sábado, domingo): usar a linha da data do dinheiro já aprovada para 31/12 (B1286).
-- **⚠ A nuvem ainda NÃO faz isso:** `d91Data` empurra para o dia útil. Pedido no topo do `PASSAGEM-ATUAL.md`, 30/12.
+- ⛔ **Não dizer quando o dinheiro cai (Stefany 30/12/2026 15:01):** "Não fale que o dinheiro vai cair só na segunda-feira, que em alguns casos ele cai antes. Então não dá para afirmar isso. Nem que sim, nem que antes, nem que depois." Em feriado, sábado, domingo e 31/12, a mensagem diz que o empréstimo já pode ser liberado e pede o desbloqueio, sem data do dinheiro. O agente faz igual: já pediu a liberação ao banco e avisa assim que cair.
+- **Vale no lugar de:** "quem completa em 01, 02 ou 03/01 continua em 04/01" (B1286), "sábado, domingo ou feriado passa para o próximo dia útil" (B196, B1116) e a linha "o dinheiro pode cair no mesmo dia ou na segunda-feira, 04/01" (B1286).
+- **O texto do "chegou o dia" é o modelo padrão, também quando alguém manda à mão (Stefany 30/12/2026 07:40: "Pode voltar o modelo padrão para os próximos").** Em dia sem banco, o mesmo modelo sem o "pode cair na sua conta hoje".
+- **Na nuvem: B1353** (`tools/deploy/reserva/b1353/`). Pronta em 30/12 às 15h10; só vale depois de publicada (ver o fim do `claude/ERROS-RONDA.md`). Desligar: `B1353 = 0`.
 
 ## Quem pediu cancelamento recebe a contagem dos 90 dias também pelo WhatsApp Web [B1291]
 
