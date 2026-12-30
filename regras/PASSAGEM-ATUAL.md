@@ -22,6 +22,15 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 
 
+## 30/12 17:22 — chat da auditoria (conta 2): CCB do Quali baixada e enviada (finais 1864 e 0614) · pedido da Stefany: falar com o agente pelo WhatsApp dela (B1373, reservada)
+
+- **CCB, com o OK dela das 17:04.** Final 1864: 6 PDFs (3 trocas). Final 0614: 2 PDFs. Os 8 abertos e conferidos (nome, CPF e número); 19 folhas cada, a linha da assinatura é na folha 15. Enviados às 17:20 e 17:21, com o passo a passo e o pedido de NÃO imprimir ainda. **Falta a Stefany dizer se o banco quer as 19 folhas ou só a 15**; retorno às duas em 31/12 às 9h. Engenheiro: os pedidos de CCB desses dois estão atendidos.
+- **Onde fica no Quali (visto na tela):** proposta → Visualizar → Formalização → Visualizar CCB (abre o PDF). A volta do contrato assinado: Evidências → Adicionar Evidência, tipos "CCB assinada" e "Selfie com CCB". Só li a lista de tipos, nada foi salvo. Ainda não visto com cliente até o fim.
+- **Para o robô (qualiDoc):** pesquisando o número da portabilidade, a 1ª linha às vezes é o refin (visto com final 2648/2649).
+- **Pedido dela (17:20):** escrever ao agente em frase livre no WhatsApp onde chega a lista (Atendimentos 8, 11 e 12). Hoje a `resp936` só entende ok + número, volta e lista; o resto é ignorado calado. **B1373 reservada para isso, sem código ainda, espera o OK dela.**
+- **Final 3120:** recado dela gravado na conversa: quando a FACTA final 1515 sair do master, o agente avisa o cliente; retorno às 18h30.
+- **Conferência das 17:15:** final 0854, proposta nova do C6 assinada, falta a anuência, combinado 04/01 às 8h (último dia) · final 6948, sem resposta ao pedido do extrato · B1328 com 2 vídeos hoje · B1367 e B1320 sem contador ainda · robô batendo.
+
 ## 30/12 16:57 — chat principal (conta 2): B1363 NO AR 16:54 (o saldo que a câmara devolveu no C6 entra sozinho na conta e na oferta da troca; OK da Stefany 16:37) · causa dos "sem aviso" da conferência das 16h
 
 **B1363 no ar.** Regra da Stefany de 14:59 e 15:33: na troca, na digitação e na redigitação, vale 1º o saldo que voltou, 2º o extrato do cliente, 3º o sistema. A nuvem agora lê no New Corban o que o C6 escreve quando o saldo volta (saldo, parcelas a vencer, parcela) e usa em `portSimula` e `portPrevia` por 30 dias. Detalhe, testes e o que foi visto no ar: `claude/ERROS-RONDA.md`, entradas de 30/12 16:25 e 16:54; regra: `regras/REGRAS-POR-SITUACAO-13-PORTABILIDADE-REFIN.md`, seção "ORDEM DOS DADOS NA TROCA". Chave `B1363 = 0`.

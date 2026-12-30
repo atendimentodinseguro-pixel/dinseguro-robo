@@ -29,6 +29,7 @@ Fonte: PDF "Quali – Resumo Operacional" (documento interno para parceiros, v. 
 - CPF tem de estar REGULAR na Receita Federal.
 - Margem negativa: opera, desde que o negativo saia da parcela e a operação cubra o troco.
 - Cliente com 60 anos ou mais dos estados **PB, AP, TO e RR**: além da formalização digital, CCB assinada + selfie segurando a CCB assinada.
+  - Na tela do Quali (visto em 30/12/2026): baixar em Visualizar → Formalização → Visualizar CCB (19 folhas; a assinatura é na folha 15). Devolver em Evidências → Adicionar Evidência, tipos "CCB assinada" e "Selfie com CCB". Ainda não usado com cliente até o fim; falta saber se o banco quer as 19 folhas ou só a 15.
 - Documentos: RG (até 10 anos), CNH (até 10 anos, pode estar vencida), passaporte novo com nome dos pais e válido, RNE válido. Documento antigo e legível vai para a mesa.
 
 ## 4. Espécies atendidas

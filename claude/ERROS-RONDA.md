@@ -1693,3 +1693,5 @@
 
 - **30/12 17:22 — chat principal (conta 2): B1370 PRONTA NA RESERVA (espera o OK da Stefany) · varredura da B1363 completa.** B1370: 1 trecho na `anu1217`; `teste_b1370` 12 · 0, `teste_b1217` 37 · 0, bateria de 651 com os mesmos 17 de sempre; nos dados do ar, de 23 réguas vivas fora do C6 só as 2 do final 6304 mudam. Arquivos em `tools/deploy/reserva/b1370/`. **B1363 às 17:14:** 16 portabilidades do C6 lidas, 12 com o saldo guardado, 4 sem as linhas do retorno no New Corban (uma é a proposta final 2285); nenhum erro; `b1363_usa` ainda em zero.
 - **30/12 16:44 — REGRA DA STEFANY: saldo que voltou e não enquadrou se explica ao cliente com clareza** (situação 13, seção "EXPLICAR AO CLIENTE").
+
+- **30/12 17:22 — chat da auditoria (conta 2): B1373 RESERVADA** (a Stefany escreve em frase livre no WhatsApp da lista e a nuvem leva o recado ao agente; hoje a `resp936` ignora calada o que não é ok, volta ou lista). Sem código ainda; espera o OK dela. CCB do Quali dos finais 1864 e 0614 já enviadas: pedidos atendidos. **Próximo número livre: B1374**; robô 18.18.
