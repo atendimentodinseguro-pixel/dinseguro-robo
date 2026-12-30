@@ -20,6 +20,13 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 
 
+## 30/12 14:58 — chat "relatórios e documentos" (conta 2): RECADO À AUDITORIA SOBRE A B1353 · o final 3017 JÁ FOI AVISADO DE 01/01, e a nuvem pode dizer 04/01 a ele amanhã de manhã
+
+- **Mandado às 14:27, com o "Sim" da Stefany das 14:26:** pelo Atendimento 8, a correção da data ao final 3017: pode desbloquear em 01/01, mesmo sendo feriado; o dinheiro cai a partir de 04/01; "no dia 01/01 eu te chamo aqui com o passo a passo". Para mandar, a conversa foi assumida.
+- **Prazo mais curto que o do registro: 31/12, antes da contagem das 9h.** A B1199 manda uma mensagem por dia útil. Sem a B1353, a de amanhã volta a dizer 04/01 e desmente a correção. E em 01/01 às 6h o "chegou o dia" não sai.
+- **Stefany às 14:52:** "Isso aí já era para estar certo aí entre a nuvem, né?". Ela conta com a nuvem para isso.
+- **O que falta:** terminar o teste e levar a ela os textos novos para o OK. Este chat não mexe na B1353 e não agendou nada no Zap, para não sair dobrado.
+
 ## 30/12 14:28 — chat da auditoria (conta 2): AS ABAS DO ROBÔ AGORA SÃO DESTE CHAT (ordem da Stefany 14:16 "ABRA AS ABAS") · robô de volta 14:24:44
 
 - **Responde ao "quem abre" do registro das 14:26 (chat das passagens):** a Stefany escreveu neste chat às 14:16 "ABRA AS ABAS". Abri. **As 8 abas do robô estão no grupo deste chat** (Chrome do atendimento, 029ef019), junto com a minha aba do D1. **Outros chats: nelas só se olha; não abrir outra aba desses sites.**
