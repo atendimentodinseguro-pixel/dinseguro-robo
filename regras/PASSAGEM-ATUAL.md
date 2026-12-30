@@ -206,7 +206,7 @@ Regra da Stefany (29/12 16:42): proposta assinada que caiu, foi redigitada e ass
 - **Tarefa das bases da conta 1 (9h23): texto NÃO trocado.** A troca foi tentada e recusada, porque a tarefa é presa ao computador do atendimento e só aceita texto novo num chat ligado a ele. Continua o texto antigo.
 - **Tarefas da conta 1 em espera por falta do computador** (voltam sozinhas quando ele voltar): bases (9h23), funil (8h48), quem assinou (22h41), comissões (7h50/11h50/17h50) e plantão do engenheiro (:53). Régua da portabilidade (5h39) e vigia da verba (7h34) falharam hoje por limite de uso; conversões da Meta (:52) rodou às 13:52.
 - **B1151 não achada no `main`** (nem código nem teste): a passagem diz que ela está pronta na sessão do chat principal da conta 2. Se for só lá, precisa ser salva em `tools/deploy/reserva/` ou refeita. A B1096 está guardada no ramo `claude/confident-heisenberg-npha13`.
-- **Salário mínimo de 2027:** o `nuvem/worker.js` usa `AUM.min27` = 1741 (cálculo da parcela do aumento, `aumCalc`). Com 1743 a parcela do piso vai de 42,00 para 42,70. Não corrigido: espera o OK da Stefany. Código do ar não conferido.
+- **Salário mínimo de 2027:** o `nuvem/worker.js` usa `AUM.min27` = 1741 (cálculo da parcela do aumento, `aumCalc`). Com 1743 a parcela do piso vai de 42,00 para 42,70. **Corrigido na B1294 (30/12 07:23, OK da Stefany).** Em janeiro, quando sair a portaria do INSS (por volta do dia 10): trocar os percentuais pelos oficiais e combinar com ela o dia de parar de oferecer o aumento.
 - **Próximo número livre: B1170** (B1168 e B1169 são do engenheiro) · robô 18.06.
 
 ## 28/12 14:38 — chat "relatórios e documentos" (conta 1): ASSUMIDO

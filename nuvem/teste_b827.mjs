@@ -58,7 +58,7 @@ const anda = min => { AGORA += min * MIN; };
   T('2 contador e registro', M.cnt('b827_pediu') === 1 && /B827: sem margem, aumento depende da base de cálculo → pedi o extrato/.test(M.reg()), M.reg().slice(0, 300));
   // o extrato chega 20 min depois, com a base inteira → o B825 agenda e a oferta padrão sai pelo relógio
   anda(20); const e = await W.ext825(M.env, REF, EXT()); const A = M.aum();
-  T('2 extrato chegou: o aumento entra na agenda (Qualibank, parcela R$ 42,00), origem "sem"', e.aum === 'agenda' && A && A.banco === 'QUALIBANK' && Math.abs(A.parc - 42) < 0.01 && A.origem === 'sem', [e, A && A.banco, A && A.parc, A && A.origem]);
+  T('2 extrato chegou: o aumento entra na agenda (Qualibank, parcela R$ 42,70), origem "sem"', e.aum === 'agenda' && A && A.banco === 'QUALIBANK' && Math.abs(A.parc - 42.7) < 0.01 && A.origem === 'sem', [e, A && A.banco, A && A.parc, A && A.origem]);
   anda(1); await W.aumRelogio(M.env);
   T('2 relógio: oferta padrão do aumento com o valor do banco', M.S.envios.length === 2 && /aumento do salário do INSS/.test(M.S.envios[1].texto) && /R\$ 1\.838,21/.test(M.S.envios[1].texto) && /R\$ 42,00/.test(M.S.envios[1].texto) && /\*SIM\*/.test(M.S.envios[1].texto), M.S.envios[1]);
   T('2 aumento em "oferta", esperando o SIM', M.aum()._st === 'oferta'); }

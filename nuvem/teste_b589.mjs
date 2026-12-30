@@ -12,10 +12,10 @@ function mundo(o) { const db = new DatabaseSync(':memory:'); db.exec('CREATE TAB
   return { env, db }; }
 // cálculo
 { const r = W.aumCalc({ valorBeneficio: 1621, idade: 46, especie: '21' }); T('I01 renda no mínimo sem extrato → R$ 42,00 (como antes)', r.ok && Math.abs(r.parc - 42) < 0.01, r); }
-{ const r = W.aumCalc({ valorBeneficio: 1621, base: 578.29, idade: 46, especie: '21' }); T('I02 cota de pensão (base 578,29) → parcela ~R$ 14,98 abaixo do mínimo → não faz', !r.ok && /abaixo da parcela mínima/.test(r.m) && Math.abs(r.parc - 14.98) < 0.05, r); }
+{ const r = W.aumCalc({ valorBeneficio: 1621, base: 578.29, idade: 46, especie: '21' }); T('I02 cota de pensão (base 578,29) → parcela ~R$ 15,23 abaixo do mínimo → não faz', !r.ok && /abaixo da parcela mínima/.test(r.m) && Math.abs(r.parc - 15.23) < 0.05, r); }
 { const r = W.aumCalc({ valorBeneficio: 1621, base: 1211.06, idade: 60, especie: '41', env: {} }); T('I03 cota maior (base 1.211,06) → parcela ~R$ 31 e faz', r.ok && r.parc > 30 && r.parc < 32, r); }
 { const r = W.aumCalc({ valorBeneficio: 2021.57, base: 1211.06, idade: 60, especie: '41' }); T('I04 benefício acima do mínimo com base menor → continua pelo benefício (B524)', r.ok && r.parc < 40 && r.parc > 30, r); }
-{ const r = W.aumCalc({ valorBeneficio: 1621, base: 578.29, idade: 46, especie: '21', env: { AUM_COTA: '0' } }); T('I05 AUM_COTA = 0 → como antes (R$ 42)', r.ok && Math.abs(r.parc - 42) < 0.01, r); }
+{ const r = W.aumCalc({ valorBeneficio: 1621, base: 578.29, idade: 46, especie: '21', env: { AUM_COTA: '0' } }); T('I05 AUM_COTA = 0 → como antes (R$ 42,70 desde a B1294)', r.ok && Math.abs(r.parc - 42.7) < 0.01, r); }
 // revisão pelo extrato
 const A0 = () => ({ fone: '5511900000077', st: 'aguarda', banco: 'QUALIBANK', cpf: '00000000191', nm: 'Cliente', parc: 42, esp: '21', idade: 46, ficha: { renda: 1621, ddb: '14/09/2020' }, conv: 'XXXXXXXXXXXXXXXXXXXXXXX1', proposta: 'QUA0000000001' });
 { const { env } = mundo({}); await W.aumPoe(env, A0()); const r = await W.aumReconfere(env, { fone: '5511900000077', nm: 'Cliente' }, { ok: 1, base: 578.29, disp: 0, id: 'x1' }, 'teste'); const A = await W.aumLe(env, '5511900000077'); T('I06 com proposta e extrato diferente → marca o recálculo (não cabe) e avisa', r === 1 && A.recalc && A.recalc.ok === 0 && A.st === 'aguarda', { r, A }); const r2 = await W.aumReconfere(env, { fone: '5511900000077' }, { ok: 1, base: 578.29, disp: 0, id: 'x1' }, 'teste'); T('I07 mesmo extrato de novo → não repete', r2 === 0, r2); }

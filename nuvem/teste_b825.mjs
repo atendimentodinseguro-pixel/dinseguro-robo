@@ -54,17 +54,17 @@ const anda = min => { AGORA += min * MIN; };
   T('1 troca: o resto do pedido fica igual (contratos, telefone, aceite, hora do pedido)', JSON.stringify(j.so) === '["0111","0222"]' && j.fone === FONE && j.aceite === 'SIM' && j.tExtrato === T0 - 4 * MIN && j.soExtrato === 0, j);
   const A = M.aum();
   T('1 aumento: entra na agenda do aumento para já', A && A._st === 'agenda' && A._t === AGORA && A.st === 'agenda', A);
-  T('1 aumento: pensão abaixo de 45 anos → FACTA, parcela R$ 42,00 pela conta', A && A.banco === 'FACTA' && Math.abs(A.parc - 42) < 0.01, A && [A.banco, A.parc]);
+  T('1 aumento: pensão abaixo de 45 anos → FACTA, parcela R$ 42,70 pela conta', A && A.banco === 'FACTA' && Math.abs(A.parc - 42.7) < 0.01, A && [A.banco, A.parc]);
   T('1 aumento: com troca/oferta em andamento → origem "ag" (sem os toques do sem margem, que encerram a conversa)', A && A.origem === 'ag');
   T('1 aumento: guarda a base do extrato e leva a ficha, o CPF e a conversa', A && A.b825 && A.b825.base === 1621 && A.cpf === CPF && A.conv === CONV && A.ficha && A.ficha.nascimento === '10/05/1985', A && A.b825);
   T('1 nenhuma mensagem ao cliente sai na hora (a oferta é do relógio do aumento)', M.S.envios.length === 0, M.S.envios);
   T('1 nota para o agente: o aumento entra, a nuvem oferece, não dar sem margem nem repetir', M.S.notas.length === 1 && /AUMENTO DE SALÁRIO/.test(M.S.notas[0]) && /base de cálculo \(R\$ 1\.621,00\)/.test(M.S.notas[0]) && /NÃO dar "sem margem"/.test(M.S.notas[0]) && /NÃO repetir a oferta/.test(M.S.notas[0]) && /NÃO parar a troca/.test(M.S.notas[0]), M.S.notas);
-  T('1 registro: troca avisada e aumento liberado pelo extrato', /B825: o extrato chegou com a troca esperando por ele/.test(M.reg()) && /B825: o extrato trouxe a base de cálculo \(R\$ 1\.621,00\) que faltava → o aumento ENTRA \(FACTA, parcela pela conta R\$ 42,00\)/.test(M.reg()), M.reg().slice(0, 600));
+  T('1 registro: troca avisada e aumento liberado pelo extrato', /B825: o extrato chegou com a troca esperando por ele/.test(M.reg()) && /B825: o extrato trouxe a base de cálculo \(R\$ 1\.621,00\) que faltava → o aumento ENTRA \(FACTA, parcela pela conta R\$ 42,70\)/.test(M.reg()), M.reg().slice(0, 600));
   T('1 contadores', M.cnt('b825_troca') === 1 && M.cnt('b825_aum') === 1, [M.cnt('b825_troca'), M.cnt('b825_aum')]);
   // o relógio do aumento, um minuto depois: simula na FACTA e manda a oferta padrão
   anda(1); await W.aumRelogio(M.env);
   const A2 = M.aum();
-  T('1 relógio: simulou na FACTA, por parcela, margem de aumento', M.S.sims.length === 1 && M.S.sims[0].banco === 'facta' && M.S.sims[0].corpo.margin_type === 'increase' && Math.abs(M.S.sims[0].corpo.installment_amount - 42) < 0.01, M.S.sims);
+  T('1 relógio: simulou na FACTA, por parcela, margem de aumento', M.S.sims.length === 1 && M.S.sims[0].banco === 'facta' && M.S.sims[0].corpo.margin_type === 'increase' && Math.abs(M.S.sims[0].corpo.installment_amount - 42.7) < 0.01, M.S.sims);
   T('1 relógio: UMA mensagem ao cliente — o texto padrão "mais uma boa notícia" com o valor e a parcela do BANCO', M.S.envios.length === 1 && /^Cliente, mais uma boa notícia/.test(M.S.envios[0].texto) && /aumento do salário do INSS/.test(M.S.envios[0].texto) && /R\$ 1\.900,50/.test(M.S.envios[0].texto) && /R\$ 42,00/.test(M.S.envios[0].texto) && /\*SIM\*/.test(M.S.envios[0].texto), M.S.envios);
   T('1 relógio: o texto não diz que a margem está toda usada, nem fala de mês/prazo de cair', M.S.envios.length === 1 && !/toda usada/.test(M.S.envios[0].texto) && !/janeiro|fevereiro|2027/i.test(M.S.envios[0].texto));
   T('1 relógio: aumento em "oferta", esperando o SIM', A2 && A2._st === 'oferta' && A2.libOf === '1.900,50' && A2.parcOf === '42,00' && A2.tOf === AGORA, A2 && [A2._st, A2.libOf, A2.parcOf]);
@@ -89,7 +89,7 @@ const anda = min => { AGORA += min * MIN; };
 // ───── 3. cota de pensão: a base do extrato manda ─────
 { const M = mundo(); M.cliente(); M.troca();
   const r = await W.ext825(M.env, REF, EXT({ base: 810.5 })); const A = M.aum();
-  T('3 cota de 50%: parcela R$ 21,00 (não os R$ 42 do benefício inteiro) e marcada como cota', r.aum === 'agenda' && A && Math.abs(A.parc - 21) < 0.02 && A.b825.cota === 1, [r, A && A.parc, A && A.b825]);
+  T('3 cota de 50%: parcela R$ 21,35 (não os R$ 42,70 do benefício inteiro) e marcada como cota', r.aum === 'agenda' && A && Math.abs(A.parc - 21.35) < 0.02 && A.b825.cota === 1, [r, A && A.parc, A && A.b825]);
 }
 { const M = mundo(); M.cliente(); M.troca();
   const r = await W.ext825(M.env, REF, EXT({ base: 500 }));
@@ -101,7 +101,7 @@ const anda = min => { AGORA += min * MIN; };
 { const M = mundo(); M.cliente(); const r = await W.ext825(M.env, REF, EXT({ disp: -30 }));
   T('3 margem NEGATIVA no extrato que o aumento não cobre (42 − 30 < 15): continua de fora', r.aum === 'fora' && !M.aum() && /margem negativa no extrato/.test(M.reg()), [r, M.reg().slice(0, 300)]); }
 { const M = mundo(); M.cliente(); const r = await W.ext825(M.env, REF, EXT({ disp: -12 })); const A = M.aum();
-  T('3 margem negativa que o aumento cobre: entra só com o que sobra (R$ 30,00)', r.aum === 'agenda' && A && Math.abs(A.parc - 30) < 0.01, [r, A && A.parc]); }
+  T('3 margem negativa que o aumento cobre: entra só com o que sobra (R$ 30,70)', r.aum === 'agenda' && A && Math.abs(A.parc - 30.7) < 0.01, [r, A && A.parc]); }
 
 // ───── 4. quem NÃO é mexido ─────
 { const M = mundo(); M.cliente({ esp: '41', idade: 66 }); M.troca(); const r = await W.ext825(M.env, REF, EXT());

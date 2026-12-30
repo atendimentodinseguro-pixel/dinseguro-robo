@@ -44,7 +44,7 @@ function mundo(opt = {}) {
 }
 
 /* ---------- conta (B508) ---------- */
-T('A01 mínimo → Qualibank parcela 42', (r => r.ok && r.banco === 'QUALIBANK' && r.parc === 42)(W.aumCalc({ valorBeneficio: 1621, idade: 66, especie: '41' })), W.aumCalc({ valorBeneficio: 1621, idade: 66, especie: '41' }));
+T('A01 mínimo → Qualibank parcela 42,70 (B1294)', (r => r.ok && r.banco === 'QUALIBANK' && r.parc === 42.7)(W.aumCalc({ valorBeneficio: 1621, idade: 66, especie: '41' })), W.aumCalc({ valorBeneficio: 1621, idade: 66, especie: '41' }));
 T('A02 invalidez 66 anos → FACTA (B520)', (r => r.ok && r.banco === 'FACTA')(W.aumCalc({ valorBeneficio: 1621, idade: 66, especie: '32', ddb: '01/01/2000' })));
 T('A02b invalidez 60 anos → FACTA; 59 anos fora (B520)', W.aumCalc({ valorBeneficio: 1621, idade: 60, especie: '32' }).banco === 'FACTA' && !W.aumCalc({ valorBeneficio: 1621, idade: 59, especie: '32', ddb: '01/01/2000' }).ok);
 T('A03 pensão < 45 → FACTA (B520); pensão 45+ → Qualibank', W.aumCalc({ valorBeneficio: 2000, idade: 40, especie: '21' }).banco === 'FACTA' && W.aumCalc({ valorBeneficio: 2000, idade: 50, especie: '21' }).banco === 'QUALIBANK');
@@ -53,7 +53,7 @@ T('B524a Antonio: benefício R$ 2.021,57 com base de cálculo R$ 1.211,06 → co
 T('B524b sem o valor e base abaixo do mínimo → não calcula', !W.aumCalc({ base: 1211.06, idade: 68, especie: '42' }).ok);
 T('B524c margem negativa na CONSULTA → pede extrato (não oferece)', (r => !r.ok && r.pedeExtrato === 1)(W.aumCalc({ valorBeneficio: 1621, idade: 66, especie: '41', margem: -10, extrato: false })));
 T('B524d negativo no EXTRATO maior que o aumento → não faz', (r => !r.ok && !r.pedeExtrato)(W.aumCalc({ valorBeneficio: 2021.57, idade: 68, especie: '42', margem: -257.12, extrato: true })));
-T('B524e negativo no EXTRATO menor que o aumento → parcela = aumento − negativo', (r => r.ok && Math.abs(r.parc - (42 - 10)) < 0.6)(W.aumCalc({ valorBeneficio: 1621, idade: 66, especie: '41', margem: -10, extrato: true })), W.aumCalc({ valorBeneficio: 1621, idade: 66, especie: '41', margem: -10, extrato: true }));
+T('B524e negativo no EXTRATO menor que o aumento → parcela = aumento − negativo', (r => r.ok && Math.abs(r.parc - (42.7 - 10)) < 0.01)(W.aumCalc({ valorBeneficio: 1621, idade: 66, especie: '41', margem: -10, extrato: true })), W.aumCalc({ valorBeneficio: 1621, idade: 66, especie: '41', margem: -10, extrato: true }));
 T('B524f AUM_NEG = 0 ignora o negativo', W.aumCalc({ env: { AUM_NEG: '0' }, valorBeneficio: 1621, idade: 66, especie: '41', margem: -10 }).ok);
 { const w = mundo({ f: { margem: -50 } }); const okOf = await W.aumOfereceSem(w.env, w.x, w.f); T('B524g sem margem com margem negativa na consulta → pede o extrato, não simula', okOf === true && w.M.sims.length === 0 && w.M.msgs.length === 1 && /extrato de empréstimo/.test(w.M.msgs[0]), w.M.msgs);
   const ok2 = await W.aumOfereceSem(w.env, w.x, w.f); T('B524h não pede o extrato 2x em 7 dias', ok2 === false && w.M.msgs.length === 1); }
@@ -69,7 +69,7 @@ T('A07 texto B507', /conferi aqui: hoje a sua margem para empréstimo novo está
 { const w = mundo(); const okOf = await W.aumOfereceSem(w.env, w.x, w.f);
   T('B01 oferta saiu', okOf === true && w.M.msgs.length === 1, w.M.msgs);
   T('B02 oferta com o valor e a parcela do BANCO', /R\$ 1\.850,71/.test(w.M.msgs[0]) && /R\$ 42,00/.test(w.M.msgs[0]), w.M.msgs[0]);
-  T('B03 simulou na Quali com margem de aumento e tabela 617', w.M.sims.length === 1 && w.M.sims[0].banco === 'qualibank' && w.M.sims[0].body.margin_type === 'increase' && w.M.sims[0].body.table_id === 617 && w.M.sims[0].body.installment_amount === 42, w.M.sims);
+  T('B03 simulou na Quali com margem de aumento e tabela 617', w.M.sims.length === 1 && w.M.sims[0].banco === 'qualibank' && w.M.sims[0].body.margin_type === 'increase' && w.M.sims[0].body.table_id === 617 && w.M.sims[0].body.installment_amount === 42.7, w.M.sims);
   let A = w.est(); T('B04 estado oferta', A && A.st === 'oferta' && A.libOf === '1.850,71', A);
   T('B05 cliente em oferta conta como ativo (zelador não mexe)', await W.cltAtivo(w.env, FONE) === true);
   const r1 = await W.aumTrata(w.env, FONE, 'Sim', {}); A = w.est();
