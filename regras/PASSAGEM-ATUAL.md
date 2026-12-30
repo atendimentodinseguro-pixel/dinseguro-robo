@@ -18,6 +18,19 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 
 
+
+## 30/12 13:56 — chat das passagens (conta 2): ROBÔ DE VOLTA 13:50 (8 abas reabertas por este chat, OK da Stefany 13:44) · `AG_CONTA` = 2 e `B1171` = 0 NO PAINEL (13:53 e 13:54) · correção do registro das 13:45 sobre o agente
+
+- **OK dela (13:44, "sim")** às duas perguntas das 13:41: reabrir as abas do robô por este chat e passar o agente para a conta 2.
+- **Abas do robô: agora são DESTE chat** (grupo de abas deste chat no Chrome do atendimento, 029ef019). Abertas às 13:47–13:48, depois de conferir que a batida seguia parada (13:22:11): Multicorban, Quali, C6, New Corban, Daycoval, FullConsig, WhatsApp Web e, por último, Zap. **Batida de volta às 13:50:18**; às 13:55 as 7 peças do `pecas` com pulso de 0 a 1 min, na 18.16. **Outros chats: nessas 8 abas só se olha; não abrir outra aba desses sites** (WhatsApp Web repetido atrapalha; a lista do C6 em outra aba estraga o filtro do robô).
+  - Entraram sozinhos: Zap, WhatsApp Web, Quali, C6 e New Corban. FullConsig: 1 clique em Login com os dados salvos.
+  - **Multicorban ficou na tela de login:** 2 cliques em Conectar com os dados salvos, sem entrar e sem mensagem de erro. Não insisti (regra da senha: não clicar de novo). Avisado à Stefany às 13:52. Enquanto isso a aba bate, mas a consulta do Multicorban não funciona.
+  - **Daycoval na tela de login:** precisa do ENTRAR e do token dela. Avisado às 13:52.
+- **Agente na conta 2, de verdade:** `AG_CONTA` = 2 implantado às 13:53 e a variável nova **`B1171` = 0** às 13:54. **Sem o `B1171` = 0 a troca não valeria:** a B1171 (28/12) faz a nuvem usar a conta 1 enquanto o painel disser 2, até 05/01/2027. 57 ligações (35 variáveis, 19 segredos, D1, fila e KV): as 56 de antes com os mesmos nomes e tipos, mais a `B1171`. Na volta para a conta 1 basta `AG_CONTA` = 1 (a `B1171` pode ficar em 0).
+- **CORREÇÃO do registro das 13:45:** escrevi que o agente não foi chamado das 10:54 às 13:14 e que as chamadas demoravam. Li a tabela errada (`agp`). A tabela das chamadas é a `agcham`: a conta 1 parou de começar sessão por volta das 11h (5 chamadas perdidas, a última uma prova às 13:34) e **a conta 2 já atendia sozinha desde então pela B1172**, 43 chamadas em 4 h, todas chegando em 12 a 45 s. Depois da troca no painel: 13:52 e 13:53 pela conta 2, em 18 s e 14 s.
+- **Para a auditoria da conta 2** (que assumiu às 13:40 e está sem o banco da nuvem): leitura do D1 que precisar, peça neste chat ou no diário; este chat tem o D1 e as abas.
+- Nada de código publicado, nenhuma mensagem a cliente. Próximo número livre: ver o fim do `claude/ERROS-RONDA.md` (o engenheiro reservou a B1351 e a B1352 às 13:44).
+
 ## 30/12 14:05 — chat principal (conta 2): ASSUMIDO DE VOLTA (Stefany 30/12 13:30) · ajuste do saldo no C6 de hoje: faltam 2 refins de 1 cliente, até as 16h · dependem da tela do C6
 
 - **Pedido dela às 13:30** (o mesmo dos outros chats). A conta 1 não deixou passagem do chat principal: li os 65 registros dela no `claude/ERROS-RONDA.md` (28/12 15:18 a 30/12 10:50) e a passagem corrida no dinseguro-docs (até 29/12 18:25).
