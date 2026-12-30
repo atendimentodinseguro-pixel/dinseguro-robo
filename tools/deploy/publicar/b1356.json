@@ -1,0 +1,10 @@
+[
+ [
+  "async function troca644(env, P, fone, txt, porque) {",
+  "/* B1356 (engenheiro 30/12, falha 6129, final 3120): cliente com dois benefícios; o pedido TROCA na nota não dizia de qual era o contrato e a nuvem procurava no principal. Agora aceita TROCA <contratos> NB <número inteiro do benefício> (a rota /ag/port já aceitava). O número do benefício não vira contrato. Só o final do benefício (4 números), ou nenhum contrato no pedido, fica como era. B1356 = 0 desliga; contador b1356_nb */\nasync function troca644(env, P, fone, txt, porque) { let nbP1356 = ''; if (String((env && env.B1356) || '1') !== '0') { const m = String(txt || '').match(/\\b(?:NB|N[ºo°]?\\s*DO\\s+BENEF[IÍ]CIO|BENEF[IÍ]CIO)\\b\\s*[:=]?\\s*(\\d[\\d.\\-]*)/i), nb = m ? m[1].replace(/\\D/g, '').replace(/^0+/, '') : '', tx = m ? String(txt).replace(m[0], ' ') : ''; if (nb.length >= 8 && nb.length <= 10 && /\\d{6,}/.test(tx)) { nbP1356 = nb; txt = tx; } }"
+ ],
+ [
+  "  const amp = !!(pj && pj.fone && !/^(novo|previa|sem_previa|fim|erro|cancelado|recusou)$/.test(est));",
+  "  if (nbP1356) { nb690 = nbP1356; cs690 = cs; try { await cntMais(env, 'b1356_nb'); } catch (e) {} }   /* B1356 */\n  const amp = !!(pj && pj.fone && !/^(novo|previa|sem_previa|fim|erro|cancelado|recusou)$/.test(est));"
+ ]
+]

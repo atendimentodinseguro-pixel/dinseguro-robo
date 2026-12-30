@@ -1,0 +1,6 @@
+[
+ [
+  "if (+parcPed > 0) { P.pPed = +parcPed; if (+parcPed < par0 * 0.97) {",
+  "if (+parcPed > 0) { P.pPed = +parcPed; if (+parcPed < (String((env && env.B1355) || '1') === '0' ? par0 * 0.97 : par0 - 0.009)) { /* B1355 (engenheiro 30/12, falha 6121, final 4196): pedido SIMULAR PARCELA 552,28 com a máxima de 567,34 saiu com 567,34, porque parcela até 3% abaixo da máxima era tratada como a máxima. Agora toda parcela pedida abaixo da máxima vale como foi pedida e é conferida no banco. B1355 = 0 desliga */"
+ ]
+]
