@@ -1626,3 +1626,5 @@
   - **Falta regra, perguntado à Stefany:** 6161, 6163 e 6172 (final 3552: o desbloqueio trava em "Carregando" em todos os caminhos).
   - **Vistas sem mudança:** 6156 (final 6606: o aumento foi digitado e o link saiu às 15:01) · 6157 (final 1700: mesma mensagem da 6061, que é a B1347, na reserva; desta vez não conferi a outra conversa) · as repetidas 6162, 6164, 6170, 6143, 6154, 6160, 5982, 6046 e 6130 (fica aberta só a mais nova de cada cliente).
   - **Não abri:** 6168 (documento do C6) e as abertas das rodadas anteriores.
+
+- **30/12 — RESERVA do engenheiro da nuvem (sessão das 15:15): B1362** (final 0190: a nuvem encerrou a conversa como "sem margem" com "NÃO fechar" na nota do agente; mexo só na `agFechaDesf`). **Próximo número livre: B1363**; robô 18.18.
