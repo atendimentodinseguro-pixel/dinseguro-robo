@@ -369,6 +369,14 @@ Não é regra nova: é a regra da Stefany de 08/12 ("banco reprovou → não sim
 Não contam: proposta cancelada por desistência, perna da portabilidade e recusa por "propostas em andamento" (B821). Se a leitura do New Corban falhar, fica como antes. Chave: `B1101` = 0.
 **Na FACTA também (B1301, engenheiro 30/12, falha 5836):** a FACTA grava a recusa como CANCELADA e o motivo fica nos retornos do banco (ex.: "CANCELADO - POLITICA INTERNA - Ação Judicial"). A renovação mais nova na FACTA foi recusada pelo banco há menos de 30 dias → a nuvem não simula nem oferece, e os contratos tentam a troca. As mesmas exceções acima. Chave: `B1301` = 0.
 
+## ⭐⭐ SALDO VOLTOU E NÃO ENQUADROU → EXPLICAR AO CLIENTE COM CLAREZA (Stefany 30/12/2026 16:44)
+
+Palavras dela: *"quando o cliente vir questionando que não pagou o saldo e a gente saber que é em virtude de taxa, coisa de enquadramento, isso aí tem que ser claro, explicado para o cliente, mostrar para ele por que não pode ser feito."*
+
+- **O que explicar:** a portabilidade é uma tentativa e depende de vários fatores; o banco antigo só informa o saldo devedor depois da digitação, e antes disso a conta é uma estimativa (a não ser que o cliente peça o saldo ao banco dele); o saldo voltou diferente e não enquadrou, por isso o banco não fez a compra daquele contrato. Se há outra tentativa em andamento, dizer que é outra.
+- **Não dizer** "está em ajuste", "falta a nossa equipe abrir a etapa" ou "avançou" quando já se sabe que não enquadrou.
+- **Antes de afirmar que não enquadrou,** conferir as duas pernas (portabilidade e refin) e a nota do chat principal na conversa.
+
 ## ⭐⭐ ORDEM DOS DADOS NA TROCA: saldo que voltou → extrato do cliente → sistema (Stefany 30/12/2026 14:59 e 15:33 — B1363)
 
 Palavras dela (14:59): *"a redigitação de porte que estão sendo feita, quando redigita, considera o saldo devedor que voltou, e se não tiver o saldo devedor, utiliza […] o extrato de empréstimo do cliente como prioridade, tanto na digitação quanto na redigitação, extrato de empréstimo. Mas se não tiver, a informação do sistema, é isso."* Às 15:33, à pergunta "na redigitação, extrato com mais de 7 dias ainda vale mais que o sistema?": *"sim"*.

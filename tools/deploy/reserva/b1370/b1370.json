@@ -1,0 +1,6 @@
+[
+ [
+  "for (const y of ((r && r.results) || [])) { const tx = String(y.tx || ''); if (ANU_FEITA956.test(tx) || /ANU[EÊ]NCIA\\s+(?:J[AÁ]\\s+)?CONFIRMADA/i.test(tx)) return 'ok'; if (/ANU[EÊ]NCIA|AUTORIZA[CÇ][AÃ]O\\s+DE\\s+PORTABILIDADE|BENEF[IÍ]CIO\\s+BLOQUEADO/i.test(tx)) return 'falta'; } return ''; } catch (e) { return ''; } }",
+  "/* B1370 (chat principal 30/12/2026, conferência das 16h): a nota da consulta 'IN100 (Qualibank, consulta de …): situação do benefício Bloqueado pelo beneficiário → Desbloqueado' era lida como 'falta a anuência', por cima do 'Anuência confirmada pelo beneficiário' que o banco já tinha escrito; a régua do cliente final 6304 parou em 29/12 12:07 (sem o prazo, o vídeo e o Dia 3). A IN100 diz se o benefício está bloqueado, não se a anuência foi feita: a linha é pulada, e decide o retorno do banco. B1370 = 0 desliga */ for (const y of ((r && r.results) || [])) { const tx = String(y.tx || ''); if (String((env && env.B1370) || '1') !== '0' && /^\\s*IN100\\b/i.test(tx)) continue; if (ANU_FEITA956.test(tx) || /ANU[EÊ]NCIA\\s+(?:J[AÁ]\\s+)?CONFIRMADA/i.test(tx)) return 'ok'; if (/ANU[EÊ]NCIA|AUTORIZA[CÇ][AÃ]O\\s+DE\\s+PORTABILIDADE|BENEF[IÍ]CIO\\s+BLOQUEADO/i.test(tx)) return 'falta'; } return ''; } catch (e) { return ''; } }"
+ ]
+]
