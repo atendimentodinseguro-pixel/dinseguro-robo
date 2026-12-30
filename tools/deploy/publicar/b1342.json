@@ -1,0 +1,14 @@
+[
+ [
+  "async function ordem950(env, fone, conv, desde, tipos, acao) {",
+  "/* B1342 (engenheiro 30/12, falha 6034, final 1060): as trocas estavam gravadas esperando o link, a nota dizia 'não digitar de novo' e 'o link da troca … a nuvem manda quando sair do C6', e a B950 segurou o link. Mesmo princípio da B1276: a própria nota diz que o link é para sair. 'Não mandar link' continua segurando. B1342 = 0 desliga; contador b1276_link */\nconst LIB1342 = /\\blinks?\\b[^\\n·]{0,80}\\ba\\s+nuvem\\s+manda\\b|\\ba\\s+nuvem\\s+manda\\s+(?:o\\s+link|quando\\s+sair)\\b/i, lib1342 = (env, tx) => LIB1276.test(tx) || (String((env && env.B1342) || '1') !== '0' && LIB1342.test(tx));\nasync function ordem950(env, fone, conv, desde, tipos, acao) {"
+ ],
+ [
+  "if (O.length && acao === 'link' && String(env.B1276 || '1') !== '0' && LIB1276.test(tx) && !sobra1276(O).length)",
+  "if (O.length && acao === 'link' && String(env.B1276 || '1') !== '0' && lib1342(env, tx) && !sobra1276(O).length)"
+ ],
+ [
+  "const f = (acao === 'link' && String(env.B1276 || '1') !== '0' && LIB1276.test(tx) ? sobra1276(O) : O)",
+  "const f = (acao === 'link' && String(env.B1276 || '1') !== '0' && lib1342(env, tx) ? sobra1276(O) : O)"
+ ]
+]

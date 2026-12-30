@@ -1,0 +1,10 @@
+[
+ [
+  "function nota979(tx) { for (const ln of String(tx || '').split('\\n')) {",
+  "/* B1344 (engenheiro 30/12, falha 6024, final 6434): a cliente recusou, a nota dizia 'não mandar link e não mandar toque' (e depois 'não mandar link nem toque'), e o toque da simulação saiu no dia seguinte: a palavra link no começo fazia a ordem inteira ser lida como só do link. Agora 'link e/nem toque' vale também para o toque. 'Não mandar toque do link' continua sendo só do link. B1344 = 0 desliga */\nconst ordem1344 = s => String((((typeof ENV892 === 'undefined' ? null : ENV892) || {}).B1344) || '1') === '0' ? s : String(s).replace(/^\\s*(?:o\\s+|mais\\s+)?links?\\s*(?:,\\s*)?(?:(?:e|nem)\\s+)?(?:n[ãa]o\\s+mandar\\s+)?(?=(?:mais\\s+|nenhum\\s+)?(?:toques?|lembretes?|follow-?ups?)\\b)/i, ' ');\nfunction nota979(tx) { for (const ln of String(tx || '').split('\\n')) {"
+ ],
+ [
+  "const m = /\\b(?:n[ãa]o|nem)\\s+mandar\\b([\\s\\S]*)$/i.exec(c); if (!m || /\\bantes\\s+d|",
+  "const m = /\\b(?:n[ãa]o|nem)\\s+mandar\\b([\\s\\S]*)$/i.exec(c); if (m) m[1] = ordem1344(m[1]); /* B1344 */ if (!m || /\\bantes\\s+d|"
+ ]
+]

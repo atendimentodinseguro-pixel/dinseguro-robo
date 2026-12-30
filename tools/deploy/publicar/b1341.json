@@ -1,0 +1,6 @@
+[
+ [
+  "      if (await encLk(env, fone, P9.conv, F.tU)) { res(fone, 'encerrada'); await log(env, 'zel', fone.slice(-4) + ' FOLLOW-UP DA MANHÃ: não sai, caso encerrado por recusa/adiamento (ENC_LINK)'); continue; }\n",
+  "      if (!bm && F.f === 'link' && String(env.B1341 || '1') !== '0') { const o41 = toque978(env, ms, P && +P.tLink > 0 && P.link === F.link ? +P.tLink : ag - 3 * 864e5, P && P.link === F.link ? P.proposta : '', 'margem', F.link); if (o41) { res(fone, 'link não: nota do agente manda não mandar (B1341)'); try { await cntMais(env, 'b1341_link'); } catch (e) {} await log(env, 'zel', fone.slice(-4) + ' FOLLOW-UP DA MANHÃ: o link não sai, a nota do agente das ' + hm2(o41.t) + ' manda não mandar (B1341)'); continue; } }   /* B1341 (engenheiro 30/12, falha 6018, final 1028): o cliente esperava a resposta do advogado, a nota dizia '⛔ NUVEM: não mandar link', e o follow-up da manhã mandou o link. O zelador já respeita essa nota (B1231); agora o follow-up da manhã usa a mesma conferência, no Zap e no WhatsApp Web. B1341 = 0 desliga; contador b1341_link */\n      if (await encLk(env, fone, P9.conv, F.tU)) { res(fone, 'encerrada'); await log(env, 'zel', fone.slice(-4) + ' FOLLOW-UP DA MANHÃ: não sai, caso encerrado por recusa/adiamento (ENC_LINK)'); continue; }\n"
+ ]
+]
