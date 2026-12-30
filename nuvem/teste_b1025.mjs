@@ -26,5 +26,5 @@ r = await roda({ fechada: conv({ etiquetas: [W.ZEL_ET.sair] }), env: { B1037: '0
 r = await roda({ fechada: conv({ etiquetas: [] }) }); T('fechada sem etiqueta que barra: manda', r.mandou, r.R);
 r = await roda({ fechada: conv({ etiquetas: [SEM], chatId: '5511900000000' }) }); T('conversa de outro telefone não vale', r.mandou, r.R);
 r = await roda({ quebra: 1 }); T('erro de leitura = como era', r.mandou, r.R);
-r = await roda({ kv: [MF(77)], fechada: conv({ etiquetas: [SEM] }), env: { B1025: '0' } }); T('B1025 = 0: como era', r.mandou && !r.ch.some(x => /includeClosed/.test(x)), r.R);
+r = await roda({ kv: [MF(77)], fechada: conv({ etiquetas: [SEM] }), env: { B1025: '0', B1305: '0' /* a 00 N também lê a conversa fechada */ } }); T('B1025 = 0: como era', r.mandou && !r.ch.some(x => /includeClosed/.test(x)), r.R);
 console.log('teste_b1025: ' + ok + ' certos · ' + er + ' errados'); process.exit(er ? 1 : 0);

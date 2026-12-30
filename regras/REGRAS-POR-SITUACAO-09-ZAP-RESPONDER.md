@@ -395,3 +395,14 @@ Fala dela: "em vez de ficar mandando agora dentro do robô, pode mandar direto p
 - **Número sem WhatsApp:** depois da primeira recusa a nuvem não insiste por 30 dias.
 - **Grupo não é cliente (B1303, engenheiro 30/12, falha 5837):** os números web também recebem o que se escreve nos grupos em que estão. Conversa de grupo (no conector, `group = true`): a nuvem não responde, não anota e não chama o agente. Agente que cair numa: sem envio. `B1303 = 0` desliga.
 - **Desligar:** kv `b1277_fase` = 0 volta para a tela na hora; `B1277 = 0` desliga tudo.
+
+[B1305] ⛔⛔ **ETIQUETA 00 N - NÃO MANDAR MENSAGEM (Stefany 30/12/2026 07:15: "criar uma tag para usar nesse contato e demais que a gente não quiser mais disparar mensagem. Ele falou que ia reclamar na Anatel. Nesses casos […] a nuvem ou agente pode usar essa tag como padrão"; OK 30/12 07:23):**
+- **Para quem é:** quem falou em Anatel, Procon, advogado ou processo por causa das nossas mensagens, e quem pediu a sério para parar ("apaga o meu número", "não me mande mais nada"). Quem só tocou em Sair continua só com a Sair, que não tira de disparo nem muda o atendimento (B1037).
+- **O que ela faz:** nada automático sai para o cliente, no Zap e no WhatsApp Web (toque, régua, lembrete, vídeo, oferta). O robô das listas tira o telefone de todas as listas de disparo. O trabalho interno segue: averbar e anexar documento não param por causa dela.
+- **Quem põe:** a nuvem, sozinha, quando o cliente fala em Anatel, ou em Procon/processo reclamando das mensagens; e o agente, quando percebe o mesmo caso (conector do Zap: `contacts` → `labels` → `addLabelIds` 6b34da22879d60ef454a925d).
+- **Junto com ela, sempre:** `contacts` → `set_status` → `opt_out_campaigns` (tira das campanhas do Zap). É o agente que faz.
+- **Como responder a quem reclamou:** uma vez só, 1 ou 2 linhas: ele tem razão, desculpa, não vai mais receber mensagem nossa. Sem oferta, sem pergunta, sem link e sem ligação. Depois encerra.
+- **Cliente com proposta nossa em andamento:** a nuvem não põe a 00 N sozinha, porque ele pode precisar do aviso de desbloqueio, anuência ou pagamento. O agente lê, responde e decide.
+- **Cliente com a 00 N que escreve:** a nuvem não responde, chama o agente. Voltou pedindo proposta por vontade dele → o agente tira a 00 N (`removeLabelIds`) e atende normal; o telefone continua fora das listas de disparo.
+- **Só vira pendência da Stefany** se ele disser que já abriu o processo ou mandar número de protocolo.
+- `B1305 = 0` desliga; contadores `b1305_calou`, `b1305_pos`, `b1305_prop` e `b1305_volta`.
