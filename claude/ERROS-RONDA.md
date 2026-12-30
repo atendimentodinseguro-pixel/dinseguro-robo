@@ -1248,3 +1248,7 @@
   - **B1295 PUBLICADA às 21:24** (2 trechos, 3652701 → 3653711, ar igual: true, configurações iguais: true) (5830, final 4208): a fila automática de documento (B932) chamava o agente para escolher fotos sem olhar se o C6 já tinha a formalização CONCLUÍDO. Agora, com leitura do C6 de menos de 30 min, proposta em andamento, CONCLUÍDO e nada pedindo documento, espera sem chamar; se o C6 voltar a pedir, chama como sempre. `teste_b1295` 9·0. `B1295 = 0` desliga; contador `b1295_concluida`. **Falta ver com cliente de verdade.**
   - **Vista:** 5830. Final 4208: já recebeu o desbloqueio (20:22) e o lembrete (20:53); segue com o agente.
   - As outras abertas seguem como nos registros acima. Próximo número livre: **B1296** (a B1294 é da auditoria); robô 18.14.
+
+- **29/12 23:30 — engenheiro da nuvem (por API, sem Chrome): 84 falhas na lista, só a 5831 era nova.** Nada publicado na nuvem; nenhuma mensagem do engenheiro a cliente; 1 nota (final 6538).
+  - **5831 (final 6538), vista:** o agente estranhou a conta 3101-1 na agência 3101 das C6 980772182 e 980772183. Não é defeito: é a regra da Stefany de 02/12 18:59 para cartão magnético, escrita só no `worker.js`. O extrato não traz conta e não achei conta informada por ele na conversa. A regra foi copiada para `regras/RESPOSTA-RAPIDA-AGENTE.md`, para o agente não perguntar de novo. Às 23:26 o cliente escreveu "não quero obrigado": segue com o agente.
+  - As outras 83 não foram reabertas nesta rodada: seguem como nos registros acima. Próximo número livre: **B1296**; robô 18.14.
