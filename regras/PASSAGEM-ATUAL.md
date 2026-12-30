@@ -22,6 +22,16 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 
 
+## 30/12 17:59 — chat da auditoria (conta 2): B1378 (17:57) e B1373 (17:58) NO AR, com o OK da Stefany das 17:42
+
+- **Caso final 1271 (Stefany 17:33, "erro feio"):** C6 paga hoje 08:51 na aposentadoria; às 17:32 a nuvem ofereceu a mesma margem de novo e leu "Certo" como aceite. Parei o pedido às 17:34 no D1 (`f2` dela de `chrome` para `fim`), antes de sair proposta. A cliente quis deixar a pensão para 05/01 às 9h (retorno marcado).
+- **Causa:** o desconto da nossa parcela paga já existia (F1_PAGO), mas a regra dos R$ 567,35 de quem nunca fez empréstimo devolvia a margem cheia. Disse antes à Stefany que a nuvem não conferia: estava errado, corrigido com ela.
+- **B1378:** desconto por benefício; sobrou nada → agente sem oferta; pediu a PENSÃO e só veio a aposentadoria → agente; nota "não digitar" + "não é aceite" de antes da simulação vale para "certo/ok/sim". Teste 21·0 (o código de antes erra 9 ou mais). O silêncio de 30 min continua com a B1302.
+- **B1373:** recado dela pelo WhatsApp da lista. Teste 49·0; a busca do nome foi conferida com os dados reais (só leitura). Guia do agente e arquivo 10 atualizados.
+- Bateria inteira nas duas: 671 arquivos, as mesmas 11 falhas antigas. "ar igual ao enviado: true" nas duas.
+- **Ainda não visto com cliente de verdade:** B1378, B1373 (inclusive a transcrição de áudio), B1367, B1320.
+- A B1376 do engenheiro ("Certo" em 2 segundos) segue com ele.
+
 ## 30/12 17:22 — chat da auditoria (conta 2): CCB do Quali baixada e enviada (finais 1864 e 0614) · pedido da Stefany: falar com o agente pelo WhatsApp dela (B1373, reservada)
 
 - **CCB, com o OK dela das 17:04.** Final 1864: 6 PDFs (3 trocas). Final 0614: 2 PDFs. Os 8 abertos e conferidos (nome, CPF e número); 19 folhas cada, a linha da assinatura é na folha 15. Enviados às 17:20 e 17:21, com o passo a passo e o pedido de NÃO imprimir ainda. **Falta a Stefany dizer se o banco quer as 19 folhas ou só a 15**; retorno às duas em 31/12 às 9h. Engenheiro: os pedidos de CCB desses dois estão atendidos.
