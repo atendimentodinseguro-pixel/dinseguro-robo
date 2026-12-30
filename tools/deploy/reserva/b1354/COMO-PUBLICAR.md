@@ -1,6 +1,6 @@
 # B1354 — a conferência dos avisos da portabilidade volta a enxergar a entrega pelo número web
 
-**Estado:** pronta e testada em 30/12/2026 14:10 (chat principal, conta 2). **Não publicada: espera o OK da Stefany.**
+**Estado: PUBLICADA em 30/12/2026 15:05** (chat principal, conta 2; OK da Stefany 14:58): "publicado: 2 trecho(s) · ar igual ao enviado: true · configurações iguais: true". Esta pasta fica só como registro.
 
 ## O defeito (erro nosso)
 Desde a B1277 (29/12 19:24) a fila do número web sai pelo Zap e a linha do tempo (`lt`) guarda o `de` como `WhatsApp Web do robô · nuvem_<código> · Atendimento 8`. A `conf1126Faz` pegava o código como "o que vem depois do último ·", ou seja, `Atendimento 8`. Nenhuma entrega pelo número web valia mais como prova. Em 30/12 a rodada das 11h foi à Stefany com "57 previstos, 38 receberam, 19 não"; os 10 conferidos na conversa e na `lt` tinham recebido.
