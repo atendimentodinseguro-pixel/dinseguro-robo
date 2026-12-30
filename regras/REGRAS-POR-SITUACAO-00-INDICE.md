@@ -698,3 +698,4 @@
 - B1317 (30/12, engenheiro, falha 5888): PDF COM ESPAÇO NO NOME TAMBÉM É LIDO. Arquivo 13. Chave B1317 = 0.
 - B1318 (30/12, engenheiro, falhas 5894 e 5682): DOIS CPFs NO MESMO TELEFONE: a OFERTA AUMENTO vale para quem foi consultado por último. Arquivo 09. Chave B1318 = 0.
 - B1319 (30/12, engenheiro, falha 5891): MENU DO BOT DO ZAP NÃO ESCONDE O PEDIDO DO CPF; sem simulação não sai "alguma dúvida sobre a simulação?". Arquivo 09. Chave B1319 = 0.
+- B1322 (30/12, engenheiro, falha 5896): QUEM JÁ CONFIRMOU QUE RECEBEU NÃO É PERGUNTADO DE NOVO "já caiu?", e o "1" dessa pergunta não é aceite do valor extra. Arquivo 08. Chave B1322 = 0.

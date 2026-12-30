@@ -118,3 +118,5 @@ Fala dela: "aguardando reapresentar tem muito tempo, resolva e padronize para n�
 - **A conta do contrato também voltou, ou não serve** (provisória da Caixa, incompleta): a nuvem pede outra conta ao cliente, no nome e no CPF dele. Quando ele mandar banco, agência, conta com dígito e tipo, o agente escreve AJUSTAR DADOS conta=… e a Stefany troca no banco.
 - **Cliente com a etiqueta 00 K:** não se reapresenta sem a Stefany mandar.
 - **Nunca** dizer ao cliente que o empréstimo foi recusado: ele está aprovado, só o envio do dinheiro voltou.
+
+- **"Já caiu?" só até confirmar (B1322, engenheiro 30/12, falha 5896):** a oferta do valor extra só sai depois que o cliente confirma o recebimento; daí em diante a nuvem não pergunta mais se caiu, e sem resposta à oferta segue para a /W40. Número que responde a uma pergunta "já caiu?" mais nova que a oferta (1 = recebi, 2 = não caiu) não é resposta à oferta. `B1322 = 0` desliga.
