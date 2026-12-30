@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # B1367 — Quali: resposta "o documento já estava" SEM o status do banco não vale como anexado; a ordem volta sozinha.
 # Chat da auditoria da conta 2, 30/12/2026 (Stefany 15:46 "mesmo cliente um anexa doc e outro não").
-# uso: python3 tools/deploy/reserva/b1367/gera_b1367.py [--para arquivo.js] [--json --publicar]
+# uso: python3 tools/deploy/gera_b1367.py [--para arquivo.js] [--json --publicar]
 #   sem nada: confere que os trechos casam uma vez só no nuvem/worker.js e mostra os tamanhos
 #   --para X: grava em X o código com a mudança (para testar numa cópia)
 #   --json --publicar: grava o nuvem/worker.js mudado e tools/deploy/publicar/b1367.json (o push desse arquivo publica)
