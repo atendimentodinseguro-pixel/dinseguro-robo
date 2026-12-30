@@ -1752,3 +1752,5 @@
   - **Próximo número livre: B1384**; robô 18.18.
 
 - **30/12 — RESERVA do engenheiro da nuvem (sessão das 18:50): B1384** (falha 6255, final 0608: a nota dizia "Se o C6 gerar o link, pode mandar" e "não digitar outra troca", e a B950 segurou o link; mexo só na `lib1342`). **Próximo número livre: B1385**; robô 18.18.
+
+- **30/12 — RESERVA do engenheiro da nuvem (sessão das 18:50): B1385** (falha 6257, final 6679: AJUSTAR DADOS digitou com "não digitar" na mesma nota; mexo no começo do AJUSTAR da `agFaz`, na chamada dela e em 1 linha da `f2Ajusta`) e **B1386** (falha 6258, final 6679: a conta que o cliente informou se perdia depois do link; mexo na `f2Limpa` e na `f2Reficha`). **Próximo número livre: B1387**; robô 18.18.
