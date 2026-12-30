@@ -1,0 +1,54 @@
+[
+ [
+  "function aumPzOf(m) {",
+  "/* B1360 (engenheiro 30/12, falha 6165, final 0190): a oferta do aumento não olhava a data do fim da pensão, que a B1333 já guarda para a troca. Saiu em 108x para uma pensão que acaba antes, e o INSS não aceita. Agora, com a data guardada: a simulação vai na FACTA, no maior prazo que termina antes dela (o mesmo prazo1333 da troca); nenhum prazo cabe → não oferece; oferta antiga em prazo que passa da data → o SIM não digita, o agente é chamado e OFERTA AUMENTO manda a certa. Sem data guardada, ou pensão que passa das 108 = como era. B1360 = 0 desliga; contadores b1360_prazo e b1360_velha */\nasync function lim1360(env, A) { try { if (String((env && env.B1360) || '1') === '0' || !A || !F2_PENSAO.includes(String(A.esp || '').replace(/\\D/g, '').padStart(2, '0'))) return null; const fim = await pega1333(env, (A.ficha || {}).beneficio, A.cpf); if (!fim) return null; const n = prazo1333(fim); return n >= PORT_N ? null : { n, fim: br1333(fim) }; } catch (e) { return null; } }\nasync function velha1360(env, A, of) { const q = of || (A && A.of); if (!q || A.proposta) return null; const L = await lim1360(env, A); return L && (+q.term || 108) > L.n ? L : null; }\nasync function para1360(env, A, L) { const de = A.st; A.st = 'agente'; A.prox = 0; await aumPoe(env, A); await aumLog(env, A, 'B1360: a pensão acaba em ' + L.fim + ' e a oferta passa dessa data → não digitei (estava em ' + de + ')'); await aumNota(env, A, 'o aumento oferecido passa do fim da pensão (' + L.fim + '). Não digitei: o INSS não aceita (B1360).'); await aumAgente(env, A, 'B1360: a oferta do aumento saiu num prazo que passa do fim da pensão (' + L.fim + '), e o INSS não aceita. NÃO foi digitado. ' + (L.n ? 'Avise em 1 linha que vai conferir o valor certo e escreva PEDIDO À NUVEM: OFERTA AUMENTO: a nuvem simula na FACTA em até ' + L.n + 'x, manda a oferta certa e, com o SIM, digita.' : 'Nenhum prazo termina antes dessa data: explique com carinho que o aumento não sai para este benefício.') + ' Não é pendência da Stefany.'); try { await cntMais(env, 'b1360_velha'); } catch (e) {} }\nfunction aumPzOf(m, lim) {"
+ ],
+ [
+  ".map(Number).filter(n => n >= 12 && n < 108); return L.length ? Math.max(...L) : 0; }",
+  ".map(Number).filter(n => n >= 12 && n < (+lim || 108)); return L.length ? Math.max(...L) : 0; }"
+ ],
+ [
+  "const pzDe = m => String(env.AUM_PZ || '1') !== '0' ? aumPzOf(m) : 0; const de2 = async (pz, m) => { await aumLog(env, A, banco + ' recusou 108x ('",
+  "const p60 = +A.n1360 || 108;   /* B1360 */ const pzDe = m => String(env.AUM_PZ || '1') !== '0' ? aumPzOf(m, p60) : 0; const de2 = async (pz, m) => { await aumLog(env, A, banco + ' recusou ' + p60 + 'x ('"
+ ],
+ [
+  "let r; try { r = await aumSimula1(env, A, banco, 108); }",
+  "let r; try { r = await aumSimula1(env, A, banco, p60); }"
+ ],
+ [
+  "AUMENTO: \\S+ recusou 108x \\(",
+  "AUMENTO: \\S+ recusou \\d+x \\("
+ ],
+ [
+  "async function aumBusca(env, A, pula) { let of = null, falhas = [];",
+  "async function aumBusca(env, A, pula) { let of = null, falhas = []; const L60 = await lim1360(env, A); delete A.n1360; delete A.fim1360; if (L60) { if (!L60.n) return { of: null, falhas: ['a pensão acaba em ' + L60.fim + ' e nenhum prazo termina antes (B1360)'] }; A.banco = 'FACTA'; A.n1360 = L60.n; A.fim1360 = L60.fim; try { await cntMais(env, 'b1360_prazo'); } catch (e) {} }   /* B1360 */"
+ ],
+ [
+  "of = aumEscolhe(res.simulations, b);",
+  "of = aumEscolhe(A.n1360 ? (res.simulations || []).filter(z => !(z && +z.term > A.n1360)) : res.simulations, b);"
+ ],
+ [
+  "if (v94 && !A.ambos) return para1294(env, A, v94);   /* B1294 */",
+  "if (v94 && !A.ambos) return para1294(env, A, v94);   /* B1294 */ if (!A.ambos) { const v60 = await velha1360(env, A); if (v60) return para1360(env, A, v60); }   /* B1360 */"
+ ],
+ [
+  "{ const v94 = await velha1294(env, A); if (v94) return para1294(env, A, v94); }   /* B1294: refeita",
+  "{ const v94 = await velha1294(env, A); if (v94) return para1294(env, A, v94); const v60 = await velha1360(env, A, of); if (v60) return para1360(env, A, v60); }   /* B1360 · B1294: refeita"
+ ],
+ [
+  "&& !(await volta1216(env, old, 6 * 3600000))) { if (mo863)",
+  "&& !(['agente', 'junto', 'oferta'].includes(old.st) && await velha1360(env, old)) /* B1360 */ && !(await volta1216(env, old, 6 * 3600000))) { if (mo863)"
+ ],
+ [
+  "if (j30 === 2) return await nao('o aumento já saiu na oferta completa",
+  "const l60 = !!A9 && ['agente', 'junto', 'oferta'].includes(String(A9.st)) && !!(await velha1360(env, A9));   /* B1360: a oferta guardada passa do fim da pensão → o pedido vale */ if (j30 === 2 && !l60) return await nao('o aumento já saiu na oferta completa"
+ ],
+ [
+  "if (A9 && !j30 && !['fim', 'nao'].includes(String(A9.st))",
+  "if (A9 && !j30 && !l60 && !['fim', 'nao'].includes(String(A9.st))"
+ ],
+ [
+  "      if (soF50) { A.st = 'recusado';",
+  "      if (!soF50 && A.n1360 && A.banco === 'FACTA') { A.st = 'recusado'; A.prox = 0; A.tRec = Date.now(); A.motRec = msg; await aumPoe(env, A); await aumLog(env, A, 'B1360: a FACTA recusou o aumento (' + msg + ') e o Quali só faz 108x, que passa do fim da pensão → item encerrado'); await aumNota(env, A, 'AUMENTO NÃO APROVADO — a FACTA recusou (' + msg + '). A pensão acaba em ' + A.fim1360 + ' e o Quali só faz em 108x: não existe outro banco (B1360). Não é pendência da Stefany.'); await aumAgente(env, A, 'B1360: a FACTA NÃO aprovou o aumento (' + msg + '). A pensão acaba em ' + A.fim1360 + ' e o Quali só faz em 108x, que passa dessa data: NÃO existe outro banco. Avise o cliente AGORA, com honestidade e em 1 mensagem, que o banco não aprovou o aumento, e siga com o resto da oferta. Não escreva STEFANY: PENDENTE.'); return; }\n      if (soF50) { A.st = 'recusado';"
+ ]
+]

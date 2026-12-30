@@ -1,0 +1,20 @@
+// B1360, parte 2 (falha 6165): o pedido OFERTA AUMENTO do agente passa quando a oferta guardada vai além do fim da pensão. SEM ENVIO; dados inventados; mundo do teste_b1230.mjs.
+// uso: node --no-warnings nuvem/teste_b1360b.mjs (WORKER=/pasta/worker.js para outra cópia)
+import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url'; import { spawnSync } from 'node:child_process';
+const AQUI = path.dirname(fileURLToPath(import.meta.url)), WK = path.resolve(process.env.WORKER || path.join(AQUI, 'worker.js'));
+const t0 = fs.readFileSync(path.join(AQUI, 'teste_b1230.mjs'), 'utf8'), c1 = t0.indexOf('const J = h =>'); if (c1 < 0) throw new Error('teste_b1230 mudou');
+let c = t0.slice(0, c1); const tr = (a, b) => { if (c.split(a).length !== 2) throw new Error('molde: ' + a); c = c.replace(a, () => b); };
+tr("new URL('./worker.js', import.meta.url).pathname", JSON.stringify(WK)); tr('export { agFaz, aumLe }', 'export { agFaz, aumLe, aumConfere }'); tr("troca('export default {', 'const WK = {');", "troca('export default {', 'const WK = {'); troca('async function aumAgente(', 'async function aumAgente(env, A, t) { globalThis.__AG.push(t); }\\nasync function aumAgenteReal(');"); tr('globalThis.__B = [];', 'globalThis.__B = []; globalThis.__AG = [];'); tr('idade: 73', 'idade: o.id || 71'); tr('renda: 1621, cep', 'renda: 1773.6, cep'); tr("esp: '41', nb", "esp: o.esp || '41', nb");
+tr("if (/newcorban/.test(u)) return", "if (/integrations\\/operations/.test(u)) { S.ops = (S.ops || 0) + 1; if (o.cai) return R({ message: 'x' }, 500); return R({ data: o.op || {} }); } if (/newcorban/.test(u)) return");
+c += `
+const FIC = { beneficio: '0' + NB }, J = (st, h, term, x) => Object.assign({ st, tOf: T0 - h * H, banco: 'QUALIBANK', esp: '21', idade: 50, cpf: CPF, ficha: FIC, of: { term, released_amount: 1339.26, installment: 30.6, t: T0 - h * H } }, x || {}), saiu = M => M.S.zap.some(x => /aumento/i.test(x) && /SIM/.test(x));
+const roda = async (aum, o = {}) => { const M = await mundo(Object.assign({ aum, id: 50, esp: '21' }, o)); if (o.fim !== '') await M.env.DB.prepare('INSERT OR REPLACE INTO kv (k, v, exp) VALUES (?1, ?2, ?3)').bind('cota1333:' + NB, JSON.stringify({ d: o.fim || '2035-12-27' }), Date.now() + 9e9).run(); return await M.pede(); };
+let M = await roda(J('junto', 0.3, 108)); T('caso real: na oferta completa de hoje, em 108x → o pedido vale', saiu(M) && M.aum().st === 'oferta' && !/já saiu na oferta completa/.test(M.log()), [M.r, M.S.zap, M.log().slice(-700)]);
+for (const st of ['oferta', 'agente']) { M = await roda(J(st, 1, 108)); T(st + ' em 108x: o pedido vale', saiu(M), M.log().slice(-500)); }
+M = await roda(J('junto', 0.3, 96)); T('a de 96x cabe: não repete', !saiu(M) && /já saiu na oferta completa/.test(M.log()), M.log().slice(-400)); M = await roda(J('oferta', 1, 96)); T('oferta certa aberta: não repete', !saiu(M) && /já está em oferta/.test(M.log()), M.log().slice(-400));
+M = await roda(J('junto', 0.3, 108), { fim: '' }); T('sem data guardada: como era', !saiu(M) && /já saiu na oferta completa/.test(M.log())); M = await roda(J('junto', 0.3, 108), { fim: '2046-12-27' }); T('data longe: como era', !saiu(M));
+M = await roda(J('link', 1, 108, { proposta: 'QUA0001' })); T('link vivo: não oferece', !saiu(M) && /já está em link/.test(M.log())); M = await roda(J('oferta', 1, 108, { proposta: 'QUA0001' })); T('com proposta: não oferece', !saiu(M));
+M = await roda(J('junto', 0.3, 108, { esp: '41' })); T('não é pensão: como era', !saiu(M)); M = await roda(J('junto', 0.3, 108), { env: { B1360: '0' } }); T('B1360 = 0: como era', !saiu(M) && /já saiu na oferta completa/.test(M.log()));
+console.log('teste_b1360b: ' + ok + ' certos · ' + er + ' errados'); process.exit(er ? 1 : 0);`;
+const arq = path.join(AQUI, '.tmp_b1360b_' + process.pid + '.mjs'); fs.writeFileSync(arq, c); let r; try { r = spawnSync(process.execPath, ['--no-warnings', arq], { encoding: 'utf8', timeout: 160000 }); } finally { fs.unlinkSync(arq); }
+console.log((r.stdout || '') + (r.stderr || '').slice(0, 1500)); process.exit(r.status === 0 ? 0 : 1);

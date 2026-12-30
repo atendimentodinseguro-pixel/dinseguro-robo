@@ -6,8 +6,8 @@ const i = s.indexOf('const AUM_TRANS ='), f = s.slice(i, s.indexOf('async functi
 const LIM = 'Limite de requisições em janela curta atingido. Aguarde alguns instantes.';
 const OF = { status: 'success', offer_token: 't', released_amount: 1800, installment: 40, term: 108 };
 async function roda(env, passos) { const esp = []; let n = 0;
-  const m = new Function('aumBancos', 'aumSimula', 'aumEscolhe', 'aumCadastra', 'dorme2', 'brl2', f + 'return { aumBusca, aumSoTrans };')(
-    () => ['FACTA'], async () => { const p = passos[Math.min(n++, passos.length - 1)]; if (typeof p === 'string') throw new Error(p); return { simulations: p }; }, x => x[0] || null, async () => 0, async t => { esp.push(t); }, String);
+  const m = new Function('aumBancos', 'aumSimula', 'aumEscolhe', 'aumCadastra', 'dorme2', 'brl2', 'lim1360', f + 'return { aumBusca, aumSoTrans };')(
+    () => ['FACTA'], async () => { const p = passos[Math.min(n++, passos.length - 1)]; if (typeof p === 'string') throw new Error(p); return { simulations: p }; }, x => x[0] || null, async () => 0, async t => { esp.push(t); }, String, async () => null);   /* B1360: sem data de fim da pensão */
   const B = await m.aumBusca(env, {}); return { B, n, esp, fila: m.aumSoTrans(B.falhas, env) }; }
 let r = await roda({}, [LIM, [OF]]); T('limite e depois oferta', r.B.of && r.n === 2 && r.esp[0] === 8000);
 r = await roda({}, [LIM]); T('limite 2 vezes: para e vai para a fila', !r.B.of && r.n === 2 && r.fila);

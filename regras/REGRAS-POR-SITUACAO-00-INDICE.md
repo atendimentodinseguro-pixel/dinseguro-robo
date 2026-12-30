@@ -705,3 +705,5 @@
 - B1325 (30/12, engenheiro, falha 5902): QUEM RECEBEU O SEM MARGEM NÃO LEVA "ainda tem interesse na simulação?". Arquivo 09. Chave B1325 = 0.
 - B1323 (30/12, engenheiro, falha 5894): A RECUSA DA OFERTA AUMENTO DIZ DE QUAL CPF É ("simulei o CPF final …"). Completa a B1318. Chave B1323 = 0.
 - B1329 a B1332 (30/12, engenheiro, falhas 5925, 5917, 5924 e 5926): SILÊNCIO NÃO LEVA "PERFEITO"; QUEM ASSINOU NÃO LEVA O TOQUE DA SIMULAÇÃO; OFERTA AUMENTO ACHA O CLIENTE PELO HISTÓRICO; PEDIDO SEGUE A SIMULAÇÃO NA CONVERSA NOVA. Arquivo 09. Chaves B1329 a B1332 = 0.
+- B1360 (30/12, engenheiro, falha 6165): AUMENTO DE PENSÃO QUE ACABA ANTES DAS 108 PARCELAS VAI NA FACTA, no maior prazo que termina antes. Arquivo REGRAS-ESSENCIAIS. Chave B1360 = 0.
+- B1361 (30/12, engenheiro, falha 6166): TAREFA 'AJUSTE DO REFIN NO C6' SAI DA LISTA DA STEFANY quando o refin já foi ajustado ou está no `b1304_fora`. Chave B1361 = 0.
