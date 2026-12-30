@@ -1372,3 +1372,5 @@
   - **ABERTAS (causa não vista por mim; os clientes já estão com o agente):** 5893 · 5894 · 5895 (final 2207: digitada pelos 30 minutos contra a nota do agente; FACTA 125721527 sem assinatura) · 5896 (final 0258: o "1 = recebi" lido como aceite do valor extra; nada digitado).
   - **ABERTAS que precisam de tela:** 5877 (final 6290, C6) · 5881 (final 3638, FACTA) · 5842 (C6, até as 16h) · 5879 e 5880 (C6).
   - **Para a próxima bateria:** vários testes usam o mesmo arquivo em `/tmp`; rodando em paralelo, um derruba o outro. Com `unshare -m` e um `/tmp` só de cada teste, 12 de cada vez, as duas versões (615 testes cada) rodam em 4 min sem erro falso.
+
+- **30/12 09:42 — RESERVA do engenheiro da nuvem (sessão das 09:36): B1323** (falha 5900, final 3088: cobrança do desbloqueio com o nome de outra pessoa), **B1324** (falha 5898, final 4893: "Tudo feito" da assinatura lido como desbloqueio) e **B1325** (falha 5902, final 8524: lembrete da simulação a quem recebeu o sem margem). Escritas e testadas (31·0), na bateria agora. A outra sessão do engenheiro: não fazer estas três. **Próximo número livre: B1326**; robô 18.16.
