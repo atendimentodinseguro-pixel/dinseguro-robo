@@ -45,7 +45,7 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 - **Notas minhas em conversa (nenhuma mensagem a cliente):** final 0984 (15:51 e 15:58) e final 8074 (15:53, duas).
 - **16:27, B1367 PRONTA NA RESERVA** (`tools/deploy/reserva/b1367/`: gerador, teste e `COMO-PUBLICAR.md`), 3 trechos, só a nuvem. `teste_b1367` 22 certos (o código do ar erra 16); 14 testes vizinhos iguais antes e depois; **bateria inteira igual antes e depois** (662 e 663 arquivos, as mesmas 11 falhas antigas, nenhuma diferença). Espera o OK da Stefany (perguntado no fim da resposta das 16:30). **Ainda não visto com cliente de verdade:** a volta saindo sozinha pela nuvem.
 - **CCB do Quali, dois clientes de 60+ no TO (regra B1011), vista com cliente de verdade pela primeira vez:** final 1864 (3 trocas, "Análise Manual - Pendente" desde 15:04 a 15:21 de hoje) e **final 0614 (1 troca, na mesma situação desde 29/12 11:23)**. O Quali espera a CCB assinada + selfie; o robô não baixa a CCB e o engenheiro não tem tela. A pressa do final 1864 diminuiu: às 16:11 a cliente contou que o cyber abre em 31/12; o agente prometeu retorno a ela às 17h. **Fica com a Stefany (ou com este chat, se ela der o OK para abrir a tela do Quali).**
-- **Próximo número livre: B1369** (a B1368 é do engenheiro); robô 18.18 (do chat principal).
+- **Próximo número livre: B1370** (a B1368 e a B1369 são do engenheiro); robô 18.18 (do chat principal).
 
 ## 30/12 15:23 — chat da auditoria (conta 2): B1320 NO AR 15:21 (C6 novo: conta do benefício separada da do crédito; OK da Stefany 15:14 "SIM")
 
