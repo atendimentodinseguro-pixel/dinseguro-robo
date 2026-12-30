@@ -1,0 +1,14 @@
+[
+ [
+  "async function trata(env, ev) { let g9 = '';",
+  "/* B1303 (engenheiro 30/12, falha 5837): alguém escreveu no GRUPO interno \"Tarefas rápidas\" pelo WhatsApp e a nuvem atendeu o grupo como cliente nos dois números web que estão nele (Atendimentos 8 e 12): apresentação, \"Vi sua mensagem aqui…\" e chamada do agente, e um número nosso lia a mensagem do outro. Conversa de grupo não é cliente: a nuvem não responde, não anota e não chama o agente. Grupo = marca de grupo no evento, endereço @g.us, ou número com 18 algarismos ou mais (telefone tem no máximo 15). Também segura no envio e na chamada do agente. B1303 = 0 desliga; contador b1303_grupo */\nconst b1303On = env => String((env && env.B1303) || '1') !== '0';\nfunction num1303(f) { const s = String(f || ''); if (/^bm:/.test(s)) return false; const d = s.replace(/\\D/g, ''); return /@g\\.us\\b/i.test(s) || d.length >= 18; }\nfunction grupo1303(env, ev) { try { if (!b1303On(env) || !ev || /^bm:/.test(String(ev.sessionId || ''))) return false; const r = ev.raw_message || {}, k = r.key || {}; return [ev.group, ev.isGroup, r.isGroup, r.isGroupMsg, (ev.conversation || {}).group].some(x => x === true) || [ev.chatId, r.from, r.chatId, r.remoteJid, k.remoteJid].some(x => typeof x === 'string' && num1303(x)); } catch (e) { return false; } }\nasync function trata(env, ev) { if (grupo1303(env, ev)) { try { await cntMais(env, 'b1303_grupo'); } catch (e) {} return; }   /* B1303 */ let g9 = '';"
+ ],
+ [
+  "async function zrEnvia(env, sid, fone, texto, p1117) {",
+  "async function zrEnvia(env, sid, fone, texto, p1117) { if (typeof b1303On === 'function' && b1303On(env) && !/^bm:/.test(String(sid || '')) && num1303(fone)) return { ok: false, http: 0, grupo: 1 };   /* B1303 */"
+ ],
+ [
+  "async function chamaClaude(env, ag, fone, nome, conv, motivo, txt, plat, velho) {",
+  "async function chamaClaude(env, ag, fone, nome, conv, motivo, txt, plat, velho) { if (typeof b1303On === 'function' && b1303On(env) && !/^bm:/.test(String(conv || '')) && num1303(fone)) return 'grupo do WhatsApp: agente não chamado (B1303)';   /* B1303 */"
+ ]
+]

@@ -392,4 +392,5 @@ Fala dela: "em vez de ficar mandando agora dentro do robô, pode mandar direto p
 - **Conversa no 8, 11 ou 12 só com mensagem nossa** foi aberta pelo nosso próprio envio: para a nuvem ela não existe, e fecha calada depois de 24 h sem resposta. O atendimento do cliente está na outra conversa, a do 0800 oficial.
 - **Pessoa da equipe falando com o cliente pelo celular** (mensagem que não saiu da nuvem, nas últimas 12 h): a nuvem e o agente não entram no meio; fica uma nota na conversa.
 - **Número sem WhatsApp:** depois da primeira recusa a nuvem não insiste por 30 dias.
+- **Grupo não é cliente (B1303, engenheiro 30/12, falha 5837):** os números web também recebem o que se escreve nos grupos em que estão. Conversa de grupo (no conector, `group = true`): a nuvem não responde, não anota e não chama o agente. Agente que cair numa: sem envio. `B1303 = 0` desliga.
 - **Desligar:** kv `b1277_fase` = 0 volta para a tela na hora; `B1277 = 0` desliga tudo.
