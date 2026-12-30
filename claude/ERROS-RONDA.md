@@ -1469,3 +1469,5 @@
   - **ABERTAS, só na tela:** 5909 (final 6984, Daycoval, até as 13:30) · 5970 e 5839 (ajuste no C6 até as 16h) · 5982 (final 8540, motivo da C6 980761576) · 5944, 5946 e 5949. As mais antigas não foram reabertas.
   - **NOVAS, 11:13 e 11:14, ABERTAS:** 5989 (final 5545) e 5990 (final 7132), iguais à 5986: a régua do desbloqueio parou porque o conteúdo padrão não saiu em 3 h. São três em 4 minutos; falta abrir as conversas para saber se foi falha de envio (o limite do Zap é suspeito, não confirmei) ou se o agente não mandou de propósito (no final 5545 há o recado 5870, de proposta sem margem pelo extrato). · 5988 (final 0833) repete a 5983: das 10:59 às 11:11 clientes esperaram uns 15 min por causa do limite do Zap.
   - **Próximo número livre: B1339**; robô 18.16.
+
+- **30/12 — RESERVA do engenheiro da nuvem (sessão das 11:39): B1339** (falhas 6014, 6010, 6009, 6001, 5996, 5993, 5992 e 5978: PEDIDO À NUVEM do agente sem resposta; mexo só na `agRelogio`, na leitura das conversas). **Próximo número livre: B1340**; robô 18.16.
