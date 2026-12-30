@@ -1,0 +1,20 @@
+/* B1393: 'AND · VALIDAR COMISSAO' sem a formalização não é proposta assinada (falhas 6290 a 6292) */
+import fs from 'fs'; import vm from 'vm';
+const S = fs.readFileSync(new URL('./worker.js', import.meta.url), 'utf8');
+const l = S.split('\n').find(x => x.startsWith('const c6AssTx ='));
+const faz = env => { const c = { ENV892: env, b931On: () => true }; vm.createContext(c); return vm.runInContext(l + '; c6AssTx', c); };
+let ok = 0, er = 0; const t = (n, a, b) => { if (a === b) ok++; else { er++; console.log('ERRO', n, a); } };
+const f = faz({});
+t('validar', f('AND · VALIDAR COMISSAO'), false);
+t('validar com til', f('AND · VALIDAR COMISSÃO '), false);
+t('validar + concluido', f('AND · VALIDAR COMISSAO · CONCLUÍDO'), true);
+t('analise credito', f('AND · ANALISE CREDITO'), false);
+t('analise credito concluido', f('AND · ANALISE CREDITO · CONCLUÍDO'), true);
+t('outra etapa', f('AND · ANALISE CORBAN'), true);
+t('integrada', f('INT · PAGO'), true);
+t('nao iniciado', f('AND · VALIDAR COMISSAO · NÃO INICIADO'), false);
+t('cancelada', f('CAN · VALIDAR COMISSAO'), false);
+t('vazio', f(''), false);
+t('sem env', faz(null)('AND · VALIDAR COMISSAO'), false);
+t('desligada', faz({ B1393: '0' })('AND · VALIDAR COMISSAO'), true);
+console.log(ok + ' certos, ' + er + ' errados'); process.exit(er ? 1 : 0);

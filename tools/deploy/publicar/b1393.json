@@ -1,0 +1,6 @@
+[
+ [
+  "const c6AssTx = tx => { const t = String(tx || ''); if (",
+  "const c6AssTx = tx => { const t = String(tx || ''); if (/^\\s*AND\\s*·\\s*VALIDAR\\s+COMISS[ÃA]O\\s*$/i.test(t) && String(((typeof ENV892 === 'undefined' ? null : ENV892) || {}).B1393 || '1') !== '0') return false; /* B1393 (engenheiro 30/12, falhas 6290 a 6292, final 8414): igual à B1335, para a etapa VALIDAR COMISSAO, que vem ANTES do link: 'AND · VALIDAR COMISSAO' sozinho valia como assinada e travou o AJUSTAR DADOS e o CANCELAR C6 de proposta sem assinatura. Com 'CONCLUÍDO' segue valendo. B1393 = 0 desliga */ if ("
+ ]
+]
