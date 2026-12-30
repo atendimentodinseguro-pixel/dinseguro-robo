@@ -449,6 +449,20 @@ Desligar: `B1175 = 0`.
 - `v1808_off = 1` desliga · `le1808_min` = de quantos em quantos minutos (5 a 60; 10 é o normal).
 - ⚠️ Esta parte vale para a aba do robô. Não abrir a lista Aprovação / Consulta do C6 em outra aba do mesmo Chrome enquanto ele lê: o C6 guarda a página e o filtro na sessão.
 
+## Robô 18.16: o ajuste do saldo que voltou no C6 usa os números da CIP (Stefany 30/12/2026 07:50 "Esse processo precisa ficar autônomo", 08:33 "saldos e parcelas tudo correto da CIP", 08:36 "entra e sai do cliente … aí fica travado", 08:56 "pode passar para a tabela normal da porte", OK às 09:03)
+
+- **O que estava errado:** o robô lia o saldo e a taxa DIGITADOS e nem olhava o lado da portabilidade. Quando a taxa verdadeira do contrato (a da CIP) era outra, o C6 recusava o Gravar.
+- **A ordem na tela (vista ao vivo em 30/12, das 08:28 às 09:20):**
+  1. Portabilidade: põe o prazo e a parcela que a CIP devolveu → Calcular → marca a tabela que aceita a taxa verdadeira.
+  2. Atualizar Lista de Contratos: é ela que leva o saldo e a taxa da CIP para o refin. Antes disso o refin mostra números velhos.
+  3. Refin com o Valor Solicitado em 0,00 → Calcular → marca a tabela de maior comissão em que o cliente recebe pelo menos o que assinou → Gravar.
+- **Tabela da portabilidade:** a que já estava, se ainda serve; taxa acima da Flex 1 → Normal (paga mais); taxa abaixo da Normal → Flex 1; abaixo de 1,35% não se ajusta. Invalidez e Especial só quando já eram a tabela da proposta.
+- **A parcela da portabilidade é sempre a que a CIP devolveu** (o C6 não aceita maior). A do refin é a assinada; se passar da CIP em até R$ 1,00, desce para ela. Diferença maior, duas portabilidades no mesmo refin ou tabela que ele não conhece → não mexe e avisa (`pess`).
+- **Uma visita só por cliente:** abre, calcula, grava ou sai pelo Voltar. Não coube → devolve o saldo, o prazo, a parcela e a taxa da CIP, para a nuvem usar nos outros bancos.
+- **O banco devolveu pedindo AJUSTAR TAXA PORT:** lê o limite de taxa nas Observações da portabilidade e avisa (`volta16`). Não muda a parcela da portabilidade (regra B519).
+- **A renovação da sessão não se atropela mais:** com a página do C6 lenta, a 18.14 abria outra proposta na página que estava saindo, deixava ela presa e renovava sem parar (provado no teste: mais de 20 aberturas seguidas da mesma proposta). Agora ele espera a página trocar.
+- **Teste:** `testes/teste_robo_1816.cjs` (21 casos). O teste da 18.14 passou a rodar com `v1816_off = 1`. `v1816_off = 1` volta à 18.14.
+
 ## Robô 18.14: o ajuste do saldo que voltou no C6 funciona com vários em fila (pedido da Stefany 30/12/2026 07:50 "O robo tem que fazer", "Esse processo precisa ficar autônomo")
 
 - **Por que:** em 30/12 voltaram 9 saldos e 7 pediam ajuste; nenhum saiu até as 8h. Três causas, vistas na tela do C6:
