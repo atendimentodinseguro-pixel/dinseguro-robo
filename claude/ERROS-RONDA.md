@@ -1559,3 +1559,5 @@
   - **ABERTAS, só na tela:** 6107 (final 6984, Daycoval; a janela de 24 h fecha às 14:26) · 6091 (final 7259).
   - **ABERTAS, novas, sem ver a causa no código:** 6117 (final 1695) · 6118 (final 2010: a troca já está sendo digitada) · 6119 (final 1864: dois CPFs no mesmo telefone) · 6120 (final 6434) · 6122 (final 6525) · 6123 (final 2796).
   - **Próximo número livre: B1354** (a B1353 é da auditoria); robô 18.18.
+
+- **30/12 14:04 — chat principal (conta 2): B1354 RESERVADA.** A conferência dos avisos da portabilidade (B1126/B1151/B1220) está cega desde a B1277 (29/12 19:24): o `de` da `lt` ganhou " · Atendimento N" no fim e a `conf1126Faz` lê o código como "o que vem depois do último ·". Rodada das 11h de hoje: 19 "sem aviso", e os 10 que conferi tinham recebido. Mexo só na linha que monta `P.wa` dentro da `conf1126Faz` e numa função nova (`cod1354`). Detalhes no diário (`regras/PASSAGEM-ATUAL.md`, 30/12 13:54). **Próximo número livre: B1355**; robô 18.18.
