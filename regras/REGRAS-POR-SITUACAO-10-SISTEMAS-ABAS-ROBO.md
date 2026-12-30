@@ -449,6 +449,19 @@ Desligar: `B1175 = 0`.
 - `v1808_off = 1` desliga · `le1808_min` = de quantos em quantos minutos (5 a 60; 10 é o normal).
 - ⚠️ Esta parte vale para a aba do robô. Não abrir a lista Aprovação / Consulta do C6 em outra aba do mesmo Chrome enquanto ele lê: o C6 guarda a página e o filtro na sessão.
 
+## Robô 18.14: o ajuste do saldo que voltou no C6 funciona com vários em fila (pedido da Stefany 30/12/2026 07:50 "O robo tem que fazer", "Esse processo precisa ficar autônomo")
+
+- **Por que:** em 30/12 voltaram 9 saldos e 7 pediam ajuste; nenhum saiu até as 8h. Três causas, vistas na tela do C6:
+  - **O C6 guarda na sessão da tela (FISession) a última proposta aberta.** Depois de uma recusa, clicar em outra proposta abre a anterior. O robô via a parcela errada e parava (certo parar, errado não tentar de novo).
+  - **Quando só cabia na taxa cheia, o campo Valor Solicitado ficava 0,00 na hora de gravar.** O C6 respondeu "Dados da simulação foram alterados". Que foi o zero que causou é a explicação mais provável, não provada.
+  - **Proposta aberta fica presa cerca de 54 minutos** para as outras sessões.
+- **O que ele faz agora:** uma sessão nova por ajuste (entra em `/`, que o C6 abre com outra FISession); abriu outra proposta → renova e tenta de novo, até 4 vezes; recalcula com o Valor Solicitado = saldo + troco (nunca grava zerado; na taxa cheia usa o menor valor acima do assinado); se o C6 recusar o Gravar e a proposta continuar em AJUSTAR TABELA, faz mais uma vez; solta em *Serviços → Desbloquear Minhas Propostas* só a trava que ele mesmo deixou (a hora da trava tem de bater com o clique dele; presa por uma pessoa, não solta).
+- **Com a aba atrás:** as esperas do ajuste andam num relógio que o Chrome não atrasa (cada ajuste levava de 10 a 20 minutos). A aba do C6 também não recarrega por versão nova no meio de um ajuste.
+- **Atividade nova "AJUSTAR TAXA PORT" (visto em 30/12):** com a ordem `mg_<nº>_p1` ele só LÊ a tela e devolve os números, sem dado do cliente. Não grava.
+- **O que ele devolve:** a mensagem inteira do C6 e a tela em números (`det`), para achar a causa sem abrir o C6.
+- **Teste:** `testes/teste_robo_1814.cjs` (33 casos numa tela do C6 de mentira, com sessão, trava, recusa e aba atrás). `v1814_off = 1` desliga tudo e volta à 18.13.
+- ⚠️ Não abrir o C6 em outra aba do mesmo Chrome: divide a sessão com o robô (em 30/12, às 07:56, a aba dele caiu no login).
+
 ## Robô 18.13: reapresenta o pagamento que o Quali devolveu (pedido da Stefany 29/12/2026 17:41 e 18:02)
 
 - **Por que:** na hora de pagar, o Quali troca a conta da proposta pela conta do INSS; se ela não recebe, o pagamento volta e ficava parado até alguém ver.
