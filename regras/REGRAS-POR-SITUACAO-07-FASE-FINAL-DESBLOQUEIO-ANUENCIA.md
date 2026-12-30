@@ -429,7 +429,7 @@ Palavras dela: "no dia 91 ele recebe a mensagem às 6h da manhã" · "Mesmo no f
 - ⛔ **Não dizer quando o dinheiro cai (Stefany 30/12/2026 15:01):** "Não fale que o dinheiro vai cair só na segunda-feira, que em alguns casos ele cai antes. Então não dá para afirmar isso. Nem que sim, nem que antes, nem que depois." Em feriado, sábado, domingo e 31/12, a mensagem diz que o empréstimo já pode ser liberado e pede o desbloqueio, sem data do dinheiro. O agente faz igual: já pediu a liberação ao banco e avisa assim que cair.
 - **Vale no lugar de:** "quem completa em 01, 02 ou 03/01 continua em 04/01" (B1286), "sábado, domingo ou feriado passa para o próximo dia útil" (B196, B1116) e a linha "o dinheiro pode cair no mesmo dia ou na segunda-feira, 04/01" (B1286).
 - **O texto do "chegou o dia" é o modelo padrão, também quando alguém manda à mão (Stefany 30/12/2026 07:40: "Pode voltar o modelo padrão para os próximos").** Em dia sem banco, o mesmo modelo sem o "pode cair na sua conta hoje".
-- **Na nuvem: B1353** (`tools/deploy/reserva/b1353/`). Pronta em 30/12 às 15h10; só vale depois de publicada (ver o fim do `claude/ERROS-RONDA.md`). Desligar: `B1353 = 0`.
+- **Na nuvem desde 30/12/2026 15:11: B1353** (OK da Stefany 15:10). Vale para a contagem, o "chegou o dia", a pergunta de 2 h depois, o aviso de aprovado e o recado ao agente. Desligar: `B1353 = 0`.
 
 ## Quem pediu cancelamento recebe a contagem dos 90 dias também pelo WhatsApp Web [B1291]
 

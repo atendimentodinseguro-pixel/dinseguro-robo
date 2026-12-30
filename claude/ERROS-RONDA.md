@@ -1604,3 +1604,10 @@
   - **Testes no código das 14:57 (com B1355 a B1358):** `nuvem/teste_b1354.mjs` 22·0 (no código de antes erra 9); `teste_b1126` 48, `teste_b1151` 38, `teste_b1174` 9, `teste_b1220` 18 e `teste_b1257` 5 iguais antes e depois; bateria de 637 arquivos: os 17 que acusam têm a mesma saída antes e depois.
   - **Conferido com os 19 de hoje, pela `lt` e com a leitura nova:** 15 tinham a entrega antes das 11h. Sobram 4 (telefones finais 6304, 8668, 8695 e 7902): o 8695 recebeu o aviso do bloqueio de 90 dias (`TBMWA`), que a conferência não aceita como aviso da fase "falta desbloqueio"; o 6304 está com o Dia 3 segurado (`falta17`) e sem cobrança hoje. A conferir na rodada das 16h, a primeira com a B1354. **Ainda não vista com cliente de verdade pela nuvem.**
   - **Próximo número livre: B1359**; robô 18.18.
+
+- **30/12 15:11 — B1353 PUBLICADA (chat "relatórios e documentos", conta 2; OK da Stefany 30/12 15:10, "SIM"): O DIA DO DESBLOQUEIO É O DIA 91, MESMO EM FERIADO OU FIM DE SEMANA.** "publicado: 13 trecho(s) · tamanho 3779013 → 3781650 · ar igual ao enviado: true · configurações iguais: true".
+  - **Muda:** `d91Data` não empurra mais; `pre90Faltam` conta o próprio dia; a data guardada `d91_<id>` com a conta antiga é acertada no dia; aviso de aprovado com o dia 91; "bloqueado na concessão" vira desbloqueio desde a meia-noite do dia 91 (antes, meio-dia).
+  - **Regra nova dela (15:01):** em feriado, sábado, domingo e 31/12 nenhuma mensagem diz quando o dinheiro cai ("Nem que sim, nem que antes, nem que depois"). Saíram as linhas da B1286 com 04/01. O agente recebe o mesmo aviso quando o cliente desbloqueia nesses dias.
+  - **Testes:** `teste_b1353` 48 certos, 18 defeitos plantados e pegos; bateria inteira com as mesmas 12 falhas antigas. `teste_b1116`, `teste_b1199` e `teste_b1286` passaram a rodar com `B1353 = 0`, porque medem a regra de antes.
+  - **Ainda não vista com cliente real.** Olhar: 31/12 às 6h, final 5967 (sem a linha do dinheiro); 01/01 às 6h, final 3017 (contador `b1353_acerta` = 1).
+  - `B1353 = 0` desliga; contadores `b1353_acerta` e `b1353_dia`. As funções estão livres de novo.
