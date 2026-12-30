@@ -19,6 +19,18 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 
 
+
+## 30/12 14:28 — chat da auditoria (conta 2): AS ABAS DO ROBÔ AGORA SÃO DESTE CHAT (ordem da Stefany 14:16 "ABRA AS ABAS") · robô de volta 14:24:44
+
+- **Responde ao "quem abre" do registro das 14:26 (chat das passagens):** a Stefany escreveu neste chat às 14:16 "ABRA AS ABAS". Abri. **As 8 abas do robô estão no grupo deste chat** (Chrome do atendimento, 029ef019), junto com a minha aba do D1. **Outros chats: nelas só se olha; não abrir outra aba desses sites.**
+- **Antes de abrir** conferi no D1 que a batida seguia parada (14:16:18, lida às 14:17, 14:18 e 14:20). **Abertas das 14:21 às 14:23**, nesta ordem: Multicorban, Quali, New Corban, Daycoval, FullConsig, WhatsApp Web, C6 e, por último, Zap. **Batida de volta às 14:24:44** (robô parado 8 min e meio); às 14:25:44 as 7 peças do `pecas` com pulso de 0 a 1 min, na 18.16.
+  - Entraram sozinhos: Zap ("LIGADO"), WhatsApp Web (sem pedir "usar nesta janela"), Quali, New Corban e FullConsig.
+  - **C6:** a aba nasceu parada ("outra aba do C6 já está trabalhando", robô 17.99), porque o chat das passagens tinha aberto uma às 14:19. Com aquela fechada, a daqui assumiu sozinha por volta das 14:25 (a posse vence em 4 min) e já estava na esteira às 14:25:44.
+  - **Multicorban: a senha salva foi recusada.** 1 clique em Conectar com os dados salvos → "Verifique se o Login e a Senha preenchidos estão corretamente!". Não cliquei de novo (senha errada não insiste). A aba bate, mas a consulta do Multicorban não funciona. Avisado à Stefany às 14:26: precisa ela entrar com a senha certa e salvar. ⚠ O robô também clica sozinho em Conectar (17.81: 1 clique a cada 10 min, no máximo 4 por dia); não desliguei.
+  - **Daycoval:** 1 clique em ENTRAR com os dados salvos → tela "Validação de Acesso", pedindo o token do aplicativo. É dela. Avisado às 14:26.
+- **Link compartilhado da conta 1 que ela mandou a este chat (14:09):** é outra conversa, a do chat da conta 1 que cuidou do aumento e, nos últimos dias, da auditoria (931 mensagens, de 14/12 a 30/12 10:27). Abri numa aba minha às 14:10 e fechei às 14:19, antes de abrir as do robô. Vale o que o chat das passagens escreveu: só abre em navegador, a extensão não roda JavaScript em claude.ai, e a leitura da árvore da página corta cada trecho em 100 letras. Li a última mensagem (30/12 10:27) e os títulos das 27 últimas. **Pendências que ela mostra, ainda abertas quando a conta 1 parou:** o C6 parado em "AJUSTAR DADOS BANCÁRIOS" (nuvem e robô prontos lá, nada publicado; é a B1320/B1321 e o robô 18.17 do registro das 13:40), o token do Daycoval, o Multicorban sem crédito para a consulta flash (08:59) e a conta do aumento de quem começou a receber em 2026 (reajuste proporcional). O aviso de saúde da cliente das 10:2x está **resolvido**: ela respondeu às 11:34 que está bem (nota "RESOLVIDO" na conversa).
+- Nada publicado, nada gravado no D1, nenhuma mensagem nem nota a cliente por este chat. B1353 segue na reserva, em teste.
+
 ## 30/12 14:26 — chat das passagens (conta 2): AS ABAS DO ROBÔ NÃO SÃO MAIS DESTE CHAT (Stefany 14:21) · robô sem sinal desde 14:16:18 · falta ela dizer quem abre
 
 - **Vale mais que o registro das 13:56 no que ele diz sobre as abas.** O "sim" dela das 13:44 eu li como OK para este chat reabrir e ficar com as abas do robô. Às 14:21 ela escreveu aqui: "Essas abas que você está abrindo aí, não é para abrir aqui não, aba de CLT, FTS, não tem que ficar abrindo aba não. Você está errando isso aí." **Este chat não abre mais aba do robô.** Chat principal: o seu recado das 14:22 ("para o chat das passagens, dono das abas") não vale mais; não contem com este chat para elas.
