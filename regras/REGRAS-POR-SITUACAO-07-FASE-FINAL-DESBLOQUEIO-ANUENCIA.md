@@ -428,6 +428,7 @@ Palavras dela: "no dia 91 ele recebe a mensagem às 6h da manhã" · "Mesmo no f
 - **"Chegou o dia" com o vídeo: DDB + 91 dias corridos, às 6h, sem empurrar para o dia útil.** A frase dela cita feriado; sábado e domingo seguem a mesma lógica (o desbloqueio é no Meu INSS, não no banco).
 - **O dinheiro é outra data:** só cai em dia de banco. Se o dia 91 não é dia de banco, a mensagem diz que ele já pode desbloquear hoje e que o dinheiro cai a partir do próximo dia de banco, com a data. Não prometer o dinheiro para o feriado.
 - **Vale no lugar de:** "quem completa em 01, 02 ou 03/01 continua em 04/01" (B1286) e "sábado, domingo ou feriado passa para o próximo dia útil" (B196, B1116) para o dia do DESBLOQUEIO. A data do DINHEIRO continua como era.
+- **O texto do "chegou o dia" é o modelo padrão, também quando alguém manda à mão (Stefany 30/12/2026 07:40: "Pode voltar o modelo padrão para os próximos").** Em 30/12 uma mensagem saiu à mão sem o "já pode cair na sua conta hoje"; foi só aquela. Dia 91 sem banco (feriado, sábado, domingo): usar a linha da data do dinheiro já aprovada para 31/12 (B1286).
 - **⚠ A nuvem ainda NÃO faz isso:** `d91Data` empurra para o dia útil. Pedido no topo do `PASSAGEM-ATUAL.md`, 30/12.
 
 ## Quem pediu cancelamento recebe a contagem dos 90 dias também pelo WhatsApp Web [B1291]
