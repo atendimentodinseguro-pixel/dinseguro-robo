@@ -1,0 +1,6 @@
+[
+ [
+  "' → resposta do banco: NÃO peça OFERTA AUMENTO de novo hoje' : ''));   /* B863",
+  "' → resposta do banco: NÃO peça OFERTA AUMENTO de novo hoje' : '') + (String(env.B1323 || '1') !== '0' ? ' · simulei o CPF final ' + so2(P.cpf).slice(-4) : '') /* B1323 (engenheiro 30/12, falha 5894): casal no mesmo telefone, a recusa não dizia de quem era. B1323 = 0 desliga */);   /* B863"
+ ]
+]

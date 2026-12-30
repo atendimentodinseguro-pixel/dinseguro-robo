@@ -3,7 +3,7 @@
 process.env.TZ = 'America/Sao_Paulo';
 import { DatabaseSync } from 'node:sqlite'; import fs from 'node:fs'; import os from 'node:os';
 let src = fs.readFileSync(process.env.W8SRC || new URL('./worker.js', import.meta.url).pathname, 'utf8').replace('export default {', 'const W1317 = {') + '\nexport { zrArqUrl, soCpf979, agFaz, mem867Poe, f2Poe, f2ExtratoVe, MARCA };\n';
-const a = 'async function aumOfereceP(env, P, base, origem, mg, com, mo863) { try {'; if (!src.includes(a)) throw new Error('não achei a aumOfereceP'); src = src.replace(a, 'async function aumOfereceP(env, P, base, origem, mg, com, mo863) { if (globalThis.__AUMP) return globalThis.__AUMP(P, com); try {');
+const a = 'async function aumOfereceP(env, P, base, origem, mg, com, mo863) { try {'; if (!src.includes(a)) throw new Error('não achei a aumOfereceP'); src = src.replace(a, 'async function aumOfereceP(env, P, base, origem, mg, com, mo863) { if (globalThis.__AUMP) return globalThis.__AUMP(P, com, mo863); try {');
 const b = 'const d = await f2ExtratoBaixa(env, A); R = d.erro ? d : await extratoLe1687(d.b);'; if (!src.includes(b)) throw new Error('não achei a leitura'); src = src.replace(b, 'globalThis.__URL = A.url; R = { erro: "teste" };');
 const ARQ = os.tmpdir() + '/worker_b1317_' + process.pid + '.mjs'; fs.writeFileSync(ARQ, src); const W = await import(ARQ); fs.unlinkSync(ARQ);
 let ok = 0, er = 0; const T = (n, c, i) => { if (c) ok++; else { er++; console.log('ERRO:', n, i === undefined ? '' : JSON.stringify(i).slice(0, 700)); } };
@@ -24,16 +24,19 @@ MSGS = [{ _id: 'm', autor: 'usuario', createdAt: new Date().toISOString(), mensa
 globalThis.__URL = ''; await W.f2ExtratoVe(mundo().env, { fone: F, conv: CV, sid: SID }); T('a leitura do extrato acha o PDF', globalThis.__URL === U2, globalThis.__URL);
 globalThis.__URL = ''; await W.f2ExtratoVe(mundo({ B1317: '0' }).env, { fone: F, conv: CV, sid: SID }); T('B1317 = 0: a leitura não acha (era assim)', globalThis.__URL === ''); MSGS = [];
 // ---- B1318
-const pede = async (o = {}) => { const M = mundo(o.env), rec = []; globalThis.__AUMP = async (P, com) => { rec.push({ P, com }); return true; }; const ag = Date.now(), fic = { renda: 5510.64, valorBeneficio: 5510.64, beneficio: '1234567890', nascimento: '01/01/1968', ddb: '10/10/2015' };
+const pede = async (o = {}) => { const M = mundo(o.env), rec = []; globalThis.__AUMP = async (P, com, mo) => { rec.push({ P, com }); if (o.recusa) { Object.assign(mo, { q: 'banco', m: 'CPF IMPEDIDO DE OPERAR' }); return false; } return true; }; const ag = Date.now(), fic = { renda: 5510.64, valorBeneficio: 5510.64, beneficio: '1234567890', nascimento: '01/01/1968', ddb: '10/10/2015' };
   await W.f2Poe(M.env, Object.assign({ fone: F, fEnvio: F, conv: CV, sid: SID, cpf: ELE, nome: 'ELE', nm: 'Ele', st: 'zelok', idade: 62, esp: '42', ficha: fic, marg: 0, tSim: ag - 5 * 3600000 }, o.P));
   if (!o.semMem) await W.mem867Poe(M.env, { fone: F, fEnvio: F, sid: SID, conv: CV, nome: 'ELA', cpf: o.cpf || ELA, b1061: 1 }, { nome: 'ELA DE TESTE', especie: '21', idade: 58, margem: 0, ddb: '10/10/2015', valorBeneficio: '5510.64', contratos: [], cadastro: { nome: 'ELA DE TESTE', nascimento: '01/01/1968', beneficio: '9876543210' }, conta: null });
-  await W.agFaz(M.env, F, CV2, 'OFERTA AUMENTO'); return { rec, n: M.cnt('b1318_outro'), quem: rec[0] && rec[0].P.cpf }; };
+  await W.agFaz(M.env, F, CV2, 'OFERTA AUMENTO'); return { rec, log: await M.env.KV.get('log:f2') || '', n: M.cnt('b1318_outro'), quem: rec[0] && rec[0].P.cpf }; };
 let r = await pede(); T('casal: a oferta sai para quem foi consultado por último', r.rec.length === 1 && r.quem === ELA && r.n === 1, r); T('na conversa de agora e sem os toques que encerram', r.rec[0] && r.rec[0].P.conv === CV2 && r.rec[0].com === true, r.rec[0] && [r.rec[0].P.conv, r.rec[0].com]);
 r = await pede({ env: { B1318: '0' } }); T('B1318 = 0: usa o pedido do telefone (era assim)', r.quem === ELE && r.n === 0, r);
 r = await pede({ P: { tSim: Date.now() + 60000 } }); T('pedido mais novo que a consulta: vale o pedido', r.quem === ELE && r.n === 0, r);
 r = await pede({ cpf: ELE }); T('mesmo CPF: como antes', r.quem === ELE && r.n === 0, r);
 r = await pede({ semMem: 1 }); T('sem consulta guardada: como antes', r.quem === ELE && r.n === 0, r);
 r = await pede({ P: { st: 'sim' } }); T('pedido ainda vivo (simulação esperando): não troca de pessoa', r.quem !== ELA && r.n === 0, r);
+// ---- B1323
+r = await pede({ recusa: 1 }); T('recusa do banco: diz de qual CPF', /IMPEDIDO[^"]*simulei o CPF final 7735/.test(r.log), r.log.slice(-500));
+r = await pede({ recusa: 1, env: { B1323: '0' } }); T('B1323 = 0: não diz', /IMPEDIDO/.test(r.log) && !/simulei o CPF/.test(r.log), r.log.slice(-500));
 // ---- B1319
 const m = (autor, min, tx) => ({ autor, createdAt: new Date(Date.UTC(2026, 11, 30, 3, min)).toISOString(), mensagem: { type: 'text', mensagem: tx } }), CPFP = m('bot', 14, 'Olá! 😊 Para eu consultar agora o valor liberado para você, me manda o seu CPF, por favor?' + W.MARCA), Q = m('bot', 15, 'Qual benefício você recebe do INSS ou selecione Outro se não receber?'), V = m('bot', 16, 'Verifique a melhor opção para você.\nClique abaixo para receber outras opções:\n⬇️'), C = m('bot', 17, '👇 Escolha seu crédito: basta tocar no botão');
 T('menu do bot depois do pedido do CPF: só tem o pedido do CPF', W.soCpf979({}, [CPFP, Q, V, C]) === true);
