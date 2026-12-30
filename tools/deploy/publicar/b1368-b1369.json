@@ -1,0 +1,18 @@
+[
+ [
+  "async function f2GenteRetoma(env, P) { const ag = Date.now();",
+  "/* B1368 (engenheiro 30/12, falha 6195, final 0910): a B827 pediu o extrato, o PDF chegou e a B825 mandou a oferta do aumento, mas o pedido do extrato seguia em 'gente' e o zelador chamava o agente por uma pendência resolvida. Aumento criado depois do pedido do extrato = pendência resolvida; quem cuida dali em diante é o relógio do aumento. B1368 = 0 desliga; contador b1368_extr */\nasync function extr1368(env, P) { try { if (String((env && env.B1368) || '1') === '0' || !(+P.b827 > 0) || !/^B827: pedi o extrato/.test(String(P.parou || ''))) return false; const A = await aumLe(env, P.fone); return !!(A && A.b825 && +A.t0 > +P.b827); } catch (e) { return false; } }\nasync function f2GenteRetoma(env, P) { const ag = Date.now();"
+ ],
+ [
+  "await prox(ag + 30 * 86400000); return 0; }\n    const h = horaBR(); if (h < 8 || h >= 21) { await prox(f2Prox8(ag)); return 0; }",
+  "await prox(ag + 30 * 86400000); return 0; }\n    if (await extr1368(env, P)) { await env.DB.prepare('UPDATE f2 SET st = ?2, t = ?3 WHERE fone = ?1').bind(String(P.fone), 'zelok', ag + 30 * 86400000).run(); try { await cntMais(env, 'b1368_extr'); } catch (e) {} await f2Log(env, P, 'zelador: o extrato pedido chegou e o aumento já foi para a oferta → pendência resolvida (B1368)'); return 0; }\n    const h = horaBR(); if (h < 8 || h >= 21) { await prox(f2Prox8(ag)); return 0; }"
+ ],
+ [
+  "async function agRelogio(env) { f2MesLe(env);",
+  "/* B1369 (engenheiro 30/12, falha 6173, final 5782): o agente pediu AJUSTAR DADOS às 12:38 e às 12:47, a nuvem não leu a tempo, ele digitou pelo conector e escreveu '⛔ NUVEM: não digitar outro aumento'. Às 15:23 o cliente falou, o agente foi chamado, a nuvem leu o pedido velho e digitou o aumento em dobro, com outro link. Agora o AJUSTAR DADOS com mais de 30 min, com nota mais nova do agente que manda a nuvem não digitar, não é feito: fica como lido e a nuvem avisa em nota. Os outros pedidos seguem como antes. B1369 = 0 desliga; contador b1369_velho */\nfunction velho1369(env, ped, ms, ag) { try { if (String((env && env.B1369) || '1') === '0' || !ped || !/^AJUST(?:AR|E)\\b/i.test(String(ped.c || '').replace(/[*_`]/g, '').trim()) || ag - ped.t < 30 * 60000) return 0; return Math.max(0, ...(ms || []).filter(m => m && !m.isRemoved && m.autor === 'comentario' && (Date.parse(m.createdAt) || 0) > ped.t && /AGENTE NUVEM/.test(f2TxtMsg(m)) && /⛔\\s*NUVEM\\b[^:\\n]{0,24}:[^\\n]*\\bn[ãa]o\\s+(?:re)?digitar\\b/i.test(f2TxtMsg(m))).map(m => Date.parse(m.createdAt) || 0)); } catch (e) { return 0; } }\nasync function agRelogio(env) { f2MesLe(env);"
+ ],
+ [
+  "    if (par1339 > 1) { while (pend1339.size >= max1339)",
+  "    { const v69 = velho1369(env, peds[0], (g9.j && g9.j.messages) || [], ag); if (v69) { const u69 = await env.DB.prepare('UPDATE ag SET visto = ?2 WHERE fone = ?1 AND visto < ?2').bind(String(r.fone), peds[0].t).run(); if (u69 && u69.meta && +u69.meta.changes === 1) { try { await cntMais(env, 'b1369_velho'); } catch (e) {} await log(env, 'f2', String(r.fone).slice(-4) + ' B1369: AJUSTAR DADOS das ' + hm2(peds[0].t) + ' não foi lido na hora e a nota do agente das ' + hm2(v69) + ' manda não digitar → não fiz'); try { await nvNota(env, { fone: String(r.fone), fEnvio: String(r.fone), conv }, 'o PEDIDO À NUVEM: AJUSTAR DADOS das ' + hm2(peds[0].t) + ' não foi lido na hora, e a nota do agente das ' + hm2(v69) + ' manda não digitar. NÃO fiz o ajuste, para a proposta não sair em dobro. Se ele ainda for preciso, escreva o pedido de novo (B1369).'); } catch (e) {} } continue; } }   /* B1369 */\n    if (par1339 > 1) { while (pend1339.size >= max1339)"
+ ]
+]

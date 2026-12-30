@@ -709,3 +709,5 @@
 - B1361 (30/12, engenheiro, falha 6166): TAREFA 'AJUSTE DO REFIN NO C6' SAI DA LISTA DA STEFANY quando o refin já foi ajustado ou está no `b1304_fora`. Chave B1361 = 0.
 - B1362 (30/12, engenheiro, final 0190): NOTA DO AGENTE COM "NÃO fechar" SEGURA A CONVERSA quando a mensagem fala em margem usada. Chave B1362 = 0.
 - **30/12/2026 — `STEFANY: RESOLVIDO` TAMBÉM FECHA A TAREFA "CLIENTE PEDIU TUDO" [B1366].** Antes ela voltava ao agente. Só fecha com a nota mais nova que a tarefa; RESOLVIDO que fala de ligação não fecha. `B1366 = 0` desliga.
+- **30/12/2026 — A PENDÊNCIA DO EXTRATO FECHA QUANDO A OFERTA DO AUMENTO SAI [B1368]** (engenheiro, falha 6195). O extrato pedido pela B827 chegou e o aumento foi para a agenda: o agente não é mais chamado por "PENDÊNCIA SEM SOLUÇÃO". `B1368 = 0` desliga.
+- **30/12/2026 — AJUSTAR DADOS VELHO E JÁ RESOLVIDO NÃO É FEITO [B1369]** (engenheiro, falha 6173). Pedido com mais de 30 min, com nota mais nova do agente "⛔ NUVEM: não digitar…", não redigita: a nuvem avisa em nota. Ainda precisa → escrever o pedido de novo. `B1369 = 0` desliga.
