@@ -1,10 +1,10 @@
 // Teste da B1365 — a ordem "não mandar" na nota vale com a conversa fechada e quando quem escreveu foi um chat (Stefany 30/12/2026 15:36)
-// uso: TZ=UTC node --no-warnings tools/deploy/reserva/b1365/teste_b1365.mjs · código REAL da nuvem com banco e internet de mentira; nomes, telefones, CPF e números inventados.
+// uso: TZ=UTC node --no-warnings nuvem/teste_b1365.mjs · código REAL da nuvem com banco e internet de mentira; nomes, telefones, CPF e números inventados.
 import { DatabaseSync } from 'node:sqlite'; import fs from 'node:fs';
 const T0 = Date.UTC(2026, 11, 29, 13, 0, 0);   // terça 29/12/2026, 10:00 de Brasília
 let AGORA = T0; const DataReal = Date; class DataFixa extends DataReal { constructor(...a) { if (a.length) super(...a); else super(AGORA); } static now() { return AGORA; } } globalThis.Date = DataFixa;
 const ESPERA = globalThis.setTimeout; globalThis.setTimeout = (f, ms, ...a) => ESPERA(f, 0, ...a);
-const CAM = process.env.WORKER || new URL('../../../../nuvem/worker.js', import.meta.url).pathname, SRC = fs.readFileSync(CAM, 'utf8'), ARQ = '/tmp/worker_b1365_teste_' + process.pid + '.mjs';
+const CAM = process.env.WORKER || new URL('./worker.js', import.meta.url).pathname, SRC = fs.readFileSync(CAM, 'utf8'), ARQ = '/tmp/worker_b1365_teste_' + process.pid + '.mjs';
 fs.writeFileSync(ARQ, SRC.replace('export default {', 'const WORKER1227 = {') + '\nexport { WORKER1227, anuWaVarre, evoUm, FALHA_RE, segura1278, reguaNota1005 };\nexport const TEM27 = typeof b1365On !== "undefined";\n'); const W = await import(ARQ); fs.unlinkSync(ARQ);
 let ok = 0, er = 0; const T = (n, c, i) => { if (c) ok++; else { er++; console.log('ERRO:', n, i === undefined ? '' : JSON.stringify(i).slice(0, 900)); } };
 const MIN = 60000, H = 3600000, DIA = 86400000, db = new DatabaseSync(':memory:');
