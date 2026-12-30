@@ -1,0 +1,14 @@
+[
+ [
+  "async function zap936(env, x, soFechada) {",
+  "/* B1309 (engenheiro 30/12, falha 5857, final 9380): 'Já te respondo' às 15:46 no Zap; a resposta saiu às 15:50 pelo WhatsApp Web, com a nota 'SAIU pelo WhatsApp Web' da própria nuvem, mas a cobrança de 'prometemos e não mandamos' só conta mensagem na conversa e chamou o agente 3 vezes. Agora essa nota, depois da promessa, vale como entrega, se o cliente não escreveu depois dela. Vale na lista de tarefas e no zelador. B1309 = 0 desliga; contador b1309_entregue */\nfunction entregue1309(env, ms) { try { if (String((env && env.B1309) || '1') === '0') return false; const T = m => Date.parse(m && m.createdAt) || 0, L = (ms || []).filter(m => m && !m.isRemoved), u = Math.max(0, ...L.filter(m => m.autor === 'usuario').map(T)), n = Math.max(0, ...L.filter(m => !['usuario', 'comentario', 'system'].includes(m.autor) && !saud953(env, m)).map(T)), s = Math.max(0, ...L.filter(m => m.autor === 'comentario' && /^\\s*☁️? NUVEM[^\\n]{0,12}— SAIU pelo WhatsApp Web às/.test(f2TxtMsg(m))).map(T)); return n > 0 && s > n && s > u; } catch (e) { return false; } }\nasync function zap936(env, x, soFechada) {"
+ ],
+ [
+  "if (resp1082(env, x, (g && g.j && g.j.messages) || [])) {",
+  "if (x.org === 'prom' && entregue1309(env, (g && g.j && g.j.messages) || [])) { try { await cntMais(env, 'b1309_entregue'); } catch (e) {} return 'já respondemos'; }   /* B1309 */ if (resp1082(env, x, (g && g.j && g.j.messages) || [])) {"
+ ],
+ [
+  "else if (prometeu9 && !so22n1059(env, ultNos) && (janela",
+  "else if (prometeu9 && !so22n1059(env, ultNos) && !entregue1309(env, ms) && (janela"
+ ]
+]

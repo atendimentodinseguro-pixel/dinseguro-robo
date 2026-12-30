@@ -406,3 +406,5 @@ Fala dela: "em vez de ficar mandando agora dentro do robô, pode mandar direto p
 - **Cliente com a 00 N que escreve:** a nuvem não responde, chama o agente. Voltou pedindo proposta por vontade dele → o agente tira a 00 N (`removeLabelIds`) e atende normal; o telefone continua fora das listas de disparo.
 - **Só vira pendência da Stefany** se ele disser que já abriu o processo ou mandar número de protocolo.
 - `B1305 = 0` desliga; contadores `b1305_calou`, `b1305_pos`, `b1305_prop` e `b1305_volta`.
+- **Emergência de saúde (B1308, engenheiro 30/12, falha 5853):** "STEFANY: PENDENTE URGENTE — LIGAR…" com dor no peito, falta de ar, desmaio, 192, SAMU, pronto-socorro ou "SAÚDE:" fica na lista dela, e mensagem nossa ao cliente não fecha a tarefa: só "STEFANY: RESOLVIDO". `B1308 = 0` desliga.
+- **Promessa entregue pelo WhatsApp Web (B1309, engenheiro 30/12, falha 5857):** a nota "☁️ NUVEM — SAIU pelo WhatsApp Web" depois do "já te respondo" conta como entrega; o agente não é chamado de novo por essa promessa. `B1309 = 0` desliga.
