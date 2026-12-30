@@ -535,6 +535,20 @@ Não contam: proposta cancelada por desistência, perna da portabilidade e recus
 - **Anuência pendente** → nenhuma mensagem de Dia; só a cobrança diária da anuência. A contagem começa na anuência.
 - `B1217 = 0` volta ao de antes; contadores `b1217_ini`, `b1217_video`, `b1217_espera`, `b1217_link`.
 
+## Pensão que acaba antes das 108 parcelas: FACTA, no maior prazo que cabe [B1333] (Stefany 30/12/2026 10:23 "pode padronizar na nuvem esses casos")
+
+- A pensão por morte pode ter data para acabar (a **extinção da cota**). O INSS não aceita contrato que passe dela.
+- **De onde vem a data:** da consulta do benefício no C6 (observações da proposta no New Corban, "Data extinção cota") ou do extrato de empréstimo do Meu INSS (B446). A nuvem guarda por benefício.
+- **Data conhecida → oferta, simulação e digitação da troca vão direto na FACTA**, no maior prazo que termina antes: 96x, 84x, 72x, 60x ou 48x. Conta: os meses que faltam até a data, menos 3.
+- **Contrato que a FACTA não faz (Pine, por exemplo) → C6 em 96x**, quando as 96x cabem: o C6 só tem tabela de 108x e de 96x. O Quali fica de fora.
+- **AGENTE: não pare para perguntar à Stefany.** A troca já saiu num prazo que passa da data:
+  1. sem assinatura, ou assinada e parada esperando documento → refaça na FACTA no prazo que cabe (conector, `portability-refin`, tabela de maior comissão que couber), com os mesmos dados e a mesma conta. Mande só o link da PORTABILIDADE, contando a data da pensão e o prazo novo. A antiga fica parada: não cancelar, não anexar documento nela e não reenviar o link dela.
+  2. já andando no banco (CIP, saldo ou averbação) → não digitar outra e não cancelar. STEFANY: PENDENTE, com a data, o prazo e a fase.
+  3. nenhum prazo cabe, ou a FACTA não faz este contrato e já há uma troca dele parada no C6 → STEFANY: PENDENTE, com o motivo.
+- Isto substitui, só nesses casos, o "assinada → perguntar à Stefany" da B1214. Cancelar proposta assinada continua só com o OK dela.
+- Empréstimo novo e renovação não mudaram: segue a B446. `B1333 = 0` desliga; contadores `b1333_data`, `b1333_prazo` e `b1333_aviso`.
+- 1º caso: final 1878 (30/12). C6 em 108x assinada e parada desde 29/12 → FACTA em 96x, link enviado às 10:32.
+
 ## Troca de quem tem 72 anos ou mais: FACTA no maior prazo da idade [B1211] (Stefany 29/12/2026 10:18)
 - C6 e Quali seguem como estavam (o C6 faz a troca em 108x até 73 anos). Quando nem o C6 nem o Quali fazem (origem, taxa ou idade), a FACTA entra em prazo menor: **96x com 72 anos, 84x com 73, 72x com 74, 60x com 75, 48x com 76**. De 77 em diante, como antes.
 - "Não foram encontradas tabelas para os dados informados" = o prazo não serve para a idade, não é recusa do cliente. A nuvem tenta o prazo de baixo uma vez; quem tem 71 anos vai em 108x e, sem tabela, em 96x.
