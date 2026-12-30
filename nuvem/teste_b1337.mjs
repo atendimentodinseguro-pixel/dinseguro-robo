@@ -1,0 +1,28 @@
+// Teste SEM ENVIO das B1337 e B1338 (engenheiro 30/12) (dados inventados, código real). uso: node --no-warnings nuvem/teste_b1337.mjs (W8SRC=outra cópia)
+process.env.TZ = 'UTC';
+import fs from 'node:fs'; import os from 'node:os'; import { DatabaseSync } from 'node:sqlite';
+const DR = Date, AG = DR.UTC(2026, 11, 30, 13); globalThis.Date = class extends DR { constructor(...a) { if (a.length) super(...a); else super(AG); } static now() { return AG; } };
+const ARQ = os.tmpdir() + '/worker_b1337_' + process.pid + '.mjs'; fs.writeFileSync(ARQ, fs.readFileSync(process.env.W8SRC || new URL('./worker.js', import.meta.url).pathname, 'utf8').replace('export default {', 'const W1337 = {') + '\nexport { averbVeio716, k1338, ZEL_ET };\n'); const W = await import(ARQ); fs.unlinkSync(ARQ);
+let ok = 0, er = 0; const T = (n, c, i) => { if (c) ok++; else { er++; console.log('ERRO:', n, JSON.stringify(i ?? '').slice(0, 400)); } };
+const V = '0123456789abcdef01234567', FO = '5511900000088';
+const m = (autor, text, min) => ({ _id: 'm' + min, autor, text, mensagem: { type: 'text', mensagem: text }, createdAt: new DR(AG - min * 60000).toISOString() });
+let SD = 'AGUARDA DESBLOQ BNF', ETS = [];
+function mundo(ms, e = {}, http = 200) { const db = new DatabaseSync(':memory:'); db.exec('CREATE TABLE kv (k TEXT PRIMARY KEY, v TEXT, exp INTEGER); CREATE TABLE cnt (d TEXT, k TEXT, n INTEGER, PRIMARY KEY (d, k)); CREATE TABLE falhas (id INTEGER PRIMARY KEY, t INTEGER, cat TEXT, linha TEXT, visto INTEGER)'); db.prepare('INSERT INTO kv VALUES (?,?,?)').run('desbF_' + FO, JSON.stringify({ id: 111 }), AG + 864e5);
+  const M = new Map(), J = (x, s = 200) => new Response(JSON.stringify(x), { status: s, headers: { 'content-type': 'application/json' } });
+  const env = { ZR_API_KEY: 'x', NC_TOKEN: 'n', KV: { async get(k) { return M.get(k) ?? null; }, async put(k, v) { M.set(k, String(v)); }, async delete(k) { M.delete(k); } }, DB: { prepare(sql) { let a = []; const q = { bind(...z) { a = z; return q; }, async first() { try { return db.prepare(sql).get(...a) ?? null; } catch (y) { return null; } }, async run() { try { return { meta: { changes: Number(db.prepare(sql).run(...a).changes) } }; } catch (y) { return { meta: { changes: 0 } }; } }, async all() { try { return { results: db.prepare(sql).all(...a) }; } catch (y) { return { results: [] }; } } }; return q; } }, ...e };
+  globalThis.fetch = async u => { u = String(u); if (u.includes('/chatId/')) return http === 200 ? J({ conversations: [{ _id: V, isFechado: false, etiquetas: ETS, sessionId: '33333333-bbbb-4bbb-8bbb-bbbbbbbbbbbb' }] }) : J({}, http); if (u.includes('/messages')) return J({ messages: ms }); return J({ data: { proposal: { bank: { name: 'Banco C6' } }, bank_reference: { bank_status_description: SD, proposal_number: '980000001' }, customer: { name: 'JOSE TESTE' } } }); };
+  return { env, db, ms }; }
+/* B1337 */
+const ord = async (tx, ms, e, h) => { const M = mundo(ms, e, h); await W.averbVeio716(M.env, FO, tx); M.n = JSON.parse(M.db.prepare("SELECT v FROM kv WHERE k='averb_ord'").get()?.v || '[]').length; M.c = M.db.prepare("SELECT n FROM cnt WHERE k='b1337_foto'").get()?.n || 0; return M; };
+const LK = t => m('bot', 'Falta só assinar: https://web.c6consig.com.br/ABC123', t), DB = t => m('atendente', 'Falta o desbloqueio do benefício no Meu INSS', t); let R;
+R = await ord('[imagem]', [DB(60), LK(10)]); T('foto depois do link: não averba e conta', R.n === 0 && R.c === 1, [R.n, R.c]);
+T('foto .jpg depois do link', (await ord('foto123.jpg', [LK(10)])).n === 0); T('B1337 = 0: averbava', (await ord('[imagem]', [LK(10)], { B1337: '0' })).n === 1);
+T('foto depois do pedido de desbloqueio: averba', (await ord('[imagem]', [LK(60), DB(5)])).n === 1); T('foto com "desbloqueei": averba', (await ord('[imagem] já desbloqueei', [LK(5)])).n === 1); T('foto com "print": averba, como antes', (await ord('[imagem] print', [LK(5)])).n === 1);
+T('link de mais de 24 h: como antes', (await ord('[imagem]', [LK(1500)])).n === 1); T('sem link nem desbloqueio: como antes', (await ord('[imagem]', [m('bot', 'oi', 5)])).n === 1); T('Zap fora: como antes', (await ord('[imagem]', [LK(5)], {}, 500)).n === 1);
+SD = 'AVERBE JA'; T('banco já em AVERBE JÁ: a ordem sai', (await ord('[imagem]', [LK(10)])).n === 1);
+/* B1338 */
+const OF = m('bot', 'Valor na conta: *R$ 5.000,00*', 1500), PO = m('system', 'Robô adicionou a etiqueta: 01 k - Sem margem não rodar', 1400), TI = m('system', 'Robô removeu a etiqueta: 01 k - Sem margem não rodar', 1300), k = async (ms, http) => W.k1338(mundo(ms, {}, http).env, FO, ms);
+ETS = [W.ZEL_ET.k]; T('etiqueta na conversa aberta', await k([OF]) === true); ETS = [{ _id: W.ZEL_ET.k }]; T('etiqueta como objeto', await k([OF]) === true); ETS = [W.ZEL_ET.a]; T('outra etiqueta: segue', await k([OF]) === false); ETS = [];
+T('conversa fechada: vale o aviso da etiqueta', await k([OF, PO], 404) === true); T('etiqueta tirada depois: segue', await k([OF, PO, TI], 404) === false); T('oferta nova depois da etiqueta: segue', await k([PO, m('bot', 'Valor na conta: R$ 900,00', 1200)], 404) === false); T('cliente escrevendo o texto não vale', await k([OF, m('usuario', PO.text, 5)], 404) === false); T('só oferta, Zap fora: segue', await k([OF], 500) === false);
+const SRC = fs.readFileSync(process.env.W8SRC || new URL('./worker.js', import.meta.url).pathname, 'utf8'); T('ligada no follow-up da manhã, só na simulação', /if \(!bm && F\.f === 'sim' && String\(env\.B1338 \|\| '1'\) !== '0' && \(await k1338\(env, fone, ms\)\)\) \{ F\.f = 'encerrada'/.test(SRC));
+console.log('teste_b1337:', ok, 'certos ·', er, 'errados'); process.exit(er ? 1 : 0);

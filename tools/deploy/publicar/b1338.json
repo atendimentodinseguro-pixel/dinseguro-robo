@@ -1,0 +1,10 @@
+[
+ [
+  "/* B1325 */ if (['sim', 'outra'].includes(F.f) && desf971(",
+  "/* B1325 */ if (!bm && F.f === 'sim' && String(env.B1338 || '1') !== '0' && (await k1338(env, fone, ms))) { F.f = 'encerrada'; try { await cntMais(env, 'b1338_01k'); } catch (e) {} await log(env, 'zel', fone.slice(-4) + ' FOLLOW-UP DA MANHÃ: não sai, etiqueta 01 K, sem margem não rodar (B1338)'); }   /* B1338 (engenheiro 30/12, falha 5965, final 1271): o último toque da simulação saiu para cliente com a etiqueta 01 K e desfecho dado. O zelador já trata a 01 K como sem margem e não manda o toque; o follow-up da manhã não olhava a etiqueta. A conversa fechada não vem na busca pelo telefone: aí vale o aviso da etiqueta dentro da conversa, sem valor em R$ mandado depois dele. Sem nada disso = como antes. B1338 = 0 desliga; contador b1338_01k */ if (['sim', 'outra'].includes(F.f) && desf971("
+ ],
+ [
+  "function semm1325(env, ms) {",
+  "async function k1338(env, fone, ms) { try { if ((await etqs980(env, fone)).includes(ZEL_ET.k)) return true; const L = ms || []; for (let i = L.length - 1; i >= 0; i--) { const m = L[i]; if (!m || m.isRemoved || m.autor === 'usuario' || m.autor === 'comentario') continue; const x = f2TxtMsg(m); if (m.autor === 'system') { if (/etiqueta[^\\n]*\\b01 ?K\\b/i.test(x)) return /adicionou/i.test(x); continue; } if (/R\\$\\s*\\*?\\s*\\d/.test(x)) return false; } return false; } catch (e) { return false; } }   /* B1338: a 01 K está na conversa? */\nfunction semm1325(env, ms) {"
+ ]
+]

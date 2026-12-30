@@ -1,0 +1,14 @@
+[
+ [
+  "async function averbVeio716(env, fone, txt) {",
+  "/* B1337 (engenheiro 30/12, falhas 5943 e 5760, finais 5998 e 9026): foto sem texto mandada depois do link de assinatura (comprovante de pagamento, tela da assinatura) valia como 'desbloqueou' e o robô recebia ordem de averbar. Agora, se a nossa última mensagem sobre um dos dois assuntos foi o link (até 24 h), a foto sozinha não dá ordem em proposta que ainda espera o desbloqueio; com o banco já em AVERBE JÁ a ordem sai como antes, e o agente segue sendo chamado para ver a foto. Erro de leitura = como antes. B1337 = 0 desliga; contador b1337_foto */\nasync function foto1337(env, f, t) { try { if (String((env && env.B1337) || '1') === '0' || !AV716_IMG.test(t) || AV716_RE.test(t) || /desbloq|liber|averb|meu inss|protocolo/i.test(t)) return false; const c = await nvConv(env, f); if (!c || !/^[0-9a-f]{24}$/i.test(String(c._id || ''))) return false; const T = m => Date.parse(m && m.createdAt) || 0, ag = Date.now(), ms = ((await f2ConvZapPag(env, String(c._id), ag - 864e5, 2)) || []).filter(m => m && !m.isRemoved && !['usuario', 'system', 'comentario'].includes(m.autor) && ag - T(m) < 864e5).sort((a, b) => T(b) - T(a)); for (const m of ms) { const x = f2TxtMsg(m); if (/desbloq/i.test(x)) return false; if (FUPM_RE_LINK.test(x)) return true; } return false; } catch (e) { return false; } }\nasync function averbVeio716(env, fone, txt) {"
+ ],
+ [
+  "if (await ass1324(env, f, t)) return '';   /* B1324 */",
+  "if (await ass1324(env, f, t)) return '';   /* B1324 */ const im37 = await foto1337(env, f, t);   /* B1337 */"
+ ],
+ [
+  "    if (/C6/i.test(bn) && (/AVERBE\\s*J/i.test(sd) || esp763) && nomeC) {",
+  "    if (im37 && esp763 && /C6/i.test(bn)) { try { await cntMais(env, 'b1337_foto'); } catch (e) {} continue; }   /* B1337 */\n    if (/C6/i.test(bn) && (/AVERBE\\s*J/i.test(sd) || esp763) && nomeC) {"
+ ]
+]

@@ -83,6 +83,7 @@ const SEQ = extra => [...conversa('sim', ONTEM(15, 0)), ...extra];
 { const M = mundo(); M.cliente(2, 'link', ONTEM(15, 0), { et: [K] }); await W.fupmRoda(M.env); T('00 K com link: agente NÃO é chamado', nada(M), { r: M.res(2), a: M.S.ag }); }
 { const M = mundo(); M.cliente(3, 'sim', ONTEM(15, 0)); await W.fupmRoda(M.env); T('sem a 00 K: toque como sempre', M.S.zap.length === 1 && limpo(M.S.zap[0].texto) === S2, { r: M.res(3), z: M.S.zap }); }
 { const M = mundo({ env: { B971: '0' } }); M.cliente(4, 'link', ONTEM(15, 0), { et: [K] }); await W.fupmRoda(M.env); T('B971 = 0: não pula pela 00 K', !/00 K/.test((M.res(4) || {}).r || ''), M.res(4)); }
+{ const K1 = '6b08ec6b4e1fb1a52dfa6957', M = mundo(); M.cliente(8, 'sim', ONTEM(15, 0), { et: [K1] }); await W.fupmRoda(M.env); T('01 K com simulação: o toque não sai (B1338)', nada(M) && M.cnt('b1338_01k') === 1, { r: M.res(8), z: M.S.zap, a: M.S.ag }); const N = mundo({ env: { B1338: '0' } }); N.cliente(8, 'sim', ONTEM(15, 0), { et: [K1] }); await W.fupmRoda(N.env); T('B1338 = 0: o toque saía', N.S.zap.length === 1, { r: N.res(8), z: N.S.zap }); }
 // 2. pendência nossa da manhã da véspera
 const PN = m('comentario', ONTEM(15, 30), 'AGENTE NUVEM 15:30 — SEM ENVIO.\nSTEFANY: PENDENTE (continua) — digitar no portal.');
 { const M = mundo(); M.cliente(5, 'sim', ONTEM(15, 0), { ms: SEQ([PN]) }); await W.fupmRoda(M.env); T('pendência nossa de 18 h: o toque NÃO sai, quem fala é o agente', M.S.zap.length === 0 && M.S.ag.length === 1, { r: M.res(5), z: M.S.zap }); }
