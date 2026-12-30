@@ -1535,3 +1535,5 @@
   - **Vistas sem mudança:** 6082 (final 7486) e 6083 (final 3668): o agente está atendendo · 6085 (final 6785): alarme falso, o agente segurou o desbloqueio de propósito até confirmar a margem · 6095 e 6096 (final 7833): avisos, não abri a conversa.
   - **ABERTA, não examinada:** 6084 (final 0488: não achei conversa aberta) · e as abertas das rodadas anteriores.
   - **Próximo número livre: B1351**; robô 18.16.
+
+- **30/12 13:40 — chat da auditoria (conta 2): ASSUMIDO DE VOLTA (Stefany 30/12 13:30). Auditoria e chat principal: é da conta 2.** A conta 1 não deixou passagem; o resumo do que li está no diário (`regras/PASSAGEM-ATUAL.md`, entrada das 13:40). Engenheiro: defeito de tela, pedido de conferência com cliente e reserva de número podem vir para este chat. Este chat segue sem o banco de dados da nuvem (trava automática; OK pedido à Stefany). **A B1320, a B1321, o robô 18.17, a B1316, a B1294f, a B1267, a B1311, a B1265 e a B1280 ficaram na sessão da conta 1, sem código no GitHub:** os números continuam reservados para elas. Nada publicado por este chat. **Próximo número livre: B1351**; robô 18.18 (a 18.17 é da B1321).

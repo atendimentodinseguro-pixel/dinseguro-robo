@@ -15,6 +15,17 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 
 
+## 30/12 13:40 — chat da auditoria (conta 2): ASSUMIDO DE VOLTA (Stefany 30/12 13:30) · auditoria e chat principal: é da conta 2 · nada publicado, nada mandado a cliente
+
+- **Pedido dela às 13:30:** "tudo que rolou na semana no outro claude, passar para a gente poder continuar desse chat aqui… Olha no projeto aí, o Chrome já está conectado."
+- **A conta 1 não deixou passagem escrita.** Li o que ela registrou de 28/12 14:45 a 30/12 10:50: este diário, o `claude/ERROS-RONDA.md` (271 registros desde a troca), a passagem corrida do chat principal (no repositório fechado, até 29/12 18:25) e a lista das tarefas agendadas (`dinseguro-docs/tarefas-agendadas/`). Últimos registros dos chats da conta 1: relatórios 08:23, auditoria 10:25, chat principal 10:50. O engenheiro por API (tarefa da conta 2) e o agente seguem trabalhando.
+- **No ar desde a troca de 28/12:** 166 publicações da nuvem (B1169 a B1350), robô 18.16 e aprovador do C6 1.1. Próximo número livre às 13:27: B1351; robô 18.17 é da auditoria da conta 1 (não publicado).
+- **Computador:** ligado à conta 2 desde 13:28. As tarefas daqui que usam o computador voltaram (coleta das comissões, foto da saúde, bases). O Chrome do atendimento aparece para este chat (escolhido o do atendimento, nunca o do Rômulo). As tarefas da conta 1 que usam o computador ficam em espera lá; **relatório de quem assinou (22h41), funil (8h48), Saldos e entrantes (7h) e Acompanhamento das propostas (7h31 e 19h01) não têm gêmea na conta 2.** A Stefany decide quais passam. A 1ª linha deste arquivo não foi mexida.
+- **Trava deste chat:** a leitura do banco de dados da nuvem pelo painel foi barrada de novo pela trava automática às 13:37. Não fiz por outro caminho; pedi o OK à Stefany. Até lá este chat confere pela Action, pelo conector do Zap e pelo New Corban.
+- **Pronto, esperando o OK dela:** B1328 (vídeo como vídeo pelo número web; os 3 trechos ainda casam no código das 13:39 e o teste dá 34 ok). **Da auditoria da conta 1, perguntado a ela às 10:04 e 10:11, sem resposta:** B1320, B1321 e robô 18.17 (C6 em AJUSTAR DADOS BANCÁRIOS). Também prontas lá: B1316, B1294f, B1267, B1311, B1265 e B1280. **O código dessas não está no GitHub** (em `tools/deploy/reserva/` só há a B1252, a B1253, a B1313, a B1328 e a B1347): está na sessão da conta 1. Para publicar daqui é preciso refazer, ou a conta 1 salvar na reserva.
+- **Com data:** os itens 2 a 6 do registro de 30/12 07:40 seguem abertos e sem dono. O item 6 (dia 91 às 6h mesmo em feriado) tem o caso do final 3017 em 01/01. O item 7 é a B1328.
+- **Avisos do engenheiro à Stefany que seguem com ela:** possível golpe (final 7259, avisado 13:14); disparo para quem não devia (falhas 6089, 6093 e 6094); resposta automática do WhatsApp Business (6090).
+
 ## 30/12 13:55 — chat "relatórios e documentos" (conta 2): RETOMANDO da conta 1 (Stefany 30/12 13:32) · só leitura, nada publicado, nada mandado a cliente
 
 - **O que este chat já leu:** o diário e as regras de 28/12 14:50 até agora (pagos no relatório, venda refeita, racional do TBM, pago = 100%, origem pelo número, ROAS por campanha, as duas planilhas fixas).
