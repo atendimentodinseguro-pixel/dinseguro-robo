@@ -1738,3 +1738,5 @@
   - **Continuam abertas, não reabri:** 6221 (final 4968: busquei de novo, não há conversa aberta) e as da 6228 para trás.
   - **Próximo número livre: B1381**; robô 18.18.
   - **30/12 18:26 — chegou no fim: 6242 (final 2427), ABERTA, só na tela.** O robô não achou a C6 980786409 na esteira em 8 tentativas e o RG não entrou. No New Corban ela existe, em DOCUMENTOS PENDENTES desde 17:25. Da 980786416 (mesma cliente) não vi resposta do robô. Por que o filtro da esteira não a mostra: não sei. 1 nota na conversa.
+
+- **30/12 — RESERVA do engenheiro da nuvem (sessão das 18:19): B1381** (falha 6245, final 4208: chamado de escolher documento com a formalização CONCLUÍDO e a leitura do C6 passada de 30 min; mexo só na `concl1295`) e **B1382** (falha 6243, final 3120: a trava da avaliação não via o pago quando há troca em andamento; mexo só na conferência do pago dentro da `etqSombra`). **Próximo número livre: B1383**; robô 18.18.
