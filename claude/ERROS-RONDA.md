@@ -1707,3 +1707,5 @@
   - **Vistas:** 6212 (final 5673: New Corban respondeu 429; o agente segue com ele, retorno 17:30) · 6218 (só aviso) · 6224 (final 0339: nenhuma proposta criada depois das 15:19, nada repetido) · 6197, 6198, 6217 e 6219 (CCB dos finais 1864 e 0614 já enviada pelo chat da auditoria) · repetidas: 6214 e 6216 (→ 6223), 6158 (→ 6215), 6210 e 6211 (→ 6213).
   - **Bateria mais rápida:** os testes quase só esperam; com 14 ao mesmo tempo levou 2min32 em vez de 5min48, com o mesmo resultado.
   - **Próximo número livre: B1375**; robô 18.18.
+
+- **30/12 — RESERVA do engenheiro da nuvem (sessão das 17:49): B1375** (falha 6233, final 9993: servidora aposentada pelo Estado foi para a consulta do CLT; mexo só na `cltDoInss`), **B1376** (falha 6229, final 1271: "Certo" escrito 2 segundos depois da simulação virou aceite; mexo só na `antes1091` e no texto dela na `f2Resposta`) e **B1377** (falha 6222, final 6785: "Já tinha caído" não era lido como confirmação do pagamento; mexo só na `f2PosResposta`). **Próximo número livre: B1378**; robô 18.18.
