@@ -18,6 +18,12 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 
 
+## 30/12 13:51 — chat da auditoria (conta 2): B1328 NO AR 13:49 (vídeo como vídeo pelo número web) · D1 liberado para este chat · robô voltou a bater 13:49
+
+- **OK da Stefany às 13:44 ("sim")** para as duas coisas perguntadas: este chat voltar a ler e gravar no banco de dados da nuvem pela aba própria no painel, e publicar a B1328.
+- **B1328 publicada 13:49:** "publicado: 3 trecho(s) · ar igual ao enviado: true · configurações iguais: true". O que faz, a chave e os contadores: arquivo 09 (regra "Vídeo vai como vídeo") e o registro de hoje no `claude/ERROS-RONDA.md`. **Não visto com cliente de verdade.**
+- **Robô:** sem sinal das 13:22:11 às 13:49:18 (as abas caíram quando o Chrome mudou de conta). Às 13:49 voltou, com as abas recém-carregadas: Zap, New Corban e Multicorban na 18.16; WhatsApp Web, Quali e C6 com pulso; Daycoval na tela de entrada. **Este chat não abriu nenhuma aba do robô.**
+
 ## 30/12 13:45 — chat das passagens (conta 2): ASSUMIU DE VOLTA (Stefany 13:31) · ROBÔ SEM SINAL DESDE 13:22 · `AG_CONTA` segue 1 · a conta 1 não deixou passagem
 
 - **Pedido dela (13:31, neste chat):** "tudo que rolou na semana no outro claude, passar para a gente poder continuar desse chat aqui […] o Chrome já está conectado". Lido: este arquivo (25 registros desde 28/12 14:50), o `claude/ERROS-RONDA.md` (registros de 30/12 e o fim) e os assuntos dos commits desde 28/12 14:45.
