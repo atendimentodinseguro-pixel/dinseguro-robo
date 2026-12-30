@@ -1,0 +1,10 @@
+[
+ [
+  "try { await cntMais(env, 'b1306_leu'); } catch (e) {} return 1;",
+  "try { await cntMais(env, 'b1306_leu'); } catch (e) {} if (String(env.B1391 || '1') !== '0') { try { if (await ext947Poe(env, { fone, conv, sid: ev.sessionId }, E)) await cntMais(env, 'b1391_troca'); } catch (e) {} } /* B1391 (engenheiro 30/12, falha 6284, final 2222): cliente com o aumento em andamento mandou o extrato; quem leu foi este caminho, que só guardava, e a troca já digitada não foi refeita com a taxa real (B947) nem saiu nota do resultado. Agora entra na mesma conferência. B1391 = 0 desliga; contador b1391_troca */ return 1;"
+ ],
+ [
+  "u = ((await f2ConvZapPag(env, String(c._id), +t0 || 0)) || []).filter(m => m && !m.isRemoved && ['usuario', 'atendente'].includes(m.autor)).sort((a, b) => T(a) - T(b)).pop();",
+  "u = ((await f2ConvZapPag(env, String(c._id), +t0 || 0)) || []).filter(m => m && !m.isRemoved && ['usuario', 'atendente'].includes(m.autor) && !(String(env.B1392 || '1') !== '0' && m.autor === 'usuario' && /^reagiu com:?.{0,12}$/iu.test(f2TxtMsg(m).trim()))).sort((a, b) => T(a) - T(b)).pop(); /* B1392 (engenheiro 30/12, falha 6285, final 7389): respondida na conversa nova, a cliente só reagiu com ❤️; a reação virava 'cliente falou por último' e a conversa velha chamou o agente ('sem resposta há 2016 min'). Reação não conta aqui: vale a última fala de verdade. B1392 = 0 desliga */"
+ ]
+]

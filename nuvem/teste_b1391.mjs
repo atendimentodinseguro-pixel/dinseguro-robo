@@ -1,0 +1,53 @@
+// Teste SEM ENVIO da B1391 (falha 6284: extrato lido fora do caminho normal também refaz a troca digitada) e da B1392 (falha 6285: reação não é fala do cliente na conversa nova).
+// uso: node --no-warnings nuvem/teste_b1391.mjs (W8SRC=outra cópia). Código real, internet de mentira, dados inventados; mundo copiado do teste_b1306.
+process.env.TZ = 'UTC';
+import { DatabaseSync } from 'node:sqlite'; import fs from 'node:fs'; import os from 'node:os';
+const ST0 = globalThis.setTimeout; globalThis.setTimeout = (f, ms, ...a) => ST0(f, Math.min(+ms || 0, 3), ...a);   /* as esperas da nuvem passam na hora */
+const H = 3600000, BR = (d, h, m = 0) => Date.UTC(2026, 11, d, h + 3, m); let AGORA = BR(28, 10, 1), VOLTA = 0;
+const DR = Date; globalThis.Date = class extends DR { constructor(...a) { if (a.length) super(...a); else super(AGORA); } static now() { return AGORA; } };
+const SRC = fs.readFileSync(process.env.W8SRC || new URL('./worker.js', import.meta.url).pathname, 'utf8'), ARQ = os.tmpdir() + '/worker_b1391_' + process.pid + '.mjs';
+const T6 = true; if (!SRC.includes('b1391_troca') || !SRC.includes('B1392 = 0')) { console.log('ERRO: sem a B1391/B1392'); console.log('teste_b1391: 0 · 1'); process.exit(1); }
+fs.writeFileSync(ARQ, SRC.replace('export default {', 'const W1131 = {').replace('const d = await f2ExtratoBaixa(env, A); R = d.erro ? d : await extratoLe1687(d.b);', 'const d = await globalThis.__baixa(env, A); R = d.erro ? d : JSON.parse(JSON.stringify(d.b));') + '\nexport { ' + (T6 ? 'conta1306, livro968, ' : '') + 'portDeps, f2Poe, aumPoe, zrEnvia, chamaClaude, trata, cltPoe, cltLe, CLT_ET, aumOfereceSem, aumOfereceP, aumLe, cltRelogio, outra984, ext947Le };\n'); const W = await import(ARQ); fs.unlinkSync(ARQ);
+let ok = 0, er = 0; const T = (n, c, i) => { if (c) ok++; else { er++; console.log('ERRO:', n, i === undefined ? '' : JSON.stringify(i).slice(0, 900)); } };
+const F = '5511900001131', CV = 'c'.repeat(24), SID = '22222222-bbbb-4bbb-8bbb-bbbbbbbbbbbb', CPF = '52998224725'; const nc = t => new DR(t - 3 * H).toISOString().slice(0, 19).replace('T', ' ');
+function mundo(o = {}) { AGORA = BR(28, 10, 1) + (++VOLTA) * 60000; globalThis.__nc822 = { t: 0, n: 0 }; const db = new DatabaseSync(':memory:');
+  db.exec('CREATE TABLE kv (k TEXT PRIMARY KEY, v TEXT, exp INTEGER); CREATE TABLE cnt (d TEXT, k TEXT, n INTEGER, PRIMARY KEY (d, k)); CREATE TABLE f2 (fone TEXT PRIMARY KEY, st TEXT, t INTEGER, v TEXT); CREATE TABLE ag (fone TEXT PRIMARY KEY, t INTEGER, conv TEXT, visto INTEGER, livre INTEGER); CREATE TABLE zj (fone TEXT PRIMARY KEY, chat TEXT, tCli INTEGER, st TEXT, t INTEGER, v TEXT); CREATE TABLE zel (fone TEXT PRIMARY KEY, sid TEXT, t INTEGER, chk INTEGER, v TEXT); CREATE TABLE IF NOT EXISTS env (fone TEXT, dia TEXT, h TEXT, t INTEGER, PRIMARY KEY (fone, dia, h))');
+  const KVM = new Map(), S = { rede: 0, zap: [], ag: [], sims: [] };
+  const env = Object.assign({ ZR_API_KEY: 'k', NC_TOKEN: 'n', ZAP_NUVEM: '1', CLT_ON: '1', CLT_C6_SONDA: '0', AUM_ON: '1', AUM_FACTA: '1', __HORA: 10, __RAPIDO: 1, TESTE_FONES: '5500000000000', AG_URL: 'https://api.anthropic.com/v1/claude_code/routines/trig_teste/fire', AG_TOKEN: 't'.repeat(24), KV: { async get(k) { return KVM.has(k) ? KVM.get(k) : null; }, async put(k, v) { KVM.set(k, String(v)); }, async delete(k) { KVM.delete(k); }, async list() { return { keys: [] }; } }, FILA: { async send() {}, async sendBatch() {} }, DB: { prepare(sql) { let a = []; const q = { bind(...x) { a = x; return q; }, async first() { try { return db.prepare(sql).get(...a) ?? null; } catch (e) { return null; } }, async run() { try { return { meta: { changes: Number(db.prepare(sql).run(...a).changes) } }; } catch (e) { return { meta: { changes: 0 } }; } }, async all() { try { return { results: db.prepare(sql).all(...a) }; } catch (e) { return { results: [] }; } } }; return q; }, batch: async L => Promise.all(L.map(x => x.run())) } }, o.env || {});
+  globalThis.fetch = async (url, op) => { S.rede++; const u = String(url), R = (j, s = 200) => new Response(JSON.stringify(j), { status: s, headers: { 'content-type': 'application/json' } }); let b = {}, mm; try { b = JSON.parse((op && op.body) || '{}'); } catch (e) {}
+    if (/api\.anthropic\.com/.test(u)) { S.ag.push(String(b.text || '')); return R({ ok: true }); }
+    if (/zapresponder/.test(u)) { if (/conversations\/chatId\//.test(u)) return R({ conversations: [{ _id: CV, isFechado: false, chatId: F, sessionId: SID, etiquetas: o.et || [], stageId: '', pushName: 'Teste' }] }); if (/\/messages/.test(u)) return R({ messages: o.msgs || [] }); if (/whatsapp\/message/.test(u)) { S.zap.push(String(b.message || '')); return R({ ok: true }); } return R({ ok: 1 }); }
+    if ((mm = /\/integrations\/([a-z0-9]+)\/simulate-([a-z]+)/.exec(u))) { S.sims.push(mm[1] + '-' + mm[2]); return R({ data: { execution_id: 'e1', status: 'completed', result: { simulations: [] } } }); }
+    if (/\/proposals\?/.test(u)) return o.ncErro ? R({}, 500) : R({ data: o.props || [], meta: {} });
+    if (/integrations\/executions/.test(u)) return R({ data: { status: 'completed', result: { simulations: [] } } });
+    return R({}); };
+  const poe = (k, v) => db.prepare('INSERT OR REPLACE INTO kv (k, v, exp) VALUES (?, ?, ?)').run(k, JSON.stringify(v), AGORA + 60 * 864e5);
+  return { env, S, poe, kv: () => KVM.size, lin: () => ['kv', 'ag', 'zel', 'zj', 'f2'].reduce((n, t) => n + db.prepare('SELECT COUNT(*) AS n FROM ' + t).get().n, 0), cnt: k => Number((db.prepare('SELECT SUM(n) AS n FROM cnt WHERE k = ?').get(k) || {}).n || 0) }; }
+// ---- B1306
+const NB = '1234567890', DIA = 24 * H;
+const lido = (x = {}) => Object.assign({ ok: 1, inss: 1, nb: NB, disp: 0, consig: 600, base: 0, bloq: 0, ativos: 1, susp: 0, emitT: AGORA - 60000, emit: '2026-12-28 09:00', ctr: [{ contrato: '512000111', banco: '389', ini: '09/2025', fim: '08/2033', total: 96, parcela: 374.9, emprestado: 17000, cetM: 1.94, jurM: 1.94, sit: 'Ativo' }], tab: { emprestimos: [] }, cbcV: 1, meio: 'Conta corrente', pagoEm: '341 - BANCO ITAU', ag: '0203', cc: '123454' }, x);
+let BX = 0; const poePdf = (o, x) => { o.msgs = [{ _id: 'm1', autor: 'usuario', createdAt: new DR(AGORA).toISOString(), mensagem: { type: 'document', mimetype: 'application/pdf', fileName: 'e.pdf', url: 'https://arquivos.exemplo/e.pdf' } }]; globalThis.__baixa = async () => { BX++; return x && x.falha ? { erro: 'HTTP 500' } : { b: lido(x) }; }; };
+const evPdf = (x = {}) => Object.assign({ type: 'message_received', author: { type: 'usuario' }, chatId: F, sessionId: SID, conversationId: CV, contactName: 'Teste', message: { type: 'document', mensagem: '' } }, x);
+// st do aumento: com oferta aberta, PDF sem legenda acabava no fluxo do aumento
+const cena = async (o = {}, st = 'oferta', x, e, pre) => { BX = 0; const M = mundo(o); poePdf(o, x); if (pre) await pre(M); if (st) await W.aumPoe(M.env, { fone: F, fEnvio: F, conv: CV, sid: SID, cpf: CPF, nm: 'Maria', st, libOf: '3.000,00', parcOf: '70,00', banco: 'FACTA', tOf: AGORA - H, origem: 'com' }); const L = []; const f0 = globalThis.fetch; try { await W.trata(M.env, evPdf(e)); } catch (y) { M.e = String(y); } return M; };
+const livro = async M => T6 ? W.livro968(M.env, F, 1) : JSON.parse((await M.env.KV.get('extc_' + F)) || '{"L":[]}').L;
+// ---- B1391
+const troca = (x = {}) => async M => { await W.f2Poe(M.env, { fone: F, fEnvio: F, conv: CV, sid: SID, cpf: CPF, nome: 'MARIA', nm: 'Maria', st: 'zelok', ficha: { nome: 'MARIA', beneficio: NB } }); M.poe('portjob:' + CPF, Object.assign({ cpf: CPF, t0: AGORA - 5 * H, estado: 'enviado', fone: F, foneP: F, nome: 'Maria', so: ['512000111'], tDig: AGORA - 4 * H, ops: [{ banco: 'C6', contratos: ['512000111'], troco: 1200, propostas: ['980000001', '980000002'], link: 'https://c6.link/x' }] }, x)); };
+const fila = M => W.ext947Le(M.env, CPF);
+{ const M = await cena({}, 'oferta', null, null, troca()); const q = await fila(M); T('caso real: aumento em andamento e troca digitada → o extrato entra na conferência', !M.e && q && q.st === 'fila' && M.cnt('b1391_troca') === 1 && M.cnt('b1306_leu') === 1, [M.e, q, M.cnt('b1306_leu')]); T('não escreve ao cliente', !M.S.zap.length, M.S.zap); }
+{ const M = await cena({ env: { B1391: '0' } }, 'oferta', null, null, troca()); T('B1391 = 0: só guarda, como antes', !(await fila(M)) && M.cnt('b1306_leu') === 1, await fila(M)); }
+{ const M = await cena({}, 'oferta', null, null, troca({ tDig: AGORA + 90 * 864e5 })); T('digitada depois do extrato: não refaz', !(await fila(M)) && M.cnt('b1391_troca') === 0); }
+{ const M = await cena({}, 'oferta', { nb: '9876543210' }, null, troca()); T('extrato de outro benefício: não refaz', !(await fila(M)) && M.cnt('b1391_troca') === 0); }
+{ const M = await cena({}, 'oferta'); T('sem troca digitada: só guarda', !(await fila(M)) && M.cnt('b1306_leu') === 1 && M.cnt('b1391_troca') === 0); }
+{ const M = await cena({}, '', null, null, troca()); T('sem aumento: o caminho de sempre põe na fila, uma vez', !!(await fila(M)) && M.cnt('b1391_troca') === 0 && M.cnt('b947_fila') === 1, [await fila(M), M.cnt('b947_fila')]); }
+// ---- B1392: conversa velha (CV) e a nova (CN), lida pela função real
+const CN = 'd'.repeat(24), m = (autor, tx, min) => ({ _id: 'x' + min, autor, createdAt: new DR(AGORA - min * 60000).toISOString(), mensagem: { type: 'text', mensagem: tx } });
+const outra = async (msgs, env) => { const M = mundo({ env, msgs: [] }); const f0 = globalThis.fetch; const L = msgs(); globalThis.fetch = async (u, o) => /conversations\/chatId\//.test(String(u)) ? new Response(JSON.stringify({ conversation: { _id: CN, chatId: F, isFechado: false, sessionId: SID } })) : /\/messages/.test(String(u)) ? new Response(JSON.stringify({ messages: L })) : f0(u, o); return W.outra984(M.env, F, CV, AGORA - 400 * 60000); };
+const BASE = () => [m('usuario', 'e o cartão?', 200), m('atendente', 'Respondi aqui', 190)];
+T('respondida e só reagiu com ❤️ → já atendida', await outra(() => BASE().concat(m('usuario', 'Reagiu com: ❤️', 180))) === true);
+T('sem reação: como antes', await outra(BASE) === true);
+T('texto depois da reação → chama', await outra(() => BASE().concat(m('usuario', 'Reagiu com: ❤️', 180), m('usuario', 'e agora?', 170))) === false);
+T('só reação, sem resposta nossa → chama', await outra(() => [m('usuario', 'Reagiu com: ❤️', 180)]) === false);
+T('frase que começa com reagiu não é reação → chama', await outra(() => BASE().concat(m('usuario', 'reagiu com o banco e agora não sei o que fazer', 180))) === false);
+T('B1392 = 0: como antes', await outra(() => BASE().concat(m('usuario', 'Reagiu com: ❤️', 180)), { B1392: '0' }) === false);
+console.log('teste_b1391: ' + ok + ' · ' + er); process.exit(er ? 1 : 0);
