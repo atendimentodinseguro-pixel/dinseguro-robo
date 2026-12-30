@@ -1,0 +1,10 @@
+[
+ [
+  "const volta1241 = (tx, fr) =>",
+  "/* B1351 (engenheiro 30/12, falhas 6101, 6104, 6111 e 6113, finais 6069 e 8190): dois alarmes falsos da B829. (a) \"o INSS pode bloquear o benefício\" explica um risco, não convida o cliente a bloquear a gente; só quando quem bloqueia é o INSS ou a Dataprev. (b) \"não precisa abrir link nenhum: eu vou dizendo onde tocar\" troca o link pela nossa ajuda e segue a venda; sem essa ajuda logo depois, continua acusando. O resto do texto continua lido. B1351 = 0 desliga */\nconst INSS1351 = /\\b(?:inss|dataprev) pode bloquear( de novo| novamente)? (?=(?:o |seu |o seu |esse |este )?beneficio\\b)/g, GUIA1351 = /\\bnao precisa (?:abrir|clicar em|clicar) link nenhum\\b(?=\\s*[:,;.-]?\\s*(?:que |pois |porque )?eu (?:mesm[ao] )?(?:vou |te |lhe |ja )*(?:dizendo|digo|explicando|explico|guiando|guio|mostrando|mostro|falando|falo|ensinando|ensino|ajudando|ajudo)\\b)/g;\nconst volta1241 = (tx, fr) =>"
+ ],
+ [
+  "if (!nota && b1013On(env)) { const n1013 =",
+  "if (!nota && String(env.B1351 || '1') !== '0') { const n1351 = n.replace(INSS1351, ' ').replace(GUIA1351, ' '); if (n1351 !== n) tx = n = n1351; } if (!nota && b1013On(env)) { const n1013 ="
+ ]
+]
