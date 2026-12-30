@@ -1807,6 +1807,6 @@
   - **B1392 PUBLICADA 20:32, junto** (6285, final 7389): respondida na conversa nova, ela só reagiu com ❤️; a `outra984` lia a reação como "cliente falou por último" e a conversa velha chamou o agente. `B1392 = 0` desliga (sem contador próprio; ver `b1192_outra`). `teste_b1391` 13·0 cobre as duas.
   - **Falta ver com cliente de verdade:** as duas.
   - **6286** (final 4316): o robô não respondeu, mas a leitura da esteira mostrou as duas propostas assinadas; o agente já fechou o assunto. **6279** (final 9994): a 980758732 saiu de ANALISE CORBAN às 20:25 (AGUARDA SLDO PORT).
-  - **ABERTA, com a auditoria (robô 18.19): 6287** e as outras do documento do C6 (980786409, 980786416, 980778312 e 980778311). A 5ª tentativa da 980786416 foi às 20:17, depois da recarga das 19:53; não vi o resultado dela.
+  - **ABERTA, com a auditoria (robô 18.19, pronto e esperando o OK da Stefany): 6287** e as outras do documento da final 2427 (C6 980786409 e 980786416). O da final 0608 entrou às 20:14, pela nota da auditoria. A 5ª tentativa da 980786416 foi às 20:17, depois da recarga das 19:53; não vi o resultado dela.
   - **Continuam abertas, não reabri:** 6278 e as da 6277 para trás.
   - **Próximo número livre: B1393**; robô 18.20.
