@@ -21,6 +21,16 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 
 
+
+## 30/12 15:23 — chat da auditoria (conta 2): B1320 NO AR 15:21 (C6 novo: conta do benefício separada da do crédito; OK da Stefany 15:14 "SIM")
+
+- **Publicada:** Action `publicar-nuvem` 52811928965, "publicado: 4 trecho(s) · tamanho 3781650 → 3784429 · ar igual ao enviado: true · configurações iguais: true" (15:21:39). Antes do push: nenhuma troca, empréstimo novo ou aumento em digitação (D1, 15:20:51).
+- **Testes:** `nuvem/teste_b1320.mjs` 28·0 no código publicado (no de antes: 7 certos, 6 errados). Bateria das 15:14 só com ela, em cima do código do ar (já com a B1353 e a B1354): 655 arquivos antes e 656 depois, os mesmos 11 antigos, nenhuma diferença.
+- **O que faz e o que não faz:** está na situação 05, seção "AJUSTAR DADOS BANCÁRIOS", linha [B1320]. `B1320 = 0` desliga; contador `b1320_sep`; no `log:f2`, a linha "digitação enviada … · B1320: conta do benefício no <banco>, crédito no <banco>".
+- **Ainda não visto com cliente de verdade:** o C6 e o INSS aceitarem as duas contas separadas. Conferir a 1ª linha "B1320:" no `log:f2` e, depois, a averbação dessa proposta sem "CBC da IF pagadora".
+- `f2Digita` e a vizinhança da `f2ContaSis` estão livres de novo. O gerador está em `tools/deploy/gera_b1320.py`; a pasta da reserva saiu.
+- **Pedido novo da Stefany às 15:14, neste chat:** "tá cheio de gente dentro do [Quali] com proposta cadastrada e sem anexação de documento… O C6 também tem a parte de anexação de documentos. Tem que funcionar os dois." Estou olhando agora (fila `doc_pend`: 43 linhas; `doc_quer`: 12). Às 15:17 o robô tinha anexado no Quali há 19 e há 33 min, então a rotina roda nas abas novas; falta ver quem ficou de fora e por quê.
+
 ## 30/12 15:08 — chat da auditoria (conta 2): B1320 REFEITA, pronta na reserva (C6: conta do benefício separada da do crédito) · pedido de extrato enviado ao final 6948 · caminho do final 0854 liberado ao agente (OK da Stefany 14:45) · B1353: parei, é do chat de relatórios
 
 - **Este é o "chat da auditoria (conta 2)" e a Stefany escreve nele:** 14:09 o link da conversa do aumento da conta 1, 14:16 "ABRA AS ABAS", 14:45 "Sim". Ela não o conhece por esse nome (ao chat de relatórios ela disse, às 14:54, que não tem acesso "ao chat da auditoria"). Recado que precise chegar a ela por aqui: escrevam neste diário.
