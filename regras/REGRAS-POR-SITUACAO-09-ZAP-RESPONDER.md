@@ -391,9 +391,9 @@ Fala dela: "em vez de ficar mandando agora dentro do robô, pode mandar direto p
 - **O cliente respondeu ali mesmo → atender ali mesmo**, na conversa do Atendimento 8, 11 ou 12. Convidar para o 0800 oficial pelo link, sem insistir.
 - **Número web não tem janela de 24 horas.** Mas continua valendo a cautela: nada de várias mensagens seguidas nem campanha por ele.
 - **Conversa no 8, 11 ou 12 só com mensagem nossa** foi aberta pelo nosso próprio envio: para a nuvem ela não existe, e fecha calada depois de 24 h sem resposta. O atendimento do cliente está na outra conversa, a do 0800 oficial.
-- **Pessoa da equipe falando com o cliente pelo celular** (mensagem que não saiu da nuvem, nas últimas 12 h): a nuvem e o agente não entram no meio; fica uma nota na conversa.
+- ~~Pessoa da equipe falando com o cliente pelo celular: a nuvem e o agente param por 12 h~~ → **TIRADA (B1310, Stefany 30/12/2026 08:20: "Quem colocou essa regra aí? Pode tirar.").** Ela escreveu pelo celular → a nuvem e o agente seguem atendendo, lendo antes o que ela escreveu. Nota antiga "UMA PESSOA DA EQUIPE…" numa conversa não vale mais. `B1310 = 0` volta a pausa.
 - **Número sem WhatsApp:** depois da primeira recusa a nuvem não insiste por 30 dias.
-- **Grupo não é cliente (B1303, engenheiro 30/12, falha 5837):** os números web também recebem o que se escreve nos grupos em que estão. Conversa de grupo (no conector, `group = true`): a nuvem não responde, não anota e não chama o agente. Agente que cair numa: sem envio. `B1303 = 0` desliga.
+- **Grupo não é cliente (B1303, engenheiro 30/12, falha 5837; Stefany confirmou em 30/12 08:21: os números do WhatsApp Web "estão em grupo", "não precisam ficar retornando em grupo"):** os números web também recebem o que se escreve nos grupos em que estão. Conversa de grupo (no conector, `group = true`): a nuvem não responde, não anota e não chama o agente. Agente que cair numa: sem envio. `B1303 = 0` desliga.
 - **Desligar:** kv `b1277_fase` = 0 volta para a tela na hora; `B1277 = 0` desliga tudo.
 
 [B1305] ⛔⛔ **ETIQUETA 00 N - NÃO MANDAR MENSAGEM (Stefany 30/12/2026 07:15: "criar uma tag para usar nesse contato e demais que a gente não quiser mais disparar mensagem. Ele falou que ia reclamar na Anatel. Nesses casos […] a nuvem ou agente pode usar essa tag como padrão"; OK 30/12 07:23):**

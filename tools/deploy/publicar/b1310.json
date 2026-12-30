@@ -1,0 +1,6 @@
+[
+ [
+  "async function gente1277(env, f, conv, i) { try {",
+  "async function gente1277(env, f, conv, i) { if (String((env && env.B1310) || '1') !== '0') return 0;   /* B1310 (Stefany 30/12 08:20, \"Quem colocou essa regra aí? Pode tirar.\"): mensagem dela ou da equipe pelo celular não para mais a nuvem nem o agente; B1310 = 0 volta a pausa de 12 h */ try {"
+ ]
+]
