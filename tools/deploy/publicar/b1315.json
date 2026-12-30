@@ -1,0 +1,10 @@
+[
+ [
+  "f9 = await foneAtivo640(env, d, f9);   /* B640 */ if (f[0] === 'tbm')",
+  "f9 = await foneAtivo640(env, d, f9);   /* B640 */ if (f[0] === 'desbloqueio' && String(env.B1315 || '1') !== '0' && await frust1025(env, f9, id)) { try { await cntMais(env, 'b1315_frust'); await log(env, 'f2', f9.slice(-4) + ' EVOLUÇÃO ' + String(br.proposal_number || id) + ': benefício bloqueado, mas o extrato já mostrou que ela não tem margem → sem desbloqueio, sem etiqueta 00 B, sem chamar o agente (B1315)'); } catch (e) {} return 0; }   /* B1315 (engenheiro 30/12, falha 5864): a proposta com margem frustrada (B700) ainda gerava a tarefa do desbloqueio e as etiquetas 00 B e 01 R. Só vale para a MESMA proposta. B1315 = 0 desliga */ if (f[0] === 'tbm')"
+ ],
+ [
+  "/* B694: anuência de portabilidade fica de fora */\n",
+  "/* B694: anuência de portabilidade fica de fora */\n      if (fz === 'desbloqueio' && String(env.B1315 || '1') !== '0' && await frust1025(env, R.fone, id)) { R.tag = -1; await kp(kR, JSON.stringify(R), 30 * 864e5); continue; }   /* B1315 */\n"
+ ]
+]

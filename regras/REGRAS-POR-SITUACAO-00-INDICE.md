@@ -692,3 +692,6 @@
 - B1308 (30/12, engenheiro, falha 5853): LIGAÇÃO POR EMERGÊNCIA DE SAÚDE FICA NA LISTA DA STEFANY, nunca é tratada como venda. Arquivo 09. Chave B1308 = 0.
 - B1309 (30/12, engenheiro, falha 5857): "SAIU pelo WhatsApp Web" DEPOIS DA PROMESSA CONTA COMO ENTREGA. Arquivo 09. Chave B1309 = 0.
 - B1312 (30/12, engenheiro, falha 5854): FOTO, ÁUDIO OU ARQUIVO SÓ COM O MENU DO ZAP DEPOIS = CLIENTE SEM RESPOSTA. Arquivo 09. Chave B1312 = 0.
+- B1313 (30/12, auditoria, publicada pelo engenheiro, falha 5875): O AVISO DO PRAZO DA PORTABILIDADE E A MENSAGEM COM O LINK NÃO SÃO OFERTA NOVA; quem já assinou não recebe "ainda tem interesse na simulação?". Arquivo 06 (B928). Chave B1313 = 0.
+- B1314 (30/12, engenheiro, falha 5866): EXTRATO JÁ LIDO PELA NUVEM NÃO SE PEDE DE NOVO por causa da margem negativa da consulta; o agente é chamado. Arquivo 09. Chave B1314 = 0.
+- B1315 (30/12, engenheiro, falha 5864): PROPOSTA COM MARGEM FRUSTRADA (B700) NÃO GERA TAREFA DE DESBLOQUEIO, nem 00 B, nem 01 R. Arquivo 09. Chave B1315 = 0.
