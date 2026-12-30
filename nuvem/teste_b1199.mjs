@@ -64,7 +64,7 @@ function AULA(x) { return W.AULA1199.test(x); }
 
 // 3. quem entrou na contagem depois da aula recebe o vídeo na véspera
 { const M = mk({}, [prop(502, '2026-09-29')]); fixa('2026-12-28T10:00:00-03:00'); await W.pre90Varre(M.env); const w = M.wa(); T('3.1 véspera com o vídeo e "faça só amanhã"', w.length === 1 && w[0].texto.includes(VID) && /faça só amanhã/.test(w[0].texto), w); }
-{ const M = mk({}, [prop(503, '2026-10-02')]); fixa('2026-12-29T10:00:00-03:00'); await W.pre90Varre(M.env); const a = await M.robo(); fixa('2026-12-30T10:00:00-03:00'); M.solta(); await W.pre90Varre(M.env); const b = await M.robo(); T('3.2 data 04/01: 29/12 leva a aula, 30/12 diz segunda-feira, sem repetir o vídeo', W.d91Data('2026-10-02') === D('2027-01-04') && a.length === 1 && a[0].texto.includes(VID) && /\*6 dias\*/.test(a[0].texto) && b.length === 1 && /segunda-feira, 04\/01, é o dia!/.test(b[0].texto) && !b[0].texto.includes('.mp4'), [a, b]); }
+{ const M = mk({}, [prop(503, '2026-10-05')]); fixa('2026-12-29T10:00:00-03:00'); await W.pre90Varre(M.env); const a = await M.robo(); fixa('2026-12-30T10:00:00-03:00'); M.solta(); await W.pre90Varre(M.env); const b = await M.robo(); T('3.2 data 04/01: 29/12 leva a aula, 30/12 diz segunda-feira, sem repetir o vídeo', W.d91Data('2026-10-05') === D('2027-01-04') && a.length === 1 && a[0].texto.includes(VID) && /\*6 dias\*/.test(a[0].texto) && b.length === 1 && /segunda-feira, 04\/01, é o dia!/.test(b[0].texto) && !b[0].texto.includes('.mp4'), [a, b]); }
 
 // 4. Zap com a janela aberta: texto, vídeo como vídeo, resto do texto; nunca link
 const aberto = (h = 5) => [msg('usuario', AGORA - h * H, 'Oi')];
