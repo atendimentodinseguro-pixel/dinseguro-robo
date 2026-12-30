@@ -1,0 +1,10 @@
+[
+ [
+  "if (tOf > F[0].tc + 600000) return { oferta: 1, tx: y.bn + ' ' + y.como };",
+  "if (tOf > F[0].tc + 600000) return { oferta: 1, tx: y.bn + ' ' + y.como, virou: U.some(z => z.tc > tOf - 60000) ? 1 : 0 };   /* B1330: virou = a oferta mais nova já é proposta esperando a assinatura */"
+ ],
+ [
+  "      if (acao === 'toqueLink') { let PL = null;",
+  "      /* B1330 (engenheiro 30/12, falha 5917, final 2391): o zelador perguntou em 29 e 30/12 'ainda tem interesse na simulação que te mandei? responda SIM' a quem já assinou a troca e está no desbloqueio. A B928 só olhava o banco no follow-up da manhã; o zelador dependia da 01 D, que faltava. Agora o toque da simulação e a despedida que vem depois dele conferem no New Corban antes de sair (quem assinou não é cobrado nem fechado pelo zelador, regra da 01 D de 08/12): já assinou, sem oferta mais nova → não sai; e a oferta que já virou proposta sem assinatura também não é simulação (quem cobra é a régua do link). Confere no máximo 1 vez a cada 6 h por cliente. New Corban sem resposta = como antes. B1330 = 0 desliga; contador b1330_toque */\n      if ((acao === 'toque' || (acao === 'fechar' && msg)) && fase === 'sim' && String(env.B1330 || '1') !== '0') { if (!(+S.a1330 > tU && ag - S.a1330 < 6 * 3600000)) { let a1330 = null; try { a1330 = await fechou928(env, { P: (await f2Pega(env, r.fone)) || {}, fone: r.fone, ms, f: 'sim', ag }); } catch (e) {} if (a1330 && (a1330.ass || a1330.pend || a1330.virou)) { S.a1330 = ag; try { await log(env, 'zel', r.fone.slice(-4) + (acao === 'toque' ? ' toque da simulação NÃO sai' : ' despedida NÃO sai e a conversa não fecha') + ': já assinou no banco (' + a1330.tx + ') (B1330)'); await cntMais(env, 'b1330_toque'); } catch (e) {} } else delete S.a1330; } if (+S.a1330 > 0) { delete S.prox; await grava(ag); return; } }\n      if (acao === 'toqueLink') { let PL = null;"
+ ]
+]

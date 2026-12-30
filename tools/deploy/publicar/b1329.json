@@ -1,0 +1,22 @@
+[
+ [
+  "async function f2OfertaAgente(env, P, ns9, io, temProp) {",
+  "/* B1329 (engenheiro 30/12, falha 5925, final 2775): a oferta completa sem resposta é digitada aos 30 min (B769), e o cliente que não respondeu recebia 'Perfeito! Já estou preparando a sua pré-proposta', como se tivesse aceitado. Agora, na digitação por silêncio, esse aviso do aumento não sai (o link já explica e só vale com a confirmação dele) e o aviso das partes sai sem o 'Perfeito'. Quem aceitou recebe os textos de sempre. B1329 = 0 desliga; contador b1329_sil */\nconst sil1329 = (env, A) => String((env && env.B1329) || '1') !== '0' && !!A && +A.sil1329 > 0 && Date.now() - A.sil1329 < 30 * 60000;\nconst semPerf1329 = t => String(t || '').replace(/^Perfeito(?:, ([^!\\n]{1,40}))?! ✅\\n\\nComo são/, (x, n) => n ? n + ', como são' : 'Como são');\nasync function f2OfertaAgente(env, P, ns9, io, temProp, silen) { silen = !!silen && String((env && env.B1329) || '1') !== '0';"
+ ],
+ [
+  "try { await io.manda(portTextoPartes(P.nm || P.nome, qv9), 'F2: oferta (agente) — aviso das '",
+  "try { const tp9 = portTextoPartes(P.nm || P.nome, qv9); await io.manda(silen ? semPerf1329(tp9) : tp9, 'F2: oferta (agente) — aviso das '"
+ ],
+ [
+  "const A9 = await aumLe(env, P.fone); if (A9 && A9.st === 'junto' && cbI9.aumento) { A9.st = 'combo'; A9.prox = 0; await aumPoe(env, A9); await aumLog(env, A9, 'escolheu (pelo agente)",
+  "const A9 = await aumLe(env, P.fone); if (A9) { if (silen) A9.sil1329 = Date.now(); else delete A9.sil1329; }   /* B1329 */ if (A9 && A9.st === 'junto' && cbI9.aumento) { A9.st = 'combo'; A9.prox = 0; await aumPoe(env, A9); await aumLog(env, A9, 'escolheu (pelo agente)"
+ ],
+ [
+  "await f2OfertaAgente(env, P, ns9b, io8, !!(P.link || P.propNc || P.opId));",
+  "await f2OfertaAgente(env, P, ns9b, io8, !!(P.link || P.propNc || P.opId), 1);"
+ ],
+ [
+  "await aumPoe(env, A); await aumManda(env, A, A.ambos ? AUM_TX_AMBOS(A.nm) : AUM_TX.aceite(A.nm));",
+  "await aumPoe(env, A); if (sil1329(env, A)) { try { await cntMais(env, 'b1329_sil'); } catch (e) {} await aumLog(env, A, 'B1329: digitado sem resposta do cliente → não mandei o \"Perfeito\"; o link sai sozinho'); } else await aumManda(env, A, A.ambos ? AUM_TX_AMBOS(A.nm) : AUM_TX.aceite(A.nm));"
+ ]
+]

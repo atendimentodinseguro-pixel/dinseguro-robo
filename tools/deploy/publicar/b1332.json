@@ -1,0 +1,10 @@
+[
+ [
+  "  if (!ms.some(m => m.autor !== 'usuario' && (P.vPed || f2TxtMsg(m).includes('Novo Crédito Disponível')) && f2TxtMsg(m).includes(P.lib))) { if (await f2Troca(env, P, 'sim', 'gente'))",
+  "  if (!sim1332(P, ms)) { const m32 = await outra1332(env, P); if (m32) return 1; }   /* B1332 */\n  if (!sim1332(P, ms)) { if (await f2Troca(env, P, 'sim', 'gente'))"
+ ],
+ [
+  "async function f2Trinta(env, P) {",
+  "/* B1332 (engenheiro 30/12, falha 5926, final 0504): o robô do menu encerrou a conversa enquanto a nuvem consultava, a simulação saiu na conversa nova e o pedido ficou preso à antiga; aos 30 min a nuvem dizia 'a simulação não aparece na conversa'. Agora, antes de dizer isso, ela procura a simulação na conversa aberta do cliente; achou → o pedido passa para essa conversa e a volta seguinte confere tudo de novo lá (resposta do cliente, nota do agente). B1332 = 0 desliga; contador b1332_conv */\nconst sim1332 = (P, ms) => (ms || []).some(m => m.autor !== 'usuario' && (P.vPed || f2TxtMsg(m).includes('Novo Crédito Disponível')) && f2TxtMsg(m).includes(P.lib));\nasync function outra1332(env, P) { try { if (String((env && env.B1332) || '1') === '0' || !/^[0-9a-f]{24}$/i.test(String(P.conv || ''))) return false; const c = await nvConv(env, P.fone); if (!c || c.isFechado || !/^[0-9a-f]{24}$/i.test(String(c._id || '')) || String(c._id) === String(P.conv)) return false; const s = zrSidDe(c); if (!s) return false; const ms = await f2ConvZapPag(env, String(c._id), (+P.tSim || Date.now()) - 60000); if (!ms || !sim1332(P, ms.filter(m => m.autor !== 'comentario'))) return false; P.conv = String(c._id); P.sid = s; await f2Poe(env, P); try { await cntMais(env, 'b1332_conv'); } catch (e) {} await f2Log(env, P, 'B1332: a simulação de R$ ' + P.lib + ' está na conversa nova (' + String(c._id).slice(-6) + ') → o pedido passa para ela'); return true; } catch (e) { return false; } }\nasync function f2Trinta(env, P) {"
+ ]
+]

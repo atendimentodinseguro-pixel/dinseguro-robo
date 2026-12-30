@@ -703,3 +703,4 @@
 - B1324 (30/12, engenheiro, falha 5898): "TUDO FEITO" DEPOIS DO LINK DE ASSINATURA É A ASSINATURA, não o desbloqueio. Arquivo 09. Chave B1324 = 0.
 - B1325 (30/12, engenheiro, falha 5902): QUEM RECEBEU O SEM MARGEM NÃO LEVA "ainda tem interesse na simulação?". Arquivo 09. Chave B1325 = 0.
 - B1323 (30/12, engenheiro, falha 5894): A RECUSA DA OFERTA AUMENTO DIZ DE QUAL CPF É ("simulei o CPF final …"). Completa a B1318. Chave B1323 = 0.
+- B1329 a B1332 (30/12, engenheiro, falhas 5925, 5917, 5924 e 5926): SILÊNCIO NÃO LEVA "PERFEITO"; QUEM ASSINOU NÃO LEVA O TOQUE DA SIMULAÇÃO; OFERTA AUMENTO ACHA O CLIENTE PELO HISTÓRICO; PEDIDO SEGUE A SIMULAÇÃO NA CONVERSA NOVA. Arquivo 09. Chaves B1329 a B1332 = 0.
