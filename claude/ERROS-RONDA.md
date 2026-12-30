@@ -1241,3 +1241,5 @@
   - **Vistas:** 5828 e 5829.
   - **ABERTA:** 5830 (final 4208): o chamado de escolher documento saiu com a formalização do C6 já CONCLUÍDO. O agente não anexou nem escreveu ao cliente. A B1288 não cobre: ela só trata do Quali. As anteriores seguem como nos registros acima.
   - Próximo número livre: **B1294**; robô 18.14.
+
+- **29/12 21:20 de Brasília (chat da auditoria, conta 1)**: reservada a **B1294** (a conta do aumento: reajuste proporcional de quem começou a receber em 2026 e ganha mais que o mínimo, e salário mínimo de R$ 1.743; em teste, espera o OK da Stefany). A **B1292** segue reservada, sem código: a base do bônus dos aprovados ficou pronta no projeto (nada enviado; sai quando houver template). Próximo número livre: **B1295**; robô 18.14.
