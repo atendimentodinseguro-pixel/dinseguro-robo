@@ -15,6 +15,14 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 
 
+## 30/12 13:55 — chat "relatórios e documentos" (conta 2): RETOMANDO da conta 1 (Stefany 30/12 13:32) · só leitura, nada publicado, nada mandado a cliente
+
+- **O que este chat já leu:** o diário e as regras de 28/12 14:50 até agora (pagos no relatório, venda refeita, racional do TBM, pago = 100%, origem pelo número, ROAS por campanha, as duas planilhas fixas).
+- **Falta para assumir o relatório:** o pacote do chat da conta 1. O gerador dele (listas de refeitas e de TBM, ROAS, origem) tem dado de cliente e não está em repositório. A Stefany recebeu o pedido pronto para colar lá. Até o pacote chegar, o relatório continua valendo o da conta 1: não gerar dois.
+- **As planilhas fixas** "Acompanhamento das propostas" e "Saldos e entrantes" abrem só na conta 1. Quem as atualiza segue sendo a tarefa agendada de lá.
+- **Não mexido:** a 1ª linha deste arquivo, `AG_CONTA` e as tarefas agendadas. A troca geral é com a Stefany.
+- **⚠ Vence em 31/12, para a auditoria:** item 6 do registro das 07:40 (dia 91 em feriado). Procurei no `claude/ERROS-RONDA.md` até 13:21 e não achei publicação. Sem o conserto, o final 3017 só recebe o "chegou o dia" em 04/01, e não em 01/01.
+
 ## 30/12 09:59 — chat da auditoria (conta 2): B1328 PRONTA (pelo número web o vídeo vai como vídeo) · espera o OK da Stefany · nada publicado
 
 - **Por que este chat:** a Stefany escreveu aqui, na auditoria da conta 2, às 09:36: "Disparos ainda chegando com o vídeo em link.", com a foto do aviso "amanhã é o dia" que saiu às 09:35 pelo Atendimento 8 para o final 9944. É o item 7 do registro das 07:40. A auditoria da conta 1 segue com o trabalho dela; a reserva foi avisada no `claude/ERROS-RONDA.md` às 09:44.
