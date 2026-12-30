@@ -688,3 +688,6 @@
 - **29/12/2026 — 31/12 VALE COMO DIA DA LIBERAÇÃO DOS 90 DIAS [B1286].** Quem completa os 90 dias em 31/12 é chamado para desbloquear em 31/12 às 6h; o dinheiro pode cair no mesmo dia ou no próximo dia de banco. Detalhes na situação 07.
 - **30/12/2026 — O DIA DO DESBLOQUEIO É O DIA 91, MESMO EM FERIADO OU FIM DE SEMANA.** "Chegou o dia" às 6h em DDB + 91, sem empurrar; só o dinheiro espera o dia de banco. A nuvem ainda não faz. Detalhes na situação 07.
 - **29/12/2026 — A CIP RECUSOU A TROCA NO C6: PRIMEIRO OUTRO BANCO, SENÃO OUTRO DIA [B1279].** Não coube na FACTA nem no Quali → o cliente é avisado do erro da CIP e a nuvem refaz no C6 às 9h do próximo dia útil. Detalhes na situação 13.
+- B1307 (30/12, engenheiro, falha 5858): "⛔ NUVEM: não mandar cobrança, vídeo, link nem régua, até ela escrever" SEGURA A RÉGUA DA PORTABILIDADE. Arquivo 13. Chave B1307 = 0.
+- B1308 (30/12, engenheiro, falha 5853): LIGAÇÃO POR EMERGÊNCIA DE SAÚDE FICA NA LISTA DA STEFANY, nunca é tratada como venda. Arquivo 09. Chave B1308 = 0.
+- B1309 (30/12, engenheiro, falha 5857): "SAIU pelo WhatsApp Web" DEPOIS DA PROMESSA CONTA COMO ENTREGA. Arquivo 09. Chave B1309 = 0.

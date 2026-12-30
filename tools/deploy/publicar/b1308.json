@@ -1,0 +1,18 @@
+[
+ [
+  "async function prep1219(env, A, ag) {",
+  "/* B1308 (engenheiro 30/12, falha 5853, final 9344): cliente com dor no peito e perna inchada de madrugada; o agente escreveu 3 vezes 'STEFANY: PENDENTE URGENTE — LIGAR AGORA' e a B1219 tratou como venda de troca ('sem ligação') e não levou a ela. Pedido de ligação na nota por emergência de saúde (sintoma, SAMU, 192, 'SAÚDE:') fica na lista da Stefany, e mensagem nossa ao cliente não fecha a tarefa: só o RESOLVIDO na nota. B1308 = 0 desliga; contador b1308_saude */\nconst saude1308 = (env, x) => { if (String((env && env.B1308) || '1') === '0' || !x || !/^(nota|zj|mao)$/.test(String(x.org || ''))) return false; const t = sa936(x.tx); return (LIGA1219.test(t) || /\\bACIONAR\\b/.test(t)) && /\\bDOR(?:ES)? (?:FORTES? )?NO PEITO\\b|\\bFALTA DE AR\\b|\\bINFART|\\bDESMAI|\\bCONVULS|\\bSUICID|\\bSE MATAR\\b|\\bSAMU\\b|\\b(?:O|NO|AO) 192\\b(?![.,]\\d)|\\bPRONTO.SOCORRO\\b|\\bSAUDE\\s*:|\\bEMERGENCIA (?:DE SAUDE|MEDICA)\\b/.test(t); };\nasync function prep1219(env, A, ag) {"
+ ],
+ [
+  "t = sa936(x.tx); if (nota && clt1219(env, x.tx)) { await fecha(",
+  "t = sa936(x.tx); if (saude1308(env, x)) { x.sau1308 = 1; if (await marca952(env, 'b1308:' + ch952(x), ag)) await cntMais(env, 'b1308_saude'); continue; }   /* B1308 */ if (nota && clt1219(env, x.tx)) { await fecha("
+ ],
+ [
+  "if (x && x.pes1297) return 'ela';",
+  "if (x && (x.pes1297 || x.sau1308)) return 'ela';"
+ ],
+ [
+  "async function saiu936(env, x, E, z) { if (x.p962) return '';",
+  "async function saiu936(env, x, E, z) { if (x.p962 || saude1308(env, x)) return '';"
+ ]
+]
