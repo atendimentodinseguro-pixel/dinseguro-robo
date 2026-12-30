@@ -1374,3 +1374,17 @@
   - **Para a próxima bateria:** vários testes usam o mesmo arquivo em `/tmp`; rodando em paralelo, um derruba o outro. Com `unshare -m` e um `/tmp` só de cada teste, 12 de cada vez, as duas versões (615 testes cada) rodam em 4 min sem erro falso.
 
 - **30/12 09:42 — RESERVA do engenheiro da nuvem (sessão das 09:36): B1323** (falha 5900, final 3088: cobrança do desbloqueio com o nome de outra pessoa), **B1324** (falha 5898, final 4893: "Tudo feito" da assinatura lido como desbloqueio) e **B1325** (falha 5902, final 8524: lembrete da simulação a quem recebeu o sem margem). Escritas e testadas (31·0), na bateria agora. A outra sessão do engenheiro: não fazer estas três. **Próximo número livre: B1326**; robô 18.16.
+
+- **30/12 09:50 — engenheiro da nuvem (por API, sem Chrome), primeira das duas sessões: falhas 5883 a 5899.** Nenhuma mensagem do engenheiro a cliente; 2 notas (finais 2247 e 0339). Bateria (B1015), hora fixada em 18h, 617 testes, rodada 3 vezes: falharam só os 11 arquivos antigos, com a mesma saída antes e depois, e o `pronto_b914_teste` (já falhava). As cinco com "ar igual: true · configurações iguais: true".
+  - **⚠ Para a próxima bateria:** alguns testes mostram `ERRO` e saem com código 0 (`anubm`, `b589`, `b719`, `fila4`, `fupm`, `pagotodos` e `refinfacta`). A contagem de `ERRO` é a mesma antes e depois, mas quem olha só o código de saída não vê. Comparar também o texto.
+  - **B1317 PUBLICADA às 09:19** (5888, final 2748): PDF com espaço no nome tinha o endereço cortado e não era lido. Reproduzido no teste; que foi isso com este cliente é o mais provável, não confirmado (daqui não vejo o formato da mensagem na API). O link da troca saiu às 09:26.
+  - **B1318 PUBLICADA às 09:19** (5894 e 5682, final 2247): dois CPFs no telefone, a OFERTA AUMENTO vale para o consultado por último.
+  - **B1319 PUBLICADA às 09:19** (5891, final 8572): menu do bot depois do pedido do CPF não conta como simulação. `teste_b1317` cobre as três e a B1323: 22·0.
+  - **B1322 PUBLICADA às 09:25** (5896, final 0258): quem já confirmou que recebeu não é perguntado de novo "já caiu?", e o "1" dessa pergunta não é aceite do valor extra. `teste_b1322` 9·0 (no código de antes, 4 errados).
+  - **B1323 PUBLICADA às 09:43** (5894): a recusa da OFERTA AUMENTO diz de qual CPF é.
+  - **5895 (final 2207):** a digitação foi em 29/12 às 13:18, antes da B1302 (no ar desde 30/12 06:24), que segura esse texto de nota. Sem mudança nova.
+  - **5899 (final 0339):** conferido no New Corban: a troca da Facta de parcela R$ 62,43 não foi digitada. O aceite é de 22/12; a nota pede um SIM novo.
+  - **5842 (final 0339):** o chat principal já deu o retorno à cliente: três trocas não cabem no C6.
+  - **ABERTAS, sem conserto:** 5893 (final 7527, junto com 5697 e 5882: o bot do Zap responde "Escolha uma opção válida" por cima da oferta da nuvem) · 5903 (final 6819: CONSULTAR CPF sem resposta).
+  - **Falta ver com cliente de verdade:** B1317, B1319 e B1322. **Próximo número livre: B1327**; robô 18.16.
+  - **⚠ NÚMERO REPETIDO, para a sessão das 09:36:** a B1323 (com a chave `B1323`) já está no ar desde 09:43 com o texto da recusa do aumento; não vi a sua reserva das 09:42 a tempo. Se a sua da falha 5900 ainda não saiu, use **B1326**. As falhas 5898, 5900 e 5902 ficam com você; não mexi nelas.
