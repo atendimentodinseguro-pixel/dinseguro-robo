@@ -504,3 +504,5 @@ Desligar: `B1175 = 0`.
 - No console da aba do C6: `__le1810` mostra a última leitura (n = propostas, r = resultado, f = erros seguidos).
 - `v1810_off = 1` volta a leitura pela tela · `le1810_min` = de quantos em quantos minutos (2 a 30) · `v1811_off = 1` volta a vigia pelo nome.
 - Testes: `testes/teste_robo_1810.cjs`, `testes/teste_robo_1811.cjs` (Chrome de verdade contra um C6 de mentira com sessão).
+
+- ⭐ [B1373] (Stefany 30/12/2026 17:20, OK 17:23 e 17:42) **RECADO DELA AO AGENTE PELO WHATSAPP DA LISTA (Atendimentos 8, 11 e 12).** Ela escreve do jeito dela, com o nome, o telefone, a proposta ou o número da lista. A nuvem grava na conversa do cliente, chama o agente e responde a ela; nomes parecidos → pergunta antes; "não é esse" cancela. O agente devolve com a linha `RESPOSTA AO RECADO: FEITO, ANDAMENTO ou PERGUNTA — …`. Só vale dos números que já recebem a lista. "ok 2 5", "volta" e "lista" continuam iguais. Sem resposta: chama o agente de novo em 8 min e conta a ela em 25 min. Desligar: `B1373 = 0`. Contadores `b1373_recado`, `b1373_volta`, `b1373_dupla`, `b1373_quem`, `b1373_sem`, `b1373_audio`.
