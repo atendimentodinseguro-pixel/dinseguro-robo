@@ -1524,3 +1524,5 @@
   - **Vistas sem mudança de código:** 6070 e 6073 (o agente já está na conversa) · 6075, 6076 e 6077 (casos encerrados) · 6078, 6079 e 6080 (avisos; não abri as conversas).
   - **ABERTAS:** 6063 (final 6482: a prévia da troca descarta os 13 contratos pela taxa do FullConsig; o cliente já foi respondido e deve mandar o extrato) · 6059 (final 8246: sem margem sem lembrar o aumento; o agente já lembrou) · 6057 (final 5423) · 6005 (final 3351: tem a etiqueta "Acima de 80") · 6060 e 6068 (final 0764: SAC oficial da Facta, precisa do OK da Stefany para entrar na regra) · 6056, 6058, 6069 e 6071 (finais 4437 e 0897: anuência do C6 980766721 não aparece no Meu INSS; só na tela) · 6065 (final 2824) · 6082, 6083 e 6084 (não examinadas) · e as abertas das rodadas anteriores.
   - **Próximo número livre: B1350**; robô 18.16.
+
+- **30/12 — RESERVA do engenheiro da nuvem (sessão das 13:11): B1350** (falha 6087, final 3446: CPF escrito com ponto antes dos dois últimos números não era visto pela conferência "o CPF já veio e nada saiu"). **Próximo número livre: B1351**; robô 18.16.
