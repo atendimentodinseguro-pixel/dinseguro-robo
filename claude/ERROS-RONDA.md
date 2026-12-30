@@ -1512,3 +1512,5 @@
   - **PRECISA DE TELA, com venda parada:** 6047, 6048, 6064, 6066 e 6067 (final 7259): a C6 980730665 (conta errada, sem assinatura) segue aberta no New Corban e tem o MESMO link da certa, 980780102. O robô tentou cancelar às 12:04 e não leu a resposta. O engenheiro não cancela.
   - **NOVAS, não examinadas:** 6058 a 6063, 6065 e 6068.
   - **Próximo número livre: B1347**; robô 18.16.
+
+- **30/12 — RESERVA do engenheiro da nuvem (sessão das 12:40): B1347** (falhas 6061 e 6062: o toque saiu na outra conversa aberta do cliente e a nuvem acusou que não saiu) e **B1348** (falha 6074: CADASTRO devolvido "sem contato" com o contato existindo). **Próximo número livre: B1349**; robô 18.16.
