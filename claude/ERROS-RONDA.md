@@ -1581,3 +1581,5 @@
   - **Próximo número livre: B1357**; robô 18.18.
 
 - **30/12 — RESERVA do engenheiro da nuvem (sessão das 14:44): B1357** (falha 6150, final 4206: o envio da digitação do aumento e do empréstimo novo desiste no primeiro "Limite de requisições em janela curta" do New Corban). **Próximo número livre: B1358**; robô 18.18.
+
+- **30/12 — RESERVA do engenheiro da nuvem (sessão das 14:44): B1358** (falha 6151, final 4917: "pede uma PESSOA… escrever você mesma nesta conversa" voltava ao agente). **Próximo número livre: B1359**; robô 18.18.
