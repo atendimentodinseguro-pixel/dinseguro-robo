@@ -1561,3 +1561,5 @@
   - **Próximo número livre: B1354** (a B1353 é da auditoria); robô 18.18.
 
 - **30/12 14:04 — chat principal (conta 2): B1354 RESERVADA.** A conferência dos avisos da portabilidade (B1126/B1151/B1220) está cega desde a B1277 (29/12 19:24): o `de` da `lt` ganhou " · Atendimento N" no fim e a `conf1126Faz` lê o código como "o que vem depois do último ·". Rodada das 11h de hoje: 19 "sem aviso", e os 10 que conferi tinham recebido. Mexo só na linha que monta `P.wa` dentro da `conf1126Faz` e numa função nova (`cod1354`). Detalhes no diário (`regras/PASSAGEM-ATUAL.md`, 30/12 13:54). **Próximo número livre: B1355**; robô 18.18.
+
+- **30/12 — RESERVA do engenheiro da nuvem (sessão das 14:13): B1355** (falha 6121, final 4196: SIMULAR PARCELA até 3% abaixo da máxima saía com a máxima) e **B1356** (falha 6129, final 3120: TROCA na nota aceita o número do benefício). **Próximo número livre: B1357**; robô 18.18.
