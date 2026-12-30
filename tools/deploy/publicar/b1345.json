@@ -1,0 +1,6 @@
+[
+ [
+  "async function livro968(env, fone, so) { const ag",
+  "/* B1345 (engenheiro 30/12, falha 6036, final 1840): o livro dos extratos era guardado pelo telefone como ele chegou. A cliente mandou o extrato da pensão pelo número sem o 9 e foi atendida depois pelo mesmo número com o 9: o extrato já lido não era achado. Agora os dois jeitos do mesmo telefone são lidos juntos, e de cada benefício vale a leitura mais nova. B1345 = 0 desliga; contador b1345_nove */\nconst outro1345 = f => { const d = String(f || ''); return /^55\\d{2}9\\d{8}$/.test(d) ? d.slice(0, 4) + d.slice(5) : /^55\\d{2}[6-9]\\d{7}$/.test(d) ? d.slice(0, 4) + '9' + d.slice(4) : ''; };\nasync function livro968(env, fone, so) { const L = await livroUm968(env, fone, so); try { const f9 = String((env && env.B1345) || '1') === '0' ? '' : outro1345(fone); if (!f9) return L; const M = await livroUm968(env, f9, so); if (!M.length) return L; const m = new Map(); for (const x of L.concat(M)) { const y = m.get(x.nb); if (!y || +x.e > +y.e) m.set(x.nb, x); } try { await cntMais(env, 'b1345_nove'); } catch (e) {} return [...m.values()]; } catch (e) { return L; } }\nasync function livroUm968(env, fone, so) { const ag"
+ ]
+]

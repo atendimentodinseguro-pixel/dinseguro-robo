@@ -1,0 +1,10 @@
+[
+ [
+  "if (String(env.REFIN_API || '1') !== '0' || refinEhFacta(job)) job.api = 1; else delete job.api;",
+  "if (String(env.B1346 || '1') !== '0' && !job.nm) { try { const p46 = await f2Pega(env, job.fone); if (p46 && p46.nm && String(p46.cpf || '').replace(/\\D/g, '').padStart(11, '0') === job.cpf) job.nm = String(p46.nm); } catch (e) {} }   /* B1346 (engenheiro 30/12, falha 6015, final 8060): o texto da renovação saía com o nome do perfil do WhatsApp ('Al') no lugar do nome da ficha (Aline), que as outras mensagens já usam (B616). job.nome não muda. B1346 = 0 desliga */ if (String(env.REFIN_API || '1') !== '0' || refinEhFacta(job)) job.api = 1; else delete job.api;"
+ ],
+ [
+  "job.texto = refinTexto(job.nome, job.res, job.parte);",
+  "job.texto = refinTexto(job.nm || job.nome, job.res, job.parte);   /* B1346 */"
+ ]
+]

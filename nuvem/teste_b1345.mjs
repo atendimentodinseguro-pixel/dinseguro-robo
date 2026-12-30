@@ -1,0 +1,35 @@
+// Teste SEM ENVIO da B1345 (falha 6036: extrato guardado pelo telefone sem o 9) e da B1346 (falha 6015: nome do perfil no texto da renovação). Dados inventados; mundo de mentira do teste_b1268.
+// uso: node --no-warnings nuvem/teste_b1345.mjs  (W8SRC=outra cópia)
+import { DatabaseSync } from 'node:sqlite'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
+const SRC = fs.readFileSync(process.env.W8SRC || new URL('./worker.js', import.meta.url), 'utf8'); const tmp = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'b1345')), 'w.mjs');
+const a0 = 'const d = await f2ExtratoBaixa(env, A); R = d.erro ? d : await extratoLe1687(d.b);'; if (SRC.split(a0).length !== 2) throw new Error('trecho da leitura mudou');
+fs.writeFileSync(tmp, SRC.replace('export default {', 'const WORKER8 = {').replace(a0, 'R = await globalThis.__le(A);') + '\nexport { f2ExtratoVe, livro968, guarda968, refinPoe, refinOk, ext825, ext825De, aumLe };\n'); const W = await import(tmp);
+let ok = 0, er = 0; const T = (n, c, i) => { if (c) ok++; else { er++; console.log('ERRO:', n, JSON.stringify(i ?? '').slice(0, 700)); } };
+const CPF = '01234567890', FONE = '5511970001345', CONV = 'aaaaaaaaaaaaaaaaaaaa1268', PEN = '1111111111', INV = '2222222222', AG = Date.now();
+const R = (nb, base, disp, x) => Object.assign({ ok: 1, nb, disp, base, consig: 567.35, bloq: 0, ctr: [{ contrato: '1' + nb, banco: 'X', parcela: 10 }], cbcV: 1, excl: [], tab: {}, emitT: AG - 3600000, emit: '29/12/2026' }, x);
+const pdf = (nome, seg) => ({ autor: 'usuario', createdAt: new Date(AG - seg * 1000).toISOString(), mensagem: { type: 'document', url: 'https://s3.x/uploads/' + nome, fileName: nome, mimetype: 'application/pdf' } });
+async function vai(msgs, ler, o = {}) { const db = new DatabaseSync(':memory:'), M = new Map(); db.exec('CREATE TABLE kv (k TEXT PRIMARY KEY, v TEXT, exp INTEGER); CREATE TABLE cnt (d TEXT, k TEXT, n INTEGER, PRIMARY KEY (d, k)); CREATE TABLE f2 (fone TEXT PRIMARY KEY, st TEXT, t INTEGER, v TEXT)');
+  globalThis.__le = async A => ler[A.nome];
+  const env = Object.assign({ ZR_API_KEY: 'k', NC_TOKEN: 'n', KV: { async get(k) { return M.has(k) ? M.get(k) : null; }, async put(k, v) { M.set(k, String(v)); }, async delete(k) { M.delete(k); } }, DB: { prepare(sql) { let a = []; const q = { bind(...x) { a = x; return q; }, async first() { try { return db.prepare(sql).get(...a) ?? null; } catch (e) { return null; } }, async run() { try { return { meta: { changes: Number(db.prepare(sql).run(...a).changes) } }; } catch (e) { return { meta: { changes: 0 } }; } }, async all() { try { return { results: db.prepare(sql).all(...a) }; } catch (e) { return { results: [] }; } } }; return q; } } }, o.env || {});
+  globalThis.fetch = async (u, op) => /conversations\/[0-9a-f]{24}\/messages/.test(String(u)) && (!op || !op.method || op.method === 'GET') ? new Response(JSON.stringify({ messages: msgs })) : new Response('{}');
+  const P = Object.assign({ st: 'gente', fone: FONE, fEnvio: FONE, sid: '', conv: CONV, nome: 'Cliente Teste', nm: 'Cliente', cpf: CPF, esp: '21', idade: 50, semMargem: 1, nb: PEN, ficha: { nome: 'CLIENTE TESTE', nascimento: '10/05/1976', beneficio: PEN, ddb: '01/02/2015', renda: 1621 } }, o.P || {});
+  db.prepare('INSERT INTO f2 (fone, st, t, v) VALUES (?, ?, ?, ?)').run(FONE, P.st, AG, JSON.stringify(P));
+  const ref = { fone: FONE, fEnvio: FONE, conv: CONV, sid: '', nome: 'Cliente Teste' }, EX = await W.f2ExtratoVe(env, ref); if (o.mexe) await o.mexe(env, M);
+  const de = await W.ext825De(env, P), r = await W.ext825(env, ref, EX); let A = null; try { A = await W.aumLe(env, FONE); } catch (e) {} const c = db.prepare("SELECT SUM(n) AS n FROM cnt WHERE k = 'b1268_ben'").get();
+  return { nb: EX && EX.nb, de, r, base: A && A.b825 && A.b825.base, st: A && A.st, n: Number((c && c.n) || 0) }; }
+const SEM9 = FONE.slice(0, 4) + FONE.slice(5), p2 = pdf('invalidez.pdf', 60), LE = { 'invalidez.pdf': R(INV, 1684.27, 0.05) }, H = 3600000;
+const antes = (fone, r, t) => async env => { await W.guarda968(env, fone, r, t || AG - H); };
+let r = await vai([p2], LE, { mexe: antes(SEM9, R(PEN, 1621, 0.22)) }); T('pensão lida pelo número sem o 9: a base é achada', r.de.base === 1621 && r.de.mg && r.de.mg.margem === 0.22 && r.r.aum === 'agenda', r);
+r = await vai([p2], LE, { mexe: antes(SEM9, R(PEN, 1621, 0.22)), env: { B1345: '0' } }); T('desligada: o defeito aparece', r.de.base === 0 && r.r.aum === '', r);
+r = await vai([p2], LE, { mexe: antes('5511970009999', R(PEN, 1621, 0.22)) }); T('extrato de outro telefone: não entra', r.de.base === 0, r);
+r = await vai([p2], LE, { mexe: antes(SEM9, R(PEN, 1621, 0.22, { emitT: AG - 40 * H }), AG - 40 * H) }); T('mais de 36 h: não vale', r.de.base === 0, r);
+{ let L, S; await vai([p2], LE, { mexe: async env => { await W.guarda968(env, SEM9, R(PEN, 1000, 1, { emitT: AG - 9 * H }), AG - 9 * H); await W.guarda968(env, FONE, R(PEN, 1621, 2), AG - H); L = await W.livro968(env, FONE, 1); S = await W.livro968(env, SEM9, 1); } }); T('mesmo benefício nos dois números: vale o mais novo, uma vez só', L.filter(x => x.nb === PEN).length === 1 && L.find(x => x.nb === PEN).base === 1621, L); T('os dois números veem os mesmos benefícios', S.map(x => x.nb).sort().join() === L.map(x => x.nb).sort().join(), S); }
+{ let L; await vai([p2], LE, { mexe: async env => { await W.guarda968(env, FONE, R(PEN, 1621, 2), AG - H); await W.guarda968(env, SEM9, R(PEN, 1000, 1, { emitT: AG - 9 * H }), AG - 9 * H); L = await W.livro968(env, SEM9, 1); } }); T('extrato mais velho pelo outro número não passa por cima do novo', L.find(x => x.nb === PEN).base === 1621, L); }
+{ let L; await vai([p2], LE, { mexe: async env => { L = [await W.livro968(env, '', 1), await W.livro968(env, 'xyz', 1), await W.livro968(env, '551130001234', 1)]; } }); T('sem telefone, texto ou fixo: sem erro', L.every(x => Array.isArray(x) && !x.length), L); }
+/* B1346 */
+const refin = async (o = {}) => { let j, x; await vai([p2], LE, { P: { nome: 'Al Maria', nm: 'Aline', ...(o.P || {}) }, env: o.env, mexe: async env => { await W.refinPoe(env, { cpf: o.cpf || CPF, fone: FONE, nome: 'Al Maria', contratos: ['1'], valor: 400, parcela: 40.1, prazo: 108, teste: 1 }); await W.refinOk(env, { cpf: o.cpf || CPF, ok: 1, link: 'https://exemplo/l', troco: 434.59, parcela: 40.1, prazo: 108 }); x = await env.DB.prepare("SELECT v FROM kv WHERE k LIKE 'refinjob:%'").first(); j = JSON.parse(x.v); } }); return j; };
+let j = await refin(); T('texto da renovação com o nome da ficha', /^Aline, tenho/.test(j.texto) && j.nome === 'Al Maria', j);
+j = await refin({ env: { B1346: '0' } }); T('B1346 desligada: o defeito aparece', /^Al, tenho/.test(j.texto), j);
+j = await refin({ P: { nm: '' } }); T('sem nome da ficha: como antes', /^Al, tenho/.test(j.texto), j);
+j = await refin({ cpf: '52998224725' }); T('CPF de outra pessoa no mesmo telefone: não troca o nome', /^Al, tenho/.test(j.texto), j);
+console.log('teste_b1345: ' + ok + ' certos · ' + er + ' errados'); process.exit(er ? 1 : 0);
