@@ -1,0 +1,10 @@
+[
+ [
+  "async function zelUm(env, r) {",
+  "/* B1347 (engenheiro 30/12, falhas 6061, final 1700, e 6062, final 8338): o cliente tinha DUAS conversas abertas no Zap e o toque saiu na outra; a conferência só olhava uma segunda conversa quando a nvConv apontava para ela (a que o cliente escreveu por último), e acusava 'a mensagem NÃO apareceu'. Agora, antes de acusar, olha todas as conversas abertas do telefone, com e sem o 9 (até 5). B1347 = 0 desliga; contador b1347_outra */\nasync function outraConv1347(env, fone, conv, desde) { try { if (String((env && env.B1347) || '1') === '0') return ''; const f = String(fone || '').replace(/\\D/g, ''), vi = new Set([String(conv)]); let n = 0;\n  for (const v of [f, f.length === 13 ? f.slice(0, 4) + f.slice(5) : f.slice(0, 4) + '9' + f.slice(4)]) { if (!/^55\\d{10,11}$/.test(v)) continue; const r = await zrGet(env, '/api/v2/conversations/chatId/' + v); const j = (r && r.j) || {};\n    for (const x of (Array.isArray(j.conversations) ? j.conversations : []).concat(j.conversation || [])) { const id = String((x && x._id) || ''); if (!id || x.isFechado || vi.has(id)) continue; vi.add(id); if (++n > 5) return ''; const g = await zrGet(env, '/api/v2/conversations/' + id + '/messages'); if (((g && g.j && g.j.messages) || []).some(m => m && !['usuario', 'system', 'comentario'].includes(m.autor) && f2TxtMsg(m).includes(MARCA) && (Date.parse(m.createdAt) || 0) > desde)) { try { await cntMais(env, 'b1347_outra'); } catch (e) {} return id; } } } } catch (e) {} return ''; }\nasync function zelUm(env, r) {"
+ ],
+ [
+  "if (viu2) await log(env, 'zel', r.fone.slice(-4) + ' toque saiu numa conversa nova do Zap ('",
+  "if (g2 && g2.http === 200 && !viu && !viu2) viu2 = await outraConv1347(env, r.fone, c._id, ag - 120000);   /* B1347 */ if (viu2) await log(env, 'zel', r.fone.slice(-4) + ' toque saiu numa conversa nova do Zap ('"
+ ]
+]

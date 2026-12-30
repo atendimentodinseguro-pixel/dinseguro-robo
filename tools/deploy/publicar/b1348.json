@@ -1,0 +1,6 @@
+[
+ [
+  "if (!Object.keys(quer).length) return ''; const c = await nvConv(env, fone); const ct = c && c.contato; const cid = String((ct && (ct._id || ct.id)) || ct || ''); if (!/^[0-9a-f]{24}$/.test(cid)) return 'sem contato';",
+  "if (!Object.keys(quer).length) return ''; const c = await nvConv(env, fone); const ct = c && c.contato; let cid = String((ct && (ct._id || ct.id)) || ct || ''); if (!/^[0-9a-f]{24}$/.test(cid) && b858On(env) && String(env.B1348 || '1') !== '0') { cid = await cadCid858(env, String(fone).replace(/\\D/g, '')); if (cid) { try { await cntMais(env, 'b1348_cid'); } catch (e) {} } }   /* B1348 (engenheiro 30/12, falha 6074, final 7833): o CADASTRO do agente voltava 'sem contato' quando a conversa lida não trazia o contato, embora ele existisse; agora procura também pelo id guardado, pela conversa fechada e pela busca, como a B858 já faz no cadastro por produto. B1348 = 0 desliga */ if (!/^[0-9a-f]{24}$/.test(cid)) return 'sem contato';"
+ ]
+]

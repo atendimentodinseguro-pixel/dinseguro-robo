@@ -1,0 +1,6 @@
+[
+ [
+  "const nu = ofertaUpgradeLe(txt, Ou, ag); if (nu && await ofertaUpgrade(",
+  "const nu = ofertaUpgradeLe(txt, Ou, ag); const m1349 = nu && String(env.B1349 || '1') !== '0' ? await menu1058(env, { conv }, txt) : ''; if (m1349) { try { await cntMais(env, 'b1349_menu'); } catch (e) {} await log(env, 'f2', fone.slice(-4) + ' B1349: \"' + String(txt).trim().slice(0, 10) + '\" responde ao menu do bot do Zap (\"' + m1349 + '\") → não é mais uma opção da oferta antiga; não incluí nada'); }   /* B1349 (engenheiro 30/12, falha 6072, final 1297): o cliente voltou pelo disparo, tocou '3' no menu do bot ('já fez empréstimo consignado antes?') e a nuvem leu como a opção 3 da oferta da manhã: respondeu 'Já estou vendo aqui para incluir o restante' e podia digitar a troca. A leitura do menu é a mesma da B1058, na conversa em que ele escreveu. B1349 = 0 desliga */ if (nu && !m1349 && await ofertaUpgrade("
+ ]
+]
