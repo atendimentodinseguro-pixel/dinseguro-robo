@@ -76,3 +76,25 @@ A nuvem só grava o anúncio do Zap desde **17/12/2026 00:43**. Clientes do Zap 
 - **Venda refeita não é produção nova (Stefany, 29/12/2026 16:42):** quando a proposta foi assinada, caiu e foi digitada de novo, a nova volta para o dia em que a venda foi digitada pela PRIMEIRA vez, não para o dia da nova assinatura. Se a 1ª digitação foi antes do período do relatório, a venda sai dele. Confirmado por ela em 29/12 17:14: proposta anterior que nunca foi assinada não faz da nova uma refeita; a venda conta no dia em que assinou e, se cair e for refeita, volta para esse mesmo dia. Margem nova do mesmo cliente, dias depois, é outra venda e conta no dia em que for feita. Vale também para as portabilidades que a nuvem redigita sozinha depois da recusa da Núclea.
 - **Atendimentos 8, 11 e 12 = WhatsApp Web (Stefany 29/12/2026 17:38 e 18:39):** não são API oficial nem número de campanha; na origem, contam como disparo (remarketing). O 11 e o 12 são a reserva do 8.
 - **ROAS das campanhas em todo relatório (Stefany 29/12/2026 18:49):** sempre mandar, no chat e no arquivo, cada campanha com gasto, retorno e ROAS de hoje e do acumulado, e dizer quais otimizar e quais abandonar. O relatório só recomenda: mexer em campanha é com o OK dela. Como calcular: repositório fechado, `dinseguro-docs/relatorios/RACIONAL-RELATORIO-QUEM-ASSINOU.md`.
+
+## PENTE FINO ANTES DE CONTAR COMO VENDA (Stefany, 30/12/2026 16:52)
+Pedido dela: "Tem que ter um formato aí, uma análise correta para trazer para a gente realmente atualizar o status da proposta. A proposta está lá parada, mas o cliente não tem mais para fazer. Já o atendimento já sabe disso, e na lista eu estou contando aqui como isso aí como venda."
+
+**Por que acontecia:** o relatório usava o status geral do banco ("em andamento"). O banco deixa a proposta assim mesmo depois de recusar, e com o benefício bloqueado ele aprova sem ver a margem. O que diz a verdade está nas observações do banco e no atendimento.
+
+**Toda proposta que ainda não pagou passa por estas leituras, em TODO relatório:**
+1. **Observações do banco**, não o status geral (tabela `lt`, por número de proposta). "Margem consignável excedida" no empréstimo novo = fora. No aumento de salário é normal (a margem nasce com o aumento) e não tira.
+2. **Extrato ou IN100 lido depois da assinatura** (tabela `notaq`) e a marca `mfrust:` no `kv`. Margem livre menor que a parcela = fora. Conferir se é o MESMO benefício e se a proposta já averbou: averbada, a própria parcela ocupa a margem e o extrato mostra zero (não é perda).
+3. **Pedido de cancelamento:** conversas com a etiqueta 00 K (abertas E fechadas, a etiqueta fica na conversa e não no contato) e a lista `pst`. Ler a conversa: quem voltou atrás continua valendo.
+4. **Contrato suspenso** ocupando a margem.
+5. **Troca do C6** em AJUSTAR REFIN ou AJUSTAR TABELA: ver no PASSAGEM-ATUAL se já foi fechada pela taxa.
+6. **Última mensagem do cliente** (`zj.tCli`): quando falta algo que só ele faz e ele não escreve há 5 dias ou mais = em risco.
+
+**Três situações (e a paga):**
+- **Vale:** passou nas leituras. Só esta e a paga entram nas somas, no racional e no ROAS.
+- **Em risco:** falou em cancelar e não confirmou, margem duvidosa, contrato suspenso, parou de responder, dado recusado. Fica fora da soma, em aba própria, até resolver.
+- **Perdida:** sem margem, cancelamento mantido ou troca fechada pela taxa. Fica fora, em aba própria.
+
+**No arquivo:** primeira aba "Situação" (o que conta, o que está em risco, o que se perdeu, os motivos e o que muda na decisão das campanhas), abas "Em risco" e "Perdidas" com a prova e a data de cada uma, e nas listas as colunas O que falta, Último retorno do banco, Margem conferida depois da assinatura e Última mensagem do cliente.
+
+**Dizer sempre:** quantos empréstimos novos valem mas ainda não tiveram a margem conferida, porque o benefício está bloqueado ou é novo.
