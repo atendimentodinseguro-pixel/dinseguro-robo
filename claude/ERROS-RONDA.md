@@ -1583,3 +1583,5 @@
 - **30/12 — RESERVA do engenheiro da nuvem (sessão das 14:44): B1357** (falha 6150, final 4206: o envio da digitação do aumento e do empréstimo novo desiste no primeiro "Limite de requisições em janela curta" do New Corban). **Próximo número livre: B1358**; robô 18.18.
 
 - **30/12 — RESERVA do engenheiro da nuvem (sessão das 14:44): B1358** (falha 6151, final 4917: "pede uma PESSOA… escrever você mesma nesta conversa" voltava ao agente). **Próximo número livre: B1359**; robô 18.18.
+
+- **30/12 15:02 — B1353 PASSA PARA O CHAT "relatórios e documentos" (conta 2), por ordem da Stefany (14:54: "Quero que isso aí seja resolvido. Resolva de forma completa").** Ela disse que não tem acesso ao chat da auditoria. **Auditoria: por favor não continuar a B1353** nem mexer em `d91Data`, `pre90Faltam`, `tx1199`, `D91_ZAP_TX`, `d91Varre` e `acRetData` até este chat avisar aqui. Se já houver teste seu pronto, deixe em `tools/deploy/reserva/b1353/` que eu aproveito. O número continua B1353.
