@@ -1,0 +1,6 @@
+[
+ [
+  "if (F.dib) return F.dib; const c = String(cpf || '')",
+  "if (F.dib && !VAZ1294.test(F.dib)) return F.dib; const c = String(cpf || '')"
+ ]
+]

@@ -71,6 +71,11 @@ const roda = async w => { w.db.exec('UPDATE aum SET t = 1'); await W.aumRelogio(
 { const w = await velha(NOVO, { link: 1, dib: '09/08/2023' }); anda(130); await roda(w); T('link de quem começou em 2023: o toque das 2 h sai, como era', w.M.msgs.length === 1 && !cnt(w, 'b1294_link'), w.M.msgs); }
 { const w = await velha(NOVO, { link: 1, sem: 1 }); anda(130); await roda(w); T('link sem achar o início: o toque sai, como era', w.M.msgs.length === 1 && !cnt(w, 'b1294_link'), w.M.msgs); }
 { const w = await mc(await velha(NOVO, { link: 1, sem: 1 }), { dib: '01/10/2026', kv0: 1 }); anda(130); await roda(w); T('link: a nuvem lê o início na hora e não cobra', !w.M.msgs.length && w.mc === 1 && cnt(w, 'b1294_link') === 1, [w.M.msgs, w.mc]); }
+const suja = async w => { const A = w.est(); A.ficha.dib = '31/12/1969'; await W.aumPoe(w.env, A); return w; };   /* B1294e: a ficha gravada com a data vazia */
+{ const w = await suja(await velha(NOVO, { link: 1 })); anda(130); await roda(w); T('ficha com 31/12/1969: lê o início de novo e não cobra o link', !w.M.msgs.length && cnt(w, 'b1294_link') === 1 && w.est().ficha.dib !== '31/12/1969', [w.M.msgs, w.est().ficha.dib]); }
+{ const w = await suja(await velha(NOVO, { link: 1, sem: 1 })); anda(130); await roda(w); T('ficha com 31/12/1969 e sem achar o início: o toque sai, como era', w.M.msgs.length === 1 && !cnt(w, 'b1294_link'), w.M.msgs); }
+{ const w = await suja(await velha(NOVO)); await W.aumTrata(w.env, FONE, 'sim', {}); T('ficha com 31/12/1969: o SIM à oferta antiga para', !w.M.digs.length && w.est().st === 'agente', w.est().st); }
+{ const w = await velha(NOVO, { link: 1, dib: '09/08/2023' }); const A = w.est(); A.ficha.dib = '09/08/2023'; await W.aumPoe(w.env, A); anda(130); await roda(w); T('ficha com data de verdade: vale a da ficha', w.M.msgs.length === 1 && !cnt(w, 'b1294_link'), w.M.msgs); }
 { const w = await velha(NOVO, { link: 1 }); w.env.B1294 = '0'; anda(130); await roda(w); T('B1294 = 0: o toque sai, como era', w.M.msgs.length === 1); }
 { const w = await velha(NOVO); w.env.B1294 = '0'; await W.aumTrata(w.env, FONE, 'sim', {}); T('B1294 = 0: o SIM digita, como era', w.M.digs.length === 1); }
 console.log('teste_b1294: ' + ok + ' certos · ' + er + ' errados'); process.exit(er ? 1 : 0);
