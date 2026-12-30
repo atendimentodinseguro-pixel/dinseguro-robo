@@ -1785,3 +1785,5 @@
   - **Próximo número livre: B1390**; robô 18.18.
 
 - **30/12 — RESERVA do engenheiro da nuvem (sessão das 19:51): B1390** (falha 6281, final 6679: a FACTA foi digitada como poupança, o New Corban trocou o tipo sozinho para corrente e um novo AJUSTAR DADOS redigitaria à toa; mexo só na `f2Ajusta`, no fim da linha da B824). **Próximo número livre: B1391**; robô 18.18.
+
+- **30/12 19:54 — RESERVA do chat da auditoria (conta 2): ROBÔ 18.19** (a 18.18 segue do chat principal). Esteira do C6 sem leitura das 18:57 às 19:49 e documentos que não entraram ("não apareceu na esteira depois de 8 tentativas": falhas 6250, 6264, 6267, 6269, 6274 a 6277 e 6280). Causa vista ao vivo: a tela do C6 congelou (a busca muda e a lista não); a leitura por trás guarda, mas quebra ao anotar no diário (`diario` não existe no bloco do C6) e passa a ler de 10 em 10 min; com 12 na vigia do AVERBE JÁ ela não acha vez. Aba recarregada às 19:53 e a busca voltou. **Robô 18.20 é o próximo livre.**
