@@ -1456,3 +1456,5 @@
   - **C6 em 96x:** aceito pelo banco na digitação e na consulta do benefício (final 8540, 29/12); essa troca caiu em 30/12 às 10:18 sem motivo escrito, com a antiga de 108x do mesmo contrato ainda viva lá. Falta ver uma chegar ao fim.
   - **Não coberto:** empréstimo novo e renovação (B446).
 - **Para o engenheiro (visto às 10:44, não mexi):** 100 conversas com agente em 30 minutos; a nuvem lê de 14 a 19 por volta, uma volta a cada 2 minutos, e metade delas estava há 9 minutos ou mais sem leitura. Pedido do agente (PEDIDO À NUVEM) e nota (PODE ANEXAR) esperam esse tempo. O conector do Zap também está batendo no limite de 120 pontos por minuto. Ideia: ler várias conversas ao mesmo tempo na `agRelogio`.
+
+- **30/12 — RESERVA do engenheiro da nuvem (sessão das 11:08): B1337** (falhas 5943 e 5760: foto depois do link de assinatura virava ordem de averbar) e **B1338** (falha 5965: o follow-up da manhã não olhava a etiqueta 01 K). **Próximo número livre: B1339**; robô 18.16.
