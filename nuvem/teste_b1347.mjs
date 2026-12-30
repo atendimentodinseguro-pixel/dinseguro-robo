@@ -3,7 +3,7 @@
 process.env.TZ = 'America/Sao_Paulo';
 import { DatabaseSync } from 'node:sqlite'; import fs from 'node:fs';
 const SRC = process.env.W8SRC || new URL('./worker.js', import.meta.url).pathname;
-let src = fs.readFileSync(SRC, 'utf8').replace('export default {', 'const WORKER8 = {') + '\nexport { zelUm, bot5Varre, zrCampos741, trataMiolo, f2Poe, f2Pega, outraConv1347 };\n';
+let src = fs.readFileSync(SRC, 'utf8').replace('export default {', 'const WORKER8 = {') + '\nexport { zelUm, bot5Varre, zrCampos741, trataMiolo, f2Poe, f2Pega };\n';
 const n1 = src.length; src = src.replace('const ag = Date.now(), hh = horaBR(); if (hh < 8 || hh >= 21) return 0;', 'const ag = Date.now(), hh = 15; if (hh < 8 || hh >= 21) return 0;'); src = src.replace('async function f2Trinta(env, P) { const dt = Date.now() - (+P.tSim || 0); const h = horaBR();', 'async function f2Trinta(env, P) { const dt = Date.now() - (+P.tSim || 0); const h = 15;'); if (src.length === n1) throw new Error('não achei o começo da zelUm');   // o teste roda a qualquer hora: para o zelador são sempre 15h
 const tmp = '/tmp/worker_b1347_' + process.pid + '.mjs'; fs.writeFileSync(tmp, src); const W = await import(tmp); fs.unlinkSync(tmp);
 let ok = 0, er = 0; const T = (n, c, i) => { if (c) ok++; else { er++; console.log('ERRO:', n, i === undefined ? '' : JSON.stringify(i).slice(0, 900)); } };
@@ -37,12 +37,14 @@ const OUT = 'd'.repeat(24), CID = 'e'.repeat(24), MK = '\u2063', cv = (id, x) =>
 async function toque(o = {}) { G.ped = []; G.env = []; G.ag = []; G.put = []; const c = cv(CV, { stageId: '6b0b477be2fe0358135f1ea3' }); G.conv = null; G.lista = [c].concat(o.so ? [] : [cv(OUT, { isFechado: !!o.fechada })]);
   G.por = { [CV]: [m('usuario', 'quero ver', 5 * H), m('bot', 'Fiz uma simulação para você: valor na conta R$ 5.000,00 em 108x de R$ 114,00. Responda SIM' + MK, 5 * H - 1)], [OUT]: [m('usuario', 'oi', 9 * H), ...(o.nao ? [] : [m(o.autor || 'bot', 'Ficou alguma dúvida sobre a simulação?' + (o.semMarca ? '' : MK), 0)])] };
   const w = mundo(o.env); const lg = []; await W.zelUm(w.env, { fone: F, sid: 'sid1', v: '{}' }); const nota1 = G.env.length; return { env: nota1, falso: w.cnt('zel_sumiu'), outra: w.cnt('b1347_outra'), z: w.reg('zel'), e: w.reg('erro') }; }
-let r = await toque(); T('toque saiu na outra conversa: sem falha', r.env > 0 && r.falso === 0 && r.outra === 1, r);
+let r; if (/outraConv1347/.test(src)) {   // a B1347 está na reserva (o ZEL_OUTRACONV não está no ar): só confere quando ela estiver no worker.js
+r = await toque(); T('toque saiu na outra conversa: sem falha', r.env > 0 && r.falso === 0 && r.outra === 1, r);
 r = await toque({ env: { B1347: '0' } }); T('B1347 = 0: o defeito aparece', r.env > 0 && r.falso === 1 && r.outra === 0, r);
 r = await toque({ nao: 1 }); T('não saiu em nenhuma: a falha continua', r.falso === 1, r);
 r = await toque({ so: 1 }); T('uma conversa só e não saiu: falha', r.falso === 1, r);
 r = await toque({ fechada: 1 }); T('outra conversa fechada: não vale', r.falso === 1, r);
 r = await toque({ semMarca: 1 }); T('mensagem do menu do Zap, sem a marca da nuvem: não vale', r.falso === 1, r);
+}
 // B1348
 async function cad(contatoNaConversa, env, naGaveta) { G.put = []; G.por = null; G.msgs = []; G.conv = null; G.lista = [cv(CV, contatoNaConversa ? { contato: { _id: CID } } : {})]; const w = mundo(env); if (naGaveta) w.db.prepare('INSERT INTO kv VALUES (?,?,?)').run('zrcid_' + F, CID, Date.now() + 1e9); return { r: await W.zrCampos741(w.env, F, { objecao: 'quer esperar' }), put: G.put, n: w.cnt('b1348_cid') }; }
 r = await cad(1); T('contato na conversa: grava como antes', /^gravou/.test(r.r) && r.n === 0, r);
