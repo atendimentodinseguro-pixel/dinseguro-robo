@@ -1,0 +1,38 @@
+[
+ [
+  "&& +(A && A.idade) >= 72 && !F2_INVAL.includes(",
+  "&& (+(A && A.idade) >= 72 || (String((env && env.B1359) || '1') !== '0' && !!(A && A.qId))) && !F2_INVAL.includes("
+ ],
+ [
+  "const antiga1090 = (env, A) => ",
+  "/* B1359 (engenheiro 30/12, falha 6159, final 5802): a cliente de 71 anos, quase 72, aceitou o aumento e o Quali recusou ('O contrato deve terminar antes de o cliente completar 81 anos'). A liberação da Stefany (27/12 18:37, 'Quando o Quali recusar o aumento pela idade, posso liberar a FACTA' → 'Sim') só valia no código a partir de 72 anos, e o pedido OFERTA AUMENTO parava em 'já está em agente'. Agora a recusa por idade do Quali fica marcada (qId) e o pedido do agente sai pela FACTA; registro antigo sem a marca: relê a resposta da digitação no New Corban. Nada vai sozinho ao cliente. B1359 = 0 desliga; contadores b1359_rec e b1359_oferta */\nconst b1359On = env => String((env && env.B1359) || '1') !== '0';\nconst idade1359 = m => /contrato deve terminar antes de o cliente completar \\d+ anos/i.test(String(m || ''));\nconst qId1359 = (env, A, P) => b1359On(env) && A && A.qId && so2(A.cpf).padStart(11, '0') === so2(P && P.cpf).padStart(11, '0') ? 1 : 0;\nasync function libera1359(env, A, P) { try { if (!b1359On(env) || !A || so2(A.cpf).padStart(11, '0') !== so2(P && P.cpf).padStart(11, '0') || A.banco !== 'QUALIBANK' || A.proposta || !['agente', 'oferta'].includes(String(A.st))) return false; if (!perf1090(env, A)) { if (A.st !== 'agente' || !A.opId) return false; const j = await ncReq2(env, 'GET', '/integrations/operations/' + A.opId), d = (j && j.data) || j || {}, e = d.error || {}; if (d.status !== 'failed' || !idade1359(e.bank_message || e.message || (d.result && d.result.message))) return false; A.qId = 1; if (!perf1090(env, A)) return false; await aumPoe(env, A); } await cntMais(env, 'b1359_oferta'); await aumLog(env, A, 'B1359: o Quali não faz pela idade → o pedido OFERTA AUMENTO vale, pela FACTA'); return true; } catch (e) { return false; } }\nconst antiga1090 = (env, A) => "
+ ],
+ [
+  "else if (perf1090(c.env, { idade, esp })) banco = 'FACTA'; }",
+  "else if (perf1090(c.env, { idade, esp, qId: c.qId })) banco = 'FACTA'; }"
+ ],
+ [
+  "&& !(await libera1343(env, A9)) /* B1343 */)",
+  "&& !(await libera1343(env, A9)) /* B1343 */ && !(await libera1359(env, A9, P)) /* B1359 */)"
+ ],
+ [
+  "ddb: F8.ddb, dib: await dib1294(env, F8, P.cpf) }); if (!r8.ok) return await nao(",
+  "ddb: F8.ddb, dib: await dib1294(env, F8, P.cpf), qId: qId1359(env, A9, P) }); if (!r8.ok) return await nao("
+ ],
+ [
+  "const r = aumCalc({ env, valorBeneficio: F.renda || F.valorBeneficio, base, margem: mg.margem, extrato: !!mg.extrato, idade: P.idade, especie: P.esp, ddb: F.ddb, dib: await dib1294(env, F, P.cpf) });",
+  "const q59 = qId1359(env, await aumLe(env, P.fone), P), r = aumCalc({ env, valorBeneficio: F.renda || F.valorBeneficio, base, margem: mg.margem, extrato: !!mg.extrato, idade: P.idade, especie: P.esp, ddb: F.ddb, dib: await dib1294(env, F, P.cpf), qId: q59 });"
+ ],
+ [
+  "origem: com ? 'ag' : 'sem', teste: P.teste ? 1 : 0, t0: Date.now() };   /* B676",
+  "origem: com ? 'ag' : 'sem', teste: P.teste ? 1 : 0, t0: Date.now() }; if (q59) A.qId = 1;   /* B676"
+ ],
+ [
+  "await aumLog(env, A, 'o banco não gravou a proposta: ' + msg);",
+  "if (A.banco === 'QUALIBANK' && b1359On(env) && idade1359(msg)) { A.qId = 1; if (perf1090(env, A)) { await aumPoe(env, A); await cntMais(env, 'b1359_rec'); await aumLog(env, A, 'B1359: o Quali recusou pela idade (' + msg + ') → agente pede OFERTA AUMENTO para sair pela FACTA'); await aumNota(env, A, 'o Quali recusou o aumento pela idade (' + msg + '). A FACTA faz em prazo menor e o valor muda um pouco (B1090).'); await aumAgente(env, A, 'O Quali recusou o aumento pela idade (108x). NÃO foi digitado e o valor vai mudar um pouco. Avise em 1 linha que vai conferir o valor certo e escreva PEDIDO À NUVEM: OFERTA AUMENTO: a nuvem simula na FACTA, manda a oferta certa e, com o SIM, digita. Não é pendência da Stefany: ela já liberou a FACTA (B1090).'); return; } delete A.qId; }   /* B1359 */ await aumLog(env, A, 'o banco não gravou a proposta: ' + msg);"
+ ],
+ [
+  "includes(old.st) && antiga1090(env, old)) &&",
+  "includes(old.st) && antiga1090(env, old) && (!old.qId || (q59 && /pedido do agente/.test(String(origem || '')))) /* B1359 */) &&"
+ ]
+]
