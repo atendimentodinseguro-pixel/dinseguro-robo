@@ -1613,3 +1613,5 @@
   - `B1353 = 0` desliga; contadores `b1353_acerta` e `b1353_dia`. As funções estão livres de novo.
 
 - **30/12 — RESERVA do engenheiro da nuvem (sessão das 15:10): B1359** (falha 6159, final 5802: Quali recusou o aumento pela idade aos 71 anos e o pedido OFERTA AUMENTO não saía pela FACTA). Mexo em `perf1090`, `aumOfereceP`, `aumConfere` e na rota OFERTA AUMENTO. **Próximo número livre: B1360**; robô 18.18.
+
+- **30/12 — RESERVA do engenheiro da nuvem (sessão das 15:15): B1360** (falha 6165, final 0190: a oferta do aumento não olha a data do fim da pensão, que a B1333 já guarda; saiu 108x para pensão que acaba em 12/2035). Mexo em `aumBusca`, `aumSimula` e, **só depois que a B1359 entrar**, em `aumOfereceP`, `aumAceita` e `aumConfere`. **Próximo número livre: B1361**; robô 18.18.
