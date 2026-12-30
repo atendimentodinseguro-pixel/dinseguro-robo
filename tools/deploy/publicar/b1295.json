@@ -1,0 +1,10 @@
+[
+ [
+  "async function escolhe932(env, it, A, I) {",
+  "/* B1295 (engenheiro 29/12, falha 5830, final 4208): o cliente mandou as fotos, o C6 aceitou e a formalização ficou CONCLUÍDO, mas a fila automática de documento ainda chamou o agente para escolher arquivos. Agora, com leitura do C6 de menos de 30 min, proposta em andamento, formalização CONCLUÍDO e nada pedindo documento, espera sem chamar; se o C6 voltar a pedir, chama como sempre. Sem leitura, leitura velha ou erro = como antes. B1295 = 0 desliga; contador b1295_concluida */ async function concl1295(env, it) { try { if (String((env && env.B1295) || '1') === '0' || it.banco !== 'C6') return false; const E = await c6Le(env), e = E && E.p && E.p[String(it.num)]; if (!e || Date.now() - (+E.tl || +E.t || 0) > 30 * 60000) return false; return /^\\s*(AND|PEN)\\b/i.test(String(e.s || '')) && /CONCLU/i.test(String(e.f || '')) && !PEDE945.test(c6Txt(e)); } catch (e) { return false; } } async function escolhe932(env, it, A, I) {"
+ ],
+ [
+  "if (await vez932(env, 'doc932_' + it.conv + '_' + sg.slice(-60), 48 * 3600000)) {",
+  "if (await concl1295(env, it)) { try { await cntMais(env, 'b1295_concluida'); } catch (e) {} it.lerr = 0; return true; } if (await vez932(env, 'doc932_' + it.conv + '_' + sg.slice(-60), 48 * 3600000)) {"
+ ]
+]
