@@ -40,6 +40,7 @@
 [B206] - **Consulta por CPF com várias linhas** → ler TODAS; cada benefício ATIVO de espécie atendida é consultado. Desfecho negativo só depois de olhar todos os ativos — um benefício fora não fecha o cliente se há outro ativo atendido (ERROS-NUNCA-REPETIR, erro 72).
 
 [B210] - **Margem que aparece como R$ 648,40 ou R$ 531,30** (salário mínimo antigo/erro do sistema) → considerar R$ 567,35 (parcela R$ 567,34), salvo se a flash mostrar margem menor (Prompt-Atendimento-Dinseguro, 06/11, casos Amélia e Luiz Henrique).
+  - ⭐ **Reforço (Stefany 30/12/2026 08:10: "Isso já foi amplamente discutido e padronizado"):** FullConsig R$ 567,35 × Multicorban R$ 531,30 ou R$ 648,40, sem contrato ativo, **não é divergência da B812**: vale R$ 567,35, digita com R$ 567,34, sem pedir extrato e sem perguntar a ela. A B812 (pedir o extrato) fica para as outras diferenças e para quem tem contrato que pode ter ocupado a margem.
 
 
 ## (origem) ⭐ NÚMEROS DE TESTE: RESPONDER IGUAL CLIENTE — Stefany 28/11 09:25
