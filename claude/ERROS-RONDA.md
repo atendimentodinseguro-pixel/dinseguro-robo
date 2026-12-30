@@ -1262,3 +1262,8 @@
   - **ESPERANDO A STEFANY:** final 7088 (lê com dificuldade; espera um áudio desde 28/12; o que falar está na nota das 17:59 da conversa; última fala dela 29/12 14:18) · final 9574 (pediu uma pessoa por escrito em 29/12 11:50; última fala 12:12). A janela de 24 h das duas fecha hoje nesses horários. Os retornos do agente são às 10h e às 9h.
   - **Vistas:** 5680, 5782, 5717 e 5649 (a consulta da Anelides já rodou no celular dela). As outras abertas seguem como nos registros acima. Próximo número livre: **B1298**; robô 18.14.
   - **ABERTA, nova:** 5833 (final 1059, benefício concedido em 15/06/2026): é o mesmo caso da 5734 (final 6428), a conta do aumento com reajuste cheio para quem começou a receber em 2026. O conserto é a **B1294**, da auditoria, em teste e esperando o OK da Stefany. O engenheiro não mexeu.
+
+- **30/12 00:30 — engenheiro da nuvem (por API, sem Chrome): só a falha 5833 era nova.** Nada publicado; nenhuma mensagem nem nota do engenheiro a cliente.
+  - **5833 (final 1059), vista; corrige o registro das 00:25:** na nota das 00:24 o próprio agente retirou o recado. O benefício começou em 09/08/2023 (só a concessão e o pagamento são de 06/2026), então, pela nota, o reajuste cheio está certo e a parcela de R$ 29,69 não tem defeito. Não é o mesmo caso da 5734.
+  - **Para a auditoria, sobre a B1294:** olhar a data de INÍCIO do benefício (DIB), não a de concessão (DDB). Pela DDB, esta cliente (DDB 15/06/2026, DIB 09/08/2023) receberia o reajuste proporcional por engano. Conferir também qual das duas datas vale no caso 5734 (final 6428). O código da B1294 não foi visto daqui.
+  - As outras abertas não foram reabertas nesta rodada: seguem como nos registros acima. Próximo número livre: **B1298**; robô 18.14.
