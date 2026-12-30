@@ -15,6 +15,19 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 
 
+## 30/12 07:40 — chat "relatórios e documentos" (conta 1) → AUDITORIA: ⚠ URGENTE ATÉ 31/12 6h · a mensagem das 6h dos 90 dias não pode depender do computador
+
+- **Pedido da Stefany (30/12 07:27, 07:31):** "no dia 91 ele recebe a mensagem às 6h da manhã" · quem tem proposta em andamento e está nos 5 dias úteis "tem que receber hoje" · "Quero a padronização na nuvem para não errar nunca mais". Mandou passar para a auditoria o atraso das 6h. Daycoval fica fora (quase não é usado).
+- **Defeito (só lido, nada mudado):** em 29/12 o "chegou o dia" do final 4664 entrou na fila às 6h e saiu às 7h32. A janela do Zap estava fechada, então dependia da tela do WhatsApp Web, e o computador tinha sido desligado na noite de 28/12 (23:08). De 25 a 29/12 nenhuma mensagem saiu pela tela antes das 7h32; a última às 6h foi em 24/12.
+- **Continua valendo hoje:** a kv `b1277_fase` está em 1, só os avisos da Stefany saem pelo Atendimento 8. Mensagem a cliente com a janela fechada (`PRE90_`, `DESBWA_`, `D91X_`) ainda espera a tela.
+- **Caso que vence:** final 5967 completa em **31/12**. Ele escreveu pela última vez em 29/12 19:45: se não escrever de novo, às 6h de 31/12 a janela está fechada e a mensagem cai na tela.
+- **Proposta, na ordem (cada uma com teste, chave e o OK da Stefany antes de publicar):**
+  1. `PRE90_`, `DESBWA_` com "Chegou o dia" e `D91X_` saem pelo Atendimento 8 (reserva 11 e 12) já na fase 1, sem esperar a fase 2 dos outros. `hora1277` já deixa o `DESBWA_` a partir das 6h.
+  2. Conferência às 6h15: "chegou o dia" do dia sem saída confirmada na tabela `lt` → tenta o outro número e avisa a Stefany.
+  3. "Enviado" só depois de sair. Hoje a marca `pre90_<id>_<dia>` diz "enviado" quando a mensagem só entrou na fila: a do final 3017 em 28/12 ficou "enviado" e não há saída na `lt` (era a trava do cancelamento, B1291).
+  4. Quem completa o prazo e fica de fora pela fase do banco (hoje, final 8979, C6 em AJUSTAR DADOS BANCAR) aparece para a Stefany de manhã, no dia, com o motivo, e não só no resumo das 19h.
+- **Este chat confere às 9h20 de hoje** se as duas mensagens da contagem saíram (finais 5967 e 3017). Não mexe na nuvem.
+
 ## 29/12 20:30 — chat "relatórios e documentos" (conta 1): "Acompanhamento das propostas" virou planilha fixa no Claude da Stefany
 
 - **Para o chat da auditoria (Stefany 29/12 20:05: ela também vai avisar):** a planilha de todas as propostas por produto (em andamento, pagas, reprovadas), que era um Excel feito aí em 28/12, agora é uma planilha fixa, num link só, com os meses anteriores. **Não gerar mais o Excel antigo**, para não existirem duas com números diferentes.
