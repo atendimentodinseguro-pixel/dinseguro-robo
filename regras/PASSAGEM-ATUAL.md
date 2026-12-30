@@ -15,6 +15,16 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 
 
+## 30/12 09:59 — chat da auditoria (conta 2): B1328 PRONTA (pelo número web o vídeo vai como vídeo) · espera o OK da Stefany · nada publicado
+
+- **Por que este chat:** a Stefany escreveu aqui, na auditoria da conta 2, às 09:36: "Disparos ainda chegando com o vídeo em link.", com a foto do aviso "amanhã é o dia" que saiu às 09:35 pelo Atendimento 8 para o final 9944. É o item 7 do registro das 07:40. A auditoria da conta 1 segue com o trabalho dela; a reserva foi avisada no `claude/ERROS-RONDA.md` às 09:44.
+- **Causa:** a `envia1277` só manda `type: text`, e os textos da fila levam o link do vídeo. No Zap oficial o vídeo já vai como arquivo (`manda1199`, `zap1202`, `manda1217`).
+- **O que a B1328 faz:** a mensagem da fila que leva o link de um vídeo `.mp4` sai em partes, pelo mesmo número web: o texto de antes, o vídeo como arquivo, o texto de depois com o rodapé. O arquivo falhou 2 vezes → o link em texto. Conta um envio só na cautela. A `lt` e o "já recebeu" guardam o texto inteiro, com o link. Saiu pela metade → segue reservada e a `duvida1277` manda o que faltou depois de 10 min. Link que não é arquivo de vídeo (YouTube da senha do gov.br) continua no texto. Chave: `B1328 = 0`.
+- **Testes:** `teste_b1328` 34 ok (o código de antes erra 19) · `teste_b1277` 93 ok antes e depois · bateria inteira igual antes e depois (632 arquivos, os mesmos 11 erros antigos). Está em `tools/deploy/reserva/b1328/`, com o `COMO-PUBLICAR.md`.
+- **Não visto com cliente de verdade:** o número web aceitar `type: video` pela API que a nuvem usa (à mão, pelo conector, o arquivo de 14 MB foi aceito no Atendimento 8 em 30/12 07:39); o vídeo chegar no celular como vídeo.
+- **Este chat segue sem o banco de dados da nuvem** (trava de 28/12 13:14) e sem o Chrome do atendimento. Conferência depois de publicar: pela Action e pela conversa no Zap, com o conector.
+- **Lembrete de 29/12 08:31 deste chat:** chegou só hoje às 09:36. A auditoria é da conta 1 (registro de 28/12 15:02): não fiz nada com ele.
+
 ## 30/12 08:23 — chat "relatórios e documentos" (conta 1): B1310 NO AR · próximo número livre: B1311
 
 - **Pedido da Stefany (30/12 08:20: "Quem colocou essa regra aí? Pode tirar."):** tirar a pausa de 12 h da B1277, em que a nuvem e o agente deixavam de atender quando ela ou alguém da equipe escrevia ao cliente pelo celular do Atendimento 8, 11 ou 12. Chave: `B1310 = 0` volta a pausa.
