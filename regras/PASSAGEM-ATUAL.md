@@ -15,6 +15,10 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 
 
+## 30/12 08:23 — chat "relatórios e documentos" (conta 1): B1310 RESERVADA e em publicação · próximo número livre: B1311
+
+- **Pedido da Stefany (30/12 08:20: "Quem colocou essa regra aí? Pode tirar."):** tirar a pausa de 12 h da B1277, em que a nuvem e o agente deixavam de atender quando ela ou alguém da equipe escrevia ao cliente pelo celular do Atendimento 8, 11 ou 12. Chave: `B1310 = 0` volta a pausa.
+
 ## 30/12 07:40 — chat "relatórios e documentos" (conta 1) → AUDITORIA: ⚠ URGENTE ATÉ 31/12 6h · a mensagem das 6h dos 90 dias não pode depender do computador
 
 - **Pedido da Stefany (30/12 07:27, 07:31):** "no dia 91 ele recebe a mensagem às 6h da manhã" · quem tem proposta em andamento e está nos 5 dias úteis "tem que receber hoje" · "Quero a padronização na nuvem para não errar nunca mais". Mandou passar para a auditoria o atraso das 6h. Daycoval fica fora (quase não é usado).
