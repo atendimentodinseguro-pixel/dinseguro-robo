@@ -1,6 +1,6 @@
 # B1363 — o saldo que a câmara devolveu entra sozinho na conta da troca
 
-**Estado: RESERVA. Não publicada. Só publica com o OK da Stefany.**
+**Estado: PUBLICADA em 30/12/2026 16:54 (OK da Stefany 16:37). Commit `e6cc18ab`, Action 52827877153: ar igual ao enviado: true · configurações iguais: true.**
 Chat principal (conta 2), 30/12/2026.
 
 ## A regra (Stefany, 30/12 14:59)
@@ -38,6 +38,9 @@ Nenhuma mensagem nova ao cliente. Nenhuma tela de banco.
 3. `cp tools/deploy/reserva/b1363/teste_b1363.mjs nuvem/teste_b1363.mjs` e rodar: `TZ=UTC node --no-warnings nuvem/teste_b1363.mjs`
 4. Commit só desses arquivos e push. A Action `publicar-nuvem` tem de dizer: `ar igual ao enviado: true · configurações iguais: true`.
 5. Depois: conferir no banco de dados os registros `sd1363:` e a linha `B1363 a câmara devolveu o saldo…` no registro.
+
+## Visto no ar
+Às 16:55 de 30/12 a nuvem guardou 3 retornos reais daquele dia (propostas finais 5916, 7143 e 7185), com os números iguais aos do banco. Uma quarta (final 7168) ficou sem nada: o New Corban não tinha as linhas do retorno dela. O C6 nem sempre escreve o retorno no New Corban.
 
 ## O que ainda não foi visto com cliente real
 Nenhuma redigitação de verdade usou esses números ainda. Na primeira, conferir o aviso `(B1363)` no resultado da simulação e o contador `b1363_usa`.

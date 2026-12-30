@@ -22,6 +22,17 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 
 
+## 30/12 16:57 — chat principal (conta 2): B1363 NO AR 16:54 (o saldo que a câmara devolveu no C6 entra sozinho na conta e na oferta da troca; OK da Stefany 16:37) · causa dos "sem aviso" da conferência das 16h
+
+**B1363 no ar.** Regra da Stefany de 14:59 e 15:33: na troca, na digitação e na redigitação, vale 1º o saldo que voltou, 2º o extrato do cliente, 3º o sistema. A nuvem agora lê no New Corban o que o C6 escreve quando o saldo volta (saldo, parcelas a vencer, parcela) e usa em `portSimula` e `portPrevia` por 30 dias. Detalhe, testes e o que foi visto no ar: `claude/ERROS-RONDA.md`, entradas de 30/12 16:25 e 16:54; regra: `regras/REGRAS-POR-SITUACAO-13-PORTABILIDADE-REFIN.md`, seção "ORDEM DOS DADOS NA TROCA". Chave `B1363 = 0`.
+
+**Quem pegar este chat:**
+- A B1364 (na redigitação, extrato com mais de 7 dias ainda vale mais que o sistema; "sim" dela 15:33) está reservada e NÃO escrita. Achado: o livro `extc_` vive 8 dias no KV; precisa de guarda mais longa.
+- O C6 nem sempre escreve o retorno no New Corban. Ideia a reservar: guardar também os números que o robô lê na tela (ordens `mg_…_pN`).
+- A régua do Quali trava com a nota "IN100 … Bloqueado pelo beneficiário → Desbloqueado" (a `anu1217` lê como "falta a anuência"). Caso real: final 6304, parado desde 29/12 12:07. Conserto pequeno, a reservar e pedir o OK.
+- A conferência dos avisos aponta os clientes de TBM como "sem aviso" todo dia; eles seguem a B1229 (1 por semana). Conserto a reservar.
+- Conferência das 16h com a B1354: 79 previstos, 72 com prova, 7 sem, 0 sem conferir.
+
 ## 30/12 16:48 — chat da auditoria (conta 2): B1367 NO AR 16:46 (Quali: "já estava" sem o status do banco não vale como anexado; OK da Stefany 16:39 "Sim")
 
 - **Publicada:** ação 52826626665, "publicado: 3 trecho(s) · tamanho 3799030 → 3801433 · ar igual ao enviado: true · configurações iguais: true" (16:46:35). Em cima do código com a B1368 e a B1369 do engenheiro (no ar desde 16:30).

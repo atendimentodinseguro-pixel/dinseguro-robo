@@ -369,6 +369,17 @@ Não é regra nova: é a regra da Stefany de 08/12 ("banco reprovou → não sim
 Não contam: proposta cancelada por desistência, perna da portabilidade e recusa por "propostas em andamento" (B821). Se a leitura do New Corban falhar, fica como antes. Chave: `B1101` = 0.
 **Na FACTA também (B1301, engenheiro 30/12, falha 5836):** a FACTA grava a recusa como CANCELADA e o motivo fica nos retornos do banco (ex.: "CANCELADO - POLITICA INTERNA - Ação Judicial"). A renovação mais nova na FACTA foi recusada pelo banco há menos de 30 dias → a nuvem não simula nem oferece, e os contratos tentam a troca. As mesmas exceções acima. Chave: `B1301` = 0.
 
+## ⭐⭐ ORDEM DOS DADOS NA TROCA: saldo que voltou → extrato do cliente → sistema (Stefany 30/12/2026 14:59 e 15:33 — B1363)
+
+Palavras dela (14:59): *"a redigitação de porte que estão sendo feita, quando redigita, considera o saldo devedor que voltou, e se não tiver o saldo devedor, utiliza […] o extrato de empréstimo do cliente como prioridade, tanto na digitação quanto na redigitação, extrato de empréstimo. Mas se não tiver, a informação do sistema, é isso."* Às 15:33, à pergunta "na redigitação, extrato com mais de 7 dias ainda vale mais que o sistema?": *"sim"*.
+
+- **A ordem, na digitação e na redigitação:** 1º o saldo devedor que voltou da câmara; 2º o extrato de empréstimo do cliente; 3º, só sem os dois, o sistema.
+- **O que a nuvem faz sozinha (B1363, no ar desde 30/12 16:54):** quando o saldo volta numa portabilidade do C6, ela lê no New Corban o que o banco escreveu (saldo, parcelas a vencer, valor da parcela) e guarda por contrato. Por 30 dias, toda oferta, simulação, digitação e redigitação desse contrato usa esses números. No resultado da simulação a origem do saldo aparece como "CIP: saldo que a câmara devolveu em dd/mm".
+- **O agente não precisa mais informar o saldo à mão** quando ele já está guardado. Se informar (`saldoReal` no pedido), vale o informado.
+- **Limites:** (1) só o C6 escreve esses números; FACTA e Quali seguem pelo extrato e pelo sistema. (2) O C6 nem sempre escreve o retorno no New Corban; aí não há o que ler, e vale o `saldoReal` informado pelo agente ou lido pelo robô na tela. (3) Contrato que sumiu do extrato do cliente continua fora. (4) Números que não fecham com a parcela do contrato não entram, e a simulação avisa.
+- **Extrato com mais de 7 dias na redigitação (B1364):** ainda NÃO está no ar. Hoje o extrato lido vale 7 dias.
+- **Ainda NÃO visto com cliente de verdade:** uma redigitação usando o saldo guardado.
+
 ## ⭐⭐ SALDO VOLTOU E O C6 PEDE "AJUSTAR TABELA" → O ROBÔ AJUSTA E APROVA SOZINHO (Stefany 29/12/2026 08:57 — B1200, robô 18.07)
 
 - **Palavras dela:** "Então pode programar para você mesmo fazer isso aí […] se já conseguir programar para o robô fazer, ótimo. Assim que vir um saldo, né, ele vê lá a melhor condição pra gente e já aprova. Nesse caso eu só tinha Flex 5, aprovar e seguir."
