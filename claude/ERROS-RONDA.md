@@ -1783,3 +1783,5 @@
   - **Continuam abertas, não reabri:** 6263, 6265 e as da 6241 para trás.
   - **Bateria mais rápida:** vários testes gravam no mesmo `/tmp/w_test.mjs` e se atrapalham em paralelo. Com `unshare -m` e um tmpfs em `/tmp` para cada teste, 28 de cada vez, os dois lados levam uns 3 min.
   - **Próximo número livre: B1390**; robô 18.18.
+
+- **30/12 — RESERVA do engenheiro da nuvem (sessão das 19:51): B1390** (falha 6281, final 6679: a FACTA foi digitada como poupança, o New Corban trocou o tipo sozinho para corrente e um novo AJUSTAR DADOS redigitaria à toa; mexo só na `f2Ajusta`, no fim da linha da B824). **Próximo número livre: B1391**; robô 18.18.
