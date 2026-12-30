@@ -1,0 +1,24 @@
+import sys
+p='/home/claude/dinseguro-robo/dinseguro-core.js'; s=open(p,encoding='utf8').read()
+def troca(a,b,n=1):
+    global s
+    assert s.count(a)==n,(s.count(a),a[:90]); s=s.replace(a,b)
+troca("""    /* 1810-INI */ const le1810 = o =>""","""    /* 1819-INI */ const off1819 = () => !!+GM_getValue('v1819_off', 0);
+    const dia1819 = (nome, txt) => { try { const D = GM_getValue('diario', []) || [], u = D[D.length - 1], l = { t: Date.now(), nome: String(nome || '').slice(0, 24), txt: String(txt || '').slice(0, 140) }; if (u && u.nome === l.nome && u.txt === l.txt && l.t - u.t < 10 * 60000) return; D.push(l); GM_setValue('diario', D.slice(-60)); } catch (e) {} };   /* o diario() da página mora em outro bloco: chamado daqui, quebrava depois de guardar a leitura, e ela contava como erro */
+    const parada1819 = (m, o) => { try { if (o.off || !o.naTela || !(o.lin > 1) || !/^\\d{8,10}$/.test(o.num || '') || o.temNum) return { m: null, r: 0 }; if (!m || m.a !== o.ass) return { m: { a: o.ass, t: o.ag, n: [o.num] }, r: 0 }; const n = m.n.includes(o.num) ? m.n : m.n.concat(o.num).slice(-6), q = { a: m.a, t: m.t, n }; return { m: q, r: n.length >= 3 && o.ag - m.t >= 2 * 60000 && !o.ocup && o.ag - (+o.ult || 0) > 10 * 60000 ? 1 : 0 }; } catch (e) { return { m: null, r: 0 }; } }; /* 1819-FIM */   /* 18.19: a tela do C6 congelou = 3 propostas diferentes procuradas, por 2 min ou mais, e a lista na tela é sempre a mesma, sem nenhuma delas */
+    /* 1810-INI */ const le1810 = o =>""")
+troca("""|| S10.q) diario('C6', '📋 18.10""","""|| S10.q) dia1819('C6', '📋 18.10""")
+troca("""{ if (!S10.q) diario('C6', '⚠ 18.10""","""{ if (!S10.q) dia1819('C6', '⚠ 18.10""")
+troca("""sessionStorage.setItem('dins_c6_ref', '0'); diario('C6', '⚠ 18.10""","""sessionStorage.setItem('dins_c6_ref', '0'); dia1819('C6', '⚠ 18.10""")
+# a vez da leitura
+troca("""if (t0 - S10.t < cada * 60000 || ocup10()) return ''; oc10 = true; S10.t = t0;""","""if (t0 - S10.t < cada * 60000 || ocup10()) return ''; oc10 = true; S10.t = t0; const pg0 = 1;""") if False else None
+troca("""    let prm11 = null, pas11 = 0; const liga1811""","""    /* 1819V-INI */ const vez1819 = () => { try { if (off1819() || +GM_getValue('v1810_off', 0) || oc10 || ocup10()) return false; const m0 = +GM_getValue('le1810_min', 0), cada = S10.f >= 2 ? 10 : m0 >= 2 && m0 <= 30 ? m0 : 4; if (Date.now() - S10.t < cada * 60000) return false; passo1810().then(() => { try { tick(); } catch (e) {} }); return oc10; } catch (e) { return false; } };   /* 18.19: a leitura vencida passa na frente da conferência seguinte da vigia (com 12 clientes e a aba atrás, ela não achava vez); acabou a leitura (uns 3 s), a conferência segue na hora */
+    let mx19 = 0; ['keydown', 'mousedown', 'wheel'].forEach(ev => window.addEventListener(ev, e => { if (e && e.isTrusted) mx19 = Date.now(); }, true));
+    const olha1819 = () => { try { const g = document.querySelector('#ctl00_Cph_AprCons_grdConsulta'), c = document.querySelector('#ctl00_Cph_AprCons_txtPesquisa_CAMPO'), s = document.querySelector('#ctl00_Cph_AprCons_cbxPesquisaPor_CAMPO'); let m = null; try { m = JSON.parse(sessionStorage.getItem('dins_c6_par19') || 'null'); } catch (e) {} const rs = g ? [...g.rows].slice(1) : [], nu = rs.map(r => { const x = /\\b\\d{8,10}\\b/.exec((r.cells[0] || {}).textContent || ''); return x ? x[0] : ''; }).filter(Boolean), num = s && s.value === 'Nr. Proposta' && c ? String(c.value).replace(/\\D/g, '') : '';
+      const d = parada1819(m, { off: off1819(), naTela: /AprovacaoConsulta/i.test(location.pathname), lin: nu.length, num, temNum: nu.includes(num), ass: nu.length + '|' + nu[0] + '|' + nu[nu.length - 1], ag: Date.now(), ult: +sessionStorage.getItem('dins_c6_rec19') || 0, ocup: docOcup70() || oc10 || !!W.__c6portRodando || !!W.__c6linkBusy || !!sessionStorage.getItem('dins_refin_job') || !!sessionStorage.getItem('dins_canc') || Date.now() - mx19 < 120000 });
+      if (d.r) { sessionStorage.setItem('dins_c6_rec19', String(Date.now())); sessionStorage.removeItem('dins_c6_par19'); sessionStorage.removeItem('dins_av'); dia1819('C6', '🔄 18.19: a tela da esteira do C6 congelou (a pesquisa não muda a lista) → recarreguei a aba'); location.reload(); return 1; }
+      if (d.m) { const j = JSON.stringify(d.m); if (j !== sessionStorage.getItem('dins_c6_par19')) sessionStorage.setItem('dins_c6_par19', j); } else if (m && num) sessionStorage.removeItem('dins_c6_par19'); return 0; } catch (e) { return 0; } }; /* 1819V-FIM */
+    let prm11 = null, pas11 = 0; const liga1811""")
+troca("""        if (!st) { if (!devido) return; pas11 = 0;""","""        if (!st) { if (!devido) return; if (typeof vez1819 === 'function' && vez1819()) return; /* 18.19 */ pas11 = 0;""")
+troca("""setTimeout(passo1810, 2500);   /* 18.10 */""","""setTimeout(passo1810, 2500);   /* 18.10 */ setInterval(olha1819, 4000);   /* 18.19 */""")
+open(sys.argv[1],'w',encoding='utf8').write(s)
