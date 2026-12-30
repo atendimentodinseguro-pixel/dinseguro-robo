@@ -1488,3 +1488,5 @@
 - **30/12 — RESERVA do engenheiro da nuvem (outra sessão, das 12:10): B1343** (falhas 6000, 6028 e 6029, final 1229: OFERTA AUMENTO recusado e chamado mandando reenviar link que a B1294 marcou como errado). As 6018 e 6034 são da sessão da B1341/B1342. **Próximo número livre: B1344**; robô 18.16.
 
 - **30/12 — RESERVA do engenheiro da nuvem (sessão das 12:09): B1344** (falha 6024: "não mandar link e não mandar toque" era lido só como link, e o toque da simulação saía). A B1343 é da outra sessão. **Próximo número livre: B1345**; robô 18.16.
+
+- **30/12 — RESERVA do engenheiro da nuvem (sessão da B1343): B1345** (falha 6036: extrato guardado separado para o telefone com e sem o 9) e **B1346** (falha 6015, parte 2: nome do perfil do WhatsApp no texto da renovação). **Próximo número livre: B1347**; robô 18.16.
