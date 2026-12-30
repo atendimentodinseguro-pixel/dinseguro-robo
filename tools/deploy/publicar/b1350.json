@@ -1,0 +1,14 @@
+[
+ [
+  "if (!w627 && /\\d{3}\\.?\\d{3}\\.?\\d{3}-?\\d{2}/.test(f2TxtMsg(ms[iu]))) { await fim(2, 'p5'); continue; }",
+  "if (!w627 && (/\\d{3}\\.?\\d{3}\\.?\\d{3}-?\\d{2}/.test(f2TxtMsg(ms[iu])) || solto1350(env, f2TxtMsg(ms[iu])))) { await fim(2, 'p5'); continue; }"
+ ],
+ [
+  "const mc = ms.filter(m => m.autor === 'usuario' && ag - T(m) < 3 * 3600000 && /(^|\\D)\\d{3}\\.?\\d{3}\\.?\\d{3}-?\\d{2}(\\D|$)/.test(f2TxtMsg(m))).pop();",
+  "const mc = ms.filter(m => m.autor === 'usuario' && ag - T(m) < 3 * 3600000 && (/(^|\\D)\\d{3}\\.?\\d{3}\\.?\\d{3}-?\\d{2}(\\D|$)/.test(f2TxtMsg(m)) || solto1350(env, f2TxtMsg(m)))).pop(); if (mc && !/(^|\\D)\\d{3}\\.?\\d{3}\\.?\\d{3}-?\\d{2}(\\D|$)/.test(f2TxtMsg(mc))) { try { await cntMais(env, 'b1350_cpf'); } catch (e) {} }"
+ ],
+ [
+  "async function bot5Varre(env) {",
+  "/* B1350 (engenheiro 30/12, falha 6087, final 3446): a cliente escreveu o CPF com ponto também antes dos dois últimos números (000.000.000.00). A conferência do 'CPF já veio e nada saiu' (B623) só aceitava traço ali: não consultou de novo, e na manhã seguinte a conversa fechou como 'não informou CPF'. Agora aceita os mesmos jeitos da B495, com os dígitos conferidos. B1350 = 0 desliga; contador b1350_cpf */ const solto1350 = (env, t) => String((env && env.B1350) || '1') !== '0' && !!cpfSolto(t);\nasync function bot5Varre(env) {"
+ ]
+]
