@@ -1,0 +1,18 @@
+[
+ [
+  "function b883Fala(env, txt, motivo) {",
+  "/* B1298 (engenheiro 30/12, falha 5834, final 1059): a cliente mandou um áudio às 00:26, 52 s depois da nossa resposta, e ninguém foi chamado; o agente só viu 14 min depois, quando a sessão dele ia fechar. (a) A REDE 2 (cliente escreveu de novo e está há 4 min sem retorno) só valia das 8h às 21h, e o agente atende também de noite: agora vale a qualquer hora, com os mesmos limites (cliente escreveu há menos de 1 h, 1 vez por mensagem). (b) O freio 'mesmo assunto em 2 min' via todo arquivo ou áudio como a mesma fala, porque o motivo é sempre igual: o 2º em 2 min era descartado. Agora arquivo e áudio não caem nesse freio; a trava de 1 sessão por cliente continua. B1298 = 0 desliga; contadores b1298_noite e b1298_midia */\nconst b1298On = env => String((env && env.B1298) || '1') !== '0', MID1298 = /\\bmandou \\S+ \\(foto\\/arquivo\\/áudio\\)/;\nfunction b883Fala(env, txt, motivo) {"
+ ],
+ [
+  "const fz883 = b883Fala(env, txt, motivo);",
+  "const mid1298 = b1298On(env) && MID1298.test(String(motivo || '')); const fz883 = mid1298 ? '_m' + ag : b883Fala(env, txt, motivo); if (mid1298) try { await cntMais(env, 'b1298_midia'); } catch (e) {}   /* B1298 */"
+ ],
+ [
+  "ag - tC7 < 60 * 60000 && hh7 >= 8 && hh7 < 21) {",
+  "ag - tC7 < 60 * 60000 && ((hh7 >= 8 && hh7 < 21) || b1298On(env))) {"
+ ],
+ [
+  "const min7 = Math.round((ag - tC7) / 60000);",
+  "const min7 = Math.round((ag - tC7) / 60000); if (hh7 < 8 || hh7 >= 21) try { await cntMais(env, 'b1298_noite'); } catch (e) {}   /* B1298 */"
+ ]
+]
