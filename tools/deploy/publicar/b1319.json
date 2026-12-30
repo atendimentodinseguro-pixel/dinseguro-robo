@@ -1,0 +1,6 @@
+[
+ [
+  "u = N.filter(m => !/simula[çc][ãa]o\\?|na simula[çc][ãa]o que te mandei/i.test(f2TxtMsg(m))).sort(",
+  "u = N.filter(m => !/simula[çc][ãa]o\\?|na simula[çc][ãa]o que te mandei/i.test(f2TxtMsg(m)) && !(String((env && env.B1319) || '1') !== '0' && m.autor === 'bot' && !f2TxtMsg(m).includes(MARCA) && /^\\W*(?:Qual benef[íi]cio voc[êe] recebe|Verifique a melhor op[çc][ãa]o|Escolha (?:seu cr[ée]dito|uma das op[çc][õo]es|uma op[çc][ãa]o v[áa]lida)|Clique em um dos bot)/i.test(f2TxtMsg(m)))   /* B1319 (engenheiro 30/12, falha 5891, final 8572): menu do bot do Zap DEPOIS do pedido do CPF escondia que o cliente só tinha o pedido do CPF, e saiu 'Ficou alguma dúvida sobre a simulação?' para quem não recebeu simulação. O menu não conta. B1319 = 0 desliga */).sort("
+ ]
+]

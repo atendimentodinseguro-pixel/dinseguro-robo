@@ -1,0 +1,10 @@
+[
+ [
+  "&& String(env.AG_AUMOF || '1') !== '0') { if ((!P || !P.cpf) && b867On(env))",
+  "&& String(env.AG_AUMOF || '1') !== '0') { const M1318 = await outro1318(env, P, fone, conv); if (M1318) P = M1318;   /* B1318 */ if ((!P || !P.cpf) && b867On(env))"
+ ],
+ [
+  "const b812On = env => String((env && env.B812) || '1') !== '0';\n",
+  "/* B1318 (engenheiro 30/12, falhas 5894 e 5682, final 2247): casal no mesmo telefone. A nuvem consultou o CPF dela depois do dele, mas a OFERTA AUMENTO pedida pelo agente usava o pedido dele (CPF que o banco impede). Agora, se a consulta guardada (24 h) é de OUTRO CPF e mais nova que o pedido do telefone, e esse pedido já está parado, a oferta é da pessoa consultada por último. Sai sem os toques que encerram a conversa. B1318 = 0 desliga; contador b1318_outro */\nasync function outro1318(env, P, fone, conv) { try { if (String((env && env.B1318) || '1') === '0' || !b867On(env) || !P || !P.cpf || !['zelok', 'gente', 'erro', 'fim', 'feito', 'repassado'].includes(String(P.st))) return null; const M = await mem867Le(env, fone, conv); if (!M || so2(M.cpf).padStart(11, '0') === so2(P.cpf).padStart(11, '0') || !(+M.mem867 > Math.max(+P.tSim || 0, +P.tLink || 0, +P.tCons || 0))) return null; M.semMargem = 0; try { await cntMais(env, 'b1318_outro'); } catch (e) {} await log(env, 'f2', String(fone).slice(-4) + ' B1318: dois CPFs neste telefone → a OFERTA AUMENTO vale para o consultado por último (CPF final ' + String(M.cpf).slice(-4) + '), não para o do pedido antigo (final ' + so2(P.cpf).slice(-4) + ')'); return M; } catch (e) { return null; } }\nconst b812On = env => String((env && env.B812) || '1') !== '0';\n"
+ ]
+]

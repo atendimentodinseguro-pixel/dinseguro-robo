@@ -1,0 +1,6 @@
+[
+ [
+  "if (String((env && env.ZR_ARQ_FUNDO) || '1') === '0') return ''; try { const r = JSON",
+  "if (String((env && env.ZR_ARQ_FUNDO) || '1') === '0') return ''; if (String((env && env.B1317) || '1') !== '0') { try { const r9 = JSON.stringify(m || {}).match(/\"(https:\\/\\/[^\"\\\\\\s]+\\/uploads\\/[^\"\\\\]+\\.[a-z0-9]{2,5})\"/i); if (r9) return r9[1].replace(/ /g, '%20'); } catch (e) {} }   /* B1317 (engenheiro 30/12, falha 5888, final 2748): arquivo com ESPAÇO no nome (\"… 1.pdf\") fora do campo url tinha o endereço cortado no espaço, perdia o .pdf e o extrato não era lido. Agora vale o endereço inteiro. B1317 = 0 desliga */ try { const r = JSON"
+ ]
+]

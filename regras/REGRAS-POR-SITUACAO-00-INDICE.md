@@ -695,3 +695,6 @@
 - B1313 (30/12, auditoria, publicada pelo engenheiro, falha 5875): O AVISO DO PRAZO DA PORTABILIDADE E A MENSAGEM COM O LINK NÃO SÃO OFERTA NOVA; quem já assinou não recebe "ainda tem interesse na simulação?". Arquivo 06 (B928). Chave B1313 = 0.
 - B1314 (30/12, engenheiro, falha 5866): EXTRATO JÁ LIDO PELA NUVEM NÃO SE PEDE DE NOVO por causa da margem negativa da consulta; o agente é chamado. Arquivo 09. Chave B1314 = 0.
 - B1315 (30/12, engenheiro, falha 5864): PROPOSTA COM MARGEM FRUSTRADA (B700) NÃO GERA TAREFA DE DESBLOQUEIO, nem 00 B, nem 01 R. Arquivo 09. Chave B1315 = 0.
+- B1317 (30/12, engenheiro, falha 5888): PDF COM ESPAÇO NO NOME TAMBÉM É LIDO. Arquivo 13. Chave B1317 = 0.
+- B1318 (30/12, engenheiro, falhas 5894 e 5682): DOIS CPFs NO MESMO TELEFONE: a OFERTA AUMENTO vale para quem foi consultado por último. Arquivo 09. Chave B1318 = 0.
+- B1319 (30/12, engenheiro, falha 5891): MENU DO BOT DO ZAP NÃO ESCONDE O PEDIDO DO CPF; sem simulação não sai "alguma dúvida sobre a simulação?". Arquivo 09. Chave B1319 = 0.
