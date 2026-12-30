@@ -1771,3 +1771,5 @@
   - **Próximo número livre: B1388**; robô 18.18.
 
 - **30/12 — RESERVA do engenheiro da nuvem (sessão das 19:20): B1388** (falha 6266, final 3120: aumento em 'agenda' não vê a proposta de aumento que o agente já digitou; mexo só no trecho 'agenda' da `aumRelogio` e numa função nova ao lado da `segue966`). **Próximo número livre: B1389**; robô 18.18.
+
+- **30/12 — RESERVA do engenheiro da nuvem (sessão das 19:20): B1389** (falha 6271, final 6785: "confirmou às 17:18 que caiu" na nota não encerrava o "já caiu?"; mexo só na `pago987`). **Próximo número livre: B1390**; robô 18.18.
