@@ -1,0 +1,10 @@
+[
+ [
+  "if (!AV716_RE.test(t) && !AV716_IMG.test(t)) return ''; const f = String(fone || '').replace(/\\D/g, ''); if (f.length < 12) return '';",
+  "if (!AV716_RE.test(t) && !AV716_IMG.test(t)) return ''; const f = String(fone || '').replace(/\\D/g, ''); if (f.length < 12) return ''; if (await ass1324(env, f, t)) return '';   /* B1324 */"
+ ],
+ [
+  "async function averbVeio716(env, fone, txt) {",
+  "/* B1324 (engenheiro 30/12, falha 5898, final 4893): 'Tudo feito' logo depois do link de assinatura era a assinatura, e a B716 leu como 'desbloqueou'. Agora a frase que não fala em desbloqueio nem em liberar, sem foto, só conta como desbloqueio quando a nossa última mensagem sobre um dos dois assuntos foi a do desbloqueio; se foi o link de assinatura (até 24 h), não conta. Erro de leitura = como antes. B1324 = 0 desliga; contador b1324_ass */\nasync function ass1324(env, f, t) { try { if (String((env && env.B1324) || '1') === '0' || /desbloq|liber|averb|meu inss|protocolo|print|comprovante/i.test(t) || AV716_IMG.test(t)) return false; const c = await nvConv(env, f); if (!c || !/^[0-9a-f]{24}$/i.test(String(c._id || ''))) return false; const T = m => Date.parse(m && m.createdAt) || 0, ag = Date.now(), ms = ((await f2ConvZapPag(env, String(c._id), ag - 864e5, 2)) || []).filter(m => m && !m.isRemoved && !['usuario', 'system', 'comentario'].includes(m.autor) && ag - T(m) < 864e5).sort((a, b) => T(b) - T(a)); for (const m of ms) { const x = f2TxtMsg(m); if (/desbloq/i.test(x)) return false; if (FUPM_RE_LINK.test(x)) { try { await cntMais(env, 'b1324_ass'); } catch (e) {} return true; } } return false; } catch (e) { return false; } }\nasync function averbVeio716(env, fone, txt) {"
+ ]
+]

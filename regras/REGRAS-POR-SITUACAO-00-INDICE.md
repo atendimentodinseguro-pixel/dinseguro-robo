@@ -699,4 +699,7 @@
 - B1318 (30/12, engenheiro, falhas 5894 e 5682): DOIS CPFs NO MESMO TELEFONE: a OFERTA AUMENTO vale para quem foi consultado por último. Arquivo 09. Chave B1318 = 0.
 - B1319 (30/12, engenheiro, falha 5891): MENU DO BOT DO ZAP NÃO ESCONDE O PEDIDO DO CPF; sem simulação não sai "alguma dúvida sobre a simulação?". Arquivo 09. Chave B1319 = 0.
 - B1322 (30/12, engenheiro, falha 5896): QUEM JÁ CONFIRMOU QUE RECEBEU NÃO É PERGUNTADO DE NOVO "já caiu?", e o "1" dessa pergunta não é aceite do valor extra. Arquivo 08. Chave B1322 = 0.
+- B1326 (30/12, engenheiro, falha 5900): A COBRANÇA DE OUTRA PESSOA PARA NESTE TELEFONE quando o agente escreve o nome na ordem ("não mandar mais a cobrança do Roque aqui"). Arquivo 09. Chave B1326 = 0.
+- B1324 (30/12, engenheiro, falha 5898): "TUDO FEITO" DEPOIS DO LINK DE ASSINATURA É A ASSINATURA, não o desbloqueio. Arquivo 09. Chave B1324 = 0.
+- B1325 (30/12, engenheiro, falha 5902): QUEM RECEBEU O SEM MARGEM NÃO LEVA "ainda tem interesse na simulação?". Arquivo 09. Chave B1325 = 0.
 - B1323 (30/12, engenheiro, falha 5894): A RECUSA DA OFERTA AUMENTO DIZ DE QUAL CPF É ("simulei o CPF final …"). Completa a B1318. Chave B1323 = 0.

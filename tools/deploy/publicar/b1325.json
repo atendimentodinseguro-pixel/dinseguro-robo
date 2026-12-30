@@ -1,0 +1,10 @@
+[
+ [
+  "const F = fupmFase(ms, ag); if (['sim', 'outra'].includes(F.f) && desf971(env, ms, F.tU)) {",
+  "const F = fupmFase(ms, ag); if (['sim', 'outra'].includes(F.f) && semm1325(env, ms)) { F.f = 'encerrada'; try { await cntMais(env, 'b1325_semm'); } catch (e) {} await log(env, 'zel', fone.slice(-4) + ' FOLLOW-UP DA MANHÃ: não sai, o cliente já recebeu o sem margem e não há oferta mais nova (B1325)'); }   /* B1325 */ if (['sim', 'outra'].includes(F.f) && desf971(env, ms, F.tU)) {"
+ ],
+ [
+  "function fupmFase(ms, ag) {",
+  "/* B1325 (engenheiro 30/12, falha 5902, final 8524): o cliente recebeu 'não há margem disponível' e no dia seguinte a nuvem perguntou se ele ainda queria a simulação. A conferência olhava só a última linha da conversa, que era o aviso da etiqueta posta pelo robô. Agora vale a nossa última mensagem ao cliente que fala de margem ou traz valor em R$: se foi o sem margem, o caso está encerrado; valor mandado depois dele = como antes. B1325 = 0 desliga; contador b1325_semm */\nfunction semm1325(env, ms) { try { if (String((env && env.B1325) || '1') === '0') return false; const L = (ms || []).filter(m => m && !m.isRemoved && !['usuario', 'system', 'comentario'].includes(m.autor)); for (let i = L.length - 1; i >= 0; i--) { const x = f2TxtMsg(L[i]); if (/R\\$\\s*\\*?\\s*\\d/.test(x)) return false; if (/n[ãa]o h[áa] margem dispon[íi]vel|sem margem dispon[íi]vel|margem para empr[ée]stimo novo est[áa] toda usada/i.test(x)) return true; } return false; } catch (e) { return false; } }\nfunction fupmFase(ms, ag) {"
+ ]
+]
