@@ -15,9 +15,11 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 
 
-## 30/12 08:23 — chat "relatórios e documentos" (conta 1): B1310 RESERVADA e em publicação · próximo número livre: B1311
+## 30/12 08:23 — chat "relatórios e documentos" (conta 1): B1310 NO AR · próximo número livre: B1311
 
 - **Pedido da Stefany (30/12 08:20: "Quem colocou essa regra aí? Pode tirar."):** tirar a pausa de 12 h da B1277, em que a nuvem e o agente deixavam de atender quando ela ou alguém da equipe escrevia ao cliente pelo celular do Atendimento 8, 11 ou 12. Chave: `B1310 = 0` volta a pausa.
+- **No ar às 08:23** (Action verde, ar igual ao enviado). Teste `nuvem/teste_b1277.mjs`: 93 certos; o código de antes erra 4. Só 1 conversa tinha sido pausada até agora (final 6658, 08:15), e ela já recebeu a nota de que a pausa acabou. **Ainda não visto com cliente real:** a nuvem respondendo depois de uma mensagem dela pelo celular. Stefany 08:23: "Se impactar nos demais atendimentos deixa como está": quem não recebeu mensagem dela pelo celular segue igual. Se a nuvem atropelar uma conversa dela, `B1310 = 0`.
+- **Grupos (Stefany 30/12 08:21):** já resolvido pela B1303 (07:15); nada novo a fazer.
 
 ## 30/12 07:40 — chat "relatórios e documentos" (conta 1) → AUDITORIA: ⚠ URGENTE ATÉ 31/12 6h · a mensagem das 6h dos 90 dias não pode depender do computador
 
