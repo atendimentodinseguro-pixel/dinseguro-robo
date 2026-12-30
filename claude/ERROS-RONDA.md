@@ -1773,3 +1773,13 @@
 - **30/12 — RESERVA do engenheiro da nuvem (sessão das 19:20): B1388** (falha 6266, final 3120: aumento em 'agenda' não vê a proposta de aumento que o agente já digitou; mexo só no trecho 'agenda' da `aumRelogio` e numa função nova ao lado da `segue966`). **Próximo número livre: B1389**; robô 18.18.
 
 - **30/12 — RESERVA do engenheiro da nuvem (sessão das 19:20): B1389** (falha 6271, final 6785: "confirmou às 17:18 que caiu" na nota não encerrava o "já caiu?"; mexo só na `pago987`). **Próximo número livre: B1390**; robô 18.18.
+
+- **30/12 19:42 — engenheiro da nuvem (por API, sem Chrome), sessão das 19:20: falhas 6266 a 6277.** Nenhuma mensagem do engenheiro a cliente, nenhuma nota. Bateria (B1015) antes e depois de cada publicação: falharam só os 11 antigos e o `pronto_b914_teste`, com a mesma saída (fora hora, id sorteado e pasta). As duas publicações com "ar igual ao enviado: true · configurações iguais: true".
+  - **B1388 PUBLICADA 19:35** (6266, final 3120): o aumento dele estava em 'agenda' (oferta marcada para depois do pago), e a B966 só segue proposta nova em 'link'. Agora, na hora da oferta agendada, aumento vivo de até 48 h com link vira o acompanhado, e nada é oferecido por cima. `B1388 = 0` desliga; contador `b1388_segue`; `teste_b1388` 16·0. **A troca para a QUA0003666435 ainda NÃO aconteceu:** sai sozinha na hora agendada; procurar "B1388" na nota da conversa. É conclusão do código e da nota do agente ("em agenda"); não li o registro.
+  - **B1389 PUBLICADA 19:40** (6271, final 6785): "confirmou às 17:18 que caiu", na linha do número da proposta, encerra o "já caiu?". `B1389 = 0` desliga; `teste_b1389` 12·0. O cliente já respondeu "Recebi" e foi atendido.
+  - **6272** (final 2951): o link da 980787342 e o do refin 980787341 apareceram no New Corban às 19:31. **6273** (final 6977): o agente deu o desfecho às 19:33.
+  - **ABERTA, só na tela: a aba do C6 Autorizador** (6250, 6264, 6267, 6269, 6274 a 6277). Pelas notas dos agentes, sem leitura da esteira desde 18:57. Documentos bons esperando: 980786409 e 980786416 (final 2427), 980778312 e 980778311 (final 0608; arquivos na nota das 19:40).
+  - **ABERTA: 6261, 6268 e 6270** (final 1911): falta a data de nascimento para simular na FACTA; o robô pegou o pedido do Multicorban e não respondeu em 23 min. O agente prometeu retorno na manhã de 31/12.
+  - **Continuam abertas, não reabri:** 6263, 6265 e as da 6241 para trás.
+  - **Bateria mais rápida:** vários testes gravam no mesmo `/tmp/w_test.mjs` e se atrapalham em paralelo. Com `unshare -m` e um tmpfs em `/tmp` para cada teste, 28 de cada vez, os dois lados levam uns 3 min.
+  - **Próximo número livre: B1390**; robô 18.18.
