@@ -1,0 +1,18 @@
+[
+ [
+  "async function trata(env, ev) { if (grupo1303(env, ev))",
+  "/* B1306 (engenheiro 30/12, falhas 5840 e 5844, final 1923): a cliente mandou o extrato em 28/12, a nuvem não guardou a leitura, e em 30/12 a troca pediu o extrato de novo e saiu com a conta do sistema. A leitura do PDF fica no fim do atendimento da mensagem, e vários caminhos (aumento, CLT, primeira conversa) terminam antes dela. (1) Agora, terminada a mensagem, PDF do cliente que ninguém leu é lido e guardado (B968), com a nota de sempre; não escreve ao cliente nem chama o agente. (2) A troca usa a conta corrente do extrato guardado, de até 7 dias, do mesmo benefício, antes da conta do sistema (regra: extrato > flash > a que o cliente mandou > sistema). B1306 = 0 desliga; contadores b1306_leu e b1306_conta */\nconst b1306On = env => String((env && env.B1306) || '1') !== '0';\nasync function le1306(env, ev) { try { if (!b1306On(env) || String((env && env.F2_EXTRATO) || '1') === '0' || !ev || ev.type !== 'message_received' || (ev.author && ev.author.type !== 'usuario') || /^bm:/.test(String(ev.sessionId || ''))) return 0; const conv = String(ev.conversationId || ''), tp = String((ev.message && ev.message.type) || '').toLowerCase(), tx = String((ev.message && ev.message.mensagem) || ''); if (!/^[0-9a-f]{24}$/.test(conv) || !(tp === 'document' || tp === 'file' || /^\\s*\\[(application|document|file)/i.test(tx) || /\\.pdf\\s*$/i.test(tx))) return 0; const fone = f13(ev.chatId || (ev.raw_message && ev.raw_message.from)); if (!fone || (await naoMexe(env, fone))) return 0; const E = await f2ExtratoVe(env, { fone, conv, sid: ev.sessionId }); if (!E || !E.ok || E.cache) return 0; try { await cntMais(env, 'b1306_leu'); } catch (e) {} return 1; } catch (e) { return 0; } }\nasync function conta1306(env, P) { try { if (!b1306On(env) || !P || !P.fone) return null; const nb = nb1687((P.ficha || {}).beneficio); if (!nb) return null; const x = (await livro968(env, P.fone)).filter(q => q.nb === nb && q.cta).sort((a, b) => +b.e - (+a.e))[0]; if (!x) return null; try { await cntMais(env, 'b1306_conta'); } catch (e) {} return Object.assign({}, x.cta); } catch (e) { return null; } }\nasync function trata(env, ev) { if (grupo1303(env, ev))"
+ ],
+ [
+  "try { return await trataMiolo(env, ev); } finally { if (g9)",
+  "try { const r1306 = await trataMiolo(env, ev); await le1306(env, ev);   /* B1306 */ return r1306; } finally { if (g9)"
+ ],
+ [
+  "ctr, cent, base: +R.base || 0, disp: R.disp }; };   /* base e disp: B1268 */",
+  "ctr, cent, base: +R.base || 0, disp: R.disp, cta: contaExt805(R) || undefined }; };   /* base e disp: B1268 · cta: B1306 */"
+ ],
+ [
+  "await cntMais(env, 'b805_troca_extrato'); } catch (e) {} return Object.assign({}, c5, { cli: 1 }); }",
+  "await cntMais(env, 'b805_troca_extrato'); } catch (e) {} return Object.assign({}, c5, { cli: 1 }); } const c13 = await conta1306(env, P); if (c13) return Object.assign({}, c13, { cli: 1 });   /* B1306 */\n   "
+ ]
+]
