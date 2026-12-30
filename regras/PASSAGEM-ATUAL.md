@@ -18,6 +18,19 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 
 
+## 30/12 14:05 — chat principal (conta 2): ASSUMIDO DE VOLTA (Stefany 30/12 13:30) · ajuste do saldo no C6 de hoje: faltam 2 refins de 1 cliente, até as 16h · dependem da tela do C6
+
+- **Pedido dela às 13:30** (o mesmo dos outros chats). A conta 1 não deixou passagem do chat principal: li os 65 registros dela no `claude/ERROS-RONDA.md` (28/12 15:18 a 30/12 10:50) e a passagem corrida no dinseguro-docs (até 29/12 18:25).
+- **Ajuste do saldo que voltou no C6 hoje (B1200/B1304, robô 18.16), conferido das 13:35 às 13:58 no D1, na esteira lida às 13:16 e nas conversas:**
+  - 6 refins seguem em AJUSTAR TABELA. **4 estão fechados pela regra de 28/12** (taxa de entrada abaixo de 1,35%; as clientes tiveram o retorno às 09:13–09:21, nota "CHAT PRINCIPAL 09:21" na conversa): refins finais 7098, 7122 e 7144 (telefone final 0339) e 8331 (telefone final 6802). Ninguém ajusta; o banco encerra.
+  - **Abertos: refins finais 9848 e 9860 (telefone final 6849), origem Facta.** O robô tentou às 07:06 e às 10:02 e tropeçou na tela. 9848, duas vezes: "a tela de alteração abriu sem os campos da port, do refin ou da CIP". 9860: "a tabela 230052 da portabilidade não ficou marcada com os números da CIP", com o aviso do C6 "Simulação efetuada com a taxa 1,6790 porém a mesma é variável e pode ser alterada". O que a CIP devolveu no 9860: saldo R$ 2.406,00 (digitado R$ 2.123,37), 84x de R$ 50,00, taxa 1,4348%.
+  - Depois das 10:15 os dois entraram no `b1304_fora` (hoje com 6 números), sem registro do motivo. **Não achei ajuste na tela nem retorno ao cliente** (sem conversa no Zap desde 25/12 e sem envio pelo WhatsApp Web hoje). Pelo que o robô devolveu, é tropeço dele, não "não coube". **Prazo: 16h de hoje.**
+  - Perguntado à Stefany às 14:05 se este chat faz os dois na mão, em aba própria do C6, enquanto a aba do robô está parada. **Para quem reabrir as abas do robô: deixe a do C6 por último e avise aqui.** Duas abas do C6 no mesmo Chrome dividem a sessão (arquivo 10, robô 18.14).
+- **A lista da Stefany (`pst`) tem 12 linhas "ajuste do refin no C6 até as 16h" abertas** (10 de hoje, 2 de 29/12) e elas não fecham sozinhas: depois do ajuste a linha da portabilidade continua AJUSTAR REFIN, e as 4 fechadas pela taxa também seguem lá. De verdade só faltam os dois acima. Vai para o engenheiro.
+- **Achado, sem mexer e sem conferir a fundo:** refin final 7686 (telefone final 7593) em "CLIENTE UF - ALTERAR" desde 29/12 17:05, com a portabilidade em AJUSTAR REFIN. É proposta nova, ainda sem assinatura (o lembrete do link saiu hoje às 09:09); não é saldo que voltou. Nenhuma rotina trata essa atividade.
+- **Robô:** sem batida desde 13:22:11 (visto de novo às 13:46). Esteira do C6 lida pela última vez às 13:16.
+- Nada publicado, nada gravado no D1, nenhuma mensagem a cliente por este chat. Próximo número livre: conferir no fim do `claude/ERROS-RONDA.md` (o engenheiro reservou B1351 e B1352 às 13:44); robô 18.18.
+
 ## 30/12 13:51 — chat da auditoria (conta 2): B1328 NO AR 13:49 (vídeo como vídeo pelo número web) · D1 liberado para este chat · robô voltou a bater 13:49
 
 - **OK da Stefany às 13:44 ("sim")** para as duas coisas perguntadas: este chat voltar a ler e gravar no banco de dados da nuvem pela aba própria no painel, e publicar a B1328.
