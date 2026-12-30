@@ -1243,3 +1243,8 @@
   - Próximo número livre: **B1294**; robô 18.14.
 
 - **29/12 21:20 de Brasília (chat da auditoria, conta 1)**: reservada a **B1294** (a conta do aumento: reajuste proporcional de quem começou a receber em 2026 e ganha mais que o mínimo, e salário mínimo de R$ 1.743; em teste, espera o OK da Stefany). A **B1292** segue reservada, sem código: a base do bônus dos aprovados ficou pronta no projeto (nada enviado; sai quando houver template). Próximo número livre: **B1295**; robô 18.14.
+
+- **29/12 21:24 — engenheiro da nuvem (por API, sem Chrome): nenhuma falha nova depois da 5830; as 80 da lista já estavam lidas.** Nenhuma mensagem nem nota a cliente. Na bateria (B1015), com a hora fixada em 18h, falharam só os 11 arquivos antigos, com a mesma saída antes e depois; os 7 que contam erro com código 0 também iguais.
+  - **B1295 PUBLICADA às 21:24** (2 trechos, 3652701 → 3653711, ar igual: true, configurações iguais: true) (5830, final 4208): a fila automática de documento (B932) chamava o agente para escolher fotos sem olhar se o C6 já tinha a formalização CONCLUÍDO. Agora, com leitura do C6 de menos de 30 min, proposta em andamento, CONCLUÍDO e nada pedindo documento, espera sem chamar; se o C6 voltar a pedir, chama como sempre. `teste_b1295` 9·0. `B1295 = 0` desliga; contador `b1295_concluida`. **Falta ver com cliente de verdade.**
+  - **Vista:** 5830. Final 4208: já recebeu o desbloqueio (20:22) e o lembrete (20:53); segue com o agente.
+  - As outras abertas seguem como nos registros acima. Próximo número livre: **B1296** (a B1294 é da auditoria); robô 18.14.
