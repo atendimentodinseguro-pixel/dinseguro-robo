@@ -1,0 +1,21 @@
+# B1334, B1335 e B1336 (engenheiro da nuvem 30/12): gera os trechos e aplica no nuvem/worker.js. uso: python3 tools/deploy/gera_b1334.py
+import json
+A = "  Object.assign(A, { libReal: brl2(+of.released_amount), parcReal: brl2(+of.installment), prazo: String(of.term || 108), tabela: String(of.table_name || ''), contaOrigem: U.origem, tEnv: Date.now() }); await aumPoe(env, A);\n  let opId = ''; try { const r = await ncReq2(env, 'POST', '/integrations/' + slug + '/send-margin', corpo); const d0 = (r && r.data) || r || {}; opId = String(d0.operation_id || ''); } catch (e) { if (aumCota("
+AN = A.replace("  Object.assign(A,", "  if (await dobro1334(env, A, idem)) return;   /* B1334 */\n  Object.assign(A,", 1).replace("} catch (e) { if (aumCota(", "} catch (e) { await solta1334(env, idem); if (aumCota(")
+F = "async function aumDigita(env, A, of) {"
+FN = """/* B1334 (engenheiro 30/12, falha 5959, final 1858): o cliente tocou SIM três vezes no mesmo segundo e a nuvem digitou o aumento duas vezes ao mesmo tempo. A 1ª gravou e o link saiu; a 2ª, com a mesma chave de envio, foi barrada pelo New Corban ('já foi enviada com dados diferentes') e a nuvem apagou o pedido bom e avisou 'digitação NÃO feita'. Agora, antes de enviar, ela marca a chave de envio: a mesma chave já saiu há menos de 5 min → esta para sem gravar nada, e a outra manda o link. Erro no envio solta a chave. B1334 = 0 desliga; contador b1334_dobro */
+const b1334On = env => String((env && env.B1334) || '1') !== '0';
+async function dobro1334(env, A, idem) { try { if (!b1334On(env)) return false; const ag = Date.now(), r = await env.DB.prepare('INSERT INTO kv (k, v, exp) VALUES (?1, ?2, ?3) ON CONFLICT(k) DO UPDATE SET v = excluded.v, exp = excluded.exp WHERE kv.exp <= ?4').bind('d1334:' + idem, String(ag), ag + 5 * 60000, ag).run(); if (!r || !r.meta || +r.meta.changes !== 0) return false; const N = await aumLe(env, A.fone); if (!N || !['dig', 'link'].includes(N.st)) return false; await aumLog(env, A, 'B1334: este aumento já foi enviado ao banco há instantes por outra resposta do cliente → não digito de novo'); try { await cntMais(env, 'b1334_dobro'); } catch (e2) {} return true; } catch (e) { return false; } }   /* a marca é gravada de uma vez só: de dois ao mesmo tempo, só um passa */
+async function solta1334(env, idem) { try { await env.DB.prepare('DELETE FROM kv WHERE k = ?1').bind('d1334:' + idem).run(); } catch (e) {} }
+""" + F
+C = "const c6AssTx = tx => { const t = String(tx || '');"
+CN = "/* B1335 (engenheiro 30/12, falha 5948, final 8572): proposta do C6 recém-digitada passa por 'AND · ANALISE CREDITO' ANTES da assinatura, sem o campo da formalização, e o 'AND' sozinho valia como assinada: a nuvem disse que o cliente assinou e desligou os toques do link. Agora ANALISE CREDITO sem a formalização não prova nada; 'ANALISE CREDITO · CONCLUÍDO' segue valendo. B1335 = 0 desliga */\n" + C + " if (/^\\s*AND\\s*·\\s*AN[ÁA]LISE\\s+(?:DE\\s+)?CR[ÉE]DITO\\s*$/i.test(t) && String(((typeof ENV892 === 'undefined' ? null : ENV892) || {}).B1335 || '1') !== '0') return false;"
+D = "      if (quer44 && !tbm44) { const r = await manda(RPT_TX.dbq(R.nm, R.bco));"
+DN = """      if (quer44 && !tbm44 && String(env.B1336 || '1') !== '0' && L.some(x => x.u && x.t <= ag && ag - x.t < 30 * 60000)) { R.prox = ag + 30 * 60000; try { await cntMais(env, 'b1336_espera'); } catch (eC) {} await log(env, 'f2', String(R.fone).slice(-4) + ' RÉGUA DA PORT: o cliente escreveu há menos de 30 min → a mensagem do desbloqueio espera e o status é lido de novo (B1336)'); await grava(); continue; }   /* B1336 (engenheiro 30/12, falhas 5956 e 5936, finais 7596 e 9026): a régua mandou 'seu benefício está bloqueado' minutos depois de o cliente avisar que tinha desbloqueado, e no meio do passo a passo do agente. Cliente que escreveu há menos de 30 min está em atendimento: a mensagem espera 30 min e só sai se o status ainda pedir. B1336 = 0 desliga; contador b1336_espera */
+""" + D
+P = [[F, FN], [A, AN], [C, CN], [D, DN]]
+s = open('nuvem/worker.js', encoding='utf8').read()
+for v, n in P:
+    assert s.count(v) == 1, (s.count(v), v[:60]); s = s.replace(v, n)
+open('nuvem/worker.js', 'w', encoding='utf8').write(s)
+json.dump(P, open('/tmp/b1334.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1)

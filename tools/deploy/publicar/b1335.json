@@ -1,0 +1,6 @@
+[
+ [
+  "const c6AssTx = tx => { const t = String(tx || '');",
+  "/* B1335 (engenheiro 30/12, falha 5948, final 8572): proposta do C6 recém-digitada passa por 'AND · ANALISE CREDITO' ANTES da assinatura, sem o campo da formalização, e o 'AND' sozinho valia como assinada: a nuvem disse que o cliente assinou e desligou os toques do link. Agora ANALISE CREDITO sem a formalização não prova nada; 'ANALISE CREDITO · CONCLUÍDO' segue valendo. B1335 = 0 desliga */\nconst c6AssTx = tx => { const t = String(tx || ''); if (/^\\s*AND\\s*·\\s*AN[ÁA]LISE\\s+(?:DE\\s+)?CR[ÉE]DITO\\s*$/i.test(t) && String(((typeof ENV892 === 'undefined' ? null : ENV892) || {}).B1335 || '1') !== '0') return false;"
+ ]
+]

@@ -1,0 +1,6 @@
+[
+ [
+  "      if (quer44 && !tbm44) { const r = await manda(RPT_TX.dbq(R.nm, R.bco));",
+  "      if (quer44 && !tbm44 && String(env.B1336 || '1') !== '0' && L.some(x => x.u && x.t <= ag && ag - x.t < 30 * 60000)) { R.prox = ag + 30 * 60000; try { await cntMais(env, 'b1336_espera'); } catch (eC) {} await log(env, 'f2', String(R.fone).slice(-4) + ' RÉGUA DA PORT: o cliente escreveu há menos de 30 min → a mensagem do desbloqueio espera e o status é lido de novo (B1336)'); await grava(); continue; }   /* B1336 (engenheiro 30/12, falhas 5956 e 5936, finais 7596 e 9026): a régua mandou 'seu benefício está bloqueado' minutos depois de o cliente avisar que tinha desbloqueado, e no meio do passo a passo do agente. Cliente que escreveu há menos de 30 min está em atendimento: a mensagem espera 30 min e só sai se o status ainda pedir. B1336 = 0 desliga; contador b1336_espera */\n      if (quer44 && !tbm44) { const r = await manda(RPT_TX.dbq(R.nm, R.bco));"
+ ]
+]
