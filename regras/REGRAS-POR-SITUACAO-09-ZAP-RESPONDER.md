@@ -408,3 +408,4 @@ Fala dela: "em vez de ficar mandando agora dentro do robô, pode mandar direto p
 - `B1305 = 0` desliga; contadores `b1305_calou`, `b1305_pos`, `b1305_prop` e `b1305_volta`.
 - **Emergência de saúde (B1308, engenheiro 30/12, falha 5853):** "STEFANY: PENDENTE URGENTE — LIGAR…" com dor no peito, falta de ar, desmaio, 192, SAMU, pronto-socorro ou "SAÚDE:" fica na lista dela, e mensagem nossa ao cliente não fecha a tarefa: só "STEFANY: RESOLVIDO". `B1308 = 0` desliga.
 - **Promessa entregue pelo WhatsApp Web (B1309, engenheiro 30/12, falha 5857):** a nota "☁️ NUVEM — SAIU pelo WhatsApp Web" depois do "já te respondo" conta como entrega; o agente não é chamado de novo por essa promessa. `B1309 = 0` desliga.
+- **Foto sem resposta (B1312, engenheiro 30/12, falha 5854):** o menu automático "Clique em um dos botões abaixo" depois de foto, áudio ou arquivo do cliente não conta como resposta: o zelador chama o agente em vez de encerrar. `B1312 = 0` desliga.

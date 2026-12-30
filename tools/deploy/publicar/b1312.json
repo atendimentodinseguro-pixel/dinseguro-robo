@@ -1,0 +1,14 @@
+[
+ [
+  "const real = m => !saud953(env, m) && m.autor !== 'usuario'",
+  "const real = m => !saud953(env, m) && !menu1312(env, m, us[us.length - 1]) /* B1312 */ && m.autor !== 'usuario'"
+ ],
+ [
+  "const nos = ms.filter(m => !['usuario', 'system', 'comentario'].includes(m.autor) && !saud953(env, m));   /* B953 */\n      const tU = us.length",
+  "const nos = ms.filter(m => !['usuario', 'system', 'comentario'].includes(m.autor) && !saud953(env, m) && !menu1312(env, m, us[us.length - 1]));   /* B953 · B1312 */\n      const tU = us.length"
+ ],
+ [
+  "async function zelUm(",
+  "/* B1312 (engenheiro 30/12, falha 5854, final 1922): o cliente mandou uma FOTO às 05:42; o menu automático do Zap ('Clique em um dos botões abaixo') contou como resposta nossa, e às 08:03 o zelador tratou como 'follow-ups terminados'. Agora, com foto, áudio ou arquivo do cliente como última fala, esse menu não conta e o zelador chama o agente (cliente sem resposta). Com texto do cliente, como antes. B1312 = 0 desliga */\nconst b1312On = env => String((env && env.B1312) || '1') !== '0';\nfunction menu1312(env, m, u) { try { if (!b1312On(env) || !m || !u || m.autor !== 'bot' || figu953(env, u)) return false; const tx = f2TxtMsg(m); if (!/^\\s*Clique em um dos bot[õo]es abaixo/i.test(tx) || tx.includes(MARCA)) return false; const tp = String((u.mensagem || {}).type || '').toLowerCase(), ux = f2TxtMsg(u), d = (Date.parse(m.createdAt) || 0) - (Date.parse(u.createdAt) || 0); return d > -5000 && d < 120000 && (/^(image|file|document|audio|video|ptt)/.test(tp) || /^\\s*https?:\\/\\/\\S+\\.(?:jpe?g|png|pdf|ogg|mp3|mp4|oga|opus)\\s*$/i.test(ux)); } catch (e) { return false; } }\nasync function zelUm("
+ ]
+]

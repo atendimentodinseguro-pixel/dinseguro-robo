@@ -691,3 +691,4 @@
 - B1307 (30/12, engenheiro, falha 5858): "⛔ NUVEM: não mandar cobrança, vídeo, link nem régua, até ela escrever" SEGURA A RÉGUA DA PORTABILIDADE. Arquivo 13. Chave B1307 = 0.
 - B1308 (30/12, engenheiro, falha 5853): LIGAÇÃO POR EMERGÊNCIA DE SAÚDE FICA NA LISTA DA STEFANY, nunca é tratada como venda. Arquivo 09. Chave B1308 = 0.
 - B1309 (30/12, engenheiro, falha 5857): "SAIU pelo WhatsApp Web" DEPOIS DA PROMESSA CONTA COMO ENTREGA. Arquivo 09. Chave B1309 = 0.
+- B1312 (30/12, engenheiro, falha 5854): FOTO, ÁUDIO OU ARQUIVO SÓ COM O MENU DO ZAP DEPOIS = CLIENTE SEM RESPOSTA. Arquivo 09. Chave B1312 = 0.
