@@ -1,0 +1,10 @@
+[
+ [
+  "const volta = async m => { o.n = (+o.n || 0) + 1; if (o.n > 12) return await fim('parou', m + ' (12 tentativas) → nada foi refeito', 'O extrato chegou com a troca já digitada e a nuvem não conseguiu refazer a conta (' + m + '). O link que ele tem continua valendo. Se a taxa do extrato for bem diferente, avise a Stefany.');",
+  "const volta = async m => { o.n = (+o.n || 0) + 1; if (o.n > 12) return await fim('parou', m + ' (12 tentativas) → nada foi refeito', 'O extrato chegou com a troca já digitada e a nuvem não conseguiu refazer a conta (' + m + '). ' + (String(env.B1383 || '1') === '0' ? 'O link que ele tem continua valendo.' : 'A nuvem NÃO conferiu se o link que ele tem ainda vale: veja no New Corban se a proposta está viva antes de falar dele. Reprovada ou cancelada → não mande nem cobre esse link. Se o extrato já foi respondido na conversa, não mande nada. Nota com ⛔ segue de pé.') /* B1383 (engenheiro 30/12, falha 6249, final 0339): o aviso dizia 'o link continua valendo' com a proposta reprovada. B1383 = 0 desliga */ + ' Se a taxa do extrato for bem diferente, avise a Stefany.');"
+ ],
+ [
+  "await ext947Agente(env, o, nota + ' O cliente mandou o extrato e espera o retorno: diga a ele, em 1 mensagem curta, que você conferiu e que o link que ele já recebeu continua valendo. Não fale de taxa nem de comissão.');",
+  "await ext947Agente(env, o, nota + (st === 'parou' && String(env.B1383 || '1') !== '0' ? ' Se ele ainda espera retorno do extrato, diga em 1 mensagem curta que você conferiu; só fale do link se a proposta estiver viva. Não fale de taxa nem de comissão.' : ' O cliente mandou o extrato e espera o retorno: diga a ele, em 1 mensagem curta, que você conferiu e que o link que ele já recebeu continua valendo. Não fale de taxa nem de comissão.'));"
+ ]
+]
