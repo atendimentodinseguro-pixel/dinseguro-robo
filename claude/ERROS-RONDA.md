@@ -1611,3 +1611,5 @@
   - **Testes:** `teste_b1353` 48 certos, 18 defeitos plantados e pegos; bateria inteira com as mesmas 12 falhas antigas. `teste_b1116`, `teste_b1199` e `teste_b1286` passaram a rodar com `B1353 = 0`, porque medem a regra de antes.
   - **Ainda não vista com cliente real.** Olhar: 31/12 às 6h, final 5967 (sem a linha do dinheiro); 01/01 às 6h, final 3017 (contador `b1353_acerta` = 1).
   - `B1353 = 0` desliga; contadores `b1353_acerta` e `b1353_dia`. As funções estão livres de novo.
+
+- **30/12 — RESERVA do engenheiro da nuvem (sessão das 15:10): B1359** (falha 6159, final 5802: Quali recusou o aumento pela idade aos 71 anos e o pedido OFERTA AUMENTO não saía pela FACTA). Mexo em `perf1090`, `aumOfereceP`, `aumConfere` e na rota OFERTA AUMENTO. **Próximo número livre: B1360**; robô 18.18.
