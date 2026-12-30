@@ -1,0 +1,86 @@
+[
+ [
+  "/* B1211 A TROCA DE QUEM TEM 72 ANOS OU MAIS (pedido da Stefany 29/12/2026 10:18;",
+  "/* B1333 PENSÃO QUE ACABA ANTES DAS 108 PARCELAS (chat principal 30/12/2026; Stefany 10:23 \"pode padronizar na nuvem esses casos\"; regra dela de 02/12, B446: \"simular um prazo que termine antes da data\"; caso real final 1878). A pensão por morte pode ter data para acabar (a extinção da cota) e o INSS não aceita contrato que passe dela. A nuvem não conhecia essa data: digitava a troca em 108x, a cliente assinava e tudo parava à espera de decisão.\n   Agora: (1) a data que vem na consulta do benefício (observações do C6 no New Corban) ou no extrato fica guardada por benefício, 400 dias (kv cota1333:<benefício>); (2) com a data guardada, a oferta, a simulação e a digitação da TROCA vão direto na FACTA, no maior prazo que termina antes dela (96x, 84x, 72x, 60x ou 48x); o contrato que ela não faz (Pine, por exemplo) vai ao C6 em 96x, quando as 96x cabem (o C6 só tem tabela de 108x e 96x); o Quali fica de fora (só 108x); (3) nenhum prazo cabe, ou nenhum dos dois faz → o agente recebe o motivo com a data; (4) a data apareceu com a troca já digitada num prazo que passa dela → o agente é chamado, uma vez por proposta, com o que fazer, sem perguntar à Stefany; só a que já anda no banco vira tarefa dela. Empréstimo novo e renovação não mudam.\n   B1333 = 0 desliga; contadores b1333_data, b1333_prazo e b1333_aviso */\nconst b1333On = env => String((env && env.B1333) || '1') !== '0', RX1333 = /extin.{1,3}o\\s+(?:d[aeo]\\s+)?(?:cota|benef.{1,2}cio)\\s*:?\\s*(\\d{2})\\/(\\d{2})\\/(\\d{4})/i, NB1333 = /mero\\s+do\\s+benef.{1,2}cio\\s*:?\\s*0*(\\d{6,11})/i, nb1333 = x => String(x || '').replace(/\\D/g, '').replace(/^0+/, ''), br1333 = q => String(q || '').split('-').reverse().join('/');\n/* a data em que a pensão acaba ('aaaa-mm-dd'); '' = o texto não traz, ou ela já passou */\nfunction fim1333(tx, t) { const m = RX1333.exec(String(tx || '').replace(/<[^>]+>/g, ' ')); if (!m || +m[2] < 1 || +m[2] > 12) return ''; const q = m[3] + '-' + m[2] + '-' + m[1]; return Date.parse(q + 'T12:00:00-03:00') > (+t || Date.now()) ? q : ''; }\n/* o maior prazo que termina antes dela (a 1ª parcela da troca cai em até 3 meses); 0 = nenhum */\nfunction prazo1333(fim, t) { const m = /^(\\d{4})-(\\d{2})-/.exec(String(fim || '')); if (!m) return PORT_N; const d = new Date((+t || Date.now()) - 3 * 3600000), n = (+m[1] - d.getUTCFullYear()) * 12 + (+m[2] - 1 - d.getUTCMonth()) - 3; return [PORT_N, 96, 84, 72, 60, 48].find(x => x <= n) || 0; }\n/* os prazos que vão à FACTA: os da idade (B1211), cortados pela data; sempre com o de baixo como segunda tentativa */\nfunction pz1333(L, n) { if (!(+n > 0)) return L; const M = [...new Set(L.map(x => Math.min(x, +n)))]; if (M.length < 2 && M[0] - 12 >= 48) M.push(M[0] - 12); return M; }\nasync function poe1333(env, nb, fim, de) { const n = nb1333(nb); if (!b1333On(env) || !env.DB || n.length < 6 || !fim) return 0; const k = 'cota1333:' + n, ag = Date.now(), r = await env.DB.prepare('SELECT v FROM kv WHERE k = ?1').bind(k).first(); let o = null; try { o = JSON.parse((r && r.v) || 'null'); } catch (e) {} if (o && o.d === fim) return 0; await env.DB.prepare('INSERT OR REPLACE INTO kv (k, v, exp) VALUES (?1, ?2, ?3)').bind(k, JSON.stringify({ d: fim, t: ag, de: String(de || '').slice(0, 40) }), ag + 400 * 864e5).run(); try { await cntMais(env, 'b1333_data'); } catch (e) {} await log(env, 'f2', 'B1333 a pensão do benefício final ' + n.slice(-4) + ' acaba em ' + br1333(fim) + ' (' + String(de || '').slice(0, 40) + ') → a troca vai até ' + (prazo1333(fim) || 'nenhum prazo') + (prazo1333(fim) ? 'x' : '')); return 1; }\n/* a data guardada; sem ela, procura nas consultas antigas deste CPF que a nuvem já leu */\nasync function pega1333(env, nb, cpf) { const n = nb1333(nb); if (!b1333On(env) || !env.DB || n.length < 6) return ''; const r = await env.DB.prepare('SELECT v FROM kv WHERE k = ?1 AND (exp = 0 OR exp > ?2)').bind('cota1333:' + n, Date.now()).first(); try { const o = JSON.parse((r && r.v) || 'null'); if (o && o.d) return Date.parse(o.d + 'T12:00:00-03:00') > Date.now() ? o.d : ''; } catch (e) {} const c = ltCpf(cpf || ''); if (!c) return ''; const L = ((await env.DB.prepare(\"SELECT tx FROM lt WHERE cpf = ?1 AND tx LIKE '%extin%cota%' ORDER BY t DESC LIMIT 6\").bind(c).all()) || {}).results || []; for (const x of L) { const q = fim1333(x.tx), m = NB1333.exec(String(x.tx || '')); if (q && (!m || m[1] === n)) { await poe1333(env, n, q, 'consulta antiga'); return q; } } return ''; }\n/* a data guardada limita a troca? marca o prazo na ficha; devolve o motivo quando nenhum prazo cabe */\nasync function lim1333(D, F, R, t) { let fim = ''; try { fim = await D.cota1333(F.benef, F.cpf); } catch (e) { return ''; } const n = fim ? prazo1333(fim, t) : PORT_N; if (n >= PORT_N) return ''; F.fim1333 = br1333(fim); if (!n) return 'a pensão deste benefício acaba em ' + F.fim1333 + ' e nenhum prazo de troca termina antes (B1333)'; F.n1333 = n; R.cota1333 = { fim: F.fim1333, n }; R.avisos.push('pensão que acaba em ' + F.fim1333 + ': a troca vai na FACTA, em até ' + n + 'x' + (n >= 96 ? '; o que ela não faz, no C6 em 96x' : '') + ' (B1333)'); if (D.conta1333) { try { await D.conta1333(); } catch (e) {} } return ''; }\n/* com a data limitando: por que este banco fica de fora ('' = entra). C6 só em 96x e só no que a FACTA não faz */\nconst c6n1333 = F => F && +F.n1333 >= 96 ? 96 : 0, fora1333 = (F, b) => b === 'FACTA' || (b === 'C6' && c6n1333(F)) ? '' : 'a pensão acaba em ' + F.fim1333 + (b === 'C6' ? ' e o C6 só faz a troca em 108x ou 96x (B1333)' : ' e em 108x a troca passa dessa data (B1333)');\nfunction previa1333(D, RG, c, F, b, t) { const f = fora1333(F, b); return f || b === 'FACTA' || F.so6 || D.facta !== true || !portElegivel(portRg(RG, 'FACTA'), c, t, +F.esp, F.nasc, F.ddb).ok ? f : 'a pensão acaba em ' + F.fim1333 + ': esta troca vai na FACTA, em até ' + F.n1333 + 'x (B1333)'; }\n/* o extrato lido: guarda a data e, na pensão, anota como ela vem escrita (ainda não vi um) */\nasync function ext1333(env, R) { if (!b1333On(env) || !R || !R.ok || !(R.cota || R.cotaTx || /PENS/i.test(String(R.especieTx || '')))) return 0; if (R.cota) return await poe1333(env, R.nb, R.cota, 'extrato'); await log(env, 'f2', 'B1333 extrato de pensão sem a data do fim' + (R.cotaTx ? ' · linha: \"' + String(R.cotaTx).replace(/\\d{6,}/g, '#').slice(0, 70) + '\"' : '')); return 0; }\n/* a consulta do benefício nas observações da proposta: guarda a data e, com a troca num prazo que passa dela, chama o agente */\nasync function le1333(env, id, d, R) { if (!b1333On(env) || !env.DB) return 0; let fim = '', nb = '', t = -1; for (const r of R || []) { const tx = String((r && r.tx) || ''), q = fim1333(tx); if (q && (+r.t || 0) > t) { fim = q; t = +r.t || 0; nb = (NB1333.exec(tx) || [])[1] || ''; } } if (!fim) return 0;\n  const cu = d.customer || {}, p = d.proposal || {}, num = String((d.bank_reference || {}).proposal_number || id), bn = String((p.bank || {}).name || '').replace(/^Banco\\s+/i, ''), ag = Date.now(); await poe1333(env, nb || ((cu.benefits || [])[0] || {}).registration_number, fim, bn + ' ' + num);\n  const cr = Date.parse(String((d.dates || {}).created_at || '').replace(' ', 'T').replace(/(\\d{2}:\\d{2}:\\d{2})$/, '$1-03:00')) || ag, tm = +p.term || 0, n = prazo1333(fim, cr); if (!(tm > n) || !/port/i.test(String((p.product || {}).name || '')) || /^(paid|canceled)$/.test(String(d.stage || '')) || /REPROV|CANCEL|RECUS/i.test(String((d.bank_reference || {}).bank_status || ''))) return 0;\n  const h = horaBR(), k = 'c1333:' + id; if (h < 8 || h >= 21 || (await env.DB.prepare('SELECT v FROM kv WHERE k = ?1').bind(k).first())) return 0; const ph = (cu.phones || [])[0], tel = ph ? '55' + String(ph.area_code || '') + String(ph.number || '') : ''; if (!/^55\\d{10,11}$/.test(tel)) return 0; const f = f13(tel); if (await naoMexe(env, f)) return 0;\n  let c = null; try { c = await nvConv(env, f); } catch (e) { return 0; } if (!(c && c._id)) { try { c = await convFechada863(env, f); } catch (e) {} } if (!(c && c._id)) return 0; await env.DB.prepare('INSERT OR REPLACE INTO kv (k, v, exp) VALUES (?1, ?2, ?3)').bind(k, String(ag), ag + 30 * 864e5).run(); try { await cntMais(env, 'b1333_aviso'); } catch (e) {} const br = br1333(fim); await log(env, 'f2', f.slice(-4) + ' B1333 ' + bn + ' nº ' + num + ': a troca é em ' + tm + 'x e a pensão acaba em ' + br + ' → agente chamado com o que fazer');\n  const nota = 'A PENSÃO ACABA ANTES DO FIM DA TROCA (B1333): vai até ' + br + ', pela consulta do benefício, e a proposta ' + bn + ' nº ' + num + ' é em ' + tm + 'x. O INSS não aceita contrato que passe dessa data. A Stefany já decidiu em 30/12: não perguntar.\\n' + (n ? 'Veja em que ponto a proposta está:\\n1) Sem assinatura, ou assinada e parada esperando documento → refazer na FACTA em ' + n + 'x pelo conector (portability-refin, tabela de maior comissão que couber), com os mesmos dados e a mesma conta, e mandar só o link da PORTABILIDADE, contando que a pensão vai até ' + br + ' e por isso o prazo ficou em ' + n + 'x. A antiga fica parada: não cancelar e não reenviar o link dela.\\n2) Já andando no banco (CIP, saldo, averbação), ou a FACTA não faz este contrato → não digitar outra, não cancelar e deixar a pendência para a Stefany, com a data, o prazo e a fase.' : 'Nenhum prazo de troca termina antes dessa data: não digitar outra, não cancelar e deixar a pendência para a Stefany, com a data, o prazo e a fase.') + '\\nSe já foi feito, não repetir.';\n  try { await nvNota(env, { fone: f, fEnvio: f, conv: String(c._id), sid: zrSidDe(c) }, nota); } catch (e) {}\n  await chamaClaude(env, ag, f, portPrimNome(cu.name || ''), String(c._id), 'TAREFA DA NUVEM — PENSÃO QUE ACABA EM ' + br + ' (B1333): a proposta ' + bn + ' nº ' + num + ' é em ' + tm + 'x e passa dessa data. A decisão da Stefany já está dada: não pergunte a ela. Leia a nota da nuvem de agora nesta conversa e faça o que ela diz' + (n ? ' (refazer na FACTA em ' + n + 'x, se a troca ainda não anda no banco)' : '') + '.', '', 'Zap Responder'); return 1; }\n/* B1211 A TROCA DE QUEM TEM 72 ANOS OU MAIS (pedido da Stefany 29/12/2026 10:18;"
+ ],
+ [
+  "const pz11 = prazos1211(D, F.nasc);   /* B1211 */",
+  "const pz11 = pz1333(prazos1211(D, F.nasc), F.n1333);   /* B1211 · B1333 */"
+ ],
+ [
+  "let cs = (f.contratos || []).slice(); if (opts.contrato)",
+  "if (D.cota1333) { const e33 = await lim1333(D, F, R, t0); if (e33) { R.motivo = e33; return R; } }   /* B1333 */\n  let cs = (f.contratos || []).slice(); if (opts.contrato)"
+ ],
+ [
+  "filter(b => PORT_BANCOS[b] && (b !== 'C6' || D.c6 !== false) && (b !== 'FACTA' || D.facta === true));",
+  "filter(b => PORT_BANCOS[b] && (b !== 'C6' || D.c6 !== false) && (b !== 'FACTA' || D.facta === true) && !(F.n1333 && fora1333(F, b))); if (F.n1333) for (const b of Object.keys(PORT_BANCOS)) if (fora1333(F, b)) for (const c of cs) R.recusas.push({ banco: b, contrato: c.contrato, regra: 1, motivo: fora1333(F, b) });"
+ ],
+ [
+  "let MC = null; if (D.saldoPad && D.mc) { try { MC = await D.mc(cpf); }",
+  "if (D.cota1333) { F.benef = nb1333(f.beneficio); const e33 = await lim1333(D, F, R, t0); if (e33) { R.motivo = e33; return R; } }   /* B1333 */\n  let MC = null; if (D.saldoPad && D.mc) { try { MC = await D.mc(cpf); }"
+ ],
+ [
+  "for (const b of Object.keys(PORT_BANCOS)) { if ((b === 'C6' && D.c6 === false) || (b === 'FACTA' && D.facta !== true)) continue;",
+  "for (const b of Object.keys(PORT_BANCOS)) { if ((b === 'C6' && D.c6 === false) || (b === 'FACTA' && D.facta !== true)) continue; if (F.n1333) { const m33 = previa1333(D, RG, c, F, b, agora); if (m33) { out.recusas[b] = m33; continue; } }"
+ ],
+ [
+  "id11 >= 72 && id11 <= 76) /* B1211 */ ||",
+  "id11 >= 72 && id11 <= 76) /* B1211 */ || +F.n1333 > 0 /* B1333 */ ||"
+ ],
+ [
+  "refinancing: { term: PORT_N } };",
+  "refinancing: { term: c6n1333(F) || PORT_N } };   /* B1333 */"
+ ],
+ [
+  "const pd = portPondC6(c, com, B.com, kc, D.flex === false, semEspC6);",
+  "const pd = portPondC6(c, com, B.com, kc, D.flex === false, semEspC6, c6n1333(F));"
+ ],
+ [
+  "function portPondC6(c, com, banco, kCal, semFlex, semEspC6) {",
+  "function portPondC6(c, com, banco, kCal, semFlex, semEspC6, n33) {"
+ ],
+ [
+  "const teto = portTetoC6(c.restantes, tpMax);",
+  "const teto = portTetoC6(c.restantes, tpMax, n33);"
+ ],
+ [
+  "const pdI = D.pond === false ? null : portPondC6(c, com, PORT_BANCOS.C6.com, D.kHoje, D.flex === false);",
+  "const pdI = D.pond === false ? null : portPondC6(c, com, PORT_BANCOS.C6.com, D.kHoje, D.flex === false, undefined, c6n1333(F));"
+ ],
+ [
+  "const pd = portPondC6(c, com, PORT_BANCOS.C6.com, D.kHoje, D.flex === false);",
+  "const pd = portPondC6(c, com, PORT_BANCOS.C6.com, D.kHoje, D.flex === false, undefined, c6n1333(F));"
+ ],
+ [
+  "const tr = portPreviaTroco(c, taxa, b);",
+  "const tr = portPreviaTroco(c, taxa, b, c6n1333(F));"
+ ],
+ [
+  "p.banco = c.banco; p.bancoNome = c.bancoNome; p.parcela = portN2(c.parcelaAlvo || c.parcela);",
+  "p.banco = c.banco; p.bancoNome = c.bancoNome; p.parcela = portN2(c.parcelaAlvo || c.parcela); if (F.n1333 && p.troco > 0) p.prazo = 96;   /* B1333 */"
+ ],
+ [
+  "else if (ia >= 0) R.avisos[ia] = av + ' / FACTA (simulada no banco, B841): '",
+  "else if (c6n1333(F) && !opts.semC6 && (p6 => { if (!(p6.troco > 0)) return 0; R.contratos.push(Object.assign(p6, { banco: c.banco, bancoNome: c.bancoNome, parcela: portN2(c.parcelaAlvo || c.parcela), prazo: 96 })); if (ia >= 0) R.avisos.splice(ia, 1); return ++n8; })(portPreviaContrato(D, c, com, RG, Object.assign({}, F, { so6: 1 }), t0))) return; /* B1333: a FACTA não fez → o C6 em 96x */ else if (ia >= 0) R.avisos[ia] = av + ' / FACTA (simulada no banco, B841): '"
+ ],
+ [
+  "if (D.factaSobra === true) {",
+  "if (F.n1333) { const na33 = new Set(R.ofertas.filter(o => o.banco === 'FACTA').map(o => String(o.contrato))); R.ofertas = R.ofertas.filter(o => { if (o.banco === 'FACTA' || !na33.has(String(o.contrato))) return true; R.recusas.push({ banco: o.banco, contrato: o.contrato, motivo: 'com a pensão que acaba em ' + F.fim1333 + ', a FACTA fica com o contrato que ela faz (B1333)' }); return false; }); }   /* B1333 */ else if (D.factaSobra === true) {"
+ ],
+ [
+  "idade1211: String(env.B1211 || '1') !== '0', conta1211: () => cntMais(env, 'b1211_prazo'),",
+  "idade1211: String(env.B1211 || '1') !== '0', conta1211: () => cntMais(env, 'b1211_prazo'), cota1333: b1333On(env) && env.DB ? (nb, cpf) => pega1333(env, nb, cpf) : null, conta1333: () => cntMais(env, 'b1333_prazo'),"
+ ],
+ [
+  "try { await num1178(env, d, L); } catch (e) {}   /* B1178 */",
+  "try { await num1178(env, d, L); } catch (e) {}   /* B1178 */ try { await le1333(env, id, d, R); } catch (e) {}   /* B1333 */"
+ ],
+ [
+  "try { Object.assign(R, extratoCab1687(all)); } catch (e) {}   /* B657 */",
+  "try { Object.assign(R, extratoCab1687(all)); } catch (e) {}   /* B657 */ try { const c33 = fim1333(all), l33 = (all.match(/[^\\n]*(?:extin.{1,3}o|\\bcota\\b)[^\\n]*(?:\\n[^\\n]*)?/i) || [])[0]; if (c33) R.cota = c33; if (l33) R.cotaTx = l33.replace(/\\s+/g, ' ').trim().slice(0, 90); } catch (e) {}   /* B1333 */"
+ ],
+ [
+  "try { await guarda968(env, ref.fone, R, A.t); } catch (e) {}   /* B968 */",
+  "try { await guarda968(env, ref.fone, R, A.t); } catch (e) {}   /* B968 */ try { await ext1333(env, R); } catch (e) {}   /* B1333 */"
+ ]
+]
