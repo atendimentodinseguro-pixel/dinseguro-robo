@@ -1756,3 +1756,16 @@
 - **30/12 — RESERVA do engenheiro da nuvem (sessão das 18:50): B1385** (falha 6257, final 6679: AJUSTAR DADOS digitou com "não digitar" na mesma nota; mexo no começo do AJUSTAR da `agFaz`, na chamada dela e em 1 linha da `f2Ajusta`) e **B1386** (falha 6258, final 6679: a conta que o cliente informou se perdia depois do link; mexo na `f2Limpa` e na `f2Reficha`). **Próximo número livre: B1387**; robô 18.18.
 
 - **30/12 — RESERVA do engenheiro da nuvem (sessão das 18:50): B1387** (falhas 6259, 6260 e 6262, final 3120: três chamados de "não caiu" depois da confirmação; mexo só na `pago987` e na `caido1377`). **Próximo número livre: B1388**; robô 18.18.
+
+- **30/12 19:20 — engenheiro da nuvem (por API, sem Chrome), sessão das 18:50: falhas 6255 a 6265.** Nenhuma mensagem do engenheiro a cliente, nenhuma nota. Bateria (B1015), 661 arquivos, antes e depois de cada publicação: falharam só os 11 antigos e o `pronto_b914_teste` (muda a hora). O `teste_fila4` muda com o horário (39 ou 38), igual nos dois códigos no mesmo minuto. As três publicações com "ar igual ao enviado: true · configurações iguais: true".
+  - **B1384 PUBLICADA 18:58** (6255, final 0608): a nota das 11:11 dizia "Se o C6 gerar o link, pode mandar" e "não digitar outra troca"; a B950 lia só a segunda e segurou o link das 11:16 às 18:47. `B1384 = 0` desliga; contador `b1276_link`; `teste_b1384` 16·0. É conclusão das notas e do teste; não vi o registro da trava.
+  - **B1385 e B1386 PUBLICADAS 19:10** (6257 e 6258, final 6679): AJUSTAR DADOS com "não digitar" na mesma nota agora só guarda (contador `b1385_guarda`); a conta que o cliente informou não se perde mais depois do link (contador `b1386_conta`). `teste_b1385` 19·0 cobre as duas. A conta foi como corrente porque o 1º pedido não trazia a palavra "poupança". Cliente resolvido pelo agente: vale a FACTA 125742991.
+  - **B1387 PUBLICADA 19:17** (6259, 6260 e 6262, final 3120): nota "CONFIRMOU QUE RECEBEU" com o número da proposta encerra o "já caiu?". `B1387 = 0` desliga; `teste_b1387` 25·0.
+  - **Falta ver com cliente de verdade:** as quatro.
+  - **Cuidado para quem mexer na `agFaz`:** cinco testes usam o texto da declaração dela como molde, e o `eng2312c` o fim da `ajConta` junto com ela; não mudar a assinatura nem pôr nada entre as duas.
+  - **ABERTA, só na tela do C6, avisada à Stefany: 6250 e 6264** (finais 2427 e 0608). O robô não acha na esteira a 980786409, a 980786416 nem a 980778312, de dois clientes: o problema parece ser da aba do C6 (filtro, login ou travada), não das propostas. Os RGs estão bons e não entraram.
+  - **ABERTA, parte da 6255:** o retorno das 14h não foi dado e não sei por quê; o toque das 17:03 saiu porque a B988 só segura até 3 h depois da hora combinada.
+  - **ABERTAS, não resolvidas:** 6261 (final 1911: falta a data de nascimento para simular na FACTA; retorno às 19:40) · 6263 (final 3120: OFERTA AUMENTO não separa por benefício; o agente já ofereceu a da pensão pelo conector) · 6265 (final 0968: não achei conversa aberta).
+  - **6256 (final 5404) → 6223:** o agente notou que Sicoob 6044 e Agibank têm o mesmo número de conta; segue faltando o OK da Stefany para refazer as trocas.
+  - **Continuam abertas, não reabri:** as da 6241 para trás.
+  - **Próximo número livre: B1388**; robô 18.18.
