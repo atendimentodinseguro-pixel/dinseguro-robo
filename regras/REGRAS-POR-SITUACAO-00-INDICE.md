@@ -763,3 +763,5 @@
 - B1426 (engenheiro 31/12): nota que começa com "STEFANY: PENDENTE — decidir a regra…" fica na lista da Stefany e não volta ao agente (completa a B952). `B1426 = 0` desliga.
 - B1427 (engenheiro 31/12): foto ou arquivo do cliente, sem ele dizer que desbloqueou, não manda averbar quando a nota ⛔ mais nova do agente (até 48 h) diz "não averbar" ou que ele não desbloqueou. Banco já em AVERBE JÁ: a ordem sai. `B1427 = 0` desliga.
 - B1428 (engenheiro 31/12): "Próximo: … → STEFANY: PENDENTE …" é condição e não vira tarefa; quando acontecer, o agente escreve a nota própria (igual à B967). `B1428 = 0` desliga.
+- B1429 (engenheiro 31/12): o cliente recebeu o "sem margem" (ou "sem benefício") e escreveu de novo em conversa NOVA: a nuvem não fecha a conversa nova. `B1429 = 0` desliga.
+- B1430 (engenheiro 31/12): "⛔ NUVEM: não … nem cobrar o desbloqueio" na nota do agente vale igual a "não cobrar o desbloqueio" na régua sem fase; só muda o registro (completa a B1087). `B1430 = 0` desliga.

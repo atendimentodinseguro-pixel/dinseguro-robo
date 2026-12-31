@@ -1,0 +1,14 @@
+[
+ [
+  "B863 = 0 desliga */ await kvPut1438(env, 'agdesf_' + cv, String(ag), { expirationTtl: 3 * 86400 });",
+  "B863 = 0 desliga */ if (await nova1429(env, r.fone, cv, Date.parse(u.createdAt) || 0)) { await kvPut1438(env, 'agdesf_' + cv, String(ag), { expirationTtl: 3 * 86400 }); await log(env, 'f2', String(r.fone).slice(-4) + ' B1429: o cliente escreveu em conversa nova depois do retorno → a conversa nova fica aberta'); try { await cntMais(env, 'b1429_nova'); } catch (e) {} continue; }   /* B1429 */ await kvPut1438(env, 'agdesf_' + cv, String(ag), { expirationTtl: 3 * 86400 });"
+ ],
+ [
+  "async function agFechaDesf(env, ag) {",
+  "/* B1429 (engenheiro 31/12, falha 6471, final 8456): o 'sem margem' saiu e a conversa fechou; 2 min depois o cliente voltou, em conversa NOVA, perguntando pela mãe. Esta rotina leu a conversa ANTIGA (terminava no desfecho) e encerrou pelo telefone: fechou a nova, sem resposta. Agora, se a conversa aberta é outra e o cliente escreveu nela depois do desfecho, não fecha nem etiqueta. Leitura falhou = como antes. B1429 = 0 desliga; contador b1429_nova */ async function nova1429(env, fone, cv, tU) { try { if (String((env && env.B1429) || '1') === '0' || !tU) return false; const c = await nvConv(env, fone), id = String((c && c._id) || ''); if (!/^[0-9a-f]{24}$/i.test(id) || id === cv || c.isFechado) return false; const g = await zrGet(env, '/api/v2/conversations/' + id + '/messages'); return ((g && g.j && g.j.messages) || []).some(m => m && !m.isRemoved && m.autor === 'usuario' && (Date.parse(m.createdAt) || 0) > tU); } catch (e) { return false; } } async function agFechaDesf(env, ag) {"
+ ],
+ [
+  "/n[ãa]o cobrar (?:o |a )?(?:desbloqueio|anu[êe]ncia)/i.test(x.tx))) q9 = 'o agente anotou para não cobrar desbloqueio/anuência';",
+  "(/n[ãa]o cobrar (?:o |a )?(?:desbloqueio|anu[êe]ncia)/i.test(x.tx) || (String(env.B1430 || '1') !== '0' && /⛔[^\\n]*\\bn[ãa]o [^\\n.;]{1,80} nem cobrar (?:o |a )?(?:desbloqueio|anu[êe]ncia)/i.test(x.tx))))) q9 = 'o agente anotou para não cobrar desbloqueio/anuência';   /* B1430 (engenheiro 31/12, falha 6425, final 9456): '⛔ NUVEM: não mandar o vídeo do login pelo banco nem cobrar o desbloqueio' é a mesma ordem. Só muda o registro. B1430 = 0 desliga */"
+ ]
+]
