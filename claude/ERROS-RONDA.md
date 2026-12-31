@@ -2186,3 +2186,10 @@
   - **Próximo número livre: B1446**; robô 18.23.
 
 - **31/12 — RESERVA do engenheiro da nuvem (rodada das 17:52): B1446** (falha 6583, final 6133: o "Tudo certo" do aumento saiu depois de o agente encerrar por recusa; mexo só na `parab1264` e no passo "ASSINOU" do `aumRelogio`). **Próximo número livre: B1447**; robô 18.23.
+
+- **31/12 18:01 — engenheiro da nuvem (por API, sem Chrome), rodada das 17:52: falha 6583 (final 6133), vista.** Nenhuma mensagem do engenheiro a cliente; 1 nota interna.
+  - **O caso:** FACTA 125748138 (aumento, R$ 1.904,13), assinada às 17:28. O New Corban só mostrou às 17:34; às 17:33 o agente disse ao cliente que ele "ainda não confirmou nada" e às 17:35 encerrou por recusa. Às 17:39 a nuvem mandou "Tudo certo". O agente corrigiu com o cliente às 17:40 (00 K, regra B102). Conferido às 18:00: segue em ANDAMENTO, não cancelada.
+  - **B1446 PUBLICADA 18:00** (Action 53037394906: "publicado: 3 trecho(s) · tamanho 3925506 → 3927039 · ar igual ao enviado: true · configurações iguais: true"). A nota do agente com ENCERRAR por recusa do aumento, depois do link, segura o "Tudo certo", e o agente é chamado. `teste_b1446` 15·0 (o código de antes erra 6). **Ainda não vista com cliente de verdade.** Limite: só vale com o PEDIDO À NUVEM: ENCERRAR na nota; não resolve o atraso do New Corban em mostrar a assinatura.
+  - **PERGUNTADO À STEFANY:** a oferta e o link do aumento não dizem quando o dinheiro cai, por decisão dela (14/12 23:22, B547). O cliente assinou achando que caía hoje. Não mudei.
+  - **Bateria (B1015), 709 arquivos, um lado de cada vez:** falham os 11 antigos e o `pronto_b914_teste` (muda a hora e um código sorteado); no `teste_b1162` só a ordem de uma linha.
+  - As abertas de antes continuam, não reabri. **Próximo número livre: B1447**; robô 18.23.
