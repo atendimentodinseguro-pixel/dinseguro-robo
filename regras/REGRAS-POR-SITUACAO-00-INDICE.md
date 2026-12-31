@@ -767,3 +767,4 @@
 - B1430 (engenheiro 31/12): "⛔ NUVEM: não … nem cobrar o desbloqueio" na nota do agente vale igual a "não cobrar o desbloqueio" na régua sem fase; só muda o registro (completa a B1087). `B1430 = 0` desliga.
 - B1431 (engenheiro 31/12): na conferência das 24 h, "PENDENTE" logo depois do número da proposta ("QUA… em PENDENTE", "QUA… PENDENTE, último retorno do banco") é status do banco, não pendência nossa; "PENDENTE:" e "STEFANY:" seguem segurando (completa a ZJ_PEND). `B1431 = 0` desliga.
 - B1432 (engenheiro 31/12): "TELEFONE CERTO <cpf> <telefone>" aceita o telefone de 11 números (antes o CPF engolia o 1º número e o pedido era recusado). `B1432 = 0` desliga.
+- B1433 (engenheiro 31/12): FACTA com "OZ - Bloqueio geral de acessos (Natal e Ano Novo)" ao digitar é banco fechado para todos → a nuvem segue sozinha para o próximo banco da régua (B054); invalidez continua com o agente. `B1433 = 0` desliga.
