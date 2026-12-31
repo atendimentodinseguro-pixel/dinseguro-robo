@@ -1841,3 +1841,12 @@
   - **Falta a Stefany escolher** uma das quatro saídas do registro de 28/12 13:36 (PASSAGEM-ATUAL). A 6141 (final 8074) tem o mesmo sintoma.
   - **Continuam abertas, não reabri:** 6288 e as outras de antes.
   - **Próximo número livre: B1396**; robô 18.20.
+
+- **31/12 00:15 — engenheiro da nuvem (por API, sem Chrome), rodada das 00:10: nenhuma falha nova; conferi algumas antigas.** Nada publicado, nenhuma mensagem a cliente; 2 notas (finais 8060 e 9804).
+  - **6015, parte 1** (final 8060), **ABERTA, retorno marcado 31/12 9h:** a cliente foi avisada de 3 links e recebeu 1. No New Corban só existe a C6 980778168, sem assinatura; o aumento da FACTA (erro 08S01) nunca foi gravado. Não estava com retorno marcado. Causa da 2ª tentativa que não gravou: não apurada.
+  - **6054** (final 9804), **ABERTA, retorno marcado 31/12 9h10:** falta responder sobre a troca dos 9 contratos prometida em 17/12. Não estava com retorno marcado.
+  - **Vistas:** 6065 (final 2824: a troca com o NBC Bank foi refeita e o link saiu 12:55 de 30/12) · 6043 (final 7397: a oferta completa, com as trocas, saiu 12:49; por que o pedido das 11:34 não andou, não apurei).
+  - **6039** (final 5805): segue sem regra o mês da 1ª parcela do aumento; o cliente já ouviu "só depois do reajuste". Retorno dele: 31/12 10h.
+  - **Falta a Stefany responder antes das 8h:** final 1864 (e 0614), o Quali quer as 19 folhas da CCB ou só a 15? E, antes das 10h, o OK da 6223 (final 5404).
+  - **Continuam abertas, não reabri:** as outras.
+  - **Próximo número livre: B1396**; robô 18.20.
