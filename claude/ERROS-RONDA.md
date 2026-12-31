@@ -2143,3 +2143,5 @@
   - **NÃO TRATADAS, chegaram no fim:** 6507 (final 2554) e 6510 (final 6363): chamado manda CONSULTAR CPF para LOAS com resposta final dada (regra B510) · 6509 (final 1839) · 6511 (final 1864, sugestão).
   - **Bateria (B1015), 699 arquivos, 4 lados, um de cada vez, 16 ao mesmo tempo, cerca de 10 min:** falham os 11 antigos e o `pronto_b914_teste`, que só muda a hora no texto. O `teste_fila4` e a ordem das linhas do `teste_b1162` mudaram de um lado para o outro; repetidos na mesma hora, saíram iguais no código de antes e no novo.
   - **Próximo número livre: B1437**; robô 18.21.
+
+- **31/12 — RESERVA do engenheiro da nuvem (rodada das 16:20): B1437** (falha 6509, final 1839: alarme falso da B829; mexo só na `b829Fp`), **B1438** (falha 6512, final 4208: chamado de escolher documento com a portabilidade já na CIP; mexo só na `concl1295`) e **B1439** (falhas 6507 e 6510, finais 2554 e 6363: chamado manda CONSULTAR CPF para cliente com etiqueta de LOAS; mexo só no motivo da B1239). **Próximo número livre: B1440**; robô 18.21.
