@@ -1855,3 +1855,13 @@
   - **6299** (final 7179), **vista:** as 3 imagens das 02:05 vieram do Zap com `DOWNLOAD_MEDIA_ERROR` e o endereço `uploads/smartphone.png`, igual nas três: não é o arquivo da cliente. Pedi o download da última de novo (`download_media`) e o erro continuou. Não há o que corrigir na `/ag/arquivo`: o arquivo não chegou ao Zap. Por que o Zap não baixou, não apurei. O agente já pediu às 02:07 para ela reenviar; retorno marcado 31/12 9h20.
   - **Continuam abertas, não reabri:** 6288 e as outras de antes.
   - **Próximo número livre: B1396**; robô 18.20.
+
+- **31/12 03:25 — engenheiro da nuvem (por API, sem Chrome), rodada das 03:10: nenhuma falha nova; conferi no New Corban 15 propostas do C6 das falhas antigas.** Nada publicado, nenhuma mensagem a cliente; 3 notas (finais 0608, 5422 e 2427).
+  - **Vistas (o documento entrou):** 6264, 6267, 6275, 6276 e 6277 (final 0608) · 6250, 6269, 6274, 6280 e 6287 (final 2427: RG anexado 21:18 e 21:36; as duas voltaram para PENDENTE FORMALIZACAO, falta a selfie; retorno 31/12 15h).
+  - **Final 0608, NOVO:** o documento entrou, mas o C6 reprovou às 20:22 (New Corban às 20:35 e 20:45) a 980778312 e a 980778311: "Benefício do tipo Invalidez sem perícia identificada". 53 anos, última perícia em 2011; pela regra do C6, abaixo de 55 só com perícia de jan/2017 em diante. O cliente ainda não sabe (às 20:32 ouviu "em análise"); retorno marcado 31/12 9h.
+  - **6241** (final 5422), **ABERTA, com pista:** mesma decisão 2361 e mesma mensagem do CTC na portabilidade, 54 anos, invalidez. Pode ser a perícia; não confirmado (o refin dele não traz motivo e o benefício estava bloqueado na consulta). Retorno 31/12 9h.
+  - **Onde ler o motivo:** quando a PORTABILIDADE só diz "não foi localizada no CTC", abrir as observações do REFIN do par; no final 0608 o motivo estava lá. Vale tentar na 980761576 (final 8540).
+  - **Falta na nuvem, pergunta à Stefany:** a busca por "perícia" no `worker.js` e no `port.js` não achou nada; a troca de invalidez com menos de 55 anos vai ao C6 sem conferir a perícia, e o cliente só descobre depois de assinar. A regra não diz o que fazer quando a data é desconhecida.
+  - **Sem mudança no New Corban:** 980766721, 980782008, 980672285, 980712348, 980750919, 980761576, 980731426 (ANDAMENTO), 980731427 (PENDENTE) e 980744167 (sem assinatura desde 28/12).
+  - **Continuam abertas, não reabri:** as outras.
+  - **Próximo número livre: B1396**; robô 18.20.
