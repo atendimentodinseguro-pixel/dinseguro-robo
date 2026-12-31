@@ -1,0 +1,38 @@
+[
+ [
+  "async function radar978(env, fone, fase) {",
+  "/* B1416 (engenheiro 31/12, falhas 6417 e 6396, finais 4498 e 0854): o radar cobrou o desbloqueio de duas clientes com hora marcada e a nota '⛔ NUVEM: não mandar vídeo, cobrança, link nem oferta até sábado' ou 'nem mandar cobrança antes de 04/01 às 8h': a leitura da B978 pula toda ordem com 'até' ou 'antes de'. A regra (B1227) já manda segurar com retorno combinado para hoje ou depois. Agora a ordem de não cobrar com prazo de DIA vale quando a MESMA nota tem o RETORNO COMBINADO com data de hoje em diante. 'Até ela desbloquear', cobrança do link ou da outra fase, ou nota sem retorno: como era. B1416 = 0 desliga; contador b1416_prazo */\nfunction prazo1416(env, tx, fase, ag) { try { if (String((env && env.B1416) || '1') === '0') return false; const x = String(tx || ''), m = /RETORNO\\s+(?:COMBINADO|MARCADO)\\s*:?\\s*(?:para\\s+)?(\\d{1,2})\\/(\\d{1,2})/i.exec(x); if (!m) return false; const h = new Date(ag - 3 * 3600000), alvo = Date.UTC(h.getUTCFullYear() + (+m[2] < 3 && h.getUTCMonth() > 9 ? 1 : 0), +m[2] - 1, +m[1]); if (alvo < Date.UTC(h.getUTCFullYear(), h.getUTCMonth(), h.getUTCDate())) return false; const DIA = /(?<![a-zà-ú])(?:at[ée]|antes\\s+d[aeo])\\s+(?:o\\s+|a\\s+)?(?:dia\\s+\\d|\\d{1,2}\\/\\d{1,2}|amanh[ãa]|s[áa]bado|domingo|segunda|ter[çc]a|quarta|quinta|sexta|retorno)/i;\n  for (const ln of x.split('\\n')) { const i = ln.search(/⛔\\s*(?:NUVEM|ROB[ÔO])\\b[^:\\n]{0,24}:/i); if (i < 0) continue; for (const c of ln.slice(i).split(/;|\\.\\s+(?=[A-ZÀ-Ú\"“])/)) { if (!DIA.test(c) || !/\\b(?:n[ãa]o|nem)\\s+(?:mandar|cobrar|enviar|repetir)\\b/i.test(c)) continue; for (const k of c.matchAll(/cobran[çc]as?(?:\\s+autom[áa]ticas?)?(?:\\s+d[aeo]s?\\s+([a-zà-ú]+))?/gi)) if (!k[1] || (fase === 'desbloqueio' ? /^desbloque/i : /^anu[êe]ncia/i).test(k[1])) return true; } } return false; } catch (e) { return false; } }\nasync function radar978(env, fone, fase) {"
+ ],
+ [
+  "if (!(notaRadar978(x, fase, hj, b979On(env)) || para1365(env, x, hj))) continue;",
+  "if (!(notaRadar978(x, fase, hj, b979On(env)) || para1365(env, x, hj))) { if (!prazo1416(env, x, fase, ag)) continue; try { await cntMais(env, 'b1416_prazo'); } catch (e) {} }   /* B1416 */"
+ ],
+ [
+  "function semm1325(env, ms) {",
+  "/* B1417 (engenheiro 31/12, falha 6421, final 0831): cliente pediu para não ser mais procurado, o agente pôs a 00 N, deu o desfecho e fechou; de manhã saiu 'ainda tem interesse na simulação?' pelo WhatsApp Web. Ele teve várias conversas na véspera: o follow-up lia uma mais antiga, e a leitura da etiqueta no contato não segurou (sem acesso ao registro, não sei por quê; leitura que falha = manda). Agora, antes do toque ou do agente, olha também as conversas mais novas que a lida: aviso do Zap 'adicionou a etiqueta: 00 N' (sem 'removeu' depois) segura tudo; desfecho do agente sem fala do cliente depois (a leitura da B971) ou 'não mandar mais nada' (B1365) segura o toque da simulação e o chamado. Leitura falhou = como era. B1417 = 0 desliga; contadores b1417_00n e b1417_desf */\nfunction tag1417(ms) { const L = (ms || []).filter(m => m && !m.isRemoved && m.autor === 'system' && /etiqueta[^\\n]*\\b00 ?N\\b/i.test(f2TxtMsg(m))).sort((a, b) => (Date.parse(b.createdAt) || 0) - (Date.parse(a.createdAt) || 0))[0]; return L ? (/adicionou/i.test(f2TxtMsg(L)) ? 1 : -1) : 0; }\nasync function nova1417(env, fone, conv, ms, f, ag) { try { if (String((env && env.B1417) || '1') === '0') return ''; const cv = id1266(conv) ? String(conv) : '', ids = (await fech1365(env, fone, new Set(cv ? [cv] : []))).filter(id => !cv || t1266(id) > t1266(cv)); for (const id of ids) { const m2 = await f2ConvZapPag(env, id, ag - 3 * 864e5); if (!m2) continue; const t = tag1417(m2); if (t > 0) return '00n'; if (t < 0) return ''; if (f === 'link') continue; const tU = Math.max(0, ...m2.filter(m => m && m.autor === 'usuario').map(m => Date.parse(m.createdAt) || 0)); if (desf971(env, m2, tU) || m2.some(m => m && m.autor === 'comentario' && (Date.parse(m.createdAt) || 0) > tU && ass1365(env, f2TxtMsg(m)) && para1365(env, f2TxtMsg(m), false))) return 'desf'; } return tag1417(ms) > 0 ? '00n' : ''; } catch (e) { return ''; } }\nfunction semm1325(env, ms) {"
+ ],
+ [
+  "/* B979 */ if (!bm && F.f === 'sim') { const n1414",
+  "/* B979 */ if (!bm && ['sim', 'outra', 'link'].includes(F.f)) { const n1417 = await nova1417(env, fone, P9.conv, ms, F.f, ag); if (n1417) { F.f = 'encerrada'; try { await cntMais(env, 'b1417_' + n1417); } catch (e) {} await log(env, 'zel', fone.slice(-4) + ' FOLLOW-UP DA MANHÃ: não sai, ' + (n1417 === '00n' ? 'a conversa mostra a etiqueta 00 N (não mandar mensagem)' : 'o agente já deu o desfecho numa conversa mais nova') + ' (B1417)'); } }   /* B1417 */ if (!bm && F.f === 'sim') { const n1414"
+ ],
+ [
+  "async function trocaViva931(env, fone) {",
+  "/* B1418 (engenheiro 31/12, falha 6405, final 7132): com o aumento assinado, o cliente perguntou 'depois desse prazo de até 6h o dinheiro entra na conta?' sobre o empréstimo novo da FACTA (R$ 10.000,00, na anuência) e a nuvem respondeu que o aumento cai entre janeiro e fevereiro. A B931 só conhecia a troca. Agora, com outra proposta assinada e em andamento no New Corban (não aumento, mesmo CPF, até 60 dias), a pergunta que não fala em aumento segue para o agente. New Corban fora = como era. B1418 = 0 desliga; contador b1418_outra */\nasync function outra1418(env, A) { try { if (String((env && env.B1418) || '1') === '0') return false; const c = so2(A && A.cpf).replace(/^0+/, ''); if (c.length < 8) return false; const r = await ncReq2(env, 'GET', '/proposals?search=' + c + '&search_type=cpf&per_page=30'), ag = Date.now(); const x = ((r && r.data) || []).some(y => y && !ncEhAum(y) && String((y.bank_reference || {}).proposal_number || '') !== String(A.proposta || '-') && so2((y.customer || {}).cpf).replace(/^0+/, '') === c && (y.stage === 'in_progress' || (y.stage === 'awaiting_formalization' && !!(y.dates || {}).formalization_date)) && !(y.dates || {}).cancellation_date && !ncMorta838(y) && ag - (Date.parse(String((y.dates || {}).created_at || '').replace(' ', 'T') + '-03:00') || 0) < 60 * 86400000); if (x) try { await cntMais(env, 'b1418_outra'); } catch (e) {} return x; } catch (e) { return false; } }\nasync function trocaViva931(env, fone) {"
+ ],
+ [
+  "((await trocaViva931(env, A.fone)) || (await troca1009(env, A.cpf)))) {",
+  "((await trocaViva931(env, A.fone)) || (await troca1009(env, A.cpf)) || (await outra1418(env, A)))) {"
+ ],
+ [
+  "perguntou do dinheiro com TROCA em andamento →",
+  "perguntou do dinheiro com TROCA ou outra proposta em andamento →"
+ ],
+ [
+  "'O cliente tem uma TROCA em andamento e escreveu: \"' + tx.slice(0, 200) + '\". É da troca que ele fala, não do aumento: confira em que pé ela está e responda dela.'",
+  "'O cliente tem uma TROCA em andamento (ou outra proposta assinada, B1418) e escreveu: \"' + tx.slice(0, 200) + '\". É da troca (ou dessa outra) que ele fala, não do aumento: confira em que pé ela está e responda dela.'"
+ ],
+ [
+  "const desf971 = (env, ms, tU) => { try { return b971On(env) && (ms || []).some(",
+  "/* B1417: a nota de hoje traz '(sessão …)' entre AGENTE NUVEM e DESFECHO; a leitura só aceitava 20 letras ali e o desfecho passava batido */ const DESF1417 = /^[^\\n]*AGENTE NUVEM[^\\n—]{0,60}—\\s*DESFECHO\\s*:[^\\n]*(?:sem margem|sem oferta|nenhum banco)[^\\n]*conversa fechada/i;\nconst desf971 = (env, ms, tU) => { try { return b971On(env) && (ms || []).some(m => String((env && env.B1417) || '1') !== '0' && m && !m.isRemoved && m.autor === 'comentario' && (Date.parse(m.createdAt) || 0) > (+tU || 0) && DESF1417.test(f2TxtMsg(m))) || b971On(env) && (ms || []).some("
+ ]
+]
