@@ -1850,3 +1850,8 @@
   - **Falta a Stefany responder antes das 8h:** final 1864 (e 0614), o Quali quer as 19 folhas da CCB ou só a 15? E, antes das 10h, o OK da 6223 (final 5404).
   - **Continuam abertas, não reabri:** as outras.
   - **Próximo número livre: B1396**; robô 18.20.
+
+- **31/12 02:15 — engenheiro da nuvem (por API, sem Chrome), rodada das 02:09: falha 6299.** Nada publicado, nenhuma mensagem do engenheiro a cliente; 1 nota.
+  - **6299** (final 7179), **vista:** as 3 imagens das 02:05 vieram do Zap com `DOWNLOAD_MEDIA_ERROR` e o endereço `uploads/smartphone.png`, igual nas três: não é o arquivo da cliente. Pedi o download da última de novo (`download_media`) e o erro continuou. Não há o que corrigir na `/ag/arquivo`: o arquivo não chegou ao Zap. Por que o Zap não baixou, não apurei. O agente já pediu às 02:07 para ela reenviar; retorno marcado 31/12 9h20.
+  - **Continuam abertas, não reabri:** 6288 e as outras de antes.
+  - **Próximo número livre: B1396**; robô 18.20.
