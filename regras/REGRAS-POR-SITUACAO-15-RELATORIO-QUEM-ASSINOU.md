@@ -85,7 +85,7 @@ Pedido dela: "Tem que ter um formato aí, uma análise correta para trazer para 
 **Toda proposta que ainda não pagou passa por estas leituras, em TODO relatório:**
 1. **Observações do banco**, não o status geral (tabela `lt`, por número de proposta). "Margem consignável excedida" no empréstimo novo = fora. No aumento de salário é normal (a margem nasce com o aumento) e não tira.
 2. **Extrato ou IN100 lido depois da assinatura** (tabela `notaq`) e a marca `mfrust:` no `kv`. Margem livre menor que a parcela = fora. Conferir se é o MESMO benefício e se a proposta já averbou: averbada, a própria parcela ocupa a margem e o extrato mostra zero (não é perda).
-3. **Pedido de cancelamento:** conversas com a etiqueta 00 K (abertas E fechadas, a etiqueta fica na conversa e não no contato) e a lista `pst`. Ler a conversa: quem voltou atrás continua valendo.
+3. **Pedido de cancelamento:** conversas com a etiqueta 00 K (abertas E fechadas, a etiqueta fica na conversa e não no contato) e a lista `pst`. Serve para a aba "Acompanhar"; desde 31/12 10:29 não tira a venda da conta.
 4. **Contrato suspenso** ocupando a margem.
 5. **Troca do C6** em AJUSTAR REFIN ou AJUSTAR TABELA: ver no PASSAGEM-ATUAL se já foi fechada pela taxa.
 6. **Última mensagem do cliente** (`zj.tCli`): serve para a aba "Acompanhar". Sozinha não tira a venda da conta.
@@ -93,7 +93,7 @@ Pedido dela: "Tem que ter um formato aí, uma análise correta para trazer para 
 **⭐ OU CONTA, OU NÃO CONTA (Stefany, 30/12/2026 21:01). Não existe mais "em risco".** Palavras dela: "Se o cliente assinou, tem a margem, tem que continuar." · "Ou tem a margem ou não tem. Não existe esse negócio de margem duvidosa." · "Esse negócio de falou em cancelar, a gente não tira não. Segue lá."
 
 **Conta (paga ou em andamento), mesmo que:**
-- o cliente tenha falado em cancelar sem confirmar;
+- o cliente tenha pedido para cancelar, **mesmo que tenha mantido o pedido** (Stefany 31/12/2026 10:29, à pergunta "ficam fora ou voltam a contar?": "Voltam"). Volta para o dia em que assinou e aparece na aba "Acompanhar" com o motivo "Pediu para cancelar". Só sai se o banco cancelar ou se cair num dos motivos de "Não conta";
 - tenha parado de responder ou falte só o desbloqueio ou a anuência;
 - o banco tenha recusado os dados (é só corrigir e refazer);
 - a troca do C6 peça ajuste e **enquadre**: fazer a conta com o saldo que voltou (taxa de entrada de 1,35% ou mais). O prazo do dia vencido não tira; se o C6 cancelar, digita de novo;
@@ -103,8 +103,7 @@ Pedido dela: "Tem que ter um formato aí, uma análise correta para trazer para 
 - sem margem: o banco recusou por margem, ou o extrato mostra margem livre menor que a parcela. Contrato suspenso que ocupa a margem = sem margem;
 - a troca não enquadra;
 - falta o documento e o cliente não manda;
-- o banco reprovou;
-- o cliente manteve o pedido de cancelamento. *(Falta a Stefany confirmar este item: perguntado em 30/12 21h.)*
+- o banco reprovou ou cancelou. Cancelada que dá para refazer volta para o dia da venda original quando o cliente assinar de novo.
 
 **Margem:** com o benefício bloqueado, vale a margem da consulta de quando foi digitada. Cobriu a parcela = tem margem. Só vira "não tem" com prova: recusa do banco, extrato ou IN100 com o benefício liberado. IN100 zerada por bloqueio não prova nada.
 
