@@ -773,3 +773,4 @@
 - B1436 (engenheiro 31/12): só medição: quando a flash da nuvem não consegue entrar no Multicorban, a falha diz em que passo parou. `B1436 = 0` desliga.
 - B1437 (engenheiro 31/12): "a sua parte no banco está feita. Não precisa abrir o link nem tirar foto de novo" é aviso de que o cliente já terminou, não é desaconselhar (completa a B829). `B1437 = 0` desliga.
 - B1438 (engenheiro 31/12): C6 sem leitura nova da esteira e o New Corban, lido na hora, em ANDAMENTO com ENVIO CIP ou AG SALDO → não chama o agente para escolher documento (completa a B1295 e a B1381). `B1438 = 0` desliga.
+- B1439 (engenheiro 31/12): cliente com etiqueta de LOAS (com ou sem margem) que volta e só o bot respondeu: o chamado manda responder uma vez e encerrar, sem CONSULTAR CPF (B510). `B1439 = 0` desliga.

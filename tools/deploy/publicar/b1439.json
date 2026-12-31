@@ -1,0 +1,10 @@
+[
+ [
+  "async function temCpf1239(env, fone) {",
+  "/* B1439 (engenheiro 31/12, falhas 6507 e 6510, finais 2554 e 6363): cliente com a etiqueta de LOAS, que já teve a resposta final, voltou, e o chamado da B1239 mandava pedir CONSULTAR CPF, contra a B510. Agora o chamado diz que é LOAS e manda responder uma vez e encerrar. Só muda o texto do chamado. Sem etiqueta ou com erro na leitura = como antes. B1439 = 0 desliga; contador b1439_loas */\nconst MOT1439 = 'CLIENTE LOAS (BPC) QUE JÁ TEVE A RESPOSTA FINAL VOLTOU e só o bot respondeu (etiqueta de LOAS, regra B510): a Dinseguro NÃO faz LOAS. NÃO peça CPF, NÃO peça CONSULTAR CPF e NÃO prometa consulta nem retorno. Leia o que ele escreveu, responda UMA vez, com carinho, que no momento não temos crédito para o benefício dele (não diga \"sem margem\" a quem tem a etiqueta LOAS com margem) e encerre.';\nasync function loas1439(env, fone) { try { if (String((env && env.B1439) || '1') === '0') return false; const L = await etqs980(env, fone); if (!L.includes(ZEL_ET.loasI) && !L.includes('6b08ec6b4e1fb1a52dfa6958')) return false; await cntMais(env, 'b1439_loas'); return true; } catch (e) { return false; } }\nasync function temCpf1239(env, fone) {"
+ ],
+ [
+  "await chamaClaude(env, ag, r.fone, '', r.conv, 'CLIENTE QUE JÁ NOS DEU O CPF VOLTOU",
+  "await chamaClaude(env, ag, r.fone, '', r.conv, (await loas1439(env, r.fone)) ? MOT1439 : 'CLIENTE QUE JÁ NOS DEU O CPF VOLTOU"
+ ]
+]
