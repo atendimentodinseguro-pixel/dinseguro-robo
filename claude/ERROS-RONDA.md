@@ -1872,5 +1872,13 @@
   - **6304** (final 7021), **B1399 da outra sessão.** Cliente ainda sem a consulta do CPF certo (final 2873); retorno marcado 31/12 7h15.
   - **Falta na B1399 (testado, NÃO publicado):** (a) o cliente que manda o 2º CPF não recebe confirmação, porque o texto é igual ao primeiro e a trava de texto repetido segura; passar `1` no último parâmetro da `cltManda` naquele caso resolve. (b) No fluxo que veio do INSS (`C.inss`), o CPF novo pode ser de aposentado e agora vai para a consulta do CLT.
   - **Bateria (B1015), 673 arquivos:** falham só os 11 antigos, com a mesma saída antes e depois. Hora fixada em 18h por `NODE_OPTIONS="-r arquivo.cjs"` e `/tmp` separado com `unshare -m`: assim as duas versões rodam ao mesmo tempo sem erro falso, em menos de 3 minutos.
+
+- **31/12 06:36 — engenheiro da nuvem (por API, sem Chrome), rodada das 06:02: falhas 6300, 6301 e 6304.** Nenhuma mensagem nem nota do engenheiro a cliente. Duas publicações, as duas com "ar igual ao enviado: true · configurações iguais: true".
+  - **B1396 PUBLICADA 06:23** (6301, final 3221), 4 trechos com a B1397, tamanho 3869831 → 3871427: a proposta da Happy ficou no New Corban sem número, sem link e sem status; a B560 só reconhecia a velha pelo número, e a consulta da cliente já paga travava. Agora valem as mesmas 72 h, só se não houver outra em andamento. `B1396 = 0` desliga; contador `b1396_semnum`. **Cliente atendida pelo agente** (sem margem, conversa fechada 06:02). **Não mexi:** a digitação (B1245) libera proposta velha pelo número; se faz o mesmo sem número, não conferi.
+  - **B1397, junto** (6300, final 7021): de meia-noite às 6h o texto do CLT diz "Hoje cedo". `B1397 = 0` desliga. `teste_b1396` 20·0 cobre as duas.
+  - **B1399 PUBLICADA 06:34** (6304, final 7021), 1 trecho, tamanho 3872111 → 3872895: outro CPF com a consulta CLT marcada ou em andamento passa a valer. `teste_b1399` 9·0. `B1399 = 0` desliga; contador `b1399_cpf`. **Cliente com o agente:** a consulta das 06:05 foi do CPF antigo e não vale; a do CPF certo (final 2873) é pedida no retorno das 7h15.
+  - **6302 e 6303** (final 2180): são da sessão que publicou a B1398 às 06:28; não marquei.
+  - **Bateria (B1015):** falham só os 11 antigos e o `pronto_b914_teste` (texto que muda sozinho), iguais antes e depois. **Para rodar em 2 min em vez de mais de 10:** cada teste em `unshare -m` com `/tmp` próprio (tmpfs), 40 ao mesmo tempo, e relógio 5 h adiante por `NODE_OPTIONS=-r`; assim some o erro falso do `/tmp` dividido e o dos testes que só falham de noite.
+  - **Falta ver com cliente de verdade:** as três.
   - **Continuam abertas, não reabri:** 6288 e as outras de antes.
   - **Próximo número livre: B1400**; robô 18.20.
