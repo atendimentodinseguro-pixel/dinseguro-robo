@@ -2145,3 +2145,15 @@
   - **Próximo número livre: B1437**; robô 18.21.
 
 - **31/12 — RESERVA do engenheiro da nuvem (rodada das 16:20): B1437** (falha 6509, final 1839: alarme falso da B829; mexo só na `b829Fp`), **B1438** (falha 6512, final 4208: chamado de escolher documento com a portabilidade já na CIP; mexo só na `concl1295`) e **B1439** (falhas 6507 e 6510, finais 2554 e 6363: chamado manda CONSULTAR CPF para cliente com etiqueta de LOAS; mexo só no motivo da B1239). **Próximo número livre: B1440**; robô 18.21.
+
+- **31/12 16:33 — engenheiro da nuvem (por API, sem Chrome), rodada das 16:20: falhas 6501, 6507, 6509, 6510, 6512 e 6513 vistas; 6511 aberta.** Nenhuma mensagem do engenheiro a cliente; 2 notas (finais 8246 e 0190) e 1 retorno (final 8246).
+  - **PUBLICADAS, uma por vez, as três com "ar igual ao enviado: true · configurações iguais: true":** B1437 (Action 53025416244, 3917970 → 3918789) · B1438 (53025467302, → 3920255) · B1439 (53025518962, → 3921407). **Ainda não vistas com cliente de verdade.**
+  - **B1437** (6509, final 1839): alarme falso, o agente contou que a selfie chegou e a parte dela estava feita. `teste_b1437` 11·0 (o de antes erra 2).
+  - **B1438** (6512, final 4208): 3º chamado para escolher documento de portabilidade em AG SALDO. A B1381 cobria leitura do C6 de até 6 h e não segurou desta vez; não vi o registro que diz por quê. Agora, sem leitura nova, basta o New Corban em ENVIO CIP ou AG SALDO. Contador `b1438_cip`; `teste_b1438` 18·0 (o de antes erra 5).
+  - **B1439** (6507 e 6510, finais 2554 e 6363): etiqueta de LOAS e o chamado mandava CONSULTAR CPF. Só mudou o texto do chamado; que ele veio da B1239 é conclusão do código. Os dois já tinham sido respondidos e fechados pelo agente. Contador `b1439_loas`; `teste_b1439` 8·0 (o de antes erra 5). **Não feito:** a nuvem responder e fechar sozinha.
+  - **6513** (final 8246): a página da FACTA dizia "tentar mais tarde" porque a cliente JÁ tinha assinado, às 16:13; o New Corban só atualizou às 16:24. Nota, e o retorno das 18h (abrir o link de novo) virou 16:45 (dar a notícia).
+  - **6501** (final 0190): o facta.ly funciona hoje, assinaturas às 16:13 e 16:18. Nota na conversa.
+  - **ABERTA 6511** (final 1864): perguntado à Stefany se o atendimento deve perguntar se a pessoa lê e assina antes do link, quando houver sinal disso. Regra nova, não fiz.
+  - **Seguem abertas, só com o computador do atendimento** (New Corban lido às 16:22): cancelar a C6 980789145 (final 7368, segue sem assinatura) · a 980787926 (final 2239) segue em ANDAMENTO, sem saber se falta o Aprova. As outras, ver a rodada das 15:50.
+  - **Bateria (B1015), 702 arquivos antes e 705 depois, um lado de cada vez:** falham os 11 antigos e o `pronto_b914_teste`, que só muda a hora; no `teste_b1162` só a ordem de uma linha.
+  - **Próximo número livre: B1440**; robô 18.21.
