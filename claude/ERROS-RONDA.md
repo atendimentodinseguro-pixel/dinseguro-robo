@@ -1893,3 +1893,5 @@
   - **Para publicar:** juntar a `main` por merge esconde o arquivo novo de `tools/deploy/publicar/` (a publicação compara só com o 1º pai). Refazer como commit simples em cima da `main`.
   - **Falta ver com cliente de verdade:** B1400. **Continuam abertas, não reabri:** 6017, 6288 e as outras de antes.
   - **Próximo número livre: B1401**; robô 18.20.
+
+- **31/12 — RESERVA do engenheiro da nuvem (rodada das 08:09): B1401** (falha 6309, final 6937: o toque do link chamou o agente com a nota "não mandar o link do aumento <nº> (cancelada)" e o retorno já marcado; mexo só no trecho `!temLk` da `zelUm`). **Próximo número livre: B1402**; robô 18.20.
