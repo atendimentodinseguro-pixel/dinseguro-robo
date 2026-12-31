@@ -1939,3 +1939,18 @@
   - **6319** (final 4000), **ABERTA:** New Corban segue com R$ 467,34 na FACTA 125743347, sem assinatura; o cliente ouviu "cerca de R$ 415".
   - **6331** (final 8169: 3 toques do desbloqueio em 25 min, de três partes da nuvem) e **6333** (final 0830: oferta do Bari refeita com a nota de não digitar), **ABERTAS:** li as conversas, os agentes já cuidaram; a causa não foi corrigida.
   - **Trocas do C6 das 09:03 a 09:05:** às 09:21, no New Corban, 980787936, 980787939 e 980787944 já tinham link; 980787926, 980787931 e 980787946 ainda não.
+
+- **31/12 09:25 — engenheiro da nuvem (por API, sem Chrome), rodada das 09:10: falhas 6328 a 6348.** Nenhuma mensagem do engenheiro a cliente, nenhuma nota.
+  - **B1406 a B1410 PUBLICADAS JUNTAS 09:20** (11 trechos, tamanho 3880335 → 3883519, "ar igual ao enviado: true · configurações iguais: true"; em cima da B1370). `teste_b1406` 42·0 cobre as cinco. Cada uma tem a sua chave (`B14xx = 0`). **Falta ver com cliente de verdade:** as cinco.
+  - **B1406** (6340, final 2523, vista): "Boa noite" virava "às 19h", porque a leitura achava "a noite" dentro da palavra. O lembrete das 19h dela segue marcado; o agente já retomou às 09:07.
+  - **B1407** (6341 e 6342, final 8060, vistas): a renovação do C6 digitada no mesmo minuto parava a nova tentativa do aumento. O agente digitou pelo conector (FACTA 125745595) e mandou o link às 09:10.
+  - **B1408** (6330, final 4326, vista): completa a B1313. O texto que ensina a pedir a liberação ao banco antigo tem o valor e "liberar o meu contrato", e era lido como oferta nova. É conclusão do código e da conversa; não li o registro.
+  - **B1409** (6328, final 2775, vista): toque da simulação depois do "nenhum banco conseguiu melhorar". O cliente reclamou, o agente pediu desculpa e pôs a 00 N. Também é conclusão do código.
+  - **B1410** (6335, final 1028, vista): a CESTA chamou como "já assinou" porque a troca fica em ANDAMENTO antes da selfie. Só deixa de contar quando outra proposta do MESMO link está em PENDENTE FORMALIZACAO. A 1ª versão, mais larga, quebrava o `teste_b797` e não foi publicada.
+  - **Vistas sem conserto:** 6336 a 6338 (final 5724: flash não lida duas vezes; seguiu pela regra FLASH_FALHA e o link saiu; o cliente escreveu "Não quero mais" às 09:09 e o agente tem retorno às 09:30) · 6332 (final 6434, encerrado) · 6343 (final 8414: o card já está em "Link enviado" desde 09:12; por que tinha ido para "Assinou", não examinei) · 6347 (final 1531, a trava funcionou).
+  - **ABERTA, cliente esperando: 6346** (final 1911, com 6261, 6268, 6270 e 6288): falta a data de nascimento para simular na FACTA. O robô está parado e o pedido ficou na fila. Avisada a Stefany. Retorno prometido até as 11h.
+  - **ABERTAS, só na tela do banco:** 6339 (final 1929) · 6344 (final 5422) · 6345 (final 1923) · 6334 (final 1473: o New Corban troca sozinho o tipo da conta na volta da FACTA, como na 4657 e na 6281; banco, agência e conta estão certos; se a FACTA paga assim, só vendo nela).
+  - **ABERTAS, com causa a examinar:** 6331 (final 8169: três toques do desbloqueio em 25 min, por três caminhos) · 6333 (final 0830: a oferta de troca não olha a nota "não digitar a troca do Bari"; a digitação está segura pela nota) · 6329 (final 4235: várias sessões na mesma conversa) · 6348 (final 7595: "já estou vendo" sai antes da recusa por proposta aberta).
+  - **Continuam abertas, não reabri:** as outras de antes.
+  - **Bateria (B1015), 682 arquivos, os dois lados ao mesmo tempo:** falham os 11 antigos e o `pronto_b914_teste` (código sorteado); no `b1162` só trocou a ordem de uma linha.
+  - **Próximo número livre: B1411**; robô 18.20.
