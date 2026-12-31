@@ -1835,3 +1835,9 @@
 - **30/12 21:25 — engenheiro da nuvem (por API, sem Chrome), sessão das 21:22, ao mesmo tempo que a das 21:10: falhas 6293 e 6295 a 6297, já tratadas por ela.** NADA publicado, nenhuma mensagem nem nota a cliente. Só completo o que ela não abriu:
   - **6297** (final 3757), **cliente atendido:** abri a conversa. O sem margem saiu às 21:14. Às 21:15 o agente pediu CONSULTAR CPF de novo, e essa 2ª consulta é que bateu no 429. O agente conferiu no New Corban às 21:16 (nenhuma proposta) e fechou. **Causa não corrigida:** a `nc1340` tenta 3 vezes em cerca de 4,5 s e não olha o `retry-after`, como a B967 já faz na digitação.
   - **6293** (final 8414), **outra causa possível, também sem registro:** a trava da B1007 e da B1395 vence 6 min depois da entrega (`tc`). A sessão …abh9s tinha nota na conversa às 20:46 e às 20:48 e ainda atendia às 20:52. Se recebeu a cliente antes das 20:46, a trava já tinha vencido e a B1395 não evita a repetição. Se repetir, conferir no `log` a hora da entrega.
+
+- **31/12 00:15 — engenheiro da nuvem (por API, sem Chrome), rodada das 00:04: falha 6298.** Nada publicado, nenhuma mensagem nem nota a cliente.
+  - **6298** (final 4879), **cliente atendido, causa NÃO corrigida:** é o bot do Zap falando por cima da nuvem (achado de 17/12, reaberto em 28/12 13:36). A nuvem ofereceu e digitou o aumento com a conversa ainda parada no menu do extrato; o "Sim" das 22:41 e o 🆗 das 00:02 receberam "Escolha uma opção válida!" + pedido de extrato. A pré-proposta FACTA 125744402 já estava assinada. O agente assumiu às 00:02, avisou que pode desconsiderar e o cliente respondeu "Ok".
+  - **Falta a Stefany escolher** uma das quatro saídas do registro de 28/12 13:36 (PASSAGEM-ATUAL). A 6141 (final 8074) tem o mesmo sintoma.
+  - **Continuam abertas, não reabri:** 6288 e as outras de antes.
+  - **Próximo número livre: B1396**; robô 18.20.
