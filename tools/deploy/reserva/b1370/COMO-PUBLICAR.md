@@ -1,5 +1,5 @@
 # B1370 — a nota da consulta IN100 não segura mais a régua da portabilidade
-**Estado: RESERVA. Só publica com o OK da Stefany.** Chat principal (conta 2), 30/12/2026.
+**Estado: PUBLICADA em 31/12/2026 09:15 (OK da Stefany 08:59), commit `72f785af`.** Chat principal (conta 2), 30/12/2026.
 
 - **Erro:** fora do C6, a `anu1217` lê o retorno mais novo do banco para saber se a anuência foi feita. A nota "IN100 (…): situação do benefício Bloqueado pelo beneficiário → Desbloqueado" casava com "benefício bloqueado" e virava "falta a anuência", por cima do "Anuência confirmada pelo beneficiário". Caso real: final 6304, régua parada desde 29/12 12:07.
 - **Conserto:** a linha que começa com "IN100" é pulada; decide o retorno do banco. Só a `anu1217` muda (1 trecho).
