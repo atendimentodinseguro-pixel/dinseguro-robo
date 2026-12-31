@@ -1,0 +1,6 @@
+[
+ [
+  "const doc845Segura = (env, it) => b845On(env) &&",
+  "/* B1440 (engenheiro 31/12, falhas 6519, 6525 a 6527 e 6529): 'o campo Pesquisar do Quali não apareceu' também é falha de TELA: a 1ª espera a nova tentativa antes de avisar a Stefany, como na B845. B1440 = 0 desliga */\nconst tela1440 = (env, it) => it && String(env.B1440 || '1') !== '0' && /o campo Pesquisar do Quali n[ãa]o apareceu/i.test(String(it.rbD || '')) ? Object.assign({}, it, { rbD: 'a tela aberta não é a do contrato' }) : it;\nconst doc845Segura = (env, it0, it = tela1440(env, it0)) => b845On(env) &&"
+ ]
+]
