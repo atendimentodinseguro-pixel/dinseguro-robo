@@ -2208,3 +2208,9 @@
   - **ABERTA 6586** (final 3759): o extrato de 31/12 18:13 mostra R$ 36,39 presos além dos 4 contratos ativos. A QUA0003601063 (parcela R$ 36,38, digitada em 21/12, assinada em 30/12) está com "Margem consignável excedida". Ser a reserva dela mesma é **hipótese**: só a tela do Qualibank confirma. O agente confere em 04/01 às 10h.
   - **Bateria (B1015), 708 arquivos antes e 709 depois:** falham só os 11 antigos, com a mesma saída. A 1ª forma quebrou o `teste_eng2312`; refeita antes de publicar.
   - As abertas de antes continuam, não reabri. **Próximo número livre: B1449**; robô 18.23.
+
+- **31/12 19:25 — engenheiro da nuvem (por API, sem Chrome), rodada das 19:17: falha 6589 vista.** Nenhum código mudado, nada publicado, nenhuma mensagem do engenheiro a cliente; 1 nota (final 7595).
+  - **6589** (final 7595): a cliente em reclamação séria perguntou às 19:15 "Por que vocês apagam a conversa?" e às 19:17 disse que no celular dela só aparecem as mensagens dela. Procurei no `worker.js` e no `dinseguro-core.js`: nenhum comando de apagar mensagem no Zap (nenhum "DELETE" em chamada). Nas partes lidas das conversas dela, as nossas estão lá e constam como lidas; a fala das 19:17 responde à nossa das 19:16, então essa chegou. **Causa do sumiço no celular: desconhecida.** Não li todas as páginas antigas nem tenho como ver se alguém apagou pela tela do Zap.
+  - O agente pediu o mesmo de novo às 19:20 (atendimento 4). Se virar falha nova, é esta mesma causa: a resposta está na nota das 19:25.
+  - **Com a Stefany:** resposta por escrito de uma pessoa, com nome, na conversa 6b36b4ee5ed892b8a2b2aa9e. Retorno do agente em 02/01 às 10h.
+  - As abertas de antes continuam, não reabri. **Próximo número livre: B1449**; robô 18.23.
