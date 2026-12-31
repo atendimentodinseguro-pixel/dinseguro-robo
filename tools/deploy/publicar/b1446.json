@@ -1,0 +1,14 @@
+[
+ [
+  "async function parab1264(env, A) { try {",
+  "/* B1446 (engenheiro 31/12, falha 6583, final 6133): o cliente assinou e, sem a assinatura aparecer ainda no New Corban, recusou o aumento; o agente encerrou por recusa e, 4 min depois, a nuvem mandou \"Tudo certo! Sua pré-proposta do aumento está registrada\". Agora a nota do agente com PEDIDO À NUVEM: ENCERRAR por recusa do aumento, escrita depois do link, também segura essa mensagem, e o agente é chamado para falar com o cliente. Leitura falhou = como antes. B1446 = 0 desliga; contador b1446_recusa */\nfunction recusa1446(tx) { if (/^\\s*☁/.test(String(tx || ''))) return false; return String(tx || '').split('\\n').some(l => { const m = /^\\s*PEDIDO À NUVEM\\s*:\\s*ENCERRAR\\b(.*)$/i.exec(l); return !!(m && /\\baumento\\b/i.test(m[1]) && /\\b(?:recusou|n[ãa]o (?:quer|quis|aceitou)|desistiu)\\b/i.test(m[1]) && !/\\bbanco\\s+(?:\\S+\\s+)?recusou/i.test(m[1])); }); }\nasync function parab1264(env, A) { try {"
+ ],
+ [
+  "ag - T(m) < 5 * 864e5 && notaParab1264(f2TxtMsg(m), A.proposta) && (!best || T(m) > best)) best = T(m); return best;",
+  "ag - T(m) < 5 * 864e5) { const r46 = String((env && env.B1446) || '1') !== '0' && +A.tLink > 0 && T(m) > +A.tLink && recusa1446(f2TxtMsg(m)); if (r46) A.rec1446 = 1; if ((r46 || notaParab1264(f2TxtMsg(m), A.proposta)) && (!best || T(m) > best)) best = T(m); } return best;"
+ ],
+ [
+  "(B1264); quem fala deste aumento é o agente.' : 'A nuvem responde sozinha quem perguntar quando cai (previsão jan/fev).'));",
+  "(B1264); quem fala deste aumento é o agente.' : 'A nuvem responde sozinha quem perguntar quando cai (previsão jan/fev).')); if (n64 && A.rec1446) { try { await cntMais(env, 'b1446_recusa'); } catch (e) {} await aumAgente(env, A, 'O New Corban mostra este aumento ASSINADO, mas a nota das ' + hm2(n64) + ' diz que o cliente RECUSOU. A nuvem NÃO mandou o \"Tudo certo\" (B1446). Leia a conversa e a hora da assinatura: se ele continua sem querer, explique com a verdade que a assinatura entrou e como fica (regra B102), sem insistir na venda e sem cancelar; se já foi explicado, não escreva de novo. Das 21h às 8h não escreva ao cliente.'); }"
+ ]
+]

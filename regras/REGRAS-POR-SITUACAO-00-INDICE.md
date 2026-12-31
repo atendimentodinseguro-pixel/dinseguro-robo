@@ -780,3 +780,4 @@
 - B1443 (engenheiro 31/12): "esta troca já está gravada (nº …)" diz o número da troca do contrato pedido, não o de outro contrato (completa a B958). `B1443 = 0` desliga.
 - B1444 (engenheiro 31/12): a cópia automática do documento (B849) não vai para a proposta antiga do Quali, sem assinatura, quando há outra igual (produto, benefício e parcela), mais nova, assinada e viva. Pedido do agente com o número segue como sempre. `B1444 = 0` desliga.
 - B1445 (engenheiro 31/12): quem volta sem proposta gravada ouve "Já estou olhando aqui pra você", e não "a sua proposta". `B1445 = 0` desliga.
+- B1446 (engenheiro 31/12): nota do agente com PEDIDO À NUVEM: ENCERRAR por recusa do aumento, escrita depois do link, segura o "Tudo certo" da assinatura que aparece depois; o agente é chamado para explicar ao cliente (completa a B1264). `B1446 = 0` desliga.
