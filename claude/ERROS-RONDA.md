@@ -2017,3 +2017,5 @@
   - **Próximo número livre: B1419**; robô 18.21.
 
 - **31/12 — RESERVA do engenheiro da nuvem (rodada das 11:43): B1419** (falhas 6433 e 6434, final 7743: "não precisa abrir o link de novo" a quem já concluiu; mexo só na `b829Fp`) **e B1420** (falha 6435, final 5545: cobrança do desbloqueio contra a nota; mexo só na leitura da nota do radar). **Próximo número livre: B1421**; robô 18.21.
+
+- **31/12 — RESERVA do engenheiro da nuvem (rodada das 11:43): B1421** (falha 6437, final 7595: aviso do Não Me Perturbe e fechamento contra a nota "sem mensagem automática / NÃO fechar"; mexo só no envio desse aviso). **Próximo número livre: B1422**; robô 18.21.
