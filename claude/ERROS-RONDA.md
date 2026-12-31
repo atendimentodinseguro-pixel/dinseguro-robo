@@ -2193,3 +2193,9 @@
   - **PERGUNTADO À STEFANY:** a oferta e o link do aumento não dizem quando o dinheiro cai, por decisão dela (14/12 23:22, B547). O cliente assinou achando que caía hoje. Não mudei.
   - **Bateria (B1015), 709 arquivos, um lado de cada vez:** falham os 11 antigos e o `pronto_b914_teste` (muda a hora e um código sorteado); no `teste_b1162` só a ordem de uma linha.
   - As abertas de antes continuam, não reabri. **Próximo número livre: B1447**; robô 18.23.
+
+- **31/12 18:15 — engenheiro da nuvem (por API, sem Chrome), rodada de reserva das 18:10: falhas 6584 e 6585, vistas.** Nenhum código mudado, nada publicado, nenhuma mensagem do engenheiro a cliente; 1 nota e 1 retorno (final 7595).
+  - **6585** (final 8206): a IN100 no Quali voltou "temporariamente bloqueada por uma janela configurada" (QIT000006). O bloqueio é do Qualibank, não do robô. O agente já pediu à cliente a foto da tela do desbloqueio e segue por ela.
+  - **6584** (final 7595), vista por repetição (6431, 6440 e 6452 seguem abertas): a conferência do Daycoval, pedida 4 vezes, não respondeu. A B1185 só responde na hora com a lista do portal lida há menos de 3 h; sem isso o pedido espera alguém na tela. **Suposição, não confirmada:** a aba do Daycoval fechada ou deslogada. O pedido das 17:04 é de antes da B1442 (17:32), que passa a avisar o agente.
+  - **Achado no final 7595:** a cliente escreveu às 17:02 em outra conversa (atendimento 4, na espera) e ninguém respondeu; os agentes das 17:06, 17:20 e 18:03 não viram. O retorno de 02/01 às 10:00 virou hoje às 18:25, com a ordem de remarcar o de 02/01. **PRÓXIMA RODADA: conferir se ela foi respondida e se o retorno de 02/01 voltou.** A causa de a conversa nova não chamar o agente não foi apurada.
+  - As abertas de antes continuam, não reabri. **Próximo número livre: B1447**; robô 18.23.
