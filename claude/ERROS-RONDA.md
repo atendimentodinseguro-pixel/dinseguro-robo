@@ -2066,3 +2066,14 @@
   - **Próximo número livre: B1423**; robô 18.21.
 
 - **31/12 — RESERVA do engenheiro da nuvem (rodada das 13:16): B1426** (falha 6467, final 6482: "decidir a regra" voltava ao agente; mexo só na `ela1161`), **B1427** (falha 6465, final 0771: arquivo do cliente virou ordem de averbar contra a nota; mexo só na `foto1337`) e **B1428** (falha 6464, final 2977: condição do "Próximo:" virou tarefa; mexo só na `stef936`). **Próximo número livre: B1429**; robô 18.21.
+
+- **31/12 13:23 — engenheiro da nuvem (por API, sem Chrome), rodada das 13:16: falhas 6464 a 6470.** Nenhuma mensagem nem nota do engenheiro a cliente.
+  - **B1426, B1427 e B1428 PUBLICADAS JUNTAS 13:23** (Action 52998821567: "publicado: 5 trecho(s) · tamanho 3909969 → 3912643 · ar igual ao enviado: true · configurações iguais: true"). **Ainda não vistas com cliente de verdade.** Teste único `teste_b1426` (4·0, 11·0 e 5·0; o código de antes erra 2, 3 e 2).
+  - **B1426** (6467, final 6482, vista): "STEFANY: PENDENTE — decidir a regra…" voltava ao agente; agora fica na lista dela. Só vale para nota que começa pedindo a regra. **Falta a regra:** cliente com ação de superendividamento pode trocar contrato? O agente já perguntou a ela pela notificação; as 6 trocas do C6 estão paradas.
+  - **B1427** (6465, final 0771, vista): o PDF da correção do nome virou ordem de averbar, contra a nota "não averbar". Contador `b1427_nota`. **Limite:** se o cliente escrever "consegui", "feito" ou "pronto", a ordem sai como antes. A ordem antiga da C6 980750976 não foi retirada: sai da fila em até 6 h, e o robô só clica se o banco mostrar AVERBE JÁ.
+  - **B1428** (6464, final 2977, vista): "Próximo: … → STEFANY: PENDENTE" virava tarefa. A 6432 (final 6780) NÃO é o mesmo caso: a busca não achou essa forma nas notas; segue aberta.
+  - **Vistas sem conserto:** 6469 (final 9581: C6 980788936 sem documento; o agente já pediu ao cliente, retorno 14h15) · 6468 (final 5282: procurei pelo nome e pelo telefone no New Corban e não há cadastro dele; a data inventada não ficou lá).
+  - **ABERTA, decisão da Stefany:** 6470 (final 8591): "BANCO ORIGINAL" não é falha de preenchimento, é o nome que vem do New Corban (código 212). Já estava na lista de decisões dela desde 24/12: escrever PicPay ao cliente?
+  - **Bateria (B1015), 711 arquivos de cada lado, 3 min com 28 ao mesmo tempo:** falham os 11 antigos e o `pronto_b914_teste` (código sorteado); no `b1162` só a ordem de uma linha. `b876`, `b1272` e `b994` falharam só porque os dois lados dividiam o `/tmp`; repetidos um lado de cada vez, saída igual e 0 errados.
+  - As abertas de antes continuam, não reabri; 6425 e 6391 seguem não examinadas.
+  - **Próximo número livre: B1429**; robô 18.21.
