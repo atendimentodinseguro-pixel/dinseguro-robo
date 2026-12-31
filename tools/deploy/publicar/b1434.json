@@ -1,0 +1,6 @@
+[
+ [
+  "return t.replace(/\\bcliente recusou/gi, 'cliente disse não');",
+  "return (String((env && env.B1434) || '1') !== '0' ? t.replace(/(caso: |, | e )recusou(?= (?:[oa]s? )?(?:aumento|oferta|simula|troca|renova|empr[ée]stimo))/gi, '$1disse não a') : t).replace(/\\bcliente recusou/gi, 'cliente disse não'); /* B1434 (engenheiro 31/12, falhas 6497 e 6499, final 5547): 'recusou o aumento depois do contorno', sem a palavra cliente antes, é o mesmo encerramento certo e virava falha. 'o banco recusou' segue falha. B1434 = 0 desliga */"
+ ]
+]
