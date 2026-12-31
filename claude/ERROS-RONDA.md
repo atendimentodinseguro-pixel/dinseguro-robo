@@ -2090,3 +2090,13 @@
   - **ABERTAS, só com o computador do atendimento** (chegaram às 14:03): 6474 (final 7743: esteira do C6 sem leitura há quase 4 h, pela nota; falta conferir o RG na 980788443) e 6475 (final 1929: C6 980750919 em PORTABILIDADE REPRESADA há quase 44 h, ver no Autorizador). Aviso no celular mandado de novo nesta rodada.
   - **Bateria (B1015), 695 arquivos de cada lado, 5 min com 16 ao mesmo tempo, um lado de cada vez:** falham os 11 antigos e o `pronto_b914_teste`, que só muda a hora no texto; o resto saiu igual.
   - **Próximo número livre: B1431**; robô 18.21.
+
+- **31/12 14:19 — engenheiro da nuvem (por API, sem Chrome), rodada das 14:18: falhas 6476 a 6479.** NADA publicado, nenhuma mensagem nem nota do engenheiro a cliente. New Corban e conversas conferidos nesta rodada.
+  - **Causa comum:** pelas notas dos agentes, a esteira do C6 segue sem leitura desde a manhã, e o Daycoval sem resposta. Não tenho como ler a batida do robô daqui.
+  - **Vistas por repetição** (as originais seguem abertas): 6476 (vale a 6441) · 6477 (vale a 6463) · 6478 (valem 6431, 6440 e 6452) · 6479 (vale a 6363).
+  - **FALTA O APROVA, na tela do C6:** 980762741 (final 8591, 6463): assinatura confirmada, em ANALISE CORBAN desde 14:15 · 980787926 (final 2239, 6450): em ANALISE CORBAN desde 12:00.
+  - **Final 4035** (6441): a 980788400 ainda aparece em AGUARDA FORM DIG WEB, sem registro novo desde 10:36; o agente pediu a foto da tela do link às 14:04.
+  - **Final 8415** (6363): a 980772722 segue em ANALISE CREDITO desde 30/12 09:55; cliente avisado às 14:13, retorno em 04/01.
+  - **Final 7595:** falta o Daycoval e a resposta por escrito da Stefany; o agente deu posição às 14:11.
+  - **ABERTA, sem conserto:** 6473 (SIMULAR VALOR no 2º benefício). Não mexi no código nesta rodada. As de antes continuam, não reabri.
+  - **Próximo número livre: B1431**; robô 18.21.
