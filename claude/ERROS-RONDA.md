@@ -2102,3 +2102,15 @@
   - **Próximo número livre: B1431**; robô 18.21.
 
 - **31/12 — RESERVA do engenheiro da nuvem (rodada das 14:48): B1431** (falha 6481, final 4509: PENDENTE como status do banco segurou o fechamento das 24 h e chamou o agente à toa; mexo só na `zjPasso`). **Próximo número livre: B1432**; robô 18.21.
+
+- **31/12 15:06 — engenheiro da nuvem (por API, sem Chrome), rodada das 14:48: falhas 6480 a 6490.** Nenhuma mensagem nem nota do engenheiro a cliente.
+  - **B1431 PUBLICADA 15:00** (Action 53013033310: "publicado: 2 trecho(s) · tamanho 3914299 → 3915119 · ar igual ao enviado: true · configurações iguais: true") e **B1432 PUBLICADA 15:04** (Action 53013640945: "1 trecho(s) · 3915119 → 3915632 · ar igual ao enviado: true · configurações iguais: true"). **Ainda não vistas com cliente de verdade.**
+  - **B1431** (6481, final 4509, vista): "QUA… PENDENTE, último retorno do banco" na nota foi lido como pendência nossa quando venceram as 24 h (`zjPasso`). Conclusão do código e das notas; não li o registro. `teste_b1431` 12·0 (o código de antes erra 4). O zelador (B912) tem a mesma leitura e NÃO foi mexido: lá só deixa a conversa aberta.
+  - **B1432** (6488, final 8685, vista): TELEFONE CERTO com telefone de 11 números era recusado. `teste_b1432` 13·0 (o de antes erra 5). O agente já tinha refeito o pedido com TEL no meio; não vi resposta da nuvem a esse segundo pedido.
+  - **Vistas sem conserto:** 6482 e 6484 (final 7836: a flash não foi lida e o SEGUNDO BANCO C6 só vale com link da FACTA; o agente digitou no C6 980789167 e mandou o link às 14:47) · 6485 (final 5423: o C6 passou por ANALISE DOCUMENTAL e o campo do link só encheu às 14:41; o agente já tinha mandado às 14:33) · 6487 (final 3446: o agente perguntou à cliente do outro benefício; final 3129 não conferido) · 6489 (final 4035: agente chamado para o documento da C6 980788400).
+  - **Vistas por repetição:** 6483 (vale a 6463) · 6486 (final 1283: robô do C6 parado; RG na 980772200 listado abaixo).
+  - **ABERTAS, só com o computador do atendimento** (New Corban lido entre 14:50 e 15:03): Aprova na ANALISE CORBAN da 980787926 (desde 12:00) e da 980762741 (desde 14:15) · documento na C6 980772200 (final 1283), C6 980789137 (final 8591), QUA0003662129 (6480, final 2010) e QUA0003658519 (6456, final 6877). **Stefany avisada no celular nesta rodada**, com essa lista.
+  - **ABERTA, chegou às 15:04, depois do aviso:** 6490 (final 7368: cancelamento da C6 980789145, conta errada e sem assinatura, pedido pelo agente às 14:46; cliente esperando desde 14:35). O engenheiro não cancela proposta. Só li a falha, não a conversa.
+  - **ABERTA, sem conserto:** 6473 (SIMULAR VALOR no 2º benefício). As de antes continuam, não reabri.
+  - **Bateria (B1015), uma para cada mudança, 16 ao mesmo tempo:** falham os 11 antigos e o `pronto_b914_teste`, que só muda um código sorteado; o resto saiu igual.
+  - **Próximo número livre: B1433**; robô 18.21.
