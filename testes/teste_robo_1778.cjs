@@ -1,7 +1,7 @@
 /* 17.78: lista do Quali com FILTRO ligado → clica em Limpar e pesquisa de novo; roda o trecho real do dinseguro-core.js */
 const fs = require('fs'); const s = fs.readFileSync(__dirname + '/../dinseguro-core.js', 'utf8');
 const i = s.indexOf('        let tr = await ate(linha, 6000);'), f = s.indexOf('        if (/\\bCancelad/i', i); if (i < 0 || f < 0) throw new Error('trecho não achado');
-const roda = new Function('document', 'linha', 'ate', 'esp', 'setNat', 'enter', 'voltar', 'GM_getValue', 'num', 'return (async()=>{' + s.slice(i, f) + '; return { r: "achou", tr }; })()');
+const roda = new Function('document', 'linha', 'ate', 'esp', 'setNat', 'enter', 'voltar', 'GM_getValue', 'num', "const campo1822 = () => document.querySelector('input[name=ajin-search-input]');\n" + 'return (async()=>{' + s.slice(i, f) + '; return { r: "achou", tr }; })()');
 let bad = 0; const T = (n, c, x) => { console.log((c ? 'ok   ' : 'ERRO ') + n, c ? '' : JSON.stringify(x)); if (!c) bad++; };
 // cena: a lista só mostra a proposta depois que o filtro é limpo (botão Limpar)
 const cena = async ({ temBotao, off, achaDepois }) => { const num = 'QUA0001234567', ip = { value: '' }; let filtro = true, cliques = 0, volt = 0;
