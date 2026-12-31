@@ -1954,3 +1954,5 @@
   - **Continuam abertas, não reabri:** as outras de antes.
   - **Bateria (B1015), 682 arquivos, os dois lados ao mesmo tempo:** falham os 11 antigos e o `pronto_b914_teste` (código sorteado); no `b1162` só trocou a ordem de uma linha.
   - **Próximo número livre: B1411**; robô 18.20.
+
+- **31/12 — RESERVA do engenheiro da nuvem (rodada das 09:41): B1411** (falhas 6228, 6261, 6270, 6288 e 6346, finais 0190 e 1911: o agente não tem como ver a data de nascimento que a nuvem já tem; pedido novo `NASCIMENTO`; mexo só na `agFaz`, antes do `ENCERRAR`). **Próximo número livre: B1412**; robô 18.20.
