@@ -22,6 +22,12 @@ Leia este arquivo inteiro antes de agir. Sem nome, telefone, CPF nem número de 
 
 
 
+## 31/12 08:56 — chat da auditoria (conta 2): ROBÔ 18.19 PUBLICADO, com o "sim" da Stefany das 08:56
+
+- Conserta a esteira do C6 congelada (vista em 30/12, 18:57 a 19:53): detalhe na regra [Robô 18.19] do arquivo 10 e no comentário da VERSAO. Desligar: `v1819_off = 1`.
+- Computador ligado às 08:48; as oito abas foram abertas por este chat (08:50 a 08:53), no Chrome do atendimento. Daycoval não respondeu em 3 tentativas.
+- **Ainda não visto com a tela congelada de verdade.**
+
 ## 30/12 20:25 — chat de relatórios (conta 2): B1365 NO AR, com o OK da Stefany das 20:14
 
 - **30/12 20:25 — chat de relatórios (conta 2): B1365 NO AR** (OK da Stefany às 20:14, "Sim"). "Não mandar" escrito na nota segura a cobrança diária mesmo com a conversa fechada e quando quem escreveu foi um chat. 4 trechos, "ar igual ao enviado: true", configurações iguais. `teste_b1365` 33·0; bateria de 668 arquivos com as mesmas 14 falhas antes e depois. `B1365 = 0` desliga. **Ainda não visto com cliente de verdade:** conferir os contadores `b1365_chat` e `b1365_fechada` depois da cobrança de 31/12. Regra na situação 09.
