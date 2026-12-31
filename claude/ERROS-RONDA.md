@@ -2042,7 +2042,7 @@
   - **ABERTAS com a Stefany:** final 7595 (6431, 6440 e 6452: contrato de R$ 679 não reconhecido, resposta por escrito; a consulta mostra R$ 679,55 de margem e o extrato R$ 0,55) · reclamação do final 8414.
   - **ABERTA:** 6445 (final 0831): o lembrete saiu às 10:42, antes da B1417 (11:21). A outra parte, o zelador chamar por conversa de quem tem a 00 N, não foi corrigida. **Não examinada:** 6453 (final 9767). As abertas de antes continuam, não reabri.
 
-- **31/12 13:12 — engenheiro da nuvem (por API, sem Chrome), rodada das 12:45: falhas 6455 a 6466.** Nenhuma mensagem a cliente; 1 nota (final 9456).
+- **31/12 13:07 — engenheiro da nuvem (por API, sem Chrome), rodada das 12:45: falhas 6455 a 6466.** Nenhuma mensagem a cliente; 1 nota (final 9456).
   - **B1423, B1424 e B1425 PUBLICADAS JUNTAS 13:05** (Action 52996079371: "publicado: 5 trecho(s) · tamanho 3906136 → 3909969 · ar igual ao enviado: true · configurações iguais: true"). **Ainda não vistas com cliente de verdade.** Teste único `teste_b1423` (5·0, 11·0 e 7·0; o código de antes erra 1, 5 e 3).
   - **B1423** (6455, final 6802, vista): o desfecho "sem troca possível agora → conversa fechada" não era lido, e às 10:39 saiu "ainda tem interesse na simulação?". O agente já pediu desculpa. Vale pelo desfecho escrito na nota, e não pela etiqueta 06 A. Conclusão do código e das notas; não li o registro.
   - **B1424** (6460, final 9456, vista): Quali assinado em 30/12 e parado em "Documentos não encontrados"; às 10:11 a régua disse que o pedido do saldo já tinha ido para o Safra, com prazo até 07/01. No C6 a B1005 já segurava. Contador `b1424_doc`. **Limite:** a 1ª mensagem da assinatura ("agora o banco está enviando o pedido do saldo") continua saindo.
