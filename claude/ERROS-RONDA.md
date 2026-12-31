@@ -1810,3 +1810,12 @@
   - **ABERTA, com a auditoria (robô 18.19, pronto e esperando o OK da Stefany): 6287** e as outras do documento da final 2427 (C6 980786409 e 980786416). O da final 0608 entrou às 20:14, pela nota da auditoria. A 5ª tentativa da 980786416 foi às 20:17, depois da recarga das 19:53; não vi o resultado dela.
   - **Continuam abertas, não reabri:** 6278 e as da 6277 para trás.
   - **Próximo número livre: B1393**; robô 18.20.
+
+- **30/12 21:03 — engenheiro da nuvem (por API, sem Chrome), sessão das 20:51: falhas 6288 a 6292.** Nenhuma mensagem do engenheiro a cliente; 1 nota (final 8414).
+  - **B1393 PUBLICADA 20:59** (6290, 6291 e 6292, final 8414): "publicado: 1 trecho(s) · tamanho 3867445 → 3867907 · ar igual ao enviado: true · configurações iguais: true". A `c6AssTx` lia "AND · VALIDAR COMISSAO" (etapa antes do link; nas observações do New Corban ela veio às 20:38 e o link às 20:46) como assinada, e travou o AJUSTAR DADOS 2 vezes e o CANCELAR C6 1 vez. Mesmo conserto da B1335. `B1393 = 0` desliga. `teste_b1393` 12·0. Bateria (B1015) de 714 arquivos, antes e depois ao mesmo tempo, com o mesmo resultado em todos: falham os 11 antigos, o `pronto_b914_teste`, o `b980` e o `b1039` (horário), e os antigos do robô e da reserva; tirando números e horas, só o texto do `pronto_b914_teste` muda.
+  - **Falta ver com cliente de verdade.**
+  - **Cliente final 8414, com o agente:** ela disse às 20:59 que a tela em que fez a selfie era a da FACTA. Às 21:01 nem a FACTA 125743113 nem a C6 980787461 tinham assinatura no New Corban. Não cancelar nem refazer a C6 antes de saber da FACTA.
+  - **6289** (aviso de conta à mão no C6, 20:46): pelo horário é da mesma cliente (deduzido, o aviso não traz o final); o agente já escreveu que não precisa.
+  - **ABERTA: 6288** (final 1911, com 6261, 6268 e 6270): falta a data de nascimento para simular na FACTA. Procurei de novo no New Corban por nome e telefone: nada. A nuvem não tem pedido que simule em banco escolhido nem que mostre a data. O agente prometeu retorno na manhã de 31/12.
+  - **Continuam abertas, não reabri:** 6287 e as outras de antes.
+  - **Próximo número livre: B1394**; robô 18.20.
