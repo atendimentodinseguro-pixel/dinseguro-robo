@@ -1,0 +1,42 @@
+[
+ [
+  "const CAM1287 = '*Meu INSS*",
+  "/* B1415 (engenheiro 31/12, falha 6390, final 0339): a cliente tinha mais de uma troca nossa andando; a mensagem da anuência deu a parcela de uma e mandou tocar em 'Não Confirmar' em qualquer outra, e a da vez era a outra, também nossa. Agora, antes de mandar recusar, a nuvem olha as propostas do CPF no New Corban: há outra nossa em andamento que aparece diferente na tela (outro banco ou outra parcela) → o texto pede a foto antes de tocar em qualquer botão. Não conseguiu ler → também pede a foto. Só esta proposta = como era. B1415 = 0 desliga; contador b1415_foto */\nconst FOTO1415 = ' Apareceu outro? *Não toca em nada* e me manda a foto primeiro, porque pode ser nosso também 📲';\nasync function so1415(env, bn, d, port) { const x = so1287(env, bn, d, port); if (!x || String((env && env.B1415) || '1') === '0') return x; const suave = async () => { try { await cntMais(env, 'b1415_foto'); } catch (e) {} return x.replace(/ Apareceu outro\\?[\\s\\S]*$/, FOTO1415); };\n  try { const p = (d || {}).data || d || {}, cpf = String((p.customer || {}).cpf || '').replace(/\\D/g, '').padStart(11, '0'); if (!/[1-9]/.test(cpf)) return suave(); const g = await ncReq2(env, 'GET', '/proposals?search=' + cpf.replace(/^0+/, '') + '&search_type=cpf&per_page=30'); if (!g || !Array.isArray(g.data)) return suave(); const num = q => String(((q || {}).bank_reference || {}).proposal_number || ''), eu = bco1287(bn), pa = parc1287(p);\n    const outra = g.data.some(q => { if (!q || q.stage !== 'in_progress' || String((q.customer || {}).cpf || '').replace(/\\D/g, '').padStart(11, '0') !== cpf || String(q.id) === String(p.id) || (num(p) && num(q) === num(p))) return false; const b = bco1287(((q.proposal || {}).bank || {}).name), v = parc1287(q); return b !== eu || (!port && !(v > 0 && Math.abs(v - pa) < 0.01)); }); return outra ? suave() : x; } catch (e) { return suave(); } }\nconst CAM1287 = '*Meu INSS*"
+ ],
+ [
+  "48(env, d, top.tx), typeof so1287 === 'function' ? so1287(env, ",
+  "48(env, d, top.tx), typeof so1415 === 'function' ? await so1415(env, "
+ ],
+ [
+  " ANU_PORT_TX(nm, 0, typeof so1287 === 'function' ? so1287(env, ",
+  " ANU_PORT_TX(nm, 0, typeof so1415 === 'function' ? await so1415(env, "
+ ],
+ [
+  ": ANU_BM_TX(nm, bn, typeof so1287 === 'function' ? so1287(env, ",
+  ": ANU_BM_TX(nm, bn, typeof so1415 === 'function' ? await so1415(env, "
+ ],
+ [
+  "m, texto: port ? ANU_PORT_TX(nm, nDias, typeof so1287 === 'function' ? so1287(env, bn, d",
+  "m, texto: port ? ANU_PORT_TX(nm, nDias, typeof so1415 === 'function' ? await so1415(env, bn, d"
+ ],
+ [
+  " d, 1) : '') : ANU_WA_TX(nm, bn, nDias, typeof so1287 === 'function' ? so1287(env, bn, d",
+  " d, 1) : '') : ANU_WA_TX(nm, bn, nDias, typeof so1415 === 'function' ? await so1415(env, bn, d"
+ ],
+ [
+  "{ const tx8 = fase === 'desbloqueio' ? DESB_WA_TX(nm, bn, nDias) : port723 ? ANU_PORT_TX(nm, nDias, typeof so1287 === 'function' ? so1287(env, bn, p, 1) : '') : AN",
+  "{ const tx8 = fase === 'desbloqueio' ? DESB_WA_TX(nm, bn, nDias) : port723 ? ANU_PORT_TX(nm, nDias, typeof so1415 === 'function' ? await so1415(env, bn, p, 1) : '') : AN"
+ ],
+ [
+  "wait so1415(env, bn, p, 1) : '') : ANU_WA_TX(nm, bn, nDias, typeof so1287 === 'function' ? so1287(env, bn, p) : '",
+  "wait so1415(env, bn, p, 1) : '') : ANU_WA_TX(nm, bn, nDias, typeof so1415 === 'function' ? await so1415(env, bn, p) : '"
+ ],
+ [
+  "_PORT_TX(nm, nDias, typeof so1287 === 'function' ? so1287(env, ",
+  "_PORT_TX(nm, nDias, typeof so1415 === 'function' ? await so1415(env, "
+ ],
+ [
+  "typeof so1287 === 'function' ? so1287(",
+  "typeof so1415 === 'function' ? await so1415("
+ ]
+]

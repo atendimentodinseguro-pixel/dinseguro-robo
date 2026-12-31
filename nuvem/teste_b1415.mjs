@@ -1,0 +1,23 @@
+// Teste SEM ENVIO da B1415 (engenheiro 31/12, falha 6390). Dados inventados, funções reais. uso: node --no-warnings nuvem/teste_b1415.mjs (W8SRC=outra cópia)
+import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
+const AQUI = path.dirname(fileURLToPath(import.meta.url)), SRC = fs.readFileSync(process.env.W8SRC || path.join(AQUI, 'worker.js'), 'utf8'), arq = '/tmp/worker_b1415_' + process.pid + '.mjs';
+fs.writeFileSync(arq, SRC.replace('export default {', 'const WORKER1415 = {') + '\nexport { so1287, ANU_LINHA, ANU_WA_TX, ANU_PORT_TX, ANU_BM_TX, bco1287 };\nexport const novo = typeof so1415 === "function" ? so1415 : async (...a) => so1287(...a);\n');
+const W = await import(arq); fs.unlinkSync(arq); let ok = 0, er = 0; const T = (n, c, i) => { if (c) ok++; else { er++; console.log('ERRO:', n, JSON.stringify(i)); } };
+const CPF = '00000000191', p = (id, o = {}) => ({ id, stage: o.st || 'in_progress', customer: { cpf: o.cpf || CPF }, proposal: { bank: { name: o.b || 'Banco C6' }, installment_amount: o.v ?? 120.77 }, bank_reference: { proposal_number: String(900000000 + id) } });
+let L = [], http = 200; globalThis.fetch = async u => new Response(JSON.stringify({ data: L, meta: {} }), { status: http, headers: { 'content-type': 'application/json' } }); const st = globalThis.setTimeout; globalThis.setTimeout = (f, ms, ...a) => st(f, 0, ...a);
+const env = { NC_TOKEN: 'n' }, EU = p(1), vai = async (l, o = {}) => { L = l; http = o.http || 200; return W.novo(o.env || env, o.b || 'C6', o.d || { data: EU }, o.port); };
+const REC = /Toca em \*Não Confirmar\* nele/, FOTO = /Não toca em nada.*foto/; let x;
+x = await vai([EU]); T('só esta proposta: como era', REC.test(x) && x === W.so1287(env, 'C6', { data: EU }), x);
+x = await vai([EU, p(2, { v: 109.97 })]); T('outra troca nossa com outra parcela: pede a foto, com o nosso na frente', FOTO.test(x) && !REC.test(x) && /do \*C6\*, parcela de \*R\$ 120,77\*/.test(x), x);
+x = await vai([EU, p(2, { v: 136.19, b: 'FACTA FINANCEIRA' })]); T('outra em outro banco: pede a foto', FOTO.test(x) && !REC.test(x), x);
+x = await vai([EU, p(2)]); T('a outra metade da mesma troca (mesma parcela): como era', REC.test(x), x);
+x = await vai([EU, p(2, { v: 109.97, st: 'canceled' }), p(3, { v: 88, st: 'paid' })]); T('cancelada e paga não contam', REC.test(x), x);
+x = await vai([EU, p(2, { v: 109.97, cpf: '00000000272' })]); T('CPF de outra pessoa não conta', REC.test(x), x);
+x = await vai([EU, p(2, { v: 109.97 })], { port: 1 }); T('na troca só o banco: outra do mesmo banco, como era', REC.test(x) && !/parcela/.test(x), x);
+x = await vai([EU, p(2, { v: 109.97, b: 'Quali Banking' })], { port: 1 }); T('na troca, outra em outro banco: pede a foto', FOTO.test(x), x);
+x = await vai([], { http: 500 }); T('New Corban fora: pede a foto', FOTO.test(x), x);
+x = await vai([EU], { d: { data: { ...EU, customer: {} } } }); T('sem CPF: pede a foto', FOTO.test(x), x);
+x = await vai([EU, p(2, { v: 109.97 })], { env: { ...env, B1415: '0' } }); T('B1415 = 0: o defeito aparece', REC.test(x), x);
+x = await vai([EU, p(2, { v: 109.97 })], { env: { ...env, B1287: '0' } }); T('B1287 = 0: sem a linha', x === '', x);
+x = await vai([EU, p(2, { v: 109.97 })]); T('a linha entra nos três textos', [W.ANU_WA_TX('Maria', 'C6', 0, x), W.ANU_PORT_TX('Maria', 0, x), W.ANU_BM_TX('Maria', 'C6', x)].every(t => FOTO.test(t) && !REC.test(t)));
+console.log('teste_b1415: ' + ok + ' certos · ' + er + ' errados'); process.exit(er ? 1 : 0);
