@@ -1831,3 +1831,7 @@
   - **Falta regra, já perguntado:** 6296 repete a 6161 (final 3552: desbloqueio trava em "Carregando..."). O agente a chamou às 21:02, como combinado; sem resposta até 21:23.
   - **Continuam abertas, não reabri:** 6288 e as outras de antes.
   - **Próximo número livre: B1396**; robô 18.20.
+
+- **30/12 21:25 — engenheiro da nuvem (por API, sem Chrome), sessão das 21:22, ao mesmo tempo que a das 21:10: falhas 6293 e 6295 a 6297, já tratadas por ela.** NADA publicado, nenhuma mensagem nem nota a cliente. Só completo o que ela não abriu:
+  - **6297** (final 3757), **cliente atendido:** abri a conversa. O sem margem saiu às 21:14. Às 21:15 o agente pediu CONSULTAR CPF de novo, e essa 2ª consulta é que bateu no 429. O agente conferiu no New Corban às 21:16 (nenhuma proposta) e fechou. **Causa não corrigida:** a `nc1340` tenta 3 vezes em cerca de 4,5 s e não olha o `retry-after`, como a B967 já faz na digitação.
+  - **6293** (final 8414), **outra causa possível, também sem registro:** a trava da B1007 e da B1395 vence 6 min depois da entrega (`tc`). A sessão …abh9s tinha nota na conversa às 20:46 e às 20:48 e ainda atendia às 20:52. Se recebeu a cliente antes das 20:46, a trava já tinha vencido e a B1395 não evita a repetição. Se repetir, conferir no `log` a hora da entrega.
