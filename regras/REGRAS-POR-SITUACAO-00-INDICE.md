@@ -756,3 +756,4 @@
 - B1419 (engenheiro 31/12): "não precisa abrir o link de novo" a quem já fez a parte dele no link, com o banco ainda por confirmar, não é desaconselhar (B829). `B1419 = 0` desliga.
 - B1420 (engenheiro 31/12): na cobrança diária (B1227), a nota "não tem margem" ou "não há margem" segura igual a "sem margem". "Não tem margem para outro empréstimo" não segura. `B1420 = 0` desliga.
 - B1421 (engenheiro 31/12): o aviso do Não Me Perturbe não sai e a conversa não fecha quando uma nota do agente de até 48 h proíbe mensagem automática ou a do Não Me Perturbe; o agente é chamado. `B1421 = 0` desliga.
+- B1422 (engenheiro 31/12): a mensagem das trocas (B1202) não cobra a anuência nem o desbloqueio da proposta cujo NÚMERO está em "⛔ NUVEM: não cobrar…" numa nota do agente de até 48 h; "já foi paga" na nota conta como paga. `B1422 = 0` desliga.
