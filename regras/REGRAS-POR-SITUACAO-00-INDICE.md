@@ -760,3 +760,6 @@
 - B1423 (engenheiro 31/12): o desfecho do agente "sem troca … conversa fechada" segura o lembrete "ainda tem interesse na simulação?", igual a "sem margem" (B971), enquanto o cliente não escrever de novo. `B1423 = 0` desliga.
 - B1424 (engenheiro 31/12): na troca fora do C6, com o último retorno do banco pedindo documento e sem notícia da anuência, a régua não fala em pedido do saldo, prazo nem Dias (igual à B1005 no C6). Documento aceito → a contagem começa dali. `B1424 = 0` desliga.
 - B1425 (engenheiro 31/12): tarefa da nota que já começa com RESOLVIDO fecha sozinha e não vira falha; com "mas", "falta" ou "ainda", segue aberta. `B1425 = 0` desliga.
+- B1426 (engenheiro 31/12): nota que começa com "STEFANY: PENDENTE — decidir a regra…" fica na lista da Stefany e não volta ao agente (completa a B952). `B1426 = 0` desliga.
+- B1427 (engenheiro 31/12): foto ou arquivo do cliente, sem ele dizer que desbloqueou, não manda averbar quando a nota ⛔ mais nova do agente (até 48 h) diz "não averbar" ou que ele não desbloqueou. Banco já em AVERBE JÁ: a ordem sai. `B1427 = 0` desliga.
+- B1428 (engenheiro 31/12): "Próximo: … → STEFANY: PENDENTE …" é condição e não vira tarefa; quando acontecer, o agente escreve a nota própria (igual à B967). `B1428 = 0` desliga.
