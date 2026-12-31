@@ -746,3 +746,5 @@
 - B1409 (engenheiro 31/12): depois do "nenhum banco conseguiu" ou "a troca não vai dar certo", sem outra oferta, não sai o toque da simulação da manhã. `B1409 = 0` desliga.
 - B1410 (engenheiro 31/12): na CESTA, troca em ANDAMENTO com outra proposta do mesmo link sem assinar não conta como assinada. `B1410 = 0` desliga.
 - B1411 (engenheiro 31/12): `PEDIDO À NUVEM: NASCIMENTO` → a nuvem escreve na nota interna a data de nascimento da ficha, para o agente simular pelo conector sem pedir ao cliente. `B1411 = 0` desliga.
+- B1412 (engenheiro 31/12): o ACOMPANHAMENTO DO DIA não chama o agente quando a mensagem de hoje já saiu pelo WhatsApp Web, quando a nota do agente diz que não cabe porque não há proposta assinada, ou quando está paga e com o pós-venda completo. `B1412 = 0` desliga.
+- B1413 (engenheiro 31/12): com a troca na contagem dos dias e sem oferta mais nova, não sai o toque da simulação da manhã. `B1413 = 0` desliga.
