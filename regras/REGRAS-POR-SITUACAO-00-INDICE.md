@@ -775,3 +775,4 @@
 - B1438 (engenheiro 31/12): C6 sem leitura nova da esteira e o New Corban, lido na hora, em ANDAMENTO com ENVIO CIP ou AG SALDO → não chama o agente para escolher documento (completa a B1295 e a B1381). `B1438 = 0` desliga.
 - B1439 (engenheiro 31/12): cliente com etiqueta de LOAS (com ou sem margem) que volta e só o bot respondeu: o chamado manda responder uma vez e encerrar, sem CONSULTAR CPF (B510). `B1439 = 0` desliga.
 - B1440 (engenheiro 31/12): "o campo Pesquisar do Quali não apareceu" é falha de tela: a 1ª espera a nova tentativa antes de avisar a Stefany (completa a B845). `B1440 = 0` desliga.
+- B1441 (engenheiro 31/12): "o banco não está mais pedindo a selfie nem o RG. Não precisa abrir o link de novo" é boa notícia, não é desaconselhar (completa a B829). `B1441 = 0` desliga.

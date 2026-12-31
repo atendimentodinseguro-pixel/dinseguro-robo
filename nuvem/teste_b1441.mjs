@@ -1,0 +1,8 @@
+// Teste SEM ENVIO da B1441 (engenheiro 31/12, falha 6516): alarme falso da B829. Funções reais, textos inventados. uso: node --no-warnings nuvem/teste_b1441.mjs (W8SRC=outra cópia)
+import fs from 'node:fs'; import os from 'node:os';
+const a = os.tmpdir() + '/w_b1441_' + process.pid + '.mjs'; fs.writeFileSync(a, fs.readFileSync(process.env.W8SRC || new URL('./worker.js', import.meta.url).pathname, 'utf8') + '\nexport { desac829, b829Fp };\n'); const W = await import(a); fs.unlinkSync(a);
+let ok = 0, er = 0; const T = (n, c, i) => { if (c) ok++; else { er++; console.log('ERRO:', n, JSON.stringify(i ?? '')); } }; const d = (tx, e = {}) => W.desac829(W.b829Fp(e, tx, 0), 0);
+const B = 'O banco andou com a sua proposta e não está mais pedindo a selfie nem o RG. ', R = 'Fulana, voltei com boa notícia! 😊 ' + B + 'Não precisa abrir o link de novo nem mandar foto da tela.\n\nAgora ele espera o sistema do INSS.';
+T('caso real não acusa', d(R) === null, d(R)); T('B1441 = 0: o defeito aparece', d(R, { B1441: '0' })?.g === 2); T('sem a foto da tela', d(B + 'Não precisa abrir o link novamente.') === null);
+for (const t of ['Não precisa abrir o link de novo nem mandar foto da tela.', B + 'Não precisa abrir o link.', B + 'Não abra o link.', 'O banco está pedindo a selfie. Não precisa abrir o link de novo.', B + 'Não precisa abrir o link de novo nem assinar.', R + ' Não compensa.', R + ' Pode desconsiderar a proposta.', R + ' Se quiser bloquear, tudo bem.']) T('continua como antes: ' + t.slice(-50), JSON.stringify(d(t)) !== 'null' && d(t)?.g === d(t, { B1441: '0' })?.g, d(t));
+console.log('teste_b1441: ' + ok + ' certos · ' + er + ' errados'); process.exit(er ? 1 : 0);

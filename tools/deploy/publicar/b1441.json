@@ -1,0 +1,6 @@
+[
+ [
+  "function b829Fp(env, tx, nota) { if (String(env.B829_FP || '1') === '0') return tx; let n = b829N(tx); ",
+  "/* B1441 (engenheiro 31/12, falha 6516, final 7743): 'o banco andou com a sua proposta e não está mais pedindo a selfie nem o RG. Não precisa abrir o link de novo nem mandar foto da tela' é boa notícia; a B829 acusou de mandar não abrir o link. Só com o texto dizendo que o banco não pede mais selfie, foto ou documento, e só essa frase com 'de novo'. O resto do texto continua lido. B1441 = 0 desliga */\nconst FEZ1441 = /\\bnao (?:esta|ta) mais pedindo (?:a |o |as |os |sua |seu |nem )?(?:selfies?|fotos?|rg|cnh|documentos?)\\b/, NOVO1441 = /\\bnao precisa (?:abrir|clicar)(?: n?o| nesse| esse| este| neste)? link (?:de novo|novamente|outra vez)(?: nem (?:tirar|mandar|enviar) (?:a |outra )?(?:foto|selfie)(?: da tela)?)?(?=\\s*(?:[.!?,;]|$))/g;\nfunction b829Fp(env, tx, nota) { if (String(env.B829_FP || '1') === '0') return tx; let n = b829N(tx); if (!nota && String(env.B1441 || '1') !== '0' && FEZ1441.test(n)) { const n1441 = n.replace(NOVO1441, ' '); if (n1441 !== n) tx = n = n1441; } "
+ ]
+]
