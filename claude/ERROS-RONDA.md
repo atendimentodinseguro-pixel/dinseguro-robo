@@ -2064,3 +2064,5 @@
   - **ABERTA: 6453** (final 9767): tem a 01 D (fechou negócio), e o agente não achou assinatura (C6 980574437 e 980574438 canceladas em 24/12). Já recebeu a oferta nova às 12:12. Não tirei a etiqueta nem apurei quem a pôs.
   - **ABERTA: 6445** (final 0831): falta o zelador respeitar a 00 N. As outras abertas continuam, não reabri.
   - **Próximo número livre: B1423**; robô 18.21.
+
+- **31/12 — RESERVA do engenheiro da nuvem (rodada das 13:16): B1426** (falha 6467, final 6482: "decidir a regra" voltava ao agente; mexo só na `ela1161`), **B1427** (falha 6465, final 0771: arquivo do cliente virou ordem de averbar contra a nota; mexo só na `foto1337`) e **B1428** (falha 6464, final 2977: condição do "Próximo:" virou tarefa; mexo só na `stef936`). **Próximo número livre: B1429**; robô 18.21.
