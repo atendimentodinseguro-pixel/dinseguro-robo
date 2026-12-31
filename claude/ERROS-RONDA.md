@@ -2000,3 +2000,5 @@
   - **ABERTAS, com o que vi:** 6382 (final 0367) e 6396 (final 0854): o radar do desbloqueio cobrou apesar da nota; no 2º caso a proposta já estava em AGUARDA ANUENCIA · 6387 (final 7743: troca recusada pela parcela de contrato já excluído; o agente refez no C6) · 6384 (final 2128: na conversa que li não há o toque das 09:57).
   - **ABERTAS, não examinadas:** 6375, 6377, 6380, 6383, 6388, 6391, 6395, 6397 e 6398.
   - **Próximo número livre: B1416**; robô 18.21.
+
+- **31/12 — RESERVA do engenheiro da nuvem (rodada das 11:13): B1416** (falhas 6417 e 6396: radar do desbloqueio contra a nota com prazo e retorno combinado; mexo só na `radar978`), **B1417** (falha 6421, final 0831: follow-up da manhã a quem tem a 00 N; mexo só na `fupmRoda`) e **B1418** (falha 6405, final 7132: texto do aumento para quem pergunta de outra proposta; mexo só na resposta 'quando cai' do aumento). **Próximo número livre: B1419**; robô 18.21.
