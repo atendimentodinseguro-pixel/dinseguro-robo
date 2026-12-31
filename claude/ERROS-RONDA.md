@@ -2077,3 +2077,5 @@
   - **Bateria (B1015), 711 arquivos de cada lado, 3 min com 28 ao mesmo tempo:** falham os 11 antigos e o `pronto_b914_teste` (código sorteado); no `b1162` só a ordem de uma linha. `b876`, `b1272` e `b994` falharam só porque os dois lados dividiam o `/tmp`; repetidos um lado de cada vez, saída igual e 0 errados.
   - As abertas de antes continuam, não reabri; 6425 e 6391 seguem não examinadas.
   - **Próximo número livre: B1429**; robô 18.21.
+
+- **31/12 — RESERVA do engenheiro da nuvem (rodada das 13:47): B1429** (falha 6471, final 8456: o fechamento do "sem margem" lia a conversa antiga e fechou a conversa NOVA do cliente, com pergunta; mexo só na `agFechaDesf`) e **B1430** (falha 6425, final 9456: "nem cobrar o desbloqueio" na nota não contava na régua sem fase; mexo só na condição da B1087). **Próximo número livre: B1431**; robô 18.21.
