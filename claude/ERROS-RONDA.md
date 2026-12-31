@@ -1925,6 +1925,5 @@
   - **ABERTA, falta o OK da Stefany:** 6223 (final 5404), retorno prometido 31/12 11h. **Continuam abertas, não reabri:** as outras de antes.
   - **Bateria (B1015), 680 e 681 arquivos:** falham os 11 antigos e o `pronto_b914_teste` (código sorteado); o `refinfacta` tem o erro antigo R17. Mesma saída antes e depois, fora o caminho da pasta. O `fila1` (J08) falhou com a máquina cheia, inclusive no código antigo; fora da bateria passou 3 de 3 nos dois. Com 44 ao mesmo tempo a bateria leva de 1 a 2 min por código.
   - **Próximo número livre: B1406**; robô 18.20.
-- **31/12 — RESERVA do engenheiro da nuvem (rodada das 08:40): B1402** (falha 6310, final 5125: a REP_LINK mandou a renovação do C6 como "Empréstimo novo"; mexo só na `repLink`) **e B1403** (falha 6326, final 8109: "Ok" à pergunta do Dia 2 da régua; mexo só na linha do SIM da `rptRoda`). **Próximo número livre: B1404**; robô 18.20.
 
 - **31/12 08:56 — chat da auditoria (conta 2): ROBÔ 18.19 PUBLICADO** ("sim" da Stefany 08:56). `teste_robo_1819` 21·0. O próximo robô livre segue 18.20 (a 18.18 é do chat principal: refazer em cima da 18.19).
