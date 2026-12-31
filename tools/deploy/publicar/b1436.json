@@ -1,0 +1,6 @@
+[
+ [
+  "et1438(env, 'mc_ck')) || ''); if (!(tk && ck.length > 8)) { if (!(await mcEntra(env))) return null;",
+  "et1438(env, 'mc_ck')) || ''); if (!(tk && ck.length > 8)) { const e1436 = {}; if (!(await mcEntra(env, e1436))) { if (diag && op !== 'dataBase' && String((env && env.B1436) || '1') !== '0') { const l1436 = e1436.login || {}; diag.msg = 'não entrou: ' + (e1436.erro || 'início ' + ((e1436.paginaLogin || {}).http || '?') + ((e1436.paginaLogin || {}).temCsrf ? '' : ' sem csrf') + ', login ' + (l1436.http || '?') + (l1436.pedeCodigo ? ' pede código' : '') + ', tela ' + ((e1436.telaConsulta || {}).http || '?') + ' · ' + String(l1436.txt || '')).slice(0, 200); } return null; } /* B1436 (engenheiro 31/12, falhas 6482, 6495 e 6500): a flash parava antes da consulta, ao entrar no Multicorban, e a linha dizia só 'http undefined'. Agora diz em que passo parou; só medição, nada muda para o cliente. B1436 = 0 desliga */"
+ ]
+]
