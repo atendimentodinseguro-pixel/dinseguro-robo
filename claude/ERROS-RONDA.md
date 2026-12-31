@@ -2002,3 +2002,16 @@
   - **Próximo número livre: B1416**; robô 18.21.
 
 - **31/12 — RESERVA do engenheiro da nuvem (rodada das 11:13): B1416** (falhas 6417 e 6396: radar do desbloqueio contra a nota com prazo e retorno combinado; mexo só na `radar978`), **B1417** (falha 6421, final 0831: follow-up da manhã a quem tem a 00 N; mexo só na `fupmRoda`) e **B1418** (falha 6405, final 7132: texto do aumento para quem pergunta de outra proposta; mexo só na resposta 'quando cai' do aumento). **Próximo número livre: B1419**; robô 18.21.
+
+- **31/12 11:30 — engenheiro da nuvem (por API, sem Chrome), rodada das 11:13: falhas 6405 a 6425.** Nenhuma mensagem nem nota do engenheiro a cliente.
+  - **B1416, B1417 e B1418 PUBLICADAS JUNTAS 11:21** (Action 52980783415: "publicado: 9 trecho(s) · tamanho 3892401 → 3898686 · ar igual ao enviado: true · configurações iguais: true"). Ainda não vistas com cliente de verdade.
+  - **B1416** (6417 e 6396, finais 4498 e 0854, vistas): o radar cobrou o desbloqueio com hora marcada na nota, porque a leitura pulava a ordem com "até sábado" ou "antes de 04/01". Agora segura se a mesma nota tem o RETORNO COMBINADO de hoje em diante (regra B1227). `teste_b1416` 15·0. **Não resolvido:** no 0854 a proposta já estava em AGUARDA ANUENCIA e o radar cobrou desbloqueio; não apurei por quê.
+  - **B1417** (6421, final 0831, vista): lembrete da simulação pelo WhatsApp Web a quem tem a 00 N. Achado certo: a leitura do desfecho (B971) só aceitava 20 letras entre "AGENTE NUVEM" e "DESFECHO", e a nota agora traz "(sessão …)"; o desfecho passava batido. **Não provado:** por que a etiqueta do contato não segurou (não li o registro). O follow-up agora olha também as conversas mais novas. Só o follow-up da manhã mudou. `teste_b1417` 11·0. O agente já pediu desculpa ao cliente.
+  - **B1418** (6405, final 7132, vista): pergunta do dinheiro da FACTA respondida com o texto do aumento. `teste_b1418` 13·0. O agente já corrigiu com o cliente.
+  - **Bateria (B1015), 690 arquivos dos dois lados:** falham os 11 antigos e o `pronto_b914_teste`, que só muda o texto com a hora. 3 min com os dois lados juntos.
+  - **Vistas, resolvidas:** 6403 e 6419 (final 8414: o Quali tentou de novo às 11:04 e devolveu margem excedida; o agente está com a cliente) · 6420 (final 0339: C6 980707169 paga, R$ 737,32, pelo comprovante dela) · 6418 (vale a 6323) · 6422 (final 8364: a 00 N já está no contato e na conversa, e ela segura radar, régua e fila) · 6406 a 6415 (régua terminou no Dia 5, só aviso) · 6138, 6139 e 6148 (aviso de 30/12).
+  - **ABERTA, só no computador:** 6323 (final 4035): Daycoval pedido às 08:29 e não digitado; o robô fez Quali, IN100 e WhatsApp Web no meio da manhã. Olhar a aba do Daycoval.
+  - **ABERTA, causa conhecida e NÃO corrigida:** 6424 (final 5244; as 6416, 6423 e 6141 são iguais e ficaram vistas): o menu do bot do Zap responde "Escolha uma opção válida!" e pede extrato por cima da nuvem.
+  - **ABERTA, falta o OK da Stefany:** 6351 (final 3888, prometido 15h10). Seguem 6389, 6223 e 6278.
+  - **Não examinadas:** 6425 e as abertas de antes (6375, 6377, 6380, 6383, 6388, 6391, 6395, 6397 e 6398). 6382 (final 0367): a nota de 30/12 dizia "hoje", por isso não segurou no dia 31; não mudei.
+  - **Próximo número livre: B1419**; robô 18.21.
