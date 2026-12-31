@@ -1,0 +1,6 @@
+[
+ [
+  "!(['novo', 'cpf', 'fim', 'fgts_of', 'of'].includes(C.st) ||",
+  "!(['novo', 'cpf', 'fim', 'fgts_of', 'of'].includes(C.st) || (C.st === 'noite' && String(env.B1400 || '1') !== '0' && String(env.B1399 || '1') !== '0') /* B1400 (engenheiro 31/12, completa a B1399, falha 6304): CONSULTAR CPF do agente com OUTRO CPF e a consulta CLT esperando o Dataprev caía no INSS. Em 'cons' continua sem mexer (B1121). B1400 = 0 desliga */ ||"
+ ]
+]
