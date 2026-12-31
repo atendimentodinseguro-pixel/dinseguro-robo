@@ -1875,3 +1875,5 @@
   - **Falta ver com cliente de verdade:** as três.
   - **Continuam abertas, não reabri:** 6288 e as outras de antes.
   - **Próximo número livre: B1400**; robô 18.20.
+
+- **31/12 — RESERVA do engenheiro da nuvem (rodada das 06:32): B1400** (completa a B1399, falha 6304: CONSULTAR CPF do AGENTE com outro CPF e a consulta CLT em `noite` caía no INSS; mexo só na lista de estados da `cltAg1121`). **Próximo número livre: B1401**; robô 18.20.
