@@ -2032,3 +2032,5 @@
   - **ABERTA, causa não achada:** 6432 (final 6780: frase de nota antiga virou tarefa duas vezes; o agente já deu RESOLVIDO). **Não examinada:** 6425. **6424** segue como estava. As abertas de antes continuam, não reabri.
   - **Decisões da Stefany com cliente esperando:** final 7595 (resposta por escrito) · final 1864 (até as 16h) · 6351, final 3888 (15h10) · 6223, final 5404.
   - **Próximo número livre: B1422**; robô 18.21.
+
+- **31/12 — RESERVA do engenheiro da nuvem (rodada das 12:10): B1422** (falha 6446, final 0339: a mensagem das trocas cobrou a anuência contra a nota "não cobrar anuência nem desbloqueio da <nº>: já foram pagas"; mexo só na `ops1202` e na `manda1202`). **Próximo número livre: B1423**; robô 18.21.
