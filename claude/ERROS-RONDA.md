@@ -1895,3 +1895,16 @@
   - **Próximo número livre: B1401**; robô 18.20.
 
 - **31/12 — RESERVA do engenheiro da nuvem (rodada das 08:09): B1401** (falha 6309, final 6937: o toque do link chamou o agente com a nota "não mandar o link do aumento <nº> (cancelada)" e o retorno já marcado; mexo só no trecho `!temLk` da `zelUm`). **Próximo número livre: B1402**; robô 18.20.
+
+- **31/12 08:22 — engenheiro da nuvem (por API, sem Chrome), rodada das 08:09: falhas 6305 a 6320.** Nenhuma mensagem nem nota do engenheiro a cliente.
+  - **B1401 PUBLICADA 08:17** (6309, final 6937, vista): "publicado: 1 trecho(s) · tamanho 3873197 → 3874442 · ar igual ao enviado: true · configurações iguais: true". Sem o link na nuvem, ela não sabe o número da proposta, e a B1231 não segurava o toque com a nota "não mandar o link do aumento <nº> (cancelada)". Agora a nota mais nova que a última fala do cliente, com retorno combinado, segura a chamada. `B1401 = 0` desliga; contador `b1401_link`; `teste_b1401` 7·0 (o código de antes erra 1). **Falta ver com cliente de verdade.**
+  - **Bateria (B1015), 676 arquivos, antes e depois ao mesmo tempo, hora fixada em 18h:** falham só os 11 antigos e o `pronto_b914_teste` (muda o código sorteado), com a mesma saída.
+  - **6305 e 6306** (finais 7362 e 8338), **vistas:** alarme falso, conferido nas conversas: a mensagem saiu na OUTRA conversa aberta do cliente. É a B1347, na reserva, que espera o OK da Stefany junto com o `ZEL_OUTRACONV`.
+  - **6307** (final 0339), **vista:** pelas notas, a explicação mais provável é o card seguir os refins C6 980707098, 980707122 e 980707144, que não couberam e ficam como estão (cliente avisada em 30/12); não li o registro da nuvem nem a esteira. A 980707185 já averba e a 980779882 espera a Facta. Troca que não vai seguir ainda manda no card: mudar isso é decisão da Stefany.
+  - **6308** (final 5704), **vista:** lembrete com a janela de 24 h fechada; pelo código, a ordem cai em seguida na fila do robô. Não achei conversa aberta e não vi se a mensagem saiu.
+  - **6315** (final 7464), **vista:** a consulta demorou 13 min; a oferta do aumento saiu às 08:14. O chamado dizia robô do Chrome sem sinal havia 589 min (desde cerca de 22:25 de 30/12); não tenho como ler a batida daqui. Avisado à Stefany. **6318** (final 4838), **vista:** New Corban respondeu 429; o agente já atendeu.
+  - **ABERTA: 6319** (final 4000, FACTA 125743347, renovação): o cliente ouviu R$ 415,59 e o New Corban mostra R$ 467,34 desde 30/12 20:05, sem assinatura. A diferença é a favor dele. Não sei qual valor o link mostra. Ver se a renovação relê o valor da FACTA depois do link, como a B1023 e a B1051 fazem no aumento e no empréstimo novo.
+  - **ABERTA: 6314** (final 7021): CONSULTAR CPF do agente com outro CPF e o CLT na etapa da selfie cai no INSS. A B1400 cobre só `noite`; ver o estado antes de incluir.
+  - **ABERTAS, não examinadas:** 6310, 6311, 6312, 6313, 6316, 6317 e 6320.
+  - **ABERTA, falta o OK da Stefany (avisada de novo agora):** 6223 (final 5404), retorno prometido 31/12 10h. **Continuam abertas, não reabri:** as outras de antes.
+  - **Próximo número livre: B1402**; robô 18.20.
