@@ -1967,3 +1967,17 @@
   - **6350** (final 2882: chamado com 5 clientes chegou cortado no 4º) e **6355** (final 1380: mensagem de tipo texto sem conteúdo; o conector só mostra isso, não dá para saber o que era), **ABERTAS,** sem causa achada.
   - **6352 e 6353:** com a outra sessão (reserva B1412 e B1413). **6356 a 6366:** chegaram durante a rodada, não examinei.
   - **Bateria (B1015), 682 arquivos nos dois lados:** falham os 11 antigos e o `pronto_b914_teste` (código sorteado); no `b1162` só a ordem de uma linha. A 1ª posição da função quebrava o `eng2312c`; mudei de lugar antes de publicar.
+
+- **31/12 10:40 — engenheiro da nuvem (por API, sem Chrome), rodada das 10:12: falhas 6350 a 6369.** Nenhuma mensagem a cliente, nenhuma nota.
+  - **B1412 e B1413 PUBLICADAS JUNTAS 10:30** (Action 52973349903: "publicado: 4 trecho(s) · tamanho 3886170 → 3888740 · ar igual ao enviado: true · configurações iguais: true"). `teste_b1412` 15·0 e, no mesmo arquivo, B1413 6·0. **Ainda não vistas com cliente de verdade.**
+  - **B1412** (6352, 6353, 6359 e 6360, finais 6525, 6709, 6785 e 6780, vistas): o ACOMPANHAMENTO DO DIA não chama quando a mensagem de hoje já saiu pelo WhatsApp Web, quando a nota do agente diz que não cabe porque NÃO tem proposta assinada, ou quando diz PAGA e pós-venda completo sem "NÃO fechar". As etiquetas 01 D e os cards velhos não foram mexidos. `B1412 = 0` desliga; contador `b980_acomp`.
+  - **B1413** (6365, final 9102, vista): toque da simulação às 08:23 com a troca já no "Dia 1 de 5". Depois da régua da portabilidade, sem oferta nossa mais nova, não sai. `B1413 = 0` desliga; contador `b1413_regua`. (Ficou na linha do follow-up, e não na `semm1325` como dizia a reserva.)
+  - **6368** (final 1035), **vista sem conserto novo:** o mesmo sintoma (valor e link repetidos por troca no resumo) foi corrigido em 14/12 (`RESUMO_PORT_OP`). Não achei a data da mensagem do cliente; é conclusão do código.
+  - **6362, 6364, 6366, 6369 e 6373** (final 1864), **vistas porque a 6380 vale no lugar:** NÃO pôr folhas nem selfie no Quali. A filha contou que a cliente não sabe ler, e o agente achou no resumo do Quali "não opera analfabeto/iletrado".
+  - **6367 e 6376** (final 9026), **vistas:** falta o cliente desbloquear no Meu INSS; o agente retomou às 09:05.
+  - **6228 e 6346** (finais 0190 e 1911): às 10:28 o agente já tinha voltado aos dois casos, com a data de nascimento. Não li as conversas até o fim; ficam abertas.
+  - **ABERTAS, só na tela do banco:** 6361 (final 8540) e 6363 (final 8415): C6 980761576 e 980772722 presas em ANALISE CREDITO com o refin reprovado, e a retirada das 980731426 e 980731427 · 6372 e 6379 (final 8414: RG não entra na QUA0003666565 depois de 3 pedidos ao robô; ela espera o dinheiro hoje).
+  - **ABERTA, falta o OK da Stefany:** 6351 (final 3888, prometido 15h10).
+  - **ABERTAS, sem causa achada:** 6350 · 6355 · 6356 (final 8639, não achei a conversa aberta) · 6357 (final 1406: conversa nova ficou 23 h com o robô depois do "um minutinho"; a cliente já foi atendida) · 6358 (final 9994: 01 R posta depois do desbloqueio; é do radar B669). **6370, 6371, 6374, 6375, 6377, 6378 e 6381 a 6384:** chegaram durante a rodada, não examinei.
+  - **Bateria (B1015), 684 arquivos antes e 685 depois:** falham os 11 antigos e o `pronto_b914_teste` (já falhava antes); no `b1162` só a ordem de uma linha. A 1ª posição da B1413 quebrava o `b1326`; mudei de lugar antes de publicar.
+  - **Próximo número livre: B1414**; robô 18.20.
