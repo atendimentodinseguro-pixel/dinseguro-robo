@@ -1,0 +1,30 @@
+[
+ [
+  "const TCHAU980 = /^",
+  "/* B1435 (engenheiro 31/12, falha 6502, final 5547): 'Feliz ano novo tbm boas entrada', em resposta ao nosso feliz ano novo, é despedida igual a 'ok' e 'obrigada' (B659, B1027 e B1044), mas não estava na lista e o agente era chamado à toa. Só troca a saudação de festa por 'ok' na leitura; qualquer outra palavra na frase continua valendo como fala do cliente. B1435 = 0 desliga */\nconst festa1435 = (env, s) => { s = String(s || ''); return String((env && env.B1435) || '1') === '0' ? s : s.replace(/(?<![a-zà-ú])(?:(?:um|uma) )?(?:feliz e pr[óo]spero ano novo|(?:feliz|pr[óo]spero) (?:ano(?: novo)?|natal)|bo(?:as|a) (?:festas?|entradas?))(?:,? (?:tamb[ée]m|tbm?))?(?:,? (?:pra|para|a) (?:voc[êe]s?|vcs?|todos)(?: (?:tamb[ée]m|tbm?|todos))?)?(?![a-zà-ú])/gi, 'ok'); };\nconst TCHAU980 = /^"
+ ],
+ [
+  "return L.includes(ZEL_ET.i) && TCHAU980.test(limpo) ?",
+  "return L.includes(ZEL_ET.i) && TCHAU980.test(festa1435(env, limpo)) ?"
+ ],
+ [
+  "function soTchau1027(ms) {",
+  "function soTchau1027(ms, env) {"
+ ],
+ [
+  ".every(m => TCHAU980.test(String(f2TxtMsg(m) || '').replace(/[\\p{Extended_Pictographic}\\u200d\\ufe0f\\u{1f3fb}-\\u{1f3ff}]/gu, '').trim())); }",
+  ".every(m => TCHAU980.test(festa1435(env, String(f2TxtMsg(m) || '').replace(/[\\p{Extended_Pictographic}\\u200d\\ufe0f\\u{1f3fb}-\\u{1f3ff}]/gu, '').trim()))); }"
+ ],
+ [
+  "!soTchau1027(ms))",
+  "!soTchau1027(ms, env))"
+ ],
+ [
+  "tp(m) === 'text' && TCHAU980.test(limpo(m))",
+  "tp(m) === 'text' && TCHAU980.test(festa1435(env, limpo(m)))"
+ ],
+ [
+  "!novas.every(m => tp(m) === 'text' && AG_TCHAU.test(tx(m)))) return R;",
+  "!novas.every(m => tp(m) === 'text' && AG_TCHAU.test(festa1435(env, tx(m))))) return R;"
+ ]
+]
