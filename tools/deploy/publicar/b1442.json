@@ -1,0 +1,30 @@
+[
+ [
+  "async function f2RobEspera(env, P) { const ag = Date.now(), v1076 = volta1076(env, P), t1076 = v1076 === 'ass' ? f2Slot(ag) : ag + 20 * 60000; if (!v1076 && P.propNc",
+  "/* B1442 (engenheiro 31/12, falha 6576, final 7595): pedido ROBO do agente (conferir no Daycoval) numa proposta que já parou por Não Perturbe voltava a vigiar o link 10 min depois, lia o SEM COMISSAO de novo e chamava o agente pelo mesmo aviso (12:33 e 17:15). Com o Não Perturbe já tratado (npAviso), não volta ao link: espera o robô e devolve o resultado do pedido. B1442 = 0 desliga */\nasync function f2RobEspera(env, P) { const ag = Date.now(), v1076 = volta1076(env, P), t1076 = v1076 === 'ass' ? f2Slot(ag) : ag + 20 * 60000; if (!v1076 && !(P.npAviso && String(env.B1442 || '1') !== '0') && P.propNc"
+ ],
+ [
+  "nums: [...new Set([].concat(...((pj && pj.ops) || []).filter(o => o && !o.erro).map(o => o.propostas || [])).map(String))], motivo: 'a troca já foi feita",
+  "nums: (() => { const L = (pj && pj.ops) || [], ns = M => [...new Set([].concat(...M.filter(o => o && !o.erro).map(o => o.propostas || [])).map(String))], meus = String((env && env.B1443) || '1') === '0' ? [] : ns(L.concat((pj && pj.opsAnt) || []).filter(o => o && (o.contratos || []).map(String).some(c => cs.includes(c)))); return meus.length ? meus : ns(L); })() /* B1443 */, motivo: 'a troca já foi feita"
+ ],
+ [
+  "/* B1356 (engenheiro 30/12, falha 6129, final 3120)",
+  "/* B1443 (engenheiro 31/12, falha 6579, final 8591): o agente pediu a TROCA de um contrato e a nuvem respondeu 'já está gravada' com o nº da proposta de OUTRO contrato do cliente. Agora diz só o nº da troca do contrato pedido (também das ordens anteriores); não achou nenhum = a lista de antes. Só muda o texto ao agente. B1443 = 0 desliga */\n/* B1356 (engenheiro 30/12, falha 6129, final 3120)"
+ ],
+ [
+  "async function docTodas849(env, d) {",
+  "/* B1444 (engenheiro 31/12, falhas 6552 e 6559, finais 9581 e 6877): o documento ia também para a proposta ANTIGA do Quali, sem assinatura, já substituída por outra igual e assinada; o robô perdia a vez e o aviso de documento fora do banco vinha da antiga. Agora fica de fora a do Quali sem assinatura que tem outra do mesmo CPF, mais nova, assinada e viva, com o mesmo produto, benefício e parcela. Só vale para a cópia automática (B849): pedido do agente com o nº segue como sempre. B1444 = 0 desliga; contador b1444_velha */\nfunction velha1444(env, x, L) { if (String((env && env.B1444) || '1') === '0') return false; const D = y => (y && y.dates) || {}, R = y => (y && y.proposal) || {}, bs = y => String(((y && y.bank_reference) || {}).bank_status || ''), qu = y => /quali/i.test(String((R(y).bank || {}).name || '')), k = y => { const p = (R(y).product || {}).id, b = String(((y && y.benefit) || {}).registration_number || ''), v = +R(y).installment_amount || 0; return p && b && v ? [p, b, v.toFixed(2)].join('|') : ''; }; if (!qu(x) || D(x).formalization_date || !/PENDENTE\\s+FORMALIZ/i.test(bs(x)) || !k(x)) return false; return L.some(y => y !== x && qu(y) && k(y) === k(x) && D(y).formalization_date && !D(y).cancellation_date && y.stage !== 'canceled' && !/CANCELAD|REPROVAD|RECUSAD/i.test(bs(y)) && String(D(y).created_at || '') > String(D(x).created_at || '')); }\nasync function docTodas849(env, d) {"
+ ],
+ [
+  "if (b === 'Quali' && /^QUA\\d{6,}$/.test(n)) out.push({ banco: 'Quali', num: n }); else if (b === 'C6'",
+  "if (b === 'Quali' && /^QUA\\d{6,}$/.test(n)) { if (velha1444(env, x, L)) { try { await cntMais(env, 'b1444_velha'); } catch (e) {} } else out.push({ banco: 'Quali', num: n }); } else if (b === 'C6'"
+ ],
+ [
+  "'! Que bom falar com você de novo \\u{1F60A} Já estou olhando aqui a sua proposta, só um minutinho.', 'voltou');",
+  "'! Que bom falar com você de novo \\u{1F60A} Já estou olhando aqui ' + ((P2 && P2.proposta) || String(env.B1445 || '1') === '0' ? 'a sua proposta' : 'pra você') + ', só um minutinho.', 'voltou'); /* B1445 (engenheiro 31/12, falha 6553, final 5733): quem não tem proposta ouvia 'já estou olhando a sua proposta'. B1445 = 0 desliga */"
+ ],
+ [
+  "/j[áa] estou olhando (?:aqui )?a sua proposta/i.test",
+  "/j[áa] estou olhando (?:aqui )?(?:a sua proposta|pra voc[êe])/i.test"
+ ]
+]

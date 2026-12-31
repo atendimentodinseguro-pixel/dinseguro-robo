@@ -776,3 +776,7 @@
 - B1439 (engenheiro 31/12): cliente com etiqueta de LOAS (com ou sem margem) que volta e só o bot respondeu: o chamado manda responder uma vez e encerrar, sem CONSULTAR CPF (B510). `B1439 = 0` desliga.
 - B1440 (engenheiro 31/12): "o campo Pesquisar do Quali não apareceu" é falha de tela: a 1ª espera a nova tentativa antes de avisar a Stefany (completa a B845). `B1440 = 0` desliga.
 - B1441 (engenheiro 31/12): "o banco não está mais pedindo a selfie nem o RG. Não precisa abrir o link de novo" é boa notícia, não é desaconselhar (completa a B829). `B1441 = 0` desliga.
+- B1442 (engenheiro 31/12): pedido ROBO do agente numa proposta já parada por Não Perturbe não volta a vigiar o link nem chama pelo mesmo aviso; espera o robô e devolve o resultado (completa a B1421). `B1442 = 0` desliga.
+- B1443 (engenheiro 31/12): "esta troca já está gravada (nº …)" diz o número da troca do contrato pedido, não o de outro contrato (completa a B958). `B1443 = 0` desliga.
+- B1444 (engenheiro 31/12): a cópia automática do documento (B849) não vai para a proposta antiga do Quali, sem assinatura, quando há outra igual (produto, benefício e parcela), mais nova, assinada e viva. Pedido do agente com o número segue como sempre. `B1444 = 0` desliga.
+- B1445 (engenheiro 31/12): quem volta sem proposta gravada ouve "Já estou olhando aqui pra você", e não "a sua proposta". `B1445 = 0` desliga.
