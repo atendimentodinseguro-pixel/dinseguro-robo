@@ -1819,3 +1819,15 @@
   - **ABERTA: 6288** (final 1911, com 6261, 6268 e 6270): falta a data de nascimento para simular na FACTA. Procurei de novo no New Corban por nome e telefone: nada. A nuvem não tem pedido que simule em banco escolhido nem que mostre a data. O agente prometeu retorno na manhã de 31/12.
   - **Continuam abertas, não reabri:** 6287 e as outras de antes.
   - **Próximo número livre: B1394**; robô 18.20.
+
+- **30/12 21:27 — engenheiro da nuvem (por API, sem Chrome), sessão das 21:10: falhas 6293 e 6295 a 6297.** Nenhuma mensagem nem nota do engenheiro a cliente. Uma publicação às 21:23: "publicado: 3 trecho(s) · tamanho 3867907 → 3869831 · ar igual ao enviado: true · configurações iguais: true".
+  - **B1394** (6295, final 5404): a nota "STEFANY: PENDENTE — autorizar digitar de novo as duas trocas… 4 propostas sem assinatura" voltava ao agente como "não é da Stefany". Pela B1215, com outra troca viva a pendência é dela. Agora fica na lista dela. `teste_b1394` 12·0 (a versão de antes erra 4). `B1394 = 0` desliga.
+  - **B1395** (6293, final 8414): duas sessões responderam a cliente às 20:52, com 2 s de diferença. A B1007 conferia e gravava a posse em dois comandos; agora é um só. A brecha é real (o teste a reproduz), mas **não vi o registro: que foi ela a causa deste caso é dedução.** Se repetir, ler o `log` do horário. `teste_b1395` 10·0. `B1395 = 0` desliga; contador `b1395_junto`.
+  - **Falta ver com cliente de verdade:** as duas.
+  - **Bateria (B1015), 670 arquivos, antes e depois:** falham os 11 antigos e o `pronto_b914_teste` (muda a hora no texto), mais 10 que só falham pelo horário da noite (b994, b1014, b1030, b1032, b1037, b1039, b1045, b1052, b1130, b1332), iguais nos dois códigos; com o relógio 4 h atrás passam nos dois. O `refinfacta` tem o erro antigo R17. Para a próxima: não rodar os dois códigos ao mesmo tempo (os testes usam o mesmo arquivo em `/tmp` e dão erro falso), e atrasar o relógio por `NODE_OPTIONS="-r arquivo.cjs"`, senão o teste que abre outro processo fica na hora real.
+  - **Final 8414, com o agente:** C6 980787461 cancelada 21:15; a certa é a 980787490 (conta corrente), link enviado 21:22, sem assinatura.
+  - **6297** (final 3757): o New Corban respondeu 429 e o sem margem não saiu sozinho; o contato já está com 01 I e 00 T. Não abri a conversa.
+  - **ABERTA, falta o OK da Stefany (avisada de novo 21:28):** 6223 (final 5404: cancelar as 4 do C6 sem assinatura e refazer as duas trocas com origem 753; conta já recebida; retorno prometido 31/12 às 10h).
+  - **Falta regra, já perguntado:** 6296 repete a 6161 (final 3552: desbloqueio trava em "Carregando..."). O agente a chamou às 21:02, como combinado; sem resposta até 21:23.
+  - **Continuam abertas, não reabri:** 6288 e as outras de antes.
+  - **Próximo número livre: B1396**; robô 18.20.
