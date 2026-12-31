@@ -748,3 +748,4 @@
 - B1411 (engenheiro 31/12): `PEDIDO À NUVEM: NASCIMENTO` → a nuvem escreve na nota interna a data de nascimento da ficha, para o agente simular pelo conector sem pedir ao cliente. `B1411 = 0` desliga.
 - B1412 (engenheiro 31/12): o ACOMPANHAMENTO DO DIA não chama o agente quando a mensagem de hoje já saiu pelo WhatsApp Web, quando a nota do agente diz que não cabe porque não há proposta assinada, ou quando está paga e com o pós-venda completo. `B1412 = 0` desliga.
 - B1413 (engenheiro 31/12): com a troca na contagem dos dias e sem oferta mais nova, não sai o toque da simulação da manhã. `B1413 = 0` desliga.
+- B1414 (engenheiro 31/12): o follow-up da manhã não pergunta da simulação a quem já assinou quando a nota mais nova do agente traz 'assinada em dd/mm' e '⛔ NUVEM: não simular', sem fala do cliente nem oferta nossa depois. `B1414 = 0` desliga.
