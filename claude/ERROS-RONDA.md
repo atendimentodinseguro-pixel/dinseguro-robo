@@ -2214,3 +2214,13 @@
   - O agente pediu o mesmo de novo às 19:20 (atendimento 4). Se virar falha nova, é esta mesma causa: a resposta está na nota das 19:25.
   - **Com a Stefany:** resposta por escrito de uma pessoa, com nome, na conversa 6b36b4ee5ed892b8a2b2aa9e. Retorno do agente em 02/01 às 10h.
   - As abertas de antes continuam, não reabri. **Próximo número livre: B1449**; robô 18.23.
+
+- **31/12 20:05 — engenheiro da nuvem (por API, sem Chrome), rodada das 19:48: falhas 6590, 6591, 6593 e 6594 vistas; 6592 e 6595 abertas.** Nenhuma mensagem do engenheiro a cliente; 1 nota (final 0701).
+  - **B1449 PUBLICADA 19:58** (Action 53052047809: "publicado: 3 trecho(s) · tamanho 3930508 → 3932615 · ar igual ao enviado: true · configurações iguais: true"). `teste_b1449` 17·0 (no código de antes, 9 erros). **Ainda não vista com cliente de verdade.**
+  - **6591** (final 0701): em 24/12 o Multicorban mostrou contratos e margem R$ 0,00; hoje às 19:37 saiu oferta de R$ 25.299,44 com a margem cheia suposta (R$ 567,35). **Causa provável, deduzida do código (não leio daqui a resposta das 19:35):** a B747 só segura se o Multicorban mostrar os contratos naquela hora; sem resposta, ou zerado e sem contrato, a suposição voltava. Agora o que ele mostrou vale por 30 dias (`mc1449_<cpf>`) e o caso segue pela B747/B867. Os 30 dias foram escolha minha. Contador `b1449_mem`. **Limite:** só vale para consultas feitas a partir de agora; o final 0701 não tem nada guardado.
+  - **Final 0701, conferido às 19:53:** sem resposta à oferta. A nota do agente das 19:39 segura a digitação dos 30 min (lida pela função da B950 no teste C01). **PRÓXIMA RODADA: conferir no New Corban que nada foi digitado depois das 20:07.**
+  - **6590** (final 7595): repetição da 6589; a causa do sumiço no celular dela segue desconhecida.
+  - **ABERTA, só na tela: 6595** (6593 e 6594 são a mesma causa; final 3079): RG conferido pelo agente e não anexado nas C6 980789289, 980789290, 980789291 e 980789292; a nuvem aponta a aba do C6 Autorizador deslogada ou parada. O agente confere às 20:45.
+  - **ABERTA 6592** (final 7362; cliente já atendido às 19:58): áudio das 14:21 recebeu só "Escolha uma opção válida!" (bot do Zap por cima da nuvem, mesma causa da 6424, espera a decisão da Stefany). **Não apurado:** por que a conversa fechou às 16:51 (hora do agente) com o áudio sem resposta e sem chamar o agente.
+  - **Bateria (B1015), 727 arquivos antes e 728 depois, 16 ao mesmo tempo:** falham os 11 antigos, o `pronto_b914_teste` (só muda a hora) e o `tools/teste_nuvem_bm_repete` (pede o caminho do arquivo; com ele, 6·1 igual antes e depois). O resto saiu igual.
+  - As abertas de antes continuam, não reabri. **Próximo número livre: B1450**; robô 18.23.
