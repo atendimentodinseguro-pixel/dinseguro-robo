@@ -1,0 +1,46 @@
+// Teste SEM ENVIO da B1450 e da B1451 (engenheiro 31/12, falhas 6596 e 6597). uso: TZ=UTC node --no-warnings nuvem/teste_b1450.mjs (WORKER=outra cópia). Dados inventados.
+import { DatabaseSync } from 'node:sqlite'; import fs from 'node:fs';
+const MIN = 60000, H = 60 * MIN, BR = (d, h, m = 0) => Date.UTC(2026, 11, d, h + 3, m); let AGORA = BR(21, 15);
+const DataReal = Date; class DataFixa extends DataReal { constructor(...a) { if (a.length) super(...a); else super(AGORA); } static now() { return AGORA; } } globalThis.Date = DataFixa;
+const SRC = fs.readFileSync(process.env.WORKER || new URL('./worker.js', import.meta.url).pathname, 'utf8'); const ARQ = '/tmp/worker_b1450_teste_' + process.pid + '.mjs';
+fs.writeFileSync(ARQ, SRC.replace('export default {', 'const WORKER953 = {') + '\nexport { WORKER953, saud953, figu953, agSemNada, zelUm, semRespVarre, zap936, agRelogio, MARCA, chamaClaude };\n'); const W = await import(ARQ); fs.unlinkSync(ARQ);
+let ok = 0, er = 0; const T = (n, c, i) => { if (c) ok++; else { er++; console.log('ERRO:', n, i === undefined ? '' : JSON.stringify(i).slice(0, 900)); } };
+const db = new DatabaseSync(':memory:'); db.exec('CREATE TABLE kv (k TEXT PRIMARY KEY, v TEXT, exp INTEGER); CREATE TABLE f2 (fone TEXT PRIMARY KEY, st TEXT, t INTEGER, v TEXT); CREATE TABLE ag (fone TEXT PRIMARY KEY, t INTEGER, conv TEXT, visto INTEGER, livre INTEGER); CREATE TABLE zj (fone TEXT PRIMARY KEY, chat TEXT, tCli INTEGER, st TEXT, t INTEGER, v TEXT); CREATE TABLE zel (fone TEXT PRIMARY KEY, sid TEXT, t INTEGER, chk INTEGER, v TEXT); CREATE TABLE cnt (d TEXT, k TEXT, n INTEGER, PRIMARY KEY (d, k)); CREATE TABLE falhas (id INTEGER PRIMARY KEY AUTOINCREMENT, t INTEGER, cat TEXT, linha TEXT, visto INTEGER DEFAULT 0); CREATE TABLE env (fone TEXT, dia TEXT, h TEXT, t INTEGER, PRIMARY KEY (fone, dia, h)); CREATE TABLE clt (fone TEXT PRIMARY KEY, st TEXT, t INTEGER, v TEXT); CREATE TABLE etq (fone TEXT PRIMARY KEY, v TEXT, t INTEGER)');
+const F = '5511970000953', CV = 'd'.repeat(24), I01 = '6a43bfc737dcd38f1bb54e56';
+const SAUD = 'Olá! Bem-vindo de volta 😊 Fico feliz que você voltou a falar com a gente. Seu atendimento é importante pra nós da Dinseguro e eu vou te orientar do jeito mais simples e seguro possível.';
+const ACK = 'Boa noite! Tudo bem? 😊 Aqui é da *Dinseguro*.\n\nRecebi sua mensagem e já estou vendo aqui pra você, só um instante 🙏' + W.MARCA; const PERG = 'Olá! Posso ter mais informações sobre isso?';
+let N = 0; const m = (autor, t, x, type) => ({ _id: 'm' + (++N), autor, createdAt: new DataReal(t).toISOString(), mensagem: { type: type || 'text', mensagem: x } });
+function mundo(o = {}) { AGORA = o.t || BR(21, 15); for (const t of db.prepare("SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%'").all()) db.exec('DELETE FROM "' + t.name + '"'); const KVM = new Map(), S = { ped: [], cham: [], ms: o.ms || [] };
+  const env = Object.assign({ ZR_API_KEY: 'k', NC_TOKEN: 'n', ZAP_NUVEM: '1', ZEL: '1', AG_URL: 'https://api.anthropic.com/v1/claude_code/routines/trig_teste953/fire', AG_TOKEN: 't'.repeat(24), KV: { async get(k) { return KVM.has(k) ? KVM.get(k) : null; }, async put(k, v) { KVM.set(k, String(v)); }, async delete(k) { KVM.delete(k); }, async list() { return { keys: [] }; } }, DB: { prepare(sql) { let a = []; const q = { bind(...x) { a = x; return q; }, async first() { try { return db.prepare(sql).get(...a) ?? null; } catch (e) { return null; } }, async all() { try { return { results: db.prepare(sql).all(...a) }; } catch (e) { return { results: [] }; } }, async run() { try { const r = db.prepare(sql).run(...a); return { meta: { changes: Number(r.changes) } }; } catch (e) { return { meta: { changes: 0 } }; } } }; return q; }, async batch(L) { for (const x of L) await x.run(); return []; } } }, o.env || {});
+  const conv = { _id: CV, chatId: F, sessionId: 'sid1', isFechado: false, etiquetas: o.sem === 0 ? [] : [I01], createdAt: new DataReal(AGORA - 20 * H).toISOString(), pushName: 'Teste' };
+  globalThis.fetch = async (url, op) => { const u = String(url), me = String((op && op.method) || 'GET'), R = (j, s = 200) => new Response(JSON.stringify(j), { status: s, headers: { 'content-type': 'application/json' } }); S.ped.push(me + ' ' + u.replace(/^https:\/\/[^/]+/, '').slice(0, 90)); let b = {}; try { b = JSON.parse((op && op.body) || '{}'); } catch (e) {} if (/api\.anthropic\.com/.test(u)) { S.cham.push(String(b.text || '')); return R({ ok: true }); } if (/\/messages/.test(u) && me === 'GET') return R({ messages: S.ms }); if (/chatId\//.test(u)) return R({ conversation: conv, conversations: [conv] }); return R({}); };
+  const cnt = k => Number((db.prepare('SELECT SUM(n) AS n FROM cnt WHERE k = ?').get(k) || {}).n || 0); const zel = async S0 => { db.prepare('INSERT OR REPLACE INTO zel (fone, sid, t, chk, v) VALUES (?,?,?,?,?)').run(F, 'sid1', AGORA - H, 0, JSON.stringify(S0 || {})); await W.zelUm(env, { fone: F, sid: 'sid1', v: JSON.stringify(S0 || {}) }); };
+  return { env, S, KVM, cnt, zel, fechou: () => S.ped.some(u => /conversa\/encerrar/.test(u)), reg: k => { try { return JSON.parse(KVM.get('log:' + k) || '[]').join('\n'); } catch (e) { return ''; } } }; }/* 1 — a rede 2 de noite */
+
+const CPF = '11144477735', SIM = 'Boa noite, Fulano! 😊 Tenho uma boa notícia pra você:\n*Novo Crédito Disponível* 🎉\n\n*Opção 1️⃣*\n💰 Valor na conta: *R$ 25.269,29*\n📆 108x de *R$ 567,34*' + W.MARCA, REC = 'Recebi! 😊 Já estou vendo quanto o seu benefício libera. Em instantes te mando o valor certinho.' + W.MARCA;
+const re2 = M => (M.reg('fire').match(/REDE 2: cliente escreveu de novo/g) || []).length;
+const roda = async (falas, depois, env) => { const b = BR(21, 20, 2), ms = [m('usuario', b - 40 * MIN, 'oi'), m('atendente', b - 7 * MIN, 'Me manda o seu CPF, por favor?')].concat(falas.map((f, i) => m('usuario', b - 6 * MIN + i * 1000, f[0], f[1])), depois.map((x, i) => m('bot', b - 5 * MIN + i * 60000, x))); const M = mundo({ t: b, ms, env }); db.prepare('INSERT OR REPLACE INTO ag (fone, t, conv, visto, livre) VALUES (?,?,?,0,?)').run(F, b - 8 * MIN, CV, b - 7 * MIN); await W.agRelogio(M.env); return re2(M); };
+const novo = SRC.includes('resp1450');
+T('A01 caso real: CPF e simulação da nuvem depois: não chama', await roda([['1'], [CPF]], [REC, SIM]) === 0);
+T('A02 CPF com pontos', await roda([['Meu CPF: 111.444.777-35']], [REC, SIM]) === 0);
+T('A03 B1450 = 0: como antes', await roda([[CPF]], [REC, SIM], { B1450: '0' }) === 1);
+T('A04 só o Recebi, sem simulação: chama', await roda([[CPF]], [REC]) === 1);
+T('A05 pergunta junto do CPF: chama', await roda([['Qual o juros?'], [CPF]], [REC, SIM]) === 1);
+T('A06 áudio junto do CPF: chama', await roda([['https://x.exemplo/a.ogg', 'file'], [CPF]], [REC, SIM]) === 1);
+T('A07 pergunta depois do CPF: chama', await roda([[CPF], ['e o prazo?']], [REC, SIM]) === 1);
+T('A08 sem nada nosso: chama', await roda([[CPF]], []) === 1);
+/* B1451: o toque do zelador, no mundo do teste_b979 */
+import { spawnSync } from 'node:child_process'; const AQ = new URL('./', import.meta.url).pathname, t9 = fs.readFileSync(AQ + 'teste_b979.mjs', 'utf8'), c9 = t9.indexOf('const S = [['); if (c9 < 0) throw new Error('teste_b979 mudou');
+const z = t9.slice(0, c9) + `
+const AS = '☁️ NUVEM 10:44 — AUMENTO DE SALÁRIO — ASSINOU a pré-proposta do aumento FACTA nº 1 (R$ 1.904,13). Etiqueta 05 D.', US = m('usuario', 'e aí', 200), OF = m('atendente', 'Novo Crédito Disponível: a troca libera a partir de R$ 1.500,00 em 108x de R$ 148,26. Quer fazer?', 180), FIM = m('atendente', 'Fica só o seu aumento de R$ 1.904, já assinado.', 176);
+const RT = (x, q) => nota('🧑‍💻 AGENTE NUVEM 20:05 (sessão x) — ' + x + ': respondeu Não.', q), v = async (x, env) => { const w = await roda({ msgs: x.slice().sort((a, b) => Date.parse(a.createdAt) - Date.parse(b.createdAt)), env }); return { e: w.enviou, n: w.cnt('b1032_toque'), r: w.reg('zel') }; };
+let r = await v([SIMU, US, nota(AS, 185), OF, FIM, RT('RECUSOU A TROCA DO PINE', 175)]); T('B01 caso real: recusou a troca, o toque não sai', !r.e && r.n === 1, r);
+r = await v([SIMU, US, nota(AS, 185), OF, FIM, RT('RECUSOU A TROCA DO PINE', 175)], { B1451: '0' }); T('B02 B1451 = 0: sai', r.e, r);
+r = await v([SIMU, US, nota(AS, 185), OF]); T('B03 sem recusa: sai', r.e, r);
+r = await v([SIMU, US, nota(AS, 185), OF, RT('RECUSOU A TROCA, MAS CONFUNDIU OS PRAZOS', 175)]); T('B04 recusou, mas confundiu: sai', r.e, r);
+r = await v([SIMU, US, nota(AS, 185), RT('RECUSOU A TROCA', 183), OF]); T('B05 oferta nova depois da recusa: sai', r.e, r);
+r = await v([SIMU, US, OF, RT('RECUSOU A TROCA', 175)]); T('B06 sem aumento assinado: não mexe', r.n === 0, r);
+console.log('zelador: ' + ok + ' certos · ' + er + ' errados'); process.exit(er ? 1 : 0);
+`;
+const arq = AQ + '.tmp_b1451_' + process.pid + '.mjs'; fs.writeFileSync(arq, z); let r9; try { r9 = spawnSync(process.execPath, ['--no-warnings', arq], { env: { ...process.env, W8SRC: process.env.WORKER || AQ + 'worker.js' }, encoding: 'utf8', timeout: 60000 }); } finally { fs.unlinkSync(arq); } console.log((r9.stdout || '') + (r9.stderr || '').slice(0, 1500)); if (r9.status !== 0) er++;
+console.log('teste_b1450: ' + ok + ' certos · ' + er + ' errados'); process.exit(er ? 1 : 0);
