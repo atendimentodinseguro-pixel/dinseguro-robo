@@ -781,3 +781,5 @@
 - B1444 (engenheiro 31/12): a cópia automática do documento (B849) não vai para a proposta antiga do Quali, sem assinatura, quando há outra igual (produto, benefício e parcela), mais nova, assinada e viva. Pedido do agente com o número segue como sempre. `B1444 = 0` desliga.
 - B1445 (engenheiro 31/12): quem volta sem proposta gravada ouve "Já estou olhando aqui pra você", e não "a sua proposta". `B1445 = 0` desliga.
 - B1446 (engenheiro 31/12): nota do agente com PEDIDO À NUVEM: ENCERRAR por recusa do aumento, escrita depois do link, segura o "Tudo certo" da assinatura que aparece depois; o agente é chamado para explicar ao cliente (completa a B1264). `B1446 = 0` desliga.
+- B1447 (engenheiro 31/12): pedido TROCA do agente que não saiu sempre tem resposta. "TROCA PROMETIDA NÃO SAIU" chama o agente mesmo quando a última coisa da conversa é a nota dele com o pedido (completa a B653); repetiu em menos de 6 h, o motivo vai em nota. `B1447 = 0` desliga.
+- B1448 (engenheiro 31/12): última nota do agente com `⛔ NUVEM: sem mensagem automática` (até 3 dias) segura a saudação "Que bom falar com você de novo"; o agente é chamado igual. `B1448 = 0` desliga.
