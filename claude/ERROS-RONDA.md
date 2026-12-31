@@ -2118,3 +2118,5 @@
 - **31/12 15:13 — engenheiro da nuvem (por API, sem Chrome), rodada das 15:10: nenhuma falha nova depois da 6490.** NADA publicado, nenhuma mensagem nem nota do engenheiro a cliente, nenhuma falha marcada como vista.
   - **6490 (final 7368), conversa e New Corban lidos agora: segue ABERTA, só na tela do C6.** A 980789145 (Bradesco, conta errada) continua em PENDENTE FORMALIZACAO, sem assinatura; a certa é a 980789161 (Caixa), com o MESMO link. O agente já pediu o CANCELAR C6 às 14:46, segurou o link e combinou retorno às 15h45. **Stefany avisada no celular nesta rodada.**
   - As de antes continuam, não reabri. **Próximo número livre: B1433**; robô 18.21.
+
+- **31/12 — RESERVA do engenheiro da nuvem (rodada das 15:19): B1433** (falha 6494, final 7970: FACTA com "OZ - Bloqueio geral de acessos (Natal e Ano Novo)" parava no agente; mexo só na troca de banco da `f2Confere`). **Próximo número livre: B1434**; robô 18.21.
