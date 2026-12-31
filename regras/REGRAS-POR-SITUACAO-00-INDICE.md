@@ -755,3 +755,4 @@
 - B1418 (engenheiro 31/12): com o aumento assinado e OUTRA proposta em andamento, a pergunta 'quando cai o dinheiro' que não fala em aumento vai para o agente; a nuvem não responde 'janeiro e fevereiro'. `B1418 = 0` desliga.
 - B1419 (engenheiro 31/12): "não precisa abrir o link de novo" a quem já fez a parte dele no link, com o banco ainda por confirmar, não é desaconselhar (B829). `B1419 = 0` desliga.
 - B1420 (engenheiro 31/12): na cobrança diária (B1227), a nota "não tem margem" ou "não há margem" segura igual a "sem margem". "Não tem margem para outro empréstimo" não segura. `B1420 = 0` desliga.
+- B1421 (engenheiro 31/12): o aviso do Não Me Perturbe não sai e a conversa não fecha quando uma nota do agente de até 48 h proíbe mensagem automática ou a do Não Me Perturbe; o agente é chamado. `B1421 = 0` desliga.
