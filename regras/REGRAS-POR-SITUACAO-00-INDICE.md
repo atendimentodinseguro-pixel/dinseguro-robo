@@ -740,3 +740,8 @@
 - **31/12/2026 — RÉGUA DA PORTABILIDADE, DIA 2: "OK", "QUERO", "PODE", "CLARO" OU 👍 À PERGUNTA "QUER QUE EU TE EXPLIQUE COMO PEDIR?" VALEM COMO O SIM [B1403]** (engenheiro, falha 6326). Só quando a nossa última mensagem é essa pergunta e ninguém respondeu depois, das 8h às 21h. Não vale como aceite de proposta. `B1403 = 0` desliga; contador `b1403_ok`.
 - **31/12/2026 — OFERTA <n> DO AGENTE COM ESCOLHA JÁ REGISTRADA → A TROCA NOVA ENTRA PELO CAMINHO DO PEDIDO TROCA [B1404]** (engenheiro, falha 6324; completa a B797 e a B644, sem regra nova). Opção nova que não é troca continua recusada. `B1404 = 0` desliga; contador `b1404_mais`.
 - **31/12/2026 — CHAMADA GUARDADA DE UMA FALA QUE O AGENTE JÁ RESPONDEU NÃO VOLTA PARA A FILA [B1405]** (engenheiro, falhas 6312, 6321 e 6322; completa a B1007 e usa a medida da B900, sem regra nova). Nota do agente 15 s ou mais depois da última fala do cliente, e depois da chamada. Aviso da nuvem ou do banco, sem fala do cliente, volta como antes. `B1405 = 0` desliga; contador `b1405_visto`.
+- B1406 (engenheiro 31/12): "boa noite" e "boa tarde" são cumprimento, não horário combinado. `B1406 = 0` desliga.
+- B1407 (engenheiro 31/12): renovação ou troca digitada no mesmo minuto não para a nova tentativa do aumento (B1041). `B1407 = 0` desliga.
+- B1408 (engenheiro 31/12): "liberar o meu contrato" na explicação ao banco antigo não é oferta nova (completa a B1313). `B1408 = 0` desliga.
+- B1409 (engenheiro 31/12): depois do "nenhum banco conseguiu" ou "a troca não vai dar certo", sem outra oferta, não sai o toque da simulação da manhã. `B1409 = 0` desliga.
+- B1410 (engenheiro 31/12): na CESTA, troca em ANDAMENTO com outra proposta do mesmo link sem assinar não conta como assinada. `B1410 = 0` desliga.
