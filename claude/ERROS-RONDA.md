@@ -1884,3 +1884,12 @@
   - **Próximo número livre: B1400**; robô 18.20.
 
 - **31/12 — RESERVA do engenheiro da nuvem (rodada das 06:32): B1400** (completa a B1399, falha 6304: CONSULTAR CPF do AGENTE com outro CPF e a consulta CLT em `noite` caía no INSS; mexo só na lista de estados da `cltAg1121`). **Próximo número livre: B1401**; robô 18.20.
+
+- **31/12 06:50 — engenheiro da nuvem (por API, sem Chrome), rodada das 06:32: B1400 e falha 6035.** Nenhuma mensagem nem nota do engenheiro a cliente.
+  - **B1400 PUBLICADA 06:41** (completa a B1399; 6304, final 7021): "publicado: 1 trecho(s) · tamanho 3872895 → 3873197 · ar igual ao enviado: true · configurações iguais: true". A B1399 cobre o CPF escrito pelo CLIENTE; o CONSULTAR CPF do AGENTE com outro CPF, com o CLT em `noite` (também quando o Dataprev cai de dia), ainda ia para o INSS. Em `cons` segue sem mexer, por decisão da B1121: se às 7h15 a consulta do CPF antigo ainda estiver correndo, o pedido do agente cai no INSS. `teste_b1400` 6·0 (o código de antes erra 2). `B1400 = 0` desliga.
+  - **Bateria (B1015), 675 arquivos, antes e depois:** falham só os 11 antigos e o `pronto_b914_teste`, iguais tirando a hora e o caminho da pasta; o `b1162` só trocou a ordem das linhas, e faz isso sozinho no código antigo.
+  - **6035** (final 7833), **vista:** o cliente recusou a troca às 12:38 de 30/12 e a conversa pediu o encerramento; a simulação pedida perdeu o sentido.
+  - **ABERTA, falta o OK da Stefany (avisada de novo agora):** 6223 (final 5404); sem OK na conversa até 06:45, retorno prometido 31/12 10h.
+  - **Para publicar:** juntar a `main` por merge esconde o arquivo novo de `tools/deploy/publicar/` (a publicação compara só com o 1º pai). Refazer como commit simples em cima da `main`.
+  - **Falta ver com cliente de verdade:** B1400. **Continuam abertas, não reabri:** 6017, 6288 e as outras de antes.
+  - **Próximo número livre: B1401**; robô 18.20.
