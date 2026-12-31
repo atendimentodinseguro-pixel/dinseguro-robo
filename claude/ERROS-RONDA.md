@@ -2034,3 +2034,10 @@
   - **Próximo número livre: B1422**; robô 18.21.
 
 - **31/12 — RESERVA do engenheiro da nuvem (rodada das 12:10): B1422** (falha 6446, final 0339: a mensagem das trocas cobrou a anuência contra a nota "não cobrar anuência nem desbloqueio da <nº>: já foram pagas"; mexo só na `ops1202` e na `manda1202`). **Próximo número livre: B1423**; robô 18.21.
+
+- **31/12 12:20 — engenheiro da nuvem (por API, sem Chrome), rodada das 12:14, ao mesmo tempo que a da reserva B1422: falhas 6439 a 6453.** NADA publicado, nenhuma mensagem nem nota a cliente. A 6446 é da outra sessão.
+  - **Causa comum: o robô do Chrome não devolve os pedidos do C6 e do Quali.** Pelas notas dos agentes, a esteira do C6 está sem leitura nova desde perto das 10:20 a 10:46. Não tenho como ler a batida daqui. **Stefany notificada no celular às 12:15.**
+  - **ABERTAS, só na tela do C6** (New Corban conferido às 12:15): 6450 (final 2239: 980787926 assinada, em ANALISE CORBAN desde 12:00, falta o Aprova) · 6447 (final 1839: selfie das 11:51 na 980730660; retorno 13h) · 6443 (final 7743: selfie e RG na 980788443, último registro DOCUMENTOS PENDENTES das 10:50; retorno 14h) · 6441 (final 4035: selfie das 10:53 na 980788400; retorno 14h).
+  - **Vistas:** 6451 (final 5545: a troca está assinada; a nuvem contou ao cliente às 12:07) · 6448 e 6449 (final 8414: o extrato já respondeu a IN100, e ela não quer mais nada) · por repetição: 6444 (valem 6447 e 6450), 6442 (vale 6443), 6439 e 6429 (vale 6441).
+  - **ABERTAS com a Stefany:** final 7595 (6431, 6440 e 6452: contrato de R$ 679 não reconhecido, resposta por escrito; a consulta mostra R$ 679,55 de margem e o extrato R$ 0,55) · reclamação do final 8414.
+  - **ABERTA:** 6445 (final 0831): o lembrete saiu às 10:42, antes da B1417 (11:21). A outra parte, o zelador chamar por conversa de quem tem a 00 N, não foi corrigida. **Não examinada:** 6453 (final 9767). As abertas de antes continuam, não reabri.
