@@ -1,0 +1,6 @@
+[
+ [
+  "function b829Fp(env, tx, nota) { if (String(env.B829_FP || '1') === '0') return tx; let n = b829N(tx); ",
+  "/* B1437 (engenheiro 31/12, falha 6509, final 1839): 'a sua foto chegou e a sua parte no banco está feita. Não precisa abrir o link nem tirar foto de novo' conta que a cliente já terminou; a B829 acusou de mandar não abrir o link. Só com o texto dizendo que a parte dela está feita, e só essa frase com 'de novo'. O resto do texto continua lido. B1437 = 0 desliga */\nconst FEZ1437 = /\\bsua parte (?:(?:no|do) (?:banco|link|contrato) )?(?:ja )?(?:esta|foi) (?:feita|concluida)\\b/, NOVO1437 = /\\bnao precisa (?:abrir|clicar)(?: n?o| nesse| esse| este| neste)? link nem (?:tirar|mandar|fazer|enviar) (?:a |outra |sua |a sua )?(?:foto|selfie) (?:de novo|novamente|outra vez)\\b/g;\nfunction b829Fp(env, tx, nota) { if (String(env.B829_FP || '1') === '0') return tx; let n = b829N(tx); if (!nota && String(env.B1437 || '1') !== '0' && FEZ1437.test(n)) { const n1437 = n.replace(NOVO1437, ' '); if (n1437 !== n) tx = n = n1437; } "
+ ]
+]

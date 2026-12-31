@@ -771,3 +771,4 @@
 - B1434 (engenheiro 31/12): "PEDIDO À NUVEM: ENCERRAR recusou o aumento…" (sem a palavra cliente antes) é encerramento certo e não vira mais falha; "o banco recusou" segue falha. `B1434 = 0` desliga.
 - B1435 (engenheiro 31/12): "Feliz ano novo", "feliz Natal", "boas festas" e "boas entradas" (com "também", "pra vocês") contam como despedida, igual a "ok" e "obrigada" (B659, B1027, B1044); qualquer outra palavra na frase vale como fala do cliente. `B1435 = 0` desliga.
 - B1436 (engenheiro 31/12): só medição: quando a flash da nuvem não consegue entrar no Multicorban, a falha diz em que passo parou. `B1436 = 0` desliga.
+- B1437 (engenheiro 31/12): "a sua parte no banco está feita. Não precisa abrir o link nem tirar foto de novo" é aviso de que o cliente já terminou, não é desaconselhar (completa a B829). `B1437 = 0` desliga.
