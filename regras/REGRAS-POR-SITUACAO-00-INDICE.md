@@ -765,3 +765,4 @@
 - B1428 (engenheiro 31/12): "Próximo: … → STEFANY: PENDENTE …" é condição e não vira tarefa; quando acontecer, o agente escreve a nota própria (igual à B967). `B1428 = 0` desliga.
 - B1429 (engenheiro 31/12): o cliente recebeu o "sem margem" (ou "sem benefício") e escreveu de novo em conversa NOVA: a nuvem não fecha a conversa nova. `B1429 = 0` desliga.
 - B1430 (engenheiro 31/12): "⛔ NUVEM: não … nem cobrar o desbloqueio" na nota do agente vale igual a "não cobrar o desbloqueio" na régua sem fase; só muda o registro (completa a B1087). `B1430 = 0` desliga.
+- B1431 (engenheiro 31/12): na conferência das 24 h, "PENDENTE" logo depois do número da proposta ("QUA… em PENDENTE", "QUA… PENDENTE, último retorno do banco") é status do banco, não pendência nossa; "PENDENTE:" e "STEFANY:" seguem segurando (completa a ZJ_PEND). `B1431 = 0` desliga.
