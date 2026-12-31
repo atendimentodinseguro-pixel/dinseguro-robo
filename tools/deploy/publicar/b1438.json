@@ -1,0 +1,10 @@
+[
+ [
+  "async function concl1295(env, it) { try {",
+  "/* B1438 (engenheiro 31/12, falha 6512, final 4208): com o robô do Chrome parado, a leitura do C6 ficou velha e a fila automática chamou o agente pela 3ª vez para escolher documento de uma portabilidade que já estava em AG SALDO. Sem leitura nova do C6, vale o New Corban lido na hora: em andamento e na fase ENVIO CIP ou AG SALDO, o banco já aprovou e mandou a portabilidade, então não chama. Leitura velha pedindo documento, outra fase, dúvida ou erro = como antes. B1438 = 0 desliga; contador b1438_cip */ async function cip1438(env, it, e) { try { if (String((env && env.B1438) || '1') === '0' || !env.NC_TOKEN || (e && (PEDE945.test(c6Txt(e)) || /^\\s*(REP|CAN|INT)\\b/i.test(String(e.s || ''))))) return false; const r = await ncReq2(env, 'GET', '/proposals?search=' + encodeURIComponent(it.num) + '&search_type=bank_proposal_id&per_page=10'), p = ((r && r.data) || []).find(x => String(((x || {}).bank_reference || {}).proposal_number || '') === String(it.num)); if (!p || ['canceled', 'paid'].includes(String(p.stage || ''))) return false; const d = await ncReq2(env, 'GET', '/proposals/' + p.id), b = ((d && d.data) || {}).bank_reference || {}; if (!/^\\s*ANDAMENTO\\s*$/i.test(String(b.bank_status || '')) || !/^\\s*(?:ENVIO CIP|AG SALDO(?: \\+ ANU[ÊE]NCIA)?)\\s*$/i.test(String(b.bank_status_description || ''))) return false; await cntMais(env, 'b1438_cip'); return true; } catch (e2) { return false; } } async function concl1295(env, it) { try {"
+ ],
+ [
+  "if (e && Date.now() - (+E.tl || +E.t || 0) > 30 * 60000) return await velha1381(env, it, E, e); if (!e) return false;",
+  "if (e && Date.now() - (+E.tl || +E.t || 0) > 30 * 60000) return (await velha1381(env, it, E, e)) || (await cip1438(env, it, e)); if (!e) return await cip1438(env, it, null);"
+ ]
+]
