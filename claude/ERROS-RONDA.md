@@ -1956,3 +1956,5 @@
   - **Próximo número livre: B1411**; robô 18.20.
 
 - **31/12 — RESERVA do engenheiro da nuvem (rodada das 09:41): B1411** (falhas 6228, 6261, 6270, 6288 e 6346, finais 0190 e 1911: o agente não tem como ver a data de nascimento que a nuvem já tem; pedido novo `NASCIMENTO`; mexo só na `agFaz`, antes do `ENCERRAR`). **Próximo número livre: B1412**; robô 18.20.
+
+- **31/12 — RESERVA do engenheiro da nuvem (rodada das 10:12): B1412** (falhas 6352, 6353, 6359 e 6360, finais 6525, 6709, 6785 e 6780: ACOMPANHAMENTO DO DIA chama quem o agente já disse que não cabe, quem já recebeu o dinheiro e quem recebeu hoje pelo WhatsApp Web; mexo só na `semAcomp980`) e **B1413** (falha 6365, final 9102: toque da simulação com a troca já na contagem dos dias; mexo só na `semm1325`). **Próximo número livre: B1414**; robô 18.20.
