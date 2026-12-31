@@ -1908,3 +1908,5 @@
   - **ABERTAS, não examinadas:** 6310, 6311, 6312, 6313, 6316, 6317 e 6320.
   - **ABERTA, falta o OK da Stefany (avisada de novo agora):** 6223 (final 5404), retorno prometido 31/12 10h. **Continuam abertas, não reabri:** as outras de antes.
   - **Próximo número livre: B1402**; robô 18.20.
+
+- **31/12 — RESERVA do engenheiro da nuvem (rodada das 08:40): B1402** (falha 6310, final 5125: a REP_LINK mandou a renovação do C6 como "Empréstimo novo"; mexo só na `repLink`) **e B1403** (falha 6326, final 8109: "Ok" à pergunta do Dia 2 da régua; mexo só na linha do SIM da `rptRoda`). **Próximo número livre: B1404**; robô 18.20.
