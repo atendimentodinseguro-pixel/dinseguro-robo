@@ -757,3 +757,6 @@
 - B1420 (engenheiro 31/12): na cobrança diária (B1227), a nota "não tem margem" ou "não há margem" segura igual a "sem margem". "Não tem margem para outro empréstimo" não segura. `B1420 = 0` desliga.
 - B1421 (engenheiro 31/12): o aviso do Não Me Perturbe não sai e a conversa não fecha quando uma nota do agente de até 48 h proíbe mensagem automática ou a do Não Me Perturbe; o agente é chamado. `B1421 = 0` desliga.
 - B1422 (engenheiro 31/12): a mensagem das trocas (B1202) não cobra a anuência nem o desbloqueio da proposta cujo NÚMERO está em "⛔ NUVEM: não cobrar…" numa nota do agente de até 48 h; "já foi paga" na nota conta como paga. `B1422 = 0` desliga.
+- B1423 (engenheiro 31/12): o desfecho do agente "sem troca … conversa fechada" segura o lembrete "ainda tem interesse na simulação?", igual a "sem margem" (B971), enquanto o cliente não escrever de novo. `B1423 = 0` desliga.
+- B1424 (engenheiro 31/12): na troca fora do C6, com o último retorno do banco pedindo documento e sem notícia da anuência, a régua não fala em pedido do saldo, prazo nem Dias (igual à B1005 no C6). Documento aceito → a contagem começa dali. `B1424 = 0` desliga.
+- B1425 (engenheiro 31/12): tarefa da nota que já começa com RESOLVIDO fecha sozinha e não vira falha; com "mas", "falta" ou "ainda", segue aberta. `B1425 = 0` desliga.
