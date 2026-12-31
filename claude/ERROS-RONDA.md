@@ -2015,3 +2015,5 @@
   - **ABERTA, falta o OK da Stefany:** 6351 (final 3888, prometido 15h10). Seguem 6389, 6223 e 6278.
   - **Não examinadas:** 6425 e as abertas de antes (6375, 6377, 6380, 6383, 6388, 6391, 6395, 6397 e 6398). 6382 (final 0367): a nota de 30/12 dizia "hoje", por isso não segurou no dia 31; não mudei.
   - **Próximo número livre: B1419**; robô 18.21.
+
+- **31/12 — RESERVA do engenheiro da nuvem (rodada das 11:43): B1419** (falhas 6433 e 6434, final 7743: "não precisa abrir o link de novo" a quem já concluiu; mexo só na `b829Fp`) **e B1420** (falha 6435, final 5545: cobrança do desbloqueio contra a nota; mexo só na leitura da nota do radar). **Próximo número livre: B1421**; robô 18.21.
