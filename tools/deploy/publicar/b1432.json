@@ -1,0 +1,6 @@
+[
+ [
+  "if ((mm = cmd.match(/^TELEFONE\\s+(?:CERTO|DO\\s+CLIENTE|WHATSAPP)\\b",
+  "/* B1432 (engenheiro 31/12, falha 6488, final 8685): 'TELEFONE CERTO <cpf> <telefone>' com telefone de 11 números era recusado: o trecho do CPF aceita espaço e engolia o 1º número do telefone. Agora tenta antes o CPF de 11 números certos; não casou = como era. B1432 = 0 desliga */ if ((mm = (String(env.B1432 || '1') !== '0' && cmd.match(/^TELEFONE\\s+(?:CERTO|DO\\s+CLIENTE|WHATSAPP)\\b\\s*:?\\s*(?:CPF\\s*:?\\s*)?(\\d{3}\\.?\\d{3}\\.?\\d{3}[-\\/ ]?\\d{2})(?!\\d)\\s*[:\\-–—]?\\s*(?:TEL(?:EFONE)?\\s*:?\\s*)?\\+?([\\d ()\\-]{10,20})\\s*$/i)) || cmd.match(/^TELEFONE\\s+(?:CERTO|DO\\s+CLIENTE|WHATSAPP)\\b"
+ ]
+]
