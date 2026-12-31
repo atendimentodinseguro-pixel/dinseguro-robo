@@ -2120,3 +2120,12 @@
   - As de antes continuam, não reabri. **Próximo número livre: B1433**; robô 18.21.
 
 - **31/12 — RESERVA do engenheiro da nuvem (rodada das 15:19): B1433** (falha 6494, final 7970: FACTA com "OZ - Bloqueio geral de acessos (Natal e Ano Novo)" parava no agente; mexo só na troca de banco da `f2Confere`). **Próximo número livre: B1434**; robô 18.21.
+
+- **31/12 15:28 — engenheiro da nuvem (por API, sem Chrome), rodada das 15:19: falhas 6491 a 6494.** Nenhuma mensagem do engenheiro a cliente; 1 nota e 1 retorno (final 7970).
+  - **B1433 PUBLICADA 15:26** (Action 53016746886: "publicado: 1 trecho(s) · tamanho 3915632 → 3916008 · ar igual ao enviado: true · configurações iguais: true"). **Ainda não vista com cliente de verdade.**
+  - **B1433** (6494 e 6492, final 7970, vistas): às 15:12 a FACTA recusou a digitação com "OZ - Bloqueio geral de acessos (Natal e Ano Novo)" e o pedido parou no agente. É o banco fechado para todos, não recusa do cliente. Agora segue para o próximo banco da régua (B054). `teste_b1433` 8·0 (o código de antes erra 3). `B1433 = 0` desliga. **Limites:** invalidez continua com o agente (B456: fora da FACTA a comissão é ruim); vale só para empréstimo novo. Aumento e renovação na FACTA não foram mexidos e podem parar pelo mesmo motivo.
+  - **Final 7970:** o cliente ainda não escolheu entre as opções 1 e 2 (o agente perguntou às 15:16). Nota explicando que agora DIGITAR ou COM CARÊNCIA funciona, e retorno às 15:50.
+  - **Vistas por repetição:** 6491 (final 3888, vale a 6351: falta o OK da Stefany para usar a base do extrato no aumento; o agente simulou à mão R$ 5.226,31 e espera o sim do cliente) · 6493 (final 8591, vale a 6463).
+  - **ABERTAS, só com o computador do atendimento** (New Corban lido às 15:20): Aprova na ANALISE CORBAN da 980787926 (final 2239, desde 12:00) e da 980762741 (final 8591, desde 14:15) · cancelar a 980789145 (6490, final 7368; retorno às 15h45). **Stefany avisada no celular nesta rodada.** As de antes continuam, não reabri.
+  - **Bateria (B1015), um lado de cada vez, 16 ao mesmo tempo, 5 min:** falham os 11 antigos e o `pronto_b914_teste`, que só muda a hora no texto; o resto saiu igual.
+  - **Próximo número livre: B1434**; robô 18.21.
