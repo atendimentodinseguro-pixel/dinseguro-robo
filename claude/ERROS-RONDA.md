@@ -1865,3 +1865,12 @@
   - **Sem mudança no New Corban:** 980766721, 980782008, 980672285, 980712348, 980750919, 980761576, 980731426 (ANDAMENTO), 980731427 (PENDENTE) e 980744167 (sem assinatura desde 28/12).
   - **Continuam abertas, não reabri:** as outras.
   - **Próximo número livre: B1396**; robô 18.20.
+
+- **31/12 06:40 — engenheiro da nuvem (por API, sem Chrome), rodada das 06:10: falhas 6300 a 6304, vistas.** Nenhuma mensagem nem nota do engenheiro a cliente. Outra sessão do engenheiro rodou ao mesmo tempo e publicou antes a B1396, a B1397 e a B1399; as minhas, iguais no objetivo, foram descartadas sem publicar.
+  - **6302 e 6303** (final 2180): alarme falso. "Só vale se você liberar no Meu INSS" é a explicação da B102 a quem pediu cancelamento. **B1398 PUBLICADA 06:28** ("publicado: 1 trecho(s) · tamanho 3871427 → 3872111 · ar igual ao enviado: true · configurações iguais: true"). `teste_b1398` 9·0 (o código de antes erra 2). O cliente recusou por causa da data (18/01) e está com a 00 K; não insistir.
+  - **6301** (final 3221) e **6300** (final 7021): resolvidas pela B1396 e pela B1397 da outra sessão. A cliente 3221 já tinha recebido o sem margem às 06:02.
+  - **6304** (final 7021), **B1399 da outra sessão.** Cliente ainda sem a consulta do CPF certo (final 2873); retorno marcado 31/12 7h15.
+  - **Falta na B1399 (testado, NÃO publicado):** (a) o cliente que manda o 2º CPF não recebe confirmação, porque o texto é igual ao primeiro e a trava de texto repetido segura; passar `1` no último parâmetro da `cltManda` naquele caso resolve. (b) No fluxo que veio do INSS (`C.inss`), o CPF novo pode ser de aposentado e agora vai para a consulta do CLT.
+  - **Bateria (B1015), 673 arquivos:** falham só os 11 antigos, com a mesma saída antes e depois. Hora fixada em 18h por `NODE_OPTIONS="-r arquivo.cjs"` e `/tmp` separado com `unshare -m`: assim as duas versões rodam ao mesmo tempo sem erro falso, em menos de 3 minutos.
+  - **Continuam abertas, não reabri:** 6288 e as outras de antes.
+  - **Próximo número livre: B1400**; robô 18.20.
