@@ -2468,3 +2468,4 @@
   - **QUALI AINDA FORA DO AR às 18:44, sem conserto nosso:** aumento sem oferta, finais 7668 (6787) e 0818 (6790). Nova tentativa é da B884; não li a fila.
   - **Bateria (B1015), só `nuvem/`, 746 antes e 747 depois, um lado de cada vez:** falham os 11 antigos, o `pronto_b914_teste` (muda a hora) e os `teste_b1487`, `b1488` e `b1489` (reserva), iguais antes e depois; o `b1162` só troca a ordem de uma linha.
   - As outras 18 da lista já estavam neste diário, não reabri. **Próximo número livre: B1501**; robô 18.24.
+  - **6791** (final 7668, 18:47), vista: mesma queda do Quali, 21 min depois da 6787. O intervalo bate com a nova tentativa da B884.
