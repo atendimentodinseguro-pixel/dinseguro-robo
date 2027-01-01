@@ -2399,3 +2399,6 @@
   - **6682** (final 3268), sem conserto: Qualibank ainda "running" às 15:10, na hora prevista da nova tentativa da B884 (até 6, no total). Achei a conversa (pelos contatos, não pela busca do chat): etiqueta de sem margem e fechada às 14:06; se o banco responder com oferta, ela sai pela fila. Não li a fila.
   - **Bateria (B1015), 734 de cada lado, só `nuvem/`, na hora real (15h):** falham os 11 antigos e o `pronto_b914_teste` (muda a hora), iguais antes e depois.
   - As outras da lista já estavam neste diário, não reabri. **Próximo número livre: B1485**; robô 18.23.
+
+- **01/01 15:25 — chat da auditoria (conta 2): abas do robô reabertas (15:16 a 15:18).** Sem sinal desde 10:35. Autorização permanente para reabrir salva no arquivo 14. **Quali fora do lado deles desde ~08:30** (a API responde 504); Daycoval não responde. Campanha do feriado: o único conjunto ligado terminou em 17/12 com a verba gasta; lance não mexido.
+  - **Visto duas vezes hoje (08:29 e 15:16), não corrigido:** ao abrir o C6 pela página de login, a própria aba fica "parada" por até 4 min, achando que há outra aba do C6 trabalhando (`c6dono1799`).
