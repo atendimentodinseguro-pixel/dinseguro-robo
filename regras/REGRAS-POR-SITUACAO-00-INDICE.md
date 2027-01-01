@@ -797,3 +797,6 @@
 
 - B1459 (engenheiro 01/01): a cesta (B797) não chama o agente para oferecer o produto que a nota dele proíbe com "⛔ NUVEM: não oferecer o aumento, a não ser que ela peça" (recusa firme, últimos 15 dias). "Não oferecer agora" não segura: um "não" não é definitivo. `PEDIDO À NUVEM: OFERTA AUMENTO` mais novo libera. `B1459 = 0` desliga.
 - B1460 (engenheiro 01/01): a oferta que sai do CPF (também pelo CONSULTAR CPF do agente) deixa de fora a troca do contrato que a nota do agente proíbe **pelo número**: "⛔ NUVEM: não oferecer a troca 377000111-7" (últimos 15 dias; com "agora" ou "hoje", 24 h). `PEDIDO À NUVEM: TROCA <contrato>` mais novo libera. `B1460 = 0` desliga.
+
+- B1461 (engenheiro 01/01): o ACOMPANHAMENTO DO DIA não chama o agente quando a nota mais nova dele, depois da última fala do cliente, tem RETORNO COMBINADO para outro dia e diz que o cliente "NÃO assinou nada" ou "nenhum toque antes de…" (regra B404). Quem assinou segue como antes. `B1461 = 0` desliga.
+- B1462 (engenheiro 01/01): o follow-up da manhã não manda "ainda tem interesse na simulação?" quando o agente fechou a conversa com "→ conversa fechada" no título e a nota diz "retorno de sem margem" ou "DESFECHO: SEM MARGEM", mesmo que o desfecho tenha saído em conversa anterior. Oferta nova com valor depois da nota libera. `B1462 = 0` desliga.
