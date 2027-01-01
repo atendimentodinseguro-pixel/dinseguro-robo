@@ -2257,3 +2257,10 @@
   - **Bateria (B1015), 714 antes e 715 depois, só `nuvem/`, relógio 10 h atrás:** falham os 11 antigos e o `pronto_b914_teste`; a saída só muda no nome da pasta e na hora.
   - **ATENÇÃO:** a rota `/ag/falhas` só mostra as últimas 24 h. As abertas de 31/12 vão sumindo da lista durante o dia de 01/01 sem terem sido resolvidas; continuam valendo por este diário.
   - As outras 57 abertas continuam, não reabri. **Próximo número livre: B1456**; robô 18.23.
+
+- **01/01 06:19 — engenheiro da nuvem (por API, sem Chrome), rodada das 06:10: falha 6348 vista.** Nenhuma falha nova na lista (as 57 já estavam neste diário). Nenhuma mensagem do engenheiro a cliente, nenhuma nota.
+  - **6348** (final 7595): em 31/12 às 09:16 o CONSULTAR CPF do agente mandou "Em instantes te mando o valor certinho" e depois não simulou, porque a C6 980787055 estava aberta. **Causa:** o aviso saía antes da conferência no New Corban. Vale também para o CPF digitado pelo cliente.
+  - **B1456 PUBLICADA 06:19** (Action 53118344727: "publicado: 5 trecho(s) · tamanho 3941093 → 3942707 · ar igual ao enviado: true · configurações iguais: true"). Confere antes; com proposta aberta sai só o texto neutro da B1163, sem a 00 C. Contador `b1456_neutro`. `teste_b1456` 11·0 (o código de antes erra 6). **Ainda não vista com cliente.**
+  - **Limite:** New Corban com erro ou acima de 5 s = aviso como antes. Não vale no Botmaker.
+  - **Bateria (B1015), 715 antes e 716 depois, só `nuvem/`, relógio 14 h atrás:** falham os 11 antigos e o `pronto_b914_teste` (só muda a hora); o resto saiu igual. Com `/tmp` próprio e 12 ao mesmo tempo, os dois lados levaram 5min45.
+  - As outras 56 abertas continuam, não reabri. **Próximo número livre: B1457**; robô 18.23.
