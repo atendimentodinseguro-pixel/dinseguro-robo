@@ -2250,10 +2250,10 @@
   - **Bateria (B1015), 713 antes e 714 depois, só `nuvem/`, relógio 10 h atrás:** falham os 11 antigos, o `pronto_b914_teste` (só muda a hora) e o `b781` (igual nos dois lados). Rodar os dois lados juntos sem `TMPDIR` separado faz os testes trocarem arquivo temporário e dá erro falso; repetidos separados, iguais. O `b1025` precisou de `B1454: '0'` na cena da B1025 desligada, como já tinha a B1305 (a leitura da conversa fechada é a da etiqueta).
   - **6445, segunda parte** (zelador e a 00 N) e as outras 57 abertas continuam, não reabri. **Próximo número livre: B1455**; robô 18.23.
 
-- **01/01 03:20 — engenheiro da nuvem (por API, sem Chrome), rodada das 03:10: falha 6445 vista.** Nenhuma falha nova na lista (as 57 já estavam neste diário). Nenhuma mensagem do engenheiro a cliente, nenhuma nota.
+- **01/01 03:20 — engenheiro da nuvem (por API, sem Chrome), rodada das 03:10: falha 6445 vista.** Nenhuma falha nova na lista (as 58 já estavam neste diário). Nenhuma mensagem do engenheiro a cliente, nenhuma nota.
   - **6445, segunda parte** (final 0831): cliente com a 00 N escreveu no Atendimento 8 às 11:05, o agente respondeu às 11:09 no Atendimento 7, e o zelador chamou o agente de novo pela primeira conversa.
   - **B1455 PUBLICADA 03:18** (Action 53099551706: "publicado: 3 trecho(s) · tamanho 3938561 → 3941093 · ar igual ao enviado: true · configurações iguais: true"). Só para quem tem a 00 N: resposta nossa em outra conversa, depois da última fala dele, conta como respondido; o toque da simulação e o do link não saem nem chamam o agente. Contadores `b1455_resp` e `b1455_toque`. `teste_b1455` 15·0 (o código de antes erra 5). **Ainda não vista com cliente:** o zelador só trabalha das 8h às 21h.
   - **Limite:** o acompanhamento de proposta em andamento e a promessa não cumprida continuam chamando o agente mesmo com a 00 N; leitura que falha = chama como antes.
   - **Bateria (B1015), 714 antes e 715 depois, só `nuvem/`, relógio 10 h atrás:** falham os 11 antigos e o `pronto_b914_teste`; a saída só muda no nome da pasta e na hora.
   - **ATENÇÃO:** a rota `/ag/falhas` só mostra as últimas 24 h. As abertas de 31/12 vão sumindo da lista durante o dia de 01/01 sem terem sido resolvidas; continuam valendo por este diário.
-  - As outras 56 abertas continuam, não reabri. **Próximo número livre: B1456**; robô 18.23.
+  - As outras 57 abertas continuam, não reabri. **Próximo número livre: B1456**; robô 18.23.
