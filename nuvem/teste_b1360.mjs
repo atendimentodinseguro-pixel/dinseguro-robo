@@ -12,7 +12,7 @@ const smart = (t, v) => { const o = J(ofertaF); o.result.simulations.forEach(x =
 const NB = String(mundo().f.beneficio || '').replace(/\\D/g, '').replace(/^0+/, ''); T('o mundo tem benefício', NB.length > 5, NB);
 const FP = { idade: 50, nascimento: '10/05/1976', especie: '21' };
 const data = (w, d) => w.db.prepare('INSERT OR REPLACE INTO kv (k, v, exp) VALUES (?, ?, ?)').run('cota1333:' + NB, JSON.stringify({ d }), Date.now() + 9e9);
-const em = anos => { const d = new Date(); return (d.getFullYear() + anos) + '-12-27'; };
+const em = anos => { const d = new Date(Date.now() - 3 * 864e5); d.setFullYear(d.getFullYear() + anos); return d.toISOString().slice(0, 10); };   /* 01/01: era sempre 27/12 do ano de hoje + anos e errava depois da virada do ano */
 const PP = (w, o = {}) => ({ fone: FONE, fEnvio: FONE, sid: 'sess', conv: 'c'.repeat(24), nome: 'Maria Teste', nm: 'Maria', cpf: '12345678909', esp: o.esp || '21', idade: 50, ficha: Object.assign({}, w.f, { renda: 1773.6 }), conta: w.f.conta });
 const pede = (w, o) => { const mo = {}; return W.aumOfereceP(w.env, PP(w, o), 1773.6, 'pedido do agente (B676)', { margem: 1.2, extrato: true }, true, mo).then(r => ({ r, mo })); };
 const pz = w => w.M.sims.map(s => s.banco + s.body.term).join();

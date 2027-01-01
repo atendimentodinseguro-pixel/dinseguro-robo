@@ -820,3 +820,4 @@
 - B1478 (engenheiro 01/01): a renovação digitada pela nuvem (FACTA e C6) usa a conta corrente do extrato recente do INSS, do mesmo benefício, quando o cliente não informou outra (completa a B805 e a B1145). `B1478 = 0` desliga.
 - B1479 (engenheiro 01/01): completa a B1308 e a B1469: com pedido de saúde aberto no telefone (72 h), a sobra de nota que fala do risco, do socorro ou da visita fica na lista da Stefany, não vira tarefa do agente. `B1479 = 0` desliga.
 - B1480 (engenheiro 01/01): "não vou te mandar mais proposta nem link" não conta como promessa nossa: o zelador não chama o agente para entregar. Outra promessa na mesma mensagem continua contando. `B1480 = 0` desliga.
+- B1481 (engenheiro 01/01): completa a B947: cliente novo, ainda sem pedido na nuvem, que já mandou o extrato também não recebe oferta de troca de contrato que o extrato não traz mais (antes a nuvem só conferia isso em quem já tinha pedido). `B1481 = 0` desliga.

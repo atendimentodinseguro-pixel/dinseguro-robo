@@ -1,0 +1,10 @@
+// B1481: gera tools/deploy/publicar/b1481.json e aplica no nuvem/worker.js
+import fs from 'node:fs';
+const W = new URL('../../nuvem/worker.js', import.meta.url).pathname; let s = fs.readFileSync(W, 'utf8');
+const a1 = "const extCtr968 = (env, f) => f && b968On(env) ? async (fone, so) => { const L = await f(fone); let P = null; try { P = await f2Pega(env, String(fone || '')); } catch (e) {} return";
+const n1 = String.raw`/* B1481 (engenheiro 01/01, falha 6652, final 8911): cliente novo, sem margem, mandou o extrato e a oferta levou uma troca de contrato já excluído nele. O pedido do cliente só é gravado depois da oferta; sem pedido, a leitura do extrato vinha só do livro da B968, que não diz quantos contratos o extrato declara, e a B947 não podia tirar o contrato encerrado. Agora, na oferta de quem ainda não tem pedido, vale a leitura inteira guardada (até 36 h). B1481 = 0 desliga; contador b1481_semped */
+async function semPed1481(env, fone) { try { if (String((env && env.B1481) || '1') === '0') return null; const E = await extCache807(env, { fone: String(fone || '') }); if (!E || !E.ok || E.outro || !Array.isArray(E.ctr) || !E.ctr.length) return null; let C = E.ctr; try { C = ctr944(E.ctr, E.tab, env) || C; } catch (e) {} if (b931On(env) && String(env.B931_CENT || '1') !== '0') { try { C.cent931 = cent931(Object.assign({}, E, { ctr: C })); } catch (e) {} } C.decl947 = (+E.ativos || 0) + (+E.susp || 0); C.nb947 = nb1687(E.nb); try { await cntMais(env, 'b1481_semped'); } catch (e) {} return C; } catch (e) { return null; } }
+` + a1.replace('const L = await', 'let L = await').replace(" return", " if (!L && !P && !so) L = await semPed1481(env, fone); /* B1481 */ return");
+const T = [[a1, n1]];
+for (const [v, n] of T) { if (s.split(v).length !== 2) throw new Error('trecho não é único: ' + (s.split(v).length - 1)); s = s.replace(v, () => n); }
+fs.writeFileSync(W, s); fs.writeFileSync(new URL('./publicar/b1481.json', import.meta.url).pathname, JSON.stringify(T, null, 1));
