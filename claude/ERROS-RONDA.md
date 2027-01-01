@@ -2272,3 +2272,12 @@
   - **6599** (final 7362): alarme falso, conferido: a despedida saiu às 08:02 na outra conversa aberta (6b36e23c06cda9acffe83734). É a B1347, na reserva, que espera o OK da Stefany junto com o `ZEL_OUTRACONV`.
   - **Bateria (B1015), 716 antes e 717 depois, só `nuvem/`, na hora real (08h):** mesmas falhas dos dois lados: os 11 antigos, o `pronto_b914_teste` (só muda a hora) e `b1039`, `b1360`, `b1412` e `b980`, que erram pela hora (com o relógio 14 h atrás, 0 errados nos dois lados).
   - As outras 56 abertas continuam, não reabri. **Próximo número livre: B1458**; robô 18.23.
+
+- **01/01 08:50 — engenheiro da nuvem (por API, sem Chrome), rodada das 08:37: falhas 6601 e 6602 vistas.** Nenhuma mensagem do engenheiro a cliente, nenhuma nota.
+  - **6601** (final 3240): às 08:12 a régua disse "o banco está enviando o pedido do saldo" com o benefício bloqueado por TBM e a portabilidade em AGUARDA REFIN. **Causa:** o refin foi para ANALISE INTERNA em 31/12 às 23:00, e a B1228 só segurava em CONSULTA MARGEM. O agente já tinha corrigido com o cliente às 08:12; retorno conferido pela rota: 02/01 às 9h.
+  - **B1458 PUBLICADA 08:49** (Action 53134266800: "publicado: 1 trecho(s) · tamanho 3944188 → 3944897 · ar igual ao enviado: true · configurações iguais: true"). Contador `b1458_espera`. `teste_b1458` 6·0 (o código de antes erra 2). **Ainda não vista com cliente.** **Limite:** se o cliente já desbloqueou e o refin passa por ANALISE INTERNA, a frase também espera; sai quando o refin anda.
+  - **6602** (final 7133), vista por repetição da 6603.
+  - **ABERTA 6603** (finais 6693 e 7133), só com o computador do atendimento: robô do Chrome sem pegar pedido e esteira do C6 sem leitura desde cerca de 00:20, pelas notas dos agentes (não leio a batida daqui). O pedido de conferir a C6 980789173 (final 7133) ficou na fila. Stefany avisada no celular nesta rodada.
+  - **ABERTA 6604** (final 6733), precisa da Stefany: o menu do anúncio, no bot do Zap, mostra R$ 10.000,00 em 108x de R$ 229,93 a qualquer um, até a quem já é cliente e está sem margem. Mudar o menu é decisão dela. O cliente disse que está sem comida; o agente está atendendo, com retorno hoje às 11h.
+  - **Bateria (B1015), 717 antes e 718 depois, só `nuvem/`, relógio 14 h atrás:** falham os 11 antigos e o `pronto_b914_teste` (só muda a hora); o resto saiu igual. Os dois lados levaram 5min47.
+  - As outras 56 abertas continuam, não reabri. **Próximo número livre: B1459**; robô 18.23.
