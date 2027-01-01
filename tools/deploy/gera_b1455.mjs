@@ -1,0 +1,17 @@
+// B1455: gera tools/deploy/publicar/b1455.json e aplica no nuvem/worker.js
+import fs from 'node:fs';
+const W = new URL('../../nuvem/worker.js', import.meta.url).pathname; let s = fs.readFileSync(W, 'utf8');
+const a1 = "async function zelUm(env, r) {   /* uma conversa (chamada pela fila dinseguro-fila ou direto) */";
+const n1 = `/* B1455 (engenheiro 01/01, falha 6445, final 0831): cliente com a 00 N escreveu numa conversa, o agente respondeu em outra, e o zelador chamou o agente de novo pela primeira. Agora, só para quem tem a 00 N: (1) resposta nossa em outra conversa, depois da última fala dele, conta como respondido; (2) o toque da simulação e o do link não saem nem chamam o agente (a mensagem já era barrada pela B1305). O fechamento, a promessa e o acompanhamento de proposta em andamento continuam. Leitura falhou = como era. B1455 = 0 desliga; contadores b1455_resp e b1455_toque */
+const b1455N = async (env, fone) => String((env && env.B1455) || '1') !== '0' && (await tem1305(env, fone));
+async function resp1455(env, fone, conv, tU) { try { if (!tU || !(await b1455N(env, fone))) return 0; const f = f13(fone), ids = new Set(); for (const v of [f, f.length === 13 ? f.slice(0, 4) + f.slice(5) : f.slice(0, 4) + '9' + f.slice(4)]) { const g = await zrGet(env, '/api/v2/conversations/chatId/' + v), j = (g && g.http === 200 && g.j) || {}; for (const c of (Array.isArray(j.conversations) ? j.conversations : []).concat(j.conversation || [])) if (c && c._id) ids.add(String(c._id)); }
+  for (const x of await fech1365(env, fone, new Set([String(conv)]))) ids.add(String(x)); ids.delete(String(conv));
+  for (const id of [...ids].slice(0, 5)) { const g = await zrGet(env, '/api/v2/conversations/' + id + '/messages'); const L = ((g && g.http === 200 && g.j && g.j.messages) || []).filter(m => m && !m.isRemoved), u = L.filter(m => m.autor === 'usuario').pop(); const a = L.find(m => !['usuario', 'system', 'comentario'].includes(m.autor) && (Date.parse(m.createdAt) || 0) > tU && !saud953(env, m) && !menu1312(env, m, u) && !AG_AUTO.test(f2TxtMsg(m))); if (a) return Date.parse(a.createdAt); } return 0; } catch (e) { return 0; } }
+`;
+const a2 = "              if ((+S.srN || 0) < 2) { S.srN = (+S.srN || 0) + 1; S.srT = ag; await grava(ag - 24 * 60000);";
+const n2 = "              if (!S.srAv) { const r1455 = await resp1455(env, r.fone, String(c._id), tU); if (r1455) { S.srN = 2; S.srT = ag; S.srAv = ag; await grava(ag); await log(env, 'zel', r.fone.slice(-4) + ' 00 N: já respondido em outra conversa às ' + hm2(r1455) + ' → agente não chamado (B1455)'); try { await cntMais(env, 'b1455_resp'); } catch (e) {} return 0; } }   /* B1455 */\n";
+const a3 = "      if (acao === 'toque' && String(env.B917 || '1') !== '0') { const e917 =";
+const n3 = "      if ((acao === 'toque' || acao === 'toqueLink') && (await b1455N(env, r.fone))) { delete S.prox; if (S.n1455 !== zelDia(ag)) { S.n1455 = zelDia(ag); try { await log(env, 'zel', r.fone.slice(-4) + ' toque NÃO sai: cliente com a 00 N (B1455)'); await cntMais(env, 'b1455_toque'); } catch (e) {} } await grava(ag); return; }   /* B1455 */\n";
+const T = [[a1, n1 + a1], [a2, n2 + a2], [a3, n3 + a3]];
+for (const [v, n] of T) { if (s.split(v).length !== 2) throw new Error('trecho não é único: ' + v.slice(0, 60)); s = s.replace(v, () => n); }
+fs.writeFileSync(W, s); fs.writeFileSync(new URL('./publicar/b1455.json', import.meta.url).pathname, JSON.stringify(T, null, 1));
