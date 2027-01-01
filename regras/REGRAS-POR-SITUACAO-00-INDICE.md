@@ -831,3 +831,4 @@
 - B1492 (engenheiro 01/01): "sim" sem número à última pergunta do AGENTE, que não falava da oferta, não vira escolha da oferta completa: nada é digitado e o agente é chamado. `B1492 = 0` desliga.
 - B1493 (engenheiro 01/01): SEGUNDO BANCO confere de novo, na hora de enviar, se a proposta anterior foi assinada; foi → não digita. `B1493 = 0` desliga.
 - B1494 (engenheiro 01/01): a tarefa "prometemos e não mandamos" também fecha pelo encerramento do agente quando a conversa já foi fechada pelo relógio (completa a B1482). `B1494 = 0` desliga.
+- B1495 (engenheiro 01/01): cliente com dois benefícios: `PEDIDO À NUVEM: OFERTA AUMENTO NB <número do benefício, inteiro ou os 4 últimos>` faz a oferta, a simulação e a digitação pelo benefício indicado. Sem NB, vale o principal, como antes. Pensão: confira antes, no extrato, se ela tem data para acabar. `B1495 = 0` desliga.
