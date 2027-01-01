@@ -1,0 +1,18 @@
+[
+ [
+  "function prazo1416(env, tx, fase, ag) { try {",
+  "/* B1463 (engenheiro 01/01, falhas 6613 e 6614, finais 0854 e 1811): a B1416 só lia a palavra 'cobrança' com prazo de DIA. Passaram 'não mandar desbloqueio nem vídeo de anuência antes de 04/01' e 'não mandar cobrança do desbloqueio, link, vídeo… antes da decisão', as duas com RETORNO COMBINADO para depois. Agora também segura quando a ordem diz o nome da fase (desbloqueio ou anuência) antes do prazo, e o prazo pode ser 'antes da decisão'. A mesma nota precisa ter o retorno de hoje em diante (B1227). B1463 = 0 desliga; conta no b1416_prazo */\nfunction fase1463(env, c, fase) { if (String((env && env.B1463) || '1') === '0') return false; const m = /(?<![a-zà-ú])(?:n[ãa]o|nem)\\s+(?:mandar|cobrar|enviar|repetir|pedir)(?![a-zà-ú])([\\s\\S]*?)(?<![a-zà-ú])(?:at[ée]|antes\\s+d[aeo])\\s+(?:o\\s+|a\\s+)?(?:dia\\s+\\d|\\d{1,2}\\/\\d{1,2}|amanh[ãa]|s[áa]bado|domingo|segunda|ter[çc]a|quarta|quinta|sexta|retorno|decis[ãa]o)/i.exec(c); return !!m && (fase === 'desbloqueio' ? /desbloque/i : /anu[êe]ncia/i).test(m[1]); }\nfunction prazo1416(env, tx, fase, ag) { try {"
+ ],
+ [
+  "if (!DIA.test(c) || !/\\b(?:n[ãa]o|nem)\\s+(?:mandar|cobrar|enviar|repetir)\\b/i.test(c)) continue;",
+  "if (fase1463(env, c, fase)) return true; /* B1463 */ if (!DIA.test(c) || !/\\b(?:n[ãa]o|nem)\\s+(?:mandar|cobrar|enviar|repetir)\\b/i.test(c)) continue;"
+ ],
+ [
+  "const L = P && P.cpf ? await zjNcStages(env, P.cpf) : null; const D = zj1118(",
+  "const L = await ass1464(env, P, P && P.cpf ? await zjNcStages(env, P.cpf) : null); /* B1464 */ const D = zj1118("
+ ],
+ [
+  "async function zjNcStages(env, cpf) {",
+  "/* B1464 (engenheiro 01/01, falha 6615, final 3729): o New Corban demora a tirar o C6 de 'esperando assinatura'; o fechamento das 24 h lia só ele e escreveu 'recebeu o link e não assinou' de quem já tinha assinado. Agora, se TODAS as propostas que esperam assinatura são do C6 e a esteira do Autorizador (lida há menos de 24 h) mostra a formalização CONCLUÍDA, conta como assinada. Uma delas sem prova, ou de outro banco = como antes. B1464 = 0 desliga; contador b1464_ass */\nasync function ass1464(env, P, L) { try { if (String((env && env.B1464) || '1') === '0' || !Array.isArray(L) || !L.includes('awaiting_formalization') || L.includes('in_progress') || L.includes('paid')) return L; const E = await c6Le(env); if (!E || Date.now() - (+E.tl || +E.t || 0) > 864e5) return L; const cN = String(P.cpf).replace(/\\D/g, '').replace(/^0+/, ''), r = await ncReq2(env, 'GET', '/proposals?search=' + cN + '&search_type=cpf&per_page=30'), ag = Date.now(); const A = ((r && r.data) || []).filter(x => x && x.stage === 'awaiting_formalization' && String((x.customer || {}).cpf || '').replace(/\\D/g, '').replace(/^0+/, '') === cN && ag - (Date.parse(String((x.dates || {}).created_at || '').replace(' ', 'T')) || 0) < 120 * 864e5); if (!A.length || !A.every(x => { const e = /c6/i.test(String((((x.proposal || {}).bank) || {}).name || '')) && E.p[String((x.bank_reference || {}).proposal_number || '')], t = e ? c6Txt(e) : ''; return /CONCLU/i.test(t) && c6AssTx(t); })) return L; try { await cntMais(env, 'b1464_ass'); } catch (e) {} return L.map(x => x === 'awaiting_formalization' ? 'in_progress' : x); } catch (e) { return L; } }\nasync function zjNcStages(env, cpf) {"
+ ]
+]

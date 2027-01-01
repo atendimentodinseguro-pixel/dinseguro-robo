@@ -800,3 +800,6 @@
 
 - B1461 (engenheiro 01/01): o ACOMPANHAMENTO DO DIA não chama o agente quando a nota mais nova dele, depois da última fala do cliente, tem RETORNO COMBINADO para outro dia e diz que o cliente "NÃO assinou nada" ou "nenhum toque antes de…" (regra B404). Quem assinou segue como antes. `B1461 = 0` desliga.
 - B1462 (engenheiro 01/01): o follow-up da manhã não manda "ainda tem interesse na simulação?" quando o agente fechou a conversa com "→ conversa fechada" no título e a nota diz "retorno de sem margem" ou "DESFECHO: SEM MARGEM", mesmo que o desfecho tenha saído em conversa anterior. Oferta nova com valor depois da nota libera. `B1462 = 0` desliga.
+
+- B1463 (engenheiro 01/01): a cobrança diária do desbloqueio e da anuência também respeita a nota do agente que diz a fase ("não mandar desbloqueio nem vídeo de anuência antes de 04/01") ou que espera a decisão ("não mandar cobrança do desbloqueio… antes da decisão"), sempre com `RETORNO COMBINADO: dd/mm` de hoje em diante na mesma nota (completa a B1416, regra B1227). `B1463 = 0` desliga.
+- B1464 (engenheiro 01/01): no fechamento das 24 h, C6 com formalização CONCLUÍDA na esteira do Autorizador (lida há menos de 24 h) conta como assinado, mesmo que o New Corban ainda diga "esperando assinatura". Só quando todas as propostas à espera de assinatura têm essa prova. `B1464 = 0` desliga.
