@@ -2423,3 +2423,10 @@
   - As outras 20 já estavam neste diário, não reabri. **Próximo número livre: B1491**; robô 18.24.
 
 - **01/01 16:15 — chat de relatórios (conta 2): B1487, B1488 + robô 18.23 e B1489 PRONTAS NA RESERVA, nada publicado** (`tools/deploy/reserva/b1487/COMO-PUBLICAR.md` tem as três). Esperam o OK da Stefany. Causa da B1487, confirmada no banco: a conversa web nova não tinha `wcli:`, a `vis1277` a escondeu, e a linha do cliente na tabela `ag` continuou na conversa do 0800. Testes 26·0, 32·0, 30·0 (robô) e 17·0; bateria de 737 de cada lado sem falha nova. **Os números continuam reservados.** Próximo livre: o que o engenheiro deixou acima; robô 18.24.
+
+- **01/01 16:30 — engenheiro da nuvem (por API, sem Chrome), rodada das 16:26: falhas 6695 a 6698 vistas.** Nada publicado, nenhuma mensagem do engenheiro a cliente, nenhuma nota.
+  - **6697** (final 9911), resolvida sozinha: a FACTA recusou o CEP do cadastro, a nuvem pediu, a pessoa respondeu às 16:20 e o link saiu às 16:21 (FACTA 125748452, R$ 1.605,91).
+  - **6698** (final 9911), sem conserto: o bônus do aumento não saiu porque o Qualibank segue fora do ar. Pelo código, a rede da B1216 tenta de novo (até 3 vezes, 40 min entre elas, das 8h às 21h); não vi acontecer. A nota do agente também manda oferecer o aumento depois do link.
+  - **6695** (final 6652), sem conserto: mesma causa das 6685 a 6687 e 6689 (Qualibank fora do ar; nova tentativa da B884). Não li a fila.
+  - **6696** (final 5282), repete a 6643, que segue ABERTA com a Stefany (1ª parcela de fevereiro no contrato do C6 em benefício novo). O cliente já assinou a 980789359, em análise no C6; o agente informou a previsão a partir de 17/03 e o retorno está na nota para hoje às 17h15 (não conferi pela rota).
+  - As outras 20 já estavam neste diário, não reabri. **Próximo número livre: B1491**; robô 18.24.
