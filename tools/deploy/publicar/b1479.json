@@ -1,0 +1,10 @@
+[
+ [
+  "if (!x.fone || !(LIGA1219.test(t) || FONE1469.test(t))) return false; const r = await env.DB",
+  "if (!x.fone || !(LIGA1219.test(t) || FONE1469.test(t) || risco1479(env, t))) return false; const r = await env.DB"
+ ],
+ [
+  "async function saude1469(env, x, t, ag) {",
+  "/* B1479 (engenheiro 01/01, falha 6661, final 1376): terceira vez com emergência de saúde. O agente citou a pendência no meio da nota e a sobra da frase (\"O risco CONTINUA\") virou \"TAREFA SUA\" do agente, que não telefona. Completa a B1469: com o telefone marcado por pedido de saúde (72 h), a sobra que fala do risco, da visita ou do socorro também fica com a Stefany. Outro assunto (link, documento, cadastro) e RESOLVIDO seguem como eram. B1479 = 0 desliga; conta no b1308_saude */\nconst risco1479 = (env, t) => String((env && env.B1479) || '1') !== '0' && !/^\\W*RESOLVID[OA]\\b/.test(t) && /\\bRISCOS?\\b|\\bSAUDE\\b|\\bSAMU\\b|\\bSUICID|\\bSE (?:MATAR|MACHUCAR)\\b|\\bASSISTENCIA SOCIAL\\b|\\bPOLICIA\\b|\\bBOMBEIROS?\\b|\\bPEDIR (?:UMA )?VISITA\\b|\\bEMERGENCIA\\b|\\bAMBULANCIA\\b|\\bPRECISA DE UMA PESSOA\\b/.test(t);\nasync function saude1469(env, x, t, ag) {"
+ ]
+]
