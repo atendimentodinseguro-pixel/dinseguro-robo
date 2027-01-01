@@ -1,0 +1,18 @@
+[
+ [
+  "async function portEnvia(D, banco, L, X, job) {",
+  "/* B1496 (engenheiro 01/01, falha 6766, final 2183): a FACTA devolveu 'A tabela desta oferta não está mais habilitada para sua empresa' e a troca aceita parava, à espera do agente. Não é recusa: o aviso manda simular de novo. Agora, com TODOS os envios parados por isso e nenhuma proposta gravada, a nuvem simula e digita de novo sozinha, 1 vez, com chave própria, até 2 h depois do envio. Falhou de novo = agente, como era. B1496 = 0 desliga; contador b1496_tab */\nconst TAB1496 = /tabela desta oferta n[ãa]o est[áa] mais habilitada/i, tab1496 = (job, ag) => !!job && job.estado === 'erro' && !(+job.n1496) && Array.isArray(job.ops) && job.ops.length > 0 && job.ops.every(o => o && TAB1496.test(String(o.erro || '')) && !o.link && !o.pendente && !(o.propostas || []).length) && ag - (+job.tDig || 0) < 2 * 3600000;\nasync function portEnvia(D, banco, L, X, job) {"
+ ],
+ [
+  "+ (X.end1168 ? '-e' + String((X.endFicha || {}).zip_code || '') : '');   /* B948",
+  "+ (X.end1168 ? '-e' + String((X.endFicha || {}).zip_code || '') : '') + (job && +job.n1496 ? '-t1' : '');   /* B1496 */   /* B948"
+ ],
+ [
+  "      if (D.cep1191 && (+job.cepN1191 || 0) < 2 && cepParou1168(job, ag)) {",
+  "      if (D.tab1496 && tab1496(job, ag)) { job.n1496 = 1; job.estado = 'extrato'; job.extratoOk = 1; job.soExtrato = 0; job.ops = []; job.textos = []; job.enviados = 0; for (const k of ['erro', 'pacote', 'foraSo']) delete job[k]; await D.jobPoe(job); n++; try { if (D.conta948) await D.conta948('b1496_tab'); await D.log('PORT …' + String(job.cpf).slice(-4) + ': B1496 o banco disse que a tabela da oferta não está habilitada (não é recusa) → simulo e digito de novo, 1 vez'); } catch (e) {} continue; }   /* B1496 */\n      if (D.cep1191 && (+job.cepN1191 || 0) < 2 && cepParou1168(job, ag)) {"
+ ],
+ [
+  "cep1191:",
+  "tab1496: String((env && env.B1496) || '1') !== '0', cep1191:"
+ ]
+]
