@@ -1,0 +1,10 @@
+[
+ [
+  "async function ret959Le(env, fone, conv, ms, ag) {",
+  "/* B1497 (engenheiro 01/01, falha 6770, final 5829): o agente escreveu 'O retorno das 17h40 está CANCELADO' numa nota curta, sem o título AGENTE NUVEM; a nuvem pulava a nota e chamou às 17h40. Agora a nota sem título que COMEÇA com o cancelamento também cancela (só cancela: não marca retorno). B1497 = 0 desliga */\nconst sol1497 = (env, tx) => String((env && env.B1497) || '1') !== '0' && !/AGENTE NUVEM/.test(tx) && /^[\\s*_]*(?:os?\\s+)?retornos?\\s/i.test(tx) ? le1255(env, String(tx).trim().split('\\n')[0]) : null;\nasync function ret959Le(env, fone, conv, ms, ag) {"
+ ],
+ [
+  "if (!/AGENTE NUVEM/.test(tx) || /^\\s*(?:☁|🛠)/u.test(tx)) continue; const Z = tit1086(env, tx,",
+  "{ const q97 = c55 ? null : sol1497(env, tx); if (q97) { c55 = q97; await tira1255(env, fone, q97, T(m)); continue; } }   /* B1497 */ if (!/AGENTE NUVEM/.test(tx) || /^\\s*(?:☁|🛠)/u.test(tx)) continue; const Z = tit1086(env, tx,"
+ ]
+]

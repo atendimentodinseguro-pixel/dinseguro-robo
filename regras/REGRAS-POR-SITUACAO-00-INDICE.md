@@ -833,3 +833,4 @@
 - B1494 (engenheiro 01/01): a tarefa "prometemos e não mandamos" também fecha pelo encerramento do agente quando a conversa já foi fechada pelo relógio (completa a B1482). `B1494 = 0` desliga.
 - B1495 (engenheiro 01/01): cliente com dois benefícios: `PEDIDO À NUVEM: OFERTA AUMENTO NB <número do benefício, inteiro ou os 4 últimos>` faz a oferta, a simulação e a digitação pelo benefício indicado. Sem NB, vale o principal, como antes. Pensão: confira antes, no extrato, se ela tem data para acabar. `B1495 = 0` desliga.
 - B1496 (engenheiro 01/01): troca parada com "a tabela desta oferta não está mais habilitada" e nenhuma proposta gravada: a nuvem simula e digita de novo sozinha, 1 vez, até 2 h depois do envio. Falhou de novo → agente. `B1496 = 0` desliga.
+- B1497 (engenheiro 01/01): "O retorno das 17h40 está CANCELADO" vale também em nota curta sem o título AGENTE NUVEM, quando a nota começa com essa frase (completa a B1255). `B1497 = 0` desliga.

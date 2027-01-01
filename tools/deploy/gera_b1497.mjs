@@ -1,0 +1,7 @@
+// B1497 (falha 6770): gera o worker novo e o arquivo de trechos. uso: node tools/deploy/gera_b1497.mjs
+import fs from 'node:fs'; const W = new URL('../../nuvem/worker.js', import.meta.url).pathname; let s = fs.readFileSync(W, 'utf8');
+const f = "async function ret959Le(env, fone, conv, ms, ag) {", p = "if (!/AGENTE NUVEM/.test(tx) || /^\\s*(?:☁|🛠)/u.test(tx)) continue; const Z = tit1086(env, tx,";
+const T = [[f, "/* B1497 (engenheiro 01/01, falha 6770, final 5829): o agente escreveu 'O retorno das 17h40 está CANCELADO' numa nota curta, sem o título AGENTE NUVEM; a nuvem pulava a nota e chamou às 17h40. Agora a nota sem título que COMEÇA com o cancelamento também cancela (só cancela: não marca retorno). B1497 = 0 desliga */\nconst sol1497 = (env, tx) => String((env && env.B1497) || '1') !== '0' && !/AGENTE NUVEM/.test(tx) && /^[\\s*_]*(?:os?\\s+)?retornos?\\s/i.test(tx) ? le1255(env, String(tx).trim().split('\\n')[0]) : null;\n" + f],
+ [p, "{ const q97 = c55 ? null : sol1497(env, tx); if (q97) { c55 = q97; await tira1255(env, fone, q97, T(m)); continue; } }   /* B1497 */ " + p]];
+for (const [v, n] of T) { const k = s.split(v).length - 1; if (k !== 1) throw new Error('trecho não é único (' + k + '): ' + v.slice(0, 80)); s = s.replace(v, () => n); }
+fs.writeFileSync(W, s); fs.writeFileSync(new URL('./publicar/b1497.json', import.meta.url).pathname, JSON.stringify(T, null, 1)); console.log(T.length, 'trechos');
