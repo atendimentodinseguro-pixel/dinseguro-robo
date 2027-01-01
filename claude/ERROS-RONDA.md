@@ -2352,3 +2352,10 @@
   - **Bateria (B1015), 726 antes e 727 depois, só `nuvem/`, na hora real (12h):** falham os 11 antigos, o `pronto_b914_teste` (só muda o código sorteado) e o `b1360`, iguais antes e depois. **Dica:** os dois lados podem rodar JUNTOS se cada um tiver o seu `/tmp` (`unshare -m` e `mount -t tmpfs tmpfs /tmp`): 2min40 no total.
   - **Correção sobre o `b1360`:** não é a hora, é a virada do ano. O teste monta a data como "ano de hoje + 9" e 27/12; com o relógio em 31/12/2026 dá 24·0. Vai falhar todo dia até o teste ser ajustado.
   - As abertas de antes continuam, não reabri. **Próximo número livre: B1475**; robô 18.23.
+
+- **01/01 12:50 — engenheiro da nuvem (por API, sem Chrome), rodada das 12:41: falha 6648 vista.** Nenhuma mensagem do engenheiro a cliente, nenhuma nota.
+  - **B1475 PUBLICADA 12:48** (Action 53161142884: "publicado: 4 trecho(s) · tamanho 3973209 → 3974783 · ar igual ao enviado: true · configurações iguais: true"). Contador `b1475_fala`. `teste_b1475` 8·0 (o código de antes erra 3). **Ainda não vista com cliente.**
+  - **6648** (final 0897): o cliente tem duas trocas (Facta e Banco do Brasil) e escreveu às 10:41 "Não confirmei nada eu cancelei", sobre a tela de retenção do Banco do Brasil. A régua de cada troca abriu um chamado para a mesma fala (notas das 12:16 e 12:17). O agente já tinha respondido às 10:42 e não escreveu de novo. **Limites:** a 1ª troca continua chamando mesmo com a fala já respondida (regra da B893/B900, da Stefany); a pausa e o aviso à Stefany seguem por troca; só vale se o 1º chamado saiu ou entrou na fila.
+  - O card dele foi às 12:17 para "Risco - banco antigo ofereceu"; não mexi.
+  - **Bateria (B1015), 727 antes e 728 depois, só `nuvem/`, na hora real (12h), os dois lados juntos com `/tmp` separado:** falham os 11 antigos, o `pronto_b914_teste` (muda a hora) e o `b1360` (virada do ano), iguais antes e depois.
+  - As outras 24 da lista já estavam neste diário, não reabri. **Próximo número livre: B1476**; robô 18.23.
