@@ -1,0 +1,18 @@
+[
+ [
+  "async function rptRoda(env) {",
+  "/* B1475 (engenheiro 01/01, falha 6648, final 0897): cliente com duas trocas escreveu 'Não confirmei nada eu cancelei' e a régua de cada troca abriu um chamado para a mesma fala, com 3 min de diferença. Agora a fala de oferta/desistência chama o agente uma vez por cliente: a régua da outra troca só anota. Só vale se o primeiro chamado saiu mesmo (ou entrou na fila do agente); a pausa da régua e o aviso à Stefany seguem iguais nas duas. Erro de leitura = chama, como era. B1475 = 0 desliga; contador b1475_fala */\nconst k1475 = (R, t) => 'rpt1475_' + String(R.fone).replace(/\\D/g, '').slice(-8) + '_' + t;\nasync function ja1475(env, R, t) { try { if (String((env && env.B1475) || '1') === '0') return false; const r = await env.DB.prepare('SELECT v FROM kv WHERE k = ?1 AND exp > ?2').bind(k1475(R, t), Date.now()).first(); if (!r || !r.v || String(r.v) === String(R.id)) return false; try { await cntMais(env, 'b1475_fala'); } catch (e) {} await log(env, 'f2', String(R.fone).slice(-4) + ' RÉGUA DA PORT: a mesma fala já chamou o agente pela outra troca (NC ' + r.v + ') → só marquei como lida (B1475, NC ' + R.id + ')'); return true; } catch (e) { return false; } }\nasync function marca1475(env, R, t, ret) { try { if (String((env && env.B1475) || '1') !== '0' && /^(?:agente chamado|na fila do agente)/.test(String(ret || ''))) await env.DB.prepare('INSERT OR REPLACE INTO kv (k, v, exp) VALUES (?1, ?2, ?3)').bind(k1475(R, t), String(R.id), Date.now() + 2 * 864e5).run(); } catch (e) {} }\nasync function rptRoda(env) {"
+ ],
+ [
+  "if (R.conv) await chamaClaude(env, ag, R.fone, R.nm, R.conv, msg, '', 'Zap Responder'); else await bmOrdem(env, { id: 'rpt_'",
+  "if (R.conv) return await chamaClaude(env, ag, R.fone, R.nm, R.conv, msg, '', 'Zap Responder'); else await bmOrdem(env, { id: 'rpt_'"
+ ],
+ [
+  "catch (eC) {} } await agente(so1155 ? ",
+  "catch (eC) {} } if (!(await ja1475(env, R, x.t))) await marca1475(env, R, x.t, await agente(so1155 ? "
+ ],
+ [
+  "tentar melhorar; não deu → avisar a Stefany.');   /* B1155 */",
+  "tentar melhorar; não deu → avisar a Stefany.'));   /* B1155, B1475 */"
+ ]
+]
