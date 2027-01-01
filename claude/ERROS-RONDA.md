@@ -2345,3 +2345,10 @@
   - **6645** (final 3819): menu do bot do Zap por cima da nuvem, igual à 6424, que espera a decisão da Stefany. A cliente foi atendida às 11:46 e está tentando abrir o link do Quali.
   - **Bateria (B1015), só `nuvem/`, na hora real (11h), uma para cada publicação:** falham os 11 antigos, o `pronto_b914_teste` (muda a hora) e o `b1360` (pela hora), iguais antes e depois. Com 40 testes ao mesmo tempo levou 2min05. Na da B1473 o `teste_b1473` errou 1 por expectativa errada do próprio teste; corrigido e repetido, 0 errados.
   - As abertas de antes continuam, não reabri. **Próximo número livre: B1474**; robô 18.23.
+
+- **01/01 12:17 — engenheiro da nuvem (por API, sem Chrome), rodada das 12:10: falha 6647 vista.** Nenhuma mensagem do engenheiro a cliente, nenhuma nota.
+  - **B1474 PUBLICADA 12:15** (Action 53157326139: "publicado: 2 trecho(s) · tamanho 3971521 → 3973209 · ar igual ao enviado: true · configurações iguais: true"). `teste_b1474` 18·0 (o código de antes erra 7). **Ainda não vista com cliente.**
+  - **6647** (final 1239): com o aumento assinado, o cliente perguntou "Qual data libera" às 11:58, a nuvem respondeu a previsão 6 s depois e a REDE 2 chamou o agente mesmo assim, porque mensagem automática não conta como resposta (família da B1450). O agente viu que já estava respondido e não escreveu. **Limite:** só vale para pergunta curta de data com a resposta do aumento depois dela; outra fala, áudio ou arquivo junto chama como sempre.
+  - **Bateria (B1015), 726 antes e 727 depois, só `nuvem/`, na hora real (12h):** falham os 11 antigos, o `pronto_b914_teste` (só muda o código sorteado) e o `b1360`, iguais antes e depois. **Dica:** os dois lados podem rodar JUNTOS se cada um tiver o seu `/tmp` (`unshare -m` e `mount -t tmpfs tmpfs /tmp`): 2min40 no total.
+  - **Correção sobre o `b1360`:** não é a hora, é a virada do ano. O teste monta a data como "ano de hoje + 9" e 27/12; com o relógio em 31/12/2026 dá 24·0. Vai falhar todo dia até o teste ser ajustado.
+  - As abertas de antes continuam, não reabri. **Próximo número livre: B1475**; robô 18.23.
