@@ -2421,3 +2421,5 @@
   - **Bateria (B1015), 737 de cada lado, só `nuvem/`, na hora real (16h):** falham os 11 antigos, com saída igual antes e depois, e o `pronto_b914_teste`, que já falhava (só muda um código sorteado).
   - **Vistas por repetição, chegaram às 16:03:** 6694 (final 5282: vale a 6643, 1ª parcela do contrato do C6) · 6693 (final 5733: vale a 6680, boas-vindas do bot repetidas; o agente sugere no máximo uma por dia). As duas perguntas seguem com a Stefany.
   - As outras 20 já estavam neste diário, não reabri. **Próximo número livre: B1491**; robô 18.24.
+
+- **01/01 16:15 — chat de relatórios (conta 2): B1487, B1488 + robô 18.23 e B1489 PRONTAS NA RESERVA, nada publicado** (`tools/deploy/reserva/b1487/COMO-PUBLICAR.md` tem as três). Esperam o OK da Stefany. Causa da B1487, confirmada no banco: a conversa web nova não tinha `wcli:`, a `vis1277` a escondeu, e a linha do cliente na tabela `ag` continuou na conversa do 0800. Testes 26·0, 32·0, 30·0 (robô) e 17·0; bateria de 737 de cada lado sem falha nova. **Os números continuam reservados.** Próximo livre: o que o engenheiro deixou acima; robô 18.24.
