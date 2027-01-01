@@ -1,0 +1,18 @@
+[
+ [
+  "async function ltC6(env, P9) {",
+  "/* B1453 (engenheiro 31/12, falha 6598, final 3079): a linha do tempo guardava cada situação do C6 uma vez só (chave = proposta + situação, INSERT OR IGNORE). Proposta que foi de CONCLUÍDO para PENDENTE DOCUMENTOS e voltou a CONCLUÍDO: a volta era ignorada e a última linha continuava pedindo documento. Agora a mudança de situação leva o minuto na chave. B1453 = 0 desliga */\nconst vez1453 = (env, a, mudou) => String((env && env.B1453) || '1') !== '0' && a && mudou ? '|m' + Math.floor(Date.now() / 60000) : '';\nasync function ltC6(env, P9) {"
+ ],
+ [
+  "L.push({ k: 'c6|' + k + '|' + ltH(x.s + '|' + x.a + '|' + x.f), t:",
+  "L.push({ k: 'c6|' + k + '|' + ltH(x.s + '|' + x.a + '|' + x.f) + vez1453(env, a, mudou), t:"
+ ],
+ [
+  "async function pfRoda(env) {",
+  "/* B1452, 2ª parte: a mesma coisa na portabilidade. Linha 'C6 Autorizador' que pede documento, com a esteira de agora já sem pedir, passa a valer pela esteira (conserta também as linhas antigas, de antes da B1453) */\nfunction lt1452(env, R, E, L) { try { if (String((env && env.B1452) || '1') === '0' || !R || !R.c6 || !R.num || !E || !E.p) return L; const x = E.p[String(R.num)]; if (!x || !x.a || /^\\s*(REP|CAN)/i.test(String(x.s || ''))) return L; const t = c6Txt(x); if (C6_PEDE816.test(t) || PF_DOC_RE.test(t)) return L; return L.map(l => /^C6 Autorizador/.test(String(l.de || '')) && pfLinha(l.tx) === 'doc' ? { de: 'C6 Autorizador', tx: t } : l); } catch (e) { return L; } }\nasync function pfRoda(env) {"
+ ],
+ [
+  "let k = pfFase(R52, ag, LT[String(R.num || '')] || [], b893C(env));",
+  "const L52 = LT[String(R.num || '')] || []; let k = pfFase(R52, ag, lt1452(env, R, E52, L52), b893C(env));"
+ ]
+]

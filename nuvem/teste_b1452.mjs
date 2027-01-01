@@ -5,7 +5,7 @@ const BR = (a, m, d, h, mi) => Date.UTC(a, m - 1, d, h + 3, mi || 0, 0);   // ho
 let AGORA = BR(2026, 12, 23, 15, 0); const MIN = 60000, H = 3600000, DIA = 864e5;
 const DataReal = Date; class DataFixa extends DataReal { constructor(...a) { if (a.length) super(...a); else super(AGORA); } static now() { return AGORA; } } globalThis.Date = DataFixa;
 const SRC = fs.readFileSync(process.env.WORKER || new URL('./worker.js', import.meta.url).pathname, 'utf8');
-fs.writeFileSync('/tmp/worker_b1452_teste.mjs', SRC.replace('export default {', 'const WORKER832 = {') + '\nexport { pfLinha, pfFase, pfCliente, pfRoda, pfMove, nvCard, rptUtil, PF_ST, PF_NOME, PF_URG, PF_ATIVAS, PF_IDS, F2_ST_SIM, F2_ST_ASS, F1_ST_SEM };\n');
+fs.writeFileSync('/tmp/worker_b1452_teste.mjs', SRC.replace('export default {', 'const WORKER832 = {') + '\nexport { ltC6, c6AssLt, pfLinha, pfFase, pfCliente, pfRoda, pfMove, nvCard, rptUtil, PF_ST, PF_NOME, PF_URG, PF_ATIVAS, PF_IDS, F2_ST_SIM, F2_ST_ASS, F1_ST_SEM };\n');
 const W = await import('/tmp/worker_b1452_teste.mjs');
 let ok = 0, er = 0; const T = (n, c, i) => { if (c) ok++; else { er++; console.log('ERRO:', n, i === undefined ? '' : JSON.stringify(i).slice(0, 900)); } };
 
@@ -37,7 +37,7 @@ function mundo(o = {}) { AGORA = o.t || BR(2026, 12, 23, 15, 0); globalThis.__nc
 }
 
 const num = '980000001', F2 = '980000002', CP = '00000000191';
-const cen = async (o = {}) => { const M = mundo(); M.poe('pf_modo', 'liga'); if (o.env) Object.assign(M.env, o.env); const r = Object.assign({ num, c6: 1, cip: 0, nm: 'Fulano', stT: AGORA - 20 * MIN, st: { 1000: 'AGUARDA REFIN', 1001: 'DOCUMENTOS PENDENTES' } }, o.r || {}); M.regua(1, 1000, r);
+const cen = async (o = {}) => { const M = mundo(); M.poe('pf_modo', 'liga'); if (o.env) Object.assign(M.env, o.env); const r = Object.assign({ num, c6: 1, cip: 0, nm: 'Fulano', stT: AGORA - 20 * MIN, st: { 1000: 'AGUARDA REFIN', 1001: 'DOCUMENTOS PENDENTES' } }, o.r || {}); M.regua(1, 1000, r); for (const l of (o.lt || [])) M.linha(num, l[0], l[1], l[2]);
   const p = {}; if (o.x !== 0) p[num] = Object.assign({ s: 'AND', a: 'AGUARDA REFIN', f: 'CONCLUÍDO', c: CP, n: 'FULANO DE TAL', d: '' }, o.x || {}); if (o.z !== 0) p[F2] = Object.assign({ s: 'AND', a: 'CONSULTA MARGEM', f: 'CONCLUÍDO', c: CP, n: 'FULANO DE TAL', d: '' }, o.z || {}); if (!o.semE) await M.env.KV.put('c6_esteira', JSON.stringify({ t: AGORA - (o.min || 2) * MIN, p }));
   const q = k => (db.prepare('SELECT v FROM kv WHERE k = ?').get(k) || {}).v || ''; await W.pfRoda(M.env); const pf = db.prepare("SELECT v FROM kv WHERE k LIKE 'pf:%'").get(); return { k: pf ? JSON.parse(pf.v).s : '', st: JSON.parse(q('rpt:1000') || '{}').st }; };
 const ve = async (n, o, quer) => { const r = await cen(o); T(n, r.k === quer, r); return r; };
@@ -54,4 +54,13 @@ await ve('esteira pede desbloqueio → falta desbloqueio', { z: { a: 'AGUARDA DE
 await ve('sem esteira → doc', { semE: 1 }, 'doc');
 await ve('outro banco → doc', { r: { c6: 0 } }, 'doc');
 await ve('B1452 = 0 → como antes', { env: { B1452: '0' } }, 'doc');
+// 2ª parte: a linha do tempo da portabilidade ficou com o pedido de documento velho
+const DOCL = [[60, 'C6 Autorizador (antes: AND · AGUARDA REFIN · CONCLUÍDO)', 'AND · AGUARDA REFIN · PENDENTE DOCUMENTOS · FULANO DE TAL'], [90, 'New Corban · observação do banco', 'AGUARDA REFIN']], okR = { st: { 1000: 'AGUARDA REFIN', 1001: 'CONSULTA MARGEM' } };
+await ve('caso real: linha velha pede documento, esteira não → analisando', { lt: DOCL, r: okR }, 'analise');
+await ve('esteira da portabilidade ainda pede → doc', { lt: DOCL, r: okR, x: { f: 'PENDENTE DOCUMENTOS' } }, 'doc');
+await ve('portabilidade fora da esteira → como antes', { lt: DOCL, r: okR, x: 0 }, 'doc');
+await ve('B1452 = 0 → doc', { lt: DOCL, r: okR, env: { B1452: '0' } }, 'doc');
+// B1453: a situação que se repete entra na linha do tempo
+const vai = async env9 => { const M = mundo(); Object.assign(M.env, env9 || {}); M.env.DB.batch = async L => { for (const q of L) await q.run(); return []; }; await M.env.KV.put('lt_c6_semente', '1'); for (const f of ['CONCLUÍDO', 'PENDENTE DOCUMENTOS', 'CONCLUÍDO', 'CONCLUÍDO']) { AGORA += 4 * MIN; const P = { [num]: { s: 'AND', a: 'AGUARDA REFIN', f, c: CP, n: 'FULANO DE TAL', d: '' } }; await W.ltC6(M.env, P); await M.env.KV.put('c6_esteira', JSON.stringify({ t: AGORA, p: P })); } return db.prepare('SELECT tx FROM lt WHERE prop = ? ORDER BY t DESC').all(num).map(l => l.tx); };
+{ const L = await vai(); T('B1453: a volta entra e é a mais nova; leitura igual não repete', L.length === 3 && /CONCLUÍDO/.test(L[0]) && /PENDENTE/.test(L[1]), L); const Z = await vai({ B1453: '0' }); T('B1453 = 0: como antes', Z.length === 2 && /PENDENTE/.test(Z[0]), Z); }
 console.log('teste_b1452: ' + ok + ' certos · ' + er + ' errados'); process.exit(er ? 1 : 0);
