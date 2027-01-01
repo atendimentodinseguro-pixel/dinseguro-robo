@@ -1,0 +1,6 @@
+// B1498 (falha 6781): gera o worker novo e o arquivo de trechos. uso: node tools/deploy/gera_b1498.mjs
+import fs from 'node:fs'; const W = new URL('../../nuvem/worker.js', import.meta.url).pathname; let s = fs.readFileSync(W, 'utf8');
+const f = "function b829Fp(env, tx, nota) { if (String(env.B829_FP || '1') === '0') return tx; let n = b829N(tx); ";
+const T = [[f, "/* B1498 (engenheiro 01/01, falhas 6779 e 6781, final 8351): a cliente perguntou 'Isso é sério mesmo' e o agente respondeu que 'só vale se a senhora MESMA confirmar com a foto do seu rosto'; a B829 acusou de desaconselhar. É a frase de segurança que a B829_FP (c) já aceita, só que com 'mesma' no meio. Só com confirmar ou assinar. O resto do texto continua lido. B1498 = 0 desliga */\nconst MESMA1498 = /\\bso vale se (?:voce|o senhor|a senhora) mesm[ao] (?:confirmar|assinar)\\b/g;\n" + f + "if (!nota && String(env.B1498 || '1') !== '0') { const n1498 = n.replace(MESMA1498, ' '); if (n1498 !== n) tx = n = n1498; } "]];
+for (const [v, n] of T) { const k = s.split(v).length - 1; if (k !== 1) throw new Error('trecho não é único (' + k + '): ' + v.slice(0, 80)); s = s.replace(v, () => n); }
+fs.writeFileSync(W, s); fs.writeFileSync(new URL('./publicar/b1498.json', import.meta.url).pathname, JSON.stringify(T, null, 1)); console.log(T.length, 'trechos');
