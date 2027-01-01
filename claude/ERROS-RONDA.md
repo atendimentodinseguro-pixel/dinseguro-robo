@@ -2401,4 +2401,4 @@
   - As outras da lista já estavam neste diário, não reabri. **Próximo número livre: B1485**; robô 18.23.
 
 - **01/01 15:25 — chat da auditoria (conta 2): abas do robô reabertas (15:16 a 15:18).** Sem sinal desde 10:35. Autorização permanente para reabrir salva no arquivo 14. **Quali fora do lado deles desde ~08:30** (a API responde 504); Daycoval não responde. Campanha do feriado: o único conjunto ligado terminou em 17/12 com a verba gasta; lance não mexido.
-  - **Visto duas vezes hoje (08:29 e 15:16), não corrigido:** ao abrir o C6 pela página de login, a própria aba fica "parada" por até 4 min, achando que há outra aba do C6 trabalhando (`c6dono1799`).
+  - **Correção do próprio chat (15:28):** a aba do C6 aberta às 15:16 ficou "parada" com razão: a aba do C6 da manhã (carregada 08:33) ainda estava viva no mesmo Chrome, e foi ela que voltou a ler a esteira. Fechei só a minha, repetida. Ao voltar o computador, esperar 2 min e ler `pecas` antes de abrir aba: a antiga pode acordar sozinha.
