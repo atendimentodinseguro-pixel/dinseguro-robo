@@ -1,0 +1,14 @@
+[
+ [
+  "  R.ofertas.sort((a, b) => portCmp(D, a, b)); R.melhor = R.ofertas[0] || null; R.ok = !!R.melhor; if (!R.ok) R.motivo = 'nenhum banco deu oferta';",
+  "  /* B1499 (engenheiro 01/01, falha 6788, final 2183): a FACTA ofereceu a 72214, que não está no New Corban nem no arquivo de comissão; a regra (PORTABILIDADE-REGRAS-BANCOS) diz 'não cadastra; vira decisão da Stefany', mas a oferta ia ao cliente, ele aceitava e a digitação parava sempre. Agora ela sai das ofertas, fica registrada na recusa e a Stefany recebe 1 aviso por tabela. regra: 1 = não pede extrato por causa disso. B1499 = 0 desliga; contador b1499_fora */\n  if (D.sem1499) { const fica = []; for (const o of R.ofertas) { if (o.cadastrada || o.cadastro !== 'sem_comissao') { fica.push(o); continue; } R.recusas.push({ banco: o.banco, contrato: o.contrato, regra: 1, sem1499: 1, motivo: 'a tabela ' + o.tab + (o.nomeTab ? ' (' + o.nomeTab + ')' : '') + ' não está no New Corban nem no arquivo de comissão: liberar é decisão da Stefany, não oferecer (troco R$ ' + portBrl(o.troco) + ', ' + o.prazo + 'x)' }); try { if (D.conta948) await D.conta948('b1499_fora'); const k = 'sem1499:' + o.banco + ':' + o.tab; if (D.kvLe && D.kvPoe && !(await D.kvLe(k))) { await D.kvPoe(k, String(D.agora())); await D.avisa('Tabela sem comissão', o.banco + ' tabela ' + o.tab + (o.nomeTab ? ' (' + o.nomeTab + ')' : '') + ': o banco oferece na troca, mas não está no New Corban nem no arquivo de comissão. Não ofereci. Libera?'); } } catch (e) {} } R.ofertas = fica; }\n  R.ofertas.sort((a, b) => portCmp(D, a, b)); R.melhor = R.ofertas[0] || null; R.ok = !!R.melhor; if (!R.ok) R.motivo = 'nenhum banco deu oferta';"
+ ],
+ [
+  "const ela1161 = (o, t) => /^(nota|zj|mao)$/.test(o) && !SE952.test(t) && (regra1426(t) ||",
+  "/* B1500 (engenheiro 01/01, falha 6788, final 2183): 'STEFANY: PENDENTE — liberar ou não a tabela…' voltava ao agente, que não decide. Tabela sem comissão no arquivo é decisão da Stefany. B1500 = 0 desliga */\nconst tab1500 = t => String(((typeof ENV892 === 'undefined' ? null : ENV892) || {}).B1500 || '1') !== '0' && /\\bLIBERAR OU NAO (?:A )?TABELA\\b/.test(t);\nconst ela1161 = (o, t) => /^(nota|zj|mao)$/.test(o) && !SE952.test(t) && (regra1426(t) || tab1500(t) ||"
+ ],
+ [
+  "tab1496: String((env && env.B1496) || '1') !== '0',",
+  "tab1496: String((env && env.B1496) || '1') !== '0', sem1499: String((env && env.B1499) || '1') !== '0',"
+ ]
+]

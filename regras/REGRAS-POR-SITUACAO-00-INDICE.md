@@ -835,3 +835,5 @@
 - B1496 (engenheiro 01/01): troca parada com "a tabela desta oferta não está mais habilitada" e nenhuma proposta gravada: a nuvem simula e digita de novo sozinha, 1 vez, até 2 h depois do envio. Falhou de novo → agente. `B1496 = 0` desliga.
 - B1497 (engenheiro 01/01): "O retorno das 17h40 está CANCELADO" vale também em nota curta sem o título AGENTE NUVEM, quando a nota começa com essa frase (completa a B1255). `B1497 = 0` desliga.
 - B1498 (engenheiro 01/01): "só vale se a senhora MESMA confirmar (ou assinar)" é frase de segurança e não aciona mais a trava B829 (completa a B829_FP). `B1498 = 0` desliga.
+- B1499 (engenheiro 01/01): tabela que o banco oferece na troca, mas não está no New Corban nem no arquivo de comissão, não vai mais ao cliente nem é digitada: fica registrada na recusa e a Stefany recebe 1 aviso por tabela (aplica a regra já escrita em PORTABILIDADE-REGRAS-BANCOS). Tabela já habilitada segue como antes. `B1499 = 0` desliga.
+- B1500 (engenheiro 01/01): nota "STEFANY: PENDENTE — liberar ou não a tabela…" fica na lista da Stefany e não volta ao agente (completa a B952). `B1500 = 0` desliga.
