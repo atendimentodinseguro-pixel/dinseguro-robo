@@ -2419,4 +2419,5 @@
   - **Vistas sem conserto, Qualibank fora do ar:** 6685 a 6687 e 6689 (final 6652) e 6690 (final 3268). As duas têm a etiqueta de sem margem; a nova tentativa é da B884. Não li a fila.
   - **6691, 6692 e 6630** (final 6979): o link novo da troca não saiu porque a FACTA respondeu "OZ - Bloqueio geral de acessos (Natal e Ano Novo)"; o agente já avisou o cliente e marcou 04/01 às 9h. Por que foi à FACTA: o Qualibank estava fora do ar hoje, o que **explicaria** o desvio, mas não vi a resposta dele neste pedido. A 6630 perde o objeto: o link novo já foi pedido.
   - **Bateria (B1015), 737 de cada lado, só `nuvem/`, na hora real (16h):** falham os 11 antigos, com saída igual antes e depois, e o `pronto_b914_teste`, que já falhava (só muda um código sorteado).
-  - As outras 21 já estavam neste diário, não reabri. **Próximo número livre: B1491**; robô 18.24.
+  - **Vistas por repetição, chegaram às 16:03:** 6694 (final 5282: vale a 6643, 1ª parcela do contrato do C6) · 6693 (final 5733: vale a 6680, boas-vindas do bot repetidas; o agente sugere no máximo uma por dia). As duas perguntas seguem com a Stefany.
+  - As outras 20 já estavam neste diário, não reabri. **Próximo número livre: B1491**; robô 18.24.
