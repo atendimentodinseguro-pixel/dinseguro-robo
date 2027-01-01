@@ -2469,3 +2469,8 @@
   - **Bateria (B1015), só `nuvem/`, 746 antes e 747 depois, um lado de cada vez:** falham os 11 antigos, o `pronto_b914_teste` (muda a hora) e os `teste_b1487`, `b1488` e `b1489` (reserva), iguais antes e depois; o `b1162` só troca a ordem de uma linha.
   - As outras 18 da lista já estavam neste diário, não reabri. **Próximo número livre: B1501**; robô 18.24.
   - **6791** (final 7668, 18:47), vista: mesma queda do Quali, 21 min depois da 6787. O intervalo bate com a nova tentativa da B884.
+
+- **01/01 19:10 — engenheiro da nuvem (por API, sem Chrome), rodada das 19:06: falhas 6792 a 6794 vistas.** Nenhuma mensagem do engenheiro a cliente, nenhuma nota, nada publicado.
+  - **QUALI AINDA FORA DO AR às 19:04, sem conserto nosso** (final 7651): o extrato liberou o aumento (B825), e a simulação falhou 3 vezes (18:59, 19:01 e 19:04). Cliente atendida pelo agente às 19:06; retorno 02/01 às 10h para pedir a OFERTA AUMENTO (conferi pela rota).
+  - **Limite visto no código, não mexi:** o aumento da B825 tenta só 2 vezes de novo, de 2 em 2 min, e termina; não passa para a fila da B884. Com o banco horas fora do ar, a nova tentativa depende do retorno do agente.
+  - As outras 19 da lista já estavam neste diário, não reabri. **Próximo número livre: B1501**; robô 18.24.
