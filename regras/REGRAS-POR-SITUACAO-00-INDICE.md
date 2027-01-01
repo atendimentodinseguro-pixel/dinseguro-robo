@@ -822,3 +822,4 @@
 - B1480 (engenheiro 01/01): "não vou te mandar mais proposta nem link" não conta como promessa nossa: o zelador não chama o agente para entregar. Outra promessa na mesma mensagem continua contando. `B1480 = 0` desliga.
 - B1481 (engenheiro 01/01): completa a B947: cliente novo, ainda sem pedido na nuvem, que já mandou o extrato também não recebe oferta de troca de contrato que o extrato não traz mais (antes a nuvem só conferia isso em quem já tinha pedido). `B1481 = 0` desliga.
 - B1482 (engenheiro 01/01): a tarefa "prometemos e não mandamos" sai da lista quando o agente encerrou o caso depois da nossa última mensagem e da última fala do cliente (mesma regra do AG_ENC_AUTO, que já vale nas outras chamadas). `B1482 = 0` desliga.
+- B1483 (engenheiro 01/01): "não precisa abrir link nenhum", quando a frase seguinte diz que aqueles links são as nossas redes sociais, não conta como desaconselhar a venda (B829). O resto da mensagem continua lido. `B1483 = 0` desliga.
