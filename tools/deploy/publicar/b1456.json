@@ -1,0 +1,22 @@
+[
+ [
+  "async function semValor1163(env, fone, sid) {",
+  "/* B1456 (engenheiro 01/01, falha 6348, final 7595): o CONSULTAR CPF do agente (e o CPF digitado pelo cliente) mandava 'em instantes te mando o valor certinho' e só depois a nuvem via a proposta aberta e não simulava. Agora a mesma conferência (New Corban e trabalhos da nuvem) roda antes do aviso: com proposta aberta sai só o texto neutro da B1163, sem prometer valor e sem a 00 C. Proposta paga não conta (a simulação segue). A leitura é aproveitada na f1Roda, sem consultar duas vezes; erro ou mais de 5 s = como era. B1456 = 0 desliga; contador b1456_neutro */\nasync function aberta1456(env, cpf, fone, sid, doAg) { const R = { n: undefined, sim: false }; try { if (String((env && env.B1456) || '1') === '0' || String(env.ZAP_NUVEM || '') !== '1' || !agenteApiOn(env) || String(env.F1_PROP_AG || '1') === '0' || /^bm:/.test(String(sid || ''))) return R; const n = await Promise.race([ncTem1559(env, cpf), new Promise(z => setTimeout(() => z('erro tempo'), 5000))]); if (typeof n !== 'string' || /^erro/.test(n)) return R; R.n = n; if (/ paid$/.test(n)) return R; R.sim = /^proposta /.test(n) || (!n && String(env.CPF_VIVO || '1') !== '0' && !!(await jobVivoCpf(env, cpf, fone, doAg ? 1 : 0))); if (R.sim) { await cntMais(env, 'b1456_neutro'); await log(env, 'f2', String(fone).slice(-4) + ' B1456: já tem proposta aberta → aviso sem promessa de valor'); } } catch (e) {} return R; }\nasync function semValor1163(env, fone, sid) {"
+ ],
+ [
+  "let mot88 = null; const ordem = async (cpf, fonte) => {",
+  "let n1456, mot88 = null; const ordem = async (cpf, fonte) => {"
+ ],
+ [
+  "x88.L = async s9 => {",
+  "x88.n1456 = n1456; x88.L = async s9 => {"
+ ],
+ [
+  "let n59 = await ncTem1559(env, x.cpf); if (/^erro/",
+  "let n59 = typeof x.n1456 === 'string' ? x.n1456 : await ncTem1559(env, x.cpf);   /* B1456 */ if (/^erro/"
+ ],
+ [
+  "const nt1163 = !ev.fcRe && !ev.agenteCpf && await semValor1163(env, fone, sid);",
+  "let nt1163 = !ev.fcRe && !ev.agenteCpf && await semValor1163(env, fone, sid); if (!ev.fcRe && !nt1163) { const r1456 = await aberta1456(env, cpfT, fone, sid, ev.agenteCpf); n1456 = r1456.n; nt1163 = r1456.sim; }   /* B1456 */"
+ ]
+]
