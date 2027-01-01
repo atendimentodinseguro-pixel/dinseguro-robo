@@ -2264,3 +2264,11 @@
   - **Limite:** New Corban com erro ou acima de 5 s = aviso como antes. Não vale no Botmaker.
   - **Bateria (B1015), 715 antes e 716 depois, só `nuvem/`, relógio 14 h atrás:** falham os 11 antigos e o `pronto_b914_teste` (só muda a hora); o resto saiu igual. Com `/tmp` próprio e 12 ao mesmo tempo, os dois lados levaram 5min45.
   - As outras 56 abertas continuam, não reabri. **Próximo número livre: B1457**; robô 18.23.
+
+- **01/01 08:14 — engenheiro da nuvem (por API, sem Chrome), rodada das 08:06: falhas 6599 e 6600 vistas.** Nenhuma mensagem do engenheiro a cliente; 1 nota, 1 campo do contato corrigido e 1 retorno (final 6937).
+  - **6600** (final 6937): o toque do link chamou o agente pelo 2º dia para cobrar a FACTA 125600263, cancelada pelo banco em 28/12. **Causa:** a B1401 só segura com retorno combinado, e a nota de 31/12 11:56 tinha cancelado o retorno.
+  - **B1457 PUBLICADA 08:11** (Action 53130218935: "publicado: 2 trecho(s) · tamanho 3942707 → 3944188 · ar igual ao enviado: true · configurações iguais: true"). Sem retorno, o agente segue sendo chamado, mas com o motivo certo (sem link a cobrar, seguir o próximo passo da nota), e o cadastro é relido no New Corban. Contador `b1457_motivo`. `teste_b1457` 6·0 (o código de antes erra 1). **Ainda não vista com cliente.** **Limite:** a 2ª chamada, 20 min depois sem sinal do agente, ainda usa o texto antigo.
+  - **Final 6937:** campo Aumento corrigido à mão para "cancelada 28/12". A IN100 pedida em 31/12 às 11:56 não tem resposta na conversa; o agente pediu de novo hoje às 08:04. Não havia retorno; marcado para 01/01 às 11:15 (a janela fecha 11:49).
+  - **6599** (final 7362): alarme falso, conferido: a despedida saiu às 08:02 na outra conversa aberta (6b36e23c06cda9acffe83734). É a B1347, na reserva, que espera o OK da Stefany junto com o `ZEL_OUTRACONV`.
+  - **Bateria (B1015), 716 antes e 717 depois, só `nuvem/`, na hora real (08h):** mesmas falhas dos dois lados: os 11 antigos, o `pronto_b914_teste` (só muda a hora) e `b1039`, `b1360`, `b1412` e `b980`, que erram pela hora (com o relógio 14 h atrás, 0 errados nos dois lados).
+  - As outras 56 abertas continuam, não reabri. **Próximo número livre: B1458**; robô 18.23.
