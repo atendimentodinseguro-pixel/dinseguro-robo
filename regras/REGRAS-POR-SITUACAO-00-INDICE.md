@@ -794,3 +794,6 @@
 - B1457 (engenheiro 01/01): sem o link na nuvem e com a nota do agente proibindo o link de uma proposta, mas sem retorno combinado, o toque do link chama o agente com o motivo certo (não cobrar assinatura, seguir o próximo passo da nota) e relê o cadastro do contato no New Corban (completa a B1401). Com retorno combinado, segue a B1401. `B1457 = 0` desliga.
 
 - B1458 (engenheiro 01/01): troca no C6 com desbloqueio já pedido (ou bloqueio por TBM) e refin em ANALISE INTERNA não recebe "o banco está enviando o pedido do saldo" enquanto a portabilidade não sai (completa a B1228, que só via CONSULTA MARGEM). Nenhum texto muda. `B1458 = 0` desliga.
+
+- B1459 (engenheiro 01/01): a cesta (B797) não chama o agente para oferecer o produto que a nota dele proíbe com "⛔ NUVEM: não oferecer o aumento, a não ser que ela peça" (recusa firme, últimos 15 dias). "Não oferecer agora" não segura: um "não" não é definitivo. `PEDIDO À NUVEM: OFERTA AUMENTO` mais novo libera. `B1459 = 0` desliga.
+- B1460 (engenheiro 01/01): a oferta que sai do CPF (também pelo CONSULTAR CPF do agente) deixa de fora a troca do contrato que a nota do agente proíbe **pelo número**: "⛔ NUVEM: não oferecer a troca 377000111-7" (últimos 15 dias; com "agora" ou "hoje", 24 h). `PEDIDO À NUVEM: TROCA <contrato>` mais novo libera. `B1460 = 0` desliga.
