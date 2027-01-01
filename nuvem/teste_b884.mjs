@@ -63,7 +63,7 @@ T('A07 11 min depois, banco de volta: a OFERTA DO AUMENTO sai para o cliente', r
 T('A08 …o cliente sai da fila, o aumento fica em "oferta" e o registro diz OFERTA ENVIADA', !M.fila() && (M.aum() || {}).st === 'oferta' && tem(M, '8840 AUMENTO DEPOIS: OFERTA DO AUMENTO ENVIADA'), { fila: M.fila(), st: (M.aum() || {}).st, f2: M.f2() });
 
 // ───────── B. banco fora por horas: 6 voltas (10, 20, 30, 40, 50, 60 min) e depois sai, como antes ─────────
-M = mundo({ banco: 'running' }); M.poe(MOT_ERRO); const esperas = [];
+M = mundo({ banco: 'running', env: { B1502: '0' } }); M.poe(MOT_ERRO); const esperas = [];   /* B1502 (voltas a mais) tem teste próprio */
 for (let i = 1; i <= 6; i++) { r = await roda(M, i === 1 ? 0 : esperas[esperas.length - 1] + 1); F = M.fila(); esperas.push(F ? Math.round((F.de - AGORA) / MIN) : -1); if (!F || F.n !== i) break; }
 T('B01 as 6 voltas esperam 10, 20, 30, 40, 50 e 60 min', JSON.stringify(esperas) === '[10,20,30,40,50,60]' && M.cnt('b884_volta') === 6, { esperas, c: M.cnt('b884_volta') });
 T('B02 …cada volta com a sua linha (1 de 6 … 6 de 6)', [1, 2, 3, 4, 5, 6].every(i => tem(M, VOLTA(10 * i, i))), M.f2());
