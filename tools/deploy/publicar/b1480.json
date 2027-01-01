@@ -1,0 +1,10 @@
+[
+ [
+  "em instantes|em poucos minutos te|daqui a pouco te/i.test(ultNos) && !(String(env.ZEL_PROM_ACOLHE",
+  "em instantes|em poucos minutos te|daqui a pouco te/i.test(semNeg1480(env, ultNos)) && !(String(env.ZEL_PROM_ACOLHE"
+ ],
+ [
+  "const so22n1059 = (env, tx) => {",
+  "/* B1480 (engenheiro 01/01, falhas 6664 e 6665, final 8414): a cliente que recusou tudo recebeu \"Não vou te mandar mais proposta nem link\", e o zelador leu \"vou te mandar\" como promessa: no dia seguinte chamou o agente para entregar pelo WhatsApp Web. Agora \"não vou (mais) te mandar/enviar\" não conta; outra promessa na mesma mensagem continua contando. B1480 = 0 desliga */\nconst semNeg1480 = (env, tx) => String((env && env.B1480) || '1') === '0' ? tx : String(tx || '').replace(/\\bn[ãa]o\\s+(?:vou|vamos)\\s+(?:mais\\s+)?(?:te\\s+)?(?:mandar|enviar)\\b/gi, ' ');\nconst so22n1059 = (env, tx) => {"
+ ]
+]
