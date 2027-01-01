@@ -1,0 +1,6 @@
+[
+ [
+  "const aj931 = cm28 || b931On(env) && (",
+  "/* B1458 (engenheiro 01/01, falha 6601, final 3240): com o benefício bloqueado por TBM, o refin saiu de AGUARDA DESBLOQ BNF para ANALISE INTERNA e a régua disse 'o banco está enviando o pedido do saldo', com a portabilidade ainda em AGUARDA REFIN. A B1228 só conhecia CONSULTA MARGEM. Depois do pedido de desbloqueio (ou com TBM), ANALISE INTERNA também segura essa frase. Nenhum texto muda. B1458 = 0 desliga; contador b1458_espera */ const ai58 = String(env.B1458 || '1') !== '0' && b1228On(env) && !!(R.dbqAv || R.tbm44) && Object.values(R.st || {}).some(t => /AN[AÁ]LISE\\s+INTERNA/i.test(String(t))); if (ai58 && !R.ai58) { R.ai58 = ag; try { await cntMais(env, 'b1458_espera'); } catch (eC) {} } const aj931 = cm28 || ai58 || b931On(env) && ("
+ ]
+]
