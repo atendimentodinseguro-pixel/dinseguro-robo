@@ -1,0 +1,6 @@
+[
+ [
+  "const prox1428 = a => String(((typeof ENV892 === 'undefined' ? null : ENV892) || {}).B1428 || '1') !== '0' && /(?:^|\\n)\\s*Pr[óo]ximo\\b[^\\n:]{0,120}:[^\\n]*→\\s*$/i.test(a);",
+  "/* B1506 (engenheiro 02/01, falha 6842, final 7836): 'Próximo: … número que não é nosso → dizer para não responder e escrever STEFANY: PENDENTE com o número' também é condição, não tarefa de agora; a B1428 só via o STEFANY colado na seta, e a sobra 'com o número' foi cobrada do agente. Agora vale também com 'escrever/escreva' entre a seta e o STEFANY, na mesma linha do Próximo. B1506 = 0 desliga */\nconst prox1506 = a => String(((typeof ENV892 === 'undefined' ? null : ENV892) || {}).B1506 || '1') !== '0' && /(?:^|\\n)\\s*Pr[óo]ximo\\b[^\\n:]{0,120}:[^\\n]*→[^\\n→·]{0,120}\\bescrev(?:er|a)\\s*[\"“'*]?\\s*$/i.test(a);\nconst prox1428 = a => String(((typeof ENV892 === 'undefined' ? null : ENV892) || {}).B1428 || '1') !== '0' && (/(?:^|\\n)\\s*Pr[óo]ximo\\b[^\\n:]{0,120}:[^\\n]*→\\s*$/i.test(a) || prox1506(a));"
+ ]
+]
