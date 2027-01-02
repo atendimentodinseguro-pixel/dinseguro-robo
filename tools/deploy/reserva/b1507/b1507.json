@@ -1,0 +1,6 @@
+[
+ [
+  "const AUM_TRANS = /erro interno|internal (server )?error|QIT0*5\\d\\d|\\b50[0-4]\\b|timeout|timed out|tempo esgotado|indispon|não terminou|running|pending|ECONNRESET|fetch failed/i;",
+  "/* B1507 (engenheiro 02/01, falhas 6855 e 6856, finais 2315 e 2626): com o Qualibank fora do ar, o New Corban também responde 'simulação recusada: unavailable' (banco indisponível). A nuvem só conhecia a palavra em português, leu como recusa e tirou o cliente da fila do aumento. Agora é passageiro, como running e pending. Só nesse texto exato. B1507 = 0 desliga */\nconst AUM_TRANS = { b: /erro interno|internal (server )?error|QIT0*5\\d\\d|\\b50[0-4]\\b|timeout|timed out|tempo esgotado|indispon|não terminou|running|pending|ECONNRESET|fetch failed/i, test(m) { return this.b.test(m) || (String(((typeof ENV892 === 'undefined' ? null : ENV892) || {}).B1507 || '1') !== '0' && /recusada: unavailable\\b/i.test(String(m))); } };"
+ ]
+]
