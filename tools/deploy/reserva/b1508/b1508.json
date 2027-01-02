@@ -1,0 +1,10 @@
+[
+ [
+  "const oferta928 = tx => ofe928(B1313_ON ? limpa1408(String(tx == null ? '' : tx).replace(SALDO1313, ' ')) : tx),",
+  "/* B1508 (engenheiro 02/01, falha 6864, final 0897): a explicação da tela de retenção do banco antigo ('não confirma e não coloca a senha… a troca da parcela de R$ 858,32 é cancelada') era lida como oferta nova, e quem já assinou recebia 'ainda tem interesse na simulação?'. Numa mensagem sobre retenção ou confirmação no Meu INSS, o valor que é só o da parcela não conta; outro valor em R$ continua contando. B1508 = 0 desliga */ let B1508_ON = true; const RET1508 = /reten[çc][ãa]o|tentando\\s+segurar|coloca[r]?\\s+a\\s+senha|confirma[çc][õo]es\\*?\\s+no\\s+Meu\\s+INSS/i, PARC1508 = /\\bparcela\\s+de\\s+\\*?\\s*R\\$\\s*\\*?\\s*[\\d.]+(?:,\\d{2})?/gi, limpa1508 = tx => B1508_ON && RET1508.test(String(tx == null ? '' : tx)) ? String(tx).replace(PARC1508, ' ') : tx; const oferta928 = tx => ofe928(limpa1508(B1313_ON ? limpa1408(String(tx == null ? '' : tx).replace(SALDO1313, ' ')) : tx)),"
+ ],
+ [
+  "B1408_ON = String((env && env.B1408) || '1') !== '0';",
+  "B1408_ON = String((env && env.B1408) || '1') !== '0'; B1508_ON = String((env && env.B1508) || '1') !== '0';"
+ ]
+]
