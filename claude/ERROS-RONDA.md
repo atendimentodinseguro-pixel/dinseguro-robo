@@ -2523,3 +2523,11 @@
   - **Cliente (final 3322):** leu o pedido do extrato do agente às 00:14; sem retorno marcado (conferi pela rota). Como o pedido foi do agente, a oferta pode não sair sozinha: a nota manda pedir OFERTA AUMENTO. **Conferir de manhã.**
   - **Bateria (B1015), só `nuvem/`, 751 antes e 752 depois, relógio 11 h atrás:** falham os mesmos 15 dos dois lados (os 11 antigos, `pronto_b914_teste` e `b1487` a `b1489`). Saídas iguais, fora hora e código sorteado. **Dica:** os testes quase só esperam; 3 partes ao mesmo tempo, 8 testes cada, levam 2min30 no lugar de 4min40.
   - As outras 21 da lista já estavam neste diário, não reabri; seguem abertas a 6798, a 6799 e a 6806. **Próximo número livre: B1506**; robô 18.24.
+
+- **02/01 08:20 — engenheiro da nuvem (por API, sem Chrome), rodada das 08:10: falhas 6819 a 6831 vistas.** Nada publicado, nenhuma mensagem do engenheiro a cliente, nenhuma nota.
+  - **QUALI AINDA FORA DO AR às 08:04, sem conserto nosso** (6819 a 6830: "Banco temporariamente indisponível"; no 7668, às 08:01, "running"). Aumento sem oferta:
+    - final 2626: avisada pelo agente às 07:33 de que tem retorno ainda de manhã; retorno 02/01 às 9h (conferi pela rota).
+    - final 6785: não sabe do aumento; recebeu o link do C6 às 08:03; retorno 02/01 às 11h (conferi pela rota).
+    - finais 2315 e 7668: a tentativa das 08:01 combina com a fila do aumento (B884/B1502); **não li a fila** nem achei a conversa aberta pela busca.
+  - **6831** (final 7464), alarme falso: a marca de encerrado era antiga, o cliente escreveu de novo às 08:03 e 08:05 ("Não quero nada") e o agente respondeu e encerrou certo. Não mexi no código; se repetir, não contar como falha quando o cliente escreveu depois da marca.
+  - As outras 21 da lista já estavam neste diário, não reabri; seguem abertas a 6798, a 6799 e a 6806. **Próximo número livre: B1506**; robô 18.24.
