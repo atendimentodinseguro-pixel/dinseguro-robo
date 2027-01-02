@@ -2512,3 +2512,7 @@
   - **Cliente:** retorno 02/01 às 10h (conferi pela rota), marcado pelo agente. A nota diz para pedir a IN100 de novo nessa hora, 1 vez, se o extrato não tiver chegado. Depende do computador do atendimento ligado.
   - **Bateria (B1015), só `nuvem/`, 750 antes e 751 depois:** às 22h falham 39, os mesmos dos dois lados; com o relógio 9 h atrás sobram os 11 antigos, `pronto_b914_teste` e `b1487` a `b1489`. Saídas iguais, fora hora e código sorteado.
   - As outras 21 da lista já estavam neste diário, não reabri; seguem abertas a 6798, a 6799 e a 6806. **Próximo número livre: B1505**; robô 18.24.
+
+- **02/01 00:15 — engenheiro da nuvem (por API, sem Chrome), rodada das 00:10: falha 6817 vista.** Nada publicado, nenhuma mensagem do engenheiro a cliente, nenhuma nota.
+  - **QUALI AINDA FORA DO AR às 23:53, sem conserto nosso** (6817, final 2315): cliente nova sem margem, aumento sem oferta ("Banco temporariamente indisponível"). Recebeu o sem margem às 23:54 e a conversa fechou. Pelo código, esse erro conta como passageiro e ela entra na fila do aumento (B884 e, se preciso, B1502 a partir das 9h); **não li a fila**. Sem retorno marcado (conferi pela rota). **Conferir de manhã se a oferta saiu.**
+  - As outras 21 da lista já estavam neste diário, não reabri; seguem abertas a 6798, a 6799 e a 6806. **Próximo número livre: B1505**; robô 18.24.
